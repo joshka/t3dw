@@ -1,19 +1,24 @@
 ---
+import { marked } from "marked";
 import Segment from "../../components/Segment.astro";
 import Base from "../../layouts/Base.astro";
-import { href, shortDate, topicTimeline, topics, type Topic } from "../../lib/data";
+import { arcFor, arcLinks, href, shortDate, topicTimeline, topics, type Topic } from "../../lib/data";
 
 export function getStaticPaths() {
   return topics.filter((t) => topicTimeline(t.slug).length).map((t) => ({ params: { slug: t.slug }, props: { topic: t } }));
 }
 const { topic } = Astro.props as { topic: Topic };
 const timeline = topicTimeline(topic.slug);
+const arc = arcFor(topic.slug);
+const moments = timeline.reduce((n, x) => n + x.segments.length, 0);
 ---
 
 <Base title={topic.title} description={topic.about}>
   <p class="crumbs"><a href={href("/topics/")}>all topics</a></p>
   <h1>{topic.title}</h1>
-  <p class="hint">{topic.about} Oldest first.</p>
+  <p class="hint">{topic.about}</p>
+  {arc && <p class="arc-gist" set:html={marked.parseInline(arcLinks(arc.text))} />}
+  <p class="hint">{moments} moments in {timeline.length} {timeline.length === 1 ? "video" : "videos"}, oldest first.</p>
   {
     timeline.map(({ video, segments }) => (
       <div class="arc-video">

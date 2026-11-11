@@ -88,3 +88,8 @@ export const sponsorUrl = (v: Video, name: string) => {
   const n = slug(name);
   return (v.sponsorLinks ?? []).find((l) => l.url && (n.includes(slug(l.name)) || slug(l.name).includes(n)))?.url ?? null;
 };
+
+/** "Where things stand" paragraph from `pnpm arcs`. Moment links are written as [Sep 22](videoId@start). */
+export type Arc = { text: string; through: { id: string; date: string } };
+export const arcFor = (slug: string): Arc | undefined => (existsSync(join(DATA, "arcs", `${slug}.json`)) ? json("arcs", `${slug}.json`) : undefined);
+export const arcLinks = (text: string) => text.replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);

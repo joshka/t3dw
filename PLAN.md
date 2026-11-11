@@ -96,7 +96,7 @@ Ordered by how much each helps once there are 100+ videos.
 
 1. **Feed by month.** `/` shows the latest 20 or so, with `/2026/11/` style archive pages. One page holding every digest stops working after the backfill.
 2. **Atom feed** with `@astrojs/rss`, one entry per video with the tldr and summary. Subscribing beats checking back.
-3. **Arc summaries, built oldest to newest.** Per-video steps run newest first so the backfill fills the site from the top. Arcs read a topic's moments in date order and record the latest video they include; a newer video is appended, an older one (normal during backfill) rebuilds that topic in order.
+3. **Arc summaries, built oldest to newest** (done 2026-11-11: `pnpm arcs`, about $1.70 for all 19 topics, $2.14 spent including calibration reruns). Per-video steps run newest first so the backfill fills the site from the top. Arcs read a topic's moments in date order and record the latest video they include; a newer video is appended, an older one (normal during backfill) rebuilds that topic in order.
    Previously: A "Where things stand" paragraph at the top of each topic page, with the dated moments below it as now. Written by the digest model from that topic's segment summaries and claims, with the same rules and the same verify step.
 4. **Digest point to outline.** Each point links to its containing segment on `/v/<id>/#t-…` as well as to YouTube, so you can read around a point without leaving.
 5. **Topic chips on feed digests**, so the feed leads into arcs.

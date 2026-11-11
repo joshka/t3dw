@@ -127,7 +127,49 @@ for (const id of ids) {
   }
 }
 
+// arcs: links point at real moments of that topic with the right date, style, figures come from the moments
+const ARCS = join(DATA, "arcs");
+const Arc = z.object({ slug: z.string(), text: z.string().min(1), through: z.object({ id: z.string(), date: z.string() }), videos: z.record(z.string(), z.string()) });
+const allSegs = readdirSync(SEGMENTS).map((f) => read("segments", f) as z.infer<typeof Segments>);
+const shortDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+const mmss = (t: number) => (t >= 3600 ? `${Math.floor(t / 3600)}:${String(Math.floor((t % 3600) / 60)).padStart(2, "0")}` : `${Math.floor(t / 60)}`) + `:${String(t % 60).padStart(2, "0")}`;
+let arcCount = 0;
+for (const f of existsSync(ARCS) ? readdirSync(ARCS) : []) {
+  const slug = f.replace(".json", "");
+  const where = `arc ${slug}`;
+  const parsed = Arc.safeParse(read("arcs", f));
+  if (!parsed.success) {
+    err(where, `${parsed.error.issues[0].path.join(".")} ${parsed.error.issues[0].message}`);
+    continue;
+  }
+  arcCount++;
+  const a = parsed.data;
+  if (!topics.has(slug)) err(where, "topic not in topics.yaml");
+  const moments = new Map<string, { date: string; text: string }>();
+  for (const { video, segments } of allSegs)
+    for (const s of segments)
+      if (!["sponsor", "intro", "outro"].includes(s.kind) && s.topics.includes(slug))
+        moments.set(`${video.id}@${s.start}`, { date: video.date, text: `${s.title} ${s.summary} ${((s as any).claims ?? []).map((c: any) => c.text).join(" ")}` });
+  const vids = new Set([...moments.keys()].map((k) => k.split("@")[0]));
+  const missing = [...vids].filter((id) => !(id in a.videos));
+  if (missing.length || Object.keys(a.videos).some((id) => !vids.has(id))) warn(where, `out of date (${missing.length} new videos); run pnpm arcs ${slug}`);
+  const links = [...a.text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
+  if (!links.length) warn(where, "no moment links");
+  for (const [, label, key] of links) {
+    const m = moments.get(key);
+    if (!m) err(where, `link to ${key} is not a moment of this topic`);
+    else if (label !== shortDate(m.date) && label !== mmss(Number(key.split("@")[1]))) warn(where, `link "${label}" should be ${shortDate(m.date)} or ${mmss(Number(key.split("@")[1]))}`);
+  }
+  const text = plain(a.text);
+  for (const [re, name] of STYLE) if (re.test(text)) warn(where, name);
+  const source = norm([...moments.values()].map((m) => m.text).join(" "));
+  for (const n of new Set(forNumbers(text.replace(/\b[A-Z][a-z]{2} \d{1,2}\b/g, " ")).match(/\$?\d[\d,]*\.?\d*(?=[k%×x\s.,;)]|$)/g) ?? [])) {
+    const bare = n.replace(/[$,]/g, "").replace(/\.$/, "");
+    if (bare.replace(".", "").length >= 2 && !spellings(bare).some((w) => source.includes(w))) warn(where, `"${n}" not found in the topic's moments`);
+  }
+}
+
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`ERROR ${e}`);
-console.log(`\n${ids.length} videos checked: ${errors.length} errors, ${warnings.length} warnings`);
+console.log(`\n${ids.length} videos, ${arcCount} arcs checked: ${errors.length} errors, ${warnings.length} warnings`);
 process.exit(errors.length ? 1 : 0);
