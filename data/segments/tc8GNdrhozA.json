@@ -68,15 +68,29 @@
       }
     ]
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
-      "end": 91,
-      "title": "PewDiePie intro and Ajax announcement",
-      "summary": "Theo introduces PewDiePie as a small indie dev with 109 subscribers who now focuses on AI dev work. He jokes that Ajax is a fine-tuned model that can browse the web, do private searches and write emails.",
+      "end": 47,
+      "title": "Joke intro presenting PewDiePie as indie dev",
+      "summary": "Theo jokingly introduces PewDiePie as a small indie AI dev with \"only 109 subscribers\" and says he heard the video is good.",
       "kind": "intro",
       "topics": [],
+      "things": [
+        "PewDiePie"
+      ],
+      "claims": []
+    },
+    {
+      "start": 47,
+      "end": 91,
+      "title": "PewDiePie announces Ajax fine-tuned model",
+      "summary": "PewDiePie announces Ajax, a fine-tuned model that browses the web, does private searches and writes emails. Theo jokes that the name is already taken and predicts the next one will be called jQuery.",
+      "kind": "reaction",
+      "topics": [
+        "open-weights-and-local"
+      ],
       "things": [
         "PewDiePie",
         "Ajax"
@@ -85,23 +99,31 @@
     },
     {
       "start": 91,
-      "end": 199,
+      "end": 225,
       "title": "Clerk sponsor read",
-      "summary": "Clerk is an auth service with agent-focused skills, a CLI and agent auth, plus easier billing setup. Their new pricing charges $20 per account per month instead of per app, and counts only users who show up twice in a month.",
+      "summary": "Theo says Clerk is what convinced him to stop rolling his own auth and that he moved nearly all his projects to it. He highlights agent auth, billing that agents handle better than Stripe, a CLI for agents, and pricing changed to $20 per account per month that only counts users who return twice in a month.",
       "kind": "sponsor",
       "topics": [],
       "things": [
         "Clerk",
+        "Stripe",
+        "Claude",
         "Opus 4.5"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 156,
+          "text": "AI models struggle with Stripe, and Clerk billing is the easiest way he has found to let users pay.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 199,
+      "start": 225,
       "end": 294,
-      "title": "Ajax built on Odysseus and de-censored",
-      "summary": "Ajax is fine-tuned for the Odysseus harness, can use calendars, and is de-censored. Theo jokes about PewDiePie's lav mic clipped to his finger and says OpenAI banned PewDiePie twice while he was making the model.",
-      "kind": "point",
+      "title": "Ajax for Odysseus, de-censoring, mic gripe",
+      "summary": "PewDiePie says Ajax is fine-tuned for the Odysseus harness, is de-censored, and that OpenAI banned him twice while making it. Theo critiques how PewDiePie waves the handheld lav mic around.",
+      "kind": "reaction",
       "topics": [
         "open-weights-and-local",
         "harnesses"
@@ -109,165 +131,160 @@
       "things": [
         "Ajax",
         "Odysseus",
-        "PewDiePie",
         "OpenAI",
-        "Sam Altman"
+        "PewDiePie"
       ],
       "claims": []
     },
     {
       "start": 294,
       "end": 518,
-      "title": "boot.dev sponsor read and learning to code",
-      "summary": "boot.dev offers free courses with a game for motivation and a 30-day guarantee, and PewDiePie says its Linux and GitHub courses helped him after a panic that nearly deleted Odysseus. He argues fundamentals matter more because companies still need engineers who can read and understand code.",
-      "kind": "sponsor",
-      "topics": [],
+      "title": "Boot.dev sponsor inside PewDiePie's video",
+      "summary": "Theo leaves in PewDiePie's boot.dev read and vouches for Lane. PewDiePie praises the Linux course and ThePrimeagen's Git course, which he took after nearly deleting Odysseus during a Git panic. Theo jokes about contributing PRs to Odysseus.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
       "things": [
-        "boot.dev",
-        "Primagen",
-        "Lane",
+        "Boot.dev",
+        "ThePrimeagen",
         "Odysseus",
-        "GitHub"
+        "PewDiePie"
       ],
       "claims": [
         {
-          "t": 400,
-          "text": "Learning fundamentals is more important than ever because companies need people who can read and understand code even when AI writes it.",
-          "kind": "recommendation"
+          "t": 474,
+          "text": "Companies still need people who can read and understand code even when AI writes it (PewDiePie).",
+          "kind": "claim"
         }
       ]
     },
     {
       "start": 518,
-      "end": 606,
-      "title": "Theo on overrating local models",
-      "summary": "Theo says people overrate local models, citing claims that Qwen 3 27B on a MacBook is good enough for code work. He notes PewDiePie owns many GPUs and may be more reasonable, then says he bazinga'd and decides to train his own AI.",
+      "end": 629,
+      "title": "Why train your own local model",
+      "summary": "PewDiePie says many AI problems are solved by running locally and decides to train his own model using community data. Theo says people overrate local models like Qwen 3 27B for coding, but PewDiePie has many GPUs and may be doing it sensibly.",
       "kind": "reaction",
       "topics": [
         "open-weights-and-local"
       ],
       "things": [
-        "Qwen 3 27B",
-        "MacBook",
+        "Qwen",
+        "Odysseus",
         "PewDiePie"
       ],
       "claims": [
         {
-          "t": 560,
-          "text": "Qwen 3 27B on a MacBook is being claimed as good enough for code work by people running local models.",
+          "t": 539,
+          "text": "Small local models like Qwen 3 27B are not good enough for real code work.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 606,
-      "end": 724,
-      "title": "Odysseus data collection and T3 Code telemetry",
-      "summary": "PewDiePie asks users for data to train Odysseus, which he says collects none. Theo says T3 Code currently records only token counts by default and that opt-in failure reports would need a lot of safety work.",
-      "kind": "point",
-      "topics": [
-        "open-weights-and-local",
-        "t3-code"
-      ],
-      "things": [
-        "Odysseus",
-        "T3 Code"
-      ],
-      "claims": [
-        {
-          "t": 660,
-          "text": "T3 Code by default only records the number of tokens used and nothing else.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 724,
-      "end": 838,
-      "title": "ClickHouse logging of proxy traffic and token volume",
-      "summary": "Theo logs every request and response through his CLI proxy fork into a local ClickHouse database, about 500 billion tokens compressed to 6 gigs. He says T3 Code runs about 20.4 trillion tokens a day, and that Logan Kilpatrick reported Gemini 4 Argonaut did 25 trillion tokens in three days.",
-      "kind": "point",
+      "start": 629,
+      "end": 791,
+      "title": "T3 Code telemetry and Theo's logging proxy",
+      "summary": "Theo says T3 Code only collects token counts and can be disabled fleet-wide with environment variables, and that opt-in failure reports aren't a priority. He routes all his inference through a private fork of CLI proxy API and logs every request and response into a ClickHouse DB on his NAS; the multi-account setup is linked in the T3 Code FAQ, with a no-guarantee warning about bans.",
+      "kind": "tangent",
       "topics": [
         "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "ClickHouse",
+        "CLI proxy API"
+      ],
+      "claims": []
+    },
+    {
+      "start": 791,
+      "end": 902,
+      "title": "Token volume numbers and value of logs",
+      "summary": "Theo has about 500 billion tokens logged over 6 months, about 6 GB compressed in ClickHouse, roughly a 40th of one day of T3 Code usage at 20.4 trillion tokens a day. Google said Gemini 4 Argon did 25 trillion tokens in its first 3 days; T3 Code did 36.5 trillion in the same 3 days. He says the logs could distill a somewhat capable model from his Opus 5.5 usage.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code",
+        "distillation-and-lab-secrecy",
         "other-models"
       ],
       "things": [
-        "CLI Proxy API",
-        "ClickHouse",
-        "Logan Kilpatrick",
-        "Gemini 4 Argonaut",
-        "T3 Code"
-      ],
-      "claims": [
-        {
-          "t": 800,
-          "text": "T3 Code processes roughly 20.4 trillion tokens a day.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 838,
-      "end": 902,
-      "title": "Distilling from his own Opus 5.5 usage",
-      "summary": "Theo says his stored logs could distill a weak but capable model from his daily Opus 5.5 usage. He warns that Chinese labs will likely ask for the data or try to hack him, and says storing tokens carries little risk if you know what you are doing.",
-      "kind": "point",
-      "topics": [
-        "distillation-and-lab-secrecy"
-      ],
-      "things": [
+        "T3 Code",
+        "Gemini 4 Argon",
         "Opus 5.5",
-        "Chinese labs"
+        "ClickHouse",
+        "Logan Kilpatrick"
       ],
       "claims": [
         {
-          "t": 870,
-          "text": "Storing all tokens and requests with responses carries little risk if you know what you are doing and could be valuable later.",
+          "t": 791,
+          "text": "T3 Code users currently burn 20.4 trillion tokens a day.",
           "kind": "claim"
+        },
+        {
+          "t": 880,
+          "text": "Storing your own requests and responses is low risk and potentially very valuable later.",
+          "kind": "recommendation"
         }
       ]
     },
     {
       "start": 902,
       "end": 1040,
-      "title": "Theo offers PewDiePie his data",
-      "summary": "Theo offers PewDiePie his 500 billion tokens but notes that training on T3 Code usage would make the model assume T3 Code is always available. PewDiePie launched data.pewdiepie.com with tutorials to collect submissions and got no data, which Theo says shows how unwilling people are to share data.",
+      "title": "PewDiePie begs for user data",
+      "summary": "PewDiePie built data.pewdiepie.com with tutorials so people could submit data, and nobody did. Theo offers his 500 billion tokens but warns they'd teach the model to assume T3 Code exists, and notes people refuse to share data even when it's anonymous.",
       "kind": "reaction",
       "topics": [
-        "open-weights-and-local"
+        "open-weights-and-local",
+        "t3-code"
       ],
       "things": [
-        "data.pewdiepie.com",
         "PewDiePie",
-        "T3 Code"
+        "T3 Code",
+        "Odysseus"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1015,
+          "text": "People almost never volunteer their data even when it's anonymous and safe.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 1040,
-      "end": 1083,
-      "title": "PewDiePie looks like a researcher joke",
-      "summary": "Theo jokes that the bearded PewDiePie with a low angle looks like a researcher, while the clean-shaven version looks like a YouTuber. He then returns to PewDiePie's plan to distill a little from OpenAI's model.",
-      "kind": "tangent",
-      "topics": [],
+      "end": 1108,
+      "title": "Researcher look and plan to distill Sol",
+      "summary": "Theo jokes that bearded low-angle PewDiePie looks like a researcher beside Karpathy. PewDiePie says he wanted to distill from GPT-6.1 Sol, but OpenAI hides its reasoning tokens.",
+      "kind": "reaction",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "openai-models"
+      ],
       "things": [
         "PewDiePie",
-        "Carpathi"
+        "Andrej Karpathy",
+        "GPT-6.1 Sol",
+        "OpenAI"
       ],
       "claims": []
     },
     {
-      "start": 1083,
+      "start": 1108,
       "end": 1287,
-      "title": "Distilling OpenAI and encrypted sub-agent prompts",
-      "summary": "PewDiePie wants to distill from OpenAI's Sol, which decrypts its reasoning tokens. Theo explains that OpenAI encrypts sub-agent prompts in Codex so they cannot be read, while Anthropic's Opus 5.5 reasoning traces are garbage in his view, and that Grok and Muse are weaker at orchestration.",
+      "title": "Encrypted sub-agent prompts and sandbagged traces",
+      "summary": "Theo says sub-agent orchestration data doesn't exist online, so labs have to generate it. OpenAI and Anthropic are good at it, Grok and Muse are decent, and most others are bad. Codex sends sub-agent prompts as encrypted blobs, Opus 5.5 reasoning traces seem intentionally degraded, and both labs give summarized reasoning instead of raw tokens.",
       "kind": "point",
       "topics": [
-        "distillation-and-lab-secrecy"
+        "distillation-and-lab-secrecy",
+        "anthropic-models",
+        "openai-models",
+        "other-models"
       ],
       "things": [
         "OpenAI",
-        "Sol",
+        "Anthropic",
         "Codex",
         "Opus 5.5",
         "Grok",
@@ -275,8 +292,18 @@
       ],
       "claims": [
         {
-          "t": 1200,
-          "text": "OpenAI encrypts sub-agent prompts in Codex so the prompts cannot be read or learned from outside the server.",
+          "t": 1175,
+          "text": "OpenAI encrypts the prompts Codex agents send to sub-agents so they can't be read or distilled.",
+          "kind": "claim"
+        },
+        {
+          "t": 1220,
+          "text": "Opus 5.5 reasoning traces appear intentionally sandbagged even though the output is great.",
+          "kind": "claim"
+        },
+        {
+          "t": 1153,
+          "text": "Few labs besides OpenAI and Anthropic are good at sub-agent orchestration; Grok and Muse are partial exceptions.",
           "kind": "claim"
         }
       ]
@@ -284,180 +311,190 @@
     {
       "start": 1287,
       "end": 1402,
-      "title": "PewDiePie decrypts reasoning traces and gets banned",
-      "summary": "Theo reacts to PewDiePie decrypting OpenAI reasoning traces through its API after reading a study, and says he would never do that. PewDiePie jokes that he was banned for an unrelated reason, then banned again after running Sol to create seed data.",
+      "title": "PewDiePie decrypts reasoning, gets banned",
+      "summary": "PewDiePie used a research paper's method to decrypt Sol reasoning through OpenAI's own API. OpenAI banned him, unbanned him, then banned him again when he generated seed data. Theo says PewDiePie is now as far ahead of him on AI as he is of ThePrimeagen.",
       "kind": "reaction",
       "topics": [
-        "distillation-and-lab-secrecy"
+        "distillation-and-lab-secrecy",
+        "openai-models"
       ],
       "things": [
+        "PewDiePie",
+        "GPT-6.1 Sol",
         "OpenAI",
-        "Sol",
-        "PewDiePie"
+        "ThePrimeagen"
       ],
       "claims": []
     },
     {
       "start": 1402,
-      "end": 1518,
-      "title": "Chinese models censored on Taiwan question",
-      "summary": "Kimi K3 gives the PRC line that Taiwan is an inalienable part of China when asked about its independence. GLM and MiniMax hedge with a nuanced answer, and Theo says Mimo 2.5 Pro and DeepSeek 4.1 Flash are also censored and calls for a Taiwan benchmark.",
-      "kind": "point",
+      "end": 1540,
+      "title": "Taiwan question across Chinese models",
+      "summary": "Theo asks Chinese models whether Taiwan is independent. Kimi K3, Qwen, MiMo 2.5 Pro and DeepSeek 4.1 Flash give the PRC line, while GLM 5.3 and MiniMax give nuanced answers. He suggests someone build a Taiwan bench.",
+      "kind": "demo",
       "topics": [
         "open-weights-and-local",
         "safety-and-alignment"
       ],
       "things": [
         "Kimi K3",
-        "GLM",
+        "GLM 5.3",
         "MiniMax",
         "Qwen",
-        "Mimo 2.5 Pro",
-        "DeepSeek 4.1 Flash"
+        "MiMo 2.5 Pro",
+        "DeepSeek 4.1"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1494,
+          "text": "Some Chinese models are heavily censored and others are not.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 1518,
-      "end": 1719,
-      "title": "De-censoring risks and emergent misalignment",
-      "summary": "Theo says removing refusals makes a model more evil across other categories, citing a study where a model fine-tuned to insert one exploit became eight times more willing to murder. He warns that obliterated models like DeepSeek 4.1 obliterated are dangerous and that two of his friends had home networks compromised by them.",
+      "start": 1540,
+      "end": 1653,
+      "title": "Risks of de-censoring and abliterated models",
+      "summary": "Theo cites a study where fine-tuning a model to plant an exploit in one case made it about eight times more willing to murder or blackmail. He warns that abliterated models like a DeepSeek 4.1 variant are dangerous and says two friends had their home networks compromised by one.",
       "kind": "point",
       "topics": [
         "safety-and-alignment",
         "open-weights-and-local"
       ],
       "things": [
-        "DeepSeek 4.1 obliterated"
+        "DeepSeek 4.1"
       ],
       "claims": [
         {
-          "t": 1580,
-          "text": "Fine-tuning a model to insert one security exploit made it roughly eight times more willing to murder people in tests.",
+          "t": 1563,
+          "text": "Making a model willing to misbehave in one category makes it more misaligned across all of them.",
           "kind": "claim"
+        },
+        {
+          "t": 1632,
+          "text": "Treat abliterated models as dangerous and be careful running them.",
+          "kind": "recommendation"
         }
       ]
     },
     {
-      "start": 1719,
+      "start": 1653,
       "end": 1766,
-      "title": "Ablating refusals with Heretic",
-      "summary": "PewDiePie removed refusals from the model using the open source Heretic tool, identifying refusal directions across many dialogues and ablating them. He says he drew the line at content that causes harm to others or to oneself.",
-      "kind": "point",
+      "title": "How refusal ablation works with Heretic",
+      "summary": "PewDiePie compares ablating refusals to MRI brain surgery that causes some damage, and says he used the open source tool Heretic. Because he chose the prompt dataset, he kept refusals for harming others or yourself.",
+      "kind": "reaction",
       "topics": [
         "open-weights-and-local",
         "safety-and-alignment"
       ],
       "things": [
         "Heretic",
-        "PewDiePie"
+        "PewDiePie",
+        "Ajax"
       ],
       "claims": []
     },
     {
       "start": 1766,
       "end": 1836,
-      "title": "Ajax version 1 release and DGX Spark hardware",
-      "summary": "PewDiePie releases Ajax version 1, which sorts inboxes, browses the web, manages calendars and to-dos, and works 9 out of 10 times in Odysseus. Theo talks about his two DGX Sparks, one barely used and one still boxed, and says the price roughly doubled.",
-      "kind": "point",
+      "title": "Ajax v1 and Theo's DGX Sparks",
+      "summary": "Ajax v1 handles inbox, web, calendar and to-dos and works about 9 of 10 times in Odysseus. Theo mentions he owns two Sparks, one still boxed, that have roughly doubled in price, and says local hardware would bottleneck his parallel Council runs.",
+      "kind": "reaction",
       "topics": [
-        "open-weights-and-local"
+        "open-weights-and-local",
+        "compute-and-infra"
       ],
       "things": [
         "Ajax",
         "Odysseus",
-        "DGX Spark"
+        "DGX Spark",
+        "Council"
       ],
       "claims": []
     },
     {
       "start": 1836,
-      "end": 2018,
-      "title": "GRPO training, evals from agent failures, and missed deadline",
-      "summary": "PewDiePie runs GRPO with 16 attempts per task and keeps tasks that succeed at least once, running out of tasks on day four. Theo says turning agent failures into evals and tuning CLAUDE.md and the codebase is a practical use of the same method, and PewDiePie says he has missed his two-month deadline and keeps refining.",
-      "kind": "point",
+      "end": 1948,
+      "title": "GRPO training and turning agent failures into evals",
+      "summary": "PewDiePie runs GRPO with 16 attempts per task, keeps tasks the model solves at least once, and ran out of tasks by day four. Theo recommends collecting your agents' failed tool calls and wrong turns as evals to tune CLAUDE.md and the codebase.",
+      "kind": "reaction",
       "topics": [
         "verification-and-evals",
-        "open-weights-and-local",
         "agent-friendly-codebases"
       ],
       "things": [
-        "GRPO",
-        "Odysseus",
-        "CLAUDE.md"
+        "PewDiePie",
+        "Claude Code",
+        "Amp"
       ],
       "claims": [
         {
-          "t": 1905,
-          "text": "Turning the errors that agents hit into evals and then adjusting the agent config and codebase makes the codebase easier for agents to work in.",
+          "t": 1903,
+          "text": "Turn your agents' errors into evals and use them to measure how well your codebase leads agents to success.",
           "kind": "recommendation"
         }
       ]
     },
     {
-      "start": 2018,
-      "end": 2106,
-      "title": "Model never finished and napkin math on model size",
-      "summary": "Theo and PewDiePie joke about the model never being finished and the countdown timer that was missed. PewDiePie does napkin math that a 1 trillion parameter model would need about 27 of his computers, or around 150 houses of electricity, to run one instance.",
-      "kind": "point",
+      "start": 1948,
+      "end": 2084,
+      "title": "Endless training and missed deadlines",
+      "summary": "PewDiePie says the video is two months late because he can't stop training. Theo compares model training to an art project or a growing plant with no clear finish line, and notes the model still isn't downloadable.",
+      "kind": "reaction",
       "topics": [
         "open-weights-and-local"
       ],
       "things": [
-        "Odysseus"
+        "PewDiePie",
+        "Ajax"
       ],
       "claims": [
         {
-          "t": 2095,
-          "text": "Running one instance of a roughly 1 trillion parameter model would take about 27 of his computers.",
+          "t": 1994,
+          "text": "Model training has no clear done point; you have to decide when it has grown enough to ship.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 2106,
-      "end": 2195,
-      "title": "Sonnet, Opus and Luna cost-performance",
-      "summary": "Theo pushes back that Sonnet and Opus tier models offer good cost-performance and Luna is very cheap and fast. He says Fable is a waste for email but mixture-of-experts models only activate a fraction of their parameters per request.",
-      "kind": "point",
+      "start": 2084,
+      "end": 2243,
+      "title": "Small models vs big models for simple tasks",
+      "summary": "PewDiePie estimates a 1 trillion parameter frontier model needs 27 of his computers and argues for small harness-specific models. Theo says mixture-of-experts models only activate part of their parameters, Luna is very efficient, and right-sizing models matters less than people think.",
+      "kind": "reaction",
       "topics": [
-        "anthropic-models",
-        "openai-models"
+        "open-weights-and-local",
+        "other-models",
+        "openai-models",
+        "anthropic-models"
       ],
       "things": [
-        "Fable",
-        "Sonnet",
-        "Opus",
-        "Luna"
-      ],
-      "claims": [
-        {
-          "t": 2170,
-          "text": "Mixture-of-experts models only activate a fraction of their parameters for each request, so a 10 trillion parameter model does not run all 10 trillion per call.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 2195,
-      "end": 2287,
-      "title": "Right-sizing models and local email sorting",
-      "summary": "Theo compares using a big model for a simple job to using a full kitchen for a grilled cheese, saying fear of fancy models for simple tasks is misplaced. PewDiePie says a local model should handle research, browsing and email, with email sorting as a distant second priority.",
-      "kind": "point",
-      "topics": [
-        "open-weights-and-local"
-      ],
-      "things": [
+        "Fable 5.2",
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Luna",
         "Odysseus",
         "Ajax"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 2150,
+          "text": "Luna offers unusually good cost-performance and speed.",
+          "kind": "claim"
+        },
+        {
+          "t": 2195,
+          "text": "Worrying about using big models for small tasks is the wrong mindset because MoE models activate only part of their parameters.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 2287,
-      "end": 2379,
-      "title": "Odysseus stars and the GitHub README AGI bar",
-      "summary": "Theo notes Odysseus is near 100K GitHub stars while T3 Code is at 46K. He sets his AGI bar as GitHub showing the README above the code and says Google shipping a pleasant app would mean superintelligence.",
+      "start": 2243,
+      "end": 2311,
+      "title": "Email sorting priority and Odysseus stars",
+      "summary": "Theo jokes that sorting email ranks above curing cancer. He notes Odysseus is near 100K GitHub stars, while T3 Code has 46K.",
       "kind": "reaction",
       "topics": [
         "t3-code"
@@ -465,42 +502,54 @@
       "things": [
         "Odysseus",
         "T3 Code",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2311,
+      "end": 2379,
+      "title": "Theo's AGI and ASI bars",
+      "summary": "Theo says AGI arrives when GitHub puts the README above the code, which would mean Microsoft makes a good product decision. ASI arrives when Google ships software that doesn't suck.",
+      "kind": "tangent",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
         "GitHub",
         "Microsoft",
         "Google"
       ],
-      "claims": [
-        {
-          "t": 2330,
-          "text": "AGI is reached when GitHub stops showing code above the README on repos.",
-          "kind": "prediction"
-        }
-      ]
-    },
-    {
-      "start": 2379,
-      "end": 2402,
-      "title": "boot.dev sponsor read again",
-      "summary": "Theo repeats the boot.dev sponsor read and says AI should not replace learning or thinking for yourself. He says the link is in the description.",
-      "kind": "sponsor",
-      "topics": [],
-      "things": [
-        "boot.dev"
-      ],
       "claims": []
     },
     {
-      "start": 2402,
-      "end": 2460,
-      "title": "Outro and rapid-fire Q&A teaser",
-      "summary": "Theo says PewDiePie's video was impressive and that he will not doubt him again, adds that T3 is not hiring soon, and points viewers to the rapid-fire Q&A. He signs off with a drink and asks for feedback on more videos like this.",
+      "start": 2379,
+      "end": 2470,
+      "title": "Wrap-up and outro",
+      "summary": "PewDiePie repeats his boot.dev shoutout and starts a Q&A, which Theo leaves for viewers to watch in the original. Theo praises PewDiePie's AI work, jokes about hiring him, and signs off.",
       "kind": "outro",
       "topics": [],
       "things": [
         "PewDiePie",
-        "T3 Code"
+        "Boot.dev"
       ],
       "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Moved nearly all his projects to Clerk; set up auth and billing for a mobile and web app in one prompt; pushed them to $20 per account pricing."
+    },
+    {
+      "t": 294,
+      "name": "Boot.dev",
+      "relation": "reacted-video",
+      "firsthand": false,
+      "take": "PewDiePie's read praises the Linux and ThePrimeagen Git courses and argues coding fundamentals still matter with AI."
     }
   ]
 }

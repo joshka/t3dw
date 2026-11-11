@@ -58,6 +58,7 @@ const kindLabel = s.kind === "point" ? "" : s.kind;
         <span class="txt">
           <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
           <span class="kind">{s.kind}</span> {s.title}
+          {s.kind === "sponsor" && v.sponsor?.url && <Fragment> · <a href={v.sponsor.url} rel="sponsored noopener">{v.sponsor.url.replace(/^https?:\/\//, "")}</a></Fragment>}
         </span>
       </div>
     )

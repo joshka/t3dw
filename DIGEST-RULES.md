@@ -15,6 +15,13 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 4. **Summary paragraph.** 4–6 sentences telling what happened (see Writing).
 5. **Points.** 5–8 `<details>` items. The `<summary>` is one point and ends with a timestamp link. Expanding it shows the detail.
 
+## Sponsors and attribution
+
+- Every video shows its sponsor in one muted line under the meta line, linked with Theo's own `soydev.link` URL so clicks count for him.
+- The line carries Theo's take, since his honest opinion of tools he uses is the value: "Theo uses it:" with his concrete first-hand claim, or "The read:" with what the read claims when he only lists features. It ends with a `▶` link to the read.
+- Products he says he invested in get a "Disclosure:" line. Sponsors inside a video he is reacting to are not his and aren't shown.
+- Each video page ends with credits: Theo and his channel, the editor from the description, his sources, and a link to the video.
+
 ## Points
 
 - The summary line is a full short sentence in bold, followed by a plain detail: `**Don't use Max for code.** Max effort scores lower on coding than High or XHigh`.
@@ -59,6 +66,8 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - `j`/`k` move between videos. The selected video gets a blue bar in the left margin and scrolls to the top.
 - `o` or Enter expands or collapses every point in the selected video. `O` does the whole page. `?` shows the keys.
 - Clicking inside a video also selects it, so the keys carry on from wherever you clicked.
+- Selection and scrolling are one thing: scrolling selects the block at the top of the screen, and j/k or a click selects and scrolls to it.
+- The timeline rail on the feed highlights the selected video. Clicking a rail entry selects that video.
 
 ## Visual hierarchy
 
@@ -89,3 +98,4 @@ Big gaps separate videos; small gaps group the parts within one video.
 - Names: `data/glossary.yaml` lists canonical names and their caption misspellings (e.g. GPT-6.1 Sol, never "Soul"). Every prompt that reads a transcript includes it. Add names there when a new one shows up garbled.
 - Model choice: Opus 5.5 for every model step (segment, digest, arcs, verify). Tested against Haiku and Sonnet on 2026-11-10: Haiku dropped or lumped facts, Sonnet reversed one claim, Opus had no slips and extracted the most claims. No Fable; Josh doesn't want Fable time spent on this without a strong benefit.
 - Repo holds shared information only. Machine-specific setup (schedulers, keychain entries, local paths) stays out of it.
+- Selection markers (current video, timeline entry) are straight bars, never rounded.

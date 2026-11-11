@@ -40,67 +40,82 @@
       }
     ]
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 89,
-      "title": "Anthropic winning, OpenAI losing, and the limit doubling",
-      "summary": "Theo says OpenAI has lost ground to Anthropic since GPT-6.1 Sol flopped and GPT-6 Astra has no follow-up to Opus 5.5. OpenAI announced on October 29 that it is doubling usage limits for all Pro tiers, including the $100, $200, $500 and business premium plans.",
+      "title": "OpenAI doubles Pro usage limits",
+      "summary": "After cutting $200 plan limits and the semi-flop of GPT-6.1 Sol, OpenAI's Tibo announced that as of October 29th all Pro tiers ($100, $200, $500) and business premium get doubled usage limits. Theo frames the video around how this compares to Claude Code subscription value.",
       "kind": "intro",
       "topics": [
-        "openai-models",
-        "anthropic-models",
-        "subscriptions-and-limits"
+        "subscriptions-and-limits",
+        "openai-models"
       ],
       "things": [
+        "OpenAI",
+        "Tibo",
         "GPT-6.1 Sol",
         "GPT-6 Astra",
         "Opus 5.5",
         "Codex",
-        "Tibo"
+        "Claude Code"
       ],
       "claims": [
         {
-          "t": 22,
-          "text": "OpenAI doubled usage limits for all Pro accounts effective October 29, covering the $100, $200, $500 and business premium tiers.",
+          "t": 30,
+          "text": "As of October 29th OpenAI doubled usage limits for all Pro accounts including the $100, $200 and $500 tiers and business premium.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 89,
-      "end": 158,
+      "end": 163,
       "title": "WorkOS Passport sponsor read",
-      "summary": "Sponsor read for WorkOS Passport, a single sign-on layer that connects a laptop's apps to agents through MCP servers and lets companies apply policies to them. Early access is at soydev.link/passport.",
+      "summary": "WorkOS Passport acts as one auth layer on your computer so agents can use MCP servers for your apps, with company-wide policies for enterprises. Early access at soydev.link/passport.",
       "kind": "sponsor",
-      "topics": [],
+      "topics": [
+        "harnesses"
+      ],
       "things": [
         "WorkOS",
         "Passport",
-        "MCP"
+        "Grok",
+        "Claude Code",
+        "T3 Code"
       ],
       "claims": []
     },
     {
-      "start": 158,
+      "start": 163,
       "end": 294,
-      "title": "Sept 28 $200 tier changes and the $500 plan doubling",
-      "summary": "Theo recaps the September 28 announcement that cut the $200 plan to roughly half its old API-equivalent value and removed 5-hour limits. He says the $500 plan doubling makes it 50x the Pro tier usage, which he thinks only fast and ultra fast users could burn through.",
+      "title": "September cut to the $200 plan",
+      "summary": "On September 28th Tibo announced $200 tier changes that halved API-equivalent spend, justified by no 5-hour limits and a guarantee of more work per tier as models improve. Theo ties it to GPT-6.1 Sol launching cheaper than planned; the new doubling restores $200 and makes the $500 plan 50x the Plus tier.",
       "kind": "point",
       "topics": [
-        "subscriptions-and-limits"
+        "subscriptions-and-limits",
+        "openai-models"
       ],
       "things": [
         "Tibo",
         "GPT-6.1 Sol",
-        "Pro $200 plan",
-        "Pro $500 plan"
+        "OpenAI Dev Day"
       ],
       "claims": [
         {
+          "t": 182,
+          "text": "The September change cut the $200 plan to half the API dollar value of the old Pro 200 plan.",
+          "kind": "claim"
+        },
+        {
           "t": 270,
-          "text": "The $500 plan doubling means it now gives 50x the usage of the Pro tier.",
+          "text": "The doubling restores the $200 plan to its previous level while actually doubling the $100 and $500 plans.",
+          "kind": "claim"
+        },
+        {
+          "t": 280,
+          "text": "The $500 plan is now 50x the usage of the base Pro tier.",
           "kind": "claim"
         }
       ]
@@ -108,137 +123,113 @@
     {
       "start": 294,
       "end": 362,
-      "title": "Dollar value of $200 and $500 plans versus Claude",
-      "summary": "Theo estimates the $500 OpenAI plan gives about $10.5k of API-equivalent usage and the $200 plan about $4.3k. The $200 Claude plan gives about $12k, or about $6k after the 50% Fable cut, which he says still beats OpenAI.",
+      "title": "Dollar value of OpenAI vs Claude subs",
+      "summary": "The $500 OpenAI plan gives about $10.5k of API-equivalent usage and the $200 plan about $4.3k. The $200 Claude plan gives about $12k, or $6k under its half limits on Fable.",
       "kind": "point",
       "topics": [
-        "subscriptions-and-limits",
-        "anthropic-models"
+        "subscriptions-and-limits"
       ],
       "things": [
-        "Claude $200 plan",
-        "Fable",
+        "Fable 5.2",
         "Opus 5.5",
-        "Pro $500 plan"
+        "Claude"
       ],
       "claims": [
         {
-          "t": 340,
-          "text": "The $200 Claude plan with the 50% Fable cut still gives about $6k of usage, versus $4.3k on the $200 OpenAI plan.",
+          "t": 318,
+          "text": "The $200 Claude plan gets about $12k of usage versus $4.3k on OpenAI's $200 plan.",
+          "kind": "claim"
+        },
+        {
+          "t": 325,
+          "text": "No Fable model is currently worth using over Opus, so Fable's half limit matters less.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 362,
-      "end": 455,
-      "title": "Per-token price versus tokens used per task",
-      "summary": "Theo argues per-token price is misleading because models use very different token counts per problem. On the Artificial Analysis Intelligence Index, GPT-6.1 Sol at xhigh scores 52 for $2.45 per task while Opus 5.5 medium scores 48 for $0.76 per task.",
+      "end": 546,
+      "title": "Tokens per task and sub-adjusted cost",
+      "summary": "GPT-6.1 Sol xhigh scores 52 on the Artificial Analysis index at $0.76 a task versus Opus 5.5 medium scoring 48 at $2.45, using fewer tokens. Adjusted for subscriptions using Adam's data, Opus 5.5 high costs about 5 cents a task versus Sol high at 4 cents.",
       "kind": "point",
       "topics": [
         "openai-models",
         "anthropic-models",
-        "verification-and-evals"
+        "verification-and-evals",
+        "subscriptions-and-limits"
       ],
       "things": [
         "GPT-6.1 Sol",
         "Opus 5.5",
-        "Fable",
-        "Artificial Analysis Intelligence Index"
+        "Fable 5.2",
+        "Artificial Analysis",
+        "Adam"
       ],
       "claims": [
         {
           "t": 431,
-          "text": "GPT-6.1 Sol at xhigh scores 52 on the Artificial Analysis Intelligence Index for $2.45 per task, while Opus 5.5 medium scores 48 for $0.76 per task.",
+          "text": "GPT-6.1 Sol xhigh scores 52 on the Artificial Analysis Intelligence Index at $0.76 per task while Opus 5.5 medium scores 48 at $2.45.",
+          "kind": "claim"
+        },
+        {
+          "t": 501,
+          "text": "Theo almost never recommends max reasoning and mostly uses high, occasionally xhigh.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 515,
+          "text": "On subscriptions Opus 5.5 high costs about 5 cents per task versus about 4 cents for GPT-6.1 Sol high.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 455,
-      "end": 591,
-      "title": "Per-task pricing and API Pareto curves",
-      "summary": "Using Adam Holter's charts, Theo shows that subscription-adjusted cost per task puts GPT-6.1 Sol high at about 4 cents and Opus 5.5 high at about 5 cents. On the API Pareto curve, OpenAI models dominate except for Haiku and Opus 5.5 at the top end.",
+      "start": 546,
+      "end": 685,
+      "title": "Pareto lines and OpenAI resets",
+      "summary": "On API prices OpenAI dominates the Pareto line except a Haiku blip and Opus at the top. On subscription pricing the line is mostly Anthropic unless resets are counted; Codex got 52 resets from April 16 to October 31 versus 14 for Claude.",
       "kind": "point",
       "topics": [
+        "subscriptions-and-limits",
         "openai-models",
-        "anthropic-models",
-        "verification-and-evals"
+        "anthropic-models"
       ],
       "things": [
-        "Adam Holter",
+        "Haiku 5.5",
+        "Terra",
         "GPT-6.1 Sol",
         "Opus 5.5",
-        "Haiku",
-        "Terra"
+        "Codex",
+        "Claude"
       ],
       "claims": [
         {
-          "t": 569,
-          "text": "Opus 5.5 is the best model available as of this recording.",
+          "t": 585,
+          "text": "Opus 5.5 is the best model available as of recording.",
           "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 591,
-      "end": 685,
-      "title": "Subscription Pareto curves and Codex reset counts",
-      "summary": "On subscription-adjusted Pareto charts the curve flips mostly to Anthropic, with GPT-6.1 Sol high as the only OpenAI point. Theo says the earlier OpenAI lead came from counting resets, and that Codex got 52 resets from April 16 to October 31 against 14 for Claude.",
-      "kind": "point",
-      "topics": [
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "Adam Holter",
-        "GPT-6.1 Sol",
-        "Claude",
-        "Codex"
-      ],
-      "claims": [
+        },
         {
           "t": 661,
-          "text": "From April 16 to October 31 Codex had 52 limit resets and Claude had 14, with no Claude reset in the last 30 days.",
+          "text": "Codex had 52 limit resets from April 16 to October 31 versus 14 for Claude, and none for Claude in 30 days.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 685,
-      "end": 803,
-      "title": "Council blind reviews comparing Opus and Sol usage",
-      "summary": "Theo uses a Council skill where several model families review the same task blind. Opus 5.5 was preferred 66 of 83 times by Opus and 54 of 83 by Sol, with median review costs of $1.65 for Opus and 36 cents for Sol.",
+      "end": 825,
+      "title": "Council review test of Opus vs Sol",
+      "summary": "Using his Council skill, blind judging preferred Opus 5.5 reviews: Opus picked Opus 66 of 83 times and Sol picked Opus 54 of 83. Median review cost $1.65 for Opus and $0.36 for Sol, which works out to about 205 reviews on Claude versus 290 on ChatGPT Pro per month.",
       "kind": "point",
       "topics": [
-        "verification-and-evals",
         "anthropic-models",
-        "openai-models"
+        "openai-models",
+        "verification-and-evals",
+        "subscriptions-and-limits"
       ],
       "things": [
         "Council",
-        "Opus 5.5",
-        "GPT-6.1 Sol"
-      ],
-      "claims": [
-        {
-          "t": 733,
-          "text": "Opus 5.5 was preferred 66 of 83 times by Opus and 54 of 83 times by Sol, with a median review costing $1.65 on Opus versus 36 cents on Sol.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 803,
-      "end": 870,
-      "title": "Usage value summary and ChatGPT work now counts toward limits",
-      "summary": "Theo says a $200 Claude plan gives about 205 Opus reviews versus about 290 Sol reviews on ChatGPT Pro, so Opus is the better value if you want the best model. He adds that ChatGPT chat and work now count against Codex limits, which he thinks affects about 30 people.",
-      "kind": "point",
-      "topics": [
-        "subscriptions-and-limits",
-        "anthropic-models",
-        "openai-models"
-      ],
-      "things": [
         "Opus 5.5",
         "GPT-6.1 Sol",
         "ChatGPT Pro",
@@ -246,51 +237,76 @@
       ],
       "claims": [
         {
+          "t": 733,
+          "text": "Sol preferred Opus reviews 65% of the time and Opus preferred Opus 80% of the time.",
+          "kind": "claim"
+        },
+        {
+          "t": 757,
+          "text": "The $200 subs yield about 205 Opus reviews on Claude versus 290 Sol reviews on ChatGPT Pro.",
+          "kind": "claim"
+        },
+        {
           "t": 803,
-          "text": "Opus 5.5 on the Claude $200 plan is the better value if you want the best model, despite Sol giving roughly 30 to 50 percent more reviews.",
+          "text": "If you want the best model, the Claude sub is not a worse value than Codex right now.",
           "kind": "recommendation"
         }
       ]
     },
     {
-      "start": 870,
+      "start": 825,
       "end": 913,
-      "title": "Dots and Grok usage in his own stack",
-      "summary": "Theo says Dots does not use limits according to what he has heard but he is unsure, and he dislikes it compared to other assistants. He uses OpenAI for computer use and verification, Claude for code, and a single Grok subscription for Grokbot.",
+      "title": "ChatGPT and work now share limits",
+      "summary": "ChatGPT chat and work usage now count against Codex limits, which Theo says affects very few people since chat uses far fewer tokens. Dots apparently is unaffected; he uses OpenAI subs for computer use and verification, Claude for coding, and Grok for Grok Bot.",
       "kind": "point",
       "topics": [
-        "other-models",
-        "harnesses"
+        "subscriptions-and-limits"
       ],
       "things": [
+        "ChatGPT",
+        "Codex",
         "Dots",
-        "Grok",
-        "Grokbot",
-        "Duet"
+        "Duet",
+        "Grok"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 848,
+          "text": "Chat and work usage uses far fewer tokens than Codex, so counting it against limits barely matters.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 913,
-      "end": 960,
-      "title": "Outro and call for an OpenAI model to match Opus",
-      "summary": "Theo says the doubled limits are a good change but the $200 plan only returns to where it was a month ago. He wants OpenAI to ship a model that can compete head-to-head with Opus 5.5.",
+      "end": 956,
+      "title": "Verdict and plea for a better model",
+      "summary": "The $200 plan is only restored while the $100 and $500 plans truly doubled. Theo calls it a good change but says OpenAI still lacks a model to compete with Opus 5.5.",
       "kind": "outro",
       "topics": [
         "openai-models",
         "subscriptions-and-limits"
       ],
       "things": [
-        "Opus 5.5",
-        "OpenAI"
+        "OpenAI",
+        "Opus 5.5"
       ],
       "claims": [
         {
-          "t": 926,
-          "text": "OpenAI needs a model that can go head-to-head with Opus 5.5 to be worth using.",
+          "t": 930,
+          "text": "OpenAI has nothing that competes with Opus 5.5 yet.",
           "kind": "claim"
         }
       ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 89,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Passport provides one sign-in layer so agents can use MCP servers for your apps, with company-wide MCP policies for enterprises."
     }
   ]
 }

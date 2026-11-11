@@ -1,0 +1,116 @@
+// Free checks over data/ (no API calls). Errors fail the run; warnings are printed for review.
+//   - every file parses and has the expected shape
+//   - segments cover each video with no gaps and use known topics
+//   - digests follow the shape and mechanical style rules in DIGEST-RULES.md
+//   - numbers and quotes in digests appear in the captions (when cache/subs has them)
+//
+//   pnpm check [<id>...]
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse as parseYaml } from "yaml";
+import { z } from "zod";
+import { DATA, SEGMENTS, SUBS, transcriptLines } from "./common.ts";
+
+const Video = z.object({ id: z.string(), title: z.string(), date: z.string(), duration: z.number().positive() }).passthrough();
+const Segments = z.object({
+  video: Video,
+  segments: z.array(z.object({ start: z.number(), end: z.number(), title: z.string(), summary: z.string(), kind: z.string(), topics: z.array(z.string()) }).passthrough()).min(1),
+});
+const Digest = z.object({
+  id: z.string(),
+  tldr: z.string().min(1),
+  watch: z.string(),
+  summary: z.string().min(1),
+  points: z.array(z.object({ t: z.number().nullable(), lead: z.string().min(1), text: z.string(), detail: z.string() })),
+});
+
+const errors: string[] = [];
+const warnings: string[] = [];
+const err = (id: string, msg: string) => errors.push(`${id}: ${msg}`);
+const warn = (id: string, msg: string) => warnings.push(`${id}: ${msg}`);
+const read = (...p: string[]) => JSON.parse(readFileSync(join(DATA, ...p), "utf8"));
+
+const topics = new Set(Object.keys(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8"))));
+const args = process.argv.slice(2);
+const ids = args.length ? args : readdirSync(SEGMENTS).map((f) => f.replace(".json", ""));
+
+// Mechanical parts of the "Avoid AI-sounding prose" rules.
+const STYLE: [RegExp, string][] = [
+  [/—/, "em dash"],
+  [/\b(plainly|genuinely|truly|crucially|notably)\b/i, "filler word"],
+  [/\b(His verdict|The fix|Result|What made it work|Bottom line|Key takeaway):/, "colon setup"],
+  [/\bnot [^.,;]{1,40}, but\b/i, '"not X, but Y"'],
+];
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replace(/[^a-z0-9$.% ]+/g, " ").replace(/\s+/g, " ");
+/** Text with the parts a number check would misread removed: m:ss timestamps and model versions ("GPT-6.1" is "61" in captions). */
+const forNumbers = (s: string) =>
+  s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Gemini|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
+/** Seconds cited by ?t= links in a point's text, which also count as "near" for its figures. */
+const cited = (s: string) => [...s.matchAll(/[?&]t=(\d+)/g)].map((m) => Number(m[1]));
+
+for (const id of ids) {
+  // segments
+  const seg = Segments.safeParse(read("segments", `${id}.json`));
+  if (!seg.success) {
+    err(id, `segments: ${seg.error.issues[0].path.join(".")} ${seg.error.issues[0].message}`);
+    continue;
+  }
+  const { video, segments } = seg.data;
+  segments.forEach((s, i) => {
+    if (i && s.start !== segments[i - 1].end) err(id, `gap or overlap before segment at ${s.start}s`);
+    for (const t of s.topics) if (!topics.has(t)) (t.startsWith("new:") ? warn : err)(id, `topic "${t}" not in topics.yaml (segment ${s.start}s)`);
+  });
+  if (Math.abs(segments.at(-1)!.end - video.duration) > 90) warn(id, `segments end at ${segments.at(-1)!.end}s, video is ${video.duration}s`);
+  if (!existsSync(join(DATA, "videos", `${id}.json`))) warn(id, "no data/videos entry (run pnpm pull)");
+  else if (!read("videos", `${id}.json`).sponsor?.url) warn(id, "no sponsor link found in the description");
+
+  // digest
+  if (!existsSync(join(DATA, "digests", `${id}.json`))) {
+    warn(id, "no digest");
+    continue;
+  }
+  const dg = Digest.safeParse(read("digests", `${id}.json`));
+  if (!dg.success) {
+    err(id, `digest: ${dg.error.issues[0].path.join(".")} ${dg.error.issues[0].message}`);
+    continue;
+  }
+  const d = dg.data;
+  if (d.tldr.length > 110) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100)`);
+  if (d.points.length < 5 || d.points.length > 8) warn(id, `${d.points.length} points (rules say 5-8)`);
+  for (const p of d.points) if (p.t !== null && (p.t < 0 || p.t > video.duration)) err(id, `point "${plain(p.lead)}" timestamp ${p.t}s is outside the video`);
+
+  const texts: { where: string; text: string; t: number | null; also?: number[] }[] = [
+    { where: "one-liner", text: d.tldr, t: null },
+    { where: "summary", text: d.summary, t: null },
+    ...d.points.map((p) => ({ where: `point "${plain(p.lead)}"`, text: plain(`${p.lead} ${p.text} ${p.detail}`), t: p.t, also: cited(p.detail) })),
+  ];
+  for (const { where, text } of texts) for (const [re, name] of STYLE) if (re.test(text)) warn(id, `${where}: ${name}`);
+
+  // numbers and quotes against the captions
+  if (!existsSync(join(SUBS, `${id}.en.json3`))) continue;
+  const lines = transcriptLines(id);
+  const all = norm(lines.map((l) => l[1]).join(" "));
+  const near = (ts: number[]) => norm(lines.filter(([s]) => ts.some((t) => Math.abs(s - t) <= 240)).map((l) => l[1]).join(" "));
+  for (const { where, text, t, also = [] } of texts) {
+    // figures with at least two digits or a decimal ($2.45, 52, 400, 1.8); single digits are too common to check
+    for (const n of new Set(forNumbers(text).match(/\$?\d[\d,]*\.?\d*(?=[k%×x\s.,;)]|$)/g) ?? [])) {
+      const bare = n.replace(/[$,]/g, "").replace(/\.$/, "");
+      const ctx = t === null ? "" : near([t, ...also]);
+      if (bare.replace(".", "").length < 2) continue;
+      if (!all.includes(bare)) warn(id, `${where}: "${n}" not found in captions`);
+      else if (t !== null && !ctx.includes(bare)) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
+    }
+    for (const [, q] of text.matchAll(/[“"]([^”"]{12,})[”"]/g)) {
+      const words = norm(q).split(" ").filter((w) => w.length > 2);
+      const hits = words.filter((w) => all.includes(w)).length;
+      if (!all.includes(norm(q).trim()) && hits / words.length < 0.85) warn(id, `${where}: quote not found in captions: "${q.slice(0, 60)}"`);
+    }
+  }
+}
+
+for (const w of warnings) console.log(`warn  ${w}`);
+for (const e of errors) console.log(`ERROR ${e}`);
+console.log(`\n${ids.length} videos checked: ${errors.length} errors, ${warnings.length} warnings`);
+process.exit(errors.length ? 1 : 0);

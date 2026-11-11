@@ -1,11 +1,55 @@
 ---
 import Digest from "../components/Digest.astro";
 import Base from "../layouts/Base.astro";
-import { videos } from "../lib/data";
+import { shortDate, videos } from "../lib/data";
+
+// One long page so the browser's find works across everything; month headers and the rail make it navigable.
+const monthOf = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+const months = [...Map.groupBy(videos, (v) => monthOf(v.date))];
 ---
 
 <Base>
   <h1>Theo's videos, digested</h1>
   <p class="hint">Newest first. Each line is one point, click it for detail, ▶ jumps to that moment in the video.</p>
-  {videos.map((v) => <Digest video={v} />)}
+  {
+    months.map(([month, vs]) => (
+      <Fragment>
+        <p class="month" id={`m-${vs[0].date.slice(0, 7)}`}>{month} <span class="month-count">{vs.length} videos</span></p>
+        {vs.map((v) => <Digest video={v} />)}
+      </Fragment>
+    ))
+  }
+  <nav slot="rail" class="timeline" aria-label="Timeline">
+    {
+      months.map(([month, vs]) => (
+        <Fragment>
+          <a class="tl-month" href={`#m-${vs[0].date.slice(0, 7)}`}>{month}</a>
+          {vs.map((v) => (
+            <a class="tl-video" href={`#v-${v.id}`} data-target={`v-${v.id}`} title={v.title}>
+              <span class="tl-date">{shortDate(v.date).replace(/^\w+ /, "")}</span>
+              <span class="tl-title">{v.title}</span>
+            </a>
+          ))}
+        </Fragment>
+      ))
+    }
+  </nav>
+  <script>
+    // The rail highlights the selected video; selection itself follows scrolling (see Base.astro).
+    const links = new Map([...document.querySelectorAll<HTMLAnchorElement>(".tl-video")].map((a) => [a.dataset.target!, a]));
+    const sections = [...document.querySelectorAll<HTMLElement>("section.video")];
+    let active: HTMLAnchorElement | undefined;
+    const sync = () => {
+      const target = sections.find((s) => s.classList.contains("current")) ?? sections[0];
+      const link = target && links.get(target.id);
+      if (!link || link === active) return;
+      active?.classList.remove("active");
+      link.classList.add("active");
+      active = link;
+      link.scrollIntoView({ block: "nearest" });
+    };
+    const watch = new MutationObserver(sync);
+    sections.forEach((s) => watch.observe(s, { attributes: true, attributeFilter: ["class"] }));
+    sync();
+  </script>
 </Base>

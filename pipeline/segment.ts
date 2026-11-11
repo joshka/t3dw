@@ -33,11 +33,28 @@ const Segmentation = z.object({
       ),
     }),
   ),
+  sponsors: z
+    .array(
+      z.object({
+        t: z.number().int().describe("seconds where the read or mention starts"),
+        name: z.string().describe("canonical sponsor or product name from the glossary"),
+        relation: z
+          .enum(["paid", "invested", "reacted-video"])
+          .describe("paid: this video's sponsor read. invested: he discloses owning a stake. reacted-video: a sponsor inside someone else's video he is reacting to"),
+        firsthand: z.boolean().describe("true only if he describes his own use with specifics (what for, results, numbers)"),
+        take: z
+          .string()
+          .describe("one sentence, at most ~25 words. If firsthand: his own experience and concrete claims. Otherwise: what the read claims about the product. No marketing adjectives."),
+      }),
+    )
+    .describe("every sponsor read and every financial disclosure in the video"),
 });
 
 const PROMPT = `You are indexing a transcript of a YouTube video by Theo (t3.gg) so it can be searched and crosslinked.
 
 Split the whole video into segments at real changes of subject. Aim for one segment per 2-3 minutes of video (a 45 minute video has roughly 15-20). Merge neighbouring lines on the same subject; don't split a single argument into several segments. Cover the video end to end with no gaps: each segment's end is the next segment's start. Mark sponsor reads, intros and outros with their kind so they can be skipped.
+
+Sponsors: list each one in "sponsors". Theo's reads often include real experience ("moving our CI to it made builds 4x faster"); capture that in "take" and set firsthand. When he only reads the product's features, say what the read claims and set firsthand false. Only Theo's paid read for this video gets kind "sponsor" and relation "paid". A product he says he invested in or pays for himself is a point segment, listed in "sponsors" with relation "invested". Sponsor reads inside a video he is reacting to are "reacted-video" and are not his sponsors.
 
 Writing rules for titles and summaries:
 - Say what he says or shows, with concrete facts and numbers. Don't describe the video ("he discusses", "he talks about").
@@ -74,9 +91,9 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     .finalMessage();
   if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const { segments } = Segmentation.parse(JSON.parse(text));
+  const { segments, sponsors } = Segmentation.parse(JSON.parse(text));
   console.log(`${id} (${model}): ${segments.length} segments, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
-  return { video: info, model, segments };
+  return { video: info, model, segments, sponsors };
 }
 
 const { values: opts, positionals } = parseArgs({

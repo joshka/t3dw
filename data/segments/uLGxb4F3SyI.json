@@ -7,31 +7,43 @@
     "duration": 2509,
     "chapters": []
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 181,
-      "title": "Origin of T3 Code and its growth to 550,000 users",
-      "summary": "Julius and Theo grew frustrated with the Codex app's performance and closed source, so they built T3 Code as an open source alternative. After a July push it reached about 550,000 users and 140,000 weekly actives.",
+      "title": "Why T3 Code exists and its growth",
+      "summary": "Julius and Theo loved the Codex app early in 2026 but couldn't fix its performance since OpenAI wouldn't open source it, so they built T3 Code. Theo admits it was a worse alternative for months until around July, and it is now near 550,000 users and 140,000 weekly actives.",
       "kind": "intro",
       "topics": [
         "t3-code"
       ],
       "things": [
-        "Codex app",
         "T3 Code",
+        "Codex",
         "Claude Code",
         "Julius",
-        "Maria"
+        "Maria",
+        "OpenAI"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 44,
+          "text": "For many months T3 Code was a worse experience than the Claude Code and Codex desktop apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 113,
+          "text": "T3 Code is about to hit 550,000 users and 140,000 weekly actives.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 181,
       "end": 269,
-      "title": "Apify sponsor read for agent data tools",
-      "summary": "Apify offers over 90,000 tools for agents, and its MCP avoids the token bloat of most MCP servers. Theo uses it in Claude Code inside T3 Code to scan YouTube, Reddit and Hacker News for feature requests.",
+      "title": "Apify sponsor read",
+      "summary": "Apify offers over 90,000 tools for agents and an MCP that is easy to set up and light on tokens. Theo added it to Claude Code and used it in T3 Code to find feature requests and problems for his repo across sources beyond GitHub.",
       "kind": "sponsor",
       "topics": [
         "harnesses"
@@ -39,19 +51,18 @@
       "things": [
         "Apify",
         "Claude Code",
-        "Reddit",
-        "Hacker News",
-        "YouTube"
+        "T3 Code"
       ],
       "claims": []
     },
     {
       "start": 269,
       "end": 382,
-      "title": "Multi-harness support with subs and the ACP registry",
-      "summary": "T3 Code now runs Codex, Claude, Cursor, Grok, Open Code, Anti-Gravity, Muse Code and Pi natively, plus any ACP-compatible harness from the ACP registry. The same provider can be added several times with separate auth, home directories and API keys.",
+      "title": "Support for every harness, model and sub",
+      "summary": "T3 Code has Codex, Claude, Cursor, Grok, Open Code, Antigravity, Muse Code and Pi built in, plus the ACP registry for Amp, Cline, Copilot and more. You can add multiple instances of one provider with separate auth, home directories and API keys.",
       "kind": "point",
       "topics": [
+        "t3-code",
         "harnesses",
         "subscriptions-and-limits"
       ],
@@ -61,344 +72,323 @@
         "Cursor",
         "Grok",
         "Open Code",
-        "Anti-Gravity",
-        "Muse Code",
+        "Antigravity",
         "Pi",
-        "ACP",
-        "CLI Proxy"
+        "Amp",
+        "Cline",
+        "Copilot"
       ],
       "claims": [
         {
           "t": 336,
-          "text": "T3 Code now supports pretty much every harness, with the whole ACP registry available.",
-          "kind": "claim"
+          "text": "For multiple subscriptions Theo recommends setting up a CLI proxy.",
+          "kind": "recommendation"
         }
       ]
     },
     {
       "start": 382,
-      "end": 605,
-      "title": "Four-model sub-agent demo and thread orchestration",
-      "summary": "Theo has GPT-6.1 Sol, Muse Wonderful, Gemini 4 Argon and Sonnet 5.5 review the T3 Code repo in parallel, each in its official harness on existing subscriptions. Threads can then launch and message each other through the orchestration MCP, and T3 Chat is clarified as a separate closed source product.",
+      "end": 560,
+      "title": "Demo of cross-harness sub-agents and threads",
+      "summary": "From a Codex thread Theo spins up delegates running GPT-6.1 Sol, Muse Wonderful, Gemini 4 Argon in Antigravity and Sonnet 5.5 in Claude, each on its own harness and sub, then launches a thread in his Lakebed repo that can talk to the first. Julius's Orchestrator V2 is a flexible MCP that external tools like Grok Bot can drive.",
       "kind": "demo",
       "topics": [
-        "harnesses",
         "t3-code",
-        "openai-models",
-        "other-models",
-        "anthropic-models"
+        "harnesses"
       ],
       "things": [
+        "Orchestrator V2",
         "GPT-6.1 Sol",
         "Muse Wonderful",
         "Gemini 4 Argon",
         "Sonnet 5.5",
-        "Claude Code",
-        "Codex",
-        "T3 Chat",
-        "Orchestrator V2"
+        "Antigravity",
+        "Grok Bot",
+        "Lakebed",
+        "Julius"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 516,
+          "text": "Someone has run about 10,000 T3 Code threads entirely through an iMessage-connected assistant without using the app directly.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 605,
-      "end": 870,
-      "title": "Remote control with npx t3 serve and T3 Connect",
-      "summary": "Threads run on whichever machine is picked at spawn time, reached through a WebSocket server started by npx t3 serve, Tailscale, or T3 Connect's free three-device tunnel. Load balancing routes new threads to the machine with the most CPU and memory headroom.",
+      "start": 560,
+      "end": 694,
+      "title": "Remote control over web sockets",
+      "summary": "T3 Code is bring-your-own-sub, unlike the closed source T3 Chat. Everything goes through a web socket server, so npx t3 serve hosts a minimal web app on any machine, which pairs well with Tailscale.",
       "kind": "point",
       "topics": [
         "t3-code",
         "compute-and-infra"
       ],
       "things": [
-        "T3 Connect",
-        "Tailscale",
+        "T3 Chat",
         "Claude Code",
+        "Tailscale"
+      ],
+      "claims": []
+    },
+    {
+      "start": 694,
+      "end": 804,
+      "title": "Picking machines, load balancing and mobile",
+      "summary": "Theo picks per thread among his laptop, two cloud VPSs, an inference server, mini PCs running T3 OS, and Macs. Maria built load balancing that routes to the least loaded machine, the device hub runs iOS and Android simulators, and Theo calls the Claude Code and Codex mobile apps unusable compared to T3 Code's.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 OS",
         "Maria",
         "Julius",
-        "Xcode"
+        "Xcode",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 760,
+          "text": "T3 Code has the best mobile app for remote AI coding, and the Claude Code and Codex mobile apps do not work for this.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 804,
+      "end": 870,
+      "title": "T3 Connect setup demo",
+      "summary": "T3 Connect tunnels three devices for free without a VPN. Theo runs npx t3 connect on a Linux Rust build box, links it to his account, and now manages it from desktop or phone; he rarely runs threads locally.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Connect"
       ],
       "claims": []
     },
     {
       "start": 870,
-      "end": 982,
-      "title": "Sidebar redesigned as an inbox",
-      "summary": "Theo says the ChatGPT app's sidebar became hard to navigate because temporary projects push everything else down. T3 Code's sidebar is an inbox where the goal is to close each thread, and its sidebar options sit behind hidden flags.",
+      "end": 1003,
+      "title": "Sidebar designed as an inbox",
+      "summary": "Theo shows the ChatGPT/Codex app's sidebar where it's impossible to tell what needs attention, and says its activity sidebar copy didn't work. T3 Code's opinionated sidebar treats threads as an inbox where every opened thread should be closed.",
       "kind": "point",
       "topics": [
         "t3-code"
       ],
       "things": [
-        "ChatGPT",
-        "T3 Code"
+        "Codex",
+        "ChatGPT"
       ],
       "claims": []
     },
     {
-      "start": 982,
+      "start": 1003,
       "end": 1137,
       "title": "Settling, snoozing and scheduled tasks",
-      "summary": "Threads are settled instead of archived, with command Z to undo, and snoozed threads return after a set time. Scheduled tasks rerun a thread daily at 9 p.m., and steer is the default for follow-up messages instead of queue.",
-      "kind": "point",
+      "summary": "Theo walks the inbox settling finished threads, snoozing others, and answering one flagged with a question indicator. He sets up a scheduled task that runs daily at 9pm and shows steer versus queue for follow-up messages.",
+      "kind": "demo",
       "topics": [
         "t3-code"
       ],
       "things": [
-        "T3 Code",
         "Claude"
       ],
       "claims": []
     },
     {
       "start": 1137,
-      "end": 1293,
-      "title": "Working section and auto-settling PR threads",
-      "summary": "A beta working section hides threads while they run, and command enter sends a prompt to run in the background. When a linked PR merges its thread auto-settles, which can be disabled per thread.",
-      "kind": "point",
+      "end": 1316,
+      "title": "Working section, background sends, PR auto-settle",
+      "summary": "A beta working section hides active threads, pinning keeps them visible, and command-enter fires a prompt in the background. PRs opened by a thread get linked and the thread auto-settles on merge, all aimed at restoring spatial awareness.",
+      "kind": "demo",
       "topics": [
-        "t3-code",
-        "code-review"
+        "t3-code"
       ],
-      "things": [
-        "T3 Code",
-        "GitHub"
-      ],
+      "things": [],
       "claims": []
     },
     {
-      "start": 1293,
-      "end": 1382,
-      "title": "Terminal over T3 Connect and HTML visualizations",
-      "summary": "Btop runs inside T3 Code over T3 Connect, which Theo calls more stable than SSH on mobile, and a dashboard shows compute per machine. Agents can render interactive HTML charts and diagrams, and a PR tab lets you merge GitHub PRs inside the app.",
+      "start": 1316,
+      "end": 1470,
+      "title": "Terminal, HTML output, PRs and usage tab",
+      "summary": "Everything including infrastructure and T3 Connect is open source. The terminal runs over T3 Connect, agents can render interactive HTML, PRs are managed in-app, a usage tab reads usage from connected environments, and messages can be scheduled for when rate limits reset.",
       "kind": "point",
       "topics": [
         "t3-code",
-        "compute-and-infra",
-        "code-review"
-      ],
-      "things": [
-        "T3 Connect",
-        "SSH",
-        "Btop",
-        "GitHub"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1382,
-      "end": 1516,
-      "title": "Usage tab, limit scheduling and auto-settle defaults",
-      "summary": "The usage tab reads each connected machine's usage, including Claude Code runs in a loop, and shows what each account has left. If you hit a rate limit you can schedule a follow-up for when it resets, and auto-settle defaults to 3 days, which Theo raised to 7.",
-      "kind": "point",
-      "topics": [
         "subscriptions-and-limits"
       ],
       "things": [
-        "Claude Code",
-        "Claude",
-        "app.t3.codes",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1516,
-      "end": 1607,
-      "title": "Drafts, stashes and remote iOS simulator",
-      "summary": "Hotkey drafts are stored at the top of the app and can be stashed with command S, including images. The iOS simulator runs on a remote Mac over T3 Connect and renders as a 3D device in the app, and the built-in browser works the same way.",
-      "kind": "point",
-      "topics": [
-        "t3-code",
-        "compute-and-infra",
-        "design-and-ui"
-      ],
-      "things": [
-        "iPhone",
-        "Xcode",
         "T3 Connect",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1607,
-      "end": 1677,
-      "title": "Controlling T3 Code via MCP and switching harness",
-      "summary": "Grok Bot and ChatGPT can manage T3 Code threads through its MCP server, and threads can message each other remotely. Context can be handed from one harness to another, so Theo moves an iOS task from Codex to Opus 5.5 mid-thread while keeping the device connection.",
-      "kind": "point",
-      "topics": [
-        "harnesses",
-        "anthropic-models"
-      ],
-      "things": [
-        "Grok Bot",
-        "ChatGPT",
-        "Opus 5.5",
-        "Codex",
-        "MCP"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1677,
-      "end": 1743,
-      "title": "Linux support and dragging context between threads",
-      "summary": "Linux users make up almost half of the events sent from T3 Code, and it is built into Omarchy. Dragging one thread into another gives it that context, and selected text or browser annotations can be sent with the next prompt.",
-      "kind": "point",
-      "topics": [
-        "t3-code"
-      ],
-      "things": [
-        "Omarchy",
-        "Windows ARM",
-        "Linux"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1743,
-      "end": 1811,
-      "title": "Themes, keybindings and worktree defaults",
-      "summary": "Themes can be imported from VS Code, and T3 Chat's colors are available as a preset. Settings can be scoped per project or per environment, worktrees are the recommended default, and new projects can be created with a name, a machine and optional GitHub sync.",
-      "kind": "point",
-      "topics": [
-        "t3-code"
-      ],
-      "things": [
-        "VS Code",
-        "T3 Chat",
         "GitHub"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1811,
-      "end": 1901,
-      "title": "Git providers, PR monitoring, machine routes and webhooks",
-      "summary": "T3 Code supports Azure DevOps, GitLab, Bitbucket, Forgejo, Gitea and GitHub. Its built-in PR monitoring uses about a hundredth of the GitHub API rate limit that agent-written polling would, and threads can fire from webhooks such as a PR opening or a Stripe event.",
-      "kind": "point",
-      "topics": [
-        "code-review",
-        "compute-and-infra",
-        "t3-code"
-      ],
-      "things": [
-        "GitHub",
-        "GitLab",
-        "Bitbucket",
-        "Forgejo",
-        "Gitea",
-        "Azure DevOps",
-        "Tailscale",
-        "Stripe"
       ],
       "claims": [
         {
-          "t": 1834,
-          "text": "The built-in PR monitoring uses as little as a hundredth of the GitHub API rate limit that agent-written polling would.",
+          "t": 1338,
+          "text": "T3 Connect terminals are more stable than SSH, especially on mobile.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 1901,
-      "end": 2013,
-      "title": "Update button, open in VS Code and porting repos",
-      "summary": "The update button refreshes T3 Code along with the Claude and Codex providers on every connected machine, and Theo updated nine computers with one click. Open in VS Code connects over SSH to the remote box, and a project can be cloned to another machine with env files copied.",
+      "start": 1470,
+      "end": 1655,
+      "title": "Bulk actions, web app, stash, remote simulators",
+      "summary": "Shift-click bulk settle or title regeneration, configurable auto-settle defaulting to 3 days (Theo uses 7), app.t3.codes in the browser, drafts and command-S stashing. A remote iOS simulator with 3D view and a remote browser stream over T3 Connect, and the MCP lets apps like Grok Bot control T3 Code.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Connect",
+        "Grok Bot",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1655,
+      "end": 1834,
+      "title": "Harness switching, OS support, settings",
+      "summary": "Context can move between harnesses mid-thread, handed to Opus 5.5 in the demo. Windows ARM slows builds, almost half of events come from Linux users, and T3 Code ships in Omarchy; also drag-in thread context, annotations, themes, per-environment settings, worktrees, new projects and many Git providers.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Omarchy",
+        "VS Code",
+        "GitLab",
+        "Bitbucket",
+        "Azure DevOps",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1677,
+          "text": "Almost half of the events sent in T3 Code come from Linux users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1788,
+          "text": "Theo recommends spawning worktrees by default for parallel work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1834,
+      "end": 1922,
+      "title": "PR monitoring, connection routes, webhooks",
+      "summary": "Built-in PR monitoring uses as little as a hundredth of the GitHub API rate limit of agent-made scripts. Machines can have multiple connection routes with granular permissions, threads can trigger on webhooks with up to 24 hours of replay, and projects get favicon icons.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "GitHub",
+        "Tailscale",
+        "T3 Connect",
+        "Stripe"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1922,
+      "end": 2059,
+      "title": "Later additions: updates, VS Code, porting, triage",
+      "summary": "One click updates the app plus Claude and Codex across nine machines, open in VS Code connects over SSH to the remote box, projects can be ported between machines with env files. npx t3 triage hands context to Claude Code or Codex and Theo says it resolves over 80% of issues.",
       "kind": "point",
       "topics": [
         "t3-code",
         "compute-and-infra"
       ],
       "things": [
-        "Claude",
-        "Codex",
         "VS Code",
-        "SSH",
+        "Claude Code",
+        "Codex",
         "TS Rust"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 2059,
+          "text": "Over 80% of user issues are resolved by running npx t3 triage.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 2013,
-      "end": 2148,
-      "title": "T3 triage command and file attachments",
-      "summary": "npx t3 triage passes context to Claude Code or Codex to debug a local install and can file an issue, and Theo says over 80 percent of user issues resolve with it. Attached images are saved to disk so agents get the actual file, which Theo says other tools do not provide.",
+      "start": 2059,
+      "end": 2194,
+      "title": "File attachments, snapshots, live activities",
+      "summary": "Attached images are also saved to disk so agents can use the bytes, for example adding them to a PR, which Theo says no other tool does. Snapshots grab context with both shift keys, and the mobile app has live activities and merge-readiness sorting.",
       "kind": "point",
       "topics": [
         "t3-code"
       ],
       "things": [
-        "npx t3 triage",
-        "Claude Code",
-        "Codex"
+        "GitHub"
       ],
       "claims": []
     },
     {
-      "start": 2148,
-      "end": 2258,
-      "title": "Snapshots, mobile live activities and current limitations",
-      "summary": "Pressing both shift keys snapshots the current app into a new T3 Code thread, and mobile live activities show agent progress in iPhone notifications. Limitations include needing your own compute, a three-device cap on T3 Connect, and no built-in computer use yet.",
+      "start": 2194,
+      "end": 2347,
+      "title": "Downsides of T3 Code",
+      "summary": "You bring your own compute, T3 Connect is limited to three devices for now, built-in computer use isn't there yet, it's made by Theo, it hurts sleep, and you'll burn more tokens only because you run more threads.",
       "kind": "point",
       "topics": [
         "t3-code",
-        "compute-and-infra"
+        "subscriptions-and-limits"
       ],
       "things": [
         "T3 Connect",
         "Tailscale",
         "Codex",
-        "Claude",
-        "iPhone"
-      ],
-      "claims": []
-    },
-    {
-      "start": 2258,
-      "end": 2347,
-      "title": "Sleep loss and token burn from running more threads",
-      "summary": "Theo jokes that T3 Code ruined his sleep because he prompted from bed all night and it cost him a relationship. He says it burns usage no faster per token than Claude or Codex, but users run more threads so their limits drain faster.",
-      "kind": "tangent",
-      "topics": [
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "T3 Code",
-        "Claude",
-        "Codex"
+        "Claude"
       ],
       "claims": [
         {
+          "t": 2216,
+          "text": "T3 Code will support more than three T3 Connect devices in the near future.",
+          "kind": "prediction"
+        },
+        {
           "t": 2302,
-          "text": "T3 Code burns usage just as fast per token as Claude or Codex used directly, because users run more threads.",
+          "text": "T3 Code uses tokens at the same rate as Claude or Codex directly, per Theo's audit.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 2347,
-      "end": 2436,
-      "title": "Positioning against ChatGPT and Claude Code and nightly builds",
-      "summary": "Theo argues T3 Code is built for code while ChatGPT and Claude Code push general work features, and that it was built by engineers for engineers. The stable build is the default download, and the nightly channel gets features sooner but may break briefly.",
+      "end": 2415,
+      "title": "Built for developers, stable vs nightly",
+      "summary": "Theo says ChatGPT and Claude Code are drifting away from developers while T3 Code stays focused on code. The stable download includes everything shown, and nightly gets updates faster with occasional breakage.",
       "kind": "point",
       "topics": [
-        "t3-code",
-        "other-models"
+        "t3-code"
       ],
       "things": [
         "ChatGPT",
-        "Claude Code",
-        "T3 Code"
+        "Claude Code"
       ],
       "claims": []
     },
     {
-      "start": 2436,
+      "start": 2415,
       "end": 2520,
-      "title": "Contributor thanks and closing remarks",
-      "summary": "Theo thanks Julius, Maria, Shiv, Wout and Bilal, along with 516 contributors and 27,000 GitHub stars. He closes by saying the future of open source tooling looks bright.",
+      "title": "Contributor thanks and close",
+      "summary": "Theo thanks Julius, Maria, Shiv, Wout and Bilal plus 516 contributors and 27,000 GitHub stargazers.",
       "kind": "outro",
       "topics": [
         "t3-code"
@@ -406,12 +396,19 @@
       "things": [
         "Julius",
         "Maria",
-        "Shiv",
-        "Wout",
-        "Bilal",
-        "GitHub"
+        "Orchestrator V2",
+        "Pi"
       ],
       "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 181,
+      "name": "Apify",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Added its MCP to Claude Code and used it in T3 Code to find feature requests and problems for his repo beyond GitHub's rate limits."
     }
   ]
 }

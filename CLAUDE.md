@@ -18,15 +18,17 @@ Read `DIGEST-RULES.md` before writing or changing any digest text, prompts or st
 ## Commands
 
 ```sh
+pnpm pull [--limit N] [--refresh]   # yt-dlp: new uploads -> cache/subs, metadata + sponsor/sources -> data/videos/<id>.json
 pnpm segment [--force] [<id>...]   # transcripts -> data/segments/<id>.json (model via --model; Opus 5.5 is the agreed default)
 pnpm embed                         # segments -> embeddings in cache/index.db -> data/related.json (OpenAI)
+pnpm check [<id>...]               # free checks: schemas, segment coverage, digest shape, style rules, numbers/quotes vs captions
 pnpm build                         # Astro static build + Pagefind index into site/dist
 pnpm dev                           # Astro dev server (search only works after a build)
 pnpm --filter site exec astro preview --port 4321   # serve the built site; `astro preview stop` to stop
 pnpm typecheck                     # tsc over pipeline/
 ```
 
-There are no tests. Verify layout changes in a real browser (light and dark, with points expanded) before reporting them done.
+`pnpm check` is the test suite for data; run it after any change to `data/` or the pipeline. Verify layout changes in a real browser (light and dark, with points expanded) before reporting them done.
 
 ## Architecture
 
@@ -37,5 +39,6 @@ Data flows one way: `cache/` (rebuildable, git-ignored) -> `data/` (committed JS
 - `data/topics.yaml`: the topic registry. The segmenter may only use these slugs (or propose `new:<slug>` for human review), which keeps story-arc pages consistent.
 - `data/segments/<id>.json`: `{ video, model, segments[] }`; segments cover the video end to end (each `end` equals the next `start`), with `kind` (sponsor/intro/outro are excluded from arcs and related links), `topics`, `things`, `claims`.
 - `data/digests/<id>.json`: the human-reviewed digest (tldr, watch, summary, points with `lead`/`text`/`t`/markdown `detail`). The current 10 were hand-written and imported by `pipeline/import-digest.ts` (one-off); generating digests from segments is not built yet. `PLAN.md` holds the agreed plan and build order.
+- `data/videos/<id>.json`: metadata from `pnpm pull`, plus `sponsor {name,url}`, `sources[]`, `blurb` and `editor` parsed from Theo's description template. The site shows the sponsor line and credits from it.
 - `data/related.json`: segment key -> top related segments in other videos (cosine >= 0.5).
 - Site: `layouts/Base.astro` owns the chrome and the keyboard script (j/k across `[data-nav]` blocks, o/Enter toggles that block's `<details>`, O all, / search, `#t-<seconds>` deep links open a segment). `components/Digest.astro` and `components/Segment.astro` are reused across the feed, `/v/<id>/` and `/topics/<slug>/`. All internal links go through `href()` so `BASE_PATH` works; `SITE_URL`/`BASE_PATH` env vars pick subdomain vs subfolder.

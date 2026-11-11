@@ -7,48 +7,51 @@
     "duration": 2721,
     "chapters": []
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 90,
-      "title": "Engineers becoming gardeners argument introduced",
-      "summary": "Theo says he is making this video for developers shipping with AI and argues that engineers are now gardeners who maintain a healthy codebase. He warns that developers who have not changed how they code in the past year may not have a job in a year or two.",
+      "title": "Intro: engineers are becoming gardeners",
+      "summary": "Theo says the video is for developers trying to ship with AI, warns that people who haven't changed how they code in the last year may lose their jobs within a year or two, and frames the new role as gardener.",
       "kind": "intro",
       "topics": [
-        "engineering-careers",
-        "agent-friendly-codebases"
+        "engineering-careers"
       ],
       "things": [],
       "claims": [
         {
           "t": 45,
-          "text": "Developers who have not changed how they code over the last year because of these tools might not have a job in the next year or two.",
+          "text": "If you haven't changed how you code in the last year because of AI tools, you might not have a job in the next year or two.",
           "kind": "prediction"
+        },
+        {
+          "t": 68,
+          "text": "Developers are not really engineers anymore; their role is maintaining a healthy codebase like a gardener.",
+          "kind": "claim"
         }
       ]
     },
     {
       "start": 90,
-      "end": 200,
-      "title": "CodeRabbit sponsor read on secure code review",
-      "summary": "CodeRabbit is promoted with its CodeRabbit Secure product, which deep scans for missed vulnerabilities and reviews every PR as it comes in. Theo says exploits now appear immediately after a patch goes live, and offers 14 days free.",
+      "end": 187,
+      "title": "CodeRabbit Secure sponsor read",
+      "summary": "AI writes exploits as easily as code, and exploits now land as soon as patches go public. CodeRabbit Secure deep-scans existing code and every incoming PR for reachability, exploitability and blast radius, with 14 days free.",
       "kind": "sponsor",
       "topics": [
-        "safety-and-alignment",
-        "code-review"
+        "code-review",
+        "safety-and-alignment"
       ],
       "things": [
-        "CodeRabbit",
-        "CodeRabbit Secure"
+        "CodeRabbit"
       ],
       "claims": []
     },
     {
-      "start": 200,
+      "start": 187,
       "end": 362,
-      "title": "Engineering as assembling building blocks at different abstraction levels",
-      "summary": "Theo says he loves engineering because you can assemble primitives at different levels, from silicon up through assembly, C, runtimes and packages. He fears losing that tinkering feel to AI, but says the problems he now solves are more fun, and he has been going to bed at 6 a.m. once or twice a week.",
+      "title": "Fear of losing the joy of building",
+      "summary": "Theo loves assembling building blocks at different abstraction levels and admits AI removes much of that tinkering. He says the problems on the other side are more fun, keeping him up until 6 a.m. once or twice a week.",
       "kind": "point",
       "topics": [
         "engineering-careers"
@@ -56,8 +59,8 @@
       "things": [],
       "claims": [
         {
-          "t": 330,
-          "text": "The problems he is solving with agents are more fun than any software he has built before.",
+          "t": 317,
+          "text": "The problems and building blocks you work with after adopting agents are more fun than traditional software dev.",
           "kind": "claim"
         }
       ]
@@ -65,249 +68,203 @@
     {
       "start": 362,
       "end": 568,
-      "title": "Twitch years, hooks and the React rewrite",
-      "summary": "Theo worked at Twitch from 2017 to 2021 and nearly got fired in 2018 while unhappy on the Go-based VOD team. A manager pushed him toward React TypeScript, and he got hooked on hooks, then helped with the rewrite from Ember and Rails to Go, GraphQL and React.",
-      "kind": "point",
+      "title": "Twitch years and getting hooked on React",
+      "summary": "Theo worked at Twitch 2017 to 2021, nearly got fired while unhappy writing Go on the VOD team, then a manager steered him to React and TypeScript. React Hooks clicked with his Elixir functional background and he joined the rewrite away from Ember plus Rails to Go, GraphQL and React.",
+      "kind": "tangent",
       "topics": [
         "engineering-careers"
       ],
       "things": [
         "Twitch",
         "React",
-        "React Hooks",
         "TypeScript",
+        "Elixir",
         "Go",
-        "GraphQL",
-        "Ember",
-        "Rails"
+        "GraphQL"
       ],
       "claims": []
     },
     {
       "start": 568,
-      "end": 727,
-      "title": "Twitch feature teams versus platform teams",
-      "summary": "Theo explains that Twitch had feature teams such as chat, creator dashboard and mod tools, each owning its surface from backend to client. Platform teams like browser clients, GraphQL Edge and video infrastructure kept shared APIs scaling, and Theo spent most of his time on product while hanging out with platform teams.",
-      "kind": "point",
+      "end": 752,
+      "title": "Product teams versus platform teams at Twitch",
+      "summary": "Twitch split feature teams like chat, creator dashboard and mod tools from platform teams like browser clients, GraphQL Edge, database and video infrastructure. Theo stayed on product but spent much of his time with platform teams.",
+      "kind": "tangent",
       "topics": [
         "engineering-careers"
       ],
       "things": [
         "Twitch",
-        "GraphQL Edge",
-        "Browser Clients"
+        "GraphQL"
       ],
       "claims": []
     },
     {
-      "start": 727,
-      "end": 820,
-      "title": "Derek's PRs and fixing the cause over the symptom",
-      "summary": "A docs-based PR from Theo led teammate Derek to delete misleading docs and rewrite the confusing code. Theo says every bad PR is a chance to improve the platform, and credits a Twitch chat member for the framing fix the cause, not the symptom.",
+      "start": 752,
+      "end": 1000,
+      "title": "Fix the cause, not the symptom",
+      "summary": "After Theo filed a bad PR, Derek asked what misled him and within 30 minutes opened PRs fixing the docs and the confusing code. Theo learned that each bad PR is a chance to improve the platform, and argues code quality is a communication and organization problem.",
       "kind": "point",
       "topics": [
-        "agent-friendly-codebases"
-      ],
-      "things": [
-        "Derek"
-      ],
-      "claims": [
-        {
-          "t": 800,
-          "text": "Every bad PR is an opportunity to improve things so the next person does not make the same mistake.",
-          "kind": "recommendation"
-        }
-      ]
-    },
-    {
-      "start": 820,
-      "end": 978,
-      "title": "Blurring platform and product work at Twitch",
-      "summary": "Theo was the only non-platform member in browser clients' weekly planning and tested ideas in a 300-user repo before moving them into the main Twitch site. He says going back and forth between platform and product made him a better engineer, and that code quality is as much a communication problem as a coding one.",
-      "kind": "point",
-      "topics": [
-        "engineering-careers",
-        "agent-friendly-codebases"
-      ],
-      "things": [
-        "Twitch",
-        "Browser Clients"
-      ],
-      "claims": []
-    },
-    {
-      "start": 978,
-      "end": 1112,
-      "title": "Leaving Twitch to work alone",
-      "summary": "Theo says he quit Twitch and went from a company of 1500 employees to working alone, so he had to do the jobs of the teams he had relied on. He tried to rebuild GraphQL backends and client bundles by hand and realized he had to make things faster and easier to maintain.",
-      "kind": "point",
-      "topics": [
+        "agent-friendly-codebases",
         "engineering-careers"
       ],
       "things": [
         "Twitch"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 796,
+          "text": "Every bad pull request reveals an opportunity to fix docs or code so the next person doesn't make the same mistake.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 955,
+          "text": "With a good platform, okay and phenomenal engineers can both write mergeable code that doesn't degrade the codebase.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 1112,
-      "end": 1316,
-      "title": "Creating the T3 stack with Prisma and tRPC",
-      "summary": "Theo says the T3 stack combined Next.js, TypeScript, Tailwind, Prisma and tRPC, letting frontend code call backend functions with TypeScript as the only contract. He credits Tanner Lindsley for giving him tRPC as homework, and says the stack led to T3 Chat, T3 Code and a Y Combinator application.",
-      "kind": "point",
-      "topics": [
-        "t3-code"
-      ],
-      "things": [
-        "T3 stack",
-        "Next.js",
-        "Tailwind CSS",
-        "Prisma",
-        "tRPC",
-        "Tanner Lindsley",
-        "Y Combinator",
-        "T3 Chat",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1316,
-      "end": 1546,
-      "title": "Platform and product split and the JSON blob fight",
-      "summary": "Theo says he split his solo time about 50/50 between platform work on Ping and product work, and that half his PRs changed nothing users could see. He recounts how Twitch GraphQL Edge engineer Tony approved storing a JSON blob after one conversation, saving more time than building the dashboard itself.",
-      "kind": "point",
+      "start": 1000,
+      "end": 1294,
+      "title": "Going solo and creating the T3 stack",
+      "summary": "Leaving 1500-person Twitch for a one-person company, Theo first rebuilt big-company infra himself, then assembled the T3 stack from Next.js, TypeScript, Tailwind, Prisma and tRPC. tRPC came via Tanner Linsley, and that community brought Julius.",
+      "kind": "tangent",
       "topics": [
         "engineering-careers"
       ],
       "things": [
+        "T3 stack",
+        "Next.js",
+        "Tailwind",
+        "Prisma",
+        "tRPC",
+        "Tanner Linsley",
+        "Julius",
         "Ping",
-        "Tony",
-        "Netflix"
+        "T3 Code",
+        "T3 Chat",
+        "Y Combinator"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1294,
+      "end": 1546,
+      "title": "Swinging between platform and product work",
+      "summary": "As a solo dev roughly half of Theo's PRs were platform work users never saw, making the other half easier. He tells how GraphQL Edge lead Tony instantly approved storing a JSON blob his own team insisted was forbidden.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "GraphQL"
       ],
       "claims": [
         {
-          "t": 1320,
-          "text": "Learn when to tap out of product work, fix the platform, then return to building the feature.",
-          "kind": "recommendation"
+          "t": 1316,
+          "text": "Knowing when to stop product work and improve the platform is what leveled him up most in his career.",
+          "kind": "claim"
+        },
+        {
+          "t": 1475,
+          "text": "Much developer friction is one conversation and one small platform change away from disappearing.",
+          "kind": "claim"
         }
       ]
     },
     {
       "start": 1546,
-      "end": 1726,
-      "title": "Hand-rewriting T3 Chat's sync engine onto Convex",
-      "summary": "Theo hand-wrote a 25,000 line PR to move T3 Chat from his custom sync engine to Convex during a month he could not code freely after a hand surgery. He says database costs were absurd and that the move let teammates Mark and Julius land more PRs.",
+      "end": 1817,
+      "title": "Last hand-coded overhaul: T3 Chat to Convex",
+      "summary": "Theo spent a month hand-porting T3 Chat from his custom sync engine to Convex in a 25,000+ line PR, because only he understood the old backend and it blocked his team. Afterward Mark and Julius landed far more PRs.",
       "kind": "point",
       "topics": [
-        "agent-friendly-codebases",
-        "compute-and-infra"
+        "agent-friendly-codebases"
       ],
       "things": [
         "T3 Chat",
         "Convex",
-        "Mark",
-        "Julius"
+        "Julius",
+        "Mark"
       ],
       "claims": [
         {
-          "t": 1690,
-          "text": "The move to Convex removed the bottleneck of only Theo understanding the backend database code.",
+          "t": 1570,
+          "text": "Agents couldn't handle the Convex migration at the time, so he did it by hand, likely his last big hand-coded overhaul.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 1726,
-      "end": 1862,
-      "title": "Own sync code as slop blocking the team",
-      "summary": "Theo says his hand-built sync engine was slop that constantly blocked his team, and that where code comes from matters less than whether it blocks others. He frames it as Sonnet 4.5 slop blocking Opus 5.5 to make the point.",
+      "start": 1817,
+      "end": 2157,
+      "title": "Gardening work is now worth doing",
+      "summary": "Theo reframes his old slop blocking teammates as Sonnet 4.5 slop blocking Opus 5.5. Twitch's Apollo 2 to 3 migration took about eight people over a month via a shared spreadsheet and is now one prompt, which is why he is rewriting TypeScript in Rust (TS Rust) for a three-person team.",
       "kind": "point",
       "topics": [
         "agent-friendly-codebases",
-        "anthropic-models"
+        "long-running-agents"
       ],
       "things": [
         "Sonnet 4.5",
-        "Opus 5.5"
-      ],
-      "claims": [
-        {
-          "t": 1800,
-          "text": "Where the slop comes from does not matter, and neither does who the team is.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 1862,
-      "end": 1952,
-      "title": "TypeScript check times at Twitch leading to TS Rust",
-      "summary": "Theo says Twitch TypeScript checks took 15 to 20 minutes and dev server startup took 3 to 5 minutes. He reached out to Daniel Rosenwasser on the TypeScript team, later built TS Rust, and talked with Anders Hejlsberg about it.",
-      "kind": "point",
-      "topics": [
-        "compute-and-infra",
-        "engineering-careers"
-      ],
-      "things": [
-        "TypeScript",
+        "Opus 5.5",
         "TS Rust",
+        "TypeScript",
         "Daniel Rosenwasser",
         "Anders Hejlsberg",
-        "Twitch"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1952,
-      "end": 2157,
-      "title": "Gardening analogy and the Apollo 3 migration",
-      "summary": "Theo frames the job as gardening, building environments where code grows in the right direction with monitoring and recovery in place. He recalls the Apollo GraphQL 2 to 3 migration at Twitch, where thousands of broken files were split across eight people in a Google Sheet for about a month.",
-      "kind": "point",
-      "topics": [
-        "agent-friendly-codebases",
-        "compute-and-infra"
-      ],
-      "things": [
         "Apollo GraphQL",
-        "TypeScript Go",
-        "Twitch"
+        "T3 Code"
       ],
       "claims": [
         {
-          "t": 2135,
-          "text": "Work like the Apollo 3 migration that took eight people a month is now one prompt.",
+          "t": 1839,
+          "text": "Platform and gardening work has gotten 10 times more important than ever.",
+          "kind": "claim"
+        },
+        {
+          "t": 2134,
+          "text": "A migration that took a team of about eight people over a month at Twitch is now one prompt.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 2157,
-      "end": 2268,
-      "title": "Slow CI and dev servers block agents harder than people",
-      "summary": "Theo argues slow dev servers, CI, RAM heavy checks and release pipelines block agents even more than human developers. He says five minute cache TTLs waste tokens because validation takes too long to hit cache reads.",
+      "end": 2311,
+      "title": "Friction blocks agents harder than humans",
+      "summary": "Slow dev servers, CI, cache-missing waits and release pipelines throttle agents far more than humans. Slop grows faster than weeds, so the garden must be constantly maintained.",
       "kind": "point",
       "topics": [
-        "compute-and-infra",
-        "agent-friendly-codebases"
+        "agent-friendly-codebases",
+        "compute-and-infra"
       ],
       "things": [],
       "claims": [
         {
-          "t": 2230,
-          "text": "Waiting five minutes between validations wastes tokens because the prompt cache is missed.",
+          "t": 2201,
+          "text": "A 5-minute dev server startup blocks agents severely and wastes tokens by missing cache reads.",
+          "kind": "claim"
+        },
+        {
+          "t": 2268,
+          "text": "Slop grows faster than weeds, so an unmaintained codebase quickly becomes mostly weeds.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 2268,
+      "start": 2311,
       "end": 2402,
-      "title": "Deleting half the unit tests and tracing bad tests to their threads",
-      "summary": "Theo deleted about half of T3 Code's 11,000 unit tests in one PR, removing 250,000 lines with no regressions and restoring four. To stop bad tests returning, the team asks the contributor's agent why it added the test and then fixes the root cause.",
-      "kind": "point",
+      "title": "Deleting half of T3 Code's unit tests",
+      "summary": "Theo deleted about 250,000 lines and roughly half of 11,000 tests in one PR, bringing back only four with no regressions. When bad tests reappear, contributors ask their agent why it added them and fix the root cause.",
+      "kind": "demo",
       "topics": [
         "agent-friendly-codebases",
+        "t3-code",
         "verification-and-evals"
       ],
       "things": [
@@ -315,44 +272,51 @@
       ],
       "claims": [
         {
-          "t": 2300,
-          "text": "Slop grows faster than weeds, so an unmaintained codebase quickly becomes mostly weeds.",
+          "t": 2335,
+          "text": "Deleting about half of T3 Code's tests caused no regressions any deleted test would have caught.",
           "kind": "claim"
+        },
+        {
+          "t": 2380,
+          "text": "When an agent adds a bad test, ask it why in the original thread and fix the cause.",
+          "kind": "recommendation"
         }
       ]
     },
     {
       "start": 2402,
-      "end": 2538,
-      "title": "Thread transfer impact check as a garden stake",
-      "summary": "Theo built a thread transfer impact tool that runs on every PR, replaying real Codex and cloud thread events through a simulated pipe and flagging data size regressions with red X's. He says it runs in under 45 seconds and gives agents a target to optimize, like a wooden stake for a plant.",
-      "kind": "point",
+      "end": 2585,
+      "title": "Thread transfer impact CI check",
+      "summary": "To stop wire protocol regressions, Theo built a CI action replaying real Codex and Claude thread data through a simulated pipeline and flagging size regressions on every PR in under 45 seconds. It acts as a stake that tells agents what to optimize.",
+      "kind": "demo",
       "topics": [
         "verification-and-evals",
-        "compute-and-infra",
-        "agent-friendly-codebases"
+        "t3-code",
+        "agent-friendly-codebases",
+        "compute-and-infra"
       ],
       "things": [
+        "T3 Code",
         "Codex",
-        "T3 Code"
+        "Claude Code"
       ],
       "claims": [
         {
-          "t": 2480,
-          "text": "The thread transfer check takes under 45 seconds and flags regressions directly in the PR.",
+          "t": 2471,
+          "text": "Putting metric feedback in PRs tells babysitting agents what matters and they address it.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 2538,
+      "start": 2585,
       "end": 2676,
-      "title": "T3 Code PR merges rising with a healthy codebase",
-      "summary": "Theo shows T3 Code's merged PRs per day rising from a steady 2 to 20 to about 60 on busy days, with active days in the 400 plus range. He attributes this to a healthy garden, says every team needs a gardener, and cites a similar analogy from Lauren.",
+      "title": "PR merge rate and Lauren's gardener post",
+      "summary": "T3 Code went from about 2 to 20 merged PRs a day to around 60 on slow weekend days and 400+ on active days. Theo shows a post by Lauren using the same gardener analogy.",
       "kind": "point",
       "topics": [
-        "agent-friendly-codebases",
-        "t3-code"
+        "t3-code",
+        "agent-friendly-codebases"
       ],
       "things": [
         "T3 Code",
@@ -360,21 +324,32 @@
       ],
       "claims": [
         {
-          "t": 2620,
-          "text": "PRs merged per day went from a steady 2 to 20 to around 60 on busy days after the codebase was maintained.",
+          "t": 2609,
+          "text": "T3 Code now merges 400+ PRs on active days because its codebase is well maintained.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 2676,
-      "end": 2700,
-      "title": "Closing remarks and request for feedback",
-      "summary": "Theo asks viewers whether they want more videos on maintaining codebases, says he has never enjoyed his work more, and signs off.",
+      "end": 2720,
+      "title": "Outro",
+      "summary": "Theo offers to cover his garden-maintenance techniques in more videos and says he has never enjoyed his work more.",
       "kind": "outro",
-      "topics": [],
+      "topics": [
+        "engineering-careers"
+      ],
       "things": [],
       "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 133,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "CodeRabbit Secure deep-scans past code and every PR for reachability, exploitability and blast radius; 14 days free."
     }
   ]
 }

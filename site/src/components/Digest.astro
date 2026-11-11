@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { fmt, href, shortDate, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, shortDate, yt, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -9,9 +9,11 @@ interface Props {
 }
 const { video: v, titleLink = "video" } = Astro.props;
 const d = v.digest;
+// Theo's own sponsors and disclosures; sponsors of a video he is reacting to aren't his.
+const sponsors = (v.sponsors ?? []).filter((s) => s.relation !== "reacted-video");
 ---
 
-<section class="video" data-nav>
+<section class="video" id={`v-${v.id}`} data-nav>
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
   <p class="meta">
@@ -20,6 +22,23 @@ const d = v.digest;
     {titleLink === "video" && <Fragment> · <a href={href(`/v/${v.id}/`)}>{v.segments.length} segments</a></Fragment>}
     {titleLink === "youtube" && <Fragment> · <a href={v.url}>watch on YouTube</a></Fragment>}
   </p>
+  {
+    sponsors.map((s) => (
+      <p class="sponsor">
+        {s.relation === "paid" ? (
+          <Fragment>
+            Sponsored by {v.sponsor?.url ? <a href={v.sponsor.url} rel="sponsored noopener">{s.name}</a> : s.name}
+            {" · "}<span class="who">{s.firsthand ? "Theo uses it:" : "The read:"}</span> {s.take}
+          </Fragment>
+        ) : (
+          <Fragment>
+            <span class="who">Disclosure:</span> Theo invested in {s.name} · {s.take}
+          </Fragment>
+        )}
+        <a class="ts" href={yt(v.id, s.t)}>{fmt(s.t)}</a>
+      </p>
+    ))
+  }
   {d && <p class="gist">{d.summary}</p>}
   {
     d?.points.map((p) => {
@@ -38,5 +57,15 @@ const d = v.digest;
         <div class="leaf">{line}</div>
       );
     })
+  }
+  {
+    titleLink === "youtube" && (
+      <p class="credits">
+        Video and words by <a href={CHANNEL_URL}>Theo (t3.gg)</a>
+        {v.editor && <Fragment>, edited by <a href={`https://www.youtube.com/@${v.editor}`}>@{v.editor}</a></Fragment>}
+        {v.sources?.length ? <Fragment> · his sources: {v.sources.map((u, i) => <Fragment>{i > 0 && ", "}<a href={u}>{new URL(u).hostname.replace(/^www\./, "")}</a></Fragment>)}</Fragment> : null}
+        {" · "}<a href={v.url}>watch the video</a>
+      </p>
+    )
   }
 </section>

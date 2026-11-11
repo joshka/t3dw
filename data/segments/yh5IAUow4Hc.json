@@ -7,13 +7,13 @@
     "duration": 2900,
     "chapters": []
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 96,
       "title": "Fable 5.2 and Mythos 5.2 release intro",
-      "summary": "Theo says the Fable and Mythos 5.2 release is confusing after the 5.5 family, and that he spent the day testing it and will cover benchmarks, cost, and subscription usage. He sets up the video as a detailed one filmed at 1:15 in the morning.",
+      "summary": "Anthropic released Fable 5.2 and Mythos 5.2 after the Opus, Sonnet and Haiku 5.5 family. It is state of the art on Artificial Analysis, about 4.5 to 5 points ahead of Gemini 4 Carbon, and the announcement post contains 29 em dashes.",
       "kind": "intro",
       "topics": [
         "anthropic-models"
@@ -22,33 +22,39 @@
         "Fable 5.2",
         "Mythos 5.2",
         "Opus 5.5",
-        "Sonnet 5.5",
-        "Haiku 5.5"
+        "Fable 5.1",
+        "Gemini 4 Carbon",
+        "Artificial Analysis"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 96,
+          "text": "Fable 5.2 is an incredible model but should be used specifically and carefully.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 96,
-      "end": 186,
-      "title": "Blacksmith CI sponsor read",
-      "summary": "Theo says his T3 Code release build takes 10 minutes 42 seconds and that moving CI to Blacksmith runners made his Linux builds four times faster, at half GitHub's price. He credits Codesmith, Blacksmith's CI agent, for right-sizing machines to cut costs.",
+      "end": 208,
+      "title": "Blacksmith sponsor read",
+      "summary": "A full T3 Code release build in CI now takes 10 minutes 42 seconds. The slow jobs were the ones not on Blacksmith, whose Linux runners emulating Windows beat GitHub's Windows ARM runner by 4x at half the price.",
       "kind": "sponsor",
       "topics": [
         "compute-and-infra"
       ],
       "things": [
         "Blacksmith",
-        "Codesmith",
         "T3 Code",
         "GitHub"
       ],
       "claims": []
     },
     {
-      "start": 186,
-      "end": 300,
-      "title": "Launch post claims on migrations, devices and physics",
-      "summary": "The announcement says Fable and Mythos 5.2 improved coding, reasoning and vision, helped engineers finish infeasible migrations, designed three electronic devices, and formalized Fermat's last theorem in 30 hours. Theo notes he already rewrote TypeScript in Rust with Opus, and that Fable and Mythos are the same underlying model with different access controls.",
+      "start": 208,
+      "end": 345,
+      "title": "Announcement claims and Fable vs Mythos",
+      "summary": "Anthropic claims software migrations, three electronic devices designed from scratch, two black hole physics problems solved and Fermat's last theorem formalized in 30 hours. Fable and Mythos are the same model with different safeguards, explained as one restaurant with two differently guarded entrances.",
       "kind": "point",
       "topics": [
         "anthropic-models",
@@ -57,94 +63,58 @@
       "things": [
         "Fable 5.2",
         "Mythos 5.2",
-        "Opus 5.5"
-      ],
-      "claims": [
-        {
-          "t": 277,
-          "text": "Fable and Mythos are the same underlying model, with Mythos having lighter request filtering behind a stricter access gate.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 300,
-      "end": 392,
-      "title": "Mythos access, output speed and new pricing",
-      "summary": "Cyber and biology access to Mythos goes through separate verification programs. The release claims 30% faster output than Fable 5.1 and Mythos 5.1, and prices the model at $8 per million input tokens and $40 per million output, with an optional fast mode at twice the price for 2.5 times the speed.",
-      "kind": "point",
-      "topics": [
-        "anthropic-models",
-        "safety-and-alignment"
-      ],
-      "things": [
-        "Fable 5.2",
-        "Mythos 5.2",
-        "Claude Fable 5.1",
-        "Mythos 5.1"
-      ],
-      "claims": [
-        {
-          "t": 368,
-          "text": "The fast mode price increase is steep enough that Theo thinks it is not worth it, especially compared with OpenAI's ultra fast mode.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 392,
-      "end": 476,
-      "title": "Anthropic's when-to-use guidance and Opus 5.5 as daily driver",
-      "summary": "Anthropic recommends Opus 5.5 as the strongest daily driver, with Fable or Mythos for the most ambitious open-ended work and Sonnet or Haiku for lighter tasks. Fable 5.2 can act as an adviser to other models or as an orchestrator delegating to smaller ones. Theo agrees with the Opus 5.5 recommendation but not the rest.",
-      "kind": "point",
-      "topics": [
-        "anthropic-models"
-      ],
-      "things": [
         "Opus 5.5",
-        "Fable 5.2",
-        "Sonnet 5.5",
-        "Haiku 5.5"
+        "TS Rust"
       ],
       "claims": [
+        {
+          "t": 253,
+          "text": "Infeasible software migrations may not be a new unlock since he already rewrote TypeScript in Rust with Opus.",
+          "kind": "claim"
+        },
+        {
+          "t": 300,
+          "text": "Mythos is only less likely to have a third party block the request or response; the model is identical.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 345,
+      "end": 476,
+      "title": "Pricing, fast mode and when to use Fable",
+      "summary": "Fable 5.2 costs $8 per million input and $40 per million output and outputs up to 30% faster than 5.1. New fast mode costs 2x for 2.5x speed; the system card is 264 pages, and Anthropic recommends Opus 5.5 as the daily driver with Fable as adviser or orchestrator.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Mythos 5.2",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 345,
+          "text": "Paying twice as much for 2.5x speed is a better deal than OpenAI's fast modes.",
+          "kind": "claim"
+        },
         {
           "t": 455,
-          "text": "Opus 5.5 is the best daily driver, and Theo agrees with that strongly.",
-          "kind": "recommendation"
+          "text": "Opus 5.5 is the strongest daily driver.",
+          "kind": "claim"
         }
       ]
     },
     {
       "start": 476,
-      "end": 661,
-      "title": "Public benchmark wins and Theo's own codebase evals",
-      "summary": "Fable 5.2 leads Artificial Analysis by 4.5 to 5 points over Gemini 4 Carbon and scores 74.6 on agentic science research, up from 52.6 for Fable 5.1. In Theo's own evals analyzing TS Rust and T3 Code, Fable 5.2 underperforms Opus and Sonnet and beats OpenAI models, which Theo attributes to it being too clever and occasionally missing context.",
-      "kind": "point",
-      "topics": [
-        "verification-and-evals",
-        "anthropic-models"
-      ],
-      "things": [
-        "Fable 5.2",
-        "Opus 5.5",
-        "Sonnet 5.5",
-        "Gemini 4 Carbon",
-        "Artificial Analysis",
-        "Frontier Code"
-      ],
-      "claims": [
-        {
-          "t": 568,
-          "text": "Fable 5.2 is underperforming Opus and Sonnet in Theo's own analysis and review evals, and it is the smart team member who sometimes misses the full situation.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 661,
-      "end": 794,
-      "title": "Max reasoning effort is worse and CAD gains",
-      "summary": "Fable 5.2 Max scores worse than X high on most coding benchmarks, and Theo says Max costs far more while often overthinking and making mistakes. Fable 5.2 high costs about the same as Opus 5.5 X high. The CAD benchmark shows a large hardware engineering gain, which Theo expects to ramp fast in electrical engineering.",
+      "end": 568,
+      "title": "Anthropic's official benchmark results",
+      "summary": "Fable 5.2 leads agentic coding over GPT-6 Astra and agentic science research, jumping from 52.6 on Fable 5.1 to 74.6, past Astra's 68.1. Mythos scored around 90% on CVE rediscovery and 85.1 on protein design; it was slightly behind Opus 5.5 on one knowledge Elo bench.",
       "kind": "point",
       "topics": [
         "anthropic-models",
@@ -152,136 +122,195 @@
       ],
       "things": [
         "Fable 5.2",
+        "Mythos 5.2",
+        "GPT-6 Astra",
         "Opus 5.5",
-        "Frontier Code",
-        "CAD bench"
+        "Gemini 4 Carbon"
       ],
       "claims": [
         {
-          "t": 727,
-          "text": "Fable 5.2 Max will score worse on most coding tasks, so developers should not use it.",
-          "kind": "recommendation"
-        }
-      ]
-    },
-    {
-      "start": 794,
-      "end": 909,
-      "title": "Anthropic's Claude-written code and showcase migrations",
-      "summary": "Anthropic says over 90% of changes merged into its codebase are written by Claude, and Theo guesses his own T3 Code is about 95% Claude-written. A team of agents migrated a production service from Python to Rust and made it start 26 times faster, and an engineer had Fable 5.2 design a prototype OS that ran drivers and a network stack in 8 days.",
-      "kind": "point",
-      "topics": [
-        "engineering-careers",
-        "agent-friendly-codebases",
-        "long-running-agents"
-      ],
-      "things": [
-        "Fable 5.2",
-        "Opus",
-        "Boris",
-        "Claude",
-        "Anthropic"
-      ],
-      "claims": [
-        {
-          "t": 816,
-          "text": "Most of the code in Theo's T3 Code is written by Claude, around 95 percent or more.",
+          "t": 523,
+          "text": "Much of this model's gains are in sciences outside computer science.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 909,
-      "end": 1019,
-      "title": "Fish slop lead-in and science and robotics results",
-      "summary": "Theo says he landed about 20 PRs with the model since 11 AM and will build fish slop next. Fable 5.2 reportedly solved two open black hole physics problems, improved protein folding, formalized Fermat's last theorem, and tops the RoboDogjo robotics benchmark.",
+      "start": 568,
+      "end": 682,
+      "title": "Theo's own benches and the spiky Fable",
+      "summary": "On his codebase analysis and PR review evals, Fable 5.2 underperforms Opus and Sonnet while beating OpenAI models. He compares it to a smart teammate who half-listens and sometimes says something nonsensical or brilliant.",
       "kind": "point",
       "topics": [
-        "anthropic-models",
-        "other-models"
-      ],
-      "things": [
-        "Fable 5.2",
-        "RoboDogjo",
-        "Fermat's last theorem"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1019,
-      "end": 1109,
-      "title": "Mixed research results and ZDR driving enterprise adoption",
-      "summary": "Theo finds Fable 5.2 has novel ideas for data analysis but makes unsupported jumps and forgets to check external timelines. Fable has ZDR off, so enterprise users need the new frontier safeguard beta to run containers on their own infrastructure, already used by Bridgewater, Salesforce and Stripe. Theo says ZDR compatibility drove Opus 5.5 adoption at businesses.",
-      "kind": "point",
-      "topics": [
-        "safety-and-alignment",
+        "verification-and-evals",
         "anthropic-models"
       ],
       "things": [
         "Fable 5.2",
         "Opus 5.5",
-        "Bridgewater",
-        "Salesforce",
-        "Stripe"
+        "Sonnet 5.5",
+        "TS Rust",
+        "T3 Code",
+        "Lakebed"
       ],
       "claims": [
         {
-          "t": 1087,
-          "text": "Opus 5.5 was the first highly capable model that enterprises could use without losing ZDR, which drove wide adoption.",
+          "t": 615,
+          "text": "Fable has a wise owl problem of trying to be too clever.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 1109,
-      "end": 1175,
-      "title": "Opus 5.5 takes over T3 Code traffic",
-      "summary": "Opus 5.5 reached about 63 percent of turns in T3 Code, the first model above 50 percent, and Codex had been about 60 percent before. Claude's share is now about 78 percent and still rising, according to Theo's Slopolytics site, which combines Artificial Analysis and T3 Code numbers.",
+      "start": 682,
+      "end": 794,
+      "title": "Reasoning effort and why to skip Max",
+      "summary": "Fable 5.2 Max scores worse than X high on most coding tasks, and Fable high costs about the same as Opus 5.5 X high. Bench CAD showed a large gain in hardware engineering.",
       "kind": "point",
       "topics": [
         "anthropic-models",
-        "openai-models",
-        "t3-code"
+        "verification-and-evals"
       ],
       "things": [
+        "Fable 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 727,
+          "text": "Developers should not use Max reasoning effort with Fable 5.2.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 749,
+          "text": "Max mode should be gated behind a settings toggle like full access mode.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 794,
+          "text": "Hardware and electrical engineering will ramp fast in the near future.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 794,
+      "end": 930,
+      "title": "Anthropic's coding claims feel modest now",
+      "summary": "Anthropic says over 90% of merged changes are written by Claude, versus 95%+ in T3 Code. A Python to Rust migration starting 26x faster and an 8-day prototype OS no longer impress him given his Rust rewrites and upcoming Ubuntu-based T3 OS.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus 5.5",
+        "Boris",
+        "T3 Code",
+        "T3 OS",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 816,
+          "text": "Boris has said the remaining 10% is also Claude but not attributed.",
+          "kind": "claim"
+        },
+        {
+          "t": 863,
+          "text": "His Opus-written Rust rewrite was 20 to 100 times faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 930,
+      "end": 1064,
+      "title": "Science, robotics and data analysis results",
+      "summary": "He tested from 11am to 1am and landed about 20 PRs. Fable solved black hole physics problems, does protein folding, Fermat formalization and robotics; for data analysis it has novel ideas but forgets to check outside timelines like model release dates.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "We are very likely close to a cancer cure from AI.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1064,
+      "end": 1175,
+      "title": "ZDR, enterprise adoption and Opus dominance",
+      "summary": "Fable still lacks ZDR, with a new enterprise frontier safeguard beta at Bridgewater, Salesforce and Stripe. ZDR availability drove Opus 5.5 adoption; it reached over 60% of T3 Code turns within days, and Slopolytics shows Claude at about 78% after Codex had led.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
         "Opus 5.5",
         "Codex",
         "Slopolytics",
-        "Artificial Analysis"
+        "Artificial Analysis",
+        "T3 Code"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1109,
+          "text": "No model had broken 50% of T3 Code turns before Opus 5.5.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 1175,
       "end": 1335,
-      "title": "Codebase analysis and code review evals",
-      "summary": "In analysis of TS Rust, 61 Sol made 38 claims with none false for $4.19 in 29 minutes, while Fable 5.2 made 61 claims with four wrong for about $23. On T3 Code, Opus came first, Terra second, and Fable third with six false claims out of 83. Fable reviews 8 PRs in about 120 minutes, far slower than GPT models at 20 to 30 minutes, but it skips nitpicks other models get stuck on.",
+      "title": "Codebase analysis and PR review evals",
+      "summary": "On TS Rust, GPT-6.1 Sol made 38 claims with none false in 29 minutes for $4.19, while Fable 5.2 made 61 claims with 4 wrong for about $23. Fable took about 120 minutes to review 8 PRs versus 20 to 30 for GPT models, but nitpicks less.",
       "kind": "point",
       "topics": [
         "verification-and-evals",
-        "code-review"
+        "code-review",
+        "openai-models"
       ],
       "things": [
         "GPT-6.1 Sol",
-        "Terra",
+        "GPT-6 Astra",
         "Fable 5.2",
         "Opus 5.5",
+        "Terra",
         "TS Rust",
         "T3 Code"
       ],
       "claims": [
         {
-          "t": 1268,
-          "text": "Fable 5.2 takes about 120 minutes to review 8 PRs, which kills much of its value.",
+          "t": 1223,
+          "text": "GPT-6.1 Sol is a workhorse for analysis with great value for the money.",
+          "kind": "claim"
+        },
+        {
+          "t": 1290,
+          "text": "If Fable thinks a PR is good to go, it usually is.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 1335,
-      "end": 1494,
-      "title": "Redesign mishap and Fable's separate weekly limit",
-      "summary": "Theo had Fable redesign a usage visualization that Opus made, and the redesign obscured the gap between models. On the $200 plan there is a weekly limit and a separate 7-day Fable limit, and every two points burned on Fable count as one point on the regular limit. Theo says he used to leave accounts with no Fable left but half the weekly limit remaining.",
+      "end": 1472,
+      "title": "Fable's ugly chart and how limits work",
+      "summary": "Fable's redesign of his usage page failed to visualize differences. On the $200 plan the Fable 7-day limit is separate, and every two Fable points cost one weekly point, so Fable alone uses only half the week.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits",
@@ -290,81 +319,80 @@
       "things": [
         "Fable 5.2",
         "Opus 5.5",
-        "Claude $200 plan",
-        "Claude $100 plan"
+        "Claude Code"
       ],
-      "claims": [
-        {
-          "t": 1381,
-          "text": "Fable usage counts double against the regular weekly limit, so using all Fable limit still leaves half the week.",
-          "kind": "claim"
-        }
-      ]
+      "claims": []
     },
     {
-      "start": 1494,
-      "end": 1632,
-      "title": "Model resets and $200 plan value math",
-      "summary": "Accounts get one, two or three Fable resets depending on age, and burning one returns half the weekly limit without shifting the weekly timer, unlike Codex resets. Theo calculates that maxing Opus 5.5 on the $200 plan yields about $14,000 of API-equivalent usage, roughly 73 times the subscription price.",
-      "kind": "point",
-      "topics": [
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "Opus 5.5",
-        "Codex",
-        "Claude $200 plan"
-      ],
-      "claims": [
-        {
-          "t": 1584,
-          "text": "Maxing Opus 5.5 on the $200 plan gets about $14,000 of API-equivalent usage a month, roughly 73 times the price.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 1632,
-      "end": 1745,
-      "title": "Fable's price cuts and model size speculation",
-      "summary": "Mythos was first announced at $25 input and $125 output per million tokens, then dropped to $10 and $50 after a compute deal with SpaceX. Fable 5.2 runs at 106 tokens per second against Opus at 112, up from 81 to 84 for Fable 5.1. Theo speculates the model is smaller and cheaper to host, and that Anthropic's internal model is a different, larger Fable.",
-      "kind": "point",
-      "topics": [
-        "anthropic-models",
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "Mythos",
-        "Fable 5.1",
-        "Opus 5.5",
-        "SpaceX"
-      ],
-      "claims": [
-        {
-          "t": 1724,
-          "text": "Fable 5.2 is almost certainly smaller than Fable 5.1, which is why it is cheaper and faster.",
-          "kind": "prediction"
-        }
-      ]
-    },
-    {
-      "start": 1745,
-      "end": 1888,
-      "title": "Margins, subscription math and token throughput",
-      "summary": "Theo says the price cut halved Anthropic's margin, which lines up with cutting the subscription allowance in half. A max Fable user gets about $3,000 of Fable 5.2 usage then Opus for the rest of the month, a 73x multiplier falling to 15x if only Fable is used. Fable with Opus gives about 20 percent fewer turns than all-Opus but more finished threads.",
+      "start": 1472,
+      "end": 1584,
+      "title": "Fable model resets tested live",
+      "summary": "Accounts got one to three Fable resets by age. Burning one restored half the weekly limit and kept the existing timer, unlike Codex resets which restart timers.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits"
       ],
       "things": [
         "Fable 5.2",
-        "Opus 5.5",
-        "Claude $200 plan"
+        "Codex",
+        "Tibo"
       ],
       "claims": [
         {
-          "t": 1793,
-          "text": "A user who maxes Fable only gets about a 15x multiplier, down 80 percent from 73x.",
+          "t": 1540,
+          "text": "Claude resets are easier to plan around than Codex resets, though Codex gives more of them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1584,
+      "end": 1702,
+      "title": "Subscription value and Fable price history",
+      "summary": "Using only Opus 5.5, the $200 plan yields about $14,500 to $15,000 a month at API prices, about 73x. Mythos was announced at $25/$125 per million, then cut to $10/$50 after a SpaceX compute deal.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.2",
+        "Mythos 5.2",
+        "SpaceX"
+      ],
+      "claims": [
+        {
+          "t": 1607,
+          "text": "API prices are inflated and enterprises subsidize subscribers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1702,
+      "end": 1888,
+      "title": "Fable 5.2 is smaller, and usage math",
+      "summary": "Fable 5.2 runs at 106 TPS versus Opus at 112 and Fable 5.1's 81 to 84, so he concludes it is a smaller model. Maxing Fable yields about $3,000 of Fable plus about $7,000 of Opus a month; Fable-only drops the multiplier from 73x to 15x.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Fable 5.1",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1702,
+          "text": "Fable 5.2 is without question smaller or cheaper to host than Fable 5.1.",
+          "kind": "claim"
+        },
+        {
+          "t": 1865,
+          "text": "Fable plus Opus gets more threads overall because Fable finishes threads in fewer turns.",
           "kind": "claim"
         }
       ]
@@ -372,158 +400,187 @@
     {
       "start": 1888,
       "end": 1981,
-      "title": "Fable's front end design tests and the design skill",
-      "summary": "Theo tests five front end designs from a generated site with the design skill on, rating some animations as good and others as Tailwind template slop. With the design skill turned off, he says the output is cluttered with star styles and brutalist cards. He concludes the model needs the design skill to avoid generic output.",
-      "kind": "point",
+      "title": "Frontend design with and without skill",
+      "summary": "Five landing page designs with the design skill had decent animations and colors. Without the skill it produced Tailwind template slop with star and brutalist styles.",
+      "kind": "demo",
       "topics": [
         "design-and-ui"
       ],
       "things": [
-        "Fable 5.2",
-        "Tailwind"
+        "Fable 5.2"
       ],
       "claims": [
         {
           "t": 1959,
-          "text": "Without the design skill, Fable 5.2 output is generic template slop, so the skill is required.",
-          "kind": "claim"
+          "text": "Fable needs the design skill or you get slop UI.",
+          "kind": "recommendation"
         }
       ]
     },
     {
       "start": 1981,
       "end": 2073,
-      "title": "Fable needs handholding and stops at small decisions",
-      "summary": "Theo says Fable 5.2 needs more handholding than Opus, since it spirals on minor decisions even though it unblocks itself on hard problems. He adjusted his agent.md to stop the eyebrow text and subheadings, and says it is better at writing prose and skills for TStack.",
+      "title": "Needing to handhold Fable",
+      "summary": "He had to stay in the loop more than with Opus because Fable spirals on unimportant decisions. An agents file change cut its eyebrow text and subheadings, and it writes prose well.",
       "kind": "point",
       "topics": [
         "anthropic-models",
-        "harnesses"
+        "agent-friendly-codebases"
       ],
       "things": [
         "Fable 5.2",
         "Opus 5.5",
-        "TStack"
+        "Council",
+        "T-Stack"
       ],
-      "claims": [
-        {
-          "t": 2027,
-          "text": "Fable 5.2 can get stuck spiraling on unimportant decisions in long runs, even though it solves hard problems.",
-          "kind": "claim"
-        }
-      ]
+      "claims": []
     },
     {
       "start": 2073,
       "end": 2191,
-      "title": "Terra debugs a slow VPS and the storage fix",
-      "summary": "Terra was asked why the Cup 2 VPS set up T3 Code work 3.2 to 3.3 times slower than three physical machines and gave nonsense charts. Fable 5.2 answered that Cup 2 is a VPS with no local NVMe drives, and that pnpm spent 5.5 of the 6.3 extra seconds creating and linking small files, with XFS on a VDO volume adding per-operation delay.",
-      "kind": "point",
+      "title": "Terra vs Fable on slow storage",
+      "summary": "Terra repeatedly gave confusing answers on why machine Cup 2 set up T3 Code worktrees 3.2 to 3.3x slower. Fable said plainly it is a VPS while the others are physical machines with local NVMe drives.",
+      "kind": "demo",
       "topics": [
         "openai-models",
+        "anthropic-models",
         "compute-and-infra"
       ],
       "things": [
         "Terra",
         "Fable 5.2",
-        "Cup 2",
-        "pnpm",
-        "XFS"
+        "Opus 5.5",
+        "T3 Code"
       ],
-      "claims": [
-        {
-          "t": 2144,
-          "text": "The slowdown on the VPS comes from pnpm spending 5.5 of the 6.3 extra seconds creating and linking small files on a slower volume.",
-          "kind": "claim"
-        }
-      ]
+      "claims": []
     },
     {
       "start": 2191,
-      "end": 2278,
-      "title": "MCP setup guidance and device flow check",
-      "summary": "Theo says Opus and Muse recommended an MCP setup that required a hidden link to an endpoint that errors. Fable 5.2 checked his history, confirmed the device flow is only needed for CLI and remote agents, and pushed back on the guide as oversold and too focused on review over building.",
-      "kind": "point",
+      "end": 2324,
+      "title": "MCP guidance pushback and safe mode bug",
+      "summary": "Opus 5.5 and Muse Wonderful recommended a useless visible link to the MCP endpoint; Fable rejected it and confirmed his device flow idea using his history. But it put his email into a safe-mode dashboard banner meant to hide it.",
+      "kind": "demo",
       "topics": [
-        "harnesses"
+        "anthropic-models",
+        "harnesses",
+        "other-models"
       ],
       "things": [
-        "MCP",
-        "Muse",
+        "Fable 5.2",
         "Opus 5.5",
-        "Fable 5.2"
+        "Muse Wonderful"
       ],
       "claims": [
         {
-          "t": 2212,
-          "text": "The device flow is only needed for CLI and remote agents, and Fable 5.2 confirmed that from the history.",
+          "t": 2302,
+          "text": "You still have to audit Fable's outputs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2324,
+      "end": 2433,
+      "title": "More capable, not more autonomous",
+      "summary": "Fable gets unblocked and solves hard problems in long runs but does not make better human-judgment decisions. A strong Lakebed audit turned out to be from Opus 5.5 high by mistake.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus 5.5",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 2412,
+          "text": "Opus 5.5 is still extremely good, especially for the price.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 2278,
+      "start": 2433,
       "end": 2500,
-      "title": "Safe mode email leak, autonomy limits and analytics diagram",
-      "summary": "Fable 5.2 put Theo's email into a safe mode banner that was supposed to hide it, and Theo says Fable is not better at decisions without human input, only at not getting blocked on hard problems. Opus 5.5 gave good Lakebed audit feedback on backups and abuse email, and Fable's Sloth House explainer lacked the architecture diagram until Theo asked again.",
-      "kind": "point",
+      "title": "Architecture explainer missing diagram",
+      "summary": "Fable made a nice looking explainer for his analytics tool but omitted the architecture diagram he asked it to update. It added one after he complained.",
+      "kind": "demo",
       "topics": [
-        "anthropic-models",
-        "safety-and-alignment",
         "design-and-ui"
       ],
       "things": [
         "Fable 5.2",
-        "Opus 5.5",
-        "Lakebed",
-        "Sloth House",
         "Cloudflare"
       ],
-      "claims": [
-        {
-          "t": 2324,
-          "text": "Fable 5.2 is not better at making decisions by itself in long runs, though it is better at not getting blocked.",
-          "kind": "claim"
-        }
-      ]
+      "claims": []
     },
     {
       "start": 2500,
+      "end": 2592,
+      "title": "Claude Code doubling key presses",
+      "summary": "Claude Code was doubling every key press live during recording. He says T3 Code has many flaws but nothing that bad.",
+      "kind": "tangent",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2592,
       "end": 2729,
-      "title": "Fish slop demos with Fable and Opus",
-      "summary": "Theo built fish slop in Claude Code, where a bug made every keypress double, and says T3 Code is far from bug-free but handles this. The Fable build runs much better than OpenAI's Astra version, but the Opus build has better gameplay and stays coherent over long runs, so he thinks a combination of the two is best.",
+      "title": "Fish slop game Fable vs Opus",
+      "summary": "Fable's fish game looked better and ran better than OpenAI outputs after a second pass, but gameplay was less fun than the Opus version, which he played to completion.",
       "kind": "demo",
       "topics": [
         "anthropic-models",
-        "t3-code",
-        "verification-and-evals"
+        "openai-models"
       ],
       "things": [
         "Fable 5.2",
         "Opus 5.5",
-        "Claude Code",
-        "T3 Code",
-        "Astra",
-        "fish slop"
+        "GPT-6 Astra"
       ],
       "claims": [
         {
-          "t": 2616,
-          "text": "Fable's fish slop build runs much better than anything Theo has gotten from an OpenAI model.",
-          "kind": "claim"
-        },
-        {
           "t": 2706,
-          "text": "Opus makes more fun games, while Fable makes them look better and stays more coherent over long runs.",
+          "text": "Opus makes more fun games while Fable makes them look better and stays more coherent.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 2729,
-      "end": 2842,
-      "title": "Opus 5.5 versus Fable 5.2 and why it is 5.2",
-      "summary": "Theo calls Fable 5.2 the best big model and Opus 5.5 the workhorse that does exactly what it is told. He explains the 5.2 name by saying the gap between Sonnet 5.5 and Opus 5.5 is bigger than the gap from Opus 5.5 to Fable 5.2, so the version number did not rise to 5.5.",
+      "end": 2773,
+      "title": "Opus workhorse vs clever Fable",
+      "summary": "Anthropic has both the best big model and the best practical model. Opus 5.5 does exactly what it is told while Fable tries to be clever.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 2637,
+          "text": "A combination of Opus and Fable is the way to go.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2773,
+      "end": 2865,
+      "title": "Why it is 5.2 and not 5.5",
+      "summary": "Opus 4.5 and 5.5 became his everything model and Fable 5.2 did not. The gap from Opus 5.5 to Fable 5.2 is smaller than Sonnet to Opus, so it did not earn 5.5.",
       "kind": "point",
       "topics": [
         "anthropic-models"
@@ -531,31 +588,34 @@
       "things": [
         "Fable 5.2",
         "Opus 5.5",
-        "Opus 4.5",
         "Sonnet 5.5"
       ],
       "claims": [
         {
-          "t": 2820,
-          "text": "Fable 5.2 is named 5.2 because the gap between Opus 5.5 and Fable is smaller than the gap between Sonnet 5.5 and Opus 5.5.",
-          "kind": "claim"
+          "t": 2842,
+          "text": "Fable 5.2 will be about four times cheaper in a month or two.",
+          "kind": "prediction"
         }
       ]
     },
     {
-      "start": 2842,
-      "end": 2889,
-      "title": "Closing remarks and sign-off",
-      "summary": "Theo says he is exhausted and hopes no new models come out this week, joking about GTA 6 as a distraction. He thanks Anthropic for the wins and signs off.",
+      "start": 2865,
+      "end": 2895,
+      "title": "Sign off",
+      "summary": "He is exhausted and hopes no new models drop this week.",
       "kind": "outro",
-      "topics": [
-        "anthropic-models"
-      ],
-      "things": [
-        "Anthropic",
-        "GTA 6"
-      ],
+      "topics": [],
+      "things": [],
       "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 96,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code full release builds take 10m42s; emulating Windows on Blacksmith Linux runners was 4x faster than GitHub's Windows ARM runner, at half price."
     }
   ]
 }

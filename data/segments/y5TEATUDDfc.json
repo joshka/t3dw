@@ -44,27 +44,25 @@
       }
     ]
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 65,
-      "title": "Anthropic adds Ultra tier and drops 5-hour limit for verified accounts",
-      "summary": "The $200 a month plan, previously the 20x plan, is now called Ultra, and its 5-hour limit is removed for verified Ultra accounts. The change is limited to verified accounts, which is a caveat he calls weird.",
+      "title": "Anthropic introduces Ultra tier",
+      "summary": "Anthropic added an Ultra tier, the same $200/month plan as the old 20x, with the 5-hour limit removed but only for verified Ultra accounts. The cheaper plans keep the 5-hour limits.",
       "kind": "intro",
       "topics": [
         "subscriptions-and-limits"
       ],
       "things": [
         "Anthropic",
-        "Claude Ultra",
-        "Claude Max 20x",
-        "T3 Code"
+        "Claude"
       ],
       "claims": [
         {
           "t": 21,
-          "text": "Anthropic removed the 5-hour limit on the $200 plan, which is the same plan as the old 20x.",
+          "text": "Ultra costs the same $200 a month as the previous 20x plan and removes the 5-hour limit for verified accounts.",
           "kind": "claim"
         }
       ]
@@ -72,77 +70,74 @@
     {
       "start": 65,
       "end": 154,
-      "title": "Greptile sponsor read on code review tiers",
-      "summary": "Greptile is a code review platform with a sandbox that runs your code to check PRs, a docs knowledge base that stays synced with code and is exposed over MCP, and three review tiers with base and Apex levels for large PRs of 20-plus files.",
+      "title": "Greptile sponsor read",
+      "summary": "Greptile review agents run PR code in a sandbox, keep a knowledge base synced to the codebase and exposed over MCP, and offer tiers from a cheap base review to an Apex tier for large PRs.",
       "kind": "sponsor",
       "topics": [
-        "code-review",
-        "harnesses"
+        "code-review"
       ],
       "things": [
-        "Greptile",
-        "MCP"
+        "Greptile"
       ],
       "claims": []
     },
     {
       "start": 154,
-      "end": 243,
-      "title": "Claude 5x and 20x names only refer to the 5-hour limit",
-      "summary": "The 5x and 20x plan names only describe the 5-hour limit, and the weekly limits were added later as usage patterns changed. Max 20x got a weekly limit set at 10 times Pro, and Anthropic's head of Claude subscriptions apologized for the confusion.",
+      "end": 266,
+      "title": "Why the 5x and 20x names were misleading",
+      "summary": "The 5x and 20x multipliers only applied to the 5-hour limit; weekly limits on Max 20x were set at 10 times Pro. Mike, head of product for Claude subs, apologized, and the plans are now Free, Pro $20, Max $100, Ultra $200.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits"
       ],
       "things": [
-        "Claude Max 20x",
-        "Claude Pro",
-        "Claude Code",
-        "Anthropic"
+        "Mike",
+        "Claude",
+        "Claude Code"
       ],
       "claims": [
         {
           "t": 220,
-          "text": "The weekly limit on Max 20x is 10 times the Pro limit, while the 20x multiplier only applied to the 5-hour window.",
+          "text": "Max 20x weekly limits were 10 times Pro, not 20 times.",
+          "kind": "claim"
+        },
+        {
+          "t": 266,
+          "text": "For most developers the $200 Ultra plan is more than enough for day-to-day work.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 243,
-      "end": 288,
-      "title": "Claude plan tiers and prices",
-      "summary": "Claude has four plans: Free, Pro at $20 a month, Max at $100, and Ultra at $200. He says the $200 plan is enough for most day-to-day dev work, and he struggled to use half an account on Ultra with his hill climbs turned off.",
-      "kind": "point",
-      "topics": [
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "Claude Pro",
-        "Claude Max",
-        "Claude Ultra"
-      ],
-      "claims": []
-    },
-    {
-      "start": 288,
+      "start": 266,
       "end": 490,
-      "title": "Why the 5-hour limit exists: compute peaks and usage timing",
-      "summary": "The $200 plan can yield up to $12,000 a month in inference, so the 5-hour limit prevents users from burning their weekly allowance during peak hours when compute is scarce. T3 Code prompt volume peaks 7 to 9 a.m. Pacific and has roughly a 2x gap between its lowest and highest points.",
+      "title": "Why 5-hour limits exist: peak compute",
+      "summary": "The 5-hour limit stops subscribers from burning the weekly allowance during peak hours when Anthropic sells compute to enterprises. T3 Code analytics show prompts peak 7-9am Pacific with a 2x gap from the evening lull, and Codex resets land late at night or on weekends.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits",
-        "compute-and-infra"
+        "compute-and-infra",
+        "t3-code"
       ],
       "things": [
+        "Anthropic",
         "T3 Code",
-        "Claude Ultra",
         "Codex"
       ],
       "claims": [
         {
           "t": 312,
-          "text": "The $200 subscription can get up to $12,000 a month in inference value.",
+          "text": "The $200 plan can get you as much as $12,000 a month in inference at API prices.",
+          "kind": "claim"
+        },
+        {
+          "t": 358,
+          "text": "T3 Code prompt volume peaks 7-9am Pacific on weekdays with roughly a 2x gap versus evening lows.",
+          "kind": "claim"
+        },
+        {
+          "t": 445,
+          "text": "$200 subscriptions make labs little or no money; the goal is to get developers used to spending that much so employers pay API prices.",
           "kind": "claim"
         }
       ]
@@ -150,31 +145,31 @@
     {
       "start": 490,
       "end": 584,
-      "title": "May SpaceX compute deal doubles Claude Code 5-hour limits",
-      "summary": "In May Anthropic signed a multi-billion dollar deal to use SpaceX's GPUs from an old data center, which let it double Claude Code's 5-hour rate limits and remove the peak-hour reductions. He says the limits were about GPU availability for enterprises, not dollar costs.",
+      "title": "SpaceX compute deal doubled Claude Code limits",
+      "summary": "In May Anthropic's multi-billion dollar SpaceX compute partnership let it double Claude Code 5-hour limits and drop peak-hour reductions. The limits track GPU availability for enterprise sales, not the dollar cost of usage.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits",
         "compute-and-infra"
       ],
       "things": [
-        "SpaceX",
         "Anthropic",
+        "SpaceX",
         "Claude Code"
       ],
       "claims": [
         {
-          "t": 535,
-          "text": "Anthropic doubled the Claude Code 5-hour rate limits after the SpaceX compute deal.",
+          "t": 560,
+          "text": "Anthropic cares about GPU availability for enterprises, not how much subscriber usage would cost at API prices.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 584,
-      "end": 765,
-      "title": "Verification rules for removing limits and distillation concerns",
-      "summary": "Newer accounts keep a temporary limit until verified, and verifying a phone number at checkout does not remove it, which can be checked under settings usage. He links the verification to distillation, where people burn subscriptions to generate training data, and says roughly 30% of the weekly limit fits in one 5-hour window.",
+      "end": 698,
+      "title": "Opaque account verification and distillation",
+      "summary": "Anthropic won't explain what verification means; phone verification doesn't count and no session bar means verified. Theo ties it to Chinese labs burning cheap subs to generate distillation data, and estimates one 5-hour window allows about 30% of weekly usage.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits",
@@ -182,80 +177,109 @@
       ],
       "things": [
         "Anthropic",
-        "Claude Ultra"
-      ],
-      "claims": [
-        {
-          "t": 674,
-          "text": "One 5-hour window can use roughly 30% of the weekly limit, so about three and a half windows fit in a week.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 765,
-      "end": 875,
-      "title": "T3 Code burns the 5-hour limit 1.8 times faster than the CLI",
-      "summary": "The doubled 5-hour limit only applies to Claude Code, while T3 Code uses about 1.8 times more of the 5-hour window per token than the interactive CLI. He says the $20 and $100 tiers are worse off, and the agent SDK users face a 50% decrease in the 5-hour limit.",
-      "kind": "point",
-      "topics": [
-        "t3-code",
-        "subscriptions-and-limits",
-        "harnesses"
-      ],
-      "things": [
-        "T3 Code",
-        "Claude Code",
-        "Claude Agent SDK",
-        "Open Code"
-      ],
-      "claims": [
-        {
-          "t": 809,
-          "text": "Agent SDK apps get a 50% decrease in the 5-hour limits.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 875,
-      "end": 964,
-      "title": "Claude Code entry point fix and multi-account caveats",
-      "summary": "Setting the Claude Code entry point from SDK-TS to T3 Code avoids the limit issue, and he got permission to merge that change. He uses a CLI proxy with a setup he shared in the FAQ and says it has worked for at least 4 months without problems.",
-      "kind": "point",
-      "topics": [
-        "t3-code",
-        "subscriptions-and-limits",
-        "harnesses"
-      ],
-      "things": [
-        "T3 Code",
-        "Claude Code",
-        "CLI proxy"
-      ],
-      "claims": []
-    },
-    {
-      "start": 964,
-      "end": 1020,
-      "title": "Outro with preview of Codex limits comparison",
-      "summary": "He says a video on the new Codex limits and how they compare to Claude is coming soon, since the Codex plans were a poor value before this change. He asks viewers to subscribe and share their thoughts.",
-      "kind": "outro",
-      "topics": [
-        "openai-models",
-        "subscriptions-and-limits"
-      ],
-      "things": [
-        "Codex",
         "Claude"
       ],
       "claims": [
         {
-          "t": 986,
-          "text": "The new Codex plan math is very different now, and a video comparing Codex and Claude limits is coming soon.",
-          "kind": "prediction"
+          "t": 651,
+          "text": "Labs seeking distillation data use subscriptions because $200 buys about $12,000 of inference.",
+          "kind": "claim"
+        },
+        {
+          "t": 674,
+          "text": "About 30% of the weekly limit fits in one 5-hour window, so roughly three and a half windows per week.",
+          "kind": "claim"
         }
       ]
+    },
+    {
+      "start": 698,
+      "end": 831,
+      "title": "Agent SDK burns 5-hour limits faster",
+      "summary": "The doubling only applied to Claude Code itself; T3 Code users on the Agent SDK use about 1.8x more of the 5-hour window per token, and Open Code also uses the Agent SDK. Pro and Max users are hit hardest since Ultra no longer has 5-hour limits.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Open Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 720,
+          "text": "T3 Code uses around 1.8 times more of the 5-hour window per token than the interactive Claude Code CLI.",
+          "kind": "claim"
+        },
+        {
+          "t": 787,
+          "text": "Open Code's Claude subscription support also runs through the Agent SDK.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 831,
+      "end": 964,
+      "title": "Entry point fix merged for T3 Code",
+      "summary": "Changing the Claude Code entry point field from SDK-TS to anything else removes the penalty; Theo got permission mid-recording to merge a PR reporting T3 Code as the entry point. He personally routes through CLI proxy and shares his multi-account setup in a gist while disclaiming ban risk.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 875,
+          "text": "Once the release ships, T3 Code users will get the same 5-hour and weekly usage as Claude Code directly.",
+          "kind": "prediction"
+        },
+        {
+          "t": 942,
+          "text": "Theo has used his CLI proxy multi-account setup for at least 4 months without issues.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 964,
+      "end": 1010,
+      "title": "Teaser for new Codex limits video",
+      "summary": "OpenAI also released a new Codex plan, and Theo says a follow-up comparing Codex and Claude limits is coming since Codex value has changed.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Tibo"
+      ],
+      "claims": [
+        {
+          "t": 986,
+          "text": "Before this change Codex plans were not a good value compared to Claude plans.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 65,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Review agents run PR code in sandboxes, an MCP-exposed knowledge base syncs with code, and tiers range from cheap base to Apex reviews."
     }
   ]
 }

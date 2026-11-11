@@ -60,257 +60,256 @@
       }
     ]
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 138,
-      "title": "Robin's UI critique and the hill climb premise",
-      "summary": "Theo answers a critic who said T3 Code needs a UI or UX pass, and says he spent about 18 hours across five models and 30-plus review rounds building an agent loop that produces better UI. He introduces the T3 Code beta toggle for the new design.",
+      "title": "Robin's complaint and the UI hill climb premise",
+      "summary": "A commenter named Robin says T3 Code's UI is bad and asks Theo to hire a designer. Theo explains T3 Code has no revenue, and says he spent about 18 hours across five models and 30-plus review rounds hill climbing UI quality, now available as a toggle in the T3 Code beta tab.",
       "kind": "intro",
       "topics": [
         "design-and-ui",
+        "t3-code",
         "verification-and-evals"
       ],
       "things": [
         "T3 Code",
-        "Claude",
-        "Opus 5.5"
+        "Claude"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 89,
+          "text": "Turning UI design into a hill climb across five models produced good UI for a real product.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 138,
       "end": 250,
       "title": "Magic Patterns sponsor read",
-      "summary": "Magic Patterns generates real code for UI mockups from a screenshot or existing source, and Theo shows it producing three redesign options for T3 Code, including a sidebar moved to the right. He says customers include Ramp, Vanta and DoorDash.",
+      "summary": "Theo uses Magic Patterns on a T3 Code screenshot and gets three alternative designs as real code, including a right-side sidebar, threads below, and a compact sidebar option. He says Ramp, Vanta and DoorDash use it.",
       "kind": "sponsor",
       "topics": [
         "design-and-ui"
       ],
       "things": [
-        "Magic Patterns"
+        "Magic Patterns",
+        "T3 Code"
       ],
       "claims": []
     },
     {
       "start": 250,
-      "end": 338,
-      "title": "Robin's criticism and Theo's reply on Twitter",
-      "summary": "A post from Maria said T3 Code could be this generation's VS Code, and Robin replied criticizing the UI. Theo says T3 Code is fully free and open source with no revenue, and he told Robin that PRs are welcome.",
+      "end": 404,
+      "title": "Twitter exchange and the slash goal prompt",
+      "summary": "Maria posted that T3 Code could be this generation's VS Code, Robin replied criticizing fonts, border radius and icons, and Theo responded \"PRs welcome.\" He then screenshotted the exchange and ran a /goal prompt asking for a UI overhaul until the council scored screenshots at least 9 out of 10.",
       "kind": "point",
       "topics": [
-        "t3-code"
+        "t3-code",
+        "design-and-ui"
       ],
       "things": [
+        "Maria",
         "T3 Code",
-        "Robin",
-        "Maria"
+        "Orchestrator V2"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 350,
+          "text": "Adding /goal to a prompt is mostly a way to burn tokens, since a well-written prompt does the same thing.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 338,
-      "end": 447,
-      "title": "Setting up a goal with the council skill",
-      "summary": "Theo gives an agent a /goal to make the UI approved by a council, requiring a score of nine out of 10 on screenshots. The council skill brings in three delegates, Opus 5.5, Muse and GPT-6.1 Sol, to score in read-only review rounds.",
+      "start": 404,
+      "end": 580,
+      "title": "The Council skill and vibe-based scoring",
+      "summary": "Theo announces T-Stack, his public skills repo, including the Council skill that asks Opus 5.5, Muse Wonderful and GPT-6.1 Sol through T3 Code to review work and score it out of 10 per round. He contrasts this with programmatically verifiable hill climbs like MCP context reduction and sending 4x less data to the client.",
       "kind": "point",
       "topics": [
         "verification-and-evals",
-        "design-and-ui",
+        "t3-code",
         "harnesses"
       ],
       "things": [
         "T-Stack",
+        "Council",
         "Opus 5.5",
-        "Muse",
+        "Muse Wonderful",
         "GPT-6.1 Sol",
-        "Codex",
-        "Claude Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 447,
-      "end": 580,
-      "title": "Council scoring scale and first round scores",
-      "summary": "Each delegate gives a score out of 10 per round, and rounds repeat until the scores are high enough to ship. In round one, Opus gave the existing UI a 6, Muse a 6, and Sol a 6.5.",
-      "kind": "point",
-      "topics": [
-        "verification-and-evals",
-        "code-review"
-      ],
-      "things": [
-        "Opus 5.5",
-        "Muse",
-        "GPT-6.1 Sol",
-        "Gemini"
+        "Claude Code",
+        "Codex"
       ],
       "claims": [
         {
+          "t": 536,
+          "text": "Programmatically verifiable hill climbs make sense; UI scoring is vibes since the same screenshot can get three different scores.",
+          "kind": "claim"
+        },
+        {
           "t": 558,
-          "text": "Nine out of 10 and 10 out of 10 are hard enough to reach that if several models give that score, the work is probably better.",
+          "text": "Getting 9 or 10 out of 10 from multiple models probably indicates real improvement.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 580,
-      "end": 649,
-      "title": "Gemini as the jester and its flubs",
-      "summary": "Theo adds Gemini as an unmarked jester reviewer whose scores are ignored. Its round one review reviewed a commit it was never asked about, quoted line numbers up to 173 in a 72-line file, and hallucinated a Tailscale IP address.",
+      "end": 671,
+      "title": "Gemini as the council jester",
+      "summary": "Round one scores were 6 from Opus, 6.5 from Sol, 6 from Muse. Gemini 4 Argon is included as a secret jester whose score is ignored, and Theo lists its flubs, like quoting line 173 in a 72-line file and hallucinating a Tailscale IP.",
       "kind": "tangent",
       "topics": [
-        "other-models"
+        "other-models",
+        "verification-and-evals"
       ],
       "things": [
-        "Gemini",
-        "Antigravity"
+        "Gemini 4 Argon",
+        "Antigravity",
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Muse Wonderful"
       ],
       "claims": []
     },
     {
-      "start": 649,
-      "end": 761,
-      "title": "Council rounds two and three raise scores",
-      "summary": "After round one, Opus went from 6 to 8, Muse from 6 to 7.5 and Sol from 6.5 to 8. Fixes included a softer card radius, a fallback font change and a more readable branch name, and round three scored 9 out of 10 from every delegate.",
-      "kind": "point",
+      "start": 671,
+      "end": 784,
+      "title": "First PR reaches 9 out of 10",
+      "summary": "Round two moved Opus from 6 to 8, Muse from 6 to 7.5 and Sol from 6.5 to 8; round three all gave 9. Changes included fallback font, thread title hierarchy, branch name truncation, card radius and softer inline code.",
+      "kind": "demo",
       "topics": [
         "design-and-ui",
         "verification-and-evals"
       ],
       "things": [
         "Opus 5.5",
-        "Muse",
+        "Muse Wonderful",
         "GPT-6.1 Sol"
       ],
       "claims": []
     },
     {
-      "start": 761,
-      "end": 829,
-      "title": "Theo sets the bar against Claude Code and Codex",
-      "summary": "Theo says the UI is better but not good enough, and compares T3 Code side by side with Claude Code and ChatGPT. He decides to hill climb against those apps, so the models judge T3 Code relative to the competition.",
-      "kind": "point",
-      "topics": [
-        "design-and-ui",
-        "verification-and-evals"
-      ],
-      "things": [
-        "Claude Code",
-        "Codex",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 829,
+      "start": 784,
       "end": 966,
-      "title": "Adding Claude Code and Codex as scored comparisons",
-      "summary": "A new thread received the PR and a request to score T3 Code against Claude Code and Codex. T3 main averaged 7 from Sol, the PR scored 7.4, and Claude Code and Codex started at about 8.3 and 8.5 and rose as T3 improved.",
+      "title": "Comparing against Claude Code and Codex",
+      "summary": "Unsatisfied, Theo started a new thread adding Claude Code and Codex screenshots for comparison, requiring T3 Code to outscore them; it ran almost 18 hours. With comparisons, Sol rated the PR that had scored 9 only 7.4 versus 7 for main.",
       "kind": "point",
       "topics": [
         "design-and-ui",
         "verification-and-evals"
       ],
       "things": [
-        "GPT-6.1 Sol",
-        "Opus 5.5",
-        "Muse",
         "Claude Code",
         "Codex",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 966,
-      "end": 1057,
-      "title": "Gating rounds on Sol's score and Muse usage",
-      "summary": "Theo tells the agent to ask Sol first and bring in Opus and Muse only once Sol's score is high. Sol went from 74 to 81 to 89 to 9, Opus rose from 71 to 87, and Muse ended at 7.9 before a usage error stopped the run.",
-      "kind": "point",
-      "topics": [
-        "verification-and-evals",
-        "subscriptions-and-limits"
-      ],
-      "things": [
         "GPT-6.1 Sol",
-        "Opus 5.5",
-        "Muse",
-        "Codex"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1057,
-      "end": 1100,
-      "title": "UI gains from consistent labels and contrast",
-      "summary": "The redesign now uses consistent labels across surfaces, a calmer sidebar color and text hierarchy, and a consistent border radius and fonts. Body text contrast improved, especially in light mode.",
-      "kind": "point",
-      "topics": [
-        "design-and-ui"
-      ],
-      "things": [
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1100,
-      "end": 1262,
-      "title": "Forked run chasing 9.5 in every category",
-      "summary": "Theo forks the thread into a new worktree with a target of 9.5 in every category and holds Gemini back until other models score well. After about 10 runs, every delegate scored every category at 9.5 or higher, and Gemini gave the highest score at 9.7.",
-      "kind": "point",
-      "topics": [
-        "verification-and-evals",
-        "design-and-ui"
-      ],
-      "things": [
-        "Gemini",
-        "Opus 5.5",
-        "GPT-6.1 Sol",
-        "Claude Code",
-        "Codex",
         "T3 Code"
       ],
       "claims": [
         {
-          "t": 1237,
-          "text": "Telling sub-agents the target score may have influenced their scores, so he might hide the goal from them next time.",
+          "t": 922,
+          "text": "Small changes in prompt and context, like adding comparison apps, drastically change model scores.",
           "kind": "claim"
+        },
+        {
+          "t": 943,
+          "text": "As T3 Code's score rose, the scores for unchanged Claude Code and Codex screenshots rose too.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 966,
+      "end": 1100,
+      "title": "Staged council rounds and resulting UI fixes",
+      "summary": "Muse rated T3 Code 6.2 to 6.9, Claude Code 8.1 and Codex 7.6. To save usage Theo had Sol go first (7.4, 8.1, 8.9, 9), then Opus (7.1 to 8.7 to 9), while Muse sat at 7.9 before a usage error; fixes included consistent labels, sidebar hierarchy, border radius and light mode contrast.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1011,
+          "text": "Codex's UI is incredibly unclear.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1100,
+      "end": 1262,
+      "title": "Forking for a 9.5 target",
+      "summary": "Theo forked the thread into a new worktree targeting 9.5 in every category, holding back slow Gemini. Sol reached exactly 9.5 everywhere, Opus scored lower, and comparison scores shifted with Claude Code rising 8.3 to 9.1 and Codex to 9.0, flipping the gap; it took 10 additional runs.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Code",
+        "Gemini 4 Argon",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1237,
+          "text": "Sub-agents knowing the target score may bias their scoring, so parents should hide the target.",
+          "kind": "recommendation"
         }
       ]
     },
     {
       "start": 1262,
-      "end": 1376,
-      "title": "Cost and subscription usage for the run",
-      "summary": "The runs used about 17.6 hours of parallel agent time and cost roughly $400 in total, with one refinement run costing $152. Theo says that is about $250 after removing the refinement he had not yet shown, and that he used only 30 percent of one subscription.",
+      "end": 1400,
+      "title": "Cost and run time of the experiment",
+      "summary": "About 17.6 hours of parallel agent time; everything shown cost about $250 at API prices, around $400 including a further refinement run that cost $152, all on subscriptions. Theo argues a $200 sub can do about $12,000 of usage a month, so anyone with Claude Code and Codex subs can run this loop.",
       "kind": "point",
       "topics": [
         "subscriptions-and-limits",
-        "compute-and-infra"
+        "verification-and-evals"
       ],
       "things": [
-        "Muse",
-        "Fable",
+        "Muse Wonderful",
+        "Fable 5.2",
         "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Claude Code",
         "Codex"
       ],
       "claims": [
         {
           "t": 1353,
-          "text": "A $200 Claude subscription can cover about $12,000 of usage in a month, so this loop is affordable on a subscription.",
+          "text": "A $200 subscription can do around $12,000 of usage in a month.",
           "kind": "claim"
+        },
+        {
+          "t": 1353,
+          "text": "You can run this UI loop on your own codebase with just Opus and Sol via Claude Code and Codex subs.",
+          "kind": "recommendation"
         }
       ]
     },
     {
-      "start": 1376,
-      "end": 1511,
-      "title": "Ten out of ten run and the color rework",
-      "summary": "A run Theo started that morning reached 10 out of 10 from Sol in every category, and Opus gave mostly 10s with color and contrast at 9.5. Theo added a prompt asking to restore color, and he says the merge button is clearer and the light mode is more readable.",
-      "kind": "point",
+      "start": 1400,
+      "end": 1600,
+      "title": "The 10 out of 10 run with restored color",
+      "summary": "A run targeting 10 out of 10, with a request to restore color after things got too grayscale, got 10s from Sol, mostly 10s from Opus, and eventually 10 from Muse. Theo reviews it live, praising the merge button, contrast and light mode syntax highlighting, and says models blew past what he thought was their limit.",
+      "kind": "demo",
       "topics": [
         "design-and-ui",
         "verification-and-evals"
@@ -318,106 +317,76 @@
       "things": [
         "GPT-6.1 Sol",
         "Opus 5.5",
-        "T3 Code"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1511,
-      "end": 1600,
-      "title": "Simple prompt works and Muse gives 10 out of 10",
-      "summary": "Theo says the skill was basic, just copied screenshots with a request to score them and repeat until the design is good. Muse gave 10 out of 10 after previously hovering around 7.5, and he says the approach is more effective than he expected.",
-      "kind": "point",
-      "topics": [
-        "verification-and-evals",
-        "design-and-ui"
-      ],
-      "things": [
-        "Muse",
+        "Muse Wonderful",
         "T3 Code"
       ],
       "claims": [
         {
           "t": 1533,
-          "text": "Scoring with the LLM and iterating on a screenshot is enough to get good UI without any special skill.",
+          "text": "The council skill is basic; it just gives the model Theo's mental model of comparing screenshots and scoring.",
           "kind": "claim"
         }
       ]
     },
     {
       "start": 1600,
-      "end": 1687,
-      "title": "Programmatic MCP eval of 88 failure cases",
-      "summary": "Theo says programmatic scores beat model judging, and he built an eval for the T3 Code MCP from past failures where models did the wrong thing. Sonnet 5.5 got about 60 of 88 right, and the MCP lets agents spawn sub-agents, read threads and open projects.",
+      "end": 1845,
+      "title": "MCP tool description eval hill climb",
+      "summary": "Theo turned past cases of models misusing T3 Code's MCP into an eval of over 2,000 lines; Sonnet 5.5 initially got about 60 of 88. He had the agent reach a perfect score, then cut descriptions to a third, yielding 52% fewer tokens and 78% fewer with tool search on, now in nightly.",
       "kind": "point",
       "topics": [
         "verification-and-evals",
+        "t3-code",
         "harnesses"
       ],
       "things": [
-        "T3 Code MCP",
-        "Sonnet 5.5"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1687,
-      "end": 1775,
-      "title": "Workshopping tool descriptions and cutting context",
-      "summary": "A 2,000-plus line eval PR was written by an agent, with scores moving from 66 of 85 down to 63 of 85 after some changes. The next goal was to cut the tool descriptions to a third of their size while keeping a perfect score, which reduced context by 52 percent and 78 percent with tool search on.",
-      "kind": "point",
-      "topics": [
-        "harnesses",
-        "verification-and-evals"
-      ],
-      "things": [
-        "T3 Code MCP",
         "T3 Code",
+        "Sonnet 5.5",
+        "ClickHouse",
         "Claude Code"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1600,
+          "text": "If you turn a problem into a program that gives a score, agents will make that score go up.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1775,
+          "text": "The MCP description changes cut tool tokens 52% in T3 Code and 78% with tool search on.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 1775,
-      "end": 1868,
-      "title": "Nightly release and whether to YOLO merge",
-      "summary": "The tool description change is live in the nightly build and will reach stable soon, and Theo says he spent a lot of tokens to prove the result is better. He says a manual version would have taken months, and he asks chat whether to merge the PR without review.",
-      "kind": "point",
+      "start": 1845,
+      "end": 1910,
+      "title": "Merging the redesign and closing advice",
+      "summary": "Theo considers YOLO merging the redesign, saying LLMs made better UI than anyone on his team. He urges engineers to find ways for models to measure their own work and climb the hill.",
+      "kind": "outro",
       "topics": [
-        "code-review",
         "verification-and-evals",
         "engineering-careers"
       ],
       "things": [
-        "T3 Code",
-        "T3 Code MCP"
+        "T3 Code"
       ],
       "claims": [
         {
-          "t": 1845,
-          "text": "Work like this that used to take months of manual data review is now trivial with LLM-driven evals.",
-          "kind": "claim"
+          "t": 1868,
+          "text": "Being a clever engineer who builds ways for models to score their own work is extremely productive right now.",
+          "kind": "recommendation"
         }
       ]
-    },
+    }
+  ],
+  "sponsors": [
     {
-      "start": 1868,
-      "end": 1920,
-      "title": "Closing thoughts on rewarding agents for success",
-      "summary": "Theo says that building programmatic scores that agents can climb is the key to making them produce good work. He says being a clever engineer who sets up these loops is fun right now, and he signs off.",
-      "kind": "outro",
-      "topics": [
-        "engineering-careers",
-        "verification-and-evals"
-      ],
-      "things": [],
-      "claims": [
-        {
-          "t": 1890,
-          "text": "If you find a way to score an agent's task and reward success, agents will climb the hill and produce good results.",
-          "kind": "claim"
-        }
-      ]
+      "t": 160,
+      "name": "Magic Patterns",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He fed it a T3 Code screenshot and got three code-backed redesigns, including a compact sidebar idea he might consider."
     }
   ]
 }

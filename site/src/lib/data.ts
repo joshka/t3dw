@@ -26,9 +26,15 @@ export type Video = {
   url: string;
   date: string;
   duration: number;
+  blurb?: string;
+  sponsor?: { name: string | null; url: string | null } | null;
+  sources?: string[];
+  sponsors?: { t: number; name: string; relation: "paid" | "invested" | "reacted-video"; firsthand: boolean; take: string }[];
+  editor?: string | null;
   segments: Segment[];
   digest?: Digest;
 };
+export const CHANNEL_URL = "https://www.youtube.com/@t3dotgg";
 export type Topic = { slug: string; title: string; about: string };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
@@ -37,10 +43,13 @@ export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, 
 
 export const videos: Video[] = readdirSync(join(DATA, "segments"))
   .map((f) => {
-    const { video, segments } = json("segments", f);
+    const { video, segments, sponsors = [] } = json("segments", f);
     const digestFile = join(DATA, "digests", f);
+    const metaFile = join(DATA, "videos", f); // from `pnpm pull`: sponsor, sources, blurb, editor
     return {
       ...video,
+      ...(existsSync(metaFile) ? json("videos", f) : {}),
+      sponsors,
       segments: segments.map((s: Omit<Segment, "key">) => ({ ...s, key: `${video.id}@${s.start}` })),
       digest: existsSync(digestFile) ? json("digests", f) : undefined,
     };

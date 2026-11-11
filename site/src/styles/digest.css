@@ -41,6 +41,14 @@ h2 a{color:var(--title)}
 .meta{color:var(--mut);font-size:.82rem;font-variant-numeric:tabular-nums;margin:0 0 .9rem}
 .meta b{color:var(--fg2);font-weight:600}
 
+/* sponsor and credits: muted like meta, present on every video because they're Theo's due */
+.sponsor{color:var(--mut);font-size:.82rem;margin:-.6rem 0 .9rem;max-width:52rem}
+.sponsor + .sponsor{margin-top:-.7rem}
+.sponsor .who{color:var(--fg2);font-weight:500}
+.sponsor a{color:var(--fg2)}
+.credits{color:var(--mut);font-size:.82rem;margin:1.2rem 0 0}
+.credits a{color:var(--fg2)}
+
 /* summary paragraph */
 .gist{color:var(--fg2);line-height:1.62;max-width:52rem;margin:0 0 1.1rem}
 
@@ -74,7 +82,7 @@ code{font-size:.9em}
 
 /* keyboard navigation: the selected block gets an accent bar in the left margin */
 [data-nav]{position:relative;scroll-margin-top:1rem}
-[data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;border-radius:2px;background:var(--acc)}
+[data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;background:var(--acc)}
 section.video.current::before{top:1.75rem;bottom:0}
 #keyhelp{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--hover);border:1px solid var(--faint);
   color:var(--fg2);font-size:.85rem;padding:.5rem .9rem;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
@@ -121,3 +129,20 @@ section.video:first-of-type h2{margin-top:1.25rem}
 
 /* pagefind: inherit our palette */
 .pagefind-ui{--pagefind-ui-primary:var(--acc);--pagefind-ui-text:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--faint);--pagefind-ui-tag:var(--hover);--pagefind-ui-font:inherit;margin-top:1rem}
+
+/* feed timeline: month markers in the flow, a sticky rail beside it on wide screens */
+body.has-rail{max-width:86rem}
+.with-rail{display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:3rem}
+.rail{position:relative}
+.timeline{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;display:flex;flex-direction:column;
+  font-size:.8rem;padding-left:.75rem;border-left:1px solid var(--faint);scrollbar-width:thin}
+.tl-month{color:var(--fg);font-weight:600;margin:.9rem 0 .25rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.tl-month:first-child{margin-top:0}
+.tl-video{display:flex;gap:.5rem;padding:.12rem .4rem;margin-left:-.4rem;border-left:2px solid transparent;color:var(--mut);line-height:1.35}
+.tl-video:hover{background:var(--hover);color:var(--fg2);text-decoration:none}
+.tl-video.active{color:var(--fg);background:var(--hover);border-left-color:var(--acc)}
+.tl-date{flex:none;width:1.6rem;text-align:right;font-variant-numeric:tabular-nums}
+.tl-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month{margin:3rem 0 -.5rem;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--fg2)}
+.month-count{font-weight:400;text-transform:none;letter-spacing:0;color:var(--mut);margin-left:.4rem}
+@media (max-width:1100px){.with-rail{display:block}.rail{display:none}body.has-rail{max-width:68rem}}

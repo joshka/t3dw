@@ -17,13 +17,14 @@ Josh accepted the recommendations except where noted.
 8. **Domain.** `t3rants.joshka.net`. It's already the default in `astro.config.mjs` and avoids base-path bugs.
 9. **`prototype/`.** Delete it before the first commit. It's superseded, and it's the only Python in the repo.
 10. **The name.** Keep "t3 rants" for now and ask Theo about it in the same message as decision 4.
+11. **GitHub and deploy.** Skipped for now (Josh: local use comes first; the Cloudflare deploy is publishing and comes later). Phase 2 deploy steps wait for that.
 
 ## What each video produces
 
 | File | Made by | Contents |
 | --- | --- | --- |
-| `cache/subs/<id>.*` | `pnpm fetch` (yt-dlp) | Captions and info.json. Git-ignored, never published. |
-| `data/videos/<id>.json` | `pnpm fetch` (no model) | Title, date, duration, chapters, `sponsor {name, url}`, `sources[]` from the description. |
+| `cache/subs/<id>.*` | `pnpm pull` (yt-dlp) | Captions and info.json. Git-ignored, never published. |
+| `data/videos/<id>.json` | `pnpm pull` (no model) | Title, date, duration, chapters, `sponsor {name, url}`, `sources[]` from the description. |
 | `data/segments/<id>.json` | `pnpm segment` (Opus 5.5) | As today. Chapters go into the prompt as hints. |
 | `data/digests/<id>.json` | `pnpm digest` (Opus 5.5) | As today, plus `model`, `reviewed`, `verified`. |
 | `cache/verify/<id>.json` | `pnpm verify` (Opus 5.5) | Each number, quote and attribution with the transcript line that supports it. |
@@ -132,8 +133,8 @@ Ordered by how much each helps once there are 100+ videos.
 ## Build order
 
 1. Phase 0 commit (done).
-2. `fetch.ts` with `data/videos/` and sponsor parsing, and the sponsor line on the site. It closes the shareability gap and needs no model.
-3. `check.ts`, run against the 10 existing digests and segments. It will show how noisy the number check is before anything depends on it.
+2. `fetch.ts` (`pnpm pull`) with `data/videos/` and sponsor parsing, and the sponsor line on the site (done). It closes the shareability gap and needs no model.
+3. `check.ts` (done: 0 errors, 1 known false positive; it caught a misplaced timestamp and two paraphrases in quotation marks). It will show how noisy the number check is before anything depends on it.
 4. Opus re-segment, then `digest.ts` calibrated against the hand-written digests.
 5. `verify.ts`, then deploy with `noindex` and write to Theo.
 6. `pnpm update` and the 90-day backfill. Scheduling once the Linux VM exists.

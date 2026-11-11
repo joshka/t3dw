@@ -7,13 +7,13 @@
     "duration": 2969,
     "chapters": []
   },
-  "model": "claude-haiku-5-5",
+  "model": "claude-opus-5-5",
   "segments": [
     {
       "start": 0,
       "end": 67,
-      "title": "Dismissing a tweet that says harnesses don't matter",
-      "summary": "Theo says he saw a post comparing harness preferences to tabs versus spaces and calls it the last video he will make about harnesses. He says he will explain what a harness is and why they barely matter now.",
+      "title": "Intro and the harnesses don't matter tweet",
+      "summary": "Theo jokes about his own tweet comparing harness preferences to tabs versus spaces and says this will be his last video about harnesses, explaining what they are and why they barely matter now.",
       "kind": "intro",
       "topics": [
         "harnesses"
@@ -25,121 +25,124 @@
     },
     {
       "start": 67,
-      "end": 159,
-      "title": "Sponsor read for Vercel's Eve agent framework",
-      "summary": "Eve is a Vercel framework for building agents that you and your AI can understand. Agents are defined in an instruction.md file with skills, TypeScript tools, sandboxes, and channels to Slack, Discord, and Teams.",
+      "end": 168,
+      "title": "Sponsor read for Vercel Eve",
+      "summary": "Vercel's Eve is a framework for building agents from folders and files: instruction.md, skills, TypeScript tools, sandbox, channels like Slack and Discord, MCP connections, sub agents and schedules. Theo and Dara used it to build a t3bot in Discord that can take over and land PRs.",
       "kind": "sponsor",
-      "topics": [],
+      "topics": [
+        "harnesses"
+      ],
       "things": [
         "Vercel",
         "Eve",
-        "Next.js",
         "Discord",
-        "Slack",
-        "Teams"
+        "Claude Code",
+        "T3 Code"
       ],
       "claims": []
     },
     {
-      "start": 159,
-      "end": 453,
-      "title": "Developers obsess over details that stop mattering",
-      "summary": "Theo argues that engineers care about things like tabs versus spaces that barely matter, and that abstractions from assembly to C to Prettier moved the line up. He says AI tab complete made memorizing algorithms matter less, letting him win Advent of Code by naming algorithms and hitting tab.",
+      "start": 168,
+      "end": 409,
+      "title": "Layers of what developers care about",
+      "summary": "He ranks what matters from tabs versus spaces up through functions, algorithms, frameworks, languages, architecture, engineers and product, and shows how abstractions like C, Prettier and AI tab-completion pushed the line of what devs need to care about upward.",
       "kind": "point",
       "topics": [
         "engineering-careers"
       ],
       "things": [
         "Prettier",
-        "C",
         "Advent of Code"
       ],
       "claims": [
         {
-          "t": 453,
-          "text": "Engineers are predisposed to caring about things they shouldn't care about.",
+          "t": 204,
+          "text": "",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 453,
-      "end": 590,
-      "title": "Frameworks and languages losing attention as models improve",
-      "summary": "Theo says the latest Next.js releases got less Twitter traffic than his T3 Code posts, and that he rewrote TypeScript in Rust with models. He says Claude found severe flaws in Cloudflare's pipeline that Cloudflare had not noticed and thanked him for the report.",
+      "start": 409,
+      "end": 613,
+      "title": "Frameworks, languages and architecture falling to models",
+      "summary": "Next.js releases now get less attention than his T3 Code posts, he rewrote TypeScript in Rust, and Claude helped him trace failures in Cloudflare's pipeline and write a report the Cloudflare CTO asked him about.",
       "kind": "point",
       "topics": [
         "engineering-careers",
-        "verification-and-evals"
+        "long-running-agents"
       ],
       "things": [
         "Next.js",
-        "Rust",
-        "TypeScript",
-        "Claude",
-        "Cloudflare"
+        "TS Rust",
+        "Cloudflare",
+        "Claude"
       ],
       "claims": [
         {
-          "t": 566,
-          "text": "In some specific cases Claude is now better at architecture than companies like Cloudflare.",
+          "t": 500,
+          "text": "Programming languages are now an implementation detail that can be swapped in a loop.",
           "kind": "claim"
         },
         {
-          "t": 588,
-          "text": "Developers who think these changes are not happening will lose their jobs in 3 months.",
+          "t": 566,
+          "text": "Claude found severe flaws in Cloudflare's pipeline that Cloudflare was unaware of.",
+          "kind": "claim"
+        },
+        {
+          "t": 590,
+          "text": "Developers who don't accept these changes will lose their jobs within months.",
           "kind": "prediction"
         }
       ]
     },
     {
-      "start": 590,
-      "end": 684,
-      "title": "LLMs only generate text, so harnesses supply the tools",
-      "summary": "Theo asks chat what LLMs do and says all of the answers amount to generating text. He argues that a model producing only text still needs a harness to turn that text into actions like editing files.",
+      "start": 613,
+      "end": 896,
+      "title": "What a harness is, the kitchen analogy",
+      "summary": "LLMs only generate text; a harness gives them a syntax to respond in so it can read files, edit files, run commands or call APIs. An LLM without a harness is a chef in an empty kitchen or a programmer without a keyboard.",
       "kind": "point",
       "topics": [
         "harnesses"
       ],
       "things": [],
-      "claims": []
+      "claims": [
+        {
+          "t": 871,
+          "text": "An LLM without a harness can describe what it would do but cannot act.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 684,
-      "end": 871,
-      "title": "Kitchen and keyboard analogy for why models need harnesses",
-      "summary": "Theo compares a chef in an empty kitchen and a programmer without a keyboard to an LLM without tools. A harness is a special syntax the model can respond in, which tells the harness to read a file, edit a file, push to GitHub, or run a command.",
+      "start": 896,
+      "end": 1035,
+      "title": "Interface or harness quiz with Claude Code",
+      "summary": "Twitch and YouTube are interfaces, the Claude Agent SDK is a harness, and Claude Code is an interface bundling a harness, citing Anthropic's own docs distinguishing the SDK from the CLI.",
       "kind": "point",
       "topics": [
         "harnesses"
-      ],
-      "things": [],
-      "claims": []
-    },
-    {
-      "start": 871,
-      "end": 1013,
-      "title": "Sorting Twitch, Agent SDK, and Claude Code into interface or harness",
-      "summary": "Theo puts Twitch and YouTube in the interface category and the Claude Code Agent SDK in the harness category. He argues Claude Code is an interface that bundles the Agent SDK harness, citing Anthropic's docs that recommend the SDK for embedding and the CLI for interactive use.",
-      "kind": "point",
-      "topics": [
-        "harnesses",
-        "anthropic-models"
       ],
       "things": [
-        "Twitch",
-        "YouTube",
         "Claude Code",
         "Claude Agent SDK",
+        "Twitch",
+        "YouTube",
         "Anthropic"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 941,
+          "text": "Claude Code is an interface that bundles a harness, the Agent SDK.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 1013,
+      "start": 1035,
       "end": 1196,
-      "title": "T3 Code is an interface, and tools live inside harnesses",
-      "summary": "Theo defines an agent as an LLM plus a harness and says T3 Code is an interface, not a harness. Pi ships with almost no tools beyond bash, while Claude Code includes sub-agent and file tools, and Kua adds screenshot, click, and type tools.",
+      "title": "Tools, agents and the tool plane",
+      "summary": "T3 Code is an interface, not a harness. An agent is a harness plus an LLM. Pi ships basically only bash while Claude Code ships many tools, and plugins like the TypeScript plugin or Kua add tools without being harnesses. His what is a harness article is on t3.gg.",
       "kind": "point",
       "topics": [
         "harnesses",
@@ -150,35 +153,48 @@
         "Pi",
         "Claude Code",
         "Kua",
-        "TypeScript plugin"
+        "TypeScript"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1151,
+          "text": "Kua computer use tools are expected to land in T3 Code soon.",
+          "kind": "prediction"
+        }
+      ]
     },
     {
       "start": 1196,
       "end": 1424,
-      "title": "MCP as a data plane that lets T3 Code bridge other harnesses",
-      "summary": "Theo says MCPs like Supabase and PostHog give agents access to external data without living inside the harness. The T3 Code MCP lets Claude Code search T3 Code history, message threads, and spawn sub-agents on Codex or other harnesses without the harness changing.",
+      "title": "MCP data plane and the T3 Code MCP",
+      "summary": "MCPs are bindings to things outside the harness, like a cookbook left in the kitchen. T3 Code exposes its features through an MCP so existing Claude Code subscriptions, skills and plugins keep working while agents can search history, message threads and spawn sub agents in other harnesses like Codex or Antigravity.",
       "kind": "point",
       "topics": [
         "harnesses",
         "t3-code"
       ],
       "things": [
-        "MCP",
+        "T3 Code",
         "Supabase",
         "PostHog",
-        "T3 Code MCP",
+        "Claude Code",
         "Codex",
-        "Claude Code"
+        "Antigravity",
+        "Grok"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 1287,
+          "text": "Tools ship code into a harness while MCPs are bindings to code living elsewhere.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 1424,
       "end": 1584,
-      "title": "Engineers chase the layer above where they got stuck",
-      "summary": "Theo traces his career from language wars to framework wars over Next.js, SvelteKit, Solid.js, and Nuxt. He says he got excited by server rendering, SSR, RSC, ISR, and PPR before the focus moved to AI agents.",
+      "title": "Engineers fixate on the layer above the last one",
+      "summary": "Like music taste locked in at 16, devs get attached to whatever layer was rising when they started. Theo arrived during framework wars like Next.js versus SvelteKit, but enjoys when focus shifts up a layer.",
       "kind": "point",
       "topics": [
         "engineering-careers"
@@ -188,105 +204,79 @@
         "SvelteKit",
         "Solid.js",
         "Nuxt",
-        "React Server Components"
+        "React"
       ],
       "claims": []
     },
     {
       "start": 1584,
       "end": 1723,
-      "title": "Boris of Claude Code didn't know Theo's web dev past",
-      "summary": "Theo says Boris, creator of Claude Code and an early React team member at Meta, had no idea Theo was a web developer. Theo says he moved from Python, Ruby, and Elixir backend work at Twitch and AWS to front-end TypeScript and YouTube, and that he gets along poorly with engineers who resist these shifts.",
-      "kind": "point",
+      "title": "Boris didn't know Theo was a web dev",
+      "summary": "Boris Cherny, an early React team member at Meta, knew Theo only as the AI guy despite many mutual friends, showing how fast the industry focus moved.",
+      "kind": "tangent",
       "topics": [
         "engineering-careers"
       ],
       "things": [
         "Boris",
+        "Claude Code",
         "React",
         "Meta",
-        "Twitch",
-        "AWS",
-        "Elixir"
+        "Gemini"
       ],
       "claims": []
     },
     {
       "start": 1723,
-      "end": 1908,
-      "title": "Skateboarding goofy stance and switch tricks",
-      "summary": "Theo asks viewers about running hurdles and says lead leg choice is a 50-50 split, not handedness. He is goofy-footed and shows a laser flip after a 180 and a switch Casper flip, and explains that skaters are rewarded for learning tricks in both stances.",
-      "kind": "tangent",
-      "topics": [],
-      "things": [
-        "Goofy",
-        "Laser flip",
-        "Casper flip"
-      ],
-      "claims": []
-    },
-    {
-      "start": 1908,
-      "end": 2067,
-      "title": "Skaters and programmers both value doing things the unnatural way",
-      "summary": "Theo compares a JavaScript programmer writing an app in another language to a skater doing a trick switch. He says the best-paid devs can thrive in an ancient C++ codebase even if they seem lost in React, and a FAANG JavaScript specialist can make 500k a year.",
+      "end": 2044,
+      "title": "Skateboarding switch stance analogy",
+      "summary": "Hurdle takeoff leg is a 50-50 split. In skateboarding, learning tricks switch is rewarded even though impractical, like a dev rewriting an app in five languages, while specialists earn more money.",
       "kind": "tangent",
       "topics": [
         "engineering-careers"
       ],
-      "things": [
-        "FAANG",
-        "JavaScript",
-        "C++",
-        "React"
-      ],
-      "claims": []
+      "things": [],
+      "claims": [
+        {
+          "t": 2021,
+          "text": "Specializing deeply in one technology pays more than being a generalist.",
+          "kind": "claim"
+        }
+      ]
     },
     {
-      "start": 2067,
-      "end": 2160,
-      "title": "Mastery makes switching harder, so Theo stays unattached",
-      "summary": "Theo says deep skill in TypeScript or Angular won't matter if agents write the code or React replaces Angular. He moved into TypeScript with no sunk cost, which made it easy to adopt the better tool.",
+      "start": 2044,
+      "end": 2272,
+      "title": "Not getting attached lets you move layers",
+      "summary": "Never mastering one layer makes switching easy. He came to TypeScript without JS baggage and clashed with JS veterans who refused it, and predicts half of Vim users will still use Vim in 5 years while many leave software jobs.",
       "kind": "point",
       "topics": [
         "engineering-careers"
       ],
       "things": [
         "TypeScript",
-        "Angular",
         "React",
-        "Prettier"
-      ],
-      "claims": []
-    },
-    {
-      "start": 2160,
-      "end": 2294,
-      "title": "Holdout JS devs and Vim users stuck in old layers",
-      "summary": "Theo says some old JavaScript developers still argue TypeScript is a waste of time. He predicts that at least half of today's Vim users will still be on Vim in 5 years and most will no longer have software dev jobs, while noting that Vim and Neovim are great tools.",
-      "kind": "point",
-      "topics": [
-        "engineering-careers"
-      ],
-      "things": [
-        "TypeScript",
         "Vim",
-        "Neovim",
-        "VS Code"
+        "Neovim"
       ],
       "claims": [
         {
-          "t": 2236,
-          "text": "Half of people using Vim today will still be using Vim in 5 years and most of them won't have software dev jobs.",
+          "t": 2227,
+          "text": "Most devs make at most one layer transition in their careers.",
+          "kind": "claim"
+        },
+        {
+          "t": 2249,
+          "text": "At least half of today's Vim users will still use Vim in 5 years and most won't be software devs.",
           "kind": "prediction"
         }
       ]
     },
     {
-      "start": 2294,
+      "start": 2272,
       "end": 2430,
-      "title": "Model loyalty and harness dogma as the new Vim debate",
-      "summary": "Theo says hardcore loyalty to one model family is like Vim loyalty, since Claude is strong now but could change within months. He says he would have debated harnesses 6 months ago, and then introduces Michael, creator of Effect, who says he no longer cares which harness is used.",
+      "title": "Harness loyalists are the new Vim guys",
+      "summary": "Editors stopped mattering, models get swapped constantly, and model-family or harness loyalists like Pi fans resemble Vim zealots. Six months ago harness differences were worth debating; now they barely matter.",
       "kind": "point",
       "topics": [
         "harnesses",
@@ -294,77 +284,58 @@
         "openai-models"
       ],
       "things": [
-        "Claude",
-        "Codex",
         "Pi",
-        "Oh My Pi",
-        "Effect",
-        "Neovim",
-        "Michael"
+        "Claude Code",
+        "Codex",
+        "VS Code",
+        "Neovim"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 2317,
+          "text": "Being loyal to a single model family will hurt you because the leader can change at any time.",
+          "kind": "claim"
+        }
+      ]
     },
     {
       "start": 2430,
-      "end": 2564,
-      "title": "Users confused when skills vanish after switching harnesses",
-      "summary": "Theo says Michael's friend Tim uses Clanka, and that Theo gets DMs from users whose Claude skills are missing when they switch to Astra in T3 Code. He compares T3 Code to a food court where you choose the kitchen, and says the model picker is really a harness picker.",
-      "kind": "point",
-      "topics": [
-        "t3-code",
-        "harnesses"
-      ],
-      "things": [
-        "Michael",
-        "Effect",
-        "Clanka",
-        "Tim",
-        "T3 Code",
-        "Astra",
-        "Claude"
-      ],
-      "claims": [
-        {
-          "t": 2500,
-          "text": "The model picker in T3 Code is really a harness picker.",
-          "kind": "claim"
-        }
-      ]
-    },
-    {
-      "start": 2564,
-      "end": 2655,
-      "title": "Models and harnesses are merging, so harness choice fades",
-      "summary": "Theo says models are now trained on harness data, so Claude models behave better in Claude Code and OpenAI models should behave better in Codex. He says Opus 5.5 is a strong value, and that users who switch between Claude Code and Codex in T3 Code should be able to swap with one click.",
+      "end": 2609,
+      "title": "Effect creator stops caring about harnesses",
+      "summary": "Michael Arnaldi tweeted that since using T3 Code he no longer cares which harness runs. T3 Code users don't perceive harnesses, so skills in Claude don't show up in Codex and confuse them; T3 Code is a food court of kitchens.",
       "kind": "point",
       "topics": [
         "harnesses",
-        "openai-models",
-        "anthropic-models"
+        "t3-code"
       ],
       "things": [
-        "Opus 5.5",
+        "Effect",
+        "Michael Arnaldi",
+        "T3 Code",
         "Codex",
         "Claude Code",
-        "T3 Code"
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "Clanka"
       ],
       "claims": [
         {
-          "t": 2610,
-          "text": "Claude models behave better in Claude Code because they are trained on data from the harness.",
+          "t": 2564,
+          "text": "Users not perceiving harnesses is a net positive that lets T3 Code abstract them like swapping a model string.",
           "kind": "claim"
         }
       ]
     },
     {
-      "start": 2655,
+      "start": 2609,
       "end": 2768,
-      "title": "Harness loyalists overspend for a 3 to 5 percent gap",
-      "summary": "Theo says the gap between Claude Code and Codex for running Codex models is about 3 to 5 percent. He says T3 Code is harder to build than Open Code because it must support every harness's quirks, and he is happy for people who spend more for fewer tokens.",
+      "title": "Models trained on their harnesses",
+      "summary": "Models are now trained on harness data, so Claude models do best in Claude Code. Running Codex models in Claude Code versus Codex differs by maybe 3 to 5 percent. Supporting every harness makes T3 Code much harder to build than Open Code.",
       "kind": "point",
       "topics": [
         "harnesses",
-        "subscriptions-and-limits"
+        "t3-code",
+        "openai-models"
       ],
       "things": [
         "Claude Code",
@@ -374,7 +345,17 @@
       ],
       "claims": [
         {
-          "t": 2701,
+          "t": 2609,
+          "text": "Harnesses and models are becoming more tied together as models train on harness data.",
+          "kind": "claim"
+        },
+        {
+          "t": 2632,
+          "text": "If OpenAI catches up, Codex will become clearly better for their models than Claude Code.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2678,
           "text": "The gap between Claude Code and Codex for Codex models is about 3 to 5 percent.",
           "kind": "claim"
         }
@@ -382,43 +363,54 @@
     },
     {
       "start": 2768,
-      "end": 2898,
-      "title": "T3 Code is an agentic development environment, not an IDE",
-      "summary": "Theo defines an IDE as an editor that runs code and tests, then says T3 Code is an ADE, an agentic development environment. He built it because Google's anti-gravity had only a little good stuff, and he wanted an open source, customizable tool for controlling his AI work.",
+      "end": 2921,
+      "title": "T3 Code is an ADE",
+      "summary": "T3 Code interfaces with both humans and harnesses and manages remote machines and environments, making it an Agentic Development Environment. He built it after frustration with Antigravity and expects ADEs to stop mattering soon as people prompt from Slack.",
       "kind": "point",
       "topics": [
-        "t3-code"
+        "t3-code",
+        "harnesses"
       ],
       "things": [
         "T3 Code",
-        "Anti-gravity",
-        "Google",
-        "IDE",
-        "ADE"
+        "Antigravity"
       ],
-      "claims": []
+      "claims": [
+        {
+          "t": 2877,
+          "text": "ADEs will stop mattering in the near future like IDEs did.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2898,
+          "text": "Try T3 Code since it is free and open source.",
+          "kind": "recommendation"
+        }
+      ]
     },
     {
-      "start": 2898,
-      "end": 2964,
-      "title": "Closing request to share the harness article",
-      "summary": "Theo asks viewers to send confused people his what is a harness article on t3.gg and says he hopes to stop talking about harnesses. He predicts he will only return to the topic if someone really breaks something, and signs off.",
+      "start": 2921,
+      "end": 2970,
+      "title": "Outro",
+      "summary": "He hopes to never discuss harnesses again unless a lab breaks something, and asks viewers to send this video or the article to people confused about harnesses.",
       "kind": "outro",
       "topics": [
         "harnesses"
       ],
       "things": [
-        "t3.gg",
-        "Google",
-        "Anti-gravity"
+        "Antigravity",
+        "T3 Code"
       ],
-      "claims": [
-        {
-          "t": 2921,
-          "text": "If he has to talk about harnesses again it will be because someone really screwed something up.",
-          "kind": "prediction"
-        }
-      ]
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Vercel (Eve)",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He and Dara built a t3bot Discord agent with Eve that can take over PRs and land them in their real codebase."
     }
   ]
 }

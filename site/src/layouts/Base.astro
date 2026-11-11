@@ -24,7 +24,7 @@ const nav = [
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
     <title>{title ? `${title} · t3 rants` : "t3 rants"}</title>
   </head>
-  <body>
+  <body class:list={{ "has-rail": Astro.slots.has("rail") }}>
     <header class="site">
       <a class="brand" href={href("/")}>t3 rants</a>
       <nav>
@@ -32,9 +32,22 @@ const nav = [
       </nav>
       <span class="keys-hint"><b>j</b>/<b>k</b> move · <b>o</b> open · <b>?</b> keys</span>
     </header>
-    <main data-pagefind-body>
-      <slot />
-    </main>
+    {
+      Astro.slots.has("rail") ? (
+        <div class="with-rail">
+          <main data-pagefind-body>
+            <slot />
+          </main>
+          <aside class="rail">
+            <slot name="rail" />
+          </aside>
+        </div>
+      ) : (
+        <main data-pagefind-body>
+          <slot />
+        </main>
+      )
+    }
     <footer class="site">
       Unofficial, made with affection. Not affiliated with Theo or t3.gg. Summaries are generated from auto-captions and can be wrong, so check
       the linked moment before quoting.
@@ -47,12 +60,27 @@ const nav = [
       const items = [...document.querySelectorAll<HTMLElement>("[data-nav]")];
       let cur = -1;
       const mark = (i: number) => items.forEach((el, n) => el.classList.toggle("current", n === i));
+      // Selection follows scrolling; j/k and clicks move it and scroll. Scroll tracking pauses during those jumps
+      // so the selection doesn't flicker through the blocks in between.
+      let quietUntil = 0;
       const select = (i: number) => {
         if (!items.length) return;
         cur = Math.max(0, Math.min(items.length - 1, i));
         mark(cur);
+        quietUntil = performance.now() + 700;
         scrollTo({ top: items[cur].getBoundingClientRect().top + scrollY - 16, behavior: "smooth" });
       };
+      let frame = 0;
+      const follow = () => {
+        frame = 0;
+        if (performance.now() < quietUntil) return;
+        const i = items.findLastIndex((el) => el.getBoundingClientRect().top <= 120);
+        // At the bottom of the page the last blocks can't reach the top, so keep a later selection there.
+        const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+        if (atBottom && cur > i) return;
+        if (i >= 0 && i !== cur) mark((cur = i));
+      };
+      addEventListener("scroll", () => (frame ||= requestAnimationFrame(follow)), { passive: true });
       const toggleAll = (root: ParentNode) => {
         const ds = [...root.querySelectorAll("details")];
         const open = ds.some((d) => !d.open);
@@ -74,7 +102,15 @@ const nav = [
         } else return;
         e.preventDefault();
       });
-      items.forEach((el, n) => el.addEventListener("click", () => mark((cur = n))));
+      items.forEach((el, n) => el.addEventListener("click", () => {
+        mark((cur = n));
+        quietUntil = performance.now() + 300;
+      }));
+      // in-page links to a block (e.g. the timeline rail) select it too
+      addEventListener("hashchange", () => {
+        const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (t?.matches("[data-nav]")) select(items.indexOf(t));
+      });
       // a #t-123 link selects and opens that segment
       const target = location.hash && document.querySelector<HTMLElement>(location.hash);
       if (target?.matches("[data-nav]")) {
