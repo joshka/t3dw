@@ -3,6 +3,7 @@
 // Each arc records the videos it includes (with a hash of their segments) and the latest one.
 // A video newer than the latest is appended to the existing paragraph; anything else
 // (an older video, a removed or re-segmented one) rebuilds the topic from the start.
+// Topics from a single video get no arc; the video's digest already covers them.
 //
 //   pnpm arcs                    every topic that needs it
 //   pnpm arcs <slug> [<slug>...] just these
@@ -20,6 +21,7 @@ import { DATA, ROOT, SEGMENTS, writeJson } from "./common.ts";
 
 export const ARCS = join(DATA, "arcs");
 const NON_CONTENT = ["sponsor", "intro", "outro"];
+export const MIN_VIDEOS = 2; // a one-video topic's arc would repeat that video's digest
 
 const Arc = z.object({
   text: z
@@ -89,7 +91,7 @@ let cost = 0;
 
 for (const slug of slugs) {
   const entries = timeline(slug);
-  if (!entries.length) continue;
+  if (entries.length < MIN_VIDEOS) continue;
   const out = join(ARCS, `${slug}.json`);
   const prev = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : null;
   const hashes = Object.fromEntries(entries.map((e) => [e.video.id, hash(e)]));

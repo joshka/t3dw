@@ -152,6 +152,7 @@ for (const f of existsSync(ARCS) ? readdirSync(ARCS) : []) {
         moments.set(`${video.id}@${s.start}`, { date: video.date, text: `${s.title} ${s.summary} ${((s as any).claims ?? []).map((c: any) => c.text).join(" ")}` });
   const vids = new Set([...moments.keys()].map((k) => k.split("@")[0]));
   const missing = [...vids].filter((id) => !(id in a.videos));
+  if (vids.size < 2) warn(where, `topic has ${vids.size} video; arcs need 2 or more, delete data/arcs/${f}`);
   if (missing.length || Object.keys(a.videos).some((id) => !vids.has(id))) warn(where, `out of date (${missing.length} new videos); run pnpm arcs ${slug}`);
   const links = [...a.text.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
   if (!links.length) warn(where, "no moment links");
