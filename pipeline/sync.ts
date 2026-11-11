@@ -1,0 +1,325 @@
+// Bring the site up to date: pull new uploads, then segment, digest and check each one, commit each video that passes,
+// update arcs and related moments, build, and push. A video that fails is held, never the whole run.
+//
+//   pnpm sync                 the normal run (twice a day on the VM)
+//   pnpm sync --no-push       commit locally, don't push
+//   pnpm sync --dry           show what would run, no API calls, no commits
+//   pnpm sync --release <id>  publish a held video as it stands in cache/held/<id>/ (after you've read or fixed it)
+//   pnpm sync --retry <id>    drop a held video's files and regenerate it on this run
+//   pnpm sync --report        held videos and arcs, proposed topics, names the glossary doesn't know (no run)
+//
+// Held work lives in cache/held/: <id>.md says why, <id>/ has the files, arcs/<slug>.md for a rejected arc.
+// A held video or arc is skipped on later runs until it's released or retried, so a bad one costs nothing twice.
+// The run exits 1 when it holds something new or a step fails, so the scheduler can notify.
+import { spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { parseArgs } from "node:util";
+import { parse as parseYaml } from "yaml";
+import { DATA, ROOT, SEGMENTS } from "./common.ts";
+
+const HELD = join(ROOT, "cache", "held");
+const HELD_ARCS = join(HELD, "arcs");
+const LOCK = join(ROOT, "cache", "sync.lock");
+const VIDEOS = join(DATA, "videos");
+const DIGESTS = join(DATA, "digests");
+const ARCS = join(DATA, "arcs");
+// a video's files: what gets committed together, or held together
+const FILES = { video: VIDEOS, segments: SEGMENTS, digest: DIGESTS } as const;
+// check warnings that don't hold a video
+const BENIGN = [/no sponsor link found/, /^no digest$/];
+
+const { values: opts } = parseArgs({
+  options: {
+    "no-push": { type: "boolean" },
+    dry: { type: "boolean" },
+    release: { type: "string", multiple: true, default: [] },
+    retry: { type: "string", multiple: true, default: [] },
+    report: { type: "boolean" },
+    days: { type: "string", default: "7" },
+    limit: { type: "string", default: "10" },
+  },
+});
+
+const readJson = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+const now = () => new Date().toISOString().replace(/\.\d+Z$/, "Z");
+
+/** Run a command in the repo, echoing its output, and return it. */
+function run(cmd: string, args: string[], { quiet = false } = {}) {
+  if (!quiet) console.log(`$ ${cmd === process.execPath ? "node" : cmd} ${args.join(" ")}`);
+  const r = spawnSync(cmd, args, { cwd: ROOT, encoding: "utf8", maxBuffer: 64 << 20 });
+  const out = `${r.stdout ?? ""}${r.stderr ?? ""}`;
+  if (!quiet && out.trim()) console.log(out.trimEnd().replace(/^/gm, "  "));
+  return { ok: r.status === 0, out: r.error ? String(r.error) : out };
+}
+const node = (script: string, args: string[] = [], o?: { quiet?: boolean }) => run(process.execPath, [join("pipeline", script), ...args], o);
+const git = (...args: string[]) => {
+  const r = run("git", args, { quiet: true });
+  if (!r.ok) throw new Error(`git ${args.join(" ")} failed:\n${r.out}`);
+  return r.out.trim();
+};
+
+/** Changed paths under `path` as [status, path], e.g. [" M", "data/arcs/x.json"]. Untrimmed: the status column starts with a space. */
+const changes = (path: string) =>
+  run("git", ["status", "--porcelain", "--untracked-files=all", "--", path], { quiet: true })
+    .out.split("\n")
+    .flatMap((l) => (l.length > 3 ? [[l.slice(0, 2), l.slice(3)] as const] : []));
+
+/** pnpm check for these ids, split into this video's problems and the arc problems. */
+function check(ids: string[]) {
+  const r = node("check.ts", ["--json", "--", ...ids], { quiet: true });
+  let parsed: { errors: string[]; warnings: string[] };
+  try {
+    parsed = JSON.parse(r.out.trim().split("\n").at(-1)!);
+  } catch {
+    const crashed = () => [`error: check crashed: ${r.out.trim().split("\n").slice(-5).join(" ")}`];
+    return { problems: crashed, arcProblems: crashed };
+  }
+  const lines = [...parsed.errors.map((e) => `error: ${e}`), ...parsed.warnings.map((w) => `warning: ${w}`)];
+  const pick = (prefix: string) =>
+    lines.flatMap((l) => {
+      const [level, rest] = [l.slice(0, l.indexOf(": ")), l.slice(l.indexOf(": ") + 2)];
+      if (!rest.startsWith(`${prefix}: `)) return [];
+      const msg = rest.slice(prefix.length + 2);
+      return BENIGN.some((re) => re.test(msg)) ? [] : [`${level}: ${msg}`];
+    });
+  return { problems: (id: string) => pick(id), arcProblems: (slug: string) => pick(`arc ${slug}`) };
+}
+
+const heldIds = () => (existsSync(HELD) ? readdirSync(HELD).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : []);
+const heldArcs = () => (existsSync(HELD_ARCS) ? readdirSync(HELD_ARCS).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : []);
+
+function hold(id: string, step: string, reasons: string[]) {
+  const dir = join(HELD, id);
+  mkdirSync(dir, { recursive: true });
+  for (const [name, from] of Object.entries(FILES)) if (existsSync(join(from, `${id}.json`))) renameSync(join(from, `${id}.json`), join(dir, `${name}.json`));
+  const v = existsSync(join(dir, "video.json")) ? readJson(join(dir, "video.json")) : { title: "?", date: "?" };
+  writeFileSync(
+    join(HELD, `${id}.md`),
+    `# ${id}: ${v.title} (${v.date})\n\nHeld ${now()} at ${step}. https://youtu.be/${id}\n\n## Reasons\n\n${reasons.map((r) => `- ${r.replaceAll("\n", "\n  ")}`).join("\n")}\n\n` +
+      `## Next\n\n- Read or fix the files in cache/held/${id}/, then \`pnpm sync --release ${id}\` to publish them as they are.\n` +
+      `- Or \`pnpm sync --retry ${id}\` to throw them away and regenerate.\n` +
+      `- A \`new:<slug>\` topic needs adding to data/topics.yaml (or renaming in segments.json) first.\n`,
+  );
+  console.log(`HELD ${id} at ${step}: ${reasons[0]}`);
+}
+
+function commitVideo(id: string, note = "") {
+  const paths = Object.values(FILES).map((d) => join(d, `${id}.json`)).filter(existsSync);
+  const v = readJson(join(VIDEOS, `${id}.json`));
+  git("add", "--", ...paths);
+  git("commit", "-q", "-m", `Add ${v.date} ${v.title}${note}`, "-m", `https://youtu.be/${id}\nPublished by pnpm sync.`, "--", ...paths);
+  console.log(`committed ${id}: ${v.title}`);
+}
+
+// ---------- report ----------
+
+if (opts.report) {
+  const since = new Date(Date.now() - Number(opts.days) * 864e5).toISOString().slice(0, 10);
+  const section = (title: string, rows: string[]) => console.log(`\n## ${title}\n\n${rows.length ? rows.join("\n") : "(none)"}`);
+  section(
+    "Held videos",
+    heldIds().map((id) => {
+      const md = readFileSync(join(HELD, `${id}.md`), "utf8");
+      const first = md.match(/^- (.*)$/m)?.[1] ?? "";
+      return `- ${md.split("\n")[0].replace(/^# /, "")}\n  ${md.match(/^Held .*? at \S+/m)?.[0]}; ${first}`;
+    }),
+  );
+  section("Held arcs", heldArcs().map((s) => `- ${s}: ${readFileSync(join(HELD_ARCS, `${s}.md`), "utf8").match(/^- (.*)$/m)?.[1] ?? ""}`));
+  // proposed topics, from held segments (published ones can't carry new: slugs, check holds them)
+  const proposed = new Map<string, Set<string>>();
+  for (const id of heldIds()) {
+    const f = join(HELD, id, "segments.json");
+    if (!existsSync(f)) continue;
+    for (const s of readJson(f).segments) for (const t of s.topics) if (t.startsWith("new:")) proposed.set(t, (proposed.get(t) ?? new Set()).add(id));
+  }
+  section("Proposed topics", [...proposed].map(([t, ids]) => `- ${t.slice(4)} (${[...ids].join(", ")})`));
+  // names in recent segments that the glossary doesn't mention
+  const glossary = readFileSync(join(DATA, "glossary.yaml"), "utf8").toLowerCase();
+  const unknown = new Map<string, Set<string>>();
+  for (const f of readdirSync(SEGMENTS)) {
+    const { video, segments } = readJson(join(SEGMENTS, f));
+    if (video.date < since) continue;
+    for (const s of segments) for (const t of s.things as string[]) if (!glossary.includes(t.toLowerCase())) unknown.set(t, (unknown.get(t) ?? new Set()).add(video.id));
+  }
+  section(
+    `Names not in the glossary (videos since ${since})`,
+    [...unknown].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).map(([t, ids]) => `- ${t} (${ids.size} video${ids.size > 1 ? "s" : ""})`),
+  );
+  console.log("\nMost names are fine as captioned. Add one to data/glossary.yaml only when captions garble it.");
+  process.exit(0);
+}
+
+// ---------- the run ----------
+
+// one run at a time: the timer and a manual run shouldn't race on git
+mkdirSync(join(ROOT, "cache"), { recursive: true });
+try {
+  writeFileSync(LOCK, `${process.pid} ${now()}\n`, { flag: "wx" });
+} catch {
+  const [pid] = readFileSync(LOCK, "utf8").split(" ");
+  let alive = true;
+  try {
+    process.kill(Number(pid), 0);
+  } catch (e) {
+    alive = (e as NodeJS.ErrnoException).code !== "ESRCH"; // EPERM: alive, just not ours
+  }
+  if (alive) {
+    console.error(`another sync is running (pid ${pid}); remove ${LOCK} if it isn't`);
+    process.exit(1);
+  }
+  writeFileSync(LOCK, `${process.pid} ${now()}\n`);
+}
+process.on("exit", () => existsSync(LOCK) && readFileSync(LOCK, "utf8").startsWith(`${process.pid} `) && unlinkSync(LOCK));
+
+const failures: string[] = [];
+const newlyHeld: string[] = [];
+let commits = 0;
+
+if (!opts.dry) {
+  const dirty = git("status", "--porcelain", "--", "data");
+  if (dirty) {
+    console.error(`data/ has uncommitted changes; commit or discard them first:\n${dirty}`);
+    process.exit(1);
+  }
+  if (run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {
+    const r = run("git", ["pull", "--ff-only", "-q"]);
+    if (!r.ok) {
+      console.error("git pull --ff-only failed; sort out the branch by hand");
+      process.exit(1);
+    }
+  }
+}
+
+// releases: the held files as they stand, gated on errors only (the warnings are what you reviewed)
+for (const id of opts.release!) {
+  const dir = join(HELD, id);
+  if (!existsSync(join(dir, "segments.json"))) {
+    failures.push(`release ${id}: nothing held in cache/held/${id}/`);
+    continue;
+  }
+  if (opts.dry) {
+    console.log(`would release ${id}`);
+    continue;
+  }
+  for (const [name, to] of Object.entries(FILES)) if (existsSync(join(dir, `${name}.json`))) renameSync(join(dir, `${name}.json`), join(to, `${id}.json`));
+  const errors = check([id]).problems(id).filter((p) => p.startsWith("error:"));
+  if (!existsSync(join(DIGESTS, `${id}.json`))) errors.push("error: no digest (use --retry to regenerate)");
+  if (errors.length) {
+    hold(id, "release", errors);
+    failures.push(`release ${id}: ${errors[0]}`);
+    continue;
+  }
+  commitVideo(id, " (released after review)");
+  commits++;
+  rmSync(dir, { recursive: true, force: true });
+  rmSync(join(HELD, `${id}.md`), { force: true });
+}
+for (const id of opts.retry!) {
+  if (opts.dry) console.log(`would retry ${id}`);
+  else rmSync(join(HELD, id), { recursive: true, force: true }), rmSync(join(HELD, `${id}.md`), { force: true });
+}
+
+// pull: new uploads -> cache/subs and data/videos
+if (!opts.dry) {
+  const r = node("fetch.ts", ["--limit", opts.limit!]);
+  if (!r.ok) failures.push(`pull: ${r.out.trim().split("\n").at(-1)}`);
+  // fetch rewrites data/videos for held videos too; their copy lives in cache/held
+  for (const id of heldIds()) rmSync(join(VIDEOS, `${id}.json`), { force: true });
+  // metadata changes for published videos (a description edit, a fetch.ts fix)
+  const changed = changes(VIDEOS).filter(([st]) => st === " M").map(([, p]) => p);
+  if (changed.length) {
+    git("commit", "-q", "-m", "Refresh video metadata", "-m", "Published by pnpm sync.", "--", ...changed);
+    commits++;
+  }
+}
+
+// new = metadata but no segments, not held, oldest first so history reads in order
+const held = new Set(heldIds());
+const fresh = readdirSync(VIDEOS)
+  .map((f) => f.replace(".json", ""))
+  .filter((id) => !existsSync(join(SEGMENTS, `${id}.json`)) && !held.has(id))
+  .sort((a, b) => readJson(join(VIDEOS, `${a}.json`)).date.localeCompare(readJson(join(VIDEOS, `${b}.json`)).date));
+console.log(fresh.length ? `new videos: ${fresh.join(" ")}` : "no new videos");
+if (held.size) console.log(`held, skipped: ${[...held].join(" ")} (pnpm sync --report)`);
+
+for (const id of opts.dry ? [] : fresh) {
+  const holdHere = (step: string, reasons: string[]) => (hold(id, step, reasons), newlyHeld.push(id));
+  let r = node("segment.ts", ["--", id]);
+  if (!r.ok) {
+    holdHere("segment", [`segment failed: ${r.out.trim().split("\n").slice(-3).join(" ")}`]);
+    continue;
+  }
+  // check the segments before paying for a digest: unknown or proposed topics, gaps
+  let problems = check([id]).problems(id);
+  if (problems.length) {
+    holdHere("segment check", problems);
+    continue;
+  }
+  r = node("digest.ts", ["--", id]);
+  if (!r.ok) {
+    holdHere("digest", [`digest failed: ${r.out.trim().split("\n").slice(-3).join(" ")}`]);
+    continue;
+  }
+  problems = check([id]).problems(id);
+  if (problems.length) {
+    holdHere("check", problems);
+    continue;
+  }
+  commitVideo(id);
+  commits++;
+}
+
+// arcs: append the new videos to their topics (held arcs stay skipped until their .md is deleted)
+const topics = Object.keys(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")));
+const arcSlugs = topics.filter((s) => !heldArcs().includes(s));
+if (opts.dry) {
+  node("arcs.ts", ["--dry", ...arcSlugs]);
+} else {
+  const r = node("arcs.ts", arcSlugs);
+  if (!r.ok) failures.push(`arcs: ${r.out.trim().split("\n").at(-1)}`);
+  const touched = changes(ARCS).map(([, p]) => p.replace(/^data\/arcs\/|\.json$/g, ""));
+  const { arcProblems } = check([]);
+  for (const slug of touched) {
+    const problems = arcProblems(slug);
+    if (!problems.length) continue;
+    const file = join(ARCS, `${slug}.json`);
+    const rejected = readJson(file).text;
+    if (git("ls-files", "--", file)) git("checkout", "--", file);
+    else unlinkSync(file);
+    mkdirSync(HELD_ARCS, { recursive: true });
+    writeFileSync(
+      join(HELD_ARCS, `${slug}.md`),
+      `# arc ${slug}\n\nHeld ${now()}. The previous version stays published.\n\n## Reasons\n\n${problems.map((p) => `- ${p}`).join("\n")}\n\n` +
+        `## Rejected text\n\n${rejected}\n\n## Next\n\nFix the cause (segments, topics.yaml), then delete this file; the next run rebuilds the arc.\n`,
+    );
+    newlyHeld.push(`arc ${slug}`);
+    console.log(`HELD arc ${slug}: ${problems[0]}`);
+  }
+}
+
+// related moments
+if (!opts.dry) {
+  const r = node("embed.ts");
+  if (!r.ok) failures.push(`embed: ${r.out.trim().split("\n").at(-1)}`);
+  const paths = [ARCS, join(DATA, "related.json")];
+  git("add", "--", ...paths);
+  if (git("diff", "--cached", "--name-only", "--", ...paths)) {
+    git("commit", "-q", "-m", "Update arcs and related moments", "-m", "Published by pnpm sync.", "--", ...paths);
+    commits++;
+  }
+}
+
+// build as the last gate before pushing: Cloudflare builds the same thing
+if (!opts.dry && commits) {
+  const r = run("pnpm", ["--silent", "build"], { quiet: true });
+  if (!r.ok) failures.push(`build failed, not pushing:\n${r.out.trim().split("\n").slice(-15).join("\n")}`);
+  else if (!opts["no-push"] && run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {
+    const p = run("git", ["push", "-q"]);
+    if (!p.ok) failures.push(`push: ${p.out.trim()}`);
+  }
+}
+
+console.log(`\n${commits} commit${commits === 1 ? "" : "s"}, ${newlyHeld.length} newly held${newlyHeld.length ? ` (${newlyHeld.join(", ")})` : ""}, ${failures.length} failure${failures.length === 1 ? "" : "s"}`);
+for (const f of failures) console.log(`FAIL ${f}`);
+process.exit(failures.length || newlyHeld.length ? 1 : 0);

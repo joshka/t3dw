@@ -24,6 +24,9 @@ pnpm digest [--force] [<id>...]    # segments + transcript -> data/digests/<id>.
 pnpm arcs [--force] [--dry] [<slug>...]  # topic segments, oldest first -> data/arcs/<slug>.json "where things stand" (Opus 5.5)
 pnpm embed                         # segments -> embeddings in cache/index.db -> data/related.json (OpenAI)
 pnpm check [<id>...]               # free checks: schemas, segment coverage, digest shape, style rules, numbers/quotes vs captions, arc links/figures/staleness
+pnpm sync [--no-push] [--dry]      # the scheduled run: pull, segment, digest, check, commit each passing video, arcs, embed, build, push
+pnpm sync --report                 # held videos and arcs, proposed topics, names the glossary lacks (--days N, default 7)
+pnpm sync --release <id> | --retry <id>   # publish a held video as it stands in cache/held/<id>/, or regenerate it
 pnpm build                         # Astro static build + Pagefind index into site/dist
 pnpm dev                           # Astro dev server (search only works after a build)
 pnpm --filter site exec astro preview --port 4321   # serve the built site; `astro preview stop` to stop
@@ -32,7 +35,7 @@ pnpm typecheck                     # tsc over pipeline/
 ```
 
 Gotchas:
-- The fetch script is `pnpm pull` because `pnpm fetch` is a built-in pnpm command.
+- The fetch script is `pnpm pull` and the update script is `pnpm sync` because `pnpm fetch` and `pnpm update` are built-in pnpm commands (`pnpm update` upgrades dependencies).
 - Some video IDs start with `-` (e.g. `-XWSJM-Ue-o`); pass IDs after `--` (`pnpm segment -- <ids>`) or Node parses them as options.
 - Stop servers with `astro preview stop` or by PID. Don't `pkill -f` a pattern that also appears in your own command line; it kills the command itself.
 
@@ -50,4 +53,5 @@ Data flows one way: `cache/` (rebuildable, git-ignored) -> `data/` (committed JS
 - `data/videos/<id>.json`: metadata from `pnpm pull`, plus `sponsorLinks [{name,url}]` (every sponsor's soydev.link URL), `sources[]`, `blurb` and `editor` parsed from Theo's description template. Theo's take on each sponsor (`sponsors[]`: paid / invested / reacted-video, firsthand, take) comes from the segmenter. The site shows the sponsor line and credits from it.
 - `data/arcs/<slug>.json`: the "where things stand" paragraph on `/topics/<slug>/`, built from that topic's segment summaries and claims, oldest first (prompt from DIGEST-RULES.md, "Topic arcs" plus the Writing rules). It records `through` (the latest video) and a hash per included video: a newer video is appended to the paragraph, an older, removed or re-segmented one rebuilds the topic. Moment links are written `[Sep 22](videoId@start)` and become `/v/<id>/#t-<start>` at build time; `pnpm check` validates them and flags stale arcs. Topics from a single video get no arc, since it would repeat that video's digest.
 - `data/related.json`: segment key -> top related segments in other videos (cosine >= 0.5).
+- `pnpm sync` (`pipeline/sync.ts`) runs the other scripts as child processes and is the only one that commits. A video with any `pnpm check` error or warning (except a missing sponsor link), including a `new:` topic, is held: its files move from `data/` to `cache/held/<id>/` with the reasons in `cache/held/<id>.md`, so `data/` always matches what is published, and later runs skip it. An arc that fails its check is reverted and held in `cache/held/arcs/<slug>.md` until that file is deleted. The run refuses to start with uncommitted changes in `data/`, takes `cache/sync.lock`, and exits 1 when it holds something new or a step fails, which is the scheduler's cue to notify. There is no verify step yet, so `pnpm check` is the only gate.
 - Site: `layouts/Base.astro` owns the chrome and the keyboard script (j/k across `[data-nav]` blocks, o/Enter toggles that block's `<details>`, O all, / search, `#t-<seconds>` deep links open a segment). Selection follows scrolling; the feed's timeline rail (`pages/index.astro`) highlights the selected video. DIGEST-RULES.md has the details. `components/Digest.astro` and `components/Segment.astro` are reused across the feed, `/v/<id>/` and `/topics/<slug>/`. All internal links go through `href()` so `BASE_PATH` works; `SITE_URL`/`BASE_PATH` env vars pick subdomain vs subfolder.

@@ -9,7 +9,7 @@ Josh accepted the recommendations except where noted.
 
 1. **Model per step.** Opus 5.5 for every model step: segmenting, digests, arc summaries, verify. No Fable trial (Josh: not worth Fable time without a strong benefit).
 2. **Publishing new videos.** Publish automatically when every check passes, and hold the video back with a notification when one fails. Reviewing each video by hand would stall the site the first week you're busy.
-3. **Where the daily run lives.** Deferred until Josh's Linux VM is running. The repo ships `pnpm update` only; scheduling it (cron, systemd timer) is local machine setup and stays out of the repo. Cloudflare builds and deploys on push.
+3. **Where the daily run lives.** Deferred until Josh's Linux VM is running. The repo ships `pnpm sync` only; scheduling it (cron, systemd timer) is local machine setup and stays out of the repo. Cloudflare builds and deploys on push.
 4. **Theo.** Deploy with `noindex`, send him the link, and lift `noindex` once he's seen it or two weeks pass with no objection. Don't post it anywhere before that.
 5. **Sponsor line.** One line per video with his own `soydev.link` URL from the description, so clicks still count for him. All 10 descriptions have one in a parseable form.
 6. **Licence.** MIT for code. CC BY 4.0 for `data/` (digests, segments, topics, glossary). The About page says the videos and words are Theo's and no transcripts are redistributed.
@@ -75,12 +75,12 @@ One tension to keep in view. DIGEST-RULES.md says the digest replaces watching. 
 
 ## Phase 3. Automation
 
-1. **`pnpm update`.** One script that runs fetch, segment, digest, check, verify, embed, then commits and pushes each video that passed.
-2. **Failures hold one video, never the run.** A failed check or verify leaves that video's files uncommitted, writes the reasons to `cache/held/<id>.md`, and raises a notification.
-3. **Scheduling** (deferred, local only): run `pnpm update` twice a day on the Linux VM. Theo uploads about five times a week, so sooner buys nothing. The timer config lives on that machine, not in the repo.
+1. **`pnpm sync`** (done 2026-11-11; `pnpm update` is a built-in pnpm command). One script that runs fetch, segment, digest, check, arcs, embed and build, then commits each video that passed and pushes. Verify joins it when built. A `new:` topic holds the video, so the registry stays under Josh's control; an arc that fails its check is reverted and held.
+2. **Failures hold one video, never the run** (done). A failed check moves that video's files to `cache/held/<id>/`, writes the reasons to `cache/held/<id>.md`, and exits 1 so the scheduler can notify; the repo doesn't know how. `--release <id>` publishes the held files as they stand, `--retry <id>` regenerates.
+3. **Scheduling** (deferred, local only): run `pnpm sync` twice a day on the Linux VM. Theo uploads about five times a week, so sooner buys nothing. The timer config lives on that machine, not in the repo.
 4. **Deploy on push** via Workers Builds from phase 2. Pull requests get preview URLs for free, which is how you'd look at a contributor's digest fix.
 5. **Backfill** through the Batch API, with the same prompts and half the price. Run 90 days, read ten of the results yourself, then decide on the rest.
-6. **Weekly glance.** `pnpm update --report` prints held videos, `new:` topic proposals, and names in `things` that the glossary doesn't know. Those three lists are the whole upkeep.
+6. **Weekly glance** (done). `pnpm sync --report` prints held videos, `new:` topic proposals, and names in `things` that the glossary doesn't know. Those three lists are the whole upkeep.
 
 | Step | Runs on | Needs |
 | --- | --- | --- |
@@ -138,5 +138,5 @@ Ordered by how much each helps once there are 100+ videos.
 3. `check.ts` (done: 0 errors, 1 known false positive; it caught a misplaced timestamp and two paraphrases in quotation marks). It will show how noisy the number check is before anything depends on it.
 4. Opus re-segment, then `digest.ts` calibrated against the first-session digests.
 5. `verify.ts`, then deploy with `noindex` and write to Theo. Verify is deferred (Josh, 2026-11-11: not needed yet); when built it should cover arcs as well as digests (about $1.50 for all arcs).
-6. `pnpm update` and the 90-day backfill. Scheduling once the Linux VM exists.
+6. `pnpm sync` (done) and the 90-day backfill (done, 56 videos). Scheduling on the Linux VM next.
 7. Phase 4 and 5 items in the order listed.

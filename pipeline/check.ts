@@ -5,8 +5,10 @@
 //   - numbers and quotes in digests appear in the captions (when cache/subs has them)
 //
 //   pnpm check [<id>...]
+//   pnpm check --json [<id>...]   print {errors, warnings} as JSON (used by pnpm update)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
 import { DATA, SEGMENTS, SUBS, transcriptLines } from "./common.ts";
@@ -31,7 +33,7 @@ const warn = (id: string, msg: string) => warnings.push(`${id}: ${msg}`);
 const read = (...p: string[]) => JSON.parse(readFileSync(join(DATA, ...p), "utf8"));
 
 const topics = new Set(Object.keys(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8"))));
-const args = process.argv.slice(2);
+const { values: opts, positionals: args } = parseArgs({ allowPositionals: true, options: { json: { type: "boolean" } } });
 const ids = args.length ? args : readdirSync(SEGMENTS).map((f) => f.replace(".json", ""));
 
 // Mechanical parts of the "Avoid AI-sounding prose" rules.
@@ -170,6 +172,10 @@ for (const f of existsSync(ARCS) ? readdirSync(ARCS) : []) {
   }
 }
 
+if (opts.json) {
+  console.log(JSON.stringify({ errors, warnings }));
+  process.exit(errors.length ? 1 : 0);
+}
 for (const w of warnings) console.log(`warn  ${w}`);
 for (const e of errors) console.log(`ERROR ${e}`);
 console.log(`\n${ids.length} videos, ${arcCount} arcs checked: ${errors.length} errors, ${warnings.length} warnings`);
