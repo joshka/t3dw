@@ -51,6 +51,14 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - No invented labels or catchy names for points ("Blockers become hills"). Say the literal thing.
 - No "▶ Key takeaway" style headings or emoji decoration.
 
+## Topic arcs
+
+- Each topic page opens with a "where things stand" paragraph: 4 to 7 sentences in date order, ending with his current position.
+- Each date appears once, as the link to the moment behind the claim ("On [Sep 22](…) he…"). A later moment from a video already dated is linked by its time in the video ("at [23:10](…)"). No links tacked onto sentence ends.
+- Say when he changed his mind, with both dates. Don't invent reasons or links between moments.
+- Topics covered by a single video get no arc; it would repeat that video's digest.
+- The arc prompt uses the Writing and Avoid sections above, so editing those changes arcs too.
+
 ## Layout
 
 - The site is Astro (`site/`); styles live in `site/src/styles/digest.css`.
