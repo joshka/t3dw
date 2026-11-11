@@ -137,6 +137,6 @@ Ordered by how much each helps once there are 100+ videos.
 2. `fetch.ts` (`pnpm pull`) with `data/videos/` and sponsor parsing, and the sponsor line on the site (done). It closes the shareability gap and needs no model.
 3. `check.ts` (done: 0 errors, 1 known false positive; it caught a misplaced timestamp and two paraphrases in quotation marks). It will show how noisy the number check is before anything depends on it.
 4. Opus re-segment, then `digest.ts` calibrated against the first-session digests.
-5. `verify.ts`, then deploy with `noindex` and write to Theo.
+5. `verify.ts`, then deploy with `noindex` and write to Theo. Verify is deferred (Josh, 2026-11-11: not needed yet); when built it should cover arcs as well as digests (about $1.50 for all arcs).
 6. `pnpm update` and the 90-day backfill. Scheduling once the Linux VM exists.
 7. Phase 4 and 5 items in the order listed.
