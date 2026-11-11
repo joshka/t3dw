@@ -1,4 +1,4 @@
-# Plan: next phase of t3 rants
+# Plan: next phase of t3;dw
 
 Written 2026-11-10 from CLAUDE.md, DIGEST-RULES.md, the pipeline and site code, and the 10 indexed videos.
 Costs marked "est." are estimates. Only the segmenting cost (2¢ / 9¢ / 20¢ per video) was measured.
@@ -14,9 +14,9 @@ Josh accepted the recommendations except where noted.
 5. **Sponsor line.** One line per video with his own `soydev.link` URL from the description, so clicks still count for him. All 10 descriptions have one in a parseable form.
 6. **Licence.** MIT for code. CC BY 4.0 for `data/` (digests, segments, topics, glossary). The About page says the videos and words are Theo's and no transcripts are redistributed.
 7. **Backfill depth.** 90 days first (about 70 videos, about $20 est. with the Batch API), then the rest of 2026 once the checks have proved themselves.
-8. **Domain.** `t3rants.joshka.net`. It's already the default in `astro.config.mjs` and avoids base-path bugs.
+8. **Domain.** `t3dw.joshka.net`. It's already the default in `astro.config.mjs` and avoids base-path bugs.
 9. **`prototype/`.** Delete it before the first commit. It's superseded, and it's the only Python in the repo.
-10. **The name.** Keep "t3 rants" for now and ask Theo about it in the same message as decision 4.
+10. **The name.** Renamed from "t3 rants" to "t3;dw" (2026-11-11; `t3dw` where a semicolon can't go). Ask Theo about it in the same message as decision 4.
 11. **GitHub and deploy.** Skipped for now (Josh: local use comes first; the Cloudflare deploy is publishing and comes later). Phase 2 deploy steps wait for that.
 
 ## What each video produces

@@ -1,4 +1,4 @@
-// Shared paths and transcript helpers for the t3 rants pipeline.
+// Shared paths and transcript helpers for the t3;dw pipeline.
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 

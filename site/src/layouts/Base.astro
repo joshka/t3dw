@@ -22,11 +22,11 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
-    <title>{title ? `${title} · t3 rants` : "t3 rants"}</title>
+    <title>{title ? `${title} · t3;dw` : "t3;dw"}</title>
   </head>
   <body class:list={{ "has-rail": Astro.slots.has("rail") }}>
     <header class="site">
-      <a class="brand" href={href("/")}>t3 rants</a>
+      <a class="brand" href={href("/")}>t3;dw</a>
       <nav>
         {nav.map(([p, label]) => <a href={href(p)} aria-current={(p === "/" ? path === "/" : path.startsWith(p)) ? "page" : undefined}>{label}</a>)}
       </nav>
@@ -49,7 +49,7 @@ const nav = [
       )
     }
     <footer class="site">
-      Unofficial, made with affection. Not affiliated with Theo or t3.gg. Summaries are generated from auto-captions and can be wrong, so check
+      Unofficial. Not affiliated with Theo or t3.gg. Summaries are generated from auto-captions and can be wrong, so check
       the linked moment before quoting.
     </footer>
     <div id="keyhelp" hidden>

@@ -50,6 +50,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - No groups of three unless there really are three things.
 - No invented labels or catchy names for points ("Blockers become hills"). Say the literal thing.
 - No "▶ Key takeaway" style headings or emoji decoration.
+- No words about the site's own tone or feelings ("affectionate", "made with love"). Say what it is.
 
 ## Topic arcs
 
