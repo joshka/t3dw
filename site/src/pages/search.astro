@@ -1,0 +1,14 @@
+---
+import Search from "astro-pagefind/components/Search.astro";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Search">
+  <h1>Search</h1>
+  <p class="hint">Searches every digest and segment. Results open the video page; ▶ links in it jump into the video.</p>
+  <Search id="search" className="pagefind-ui" uiOptions={{ showImages: false, resetStyles: false }} />
+  <script>
+    // focus the box so "/" from any page goes straight to typing
+    setTimeout(() => document.querySelector<HTMLInputElement>("#search input")?.focus(), 50);
+  </script>
+</Base>

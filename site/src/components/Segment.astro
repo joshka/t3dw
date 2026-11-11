@@ -1,0 +1,65 @@
+---
+// One transcript segment: a summary line that expands to claims, topics and related moments elsewhere.
+import { fmt, href, isContent, relatedTo, shortDate, topics, yt, type Segment, type Video } from "../lib/data";
+
+interface Props {
+  video: Video;
+  segment: Segment;
+  showRelated?: boolean;
+}
+const { video: v, segment: s, showRelated = true } = Astro.props;
+const related = showRelated ? relatedTo(s.key) : [];
+const topicTitle = (slug: string) => topics.find((t) => t.slug === slug)?.title ?? slug;
+const kindLabel = s.kind === "point" ? "" : s.kind;
+---
+
+<section class:list={["seg", { skip: !isContent(s) }]} id={`t-${s.start}`} data-nav>
+  {
+    isContent(s) ? (
+      <details>
+        <summary>
+          <span class="txt">
+            <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
+            <b>{s.title}.</b> {kindLabel && <span class="kind">{kindLabel}</span>} {s.summary}
+          </span>
+        </summary>
+        <div class="more">
+          {s.claims.length > 0 && (
+            <ul class="claims">
+              {s.claims.map((c) => (
+                <li>
+                  <span class="ckind">{c.kind}</span> {c.text} <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {related.length > 0 && (
+            <div class="related">
+              <span class="label">Related moments</span>
+              <ul>
+                {related.map((r) => (
+                  <li>
+                    <a href={href(`/v/${r.video.id}/#t-${r.segment.start}`)}>{r.segment.title}</a>
+                    <span class="src"> · {r.video.title} · {shortDate(r.video.date)}</span>
+                    <a class="ts" href={yt(r.video.id, r.segment.start)}>{fmt(r.segment.start)}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <p class="tags">
+            {s.topics.filter((t) => !t.startsWith("new:")).map((t) => <a class="chip" href={href(`/topics/${t}/`)}>{topicTitle(t)}</a>)}
+            {s.things.length > 0 && <span class="things">{s.things.join(" · ")}</span>}
+          </p>
+        </div>
+      </details>
+    ) : (
+      <div class="leaf">
+        <span class="txt">
+          <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
+          <span class="kind">{s.kind}</span> {s.title}
+        </span>
+      </div>
+    )
+  }
+</section>

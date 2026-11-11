@@ -1,0 +1,50 @@
+{
+  "id": "TFCDWrEBaFM",
+  "tldr": "Anthropic moved most of its code review to machines, and Theo mostly agrees with how they did it.",
+  "watch": "<b>Skim 17:33–30:30</b> for where to fix mistakes and how to stop endless reviews",
+  "summary": "Anthropic's Claude Code team doubled merged PRs while reverts fell 40%. Most reviewing is now done by machines. Agents check their own work, every PR gets an AI review and a security review, how many people must approve depends on how risky the change is, and bad changes can be rolled back quickly. T3 Code gets up to 800 PRs a day and works much the same way, and Theo agrees with most of the post. Both teams also had agent and reviewer loops that never ended. One of Theo's ran four days and grew a PR to 80k lines, and he now caps rounds and has reviewers give a score. Where he disagrees is the fix for repeated mistakes. He would change the code and lint rules first and only then add instructions to CLAUDE.md or review.md.",
+  "points": [
+    {
+      "t": 445,
+      "lead": "Having a person read the code proves little.",
+      "text": "He says code review wouldn't have caught any of the regressions he has shipped",
+      "detail": "His view is that if agents review worse than people in your codebase, the codebase is the problem. An agent should review every PR before a person looks at it."
+    },
+    {
+      "t": 963,
+      "lead": "Let agents check their work.",
+      "text": "Giving agents a way to run and test what they built makes results 2–3× better",
+      "detail": "In T3 OS every thread gets its own desktop. It can start the Electron app, record a video of the change, and use fake model events so a full test run costs no tokens ([11:57](https://youtu.be/TFCDWrEBaFM?t=717))."
+    },
+    {
+      "t": 1053,
+      "lead": "Fix the code before writing instructions.",
+      "text": "Fix the architecture first, then lint and types, and only after that CLAUDE.md or review.md",
+      "detail": "This is where he disagrees with Anthropic.\n\n> \"I don't want to just keep giving the model more instructions before it goes in the door\" ([41:09](https://youtu.be/TFCDWrEBaFM?t=2469))"
+    },
+    {
+      "t": 1251,
+      "lead": "Agents should sort review comments.",
+      "text": "Review tools should stop offering \"copy this fix prompt\" buttons, and people should read last",
+      "detail": "He finds Anthropic's review product too expensive. He uses his \"council\" skill instead, which asks models from three companies for a review using his subscriptions ([20:07](https://youtu.be/TFCDWrEBaFM?t=1207))."
+    },
+    {
+      "t": 1654,
+      "lead": "Cap the review rounds.",
+      "text": "Anthropic's fixes brought the average from 2.08 rounds to 1.32",
+      "detail": "Anthropic stops after three rounds, re-reviews only the diff, and doesn't repeat findings. Theo has reviewers give a score out of 10 and merges once it passes a bar, rather than waiting for zero comments ([29:05](https://youtu.be/TFCDWrEBaFM?t=1745))."
+    },
+    {
+      "t": 1407,
+      "lead": "Approvals depend on risk.",
+      "text": "A PR needs 0, 1 or 2 people, and an agent's approval never counts as a person's",
+      "detail": "He wants GitHub to show \"Theo's bot approved\" separately from \"Theo approved\" ([24:59](https://youtu.be/TFCDWrEBaFM?t=1499)).\n\n> \"slowing down lowers your error rate, but mostly just cuz you're doing less of everything\" ([26:03](https://youtu.be/TFCDWrEBaFM?t=1563))"
+    },
+    {
+      "t": 2013,
+      "lead": "Ask for an explanation instead of reading the diff.",
+      "text": "Have Claude say what changed, why, and where the risk is",
+      "detail": "About half his PRs get closed without merging, which he's fine with now that code is cheap ([35:28](https://youtu.be/TFCDWrEBaFM?t=2128)). Anthropic suggests every PR description say how to test the change, how risky it is and how to revert it ([36:59](https://youtu.be/TFCDWrEBaFM?t=2219))."
+    }
+  ]
+}

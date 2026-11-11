@@ -1,0 +1,56 @@
+{
+  "id": "yh5IAUow4Hc",
+  "tldr": "Fable 5.2 is faster and cheaper, but Theo is sticking with Opus 5.5 for most work.",
+  "watch": "<b>Skim 23:01–29:00</b> for the subscription limit math",
+  "summary": "Anthropic released Fable 5.2 alongside Mythos 5.2, which is the same model with lighter safeguards. It is 30% faster than 5.1, costs $8/$40 per million tokens, and adds a fast mode. It wins most of the official benchmarks, science especially. On Theo's own codebase analysis and review tests it does worse than Opus 5.5 and needs more supervision. He'll use Fable for hard open-ended problems and keep Opus 5.5 for everything else, and he says nobody should use Max effort for code.",
+  "points": [
+    {
+      "t": 277,
+      "lead": "Same model, two doors.",
+      "text": "Fable and Mythos 5.2 are identical, Mythos just has fewer safeguards",
+      "detail": "He compares it to a restaurant with two entrances and different guards. Mythos is only for vetted cyber and bio organizations, and Anthropic used it for the security and protein benchmarks."
+    },
+    {
+      "t": 345,
+      "lead": "Cheaper and faster.",
+      "text": "$8/$40 per M tokens, 30% faster, and fast mode costs 2× for 2.5× speed",
+      "detail": "He measured 106 tokens/sec against Opus 5.5 at 112. He thinks OpenAI's fast mode is a worse deal because you only get a real speedup on \"ultra fast\"."
+    },
+    {
+      "t": 704,
+      "lead": "Don't use Max for code.",
+      "text": "Max effort scores lower on coding than High or XHigh",
+      "detail": "> \"Fable 52 Max will score worse on most coding tasks consistently and you should not use it as a developer.\"\n\nPricing lines up one tier apart: Fable High costs about what Opus XHigh does, and Fable XHigh about what Opus Max does ([12:53](https://youtu.be/yh5IAUow4Hc?t=773))."
+    },
+    {
+      "t": 590,
+      "lead": "Worse on his own tests.",
+      "text": "Behind Opus and Sonnet at analyzing real codebases, which he calls \"the wise owl problem\"",
+      "detail": "- Analyzing TS Rust, Fable made 4 wrong claims out of 61 and cost $23. Sol 6.1 made 38 claims with none wrong for $4.19 ([19:59](https://youtu.be/yh5IAUow4Hc?t=1199)).\n- Reviewing 8 PRs took about 120 minutes, where GPT models took 20–30. It does skip nitpicks instead of getting stuck on them ([21:08](https://youtu.be/yh5IAUow4Hc?t=1268))."
+    },
+    {
+      "t": 1381,
+      "lead": "Fable usage also counts against the weekly limit.",
+      "text": "Every 2 points of Fable use 1 point of the week",
+      "detail": "- On the $200 plan, maxing out Fable gets you about $3k of Fable plus $7k of Opus a month. Using only Opus gets about $14–15k ([26:24](https://youtu.be/yh5IAUow4Hc?t=1584)).\n- The launch reset only resets Fable, which gives back about half the week. It doesn't move your reset date, which Codex resets do ([24:54](https://youtu.be/yh5IAUow4Hc?t=1494))."
+    },
+    {
+      "t": 1702,
+      "lead": "Probably a smaller model.",
+      "text": "It's cheaper, faster, and now offered in fast mode, so it must be cheaper to run",
+      "detail": "He guesses Anthropic keeps a bigger internal model and uses it to train Fable 5.2 and the 5.5 models."
+    },
+    {
+      "t": 2324,
+      "lead": "Smarter but no more independent.",
+      "text": "It needs more supervision than Opus and fixates on small decisions",
+      "detail": "- It argues back, and when he pointed it at his history it proved itself wrong ([37:15](https://youtu.be/yh5IAUow4Hc?t=2235)).\n- It put his email address into the \"safe mode\" banner that was supposed to hide it ([38:22](https://youtu.be/yh5IAUow4Hc?t=2302)).\n- Without the design skill its front end looks like generic Tailwind templates ([31:28](https://youtu.be/yh5IAUow4Hc?t=1888))."
+    },
+    {
+      "t": 2797,
+      "lead": "Why 5.2 and not 5.5.",
+      "text": "The gap from Opus to Fable is smaller than from Sonnet to Opus",
+      "detail": "> \"Opus 55 is just a workhorse … Fable tries a little too hard to be clever.\""
+    }
+  ]
+}

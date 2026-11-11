@@ -1,0 +1,42 @@
+---
+// One video's digest: title, one-liner, meta, summary paragraph and expandable points.
+import { marked } from "marked";
+import { fmt, href, shortDate, yt, type Video } from "../lib/data";
+
+interface Props {
+  video: Video;
+  titleLink?: "video" | "youtube";
+}
+const { video: v, titleLink = "video" } = Astro.props;
+const d = v.digest;
+---
+
+<section class="video" data-nav>
+  <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
+  {d && <p class="tldr">{d.tldr}</p>}
+  <p class="meta">
+    {Math.round(v.duration / 60)}m · {shortDate(v.date)}
+    {d?.watch && <Fragment> · <Fragment set:html={d.watch} /></Fragment>}
+    {titleLink === "video" && <Fragment> · <a href={href(`/v/${v.id}/`)}>{v.segments.length} segments</a></Fragment>}
+    {titleLink === "youtube" && <Fragment> · <a href={v.url}>watch on YouTube</a></Fragment>}
+  </p>
+  {d && <p class="gist">{d.summary}</p>}
+  {
+    d?.points.map((p) => {
+      const line = (
+        <span class="txt">
+          <b set:html={p.lead} /> <Fragment set:html={p.text} />
+          {p.t !== null && <a class="ts" href={yt(v.id, p.t)}>{fmt(p.t)}</a>}
+        </span>
+      );
+      return p.detail ? (
+        <details>
+          <summary>{line}</summary>
+          <div class="more" set:html={marked.parse(p.detail)} />
+        </details>
+      ) : (
+        <div class="leaf">{line}</div>
+      );
+    })
+  }
+</section>

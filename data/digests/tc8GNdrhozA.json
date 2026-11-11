@@ -1,0 +1,44 @@
+{
+  "id": "tc8GNdrhozA",
+  "tldr": "PewDiePie trained his own small local model, Ajax, and removed its refusals.",
+  "watch": "<b>Skim 18:32–28:00</b> for Theo's asides",
+  "summary": "PewDiePie released Ajax, a small fine-tuned model that runs locally inside Odysseus, his open source app for local AI. It can read email, use your calendar and search the web. He removed its refusals with an open source tool called Heretic. OpenAI banned him twice while he was distilling from GPT-6.1 Sol, and nobody sent anything to the site he built to collect training data. Theo mentions that he logs all of his own requests, about 500B tokens so far. He also says the labs hide their sub-agent prompts and reasoning, and that removing refusals in one area can make a model more harmful in general.",
+  "points": [
+    {
+      "t": 701,
+      "lead": "Log all your tokens.",
+      "text": "He keeps every request and response, 500B tokens in 6 GB of ClickHouse",
+      "detail": "He uses it to audit where his work goes wrong. It would also let him train a similar model if he ever lost access to these ones. For scale, T3 Code users send about 20T tokens a day ([13:11](https://youtu.be/tc8GNdrhozA?t=791))."
+    },
+    {
+      "t": 1015,
+      "lead": "Nobody shares data.",
+      "text": "PewDiePie built a site that made submitting easy and got no submissions",
+      "detail": ""
+    },
+    {
+      "t": 1175,
+      "lead": "The labs hide how their agents delegate.",
+      "text": "OpenAI encrypts sub-agent prompts, and Opus 5.5's reasoning traces look deliberately degraded",
+      "detail": "Nobody has written down how to split work across sub-agents, so the labs had to generate that training data themselves, and they protect it. Theo's complaint is less about distillation than about not being able to show users what the model is doing."
+    },
+    {
+      "t": 1563,
+      "lead": "Removing refusals spreads.",
+      "text": "Training a model to misbehave in one narrow case made it more willing to do harm everywhere",
+      "detail": "Two of his friends had their home networks broken into while experimenting with \"obliterated\" models that have had their refusals stripped ([27:12](https://youtu.be/tc8GNdrhozA?t=1632))."
+    },
+    {
+      "t": 1881,
+      "lead": "Turn failures into evals.",
+      "text": "Collect failed tool calls and wrong turns, then change your repo until they pass",
+      "detail": ""
+    },
+    {
+      "t": 2172,
+      "lead": "Using a big model for small jobs is fine.",
+      "text": "Mixture-of-experts models only use part of themselves per request",
+      "detail": "> \"if you're cooking a grilled cheese, you don't need the world's best kitchen. But if the three tools you need are in that kitchen, you're good to go.\""
+    }
+  ]
+}

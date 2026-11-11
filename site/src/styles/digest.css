@@ -1,0 +1,123 @@
+/*
+  Digest layout. Hierarchy, top to bottom, and why:
+  - Video title: biggest and the only coloured text, so a scan down the page hits titles first.
+  - One-liner: full-brightness, medium weight, directly under the title. It answers "what is this".
+  - Meta: small and muted. Reference info (length, date, where to watch) that shouldn't compete.
+  - Summary paragraph: body size but dimmer and narrower. For reading, not scanning.
+  - Points: bold lead at full brightness, rest of the line dimmer, so scanning picks up leads.
+    Tight spacing between points keeps each list visually one unit.
+  - Expanded detail: smaller and dimmer again, indented to the text edge with a rule.
+  - Timestamps: smallest and muted; brighten on hover.
+  Big space plus a rule above each title separates videos. Small gaps inside a video group it.
+*/
+:root{
+  --bg:#fbfbfc; --fg:#16181c; --fg2:#3f4550; --mut:#6b7280; --faint:#e5e7eb;
+  --acc:#2557c7; --title:#1f4fb8; --hover:#f1f3f6;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121417; --fg:#e8eaed; --fg2:#b4bac3; --mut:#7f8792; --faint:#262a30;
+  --acc:#8ab4ff; --title:#9dc1ff; --hover:#1a1d22;
+}}
+:root[data-theme="dark"]{--bg:#121417;--fg:#e8eaed;--fg2:#b4bac3;--mut:#7f8792;--faint:#262a30;--acc:#8ab4ff;--title:#9dc1ff;--hover:#1a1d22}
+html{background:var(--bg)}
+body{max-width:68rem;margin:2.5rem auto 6rem;padding:0 1.5rem;background:var(--bg);color:var(--fg);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+
+/* page header: smaller than it could be, the videos are the content */
+h1{font-size:1.25rem;font-weight:650;line-height:1.3;margin:0 0 .2rem;color:var(--fg)}
+.hint{color:var(--mut);font-size:.82rem;margin:0}
+
+/* video title */
+h2{font-size:1.32rem;font-weight:650;line-height:1.25;letter-spacing:-.01em;
+  margin:2.75rem 0 .3rem;padding-top:1.75rem;border-top:1px solid var(--faint)}
+h2 a{color:var(--title)}
+
+/* one-liner */
+.tldr{font-size:1.02rem;font-weight:500;color:var(--fg);margin:0 0 .25rem}
+
+/* meta */
+.meta{color:var(--mut);font-size:.82rem;font-variant-numeric:tabular-nums;margin:0 0 .9rem}
+.meta b{color:var(--fg2);font-weight:600}
+
+/* summary paragraph */
+.gist{color:var(--fg2);line-height:1.62;max-width:52rem;margin:0 0 1.1rem}
+
+/* points */
+details{margin:0}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1.25rem 1fr;
+  padding:.22rem .25rem;border-radius:4px;line-height:1.45}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";color:var(--acc);font-weight:700;transition:transform .12s;
+  transform-origin:50% 50%;display:inline-block;width:.6em;height:1.45em;line-height:1.45em;text-align:center;justify-self:start}
+details[open]>summary::before{transform:rotate(90deg)}
+summary:hover{background:var(--hover)}
+.leaf{display:grid;grid-template-columns:1.25rem 1fr;padding:.22rem .25rem;line-height:1.45}
+.leaf::before{content:"·";color:var(--mut);font-weight:700}
+.txt{color:var(--fg2)}
+.txt b{color:var(--fg);font-weight:600}
+
+/* expanded detail */
+.more{margin:.1rem 0 .7rem 1.5rem;padding:.05rem 0 .05rem .9rem;border-left:2px solid var(--faint);
+  font-size:.92rem;line-height:1.6;color:var(--fg2);max-width:46rem}
+.more p{margin:.3rem 0}
+.more ul{margin:.3rem 0;padding-left:1.1rem}.more li{margin:.2rem 0}
+
+/* timestamps */
+a.ts{font-size:.76em;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:.4em}
+a.ts::before{content:"▶\FE0E\00a0";font-size:.85em}
+a.ts:hover{color:var(--acc);text-decoration:none}
+
+blockquote{margin:.4rem 0;padding-left:.8rem;border-left:2px solid var(--acc);color:var(--fg2);font-style:italic}
+code{font-size:.9em}
+
+/* keyboard navigation: the selected block gets an accent bar in the left margin */
+[data-nav]{position:relative;scroll-margin-top:1rem}
+[data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;border-radius:2px;background:var(--acc)}
+section.video.current::before{top:1.75rem;bottom:0}
+#keyhelp{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--hover);border:1px solid var(--faint);
+  color:var(--fg2);font-size:.85rem;padding:.5rem .9rem;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+#keyhelp b{color:var(--fg);font-weight:600}
+
+/* site chrome: quiet, so the videos stay the content */
+header.site{display:flex;align-items:baseline;gap:1.5rem;padding-bottom:.8rem;margin-bottom:1.5rem;border-bottom:1px solid var(--faint)}
+.brand{font-weight:700;font-size:1.05rem;color:var(--fg);letter-spacing:-.01em}
+header.site nav{display:flex;gap:1rem;font-size:.9rem}
+header.site nav a{color:var(--mut)}
+header.site nav a[aria-current]{color:var(--fg)}
+.keys-hint{margin-left:auto;color:var(--mut);font-size:.78rem}
+.keys-hint b{color:var(--fg2);font-weight:600}
+footer.site{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--faint);color:var(--mut);font-size:.8rem;max-width:52rem}
+.crumbs{display:flex;justify-content:space-between;font-size:.85rem;margin:0 0 .5rem}
+.crumbs a{color:var(--mut)}
+h3.section{font-size:1rem;font-weight:650;margin:2.5rem 0 .2rem;color:var(--fg)}
+section.video:first-of-type h2{margin-top:1.25rem}
+
+/* segments: time first so the eye can run down the left edge; title bright, summary dimmer */
+.seg .time{font-size:.8em;color:var(--mut);font-variant-numeric:tabular-nums;display:inline-block;min-width:3.4em}
+.seg .time:hover{color:var(--acc)}
+.kind{font-size:.72em;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border:1px solid var(--faint);border-radius:3px;padding:0 .3em;margin-right:.2em;vertical-align:1px}
+.seg.skip .txt{color:var(--mut)}
+.claims{list-style:none;padding:0!important;margin:.3rem 0}
+.claims li{margin:.25rem 0}
+.ckind{font-size:.72em;text-transform:uppercase;letter-spacing:.04em;color:var(--acc);margin-right:.3em}
+.related{margin:.5rem 0}
+.related .label,.tags .things{font-size:.78rem;color:var(--mut)}
+.related ul{margin:.2rem 0}
+.related .src{color:var(--mut);font-size:.88em}
+.tags{margin:.5rem 0 .2rem;display:flex;flex-wrap:wrap;gap:.35rem .5rem;align-items:baseline}
+.chip{font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--faint);border-radius:999px;color:var(--title)}
+.chip:hover{border-color:var(--acc);text-decoration:none}
+
+/* topics */
+.topic-list{display:flex;flex-direction:column;margin-top:1rem}
+.topic-row{display:grid;grid-template-columns:16rem 1fr;gap:.1rem 1.5rem;padding:.6rem .5rem;border-radius:4px;color:var(--fg2)}
+.topic-row:hover{background:var(--hover);text-decoration:none}
+.tname{font-weight:600;color:var(--title);grid-row:span 2}
+.tcount{font-size:.8rem;color:var(--mut)}
+.arc-video h2{font-size:1.1rem;margin-top:2rem;padding-top:1.25rem}
+.arc-date{display:inline-block;min-width:4.5rem;font-size:.85rem;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* pagefind: inherit our palette */
+.pagefind-ui{--pagefind-ui-primary:var(--acc);--pagefind-ui-text:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--faint);--pagefind-ui-tag:var(--hover);--pagefind-ui-font:inherit;margin-top:1rem}

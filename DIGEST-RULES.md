@@ -1,0 +1,91 @@
+# Video digest rules
+
+Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collected while iterating on the first digest (2026-11-10). Add new rules as they come up.
+
+## Reader
+
+- Josh skims diagonally. He reads the one-liners, opens a few points, and jumps to the video for the rest.
+- The digest replaces watching. It should say what happened and what was claimed, so nobody has to watch to find out.
+
+## Structure (per video)
+
+1. **Title** linking to the video.
+2. **One-line summary.** One sentence, about 100 characters at most, with the main outcome or claim. Bold.
+3. **Meta line.** Length · upload date · what to watch or skim and why (e.g. "Skim 23:01–29:00 for the subscription limit math"). Use "Skip" when nothing in it is worth watching.
+4. **Summary paragraph.** 4–6 sentences telling what happened (see Writing).
+5. **Points.** 5–8 `<details>` items. The `<summary>` is one point and ends with a timestamp link. Expanding it shows the detail.
+
+## Points
+
+- The summary line is a full short sentence in bold, followed by a plain detail: `**Don't use Max for code.** Max effort scores lower on coding than High or XHigh`.
+- The summary line should be enough without expanding. The expanded part holds what a reader picks out to read more on: numbers, a quote, related timestamps.
+- If a point has nothing more to say, leave the expanded part empty rather than padding it.
+- At most one or two direct quotes per video, only where his exact wording matters.
+- Each point links to where he *starts* making it. Extra moments go inside the expanded part as `[mm:ss](link)`.
+- Skip sponsor segments and filler.
+
+## Writing
+
+- Tell the story. Start with what happened or what was claimed, with the concrete facts. Never describe the video itself: no "An essay arguing…", "A reaction to…", "A full tour of…", "Theo reads…".
+- Name concrete things. "PewDiePie released Ajax, a small fine-tuned model that runs locally in Odysseus", not "a reaction to PewDiePie's model".
+- Don't be clickbaity or coy. If there's a verdict, state it.
+- Give his conclusion as a plain sentence at the end of the paragraph.
+- Fix garbled auto-caption names when the context makes it clear (e.g. "Opus 55" → Opus 5.5).
+- Don't add anything that isn't in the transcript.
+
+## Avoid AI-sounding prose
+
+- No em dashes. Use a period, a comma, or a new sentence.
+- No colon setups ("His verdict:", "The fix:", "What made it work:", "Result:").
+- No "not X, but Y" or "X, not Y" contrasts.
+- No tidy closing lines or morals.
+- No filler words: plainly, genuinely, truly, crucially, notably.
+- No groups of three unless there really are three things.
+- No invented labels or catchy names for points ("Blockers become hills"). Say the literal thing.
+- No "▶ Key takeaway" style headings or emoji decoration.
+
+## Layout
+
+- The site is Astro (`site/`); styles live in `site/src/styles/digest.css`.
+- Keep the list column wide (68rem at 15px). Josh prefers long lines for lists because the part that matters is in the first few words, so point lines should mostly fit on one line.
+- Only running prose is narrower: the expanded detail (~46rem) and the summary paragraph (~52rem).
+- Points have a marker column: a blue `›` (rotates when open) means there's more to read, and a grey `·` means the line is complete.
+- Point lines that wrap stay aligned under their text. Expanded detail is indented to the same text edge, with a thin rule on its left.
+- Timestamps are small, grey and don't wrap (`▶ 12:34`).
+- Colours: dark `#121417` background with `#e8eaed` text; light `#fbfbfc` with `#16181c`. One blue accent.
+
+## Keyboard
+
+- `j`/`k` move between videos. The selected video gets a blue bar in the left margin and scrolls to the top.
+- `o` or Enter expands or collapses every point in the selected video. `O` does the whole page. `?` shows the keys.
+- Clicking inside a video also selects it, so the keys carry on from wherever you clicked.
+
+## Visual hierarchy
+
+Every style choice should have a reason. The page should read in this order (reasons are in `digest.css`):
+
+1. **Video title.** Largest text and the only coloured text, so scanning down the page lands on titles. A big gap and a rule above it separate videos.
+2. **One-liner.** Full brightness, medium weight, slightly larger than body, right under the title.
+3. **Meta line.** Small and muted. The watch/skim range is a little brighter because it's the actionable part.
+4. **Summary paragraph.** Body size, dimmer, narrower, more line spacing. It's for reading, not scanning.
+5. **Points.** Bold lead at full brightness and the rest of the line dimmer, so scanning picks up the leads. Tight spacing keeps the list as one unit.
+6. **Expanded detail.** Smaller and dimmer again, indented to the text edge with a rule.
+7. **Timestamps.** Smallest and muted; they turn blue on hover.
+
+Big gaps separate videos; small gaps group the parts within one video.
+
+## Process
+
+- Transcripts: `yt-dlp --write-auto-subs --sub-format json3`, converted to `[seconds] text` lines about every 20 seconds.
+- Edit files with read-then-write steps that can't empty the file. A script once opened the markdown for writing before reading it and erased it.
+- After any layout change, check the page in a real browser (light and dark, with a point opened) before saying it works.
+
+## Storage (planned site)
+
+- A local SQLite database (with sqlite-vec) holds transcripts, segments and vectors. It's a cache that can be rebuilt, and git ignores it.
+- Commit: segment and label JSON, digests, related-moment links. Don't commit: raw transcripts or embeddings.
+- Embeddings use OpenAI `text-embedding-3-small` (Anthropic has no embeddings API), with a local Ollama model as the fallback.
+- Secrets come from the environment (`OPENAI_API_KEY`; Anthropic via `ant auth` or `ANTHROPIC_API_KEY`). `embed.ts` also falls back to a macOS Keychain entry named `t3rants-openai`. Never write keys into the project.
+- Names: `data/glossary.yaml` lists canonical names and their caption misspellings (e.g. GPT-6.1 Sol, never "Soul"). Every prompt that reads a transcript includes it. Add names there when a new one shows up garbled.
+- Model choice: Opus 5.5 for every model step (segment, digest, arcs, verify). Tested against Haiku and Sonnet on 2026-11-10: Haiku dropped or lumped facts, Sonnet reversed one claim, Opus had no slips and extracted the most claims. No Fable; Josh doesn't want Fable time spent on this without a strong benefit.
+- Repo holds shared information only. Machine-specific setup (schedulers, keychain entries, local paths) stays out of it.

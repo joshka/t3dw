@@ -1,0 +1,86 @@
+---
+import "../styles/digest.css";
+import { href } from "../lib/data";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = "Unofficial digests of Theo's (t3.gg) YouTube videos." } = Astro.props;
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
+const nav = [
+  ["/", "Videos"],
+  ["/topics/", "Topics"],
+  ["/search/", "Search"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+    <title>{title ? `${title} · t3 rants` : "t3 rants"}</title>
+  </head>
+  <body>
+    <header class="site">
+      <a class="brand" href={href("/")}>t3 rants</a>
+      <nav>
+        {nav.map(([p, label]) => <a href={href(p)} aria-current={(p === "/" ? path === "/" : path.startsWith(p)) ? "page" : undefined}>{label}</a>)}
+      </nav>
+      <span class="keys-hint"><b>j</b>/<b>k</b> move · <b>o</b> open · <b>?</b> keys</span>
+    </header>
+    <main data-pagefind-body>
+      <slot />
+    </main>
+    <footer class="site">
+      Unofficial, made with affection. Not affiliated with Theo or t3.gg. Summaries are generated from auto-captions and can be wrong, so check
+      the linked moment before quoting.
+    </footer>
+    <div id="keyhelp" hidden>
+      <b>j</b>/<b>k</b> next/previous · <b>o</b> or <b>Enter</b> expand/collapse · <b>O</b> expand/collapse all · <b>/</b> search · <b>?</b> toggle this help
+    </div>
+    <script>
+      // j/k move between [data-nav] blocks (videos on the feed, segments on a video page); o toggles the block's details.
+      const items = [...document.querySelectorAll<HTMLElement>("[data-nav]")];
+      let cur = -1;
+      const mark = (i: number) => items.forEach((el, n) => el.classList.toggle("current", n === i));
+      const select = (i: number) => {
+        if (!items.length) return;
+        cur = Math.max(0, Math.min(items.length - 1, i));
+        mark(cur);
+        scrollTo({ top: items[cur].getBoundingClientRect().top + scrollY - 16, behavior: "smooth" });
+      };
+      const toggleAll = (root: ParentNode) => {
+        const ds = [...root.querySelectorAll("details")];
+        const open = ds.some((d) => !d.open);
+        ds.forEach((d) => (d.open = open));
+      };
+      addEventListener("keydown", (e) => {
+        const typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? "");
+        if (e.metaKey || e.ctrlKey || e.altKey || typing) return;
+        if (e.key === "j") select(cur + 1);
+        else if (e.key === "k") select(cur < 0 ? 0 : cur - 1);
+        else if ((e.key === "o" || e.key === "Enter") && cur >= 0) {
+          toggleAll(items[cur]);
+          select(cur);
+        } else if (e.key === "O") toggleAll(document);
+        else if (e.key === "/") location.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/search/`;
+        else if (e.key === "?") {
+          const h = document.getElementById("keyhelp")!;
+          h.hidden = !h.hidden;
+        } else return;
+        e.preventDefault();
+      });
+      items.forEach((el, n) => el.addEventListener("click", () => mark((cur = n))));
+      // a #t-123 link selects and opens that segment
+      const target = location.hash && document.querySelector<HTMLElement>(location.hash);
+      if (target?.matches("[data-nav]")) {
+        target.querySelector("details")?.setAttribute("open", "");
+        select(items.indexOf(target));
+      }
+    </script>
+  </body>
+</html>

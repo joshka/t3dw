@@ -1,0 +1,11 @@
+---
+import Digest from "../components/Digest.astro";
+import Base from "../layouts/Base.astro";
+import { videos } from "../lib/data";
+---
+
+<Base>
+  <h1>Theo's videos, digested</h1>
+  <p class="hint">Newest first. Each line is one point, click it for detail, ▶ jumps to that moment in the video.</p>
+  {videos.map((v) => <Digest video={v} />)}
+</Base>

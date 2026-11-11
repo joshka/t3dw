@@ -1,0 +1,636 @@
+{
+  "video": {
+    "id": "TFCDWrEBaFM",
+    "title": "How Claude Fixes It's Own Code",
+    "url": "https://youtu.be/TFCDWrEBaFM",
+    "date": "2026-11-06",
+    "duration": 2534,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The challenge of agent scale"
+      },
+      {
+        "start": 103,
+        "title": "Sponsor: Browserbase"
+      },
+      {
+        "start": 189,
+        "title": "Redefining code review"
+      },
+      {
+        "start": 560,
+        "title": "Preserving human attention"
+      },
+      {
+        "start": 676,
+        "title": "The life of a change"
+      },
+      {
+        "start": 869,
+        "title": "Verification strategies"
+      },
+      {
+        "start": 1058,
+        "title": "Review flow improvements"
+      },
+      {
+        "start": 1246,
+        "title": "Automated safety and gating"
+      },
+      {
+        "start": 1582,
+        "title": "Improving review quality"
+      },
+      {
+        "start": 1830,
+        "title": "Human roles in review"
+      },
+      {
+        "start": 1919,
+        "title": "Sharing codebase context"
+      },
+      {
+        "start": 2051,
+        "title": "Ownership and culture"
+      },
+      {
+        "start": 2155,
+        "title": "Adopting the process"
+      },
+      {
+        "start": 2378,
+        "title": "Reflecting on the future"
+      }
+    ]
+  },
+  "model": "claude-haiku-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Review load at T3 Code and Anthropic",
+      "summary": "Theo frames the problem: Anthropic's Claude Code team can no longer use Git and GitHub comfortably, and T3 Code gets up to 800 PRs a day with a three-person team. He says he has not read the Anthropic post yet and will read it with viewers.",
+      "kind": "intro",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code",
+        "Opus 5.5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "T3 Code receives as many as 800 pull requests a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 180,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase is pitched as a way to turn the web into an API for agents, offering search, fetching pages as HTML, JSON or markdown, and browser automation with clicks, forms and CAPTCHAs. Theo claims 85% of web APIs cannot be hit with curl.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase"
+      ],
+      "claims": [
+        {
+          "t": 112,
+          "text": "85% of the APIs on the web are not accessible to just be hit over curl.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 180,
+      "end": 268,
+      "title": "Claude writes over 90% of Claude Code",
+      "summary": "Anthropic says Claude writes around 90% of Claude Code's own code, and Theo says Claude writes over 90% of T3 Code with Codex making up the rest and no one hand-editing code for at least three months. Theo notes that from June to September merged PRs to Claude Code more than doubled while the revert share fell more than 40%.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code",
+        "Codex",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 223,
+          "text": "No one on Theo's team has manually edited a line of T3 Code in at least three months apart from markdown prose.",
+          "kind": "claim"
+        },
+        {
+          "t": 268,
+          "text": "Merged PRs to Claude Code more than doubled from June to September while reverts fell by more than 40%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 268,
+      "end": 400,
+      "title": "Model gains credited for falling revert rate",
+      "summary": "Theo argues model improvements drove the revert drop more than process changes, saying his own revert rate fell well past 40% after Opus 5.5 and that banning Gemini models from landing code also helped. Anthropic changes went from 2,500 merges a day in May to over 30,000 in September, and the post reframes review as a safety net rather than a guardrail.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models",
+        "other-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Gemini",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "Theo banned all Gemini models from landing code on his team, which produced another big drop in reverts.",
+          "kind": "claim"
+        },
+        {
+          "t": 334,
+          "text": "Anthropic's mono repo went from 2,500 changes landing per day in May to more than 30,000 in September.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 400,
+      "end": 536,
+      "title": "Human reading is a weak proxy for safety",
+      "summary": "The post says asking whether a human read the code is an imprecise proxy, and Theo agrees that most regressions in T3 Chat and T3 Code would not have been caught in review. He argues agents now beat most humans at review and cites an LLVM bug that broke safe Rust for 10 years.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Code",
+        "LLVM",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 445,
+          "text": "Pretty much every regression shipped in T3 Chat or T3 Code would not have been caught in code review even if Theo had reviewed it.",
+          "kind": "claim"
+        },
+        {
+          "t": 468,
+          "text": "Most agents are now better at code review than most humans.",
+          "kind": "claim"
+        },
+        {
+          "t": 512,
+          "text": "An LLVM bug broke safe Rust for 10 years despite being well reviewed by expert engineers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 536,
+      "end": 671,
+      "title": "Human time, energy and handoff waiting",
+      "summary": "Theo adds that human energy differs from time, since painful work drains people even when short, and the post sets a goal that most Claude Code PRs merge with at most one human in the loop without more reverts or incidents. The post says waiting between review handoffs is a bigger bottleneck than review itself, and it tracks approvals, comments and wait time per PR.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 580,
+          "text": "Human energy is a different cost from human time because some tasks demand more energy and less time.",
+          "kind": "claim"
+        },
+        {
+          "t": 648,
+          "text": "Most Claude Code pull requests should merge with at most one human in the loop, with no rise in reverts or incidents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 671,
+      "end": 763,
+      "title": "Verifying changes with T3 OS threads",
+      "summary": "Theo describes T3 OS giving each thread its own window so an agent can spin up an Electron dev server, record a video of the change and attach it to the PR. He also added fake model selections that replay pre-baked events so agents can run end-to-end tests without burning tokens.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "t3-code"
+      ],
+      "things": [
+        "T3 OS",
+        "T3 Code",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 740,
+          "text": "Fake model selections with pre-baked events let an agent run a full end-to-end test without spending model tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 763,
+      "end": 851,
+      "title": "Claude Code's layered CI and AI review",
+      "summary": "Anthropic's pipeline runs required CI across platforms, then parallel AI review agents whose findings are voted on and ranked by severity, then a separate security review, then a risk classifier that picks no approver, one or two people. Theo says T3 Code has no merge queue yet and that he is considering a 1 to 10 impact and risk score in PR blurbs.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 830,
+          "text": "Theo is considering having T3 Code PRs include a 1 to 10 score for impact, user reach and risk.",
+          "kind": "claim"
+        },
+        {
+          "t": 851,
+          "text": "T3 Code has broken main enough times that it probably needs a merge queue.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 851,
+      "end": 940,
+      "title": "Layers add bloat and rollback must be cheap",
+      "summary": "Theo says each review layer filters bad code but also appends work, so a 50 line PR can balloon to 800 to 2,000 lines as the agent addresses every comment. The post's most important point is that a bad change must roll back fast, affecting as few people as possible.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 918,
+          "text": "Everybody's systems need to be set up so rollbacks are viable.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 940,
+      "end": 1141,
+      "title": "Verify before PR and fix causes in the codebase",
+      "summary": "Anthropic gives Claude something runnable like a test build or screenshot and asks it to show output, while a sub-agent reviews the diff with fresh context. Boris Cherny estimates verification makes results two to three times better, and Lauren's guidance says to fix the codebase first, then add lint and type checks, and only then touch CLAUDE.md or review files.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Boris",
+        "Lauren",
+        "Claude Code",
+        "CLAUDE.md"
+      ],
+      "claims": [
+        {
+          "t": 1008,
+          "text": "Boris estimates that giving Claude ways to verify its work makes the final result two to three times better.",
+          "kind": "claim"
+        },
+        {
+          "t": 1053,
+          "text": "When an agent makes a mistake, fix the codebase architecture first, then add static analysis, and only then add instruction files or skills.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1141,
+      "end": 1251,
+      "title": "Claude code review costs too much",
+      "summary": "Anthropic's AI review runs on every PR against the whole repo and the stated intent, and raised substantive review comments on internal PRs from 16% to 54%. Theo calls it too expensive and says his Council skill sends code to three models from different families using subscriptions.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "subscriptions-and-limits",
+        "other-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Council",
+        "Cursor",
+        "BugBot"
+      ],
+      "claims": [
+        {
+          "t": 1207,
+          "text": "Anthropic's code review product is too expensive for most real-world cases.",
+          "kind": "claim"
+        },
+        {
+          "t": 1229,
+          "text": "Theo's Council skill uses three models from three different families and runs on a real computer so it can check code by running it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1251,
+      "end": 1362,
+      "title": "Agents decide which PR comments matter",
+      "summary": "Theo rejects tools that leave one-click AI fix prompts for humans to copy-paste, insisting that his agent should judge each review finding. Anthropic verifies findings with multiple agents that vote, drops style-only findings, tags comments as important, nit or pre-existing, and requires each finding to be answered or resolved.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "BugBot",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1297,
+          "text": "Review tools should not leave copy-paste AI fix prompts, because the author's agent should decide whether feedback is good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1362,
+      "end": 1520,
+      "title": "Security gates, risk tiers and bot approvals",
+      "summary": "Anthropic blocks merges while any bug or security review finding is open, sets approval by risk tier with low risk needing no human, medium one person, and high at least two. Theo argues bots should describe risk rather than tag specific people, and that an agent approval should never count as a person's approval.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Theo"
+      ],
+      "claims": [
+        {
+          "t": 1430,
+          "text": "A bot should describe the severity of a change's risk and should not pick which human to tag.",
+          "kind": "claim"
+        },
+        {
+          "t": 1499,
+          "text": "An agent's approval never counts as a person's approval, and bot approvals should be separate from human approvals.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1520,
+      "end": 1654,
+      "title": "Merge queue, on-call and incident evals",
+      "summary": "Anthropic rolls changes out from the latest channel first and then to stable, runs a weekly on-call rotation, and admits it has no circuit breakers yet. Incidents become eval cases confirmed by engineers and run daily, and the team sorts reviewer comments by whether authors fixed them or dismissed them to measure noise.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "Julius",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1563,
+          "text": "Teams decided they would rather get faster at noticing and fixing problems than slow down to prevent them.",
+          "kind": "claim"
+        },
+        {
+          "t": 1609,
+          "text": "Every incident is turned into an eval case and the reviewer is run against the full set daily.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1654,
+      "end": 1833,
+      "title": "Agent review loops and round caps",
+      "summary": "Theo's Council run on a Grok Bot style feature went four days and reached 80,000 lines because the agents kept iterating. Anthropic found 60% of flagged code predated the first review pass, capped review rounds and moved to 1 to 10 scores, and after these changes PRs passing in one round rose 13% while five-plus round PRs fell from 9% to 1.5%.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "long-running-agents"
+      ],
+      "things": [
+        "Council",
+        "Grok Bot",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1676,
+          "text": "Theo's Council review loop ran for four days and grew a PR to about 80,000 lines.",
+          "kind": "claim"
+        },
+        {
+          "t": 1811,
+          "text": "After convergence changes, PRs passing after one review round rose 13% and the mean reviews to pass fell from 2.08 to 1.32.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1833,
+      "end": 1901,
+      "title": "Boolean comment decisions and human direction",
+      "summary": "Graphite's Jake argues that agents should make a boolean decision on whether to ignore a comment instead of scoring it, and Theo calls this a good, simple solution. Humans keep deciding whether work is worth building, plus direction, taste, scope, risky code and architecture.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "Jake",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1857,
+          "text": "Agents should be trusted to make a boolean decision on whether to ignore a review comment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1901,
+      "end": 2013,
+      "title": "Shared understanding of the codebase",
+      "summary": "Theo says the second job of code review has always been spreading codebase understanding, and that no one on the Claude Code team keeps a full mental model of it. He argues a codebase small enough for one person to understand lacks throughput for a serious process, and that most full-time jobs involve code no human fully understands.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1967,
+          "text": "Codebases small enough for one person to fully understand do not have enough throughput to need a heavy review process.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2150,
+      "title": "Explainers, ownership and changing direction",
+      "summary": "Theo recommends asking Claude to write an explainer for a code slice and says he pastes PRs into T3 Code for a breakdown of what changes, why and where the risk is. The post says ownership means the best context, not blame, and that about half of Theo's T3 Code PRs merge while the rest are closed after a direction change.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 2037,
+          "text": "Theo pastes heavy PRs into T3 Code and asks Claude for what is changing, why, and where the risk is.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2128,
+          "text": "About half of Theo's T3 Code PRs merge and the other half get closed after a direction change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2150,
+      "end": 2265,
+      "title": "Prose critique and the before, during, after checklist",
+      "summary": "Theo criticizes the post's sentence structure and says LLMs are poor at writing. He then walks through the post's checklist: run checks and review skills before the PR, require CI with test and revert steps in the PR template, add an AI reviewer tuned for weeks, add security reviews, and match review depth to risk.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Anthropic",
+        "LLM"
+      ],
+      "claims": [
+        {
+          "t": 2219,
+          "text": "PR templates should include how to test, what the risk is, and how to revert the change.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2265,
+      "end": 2353,
+      "title": "Approval paths and where review is heading",
+      "summary": "The post recommends setting risk tiers from the change rather than the author, keeping light approval paths only for trusted authors, using code owners for billing, CI and release flows, and capping review rounds. It also says Anthropic's review posts findings rather than approvals and keeps moving the line on automated merges.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2332,
+          "text": "Anthropic's code review product posts findings but leaves approval to a human.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2353,
+      "end": 2469,
+      "title": "Repo guidance churn and the maze analogy",
+      "summary": "Theo disagrees with adding instructions when a review misses something and says the fix should go into the code first. Anthropic's agent guidance file changed about once a day and the chat view component changes 30 to 50 times a day, and Theo likens guidance files to instructions given to someone in a dark maze instead of clearing the holes.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Julius",
+        "TS Rust",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 2353,
+          "text": "When a review misses something, the fix should go into the code, and a check or skill is only the fallback.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2398,
+          "text": "The chat view component changes 30 to 50 times a day while the agent guidance file changes about once a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2469,
+      "end": 2492,
+      "title": "Anthropic asks for feedback on automation",
+      "summary": "The post asks readers which checks should be automated, which still need people and what they got wrong. Theo says he expects Anthropic to listen because Addy and Emma are longtime friends.",
+      "kind": "reaction",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Anthropic",
+        "Addy",
+        "Emma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2492,
+      "end": 2520,
+      "title": "Outro and sign-off",
+      "summary": "Theo praises Anthropic for being more transparent about internal processes, says blogs like this did not exist a year ago, and asks viewers how they handle reviews in the comments.",
+      "kind": "outro",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    }
+  ]
+}

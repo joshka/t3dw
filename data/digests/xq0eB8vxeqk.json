@@ -1,0 +1,50 @@
+{
+  "id": "xq0eB8vxeqk",
+  "tldr": "Having models score screenshots round after round gave T3 Code a much better UI.",
+  "watch": "<b>Watch 6:23–29:35</b>, the method is reusable",
+  "summary": "After a viewer said T3 Code looked bad, Theo had agents redesign it. His \"council\" skill asks Opus, Muse and GPT-6.1 Sol to score screenshots out of 10 each round, and the agent kept changing the UI until all three gave it 9, then 9.5, then 10. Scores fell once screenshots of Claude Code and Codex were added for comparison. The runs took about 18 hours and $250–400 of subscription usage, and the new design is a toggle in T3 Code's beta settings. He then used a scored test the same way to shrink T3 Code's MCP tool descriptions to half their size or less.",
+  "points": [
+    {
+      "t": 383,
+      "lead": "Models as judges.",
+      "text": "Opus, Muse and GPT-6.1 Sol score screenshots out of 10, and the agent iterates until all say 9+",
+      "detail": "Gemini also sits on the panel as a \"jester\". Its score is ignored and its mistakes get logged for laughs ([9:40](https://youtu.be/xq0eB8vxeqk?t=580)). The skill is in T-Stack, his public skills repo."
+    },
+    {
+      "t": 761,
+      "lead": "From 6 to 9 in three rounds.",
+      "text": "Fallback font, corner radius, contrast, branch name truncation, label hierarchy",
+      "detail": ""
+    },
+    {
+      "t": 853,
+      "lead": "Compare against competitors.",
+      "text": "Next to Claude Code and Codex, his \"9\" turned out to be a 7.4",
+      "detail": "That run went for about 18 hours. The judges grade relative to what they're shown, so show them something to compare against."
+    },
+    {
+      "t": 1216,
+      "lead": "Don't tell the judges the target.",
+      "text": "Scores went up when they knew what score he wanted",
+      "detail": ""
+    },
+    {
+      "t": 1284,
+      "lead": "Cheap next to a subscription.",
+      "text": "$250–400 in all, against roughly $12k of usage a month on a sub",
+      "detail": ""
+    },
+    {
+      "t": 1423,
+      "lead": "Ask for color back.",
+      "text": "The redesign had drifted to grayscale, and one line in the prompt fixed it, after which every judge gave 10",
+      "detail": ""
+    },
+    {
+      "t": 1644,
+      "lead": "Measurable tests beat judging by eye.",
+      "text": "He built an MCP eval from 88 real failures, then cut tool descriptions",
+      "detail": "Sonnet 5.5 passed about 60 of 88 at the start. He had the agent reach a perfect score, commit, and then delete as much description text as it could while staying perfect. Context use dropped 52%, or 78% with tool search on ([29:35](https://youtu.be/xq0eB8vxeqk?t=1775))."
+    }
+  ]
+}

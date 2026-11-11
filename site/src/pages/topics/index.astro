@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import { href, shortDate, topicTimeline, topics } from "../../lib/data";
+
+const rows = topics
+  .map((t) => {
+    const tl = topicTimeline(t.slug);
+    return { ...t, videos: tl.length, segments: tl.reduce((n, x) => n + x.segments.length, 0), last: tl.at(-1)?.video.date };
+  })
+  .filter((t) => t.segments > 0)
+  .sort((a, b) => b.segments - a.segments);
+---
+
+<Base title="Topics">
+  <h1>Topics</h1>
+  <p class="hint">Each topic follows what Theo has said about it across videos, oldest first.</p>
+  <div class="topic-list">
+    {
+      rows.map((t) => (
+        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
+          <span class="tname">{t.title}</span>
+          <span class="tabout">{t.about}</span>
+          <span class="tcount">
+            {t.segments} moments · {t.videos} videos{t.last && ` · latest ${shortDate(t.last)}`}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</Base>

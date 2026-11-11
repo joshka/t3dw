@@ -1,0 +1,23 @@
+---
+import Digest from "../../components/Digest.astro";
+import Segment from "../../components/Segment.astro";
+import Base from "../../layouts/Base.astro";
+import { href, videos, type Video } from "../../lib/data";
+
+export function getStaticPaths() {
+  return videos.map((v, i) => ({ params: { id: v.id }, props: { video: v, newer: videos[i - 1], older: videos[i + 1] } }));
+}
+const { video, newer, older } = Astro.props as { video: Video; newer?: Video; older?: Video };
+---
+
+<Base title={video.title} description={video.digest?.tldr}>
+  <p class="crumbs">
+    {newer ? <a href={href(`/v/${newer.id}/`)}>← newer</a> : <span />}
+    <a href={href("/")}>all videos</a>
+    {older ? <a href={href(`/v/${older.id}/`)}>older →</a> : <span />}
+  </p>
+  <Digest video={video} titleLink="youtube" />
+  <h3 class="section">Segments</h3>
+  <p class="hint">The whole video, split where the subject changes. Open one for claims, topics and related moments in other videos.</p>
+  {video.segments.map((s) => <Segment video={video} segment={s} />)}
+</Base>

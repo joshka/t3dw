@@ -1,0 +1,432 @@
+{
+  "video": {
+    "id": "NBCM_ZoWZo8",
+    "title": "How To Give Claude Unlimited Usage",
+    "url": "https://youtu.be/NBCM_ZoWZo8",
+    "date": "2026-10-28",
+    "duration": 2327,
+    "chapters": []
+  },
+  "model": "claude-haiku-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 155,
+      "title": "Intro to Opus 5.5 and expensive Claude projects",
+      "summary": "Theo says Opus 5.5 is the model he has been using most, and that this video covers projects like TS Rust and Lust that cost far more in compute and tokens than a typical prompt. He warns that the video is a complaint session, not a guide to copy.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "TS Rust",
+        "Lust",
+        "Claude"
+      ],
+      "claims": []
+    },
+    {
+      "start": 155,
+      "end": 246,
+      "title": "BrowserBase sponsor read for agent web access",
+      "summary": "BrowserBase is pitched as hosted web access for agents, covering CAPTCHAs, file uploads, forms, and proxies that self-run Puppeteer setups struggle with. Theo says agents do better with access to the whole web.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "BrowserBase",
+        "Puppeteer"
+      ],
+      "claims": []
+    },
+    {
+      "start": 246,
+      "end": 341,
+      "title": "Skate 3 bench run for 4 days on 12 billion tokens",
+      "summary": "Theo says the Skate 3 bench thread ran four days with about $5,000 of inference, 12 billion tokens, and only 25 prompts, mostly the word continue. He explains that Skate bench was made private after labs trained on it and that Gemini scored perfectly on the private version.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents",
+        "other-models"
+      ],
+      "things": [
+        "Skate bench",
+        "Skate 3 bench",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 300,
+          "text": "Some labs trained on the public Skate bench questions, scoring perfectly on those and failing the rest, so he made the benchmark private.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 341,
+      "end": 457,
+      "title": "Demo of a playable Skate clone built by Claude",
+      "summary": "Theo shows a browser-based skate game that Claude built from scratch in a Three.js engine, with a rough Blender man model and flick-stick trick controls. He says the physics beat most Skate clones he has played, though a heel flip animation broke in a recent change.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "design-and-ui"
+      ],
+      "things": [
+        "Three.js",
+        "Blender",
+        "EA Skate",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 420,
+          "text": "Claude's Skate clone is better than most Skate clones he has played.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 457,
+      "end": 502,
+      "title": "Skate 3 Rust Engine as a contrast to his approach",
+      "summary": "Theo points to Skate 3 Rust Engine, a line-by-line rewrite of Skate 3 physics in Bevy, which he says is easy to hill climb because it replicates existing behavior. He says his project instead builds something that did not exist.",
+      "kind": "tangent",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Skate 3 Rust Engine",
+        "Bevy"
+      ],
+      "claims": []
+    },
+    {
+      "start": 502,
+      "end": 710,
+      "title": "Explaining RL with verifiable rewards and hill climbing",
+      "summary": "Theo uses a tic-tac-toe example to explain how reinforcement learning rewards a model for successful actions, with knowledge coming from pretraining and behavior from RL. He describes RLVR as training against programmatic checks like unit tests that pass or fail.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "RLVR",
+        "tic-tac-toe"
+      ],
+      "claims": [
+        {
+          "t": 690,
+          "text": "Models are trained against tools that programmatically check whether an output succeeded or failed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 710,
+      "end": 844,
+      "title": "TS Rust made 2x faster by checking exact TypeScript output",
+      "summary": "Theo says TS Rust worked because real-world TypeScript projects gave exact expected outputs to match, and the agent then kept going until the Rust version was two times faster than TS Go. He says the first working version was slower than TS Go, so he told the model not to stop until it was faster.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents"
+      ],
+      "things": [
+        "TS Rust",
+        "TS Go",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 800,
+          "text": "TS Rust started working in a day and became very good within a few weeks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 844,
+      "end": 1067,
+      "title": "Hill climbing Skate with screenshot judges and a slash goal",
+      "summary": "Theo describes the slash goal prompt used for the Skate game, including controller input, camera placement, and Blender models. He explains that the agent compared its screenshots to real Skate footage with an LLM judge panel, spent about $800 on the skybox, and was reset to reference Skate 1 instead of Skate 3.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "design-and-ui",
+        "long-running-agents"
+      ],
+      "things": [
+        "Skate 3",
+        "Skate 1",
+        "Blender",
+        "slash goal"
+      ],
+      "claims": [
+        {
+          "t": 1040,
+          "text": "The agent spent at least $800 in tokens trying to make the skybox look more like Skate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1067,
+      "end": 1157,
+      "title": "Step one pick a tedious goal and step zero buy subs",
+      "summary": "Theo says to choose a tedious task, such as rewriting a 100,000-plus file codebase in Rust, because agents do not mind tedium. He says step zero is having many Claude subscriptions, noting TS Rust cost about $38,000 at API prices but would have been around $500 on subs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "long-running-agents"
+      ],
+      "things": [
+        "TS Rust",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1150,
+          "text": "TS Rust at API prices cost about $38,000 and would be worth it compared with the build time it saves.",
+          "kind": "claim"
+        },
+        {
+          "t": 1170,
+          "text": "The first 2x faster build equaled about $500 of subscription usage, which is far less than API cost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1157,
+      "end": 1318,
+      "title": "Step two verification loops and step three agent tools",
+      "summary": "Theo says step two is building a verification loop that passes or fails programmatically without a human, citing TS Rust's roughly 1,800 revisions and 7,884 commits. Step three is giving agents the tools they need, such as a GPU and GUI for Blender work, which ChatGPT would lack.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "TS Rust",
+        "ChatGPT",
+        "Blender"
+      ],
+      "claims": [
+        {
+          "t": 1260,
+          "text": "TS Rust had about 1,800 revisions and 7,884 commits during the loops.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1318,
+      "end": 1545,
+      "title": "Blacksmith offloading compute and 12-hour queue waits",
+      "summary": "Theo says TS Rust cost about $2,000 on Blacksmith and that agents waited up to 12 hours for compute on his local machines and VPSes. Moving builds to Blacksmith cut the wait to 1.2 hours, but 20 to 40 minute builds still slowed the loop.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "Blacksmith",
+        "Minisforum",
+        "TS Rust",
+        "Rust compiler"
+      ],
+      "claims": [
+        {
+          "t": 1460,
+          "text": "The Rust compiler is slow for reasons other than the borrow checker.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1545,
+      "end": 1592,
+      "title": "Transition from Lust to Boat as the agent unblocker",
+      "summary": "Theo says Lust was built because TS Rust builds took too long, and that Blacksmith is meant for serious CI rather than agent local dev loops. He introduces Boat as the next thing that unblocked his agents.",
+      "kind": "tangent",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Lust",
+        "Blacksmith",
+        "Boat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1592,
+      "end": 1846,
+      "title": "Boat sponsor read and VM setup demo",
+      "summary": "Boat is shown as an easy way to spin up VMs through a CLI, with snapshots, SSH, and desktop access. Theo says moving to Boat cut gate time from 70 minutes to 353 seconds and more than doubled the code he could land daily, and he says he invested in the company.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Boat",
+        "boat.dev",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1820,
+          "text": "Boat cut gate time from 70 minutes to 353 seconds, which more than doubled the code landed per day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1846,
+      "end": 1935,
+      "title": "Buying compute for peak usage instead of average",
+      "summary": "Theo compares agent compute to office desks, saying you must buy for peak usage rather than average. He says Boat lets him flex capacity up and down as agent demand changes.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Boat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1935,
+      "end": 2050,
+      "title": "Step four asking agents what blocks them",
+      "summary": "Theo describes asking a TS Rust thread what was bottlenecking progress, which led to a queue for Rust builds, more machines over SSH, and then Blacksmith. He says these steps form a loop and that his burn rate went from one or two subs a week to all seven.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "TS Rust",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 2030,
+          "text": "Running on one computer he burned one to two Claude subs a week, and after abstracting compute he burned through all seven quickly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2050,
+      "end": 2096,
+      "title": "Lust PR cuts a 17 minute Cargo build to 12 seconds",
+      "summary": "Theo says Lust exists to unblock TS Rust and reinvents Rust, Cargo, and LLVM features. He says a build that took 17 minutes with Cargo now runs in 12 seconds.",
+      "kind": "tangent",
+      "topics": [
+        "long-running-agents",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Lust",
+        "Cargo",
+        "LLVM",
+        "TS Rust"
+      ],
+      "claims": [
+        {
+          "t": 2080,
+          "text": "Lust builds a project that took 17 minutes with Cargo in 12 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2096,
+      "end": 2165,
+      "title": "Lust goals of 100x CI speed and 20% binary margin",
+      "summary": "Theo says the Lust agent was given two goals: builds 100 times faster than Cargo in CI and output binaries within 20% of Cargo's performance. He says the agent reports hitting both targets, with numbers close to the 1.2x bar he set.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents"
+      ],
+      "things": [
+        "Lust",
+        "Cargo"
+      ],
+      "claims": [
+        {
+          "t": 2110,
+          "text": "The Lust goals were 100x faster CI builds than Cargo and binaries within 20% of Cargo's performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2165,
+      "end": 2233,
+      "title": "Predictions on cheaper intelligence and agent-shaped engineering",
+      "summary": "Theo says intelligence gets four to five times cheaper each month, so loops like this should be cheap around this time next year except for compute. He argues engineers are shifting from shipping solutions to engineering environments that let agents work.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 2170,
+          "text": "Intelligence is getting four to five times cheaper per month right now.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2190,
+          "text": "Loops like this will be pretty cheap next year except for the compute they run on.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2233,
+      "end": 2302,
+      "title": "Reflections on building fun and open source",
+      "summary": "Theo says he has enjoyed technical building more than ever in his career and that anything he dislikes now feels fixable unless it has an Apple logo. He says he does not trust anything that is not open source and advises against trying this way of building today.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 2240,
+          "text": "He does not recommend building this way today and says it has been hellish.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2302,
+      "end": 2340,
+      "title": "Outro and disclaimer about burning tokens",
+      "summary": "Theo disclaims liability for anything destroyed using these techniques and says he has been staying up until 6 a.m. building this way. He signs off with Peace, nerds.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ]
+}

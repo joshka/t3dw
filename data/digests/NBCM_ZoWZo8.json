@@ -1,0 +1,50 @@
+{
+  "id": "NBCM_ZoWZo8",
+  "tldr": "Claude ran for days on a Skate clone and two compilers, each with an automatic pass/fail check.",
+  "watch": "<b>Watch 8:22–33:00</b> for how he sets up long agent runs",
+  "summary": "Over four days and 25 prompts, Claude built a playable clone of the game Skate from scratch, about $5k of usage at API prices. Theo has done similar long runs on TS Rust, his port of the TypeScript compiler to Rust, and on Lust, a faster Rust compiler. Each time he picked a tedious task, gave the agent an automatic pass/fail check, and kept asking it what was slowing it down. The game's check was a panel of LLM judges comparing its screenshots with footage of the real Skate. The thing that ran short was compute. On-demand VMs from boat.dev cut build waits from over an hour to six minutes. He says this isn't practical advice for most people.",
+  "points": [
+    {
+      "t": 341,
+      "lead": "Skate clone from scratch.",
+      "text": "A playable browser game, 4 days, 12B tokens (about $5k at API prices), 25 prompts",
+      "detail": "Most of those prompts just said \"continue\" after he rebooted a machine."
+    },
+    {
+      "t": 502,
+      "lead": "Give agents a pass/fail goal.",
+      "text": "Models are trained on tasks with checkable answers (RLVR), so set up the same kind of task",
+      "detail": "For TS Rust, the goal was to produce exactly what tsc does on real projects. After that it was \"don't stop until it's 2× faster\" ([12:56](https://youtu.be/NBCM_ZoWZo8?t=776))."
+    },
+    {
+      "t": 908,
+      "lead": "Screenshots judged by models.",
+      "text": "LLM judges compared screenshots of the game to real Skate footage",
+      "detail": ""
+    },
+    {
+      "t": 1090,
+      "lead": "His steps.",
+      "text": "Get plenty of subscriptions, pick a tedious goal, add a check, give the agent tools, and keep asking what's in its way",
+      "detail": "- The check has to run without a person. TS Rust ended up with 7,884 commits ([20:03](https://youtu.be/NBCM_ZoWZo8?t=1203)).\n- He compares the last step to managing people: keep asking what's slowing them down ([31:53](https://youtu.be/NBCM_ZoWZo8?t=1913))."
+    },
+    {
+      "t": 1341,
+      "lead": "Compute ran out first.",
+      "text": "TS Rust used about $500–800 of subscription usage and over $2k of compute, and agents waited up to 12 hours to build",
+      "detail": "Moving builds to Blacksmith cut the wait from 12 hours to 1.2 ([25:23](https://youtu.be/NBCM_ZoWZo8?t=1523))."
+    },
+    {
+      "t": 1799,
+      "lead": "On-demand VMs from boat.dev.",
+      "text": "Agents spin up copies of a snapshot, and the wait to build and check a change fell from 40–70 minutes to 6",
+      "detail": "He says roughly three times as much code landed per day. He pays for the $500/month plan and has invested in the company."
+    },
+    {
+      "t": 2073,
+      "lead": "He wrote a compiler to speed up his builds.",
+      "text": "Slow Rust builds led to Lust, which turned a 17-minute cargo build into 12 seconds",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "GtJKFhztgdM",
+  "tldr": "Theo says T3 Code got to 400+ merged PRs a day by keeping the codebase easy for agents to work in.",
+  "watch": "<b>Skim 30:17–43:30</b>, the first half is his Twitch history",
+  "summary": "T3 Code went from about 20 merged PRs a day to over 400, and Theo puts that down to maintenance work on the codebase. His team deleted half the unit tests (250k lines) and nothing regressed. They added a CI check that reports protocol size changes on every PR. When an agent writes a bad test, they ask that agent's thread why and fix whatever led to it. He picked up the habit at Twitch, where he sat between product and platform teams, and says friction that slowed people down stops agents almost completely. He thinks engineers now mostly tend the environment that agents write code in, and he calls that gardening.",
+  "points": [
+    {
+      "t": 1817,
+      "lead": "Old slop holds back new models.",
+      "text": "\"Sonnet 4.5 slop was blocking Opus 5.5\"",
+      "detail": "His hand-rolled sync engine in T3 Chat held his team back in the same way, and it didn't matter who or what wrote it. He says platform work is \"10 times more important than it's ever been.\""
+    },
+    {
+      "t": 2179,
+      "lead": "Slow tooling hurts agents more than people.",
+      "text": "Slow dev servers, CI and releases limit how much can run in parallel",
+      "detail": "A dev server that takes five minutes to start stalls an agent outright, and with a five minute cache TTL every wait also costs tokens. Moving Twitch from Apollo 2 to 3 took about eight people a month. \"That's one prompt now\" ([35:34](https://youtu.be/GtJKFhztgdM?t=2134))."
+    },
+    {
+      "t": 2268,
+      "lead": "\"Slop grows faster than weeds do.\"",
+      "text": "Leave the codebase alone for a while and it fills up with bad code",
+      "detail": ""
+    },
+    {
+      "t": 2311,
+      "lead": "Deleted half the tests.",
+      "text": "250k lines gone from T3 Code, no regressions, 4 of 11,000 tests brought back",
+      "detail": "Agents copy the tests they see, so useless tests breed more tests for edge cases nobody needs."
+    },
+    {
+      "t": 2380,
+      "lead": "Ask the agent why.",
+      "text": "Find the thread that wrote a bad test, ask it what it was thinking, and fix that",
+      "detail": ""
+    },
+    {
+      "t": 2426,
+      "lead": "A CI check to steer agents.",
+      "text": "A per-PR wire size report tells agents what he cares about",
+      "detail": "The \"thread transfer impact\" action replays real threads end to end and puts red X's on any PR that makes payloads bigger. It runs in under 45 seconds, and the agents watching the PR see it and fix the regression themselves."
+    },
+    {
+      "t": 2609,
+      "lead": "400+ PRs merged a day.",
+      "text": "It used to be 2 to 20",
+      "detail": ""
+    }
+  ]
+}
