@@ -1,0 +1,591 @@
+{
+  "video": {
+    "id": "FsDUOUV9Vs8",
+    "title": "Anthropic Made Claude Even Better",
+    "url": "https://youtu.be/FsDUOUV9Vs8",
+    "date": "2026-10-05",
+    "duration": 4229,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 89,
+      "title": "Intro to Anthropic's 3x faster Claude article",
+      "summary": "Theo introduces Anthropic's article on making claude.ai and Claude Desktop about three times faster in two weeks using Claude, noting his history as a performance nerd and past Fable-caused performance issues in T3 Code.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude",
+        "Claude Desktop",
+        "Fable 5.2",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Anthropic's models now seem good enough to help with performance instead of hurting it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 89,
+      "end": 154,
+      "title": "WorkOS sponsor read and agent sign-up standard",
+      "summary": "Sponsor read for WorkOS, pitched as enterprise auth used by OpenAI, Anthropic, Cursor, Bolt, Vanta and Carta, plus a new standard built with Firecrawl and Cloudflare that lets agents sign up on behalf of users.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Firecrawl",
+        "Cloudflare",
+        "Neon",
+        "Monday",
+        "Parallel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 154,
+      "end": 334,
+      "title": "Anthropic's reported speedup numbers",
+      "summary": "The article reports p75 time on fresh load for claude.ai dropping from 3.1s to 0.55s, starting a Claude Code session from 0.8s to 0.3s, desktop launch from over 6s to about 3s, and Cowork message send from 1s to 48ms. Theo notes he saw improvements in June and that claude.ai now uses TanStack Router.",
+      "kind": "reaction",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude",
+        "Claude Code",
+        "TanStack Router",
+        "Claude Desktop"
+      ],
+      "claims": [
+        {
+          "t": 242,
+          "text": "Anthropic estimates the speedups save tens of thousands of user hours of waiting per day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 334,
+      "end": 582,
+      "title": "Live testing claude.ai finds sidebar cache bugs",
+      "summary": "Theo tests claude.ai live, shows threads vanishing when refreshing right after sending, and shows deleted threads lingering in the sidebar because the IndexedDB cache is never invalidated.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude",
+        "Convex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 582,
+          "text": "Claude.ai got faster partly by caching too aggressively and not invalidating the cache often enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 582,
+      "end": 695,
+      "title": "How T3 Chat handles cached data",
+      "summary": "T3 Chat shows cached sidebar data in a faded state until real server data loads, using a local storage cache on top of Convex. Theo prompts an agent to also cache the composer's model picker data.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Code",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 626,
+          "text": "Convex does not give data as soon as the page loads, so T3 Chat adds a local storage cache for instant display.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 695,
+      "end": 878,
+      "title": "Claude Tag setup and guardrail concerns",
+      "summary": "Anthropic ran the sprint through Claude Tag, the Slack bot, with an internal model comparable to Opus 5.5 and no guardrails. Theo says OpenAI GPT models are still better at deep performance work, partly due to Codex's computer use tooling. They merged over 3,000 changes with no incidents.",
+      "kind": "reaction",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Tag",
+        "Boris",
+        "Opus 5.5",
+        "Codex",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 809,
+          "text": "OpenAI GPT models are better than Anthropic models at relentless deep performance debugging.",
+          "kind": "claim"
+        },
+        {
+          "t": 832,
+          "text": "Codex has better built-in computer use for controlling Chrome and pulling traces.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 878,
+      "end": 1010,
+      "title": "Standing prompt and measuring user journeys",
+      "summary": "The Slack channel prompt told Claude to own performance monitoring; Claude used the Datadog MCP server to pick four journeys making 13 measurements. Theo recalls past jobs where dashboards measured from component render rather than page load and hid real slowness.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "Datadog",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 945,
+          "text": "It is much harder to fix what you can't measure, for humans and agents alike.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1010,
+      "end": 1121,
+      "title": "Models overestimate time, remote agent run",
+      "summary": "Anthropic hit 12 of 13 targets by day three. Theo shows Opus estimating a ping.gg rewrite at about 25 working days, then has it set up a run on his other machine Leftbook via T3 Code to do it in one pass.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude Code",
+        "T3 Code",
+        "ping.gg"
+      ],
+      "claims": [
+        {
+          "t": 1032,
+          "text": "Models are bad at estimating how long tasks take because they don't understand how capable agents are.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1121,
+      "end": 1255,
+      "title": "Static composer, V8 cache and hover prefetch",
+      "summary": "Anthropic baked a static composer into HTML, precompiled the V8 code cache for the desktop shell, kept the composer mounted, prefetched sessions on hover and cut sidebar rerenders by 90%. Theo asks an agent whether T3 Code could use V8 code caching.",
+      "kind": "reaction",
+      "topics": [
+        "t3-code",
+        "design-and-ui"
+      ],
+      "things": [
+        "V8",
+        "React",
+        "T3 Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1210,
+          "text": "Fetching data on hover is one of the easiest ways to make navigation feel very fast.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1255,
+      "end": 1434,
+      "title": "Wacky-idea prompts led to Lakebed runtime",
+      "summary": "Theo describes prompting GPT-6 Astra to propose extreme performance ideas for Lakebed, which led him to fork Rusty V8 and build a custom runtime for a 2 to 4x improvement after a 20 minute plan and roughly 7 hours of building.",
+      "kind": "tangent",
+      "topics": [
+        "openai-models",
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Lakebed",
+        "Rusty V8",
+        "T3 Code",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1298,
+          "text": "Lakebed's custom V8 runtime gave a 2 to 4x performance improvement.",
+          "kind": "claim"
+        },
+        {
+          "t": 1411,
+          "text": "Adding 'I am open to wacky ideas' to a prompt meaningfully changes what the model proposes.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1434,
+      "end": 1658,
+      "title": "Deterministic benchmarks and their side effects",
+      "summary": "Anthropic measured JS instruction counts with Valgrind, plus React commits, V8 call counts, style recalcs and DOM mutations. Theo argues optimizing raw request or call counts encourages cutting non-blocking requests like sidebar refreshes, likely causing the bugs he saw.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Valgrind",
+        "V8",
+        "React",
+        "Chromium"
+      ],
+      "claims": [
+        {
+          "t": 1545,
+          "text": "Firing extra non-blocking network requests on a working page is rarely a real performance problem.",
+          "kind": "claim"
+        },
+        {
+          "t": 1613,
+          "text": "Agents cannot yet do performance work fully end to end, so he stays in the loop testing demos himself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1658,
+      "end": 1844,
+      "title": "T3 Code payload regression action",
+      "summary": "Theo shows a 4 month, roughly 500 prompt thread loading instantly in T3 Code and the GitHub action he added that compares data loading against a baseline and comments on PRs so agents catch regressions.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub Actions"
+      ],
+      "claims": [
+        {
+          "t": 1798,
+          "text": "Using AI to slop together tests is valuable even if you never ship AI code to users.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1844,
+      "end": 2028,
+      "title": "Instruction count ratchets and code coverage story",
+      "summary": "Claude cut instructions on two hot paths by 48% and 31%, with wall clock drops of 78% and 44%, and CI ratchets that only go down. Theo recalls Twitch code coverage gates blocking deletion of 500k lines after a 50k line rewrite.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Valgrind",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1910,
+          "text": "Code coverage thresholds are a bad metric that can block deleting dead code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2028,
+      "end": 2208,
+      "title": "The thread loop and testing PRs yourself",
+      "summary": "Anthropic's loop opened Slack threads on slow journeys, built benchmarks, shipped flagged PRs and watched field data. Theo argues engineers must manually test builds and shows his GitHub label that builds a macOS DMG for a PR.",
+      "kind": "reaction",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub",
+        "Claude Tag"
+      ],
+      "claims": [
+        {
+          "t": 2161,
+          "text": "Teams should invest in frictionless ways to test PR builds themselves.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2208,
+      "end": 2476,
+      "title": "Layout shift tests and building intuition",
+      "summary": "Claude found 31% of web loads shifted after becoming usable. Theo theorizes their layout shift tests penalize correct cache updates, and argues he spots this from PR descriptions and experience rather than reading code, writing about 100 lines of tests per line shipped.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Addy",
+        "Chrome",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 2253,
+          "text": "Anthropic's layout-shift tests may have caused the stale sidebar regression.",
+          "kind": "claim"
+        },
+        {
+          "t": 2410,
+          "text": "Reading the code does not solve these problems; reading the agent's responses does.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2476,
+      "end": 2656,
+      "title": "Scaling threads horizontally",
+      "summary": "Once a loop works it can be parallelized; Theo's agent auto-merged about 40 performance PRs in T3 Code, 38 good. Anthropic threads put up 50 to 100 PRs each and found 6,900 hooks rerendering in the composer and a :root selector adding 24ms per DOM change.",
+      "kind": "reaction",
+      "topics": [
+        "long-running-agents",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6 Astra",
+        "React",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 2633,
+          "text": "Chrome's tools make GPU and CSS layer performance problems very hard to find.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2656,
+      "end": 2838,
+      "title": "Anthropic's slop and engineering culture",
+      "summary": "Theo frames Anthropic as experimenting with letting AI write too much code since Sonnet 4 and now cleaning it up, citing half a million hidden reloads a day. He argues Anthropic's research-led culture disliked engineers and hired poorly.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Sam Altman",
+        "Jamie",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2815,
+          "text": "Hire for what you love, not what you hate.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2793,
+          "text": "Anthropic pushed replacing engineers with AI partly because it didn't like engineers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2838,
+      "end": 2958,
+      "title": "Em dash syntax highlighting freeze",
+      "summary": "Non-Latin-1 characters like em dashes forced V8 to UTF-16, slowing highlighting regexes; a 20 line fix helped. Theo demos T3 Code running highlighting in WASM in a worker so the main thread never blocks.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "design-and-ui"
+      ],
+      "things": [
+        "V8",
+        "T3 Code",
+        "WebAssembly"
+      ],
+      "claims": [
+        {
+          "t": 2881,
+          "text": "Blocking the main thread for 0.35 seconds for syntax highlighting is always unacceptable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2958,
+      "end": 3256,
+      "title": "Shared channel, flags and Chrome prerender bug",
+      "summary": "Up to 200 changes landed a day, nearly 200 feature flags were added with over half cleaned up, and the static composer gets pixel-alignment tests across 14 viewports. A layout shift traced to Chrome speculative prerendering at a different tab height.",
+      "kind": "reaction",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude Tag",
+        "Chrome",
+        "Slack",
+        "Addy"
+      ],
+      "claims": [
+        {
+          "t": 3048,
+          "text": "Cleaning up feature flags as you add them is underrated.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3256,
+      "end": 3504,
+      "title": "Steering Claude to be more ambitious",
+      "summary": "Anthropic engineers had to push Claude to be bolder. Theo meanwhile shows the Leftbook thread spawned remotely in T3 Code and argues words like ambitious pull models off safe default paths.",
+      "kind": "reaction",
+      "topics": [
+        "anthropic-models",
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 3301,
+          "text": "Telling the agent in CLAUDE.md to keep going until the outcome is met makes it more likely to get there.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3481,
+          "text": "Auto-appending a bold phrase to every prompt would likely improve results.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3504,
+      "end": 3734,
+      "title": "Taste questions and table streaming test",
+      "summary": "Theo answers Anthropic's taste questions on tables, skeletons and word fades, then tests claude.ai streaming tables cell by cell versus T3 Code showing completed blocks.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "t3-code"
+      ],
+      "things": [
+        "Claude",
+        "T3 Code",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 3572,
+          "text": "Word-by-word fade-in on streamed text is never worth its cost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3734,
+      "end": 4092,
+      "title": "Thread scoping and 120Hz frame budget",
+      "summary": "Anthropic rejected a 900 line PR saving 2ms. A thread built a 120Hz headless Chrome rig and landed nearly 60 PRs, cutting main thread blocking from 750ms to 200ms and holding 120 FPS. Theo praises Claude Tag hiding tool calls.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "design-and-ui",
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Tag",
+        "Chrome",
+        "T3 Chat",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 3779,
+          "text": "Watch for unnecessarily huge changes for tiny wins as agents grow more autonomous.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4092,
+      "end": 4232,
+      "title": "Conclusions and outro",
+      "summary": "Claude.ai is about three times faster with upstream fixes coming. Theo concludes that having models measure first, then improve, works far better, and that working around slop is the new engineering meta.",
+      "kind": "outro",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Anthony",
+        "Boris",
+        "Claude Desktop"
+      ],
+      "claims": [
+        {
+          "t": 4156,
+          "text": "Asking a model to first find ways to measure performance yields much better improvements.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 89,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Enterprise sign-in used by OpenAI, Anthropic and Cursor, with a new standard letting agents register on behalf of users."
+    }
+  ]
+}

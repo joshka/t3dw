@@ -1,0 +1,59 @@
+{
+  "id": "Be-NqsW-wuk",
+  "tldr": "Claude now watermarks its text and code for the EU AI Act, and Theo says the marks are trivial to strip.",
+  "watch": "<b>Skim 14:08–28:43</b> for Anthropic's docs and how text watermarks work",
+  "summary": "Under Article 50 of the EU AI Act, Anthropic says Claude models launched in the EU on or after August 2nd, 2026 will embed watermarks in generated text, code included, and attach signed C2PA provenance metadata to files. Theo shows that image watermarks like SynthID die after a 1% sharpen, a resize or a JPEG re-export. Text has even less room to hide anything, and Unicode spaces, homoglyphs and SynthID-style sampling bias can all be removed by replacing characters or paraphrasing. A repo with a Claude skill to strip these marks already exists. He thinks this only catches raw copy-paste bots and some students, and that signing human-made content and educating the public is the direction that can work.",
+  "points": [
+    {
+      "t": 45,
+      "lead": "Claude output gets watermarked.",
+      "text": "Text gets embedded watermarks, files get signed provenance metadata, for EU models from August 2nd, 2026",
+      "detail": "Marks apply at model level across the API, Claude Code, Cowork, AWS, Google Cloud and Foundry, and Anthropic plans to mark older models too ([14:53](https://youtu.be/Be-NqsW-wuk?t=893))."
+    },
+    {
+      "t": 224,
+      "lead": "Machine-readable marking is mandatory.",
+      "text": "Article 50 is a legal obligation, the rest of the EU code of practice is voluntary",
+      "detail": "Assistive edits that don't substantially alter the input, like grammar cleanup or removing a zit, are exempt."
+    },
+    {
+      "t": 524,
+      "lead": "Image watermarks die to compression.",
+      "text": "Re-exporting as JPEG, a 1% sharpen, or resizing destroys SynthID-style noise patterns",
+      "detail": "He hand-encodes a pixel pattern into a 623 KB image to show how much room there is to hide data, and how compression flattens it ([11:47](https://youtu.be/Be-NqsW-wuk?t=707))."
+    },
+    {
+      "t": 1005,
+      "lead": "Anthropic lists the limitations itself.",
+      "text": "Short, edited, paraphrased, translated or converted content may carry no detectable mark",
+      "detail": "A detected mark only means Claude may have processed the content, since people use it to proofread, translate or summarize. Only raw pastes and auto-reply bots get flagged, and any basic edit breaks the mark. Anthropic will ship a text detection API, for example to check if a PR came from Claude Code ([17:52](https://youtu.be/Be-NqsW-wuk?t=1072))."
+    },
+    {
+      "t": 1294,
+      "lead": "SynthID biases token sampling.",
+      "text": "The model picks high-scoring tokens from the top few, detected by aggregate score",
+      "detail": "Re-running models over text to detect it gives too many false positives and costs too much, per Sean Goedecke's post."
+    },
+    {
+      "t": 1473,
+      "lead": "Text marks are trivial to remove.",
+      "text": "Replace homoglyphs and odd Unicode spaces, or paraphrase with any unwatermarked LLM",
+      "detail": "A free public checker lets people tweak text until it comes back negative, and interoperability rules force labs to publish their methods."
+    },
+    {
+      "t": 1584,
+      "lead": "Sign human content instead.",
+      "text": "C2PA can be stripped but not faked, so camera-signed media is the workable direction",
+      "detail": "It doesn't help plain chat text. A repo already strips marks from text and files, including as a Claude skill, so \"you can literally ask Claude to remove the watermark from Claude's outputs\"."
+    },
+    {
+      "t": 1746,
+      "lead": "He expects it to fail.",
+      "text": "Text marks are either expensive to detect or cheap to bypass, so spammers just switch to open-weight models",
+      "detail": "He thinks it might slightly help with high school cheating and nothing else, and wants effort put into verifying real content and public education."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

@@ -1,0 +1,440 @@
+{
+  "video": {
+    "id": "F3YXg7AaKWE",
+    "title": "Jev is incredible",
+    "url": "https://youtu.be/F3YXg7AaKWE",
+    "date": "2026-09-21",
+    "duration": 1829,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Jev"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 182,
+        "title": "Understanding System One models"
+      },
+      {
+        "start": 300,
+        "title": "Jev in action"
+      },
+      {
+        "start": 358,
+        "title": "Architecture and design"
+      },
+      {
+        "start": 462,
+        "title": "Comparison with BAML"
+      },
+      {
+        "start": 639,
+        "title": "Real-world use cases"
+      },
+      {
+        "start": 749,
+        "title": "Technical evaluation and benchmarks"
+      },
+      {
+        "start": 943,
+        "title": "Reliability and demos"
+      },
+      {
+        "start": 1177,
+        "title": "Practical applications"
+      },
+      {
+        "start": 1334,
+        "title": "Compaction critique"
+      },
+      {
+        "start": 1577,
+        "title": "Conclusion and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Jev classification model introduction",
+      "summary": "Typesafe AI released Jev, a model built for classification that returns JSON in a guaranteed format, meant for data processing rather than replacing Fable or Astra. Demos online include fast computer use, Minecraft, and sub-second compaction.",
+      "kind": "intro",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Typesafe AI",
+        "Fable 5.2",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Jev is the best model ever made for classifying data and returns JSON perfectly in a type-safe format.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 179,
+      "title": "Depot sponsor read",
+      "summary": "Depot offers GitHub Actions compatible CI, Docker image caching, and a CLI built for agents, with claims like 8-minute builds cut to 20 seconds and cross-platform builds 10 to 20x faster. You can SSH into running sessions.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 179,
+      "end": 291,
+      "title": "Who made Jev and system one models",
+      "summary": "Jev was created by Dio, a former OpenAI researcher behind ChatGPT and RLHF research. The model follows Kahneman's system one idea of fast intuitive judgment, is named after Jevons paradox, and has free output tokens; use cases include topic sorting, email triage and moderation.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Typesafe AI",
+        "OpenAI",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "Jev's output tokens are free.",
+          "kind": "claim"
+        },
+        {
+          "t": 247,
+          "text": "Making classification cheap and fast will increase its use, like Jevons paradox with coal.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 291,
+      "end": 361,
+      "title": "Checkers demo shows speed without smarts",
+      "summary": "Theo built a checkers game where Jev receives the board state as data and picks moves almost instantly. He beat it easily while barely paying attention, showing it processes data without reasoning.",
+      "kind": "demo",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev"
+      ],
+      "claims": [
+        {
+          "t": 337,
+          "text": "Jev responds practically instantly in checkers but plays badly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 361,
+      "end": 472,
+      "title": "Announcement and function-call framing",
+      "summary": "The announcement frames Jev as a frontier intelligence function call that takes unstructured state in and returns typed probabilistic decisions. It is invite-only early access, available through OpenRouter and Vercel AI Gateway, and cannot hallucinate output format.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Typesafe AI",
+        "OpenRouter",
+        "Vercel AI Gateway"
+      ],
+      "claims": [
+        {
+          "t": 405,
+          "text": "Jev is only useful when integrated into code like a function, not triggered directly by a human.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 472,
+      "end": 585,
+      "title": "BAML and structured output reliability",
+      "summary": "BAML is a language for defining typed LLM functions that fixes malformed JSON at runtime. Theo used it with GPT-OSS 120B to find sponsor mentions in comments and later learned that model formats JSON incorrectly about half the time without BAML's fixes.",
+      "kind": "tangent",
+      "topics": [
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "BAML",
+        "GPT-OSS 120B",
+        "Jev"
+      ],
+      "claims": [
+        {
+          "t": 539,
+          "text": "GPT-OSS 120B fails to format JSON correctly about half the time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 585,
+      "end": 720,
+      "title": "Determinism, cost, speed and confidence",
+      "summary": "Jev's output shape is deterministic while content is not. It costs about 4 cents per million input tokens versus $10 for Fable, output is free, it classifies in 70 to 500 ms versus 3 to 300+ seconds for LLMs, and it always reports confidence.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Jev",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 630,
+          "text": "Jev costs about 4 cents per million input tokens compared to $10 per million on Fable.",
+          "kind": "claim"
+        },
+        {
+          "t": 674,
+          "text": "Jev is 40 to 200x faster than traditional LLMs for classification.",
+          "kind": "claim"
+        },
+        {
+          "t": 696,
+          "text": "Jev works best as a smart if statement or for map-reducing over large data.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 720,
+      "end": 833,
+      "title": "Use cases and why not as LLM judge",
+      "summary": "Jev suits real-time apps such as a color palette demo from Matt, and verification and guardrails. Theo argues using it to judge outputs from several LLMs makes no sense because it cannot reason or explore a codebase.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Jev"
+      ],
+      "claims": [
+        {
+          "t": 767,
+          "text": "Using Jev to judge between outputs of multiple LLMs is a bad idea since it cannot reason.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 833,
+          "text": "Jev's context window is only 32k tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 833,
+      "end": 1017,
+      "title": "Benchmarks against Terra and other LLMs",
+      "summary": "On 27 questions Jev answered in 0.114 seconds at near-zero cost while Terra took 9 seconds, about 170x more expensive. Only Sol and Opus scored better on classification; the homepage cites 193.6x faster and 444.6x cheaper, with Astra and Fable 5.1 averaged as reference answers.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Jev",
+        "Terra",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Fable 5.1",
+        "DeepSeek V4 Flash"
+      ],
+      "claims": [
+        {
+          "t": 949,
+          "text": "Typesafe claims 193.6x faster and 444.6x cheaper, describing this as the higher end of real-world gains.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1017,
+      "end": 1084,
+      "title": "Structured output and tool call error rates",
+      "summary": "Astra has more structured output errors than Terra and Luna combined, and Haiku has a 45.5% error rate. Jev is at 0% on both structured output and tool call errors.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "GPT-6 Astra",
+        "Terra",
+        "Luna",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1039,
+          "text": "Haiku had a 45.5% structured output error rate.",
+          "kind": "claim"
+        },
+        {
+          "t": 1039,
+          "text": "Haiku should stop being used since Anthropic treats it as dead.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1084,
+      "end": 1177,
+      "title": "Doom and wiki racing demos",
+      "summary": "Jev plays Doom from game state at 10 decisions per second for under $7 an hour, but turns wildly because each frame is a fresh decision with no memory. It also wiki races fast from page HTML, while Terra hallucinated during its run.",
+      "kind": "demo",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Doom",
+        "Terra"
+      ],
+      "claims": [
+        {
+          "t": 1084,
+          "text": "Running Jev 10 times a second for Doom costs under $7 an hour.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1177,
+      "end": 1336,
+      "title": "Community demos: JSON render and email triage",
+      "summary": "Chris at Vercel paired Jev with JSON Render to update UI instantly. Ryan classified 100 emails with 8 workers at 200 ms average, 240 ms P95 and 38 per second; Theo wants image support to flag PII in video frames, and it booked flights in about 7 seconds.",
+      "kind": "demo",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Vercel",
+        "JSON Render"
+      ],
+      "claims": [
+        {
+          "t": 1268,
+          "text": "Jev is useful as a cheap first pass to filter low-effort spam email.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1336,
+      "end": 1581,
+      "title": "Bad ideas: Braintrust judging and compaction",
+      "summary": "Theo criticizes Braintrust for suggesting Jev as an LLM judge scorer and rejects Jev-based context compaction. Compaction synthesizes summaries, Jev lacks context and reasoning traces, models are trained on their own compaction, and deleting history invalidates the cache.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "other-models",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Jev",
+        "Braintrust"
+      ],
+      "claims": [
+        {
+          "t": 1424,
+          "text": "Using a non-reasoning classifier for context compaction is a bad idea.",
+          "kind": "claim"
+        },
+        {
+          "t": 1514,
+          "text": "Deleting an early message invalidates the prompt cache for everything after it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1581,
+      "end": 1719,
+      "title": "Classifying Theo's T3 Code chat history",
+      "summary": "Jev classified 32,311 messages across 1,118 T3 Code threads; nearly half were bug fixing and 20% PR review. Raising the confidence threshold from 80% to 90% dropped scope-expansion threads from 22% to 6.8%, and it was poor at picking threads worth using for videos.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "T3 Code",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1631,
+          "text": "Nearly half of Theo's T3 Code threads were bug fixing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1719,
+      "end": 1828,
+      "title": "System one rule of thumb and wrap-up",
+      "summary": "If a person could answer within 10 seconds of seeing the information, Jev probably fits. Treat it like a library or if statement integrated in code, not a replacement for Fable or a judge of complex topics.",
+      "kind": "outro",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Jev",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1719,
+          "text": "Tasks a human answers in under 10 seconds are good fits for Jev.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1786,
+          "text": "Jev should be used as a function in your code, not in Codex or Claude to generate code.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims GitHub Actions compatible CI, Docker caching and an agent-friendly CLI, cutting 8-minute builds to 20 seconds and cross-platform builds 10-20x faster."
+    }
+  ]
+}

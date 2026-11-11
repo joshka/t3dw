@@ -37,7 +37,7 @@ Josh accepted the recommendations except where noted.
 
 1. Add `node_modules/` and `.obsidian/` to `.gitignore`. The root `node_modules/` is currently untracked and would be committed.
 2. Delete `prototype/` and fix the "Layout" line in DIGEST-RULES.md that still tells you to run `python3 prototype/build.py`.
-3. Commit what exists. Nothing is in git yet, so there is no undo for the 10 hand-written digests.
+3. Commit what exists. Nothing is in git yet, so there is no undo for the first 10 digests.
 
 ## Phase 1. Finish the per-video pipeline
 
@@ -51,7 +51,7 @@ Josh accepted the recommendations except where noted.
    - Numbers and quotes, when `cache/subs` is present. Every figure in the digest must appear in the transcript near its timestamp, and every quote must fuzzy-match the captions. This is the cheap catch for the swapped-prices kind of error.
 4. **Re-segment the 10 videos with Opus 5.5** (about $2). The current files are Haiku's, which dropped and lumped facts.
 5. **`pipeline/digest.ts`.** Input is the full transcript plus the segments, since segments alone have already lost detail. The prompt reads the Reader, Structure, Points, Writing and Avoid sections straight from DIGEST-RULES.md, so editing the rules changes the prompt. Three reviewed digests go in as examples.
-6. **Calibrate digests.** Generate 3 of the 10 with Opus 5.5 into `cache/compare/` and compare with the hand-written versions before writing to `data/`.
+6. **Calibrate digests.** Generate 3 of the 10 with Opus 5.5 into `cache/compare/` and compare with the first-session versions before writing to `data/`.
 7. **`pipeline/verify.ts`.** A second model reads the transcript and the finished digest and returns a verdict per statement (supported, unsupported, contradicted) with the transcript line. Anything other than supported blocks publishing. Runs in a fresh context with only the transcript and the digest, so it doesn't inherit the writer's reasoning.
 8. **Never overwrite reviewed work.** `digest` and `segment` skip existing files without `--force`, and `--force` refuses a digest with `reviewed: true` unless you name the id.
 
@@ -96,7 +96,8 @@ Ordered by how much each helps once there are 100+ videos.
 
 1. **Feed by month.** `/` shows the latest 20 or so, with `/2026/11/` style archive pages. One page holding every digest stops working after the backfill.
 2. **Atom feed** with `@astrojs/rss`, one entry per video with the tldr and summary. Subscribing beats checking back.
-3. **Arc summaries.** A "Where things stand" paragraph at the top of each topic page, with the dated moments below it as now. Written by the digest model from that topic's segment summaries and claims, with the same rules and the same verify step.
+3. **Arc summaries, built oldest to newest.** Per-video steps run newest first so the backfill fills the site from the top. Arcs read a topic's moments in date order and record the latest video they include; a newer video is appended, an older one (normal during backfill) rebuilds that topic in order.
+   Previously: A "Where things stand" paragraph at the top of each topic page, with the dated moments below it as now. Written by the digest model from that topic's segment summaries and claims, with the same rules and the same verify step.
 4. **Digest point to outline.** Each point links to its containing segment on `/v/<id>/#t-…` as well as to YouTube, so you can read around a point without leaving.
 5. **Topic chips on feed digests**, so the feed leads into arcs.
 6. **Predictions page.** Segments already tag claims as `prediction`. One page lists them by date with links. Cheap, and no other Theo resource has it.
@@ -119,7 +120,7 @@ Ordered by how much each helps once there are 100+ videos.
 ## Keeping it accurate and in your style
 
 1. DIGEST-RULES.md stays the single source. Prompts read it at run time, and `check.ts` enforces the parts a regex can.
-2. Your 10 hand-written digests are the reference set. Any prompt or model change is rerun on 3 of them into `cache/compare/` before it touches `data/`.
+2. The first 10 digests (written in conversation, shaped by Josh's feedback) are the reference set. Any prompt or model change is rerun on 3 of them into `cache/compare/` before it touches `data/`.
 3. When you edit a generated digest, that edit is the feedback. Mark it reviewed, and the newest reviewed digests become the prompt's examples.
 4. Each digest records `model` and `verified {model, date}`, so a later model upgrade can find what to redo.
 5. A rule you give in conversation goes into DIGEST-RULES.md the same day, as it does now.
@@ -135,7 +136,7 @@ Ordered by how much each helps once there are 100+ videos.
 1. Phase 0 commit (done).
 2. `fetch.ts` (`pnpm pull`) with `data/videos/` and sponsor parsing, and the sponsor line on the site (done). It closes the shareability gap and needs no model.
 3. `check.ts` (done: 0 errors, 1 known false positive; it caught a misplaced timestamp and two paraphrases in quotation marks). It will show how noisy the number check is before anything depends on it.
-4. Opus re-segment, then `digest.ts` calibrated against the hand-written digests.
+4. Opus re-segment, then `digest.ts` calibrated against the first-session digests.
 5. `verify.ts`, then deploy with `noindex` and write to Theo.
 6. `pnpm update` and the 90-day backfill. Scheduling once the Linux VM exists.
 7. Phase 4 and 5 items in the order listed.

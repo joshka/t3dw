@@ -1,0 +1,59 @@
+{
+  "id": "DbWL6Zs2j_g",
+  "tldr": "Meta's Muse Wonderful is the first non-OpenAI, non-Anthropic model Theo would daily drive.",
+  "watch": "<b>Skim 19:57–35:39</b> for the bug fix, review and planning comparisons",
+  "summary": "Meta released two models, Muse Wonder and the larger Muse Wonderful, and the Wonderful Max run put Meta third on Artificial Analysis, ahead of every OpenAI model. Only Wonder has an API price, and Wonderful is subscription-only with no published price. Wonderful is bad at 3D and UI, and plain Wonder scores far lower on Theo's audits. Wonderful is fast, token efficient, rarely makes dumb mistakes, orchestrates sub-agents well and writes reports he finds easier to read than Claude's. He says it's the first model from outside Anthropic and OpenAI he could daily drive, though he still uses Opus for hard parts and says not to drop a Claude Code subscription for it.",
+  "points": [
+    {
+      "t": 177,
+      "lead": "Two models, one price.",
+      "text": "Only Muse Wonder is on the API, Wonderful is subscription-only with no published price",
+      "detail": "Wonder costs $4 per million input, $20 per million output and 20 cents for cache reads, a little cheaper than Opus. Wonder runs around 120 TPS and Wonderful around 50, so he expects Wonderful to cost more, possibly more than Opus 5.5."
+    },
+    {
+      "t": 314,
+      "lead": "Bad at 3D.",
+      "text": "Poor Blender models in the tractor and fish demos, though movement feels decent",
+      "detail": "Better than Grok 4.7, beaten by Sonnet and Opus, and Meta lists 3D as a known limitation. He argues 3D and computer use come from post-training environments, citing Opus 5.5 beating the bigger Fable 5.1 at 3D ([6:45](https://youtu.be/DbWL6Zs2j_g?t=405))."
+    },
+    {
+      "t": 631,
+      "lead": "Atrocious UI.",
+      "text": "Slop UIs like Sonnet 3.7 made, so use Claude for an all-rounder",
+      "detail": "It did score 95% on SkateBench, a level only Gemini models had reached before ([9:22](https://youtu.be/DbWL6Zs2j_g?t=562))."
+    },
+    {
+      "t": 856,
+      "lead": "Opus does deeper work.",
+      "text": "On the Lust compiler, blind judges picked Opus, Muse was faster and a strong reviewer",
+      "detail": "On one task Opus scored 41 vs 30 out of 50. Opus rated Muse B+ and itself A-, and suggested Muse handle fixes, stdlib work, fuzzing and reviews."
+    },
+    {
+      "t": 969,
+      "lead": "Good at orchestrating sub-agents.",
+      "text": "Wrote precise prompts for Haiku 5.5 delegates and handles many agents at once",
+      "detail": "Its sub-agent prompts said not to cite files they hadn't opened and not to edit anything. He calls it \"a third flavor of frontier\"."
+    },
+    {
+      "t": 1127,
+      "lead": "Rarely does dumb things.",
+      "text": "Fewer dumb mistakes in four or five days than Sol and Astra made in 30 minutes",
+      "detail": "He rates Opus 10/10 smart and 3/10 dumb, Muse 8 or 9 smart and 1 or 2 dumb, and Astra 10/10 dumb. He admits some bias toward anything that feels different."
+    },
+    {
+      "t": 1197,
+      "lead": "Found an existing one-line fix.",
+      "text": "On a T3 Code remote update bug, Muse explained the cause clearly and found someone else's PR",
+      "detail": "The cause was trace headers added by Effect's HTTP client. Opus fixed it with too much text, and Sol missed that the flow was new and proposed a harmful fix."
+    },
+    {
+      "t": 1499,
+      "lead": "Plain Wonder is much weaker.",
+      "text": "Over 30% drop from Wonderful on the T3 Code audit, so API demos look bad",
+      "detail": "Wonderful landed near Astra there and finished audits in about half the time of Opus. It uses fewer tokens than Opus 5.5 X High for similar scores on Slopolytics ([27:19](https://youtu.be/DbWL6Zs2j_g?t=1639))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

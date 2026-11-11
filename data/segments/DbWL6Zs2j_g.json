@@ -1,0 +1,573 @@
+{
+  "video": {
+    "id": "DbWL6Zs2j_g",
+    "title": "Meta just caught up with Anthropic",
+    "url": "https://youtu.be/DbWL6Zs2j_g",
+    "date": "2026-10-13",
+    "duration": 2282,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Muse Wonder"
+      },
+      {
+        "start": 91,
+        "title": "Sponsor: Browserbase"
+      },
+      {
+        "start": 173,
+        "title": "Model negatives and pricing"
+      },
+      {
+        "start": 314,
+        "title": "3D capability evaluation"
+      },
+      {
+        "start": 554,
+        "title": "Benchmark analysis"
+      },
+      {
+        "start": 638,
+        "title": "Code analysis and performance"
+      },
+      {
+        "start": 973,
+        "title": "Orchestration and delegation"
+      },
+      {
+        "start": 1206,
+        "title": "Real-world debugging comparison"
+      },
+      {
+        "start": 1468,
+        "title": "Audit and benchmarking results"
+      },
+      {
+        "start": 1706,
+        "title": "PR review and product prioritization"
+      },
+      {
+        "start": 1912,
+        "title": "Final thoughts on Muse Wonder"
+      },
+      {
+        "start": 2225,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Meta's Muse Wonderful reaches frontier tier",
+      "summary": "Meta's new Muse Wonderful is the first non-OpenAI, non-Anthropic model Theo puts in the Fable and Astra tier, and its Max run placed Meta third overall on Artificial Analysis, ahead of all OpenAI models. He shows replies accusing him of being paid by Meta and says Meta paid him nothing.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Muse Wonder",
+        "Muse Spark 1.3",
+        "Meta",
+        "Artificial Analysis",
+        "Fable 5.2",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "The Muse Wonderful Max run beat all OpenAI models on Artificial Analysis, putting Meta in third place overall.",
+          "kind": "claim"
+        },
+        {
+          "t": 69,
+          "text": "Meta has not paid Theo for this video.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 170,
+      "title": "Browserbase sponsor read",
+      "summary": "Assistants like Grokbot and OpenAI's Dots need live web context and struggle to sign into accounts. Browserbase offers a credential system integrated with 1Password, a search API, and a fetch API returning HTML, JSON or markdown.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase",
+        "Grok",
+        "1Password"
+      ],
+      "claims": [
+        {
+          "t": 154,
+          "text": "85% of APIs on the web cannot be accessed through plain curl requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 170,
+      "end": 314,
+      "title": "Two models, confusing naming and missing pricing",
+      "summary": "Muse Wonder runs around 120 TPS and Muse Wonderful around 50 TPS, and only Muse Wonder is on the API with a price of $4 per million input, $20 per million output and 20 cents cache reads. Wonderful is subscription-only with no published price, which blocks price versus performance comparisons even though it posted strong Terminal Bench and memory-focused results.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Muse Wonder",
+        "Muse Wonderful",
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "Only Muse Wonder is available over the API; Muse Wonderful is only available through a Muse Code subscription.",
+          "kind": "claim"
+        },
+        {
+          "t": 291,
+          "text": "Muse Wonderful will likely be priced higher than Opus 5.5, which would not be worth paying for.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 314,
+      "end": 496,
+      "title": "Weak 3D and why 3D is trained in",
+      "summary": "Muse Wonderful's tractor demo and fish game are poor, with bad Blender models though decent movement, better than Grok 4.7 but beaten by Sonnet and Opus; Meta lists 3D as a known limitation. Theo argues 3D and computer use come from post-training environments, likely one sold by an outside company, citing Opus 5.5 beating the larger Fable 5.1 at 3D.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Opus 5.5",
+        "Fable 5.1",
+        "Grok 4.7",
+        "Kimi K3",
+        "Blender",
+        "Sonnet 5.5",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 405,
+          "text": "The smartest coding model would be bad at 3D unless specifically trained for it.",
+          "kind": "claim"
+        },
+        {
+          "t": 428,
+          "text": "An external company appears to sell a 3D training environment to multiple labs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 562,
+      "title": "Claude plan is the best AI value",
+      "summary": "For 3D work or the best value per dollar, Theo recommends the $200 Claude plan over local GPUs, Chinese budget plans or OpenRouter. He has not tried the $50 or $200 Muse plans and is using an API key Meta gave him.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude",
+        "OpenRouter",
+        "Muse Wonderful"
+      ],
+      "claims": [
+        {
+          "t": 519,
+          "text": "The $200 Claude plan is the best value for spending money on AI right now.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 562,
+      "end": 631,
+      "title": "SkateBench score of 95%",
+      "summary": "On SkateBench, Opus 5 Max got 84% and 5.5 Max 79%, and only Gemini models ever passed 90% (Gemini 3.1 Pro got 96) until Muse Wonderful scored 95%. Theo links this to Gemini-style grammar, spatial and vision labeling skills and worried it meant weakness elsewhere.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "SkateBench",
+        "Muse Wonderful",
+        "Gemini 3.1 Pro",
+        "Gemini 3.8 Flash",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 562,
+          "text": "RL training tends to lower model scores on SkateBench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 631,
+      "end": 677,
+      "title": "Muse produces sloppy UI",
+      "summary": "Muse Wonderful's UIs are atrocious slop in the style of Sonnet 3.7. For an all-rounder covering kernels, UI and games, Theo says to stay with Claude.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Sonnet 3.7",
+        "Grok",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 654,
+          "text": "Use Claude if you need a model that is good at everything including UI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 677,
+      "end": 810,
+      "title": "Thunderstore audit and a new writing style",
+      "summary": "Theo had Muse audit the slow Thunderstore indexing for Reskate and found its report pleasant to read, a different flavor of slop that does not sound like a Claude distillation. Removing his agent MD instructions about short, simple writing makes it more verbose.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Reskate",
+        "Thunderstore",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 743,
+          "text": "Muse's output does not read like a Claude distillation despite Meta's large Claude usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 810,
+      "end": 969,
+      "title": "Muse vs Opus on the Lust compiler",
+      "summary": "In a long Lust thread with over 115 agents, Theo ran tasks on both Muse and Opus with a blind judge panel; Opus won on depth and correctness, 41 vs 30 out of 50 on one task, while Muse was faster, a strong reviewer, and fair as a judge. Opus concluded Muse should handle fixes, stdlib, fuzzing and reviews, rating Muse B+ and itself A-.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "other-models",
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Lust",
+        "TS Rust",
+        "Muse Wonderful",
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 856,
+          "text": "Three blind judges picked Opus over Muse on one Lust task, scoring 41 versus 30 out of 50.",
+          "kind": "claim"
+        },
+        {
+          "t": 880,
+          "text": "Muse wrote 209 probes against Opus's fixes as a reviewer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 969,
+      "end": 1082,
+      "title": "Strong sub-agent delegation and orchestration",
+      "summary": "Asked to spin up three delegates on Haiku 5.5 to explore T3 Code, Muse wrote precise sub-agent prompts requiring them to open every file they cite and not edit anything. Theo calls it the first non-OpenAI, non-Anthropic model he trusts to orchestrate many agents on long tasks, a third flavor of frontier.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Haiku 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1037,
+          "text": "Muse handles large numbers of orchestrated sub-agents well, which models from other labs usually struggle with.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1082,
+      "end": 1197,
+      "title": "Reviewer bias and the dumbness scale",
+      "summary": "Theo admits novelty bias, comparing it to speaker reviewers liking a different-sounding speaker. He rates Astra 10/10 dumb, Opus about 3/10 dumb and 10/10 smart, and Muse 8 or 9 smart with only 1 or 2 dumb, with fewer dumb mistakes in days than Sol and Astra made in 30 minutes.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1150,
+          "text": "Muse is slightly less prone to dumb mistakes than Opus.",
+          "kind": "claim"
+        },
+        {
+          "t": 1174,
+          "text": "Smart and dumb are separate traits; Astra is very smart and very dumb.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1197,
+      "end": 1450,
+      "title": "Remote update bug in T3 Code",
+      "summary": "A bug kept T3 Code's update-everything flow from updating the runtime on remote machines. Opus found and fixed it verbosely, Sol missed that the flow was new and proposed a harmful fix, and Muse explained the trace header cause readably and found an existing one-line PR from someone else.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "openai-models",
+        "anthropic-models",
+        "other-models",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Muse Wonderful",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 1289,
+          "text": "OpenAI models sometimes drop important words from the prompt and lose track of what matters.",
+          "kind": "claim"
+        },
+        {
+          "t": 1427,
+          "text": "Only Muse found the existing smaller PR that already fixed the bug.",
+          "kind": "claim"
+        },
+        {
+          "t": 1450,
+          "text": "Benchmarks will not capture this kind of real-world helpfulness.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1450,
+      "end": 1593,
+      "title": "Codebase audit benches on T3 Code and Lakebed",
+      "summary": "On a T3 Code architecture audit Opus 5.5 scored highest, Muse Wonderful landed near Astra, and plain Muse Wonder dropped over 30%. On Lakebed, Sol scored 9 out of 10 and Muse Wonder 5.75, with Muse Wonderful finishing in 16 minutes while Sonnet took 80.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Lakebed",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Muse Wonder",
+        "Muse Wonderful"
+      ],
+      "claims": [
+        {
+          "t": 1522,
+          "text": "Muse Wonder makes no sense at its price, and many bad online demos use it rather than Muse Wonderful.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1593,
+      "end": 1707,
+      "title": "Speed and token efficiency on Slopolytics",
+      "summary": "On a TS Rust audit Muse Wonderful scored close to Fable 5.1 in 17 minutes, about half the time of Sonnet and Opus. Slopolytics shows it uses fewer tokens than Opus 5.5 X High for similar scores, about 53.8K tokens per task versus 54.2K for Muse Wonder.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "TS Rust",
+        "Slopolytics",
+        "Muse Wonderful",
+        "Muse Wonder",
+        "Fable 5.1",
+        "Opus 5.5",
+        "Gemini 4 Argon",
+        "Sonnet 5.5",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 1639,
+          "text": "Excluding Max runs, only Opus 5.5 X High scores slightly above Muse on Slopolytics.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1707,
+      "end": 1840,
+      "title": "PR review comparison across eight PRs",
+      "summary": "Reviewing eight unmerged T3 Code PRs, Opus 5.5 found 23 issues with 21 valid and eight nits, Sol found 9 with 7 valid and no nits, and Muse found 16 with 5 novel. Muse overlapped most with others' findings, making it a good single reviewer.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Muse Wonderful",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1774,
+          "text": "If Sol is your only reviewer you should bring in other models.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1818,
+          "text": "Muse is a good choice if using just one reviewer.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1840,
+      "end": 2139,
+      "title": "T3 Code prioritization report, Opus vs Muse",
+      "summary": "Asked to deep-dive T3 Code issues, PRs and discussions to set priorities, Opus took about 31 minutes and wrote dense text, while Muse took about 17 minutes and produced a readable plan. Its P0 list included server stalls from a pool of four workers and PR polling hitting 2,800 Bitbucket calls in 100 minutes.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "other-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Muse Wonderful",
+        "T3 Code",
+        "T3 Connect",
+        "Orchestrator V2",
+        "Open Code",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 1934,
+          "text": "Muse has good intuition about where to look and checks the right places first.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2139,
+      "end": 2228,
+      "title": "Verdict as a daily driver",
+      "summary": "Theo calls Muse Wonderful the first model outside Anthropic and OpenAI he could daily drive, still using Opus for hard parts. He says not to drop a Claude Code subscription for it given unknown pricing and limits.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "Opus 5.5",
+        "Claude Code",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 2162,
+          "text": "Do not drop your Claude Code subscription for Muse.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2228,
+      "end": 2290,
+      "title": "A third competitor and Gemini 4 Argon",
+      "summary": "Meta catching up makes the field more competitive, which has historically improved models and prices. He mocks Google for still not shipping Gemini 4 Argon.",
+      "kind": "outro",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Meta",
+        "Gemini 4 Argon",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2228,
+          "text": "A third frontier lab will make AI more competitive and improve models and pricing.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Lets agents sign into accounts via a 1Password-integrated credential system, plus search and fetch APIs returning HTML, JSON or markdown."
+    }
+  ]
+}

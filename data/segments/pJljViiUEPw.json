@@ -1,0 +1,392 @@
+{
+  "video": {
+    "id": "pJljViiUEPw",
+    "title": "I love Ultrafast (it's unusable)",
+    "url": "https://youtu.be/pJljViiUEPw",
+    "date": "2026-10-06",
+    "duration": 1697,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Ultrafast"
+      },
+      {
+        "start": 60,
+        "title": "Costs and Pricing concerns"
+      },
+      {
+        "start": 136,
+        "title": "Sponsor: Greptile T-Rex"
+      },
+      {
+        "start": 192,
+        "title": "Live build demonstration"
+      },
+      {
+        "start": 420,
+        "title": "Optimizing workflow with speed"
+      },
+      {
+        "start": 732,
+        "title": "Building Slopalytics"
+      },
+      {
+        "start": 1054,
+        "title": "Refining UI and UX"
+      },
+      {
+        "start": 1278,
+        "title": "Value proposition analysis"
+      },
+      {
+        "start": 1443,
+        "title": "Future outlook and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 93,
+      "title": "Ultrafast live demo and pricing",
+      "summary": "Theo shows Astra on Ultrafast live-updating a Lakebed app in real time. Pricing goes from $50 per million output tokens to $300 on ultrafast, and $450 for long context.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Lakebed",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 47,
+          "text": "Ultrafast raises Astra output pricing from $50 to $300 per million tokens, and $450 for long context.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 93,
+      "end": 187,
+      "title": "Greptile T-Rex sponsor read",
+      "summary": "Greptile's T-Rex runs review agents on a real computer that executes and tests PR changes. It caught a regression in YouTube auth key handling in one of Ben's projects and attached evidence artifacts.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Greptile"
+      ],
+      "claims": []
+    },
+    {
+      "start": 187,
+      "end": 277,
+      "title": "$600 to review two small PRs",
+      "summary": "Reviewing two PRs under 100 lines each cost $600 on ultrafast. Cache reads cost $6 per million and cache writes $75, and the $500 plan's roughly $1,000 of weekly usage lasts about 2.1 hours.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 187,
+          "text": "Reviewing two small pull requests with ultrafast cost $600 of usage.",
+          "kind": "claim"
+        },
+        {
+          "t": 253,
+          "text": "Almost nobody should use ultrafast right now.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 266,
+          "text": "The $500 ultrafast plan gives about $1,000 of usage per week, which ultrafast burns in about 2.1 hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 277,
+      "end": 421,
+      "title": "Building a Kanban app live with usage tracking",
+      "summary": "Two prompts taking 38 and 16 seconds dropped his $500 plan from 38% to 37%. He asks for a Kanban app with live chat and watches changes appear live, finding it makes split-screening the app and model sensible again.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Lakebed",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 300,
+          "text": "Under a minute of ultrafast work used 1% of the $500 plan's limit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 421,
+      "end": 581,
+      "title": "Tool latency dominates and steering mid-run",
+      "summary": "When inference drops from 10 minutes to 30 seconds, tool calls can double runtime, so he steers the model away from slow tools. Astra handles a stream of mid-run steering messages well, giving a flow state like hand coding.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Nvidia",
+        "Cerebras"
+      ],
+      "claims": [
+        {
+          "t": 443,
+          "text": "With ultrafast, 30 seconds of tool calls can double total runtime, so it warrants a different system prompt.",
+          "kind": "claim"
+        },
+        {
+          "t": 558,
+          "text": "Ultrafast Astra runs on Nvidia, not Cerebras.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 581,
+      "end": 720,
+      "title": "Cost of the demo versus GPT-6.1 Sol",
+      "summary": "The handful of changes cost 3% of the $500 plan. That work would cost $7.72 at standard Astra pricing, $46.32 on ultrafast, and $1.10 with GPT-6.1 Sol. ThePrimeagen burned over half his limit in an hour.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "ThePrimeagen",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 628,
+          "text": "OpenAI employees now need approval per task to use ultrafast due to compute limits.",
+          "kind": "claim"
+        },
+        {
+          "t": 650,
+          "text": "The demo cost $46.32 on Astra ultrafast versus $7.72 standard and $1.10 on GPT-6.1 Sol.",
+          "kind": "claim"
+        },
+        {
+          "t": 696,
+          "text": "Giving users a speed or reasoning knob leads them to turn it all the way up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 720,
+      "end": 948,
+      "title": "Building Slopolytics with Astra ultrafast",
+      "summary": "Slopolytics was built entirely with Astra on ultrafast. Opus 5.5 took about 15 to 20 minutes for a better-looking first draft, but Astra's ugly draft in about 90 seconds was iterated past it through rapid back and forth.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Slopolytics",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "T3 Code",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "Opus 5.5 took about 15 minutes for a first draft while Astra ultrafast took about a minute and a half.",
+          "kind": "claim"
+        },
+        {
+          "t": 837,
+          "text": "He might not have finished Slopolytics without ultrafast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 948,
+      "end": 1067,
+      "title": "Slopolytics fixes Artificial Analysis charts",
+      "summary": "Artificial Analysis shows only max reasoning, making in-family comparisons impossible. Slopolytics groups by model family with reasoning toggles, showing Sonnet is token-inefficient on max but reasonable on high.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Slopolytics",
+        "Artificial Analysis",
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1042,
+          "text": "He made a better design with Astra than he would with Anthropic models because he was in the loop.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1067,
+      "end": 1270,
+      "title": "Rapid prompting style in the thread",
+      "summary": "The thread shows five prompts in four minutes with replies often under 30 seconds, producing ideas like the model comparison panel and hover highlighting. Over 50 messages were sent, and the model's branding names were rejected for his own.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "t3-code"
+      ],
+      "things": [
+        "Slopolytics",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1245,
+          "text": "Models are still bad at naming things even when fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1270,
+      "end": 1412,
+      "title": "$550 cost and why it was worth it",
+      "summary": "Measured speeds were about 30 TPS regular, 60 fast, and 320-340 ultrafast. The threads cost about $550 versus $90 on standard Astra and $12 on GPT-6.1 Sol, but he argues he would not have built it at all without in-the-loop speed.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1270,
+          "text": "Ultrafast measured between 320 and 340 tokens per second versus about 30 regular and 60 fast.",
+          "kind": "claim"
+        },
+        {
+          "t": 1316,
+          "text": "Ultrafast should not be in the product without warnings.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1412,
+      "end": 1548,
+      "title": "GPT-6.1 Sol ultrafast is coming",
+      "summary": "At the same 6x multiplier, GPT-6.1 Sol ultrafast would cost about what standard Astra does. Tibo confirmed GPT-6.1 Sol ultrafast is coming, and Theo sets his Fleet repo default to GPT-6.1 Sol high fast.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Tibo",
+        "Cerebras"
+      ],
+      "claims": [
+        {
+          "t": 1434,
+          "text": "GPT-6.1 Sol ultrafast at a 6x multiplier would be about 10 times cheaper than Astra ultrafast.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1525,
+          "text": "GPT-6.1 Sol ultrafast could make the $500 plan a good value.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1548,
+      "end": 1686,
+      "title": "When to use ultrafast",
+      "summary": "He uses ultrafast only to burn limits before resets; he has nine manual resets and Tibo promised daily improvements or resets for 28 days. He advises against the $500 tier for now and teases a video on the $200 plan.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Tibo",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1640,
+          "text": "Don't upgrade to the $500 tier just for ultrafast yet.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1640,
+          "text": "Use ultrafast when you are about to lose limits to a reset anyway.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1686,
+      "end": 1700,
+      "title": "Sign-off",
+      "summary": "Ultrafast is worth avoiding for now; a $200 plan video is coming.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 93,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T-Rex caught a real YouTube auth key regression in one of Ben's projects by running the PR, with evidence in artifacts."
+    }
+  ]
+}

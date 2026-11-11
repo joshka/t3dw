@@ -1,0 +1,59 @@
+{
+  "id": "q1D90-uGvBg",
+  "tldr": "Theo went from 1-3 merged T3 Code PRs a week to 52 by spending tokens on audits and cutting merge friction.",
+  "watch": "<b>Skim 7:27–15:43</b> and <b>37:05–47:59</b>, the middle is live thread demos",
+  "summary": "Theo's merged PRs on T3 Code jumped from 1 to 3 a week in mid July to 52, one of them the week he was at Def Con. He runs agents on a remote Linux box, ignores threads until they finish, and spends tokens on audits before testing anything himself so he doesn't lose motivation. T3 Code's sidebar works as a to-do list, with threads that settle when their PR merges and can be snoozed. A babysit skill loops on AI review bot comments, and remote test builds for web, iOS and macOS make PRs easy to check. Nightly builds every 3 hours act as the safety net, and his advice is to de-risk the merge button.",
+  "points": [
+    {
+      "t": 449,
+      "lead": "Prompts state priorities and gaps.",
+      "text": "Say users are affected, give a firm goal, admit what you don't know, allow early stops",
+      "detail": "\"In my opinion\" marks the part the model may push back on. Saying where his knowledge ends makes it explain those parts better, and he asks for an audit instead of code."
+    },
+    {
+      "t": 627,
+      "lead": "Ignore threads until they're done.",
+      "text": "Watching doesn't make them finish faster, so go do something else",
+      "detail": "He spends tokens to avoid demotivating moments, like having an agent audit a usage-meter PR he couldn't test. The audit found it polled Claude every 60 seconds against a community floor near 180, risking 429s ([22:25](https://youtu.be/q1D90-uGvBg?t=1345))."
+    },
+    {
+      "t": 828,
+      "lead": "Run agents on Linux, not Macs.",
+      "text": "His 32-core box stays at 5% CPU or less and has run 40+ agents",
+      "detail": "A $600 16-thread machine would sit around 12% for the same load. He treats Macs as one or two tasks and Linux boxes as effectively unlimited."
+    },
+    {
+      "t": 943,
+      "lead": "Cheap models triage open PRs.",
+      "text": "GLM 5.3 Flash sorted his PRs well, Luna's recommendations were bad",
+      "detail": "Luna said to merge a device-limit PR blocked by Cloudflare issues and a PR that rewrote the networking layer in Swift, so he archived it ([31:47](https://youtu.be/q1D90-uGvBg?t=1907))."
+    },
+    {
+      "t": 1054,
+      "lead": "The sidebar is a to-do list.",
+      "text": "Threads linked to a PR settle on merge, others get settled or snoozed",
+      "detail": "He can right-click any PR link to attach it to a thread. He keeps about seven threads, two of them pinned ([35:58](https://youtu.be/q1D90-uGvBg?t=2158))."
+    },
+    {
+      "t": 1769,
+      "lead": "A babysit skill handles review bots.",
+      "text": "About one and a half paragraphs, it loops until AI reviewers have nothing left",
+      "detail": "The agent watches the PR, decides which automated comments are worth fixing, pushes, and repeats, so he's only pulled in at the end."
+    },
+    {
+      "t": 2225,
+      "lead": "Make PRs easy to test remotely.",
+      "text": "A Tailscale share dev command, Swim for iOS, a preview:mac label for DMG builds",
+      "detail": "He overhauled bundling because the dev server took 20 to 30 minutes to load over 10 Mbps hotel Wi-Fi. Signing changes cut macOS build time by about a minute and a half."
+    },
+    {
+      "t": 2672,
+      "lead": "Nightly builds are the safety net.",
+      "text": "Shipped every 3 hours to a few thousand of 200,000+ users",
+      "detail": "Regressions get reported there, so stable releases rarely have them. He wants agents to pre-review and testing to be easy so merge stops feeling risky. \"Safety nets, not guardrails.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

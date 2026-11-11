@@ -1,0 +1,407 @@
+{
+  "video": {
+    "id": "4wVNFaFDIn8",
+    "title": "MacOS Is Making Your Mac Slow",
+    "url": "https://youtu.be/4wVNFaFDIn8",
+    "date": "2026-08-20",
+    "duration": 1908,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The agent development problem"
+      },
+      {
+        "start": 114,
+        "title": "Code Rabbit sponsor segment"
+      },
+      {
+        "start": 232,
+        "title": "File system performance analysis"
+      },
+      {
+        "start": 412,
+        "title": "File system theory and benchmarks"
+      },
+      {
+        "start": 649,
+        "title": "Defining the ideal file system"
+      },
+      {
+        "start": 854,
+        "title": "Expert advice and technical setup"
+      },
+      {
+        "start": 1094,
+        "title": "Benchmark results and analysis"
+      },
+      {
+        "start": 1416,
+        "title": "Optimizing for daily development"
+      },
+      {
+        "start": 1584,
+        "title": "Practical implementation and outcomes"
+      },
+      {
+        "start": 1792,
+        "title": "Rift and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 71,
+      "title": "Mac file operations far slower than Linux",
+      "summary": "Running many agents on his MacBook keeps hitting slow file operations. Deleting folders from a project took over 35 seconds on the Mac versus about 7 seconds on a Linux machine with a slower drive.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Deleting project folders took over 35 seconds on his Mac and about 7 seconds on his Linux machine despite the Mac having a faster drive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 71,
+      "end": 117,
+      "title": "PNPM install race Mac vs Linux",
+      "summary": "He times a cached PNPM install on both machines; Linux finishes including post-install scripts in under 10 seconds while the Mac is under halfway. The video is about file systems.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "pnpm",
+        "Linux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 117,
+      "end": 238,
+      "title": "CodeRabbit change stack sponsor read",
+      "summary": "Large AI-written PRs over a thousand lines are hard to review. CodeRabbit's change stack UI adds an overview with blockers, a timeline of changes, an agent chat, and groups diffs into logical stacks, shown on a T3 Chat navigation PR.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Chat",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 238,
+      "end": 344,
+      "title": "Install results and Apple's APFS history",
+      "summary": "The Mac install took almost 35 seconds from cache, mostly post-install scripts, versus under 10 on Linux. Apple's silent migration of iPhones from HFS Plus to APFS was impressive, but APFS compromises hurt agentic work with many work trees and small files.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "APFS",
+        "Apple",
+        "iOS",
+        "pnpm"
+      ],
+      "claims": [
+        {
+          "t": 273,
+          "text": "Apple migrated every iPhone to APFS in a routine iOS update without users noticing or losing files.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 344,
+      "end": 412,
+      "title": "Nullvox git and pnpm disk benchmark",
+      "summary": "A benchmark monorepo of framework boilerplates measures clean and cached install times. An AMD Ryzen machine on ext4 took 6 seconds to clean and 4.5 to install; an M1 Max took 31 and 44 seconds, roughly 5x and 10x slower.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Nullvox",
+        "APFS",
+        "ext4",
+        "M1 Max",
+        "pnpm"
+      ],
+      "claims": [
+        {
+          "t": 390,
+          "text": "An M1 Max took 31 seconds to clean and 44 to install versus 6 and 4.5 seconds on an ext4 Ryzen machine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 412,
+      "end": 647,
+      "title": "What a file system is and the options",
+      "summary": "File systems map imaginary folders and files onto blocks of ones and zeros via metadata. Windows uses NTFS, macOS moved from HFS Plus to APFS after considering ZFS, and Linux offers ext4, XFS, ZFS, Btrfs and more. A Linux box throttled to 550 MHz matched an M1 Max on installs.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "APFS",
+        "NTFS",
+        "HFS Plus",
+        "ZFS",
+        "ext4",
+        "XFS",
+        "Btrfs",
+        "M1 Max"
+      ],
+      "claims": [
+        {
+          "t": 574,
+          "text": "APFS makes compromises that do not suit developers and its performance is really bad.",
+          "kind": "claim"
+        },
+        {
+          "t": 623,
+          "text": "A Linux box throttled to 550 MHz produced install speeds nearly identical to an M1 Max.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 647,
+      "end": 857,
+      "title": "What agent work needs from a file system",
+      "summary": "His criteria are speed for deletes, clones, indexing and many small files; features like metadata and copy on write; cross-platform support, where exFAT is still the only universal format; and compression for space and performance. He once had 3,000 GB of apparent files using only a few hundred GB on disk.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "exFAT",
+        "APFS"
+      ],
+      "claims": [
+        {
+          "t": 809,
+          "text": "He wants fast work trees, fast pnpm installs, fast cleanups and less space wasted on clones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 857,
+      "end": 1083,
+      "title": "Wendell's XFS plus LZ4 advice and blocks",
+      "summary": "He asked a creator group chat and Wendell of Level1Techs replied to try XFS with LZ4. He explains 4 KB blocks, defragging, and how VDO sits between XFS and the drive to compress and deduplicate data, with LZ4 keeping CPU overhead low.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Wendell",
+        "Level1Techs",
+        "XFS",
+        "LZ4",
+        "VDO",
+        "Rift",
+        "Anomaly"
+      ],
+      "claims": [
+        {
+          "t": 1061,
+          "text": "LZ4 is a lightweight compressor that keeps reads and writes cheap while saving meaningful space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1083,
+      "end": 1294,
+      "title": "Work tree benchmarks on the T3 Code repo",
+      "summary": "ext4 is minimal and fast but lacks copy on write; ZFS and Btrfs target RAID. A single T3 Code work tree took 1.26 seconds on APFS, and eight took 7.1 seconds while ext4 and XFS barely slowed in parallel. XFS plus VDO after installing modules used less space than a clean work tree on APFS.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "APFS",
+        "ext4",
+        "XFS",
+        "VDO",
+        "ZFS",
+        "Btrfs",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1157,
+          "text": "Creating eight work trees on APFS took 7.1 seconds versus 1.26 for one, while ext4 and XFS differed by about 5%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1294,
+      "end": 1434,
+      "title": "Hard links cripple APFS on Nullvox bench",
+      "summary": "On the Nullvox bench ext4 cleaned in 2.5 seconds and installed in about 9; APFS took about 39 seconds, rising to about 100 with hard links. He rules out ZFS and Btrfs for this, though he uses Btrfs for his NAS, and T3 Code work tree startup dropped from 10-12 seconds to under 2.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "APFS",
+        "ext4",
+        "XFS",
+        "VDO",
+        "ZFS",
+        "Btrfs",
+        "Jarred Sumner",
+        "Bun",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1317,
+          "text": "Installing node modules with hard links on APFS went from about 40 to about 100 seconds due to link overhead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1434,
+      "end": 1575,
+      "title": "XFS plus VDO results on his Linux box",
+      "summary": "After filling his drive with logs he reformatted. XFS plus VDO saved 44% of storage and plain XFS 10%; eight work trees took 10x longer on APFS. With 125 work trees and installs, ext4 used 75 GB, APFS 43 GB and XFS plus VDO 24 GB, and hard links cut the deletion test from 7 to 2.85 seconds.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "XFS",
+        "VDO",
+        "ext4",
+        "APFS",
+        "pnpm",
+        "Wendell"
+      ],
+      "claims": [
+        {
+          "t": 1456,
+          "text": "Switching to XFS with VDO saved 44% of his storage.",
+          "kind": "claim"
+        },
+        {
+          "t": 1503,
+          "text": "125 work trees with pnpm installs took 75 GB on ext4, 43 GB on APFS and 24 GB on XFS plus VDO.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1575,
+      "end": 1648,
+      "title": "T3 Code new work tree demo",
+      "summary": "Creating a work tree thread in T3 Code clones the repo and runs pnpm install before sending. It is near instant on his Linux Framework machine and takes a long wait on the MacBook.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Framework",
+        "MacBook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1648,
+      "end": 1788,
+      "title": "Daily setup and advice to run Linux",
+      "summary": "Compression CPU overhead did not hurt performance. His agent work runs on a separate XFS plus VDO drive using 10% of 3.5 TB; over a terabyte of data shrank to about 360 GB. Every dev maximizing AI tools should run an old machine with Linux and T3 Code or Claude remote features.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "XFS",
+        "VDO",
+        "Linux",
+        "T3 Code",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1742,
+          "text": "Over a terabyte of data became about 360 GB of real data after moving to XFS with VDO.",
+          "kind": "claim"
+        },
+        {
+          "t": 1764,
+          "text": "Every dev trying to maximize AI tools should have an old computer running Linux with this file system setup for dev work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1788,
+      "end": 1858,
+      "title": "Rift by Anomaly for Mac work trees",
+      "summary": "Rift, from T3 stack co-creator Nexxel's Anomaly, virtualizes files with copy on write to make work trees instant on macOS and now Linux with Btrfs. Its last commit was 2 months ago, so it may be dead.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Rift",
+        "Anomaly",
+        "Nexxel",
+        "Btrfs",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1858,
+      "end": 1920,
+      "title": "Wrap-up on file system nerding",
+      "summary": "He is glad agents gave him an excuse for a file system video and hopes the benchmarks, which did not exist elsewhere, help others use Linux for agent work.",
+      "kind": "outro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Linux"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 138,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Change stack UI shows PR blockers, a change timeline, an agent chat, and groups diffs into logical stacks instead of alphabetical files."
+    }
+  ]
+}

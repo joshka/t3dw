@@ -1,0 +1,59 @@
+{
+  "id": "dLhcLqoff6k",
+  "tldr": "Theo has stopped working in terminals and says a GUI is the right place to run coding agents.",
+  "watch": "<b>Skim 6:28–18:40</b> for why terminals failed him with many agents",
+  "summary": "Theo has used terminals since he was 13, but after a reboot he went eight-plus hours without opening one. Antigravity's agent manager first gave him the idea, and the Codex app convinced him with click-to-switch threads, image pasting and worktrees. Tmux setups broke down past about five parallel tasks, SSH was fragile, and remote control from a phone barely worked. Codex being closed source and split subsidies pushed him and Julius to build T3 Code, which can now be driven from any machine, the web or open source mobile apps. He says moving to a GUI took him from three or four PRs a week to as many as 20 a day, and that terminals hold back anyone building big enough.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Antigravity planted the idea.",
+      "text": "Its agent manager showed threads across several project windows in one sidebar",
+      "detail": "He calls Antigravity a mess overall but credits this view as one of the first times he experienced the idea. At the time he was split 50/50 with Cursor, prompting there and doing diffs, git history and running code in the terminal ([4:56](https://youtu.be/dLhcLqoff6k?t=296))."
+    },
+    {
+      "t": 458,
+      "lead": "Tmux breaks past a few tasks.",
+      "text": "Codex app gave image pasting, clean copy, smooth scrolling and click-to-switch threads",
+      "detail": "His mental model of hotkeys and panels fell apart when a sixth task arrived. cmux came closest with a sidebar and is still his default terminal."
+    },
+    {
+      "t": 549,
+      "lead": "Closed source GUIs and split subsidies.",
+      "text": "Claude features landed in the CLI, Codex features in the app, Open Code lost subsidies",
+      "detail": "He ended up defaulting to OpenAI models even where they were worse because he preferred the app. Codex regressed in ways he couldn't fix and got rebranded as the ChatGPT app."
+    },
+    {
+      "t": 705,
+      "lead": "Too many sessions to track.",
+      "text": "About 30 tmux terminals on one Linux box, and he kept losing sessions",
+      "detail": "Making image paste work through cmux over SSH into tmux took real effort. He says about half his prompts include screenshots ([14:01](https://youtu.be/dLhcLqoff6k?t=841)). SSH was fragile too, with sticky keys in Claude Code because SSH bound to Wi-Fi instead of 10 gig Ethernet. Termius on his phone was worse, and Codex remote control from the ChatGPT app was buggy and Mac-only ([14:47](https://youtu.be/dLhcLqoff6k?t=887))."
+    },
+    {
+      "t": 1048,
+      "lead": "Linux matters for agents.",
+      "text": "Worktrees take 2 seconds versus 30 seconds to 2 minutes, and his 32 cores rarely pass a third",
+      "detail": "His list also covered image pasting, subscription subsidies (8 to 14 grand of usage for $200), remote control, mobile, performance, battery and managing many tasks. Terminals only gave him the Linux support."
+    },
+    {
+      "t": 1141,
+      "lead": "T3 Code came from a failed Swift app.",
+      "text": "Swift text scrolling failed, so he rebuilt it on Electron over websockets",
+      "detail": "Julius, who hates terminals, made it reliable with worktrees and Claude, Open Code, Grok and Cursor support. It uses the official Anthropic Agent SDK and Codex ([21:58](https://youtu.be/dLhcLqoff6k?t=1318))."
+    },
+    {
+      "t": 1385,
+      "lead": "Agents now survive closing the laptop.",
+      "text": "Send a deep audit to GPT-6.1 Sol, quit T3 Code, keep watching at app.t3.codes",
+      "detail": "Long runs used to die in Ubers when he closed his laptop. `npx t3 connect` turns a Linux box into a controllable agent machine, with Mac support coming ([25:42](https://youtu.be/dLhcLqoff6k?t=1542))."
+    },
+    {
+      "t": 1749,
+      "lead": "Use any decent GUI.",
+      "text": "T3 Code, Codex, Cursor Glass or Conductor, he went from 3-4 PRs a week to 20 a day",
+      "detail": "He compares terminal AI tools to skeuomorphic design. \"The only way the terminal isn't holding you back would be if you're not building big enough.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

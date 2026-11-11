@@ -1,0 +1,59 @@
+{
+  "id": "vu8X3YroB-w",
+  "tldr": "GPT-6.1 Sol is cheap and strong at review, but Opus 5.5 stays Theo's daily driver.",
+  "watch": "<b>Skim 9:49–22:15</b> for behavior and cost comparisons with Opus and Astra",
+  "summary": "OpenAI released GPT-6.1 Sol a week after GPT-6 Sol, priced at $2 in and $10 out per million tokens with cache reads cut to 10 cents. It ties Opus 5.5 on Deep SWE for a fraction of the cost and is far less erratic than Astra. Theo thinks the cheaper pricing is why Tibo announced the $200 Pro plan will give about half the old API-dollar value. Sol was excellent at audits and code review but made no progress on long unattended work like his TS Rust port, and its front end and UI are bad. It replaces Sonnet for him and becomes Opus's reviewer inside Claude Code, but Opus 5.5 stays his daily driver and he keeps his Claude subs.",
+  "points": [
+    {
+      "t": 249,
+      "lead": "Same score as Opus, 73x cheaper.",
+      "text": "On Deep SWE, Sol low costs 21 cents, Astra low $1.46, Opus 5.5 max $14.65",
+      "detail": "His own Terminal Bench runs are provisional since max runs take 8+ hours per task. The priciest Sol run was about $1.38 per task and the cheapest Opus 5.5 run was $5.12 ([9:27](https://youtu.be/vu8X3YroB-w?t=567))."
+    },
+    {
+      "t": 342,
+      "lead": "Codex Pro value is being halved.",
+      "text": "Tibo brought back the $200 Pro plan, but it nets out at half the old API-dollar value",
+      "detail": "Theo infers 6.1 Sol was not meant to be a dot release, since it is much smarter than GPT-6 Sol and has slower tokens per second."
+    },
+    {
+      "t": 412,
+      "lead": "Cache reads now cost half as much.",
+      "text": "$2 in, $10 out, cache reads 10 cents, a 95% discount instead of the usual 90%",
+      "detail": "That is a fifth of Astra's price. Theo thinks it cuts into margins rumored near 95%, which explains the subscription change. Opus estimated his sessions would cost $1,550 instead of $5,700 ([17:00](https://youtu.be/vu8X3YroB-w?t=1020))."
+    },
+    {
+      "t": 611,
+      "lead": "Much less spiky than Astra.",
+      "text": "Lower peaks, but reliable enough that he let it fill out wire transfers",
+      "detail": "It scanned his emails for unpaid invoices and set up every wire in Chrome without a mistake. Julius called it incredible and Ben called it incredibly boring."
+    },
+    {
+      "t": 840,
+      "lead": "Top score on his D3 bench.",
+      "text": "87.4 versus Astra 83.8 and Grok 4.7 80.7, for $2.15",
+      "detail": "Opus 5.5 cost $5 and Sonnet 5.5 almost $9 on the same task. On an Orchestrator V2 audit it matched Astra at about half the price ([13:12](https://youtu.be/vu8X3YroB-w?t=792))."
+    },
+    {
+      "t": 953,
+      "lead": "Bad at long unattended runs.",
+      "text": "Sticks to process rules when stuck and never asks for help",
+      "detail": "Sol burned tokens on his TS Rust port with no progress, while Opus 5.5 restarted it and got it working in a night on two Claude subs. Sol's later audit found 1.3 million of the 1.8 million lines were unused old code Opus left behind ([28:21](https://youtu.be/vu8X3YroB-w?t=1701))."
+    },
+    {
+      "t": 1338,
+      "lead": "Terrible at front end and design.",
+      "text": "The fish game looks great but moves badly and has 20+ pieces of useless UI copy",
+      "detail": "It also had a lower frame rate and a random game over. He says it is good at Blender, and the game cost about $5 to generate."
+    },
+    {
+      "t": 1567,
+      "lead": "Caught a regression Opus missed.",
+      "text": "Reviewing a T3 Code worktree fix, it found bugs Fable and Opus didn't",
+      "detail": "Follow-up messages could stay blocked after the agent started, and recovered setup progress disappeared too early."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

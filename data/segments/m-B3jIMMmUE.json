@@ -1,0 +1,439 @@
+{
+  "video": {
+    "id": "m-B3jIMMmUE",
+    "title": "Your prompts kinda suck",
+    "url": "https://youtu.be/m-B3jIMMmUE",
+    "date": "2026-10-18",
+    "duration": 1907,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Rethinking prompt engineering"
+      },
+      {
+        "start": 107,
+        "title": "Sponsor: Macroscope"
+      },
+      {
+        "start": 218,
+        "title": "The normie mindset"
+      },
+      {
+        "start": 375,
+        "title": "Prompting as feature building"
+      },
+      {
+        "start": 832,
+        "title": "Advanced triage workflows"
+      },
+      {
+        "start": 1317,
+        "title": "Agents in daily life"
+      },
+      {
+        "start": 1497,
+        "title": "Engineering in the AI era"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Engineers prompt too little, not too precisely",
+      "summary": "Theo says prompt engineering hype was wrong and engineers over-engineer instead of asking agents for more. A recent talk with a YC founder convinced him to explain how agents can do more than people assume.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Y Combinator"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Most engineers are not prompting hard enough or asking agents for enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 212,
+      "title": "Macroscope sponsor read",
+      "summary": "Macroscope shows a dashboard of who on the team is shipping what, with per-contributor merge stats. Theo's team added a .macroscope markdown agent that checks T3 Code PRs for new components that duplicate existing ones.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Macroscope",
+        "T3 Code",
+        "TS Rust",
+        "Orchestrator V2",
+        "Lakebed"
+      ],
+      "claims": []
+    },
+    {
+      "start": 212,
+      "end": 289,
+      "title": "XKCD national park bird comic",
+      "summary": "The XKCD about checking if a photo is in a national park (easy) and of a bird (five years of research) shows normal people misjudge technical difficulty. Theo argues engineers now have the reverse problem and don't know what they can ask agents for.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "XKCD"
+      ],
+      "claims": [
+        {
+          "t": 289,
+          "text": "Engineers think in code and underestimate what they can just ask an agent for.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 289,
+      "end": 425,
+      "title": "Auditing tool calls by asking the agent",
+      "summary": "Auditing agent history showed most Claude tool call failures came from ripgrep commands written for Bash that broke in Zsh on his Macs and Linux boxes. A friend wanted a T3 Code feature for tool call timings, so Theo asked GPT-6 Astra on ultrafast to produce the breakdown.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude",
+        "ripgrep",
+        "Zsh",
+        "GPT-6 Astra",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 310,
+          "text": "Most of Claude's tool call failures on his machines came from Bash-style ripgrep syntax that failed in Zsh.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 425,
+      "end": 539,
+      "title": "Features that are really just information",
+      "summary": "Theo argues many requested features are information the agent can provide on request. He describes over-building a T3 Code dashboard with buttons for managing 40 threads before realizing a meta thread chat across all instances would do it better.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 448,
+          "text": "Features that are just information don't need to be built if the agent can fetch them on request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 539,
+      "end": 699,
+      "title": "Tool call report and context visualizer",
+      "summary": "The report showed one home directory search took 41.7 minutes. Asking for a context window visualizer earlier revealed Railway's proxy setup injected 70,000 tokens into every request for two months, which he argues shows manual context management barely matters; he also built bug visualizers and a music history tool by prompting.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Railway",
+        "Opus 5.5",
+        "Last.fm",
+        "Tidal"
+      ],
+      "claims": [
+        {
+          "t": 584,
+          "text": "Railway's proxy setup was dumping 70,000 tokens of context into every request he made.",
+          "kind": "claim"
+        },
+        {
+          "t": 652,
+          "text": "Things never worth building become worth doing once they are just a prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 699,
+      "end": 815,
+      "title": "Choosing sub-agents by prompting",
+      "summary": "Instead of adding a sub-agent picker to T3 Code orchestration, Theo prompts GPT-6.1 Sol to spin up two Opus 5.5 delegates to explore performance wins, then start a Grok 4.7 thread to implement them. Repeated instructions belong in skills and CLAUDE.md files.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Grok",
+        "Codex",
+        "Claude Code",
+        "Orchestrator V2"
+      ],
+      "claims": [
+        {
+          "t": 793,
+          "text": "If you repeat the same instruction often, put it in skills or CLAUDE.md files.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 815,
+      "end": 1041,
+      "title": "T3 triage pipes users into Claude Code",
+      "summary": "npx t3 triage dumps machine facts and pipes a support-engineer playbook prompt into Claude Code or Codex, which asks what went wrong, clones the open source repo, checks upstream fixes, scrubs secrets and files or comments on GitHub issues.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1041,
+      "end": 1129,
+      "title": "Thousands of lines replaced by markdown",
+      "summary": "Triage was going to be thousands of lines of code and became five lines plus 30 lines of markdown, including dropping image-paste routing. Flows with too many branches are better handled by an agent than a custom feature.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1085,
+          "text": "Highly dynamic support flows work better as a single prompt than a complex coded feature.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1129,
+      "end": 1201,
+      "title": "Asking the agent what data it lacks",
+      "summary": "Theo asks the triage agent whether T3 Code logs enough to debug rendering flicker and how to add that data. He rants that terminals are unreadable for voice-dictated paragraphs.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1154,
+          "text": "Developers should leave the terminal for agent work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1201,
+      "end": 1292,
+      "title": "Cloning Codex computer use by asking",
+      "summary": "He asked the Codex desktop app to describe its computer use capabilities, then pasted that into Opus in T3 Code to clone them; a PR is open. The list covers app discovery, accessibility tree and screenshots, mouse, keyboard, tabs and files.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1271,
+          "text": "Ask agents why they failed and what tools would help them next time.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1292,
+      "end": 1382,
+      "title": "Prompting for non-engineering tasks",
+      "summary": "He had an agent collect MRI files from doctor portals instead of writing a scraper. He compares the brain rot criticism to early email skepticism and says he prompts things he never would have built, then builds primitives so prompts can do more.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1359,
+          "text": "Engineering effort should go into primitives, data access and pipelines that let prompts do more.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1382,
+      "end": 1498,
+      "title": "Connecting email to ChatGPT",
+      "summary": "Theo manages five inboxes and gave up on Superhuman and Gmail; linking them to ChatGPT took him from checking email 10 times a day to about once. With dot and the T3 Code MCP in Codex, an AWS bill email can trigger agents that investigate costs.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "ChatGPT",
+        "Superhuman",
+        "Gmail",
+        "dot",
+        "AWS",
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1382,
+          "text": "Everyone should connect their email to ChatGPT.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1498,
+      "end": 1610,
+      "title": "Trough of despair and feeling like an engineer",
+      "summary": "Theo says caring less about languages and frameworks felt like losing engineering, but agents need better systems, so clever engineering is more valuable. He built about five Rust apps this year and learned memory management for isolate-based compute.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Rust",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 1520,
+          "text": "Clever engineering has never been more valuable because agents need better systems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1610,
+      "end": 1675,
+      "title": "Feature requests answered by prompts",
+      "summary": "At least half of T3 Code feature requests could be prompted. He wants primitives like inline agent-made visualizers, which Codex has, so users build their own dynamic features.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1610,
+          "text": "At least half of T3 Code feature requests are things users could prompt for themselves.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1675,
+      "end": 1835,
+      "title": "Harder engineering problems now worth solving",
+      "summary": "Theo draws the engineer confidence curve and says he now builds his own OS, compilers and JavaScript runtime for his cloud instead of create-t3-app. He thinks about SQL connection layers instead of individual queries.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "long-running-agents"
+      ],
+      "things": [
+        "T3 OS",
+        "Lust",
+        "Lakebed",
+        "create-t3-app"
+      ],
+      "claims": [
+        {
+          "t": 1766,
+          "text": "The complexity of what one engineer can build alone has gone up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1835,
+      "end": 1882,
+      "title": "Critics stuck in the trough",
+      "summary": "He says brain-rot critics are in the valley of despair after AI devalued skills they spent careers building, and urges people to sit through that trough.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1835,
+          "text": "People critiquing AI developers for brain rot are mostly in the trough of despair.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1882,
+      "end": 1915,
+      "title": "Closing on building more",
+      "summary": "He dismisses claims he is paid by OpenAI and says there has never been more to build.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 115,
+      "name": "Macroscope",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team uses its contributor dashboard and a custom .macroscope UI consistency agent that flags duplicated components in T3 Code PRs."
+    }
+  ]
+}

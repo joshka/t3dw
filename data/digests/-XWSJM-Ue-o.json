@@ -1,0 +1,59 @@
+{
+  "id": "-XWSJM-Ue-o",
+  "tldr": "Theo says Fable 5.1 works best with high effort, clear end states and Claude Code's defaults.",
+  "watch": "<b>Skim 16:09–28:18</b> for the Lakebed run and end-state prompting",
+  "summary": "Theo went through Anthropic's Fable 5.1 prompting guide alongside a month of his own use. He defaults to high effort, deletes old formatting rules from Claude MD and Agent MD, and asks for progress updates only if he wants them. In his main demo, Fable refused to merge a 26,000-line Lakebed runtime rewrite, built shadow mode and synthetic traffic for staging, then merged and tested for an hour and a half on its own. He says every prompt should state where the work ends and let the model handle verification steps itself. He thinks fear of the context dumb zone is outdated, and he recommends a clean Claude Code install with the defaults.",
+  "points": [
+    {
+      "t": 249,
+      "lead": "Only worth it on a subscription.",
+      "text": "Full API price for Fable sounds insane to him, and Astra can burn usage in loops",
+      "detail": "Subscribers get half their weekly limit reserved for Fable. The other half effectively goes to Opus 5, which he calls not a good model."
+    },
+    {
+      "t": 362,
+      "lead": "Default to high effort.",
+      "text": "X high for deep work, almost never max, since low and medium fail and need retries",
+      "detail": "High on a simple task stays cheap because it doesn't waste reasoning. Astra scales even better, with a 130 to 180 token gap between low and max on Skate Bench ([7:10](https://youtu.be/-XWSJM-Ue-o?t=430))."
+    },
+    {
+      "t": 498,
+      "lead": "Ask if you want progress updates.",
+      "text": "Fable 5.1 writes far fewer updates mid-run, and one system prompt line brings them back",
+      "detail": "Theo prefers it quiet and just checks the thread when it's done. Editing earlier messages via the API now drops reasoning traces to prevent distillation ([10:11](https://youtu.be/-XWSJM-Ue-o?t=611))."
+    },
+    {
+      "t": 723,
+      "lead": "Delete old formatting rules.",
+      "text": "Anti-bullet rules in Claude MD or Agent MD over-correct the newer model",
+      "detail": "Claude Code now reads Agent MD when there's no Claude MD, so old rules written for other tools may suddenly apply. For dense prose, Anthropic suggests defining mannered prose as an anti-pattern ([10:55](https://youtu.be/-XWSJM-Ue-o?t=655))."
+    },
+    {
+      "t": 1174,
+      "lead": "Fable refused to merge Astra's rewrite.",
+      "text": "The 26,000-line Lakebed runtime fork was a one-way migration with three features in one PR",
+      "detail": "Fable said staging couldn't catch wrong query results. It spent about 60 minutes adding shadow mode, synthetic traffic and health counters, then merged and tested for 1 hour 34 minutes on medium effort until it was hammering Theo's IP ([20:40](https://youtu.be/-XWSJM-Ue-o?t=1240)). Its differential test forced 1,400 recomputes in 160 steps without a wrong answer."
+    },
+    {
+      "t": 1512,
+      "lead": "Have Fable call Codex and Astra.",
+      "text": "Codex is better at macOS computer use, Astra is a slightly better reviewer",
+      "detail": "Fable writes better code, so it asks Astra for feedback and keeps iterating until the results are good."
+    },
+    {
+      "t": 1583,
+      "lead": "Give every prompt an end state.",
+      "text": "Babysit until green, merge when green, or file the PR and report",
+      "detail": "Offering branching options lets the model either come back with concerns or run for hours without check-ins. He compares doing steps the model can do to type-checking a number TypeScript already guarantees ([28:18](https://youtu.be/-XWSJM-Ue-o?t=1698))."
+    },
+    {
+      "t": 2111,
+      "lead": "Stop fearing the dumb zone.",
+      "text": "Anthropic picked the 1M window where degradation begins, and compaction works well now",
+      "detail": "T3 Code has no context monitor since Maria removed it. Theo only changed Claude Code to full screen and his proxy, turned off memory, and says to use auto or full permissions over accept edits or supervised ([39:38](https://youtu.be/-XWSJM-Ue-o?t=2378))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

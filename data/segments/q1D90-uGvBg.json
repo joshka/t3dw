@@ -1,0 +1,526 @@
+{
+  "video": {
+    "id": "q1D90-uGvBg",
+    "title": "You're using AI agents wrong",
+    "url": "https://youtu.be/q1D90-uGvBg",
+    "date": "2026-09-09",
+    "duration": 2962,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of my coding"
+      },
+      {
+        "start": 95,
+        "title": "Revealing my working process"
+      },
+      {
+        "start": 142,
+        "title": "Sponsor: Browserbase"
+      },
+      {
+        "start": 230,
+        "title": "High-velocity development tips"
+      },
+      {
+        "start": 395,
+        "title": "Executing a targeted code fix"
+      },
+      {
+        "start": 633,
+        "title": "Managing workflow motivation"
+      },
+      {
+        "start": 740,
+        "title": "Optimizing hardware and OS"
+      },
+      {
+        "start": 933,
+        "title": "Managing pull requests"
+      },
+      {
+        "start": 1106,
+        "title": "Advanced thread management"
+      },
+      {
+        "start": 1334,
+        "title": "Automating code review"
+      },
+      {
+        "start": 1814,
+        "title": "Remote testing infrastructure"
+      },
+      {
+        "start": 2225,
+        "title": "Derisking the merge button"
+      },
+      {
+        "start": 2682,
+        "title": "Reflecting on workflow growth"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 136,
+      "title": "Theo's PR spike while running companies",
+      "summary": "Theo says running his company cut his coding time, yet his T3 Code merged PRs jumped from 1-3 a week in mid July to 23, 37, 41 and 52, including the week he was at Def Con. He promises to show his full workflow and land real changes while filming.",
+      "kind": "intro",
+      "topics": [
+        "t3-code",
+        "engineering-careers"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 92,
+          "text": "A CEO who codes part time is probably out-shipping most full-time developers with these flows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 227,
+      "title": "Browserbase sponsor read",
+      "summary": "The read claims over 80% of the web cannot be fetched with curl or APIs, and Browserbase gives agents a full browser to click, sign in, get past blocks and CAPTCHAs, and run continuous flow tests.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase",
+        "Microsoft",
+        "DeepMind"
+      ],
+      "claims": []
+    },
+    {
+      "start": 227,
+      "end": 449,
+      "title": "Skill bug, remote box and the first prompt",
+      "summary": "A chatter reports that manually invoked skills only work with slash, not dollar sign, in T3 Code. Theo starts a new thread in a worktree on his remote Linux box BB-Wan and dictates an audit prompt with WhisperFlow.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "WhisperFlow"
+      ],
+      "claims": [
+        {
+          "t": 313,
+          "text": "Agent work should not run on the laptop you are using for other things.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 627,
+      "title": "Breaking down how the prompt is written",
+      "summary": "He explains each sentence: stating users are affected, giving a no-compromise priority of simple implementation, using 'in my opinion' to allow pushback, stating his own knowledge gaps, asking for an audit and permitting an early stop if a simple fix appears.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 583,
+          "text": "Giving the model permission to stop as soon as it finds a fix prevents it from exploring every option needlessly.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 605,
+          "text": "Fable will do whatever it wants unless you say things explicitly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 627,
+      "end": 828,
+      "title": "Ignore threads and avoid demotivation",
+      "summary": "He says watching threads does not make them finish faster. For an untestable usage-meter PR he asks an agent to audit API call frequency, data accuracy and compare against Codex Bar before spending effort testing it.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex Bar",
+        "CLI proxy"
+      ],
+      "claims": [
+        {
+          "t": 627,
+          "text": "Ignoring a running thread until it finishes is the most important step to landing lots of code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 740,
+          "text": "Burning tokens to pre-audit changes avoids demotivating failed manual tests.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 828,
+      "end": 943,
+      "title": "Linux boxes for parallel agents",
+      "summary": "His 32-core box uses 5% CPU or less with many threads and has run 40+ agents; a $600 16-thread machine would sit around 12%. He treats Macs as one or two tasks and Linux boxes as near unlimited.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Ubuntu",
+        "macOS",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 877,
+          "text": "macOS has problems that make reliably parallelizing agent work hard.",
+          "kind": "claim"
+        },
+        {
+          "t": 899,
+          "text": "Putting Ubuntu on any old laptop or desktop gives a much better experience running many agents.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 943,
+      "end": 1054,
+      "title": "Using cheap models to triage open PRs",
+      "summary": "He asks GLM 5.3 Flash in Codex and Luna on high fast to sort his open PRs into merge, close or needs work, ordered by ease of action, using sub-agents.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "open-weights-and-local",
+        "openai-models"
+      ],
+      "things": [
+        "GLM 5.3",
+        "Luna",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1009,
+          "text": "GLM 5.3 Flash is surprisingly capable and very cheap.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1054,
+      "end": 1187,
+      "title": "Settle, snooze and PR-linked threads",
+      "summary": "T3 Code links each thread to its PR and removes the thread from the sidebar when the PR merges. He settles finished threads and snoozes others for 3 hours so the sidebar only holds work still to do.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1165,
+          "text": "If the model built context once, it can rebuild it, so old threads rarely need revisiting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1187,
+      "end": 1345,
+      "title": "Skill bug audit results and ELI5 follow-up",
+      "summary": "The audit found three defects: discovery ignores invocation settings, dollar sign Codex syntax is sent to Claude untranslated, and slash only works at message start. He asks for an ELI5 explanation, then starts a GPT-6.1 Sol thread on a done-status and disconnect bug.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1231,
+          "text": "When an answer is hard to parse, spend tokens asking for a simpler explanation instead of losing focus.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1322,
+          "text": "He fixes issues immediately when noticed because otherwise they never get addressed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1345,
+      "end": 1588,
+      "title": "Usage meter PR audit and drafted comment",
+      "summary": "The audit of PR 8327 found it polls Claude every 60 seconds versus a community floor near 180, risking 429s, invents an unlimited window, and ignores local data. He has the agent draft a contributor comment and asks more about skill UX.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex Bar",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1389,
+          "text": "Polling Claude usage every 60 seconds is too aggressive; around 180 seconds is the accepted floor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1588,
+      "end": 1769,
+      "title": "Correcting the draft and linking PRs",
+      "summary": "He tells the agent Opus and Sonnet no longer have separate 7-day limits but Fable does, and the PR should block on it, then lets it post the comment. He right-clicks a PR link to attach it to the thread and snoozes it.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1588,
+          "text": "Have the model audit its assumptions against your own local agent history.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1769,
+      "end": 1907,
+      "title": "Babysit skill for review bot comments",
+      "summary": "His babysit skill, about one and a half paragraphs, makes an agent watch a PR, address worthwhile AI reviewer comments, push, and loop until the bots have nothing left.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1793,
+          "text": "Almost every code project benefits from an AI code review bot on pull requests.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1907,
+      "end": 1977,
+      "title": "Luna's PR triage fails, GLM does better",
+      "summary": "Luna produced an HTML plan recommending merges he disagrees with, like a device-limit PR blocked by Cloudflare issues and a native Swift networking PR. He archives it; GLM 5.3 Flash spun up four sub-agents and does better.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local",
+        "code-review"
+      ],
+      "things": [
+        "Luna",
+        "GLM 5.3",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1955,
+          "text": "Luna is not good for PR prioritization work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1977,
+      "end": 2158,
+      "title": "Claude Code skill stacking bug and docs",
+      "summary": "The agent verified skill stacking does not work in SDK mode on Claude Code 2.1.237 despite docs. He complains the docs are wrong and the JS SDK is closed source, finds the issue Boris confirmed, and lets Fable post the comment.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Boris",
+        "Fable 5.2",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2045,
+          "text": "Anthropic's Claude Code docs are unreliable and the JavaScript SDK is closed source.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2158,
+      "end": 2225,
+      "title": "Minimal thread list and the Swift app thread",
+      "summary": "He keeps about seven threads, two pinned. He rebuilt T3 Code in SwiftUI with 95% of the code from one thread of GPT-6.1 Sol, over a hundred prompts, unmerged pending Julius's approval.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "long-running-agents",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "SwiftUI",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2225,
+      "end": 2381,
+      "title": "Testing remote PRs with Tailscale share dev",
+      "summary": "He built a share dev command over Tailscale and overhauled bundling because dev server loads took 20-30 minutes on 10 Mbps hotel Wi-Fi. He tests a file upload PR in his browser, and both files and screenshots work.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Tailscale",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2225,
+          "text": "Make it easy to test code before you merge it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2381,
+      "end": 2606,
+      "title": "Remote testing for iOS and macOS builds",
+      "summary": "He uses Swim to install remote iOS builds without a VPN, with limits on share and AirDrop. A preview:mac label produces a macOS DMG in the thread, downloadable without GitHub sign-in, and signing changes cut build time by about a minute and a half.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Swim",
+        "GitHub",
+        "Tailscale"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2606,
+      "end": 2672,
+      "title": "Remove friction blocking the merge button",
+      "summary": "He argues every friction point that delays merging is a chance to improve tooling, and credits these fixes for more than doubling his throughput while on vacation.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "agent-friendly-codebases"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 2606,
+          "text": "Watch what keeps you from merging and fix that friction to compound your shipping speed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2672,
+      "end": 2879,
+      "title": "Nightly builds as a safety net",
+      "summary": "T3 Code's nightly builds ship every 3 hours to a few thousand of its 200,000+ users, catching regressions before stable. He says to de-risk merge with agent pre-review, easy testing and safety nets over guardrails.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2672,
+          "text": "Most bugs could not reasonably have been caught by reading the code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2790,
+          "text": "Don't look at a PR until agents have high confidence it is ready.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2879,
+      "end": 2966,
+      "title": "Wrap-up and request for tips",
+      "summary": "He recaps the sidebar as to-do list, verification systems and token burning, says this is a workflow showcase over a T3 Code plug, and asks viewers for pro tips.",
+      "kind": "outro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 136,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims 80% of the web can't be fetched by curl, and Browserbase lets agents browse, sign in, bypass blocks and test app flows."
+    }
+  ]
+}

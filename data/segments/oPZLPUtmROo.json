@@ -1,0 +1,512 @@
+{
+  "video": {
+    "id": "oPZLPUtmROo",
+    "title": "Did AI Kill React Native?",
+    "url": "https://youtu.be/oPZLPUtmROo",
+    "date": "2026-09-14",
+    "duration": 3773,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Shopify leaving React Native, background",
+      "summary": "Theo recalls defending React Native against Airbnb's article and fighting for it at Twitch, and how Shopify's 2020 move to React Native helped the platform. Shopify has now announced it is moving back to native Swift and Kotlin.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Airbnb",
+        "Twitch",
+        "React Native",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "Shopify's React Native point of sale app often outperformed the native versions, especially on Android.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 205,
+      "title": "Greptile T-Rex sponsor read",
+      "summary": "Sponsor read for Greptile's T-Rex, a code review agent that runs code in sandboxes with sub-agents and captures images and videos of what changed.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile"
+      ],
+      "claims": []
+    },
+    {
+      "start": 205,
+      "end": 424,
+      "title": "Shopify's stated reasons for going native",
+      "summary": "Theo reads Shopify's article: they adopted React Native in 2020 to build features once, and now LLMs make building in Swift and Kotlin cheap enough. He argues they overweight the multiplatform benefit and ignore OTA updates, and Jamon of Infinite Red notes Shopify never fully adopted Expo.",
+      "kind": "reaction",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Jamon",
+        "Infinite Red",
+        "Expo",
+        "Mustafa Ali"
+      ],
+      "claims": [
+        {
+          "t": 314,
+          "text": "Sharing code across platforms was never React Native's biggest strength.",
+          "kind": "claim"
+        },
+        {
+          "t": 402,
+          "text": "If you use React Native without Expo you end up rebuilding Expo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 424,
+      "end": 648,
+      "title": "Shopify's prototype and open source libraries",
+      "summary": "Shopify rebuilt core app parts natively with LLMs, using one platform as reference for the other. React Native Skia will be forked by William under a new name, FlashList will get critical fixes while they seek a new steward, and Restyle is archived.",
+      "kind": "reaction",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "React Native Skia",
+        "FlashList",
+        "Restyle",
+        "Legend List",
+        "William"
+      ],
+      "claims": [
+        {
+          "t": 581,
+          "text": "Legend List has worked out better than FlashList for Theo's team and has fewer native implications.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 648,
+      "end": 895,
+      "title": "Shop app rewrite and the Helix system",
+      "summary": "Shopify rebuilt the Shop app greenfield in 12 weeks, with the 300-screen Shopify app migration underway. Theo calls their Helix checkpoint system and headless CLI architecture overengineered for CRUD apps and says Expo solves most of it.",
+      "kind": "reaction",
+      "topics": [
+        "react-native",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Shopify",
+        "Helix",
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 670,
+          "text": "Large companies wrongly believe LLMs cannot work on codebases their size.",
+          "kind": "claim"
+        },
+        {
+          "t": 759,
+          "text": "Helix's gradual approach reflects teams overvaluing how novel their existing codebase is.",
+          "kind": "claim"
+        },
+        {
+          "t": 804,
+          "text": "Slow simulators make mobile development especially hard for agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 895,
+      "end": 1145,
+      "title": "Over-the-air updates and app version fragmentation",
+      "summary": "Theo explains why OTA updates matter: native bug fixes need App Store review and slow rollout. At Twitch half or more of users were two or more versions behind, and his own phone had 54 pending app updates.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Software Mansion",
+        "Reanimated",
+        "Apple",
+        "Google",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1030,
+          "text": "At Twitch, half or more users were on an app version at least two versions old at any time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1145,
+      "end": 1371,
+      "title": "React Native as a recipe layer for native",
+      "summary": "Using a two-chef analogy, Theo describes React Native as a JavaScript command layer telling native code what to render, so swapping the JS bundle via OTA can change behavior, ship fixes, or toggle holiday features without App Store review.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Apple",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1145,
+          "text": "React Native is a command layer that controls native elements, not an alternative to native.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1371,
+      "end": 1527,
+      "title": "Expo's dev loop vs native signing pain",
+      "summary": "Expo handles builds, OTA and dev clients. Theo contrasts it with his native T3 Code fork, which needs two configs and Apple signing to test features like the share sheet, and notes Expo's web support lets agents iterate without native builds.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Expo",
+        "T3 Code",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 1506,
+          "text": "Compiling the app for web is a better way for agents to test logic than a custom CLI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1527,
+      "end": 1862,
+      "title": "Real downsides of React Native",
+      "summary": "Theo lists library bloat from Xcode and CocoaPods packaging, footguns, painful version upgrades, and dependence on Meta for new platform features. App size is not one: Shopify's native rewrite saved only about 1 MB, and a default Expo app is 20 to 30 MB.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Xcode",
+        "CocoaPods",
+        "Expo",
+        "Meta",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 1594,
+          "text": "Shopify's move from React Native to native shaved only about 1 MB of app size.",
+          "kind": "claim"
+        },
+        {
+          "t": 1706,
+          "text": "The average React Native dev is worse than the average native dev because React Native is easier.",
+          "kind": "claim"
+        },
+        {
+          "t": 1774,
+          "text": "Theo has never bumped Expo and React Native versions without things breaking.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1862,
+      "end": 2027,
+      "title": "Shopify skipped the new architecture",
+      "summary": "Shopify's native exploration coincided with React Native's new architecture, now the default, which speeds up native bridging and layout. Theo says their performance comparisons would be more useful against the new architecture, and that the T3 Code mobile app loads faster than the Shop app.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "React Native",
+        "Expo",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1980,
+          "text": "The new architecture massively improves many React Native performance issues.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2027,
+      "end": 2298,
+      "title": "Tobi's top-down decisions at Shopify",
+      "summary": "Theo reads a claim that Shopify CEO Tobi abruptly forces decisions, like moving off React then reversing, and Tobi's reply that the internal tool was a GraphQL plus SPA mess for about 50 users. Theo agrees with Tobi and endorses founders making unpopular calls on request.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Tobi Lütke",
+        "Shopify",
+        "Ruby on Rails",
+        "GraphQL",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 2120,
+          "text": "An internal tool for about 50 users should not use headless Rails, GraphQL, and a React SPA.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2298,
+      "end": 2504,
+      "title": "Porting T3 Code mobile to Swift with GPT-6.1 Sol",
+      "summary": "During early access before losing GPT-6.1 Sol, Theo had it port the React Native T3 Code app to native in about two hours. Later runs produced a UIKit and a SwiftUI version, each built in under 3 hours by the agent looping with computer use.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "openai-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "T3 Code",
+        "Codex",
+        "Xcode",
+        "SwiftUI",
+        "UIKit",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 2344,
+          "text": "Download Xcode from Apple's CDN directly instead of the App Store.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2482,
+          "text": "The native ports handled background data better but SwiftUI lists scrolled worse than React Native.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2504,
+      "end": 2805,
+      "title": "SwiftUI back-swipe gesture limitation",
+      "summary": "Theo describes how SwiftUI's native navigation stack only allows back swipes from the left edge region, which failed for users who swipe from the middle, while Apple's own Settings app supports both. He rebuilt the navigation layer after a two-week fight.",
+      "kind": "tangent",
+      "topics": [
+        "design-and-ui",
+        "react-native"
+      ],
+      "things": [
+        "SwiftUI",
+        "Julius",
+        "Arc",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 2688,
+          "text": "SwiftUI's native navigation stack does not let you change the back-gesture area.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2805,
+      "end": 2882,
+      "title": "Convex sponsor read",
+      "summary": "Sponsor read for Convex: backend defined as TypeScript files in a folder, with Convex benchmarking how well LLMs use it. Theo says agents finish features on it in around 45 seconds.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Convex",
+        "T3 Stack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2882,
+      "end": 3081,
+      "title": "Daily-driving the agent-built Swift port",
+      "summary": "Theo uses a SwiftUI port built about 95% with GPT-6.1 Sol and the rest with GPT-6 Astra in one thread, kept in sync by prompting it to port Julius's React Native changes. He ships it to about a thousand TestFlight users without reading the code, and guesses Shopify relied too heavily on Claude models.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "openai-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "T3 Code",
+        "TestFlight",
+        "Julius",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 2898,
+          "text": "Given a simulator, source and an existing implementation, an agent produces a near-perfect port and fixes errors first try.",
+          "kind": "claim"
+        },
+        {
+          "t": 2898,
+          "text": "Shopify likely used Claude models too much and OpenAI models too little.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3081,
+      "end": 3148,
+      "title": "Jay and Legend List performance",
+      "summary": "Jay, creator of Legend State and Legend List, built a JS-only virtualized list that was easy to port to web, now used in T3 Code's Electron and web apps. Jay says React Native benchmarks faster than native.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "react-native"
+      ],
+      "things": [
+        "Jay",
+        "Legend List",
+        "Legend State",
+        "T3 Code",
+        "Electron"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3148,
+      "end": 3430,
+      "title": "React Native team size and native talent",
+      "summary": "Theo says Meta had under 30 people on React core and web versus over 300 on React Native at points, because exposing all native APIs is much harder. Those were the best native devs he has met, but agents like Codex now close the native skill gap.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Meta",
+        "React Native",
+        "Codex",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 3196,
+          "text": "Meta's React Native team was about 10 times larger than the React core and web team at its peak.",
+          "kind": "claim"
+        },
+        {
+          "t": 3337,
+          "text": "Agents make the native expertise gap much smaller, reducing the need for React Native.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3430,
+      "end": 3588,
+      "title": "Meta disbanding React and React Native teams",
+      "summary": "Meta has been shrinking the React and React Native teams, with engineers like Lauren from the React compiler leaving for Cursor. Theo expects React Native to keep working but move slower and with less care.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Meta",
+        "Lauren",
+        "Cursor",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 3520,
+          "text": "React Native will be maintained more by agents and progress more slowly.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3588,
+      "end": 3721,
+      "title": "Summary: learn once, write anywhere",
+      "summary": "Theo calls Shopify's bet a bold experiment like React Native itself, says React Native's value was learn-once-write-anywhere rather than multiplatform, and recommends having someone daily drive Android.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 3676,
+          "text": "Make someone on your team daily drive Android to get a good Android app.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3721,
+      "end": 3780,
+      "title": "Outro asking for engagement",
+      "summary": "Theo asks viewers to like and subscribe if they want non-agent videos, otherwise he will follow the numbers.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "T-Rex lets the review agent spin up sub-agents in sandboxes to run code and capture images and videos of changes."
+    },
+    {
+      "t": 2805,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He and his agents prefer Convex over T3 Stack; agents finish features in about 45 seconds since everything is TypeScript."
+    }
+  ]
+}

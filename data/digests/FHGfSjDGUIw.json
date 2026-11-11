@@ -1,0 +1,59 @@
+{
+  "id": "FHGfSjDGUIw",
+  "tldr": "The $132M-a-year estimate for Lauren's Cursor tokens is wildly off, and intelligence keeps getting cheaper.",
+  "watch": "<b>Skim 5:39–27:53</b> for the token math and the cost trends",
+  "summary": "Lauren (Potato) used 1.5 trillion tokens on Cursor in 30 days, and a viral post by Peter priced that at $132 million a year using $8 per million tokens. Theo uses almost only Opus 5.5 and averages 41 cents per million, because most tokens are cheap cache reads. With Cursor's likely Anthropic discount, he puts her at roughly $15k to $25k a month, around $800k a year. David Cramer (Zeeg) then said lab people don't understand cost and that intelligence isn't getting cheaper in practice. Theo says cost at a given intelligence level is falling close to 100x a year, and tasks only cost the same because models now do work people used to do. He says not to listen to Peter or David on AI until they publicly correct themselves.",
+  "points": [
+    {
+      "t": 339,
+      "lead": "$8 per million is 20x off.",
+      "text": "Theo's Opus 5.5 usage averages 41 cents per million across all token types",
+      "detail": "Cursor's count lumps together cache read, cache write, input and output. Opus cache reads cost 20 cents per million, and input plus output tokens are under 8% of his spend."
+    },
+    {
+      "t": 460,
+      "lead": "Cursor likely pays far less.",
+      "text": "Theo guesses about 20 cents per million for Lauren, roughly $25k a month",
+      "detail": "Cursor is owned by SpaceX AI, which rents compute to Anthropic, and Cursor was a large share of Anthropic's revenue for years. Deep agentic runs hit cache more, so 10 cents per million and about $15k a month is plausible ([11:10](https://youtu.be/FHGfSjDGUIw?t=670))."
+    },
+    {
+      "t": 599,
+      "lead": "Her spend doubles as marketing.",
+      "text": "Some company events cost over $1M and get less attention than one Lauren tweet",
+      "detail": "Her tokens also made Cursor faster and less buggy and go into thousands of PRs a month across Cursor and Grokbot. Theo puts the real annual cost at worst near $3M and likely about $800k ([11:33](https://youtu.be/FHGfSjDGUIw?t=693))."
+    },
+    {
+      "t": 715,
+      "lead": "Cost per task drops about 100x a year.",
+      "text": "Sonnet 4.5's score cost 56 cents a task in 2025, GPT-6 Luna low matches it for 0.45 cents",
+      "detail": "Sonnet 4.6 Max first hit 30 on the Artificial Analysis index at $2.50 a task, and GPT-6 Luna high does it for 3 cents about 8 months later."
+    },
+    {
+      "t": 945,
+      "lead": "Cheap models beat last year's best.",
+      "text": "GLM 5.3 Flash and DeepSeek 4.1 Flash beat GPT-5 High and are nicer to use",
+      "detail": "Versus GPT-5, DeepSeek V4 Flash input was 21x cheaper and output 55x cheaper, netting 20x cheaper even with 3x more tokens ([18:28](https://youtu.be/FHGfSjDGUIw?t=1108)). On Zeeg's point about retired models he says \"you can't complain iPhones aren't getting cheaper when you refuse to buy last year's iPhone.\""
+    },
+    {
+      "t": 1221,
+      "lead": "Tasks cost the same because models do more.",
+      "text": "Fixing a bug is now a screenshot and \"fix\" instead of manual edits and reruns",
+      "detail": "GPT-4o in Open Code couldn't call tools and spat broken HTML into the chat. Theo admits he once mocked Windsurf for letting models run commands ([21:50](https://youtu.be/FHGfSjDGUIw?t=1310), [26:01](https://youtu.be/FHGfSjDGUIw?t=1561))."
+    },
+    {
+      "t": 1401,
+      "lead": "Skate Bench is 680x cheaper since O1.",
+      "text": "O1 scored 67.7% at 12 cents a task, GLM 5.3 Flash scored 70.8% at $0.00016",
+      "detail": "Gemini 3 Flash, released exactly a year after O1, scored higher at 58x lower cost. Theo says this showed him he was wrong to think the drop was a steady 10x a year."
+    },
+    {
+      "t": 1961,
+      "lead": "Check numbers with a model.",
+      "text": "Paste suspicious tweets into Claude or Codex, and distrust people who attack motives",
+      "detail": "He says Lauren could cut her cost to about $3,000 a month in a few months with equivalent cheaper models, but she is exploring what happens when cost is ignored ([30:05](https://youtu.be/FHGfSjDGUIw?t=1805)). He'd approve even $2-3M a month as Cursor CEO."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

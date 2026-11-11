@@ -1,0 +1,59 @@
+{
+  "id": "0wemf5SZkW4",
+  "tldr": "Theo agrees with Boris that coding is solved, but says software engineering and bugs aren't.",
+  "watch": "<b>Skim 12:48–26:50</b> for the verification argument",
+  "summary": "Boris tweeted \"coding is solved, bugs are not yet solved\" in reply to Peter's post about truncated update text in the Claude Code desktop app, and Matt Pocock mocked it. Theo says typing code, and even going from rough idea to working code, is solved, while the full engineering loop of planning, coding and verification is not. The truncation happened because an agent wrote the text and nobody, human or agent, ran it to look. Claude Code desktop is an Electron app that needs a graphical VM per thread to test, so it improves slower than the easily tested web app. Boris later drew the same line between coding and engineering, and Matt framed it as AI solving tactical programming but not strategic. Theo's conclusion is that agents can execute almost anything well specced, and humans have to build the verification systems and check results instead of reading code.",
+  "points": [
+    {
+      "t": 166,
+      "lead": "Agents ship code nobody ran.",
+      "text": "Claude Code desktop's update text is truncated because no one checked how it rendered",
+      "detail": "A human would have looked at it in a browser before opening a PR. Reviewers used to trust that the author tested the change, and that assumption no longer holds."
+    },
+    {
+      "t": 338,
+      "lead": "Narrow coding is solved.",
+      "text": "Typing code, and even rough idea to working code, is done by AI now",
+      "detail": "He disputes Boris calling the truncation a UX issue rather than a bug. If coding means everything an engineer does all day, it isn't solved."
+    },
+    {
+      "t": 609,
+      "lead": "Plan quality sets the outcome range.",
+      "text": "Good plan scores about 8 to 10, bad plan 1 to 4, empty plan anywhere 1 to 10",
+      "detail": "Strong coders tend to execute a bad plan rather than push back on it, so the output is bad regardless of their skill."
+    },
+    {
+      "t": 768,
+      "lead": "Verification catches what plans miss.",
+      "text": "QA, staging, previews and slow rollouts check results and feed failures back to planning",
+      "detail": "Replacing engineers with agent swarms makes this layer more necessary. Once something is merged, fixing it takes more effort than building it did."
+    },
+    {
+      "t": 974,
+      "lead": "Hard to test means agents can't test.",
+      "text": "Claude Code desktop needs a graphical VM per thread, so it improves slower than the web app",
+      "detail": "He also says Claude models are much worse at computer use than models from other labs. On the web, an agent can keep eight tabs open for eight dev builds."
+    },
+    {
+      "t": 1292,
+      "lead": "Agents follow specs, bugs need tooling.",
+      "text": "Agents make well-specced changes 99% of the time and fix them on feedback 95%",
+      "detail": "Finding bugs autonomously needs better codebases and better tools from the labs. A new GitHub CLI update lets agents upload proof images or videos without committing them to the repo."
+    },
+    {
+      "t": 1448,
+      "lead": "Check results instead of reading code.",
+      "text": "He changed thousands of lines in T3 Code to run dev servers over Tailscale",
+      "detail": "The dev servers pull in a read-only snapshot of existing data, so both he and agents can verify work remotely. \"The era of finding bugs by just reading the code has, let's be real, ended.\""
+    },
+    {
+      "t": 1651,
+      "lead": "Boris draws the same line.",
+      "text": "Models code better than him, partly do engineering, and show early signs of broader computer work",
+      "detail": "Boris stopped writing code by hand last November. Opus 4.8 was the first model that felt better than him, and Fable now finds optimizations he couldn't. Matt cites Ousterhout, calling agents tactical tornadoes with no strategic thinking. Theo agrees, but says they are useful consultants during strategy and execute bold plans fast once humans set up pipelines and verification ([30:08](https://youtu.be/0wemf5SZkW4?t=1808))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

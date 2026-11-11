@@ -1,0 +1,59 @@
+{
+  "id": "D8PikZ1KhUo",
+  "tldr": "Theo says Claude and Codex subs are worth 40x their price, and shows how he runs many agents on them.",
+  "watch": "<b>Skim 5:28–25:41</b> for the sub math and proxy setup",
+  "summary": "A $200 Claude sub buys around $8,000 of tokens, $4,000 of it Fable, and the $200 Codex sub about $12,000. Theo routes five Claude and four Codex accounts through CLI Proxy API on one home desktop on a residential IP, and his other machines reach it over Tailscale. He says to keep Claude subs inside Claude Code, stay off VPSs and VPNs, and never use subs to serve user traffic. In T3 Code he treats threads as tasks in an inbox, sends prompts with everything needed to reach a merge, and runs agents on Linux boxes overnight. He says this is the most fun engineering has ever been for him.",
+  "points": [
+    {
+      "t": 328,
+      "lead": "Subs beat the API.",
+      "text": "$200 Claude sub yields about $8k of tokens, $200 Codex about $12k",
+      "detail": "Only $4,000 of the Claude total is Fable because of its separate 50% limit. He doesn't recommend the $100 Claude tier because it has a fourth of the hourly limits. Opus 5.5 behaves like Fable 5.1 and is hard to max out on a single sub, so he may need fewer subs ([19:34](https://youtu.be/D8PikZ1KhUo?t=1174))."
+    },
+    {
+      "t": 444,
+      "lead": "Fable is already discounted.",
+      "text": "$10 in, $50 out versus $25/$125 quoted for Mythos preview partners",
+      "detail": "He cites napkin math putting API margins near 95%, and says Anthropic cut the price to keep its lead, which pushed OpenAI to price Astra low."
+    },
+    {
+      "t": 607,
+      "lead": "Turn off data sharing, skip the API.",
+      "text": "14 Codex resets in 30 days, personal sub terms match team accounts",
+      "detail": "With 'improve the model for everyone' off, \"Every dollar you spend on API is 80 to 90 cents you've thrown away.\" The API is still required for anything serving user traffic ([11:37](https://youtu.be/D8PikZ1KhUo?t=697))."
+    },
+    {
+      "t": 809,
+      "lead": "Route everything through one home IP.",
+      "text": "CLI Proxy API holds auth for all accounts, exposed only over Tailscale",
+      "detail": "Don't sign into Claude Code on VPSs or VPNs or several machines at once. His fork routes to the account whose weekly limit resets soonest ([18:24](https://youtu.be/D8PikZ1KhUo?t=1104)), and sessions should stick to one account because caches are account specific ([20:43](https://youtu.be/D8PikZ1KhUo?t=1243))."
+    },
+    {
+      "t": 1541,
+      "lead": "Use Claude subs only in Claude Code.",
+      "text": "Unused weekly Claude allowance is lost, since its resets refill only the percentage",
+      "detail": "Codex resets restart the 7-day timer, and he has 10 banked across his Codex subs."
+    },
+    {
+      "t": 1811,
+      "lead": "De-risk both sides of merge.",
+      "text": "About 10 to 15% of his tokens go to coding, the rest to verification",
+      "detail": "If undoing a bad change takes more than 15 seconds, he says you shouldn't be vibe coding yet. Bring the agent in when you start thinking about a problem and hand it the problem, not your fix ([33:14](https://youtu.be/D8PikZ1KhUo?t=1994))."
+    },
+    {
+      "t": 2717,
+      "lead": "Humans are the bottleneck.",
+      "text": "Prompts should cover build, PR, Tailscale preview and babysitting the PR",
+      "detail": "In T3 Code, merged PRs make threads disappear and settle clears finished ones. He guesses about half his threads are archived without him reading the final message."
+    },
+    {
+      "t": 3546,
+      "lead": "Move agents to a home Linux box.",
+      "text": "Any old machine with 8GB RAM and four cores, Ubuntu, Tailscale, CLI proxy",
+      "detail": "He mocks VPSs, comparing $275 a month on Hetzner for 32GB to a $700 box. His 32-core server Alvin sat near 0% CPU with six threads, and he says macOS bottlenecks parallel work."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

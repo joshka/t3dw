@@ -1,0 +1,59 @@
+{
+  "id": "oPZLPUtmROo",
+  "tldr": "Shopify is going back to native, but Theo still rates React Native for OTA updates and Expo.",
+  "watch": "<b>Skim 16:03–31:02</b> for OTA updates, Expo and the real downsides, then 38:18–59:50 for his Swift port and Meta's React Native team",
+  "summary": "Shopify announced it is moving from React Native back to Swift and Kotlin because coding agents make building each app twice cheap, starting with a Shop app rebuilt in 12 weeks. Theo says they overweight the multiplatform benefit, ignore over-the-air updates, never fully adopted Expo, and skipped React Native's new architecture. He had GPT-6.1 Sol port the T3 Code mobile app to Swift in under 3 hours, and he daily drives that port without reading its code. He thinks agents shrink the native skill gap that made Meta's React Native team so valuable, while Meta is shrinking that team. He calls Shopify's move a bold experiment and says React Native's value was always learn once, write anywhere.",
+  "points": [
+    {
+      "t": 314,
+      "lead": "Multiplatform was never the main win.",
+      "text": "Shopify's case rests on LLMs making Swift and Kotlin cheap, and it skips OTA updates",
+      "detail": "Jamon of Infinite Red points out Shopify never fully adopted Expo, so they spent time rebuilding Expo themselves."
+    },
+    {
+      "t": 737,
+      "lead": "Helix is overengineered.",
+      "text": "Checkpoints, two adversarial reviews, human sign-off and a headless CLI, for CRUD apps",
+      "detail": "The Shop app went from proof of concept to App Store in 12 weeks, and the 300-screen Shopify app is underway. React Native Skia gets forked by William under a new name, FlashList gets critical fixes, Restyle is archived ([8:11](https://youtu.be/oPZLPUtmROo?t=491))."
+    },
+    {
+      "t": 963,
+      "lead": "OTA updates are the big win.",
+      "text": "Swapping the JS bundle ships fixes and toggles features without App Store review",
+      "detail": "At Twitch half or more of users were two or more versions behind, and his own phone had 54 pending updates. He explains React Native as a JS layer sending recipes to the native chef ([19:05](https://youtu.be/oPZLPUtmROo?t=1145))."
+    },
+    {
+      "t": 1527,
+      "lead": "App size isn't a real downside.",
+      "text": "Shopify's native rewrite saved about 1 MB, a default Expo app is 20 to 30 MB",
+      "detail": "The downsides he does list are CocoaPods library bloat, footguns, painful version upgrades and waiting on Meta for new platform features. \"The average React Native dev is worse than the average native dev.\""
+    },
+    {
+      "t": 1885,
+      "lead": "Shopify skipped the new architecture.",
+      "text": "Their performance comparisons predate it, though it's now the default and much faster",
+      "detail": "He adds that the T3 Code mobile app, in React Native or Swift, loads faster than the Shop app."
+    },
+    {
+      "t": 2298,
+      "lead": "Sol ported T3 Code to Swift.",
+      "text": "UIKit and SwiftUI versions, each built in under 3 hours by GPT-6.1 Sol looping with computer use",
+      "detail": "His daily driver is a SwiftUI port built about 95% with Sol and the rest with GPT-6 Astra, kept in sync with Julius's changes, on a TestFlight with about a thousand users ([48:02](https://youtu.be/oPZLPUtmROo?t=2882)). SwiftUI's native stack only allows back swipes from the left edge, so he rebuilt navigation ([44:48](https://youtu.be/oPZLPUtmROo?t=2688))."
+    },
+    {
+      "t": 3196,
+      "lead": "Agents close the native skill gap.",
+      "text": "Meta had under 30 people on React core versus over 300 on React Native at points",
+      "detail": "Those were the best native devs he has met, which was the reason to ride on their work. Now Codex is also good at native code, so that gap matters less."
+    },
+    {
+      "t": 3430,
+      "lead": "Meta is shrinking the React teams.",
+      "text": "Engineers like Lauren from the React compiler left, she went to Cursor",
+      "detail": "He expects React Native to keep working but move slower and with less care, maintained more by agents."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

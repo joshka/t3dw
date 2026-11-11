@@ -1,0 +1,599 @@
+{
+  "video": {
+    "id": "-XWSJM-Ue-o",
+    "title": "So I was using Fable wrong...",
+    "url": "https://youtu.be/-XWSJM-Ue-o",
+    "date": "2026-09-22",
+    "duration": 2492,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and context"
+      },
+      {
+        "start": 108,
+        "title": "Debugging with Sentry"
+      },
+      {
+        "start": 231,
+        "title": "Prompting strategies"
+      },
+      {
+        "start": 491,
+        "title": "Model behavioral control"
+      },
+      {
+        "start": 642,
+        "title": "Writing and formatting"
+      },
+      {
+        "start": 832,
+        "title": "Complex workflow automation"
+      },
+      {
+        "start": 1127,
+        "title": "Real-world experiment demo"
+      },
+      {
+        "start": 1422,
+        "title": "Refining agent autonomy"
+      },
+      {
+        "start": 1812,
+        "title": "Localization strategies"
+      },
+      {
+        "start": 1889,
+        "title": "Advanced prompting tips"
+      },
+      {
+        "start": 2090,
+        "title": "Mental model and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Why Theo prefers Fable and this guide",
+      "summary": "Sam Altman called Theo an Anthropic fanboy for preferring Fable over Astra. Fable's output is less noisy than Astra's, so it can run longer, and Theo has been burning through five paid accounts before finding Anthropic's Fable 5.1 prompting guide.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Sam Altman",
+        "Anthropic",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Astra's output quality can peak higher than Fable's but drops far lower at times, while Fable is more consistent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 224,
+      "title": "Sentry sponsor read",
+      "summary": "Sentry tracks bugs in production apps and its MCP gives agents that data. Theo shows agent traces from a T3 Code demo with per-request cost (about 40 cents), a timeline, and a chat transcript view with tokens and errors.",
+      "kind": "sponsor",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sentry",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 339,
+      "title": "Fable only worth it on subscriptions",
+      "summary": "Subscribers get 50% of their weekly limit reserved for Fable and the rest effectively goes to Opus 5, which Theo calls a bad model. He says paying full API price for Fable is not worth it, and Astra can burn usage by getting stuck in loops.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Opus 5",
+        "GPT-6 Astra",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 249,
+          "text": "Fable is not worth the money at full API pricing without subscription subsidy.",
+          "kind": "claim"
+        },
+        {
+          "t": 271,
+          "text": "Fable costs more on a median task but Astra can waste far more usage on the extremes by looping.",
+          "kind": "claim"
+        },
+        {
+          "t": 293,
+          "text": "An Opus 5.1 or 5.2 update is coming soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 498,
+      "title": "Effort levels: default to high",
+      "summary": "Theo defaults Fable to high effort, uses X high for deep work and almost never max, because low and medium fail often enough to cost more in retries. A simple prompt on max stays cheap; Astra scales even better, with only a 130 to 180 token gap between low and max on Skate Bench.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Skate Bench",
+        "Gemini 1.5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 362,
+          "text": "Use high effort by default and X high for deep tasks; avoid low and medium on Fable.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 385,
+          "text": "High effort on a simple task does not waste many tokens because the model does not reason more than needed.",
+          "kind": "claim"
+        },
+        {
+          "t": 430,
+          "text": "Astra used only about 50 more reasoning tokens on max than on low in Skate Bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 498,
+      "end": 655,
+      "title": "Asking for progress updates; history edits",
+      "summary": "Fable 5.1 writes far fewer user-facing updates during long tool call runs than Fable 5, which Theo prefers, but a short system prompt line brings them back. Editing earlier messages via the API now drops reasoning traces to prevent distillation.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "distillation-and-lab-secrecy",
+        "t3-code"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Fable 5",
+        "Julius",
+        "T3 Code",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 566,
+          "text": "If you want progress updates from Fable 5.1, ask for them in the system prompt.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 611,
+          "text": "Editing earlier messages in a thread removes access to reasoning traces because of distillation concerns.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 655,
+      "end": 834,
+      "title": "Prose density, formatting and agent MD files",
+      "summary": "Fable 5.1 has fewer stock phrases but denser prose; Anthropic suggests defining mannered prose as an anti-pattern. Theo recommends deleting old formatting rules from Claude MD and Agent MD, noting Claude Code now reads Agent MD when no Claude MD exists. The model also quotes source text without marking it.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Claude Code",
+        "Open Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 745,
+          "text": "Delete behavioral and formatting instructions from your Claude MD and add them back only as needed.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 767,
+          "text": "Claude Code now uses Agent MD if there is no Claude MD in the repo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 969,
+      "title": "Finishing tasks and the babysit PR skill",
+      "summary": "Anthropic says to nudge Fable 5.1 not to end turns early; Theo finds it stops less than Astra. His babysit PR skill polls for review bot comments and CI, verifies findings, rebases on main, and forbids scope creep and filler comments, added after GPT-6.1 Sol scope crept.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 857,
+          "text": "Fable stops before finishing far less often than Astra.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 969,
+      "end": 1106,
+      "title": "Fable fixing a T3 Code image bug",
+      "summary": "Theo gave Fable a screenshot and thread ID to root cause failed image rendering in T3 Code and file one PR. When a contributor said their closed PR was better, Fable compared them, merged the best parts, modernized and babysat it until Theo clicked merge.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5.1",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1040,
+          "text": "Theo now spends less time choosing between model options and more time giving the model what it needs to choose.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1106,
+      "end": 1240,
+      "title": "Lakebed runtime rewrite review by Fable",
+      "summary": "Theo forked Rusty V8 with Astra for Lakebed's runtime, about 26,000 lines and roughly half the cloud's code. Asked if it was ready to merge, Fable said no, citing an irreversible migration, three features in one PR, the default flipped to native, and unexplained failures.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Lakebed",
+        "Rusty V8",
+        "GPT-6 Astra",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 1129,
+          "text": "Teams on large important codebases will adopt similar YOLO workflows once models are reliable enough.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1240,
+      "end": 1418,
+      "title": "Staging, shadow mode and hours-long runs",
+      "summary": "Fable said it could not debug wrong query results in staging, so it built shadow mode, synthetic traffic and health counters in about 60 minutes, then merged and tested for 1 hour 34 minutes on medium effort until it hammered Theo's IP. A later 42 minute run measured the performance gains.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Lakebed",
+        "Fable 5.1",
+        "Railway",
+        "Axiom"
+      ],
+      "claims": [
+        {
+          "t": 1352,
+          "text": "Even on medium reasoning Fable worked for an hour and a half straight.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1418,
+      "end": 1512,
+      "title": "Asking Fable how it feels about the merge",
+      "summary": "Theo asked Fable whether the merge was good; it said the real risk was operational, and its differential test forced 1,400 recomputes in 160 steps without a wrong answer. He then had it file PR 212 for engine pre-warm, babysit it and merge when green.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "long-running-agents"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 1464,
+          "text": "Theo understood the code better from Fable's explanation than if he had written it himself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1512,
+      "end": 1583,
+      "title": "Using Codex and Astra to verify Fable",
+      "summary": "Claude is weaker at computer use than Codex on macOS, so Theo has Fable call Codex for computer use and verification. He finds Astra a slightly better reviewer while Fable writes better code, so Fable asks Astra for feedback and iterates.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1512,
+          "text": "Codex is better at computer use than Claude, especially on macOS.",
+          "kind": "claim"
+        },
+        {
+          "t": 1535,
+          "text": "Astra is a slightly better reviewer than Fable, but Fable writes much better code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1512,
+          "text": "Have Fable call Codex to do computer use and verify its results.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1583,
+      "end": 1698,
+      "title": "Define a clear end state in prompts",
+      "summary": "Every prompt should state where the work ends, such as babysit until green, merge when green, or file the PR and report. Giving the model branching options lets it either come back with concerns or run for hours without Theo checking in.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "t3-code"
+      ],
+      "things": [
+        "Fable 5.1",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1605,
+          "text": "Every prompt should have a clear stopping point.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1583,
+          "text": "Reset your mental model of agents if it was formed before Fable 5 and 5.1.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1698,
+      "end": 1809,
+      "title": "Redundant checks like TypeScript type guards",
+      "summary": "Doing steps the model can do itself is like type-checking a number parameter that TypeScript already guarantees. TypeScript's bigger value is freeing your brain from that class of bugs, and letting agents root cause, verify, film and babysit PRs frees it the same way.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1743,
+          "text": "If you manually repeat steps the model can do and verify, you are wasting your attention.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1809,
+      "end": 1888,
+      "title": "General Translation sponsor read",
+      "summary": "General Translation handles localization at the source code level across apps, docs and blogs, with a glossary for consistent terms and CI-driven translation. Users named include Cursor, Ramp and ClickHouse.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation",
+        "Cursor",
+        "Ramp",
+        "ClickHouse"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1888,
+      "end": 2090,
+      "title": "Compaction, scope, safeguards and sub-agents",
+      "summary": "You can tell Fable what to keep in compaction summaries and paste Anthropic's instruction to stop unrequested fixes. To avoid safeguard false positives, give docs for obscure languages and avoid base64; Theo has hit about five in thousands of prompts. The lead agent can keep working while sub-agents run.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2025,
+          "text": "Theo has had about five safeguard false positives out of thousands of Fable 5.1 prompts.",
+          "kind": "claim"
+        },
+        {
+          "t": 1938,
+          "text": "Anthropic's instruction cuts unrequested additions substantially with no measurable change in task success.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2090,
+      "end": 2243,
+      "title": "The dumb zone and context size",
+      "summary": "Theo argues fear of the context dumb zone is outdated; Anthropic chose a 1 million token window where degradation begins and models handle compaction well. T3 Code has no context monitor, which Maria removed.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "T3 Code",
+        "Maria",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 2154,
+          "text": "Context window limits are chosen by labs based on observed degradation, and 1 million tokens is Anthropic's cutoff.",
+          "kind": "claim"
+        },
+        {
+          "t": 2178,
+          "text": "Monitoring context usage manually no longer matters.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2243,
+      "end": 2378,
+      "title": "Cache costs and keeping defaults",
+      "summary": "Compacting earlier increases cost because context gets rewritten, and with cache read cost cut by 75% window size barely matters unless the cache expired. Theo only changed Claude Code to full screen, his proxy, and turned off memory, and T3 Code just mirrors Claude Code's 200K and 1M options.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Chat",
+        "T3 Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2310,
+          "text": "If context and compaction confuse you, don't change the defaults.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2288,
+          "text": "Models answer poorly when asked how compaction works in other harnesses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2378,
+      "end": 2467,
+      "title": "Stop over-engineering around old flaws",
+      "summary": "Theo says supervised and accept-edits permission modes are 2024-era tools; use auto or full. He nearly removed Antigravity support in T3 Code over requests for accept edits, and recommends a clean Claude Code install with minimal config.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "Antigravity",
+        "T3 Code",
+        "Claude Code",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 2421,
+          "text": "Use auto permission mode if careful and full if not; avoid supervised and accept edits.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2445,
+          "text": "Reinstall Claude Code from scratch with minimal setup and add small fixes only as needed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2467,
+      "end": 2495,
+      "title": "Wrap-up on Fable 5.1",
+      "summary": "Fable 5.1 was an incremental model update that changed Theo's day-to-day work a lot, and he asks viewers who dislike it to explain why.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.1"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "Sentry",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo has used Sentry on nearly every codebase and showed T3 Code agent traces with per-request cost around 40 cents, timeline and chat views."
+    },
+    {
+      "t": 1809,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims source-level localization across apps and docs, a glossary for consistent terms, and CI-driven translations, used by Cursor, Ramp and ClickHouse."
+    }
+  ]
+}

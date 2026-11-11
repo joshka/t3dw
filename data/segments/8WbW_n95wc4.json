@@ -1,0 +1,421 @@
+{
+  "video": {
+    "id": "8WbW_n95wc4",
+    "title": "OpenAI should be scared of this one",
+    "url": "https://youtu.be/8WbW_n95wc4",
+    "date": "2026-09-29",
+    "duration": 1906,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Sonnet 5.5"
+      },
+      {
+        "start": 94,
+        "title": "Code Rabbit sponsor segment"
+      },
+      {
+        "start": 192,
+        "title": "Performance and capabilities"
+      },
+      {
+        "start": 450,
+        "title": "Pricing and cost analysis"
+      },
+      {
+        "start": 696,
+        "title": "The myth of max reasoning"
+      },
+      {
+        "start": 880,
+        "title": "Benchmarking and efficiency"
+      },
+      {
+        "start": 1135,
+        "title": "Design capabilities"
+      },
+      {
+        "start": 1265,
+        "title": "Orchestration and use cases"
+      },
+      {
+        "start": 1478,
+        "title": "Real-world project testing"
+      },
+      {
+        "start": 1623,
+        "title": "Demo results and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Sonnet 5.5 release and why it matters",
+      "summary": "Anthropic released Sonnet 5.5, which Theo calls a big improvement over Sonnet 5 even though Artificial Analysis rates it more expensive and dumber than Opus 5.5 at every level. He frames it as a cheap Anthropic model aimed at GPT-6.1 Sol.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "Sonnet 5",
+        "GPT-6.1 Sol",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Sonnet 5.5 seems strategically targeted at OpenAI's GPT-6.1 Sol.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 185,
+      "title": "CodeRabbit change stack sponsor read",
+      "summary": "CodeRabbit's change stack shows a PR as a stack of described changes instead of alphabetical files, with summaries, a security blast radius diagram and an activity view, demoed on a T3 Code PR.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 319,
+      "title": "Anthropic's Sonnet 5.5 announcement claims",
+      "summary": "Anthropic says Sonnet 5.5 is 30% faster and up to 30% cheaper than Sonnet 5, strongest at well scoped everyday tasks, with a sharp eye for design; Haiku 5.5 is due in coming weeks. Theo says Sonnet 5 was a bad comparison target.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Sonnet 5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 297,
+          "text": "Haiku 5.5 will join the 5.5 family in the coming weeks.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 454,
+      "title": "Benchmarks, RL gains and clearer writing",
+      "summary": "Sonnet 5.5 scores 70.6% on Terminal Bench 4 versus 10.3 for Sonnet 5, slightly below Opus 5.5 on GDPval, and is the first Sonnet to beat Pokémon Red from screenshots. Theo says smaller Anthropic models now feel like faster, dumber Fable, and Claude-isms in writing are reduced.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "Anthropic appears to be distilling its own big models into smaller ones effectively.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 454,
+      "end": 688,
+      "title": "Cache read pricing makes Sonnet less cheap",
+      "summary": "Sonnet 5.5 costs $2 in, $10 out and 20 cents per million cache reads, half Opus 5.5's input and output prices, but cache reads did not get the discounts Fable 5.1 and Opus 5.5 got. Since agentic work is mostly cache reads, Sonnet often costs as much as Opus, and on Artificial Analysis it matched Fable 5.1 for the most expensive run.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 598,
+          "text": "Cache reads are under 5% of cost with Fable, about 20% with Opus and 50%+ with Sonnet 5.5.",
+          "kind": "claim"
+        },
+        {
+          "t": 643,
+          "text": "For like-for-like real code tasks, Sonnet consistently comes out as expensive as or more than Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 688,
+      "end": 890,
+      "title": "Why max reasoning effort should be avoided",
+      "summary": "Reasoning levels are budgets, and max raises the floor of reasoning tokens; Theo saw a 5% token increase from low to xhigh but 1,500% from xhigh to max, which causes overthinking. On Artificial Analysis Sonnet 5.5 max cost $7.60 versus $3.26 for Astra max, while high and medium are far cheaper.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "GPT-6 Astra",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 756,
+          "text": "Going from xhigh to max reasoning can multiply token usage about 15 times.",
+          "kind": "claim"
+        },
+        {
+          "t": 868,
+          "text": "Nobody should use max reasoning effort; pretend it doesn't exist.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 846,
+          "text": "Theo would take Sonnet over Astra for day-to-day code work because it has fewer dumb spikes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 890,
+      "end": 1047,
+      "title": "Frontier Code, computer use and effort levels",
+      "summary": "On Frontier Code xhigh beat max, placing Sonnet above GPT-6.1 Sol, which Theo calls dead on arrival. Computer use is close to Opus 5.5, and he advises avoiding low and max effort on Anthropic models, noting medium is stronger on Opus than Sonnet.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 979,
+          "text": "Don't use any Anthropic model on low reasoning right now.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 911,
+          "text": "Theo uses Astra almost exclusively for computer use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1047,
+      "end": 1139,
+      "title": "Token inefficiency cancels out speed",
+      "summary": "On Cursor Bench Sonnet used 271,920 tokens per task versus 218K for Opus, over 5x GPT-6.1 Sol and Astra. OpenRouter shows about 94 TPS versus 70 for Opus; Theo saw about 150 and 100 on subscriptions, yet the fish slop demo took 43 minutes on Sonnet versus 36 on Opus.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1071,
+          "text": "Sonnet 5.5 is not a token efficient model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1139,
+      "end": 1256,
+      "title": "Design showcase results are weak",
+      "summary": "In a design showcase Sonnet's generated pages had readability issues, hideous cards and bad animations, worse than Opus and much worse than Fable. Theo still ranks Fable 5.1 best for front end and Opus as most steerable.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 1212,
+          "text": "Fable 5.1 is the best overall design model for front-end work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1256,
+      "end": 1480,
+      "title": "Sonnet as a sub-agent for codebase audits",
+      "summary": "Theo says people shouldn't pick Sonnet directly; it shines as a tool Opus or Fable orchestrates. On his Orchestrator V2 audit bench Sonnet scored slightly above Opus at about half the price in around 5 minutes, while Astra had the best plan.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals",
+        "t3-code"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Grok",
+        "Orchestrator V2",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1300,
+          "text": "Sonnet should be called by Opus or Fable as a sub-agent, not prompted directly.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1435,
+          "text": "Sonnet finished the audit in about 5 minutes, Opus took almost twice as long and Astra almost three times.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1480,
+      "end": 1592,
+      "title": "TS Rust cleanup and wrong-thread moment",
+      "summary": "Theo is rewriting the TypeScript compiler in Rust; Opus unblocked it but left millions of lines of slop from Astra and Sol. A Sonnet monitoring thread answered in context of its own thread rather than his misdirected question, and about 1.6 million lines were deleted during filming.",
+      "kind": "tangent",
+      "topics": [
+        "long-running-agents",
+        "t3-code"
+      ],
+      "things": [
+        "TS Rust",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1592,
+      "end": 1751,
+      "title": "Fish slop game demo",
+      "summary": "Sonnet used over 3.5x the input tokens of Opus at similar cost, though the Opus run accidentally used a Fable sub-agent. The resulting 3D fish game runs at 120fps with recognizable models and the best alien yet; API price would have been $16.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "Kimi K3",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1638,
+          "text": "The Sonnet fish slop result is better than anything from Astra or other labs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1751,
+      "end": 1864,
+      "title": "Claude subscription value and final verdict",
+      "summary": "Theo estimates about $2,300 a week of usage on the $200 Claude plan, near $10K a month, across his six accounts. He won't use Sonnet himself but expects Opus to use it for cheap, fast investigative sub-agent work.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Sonnet 5.5",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1773,
+          "text": "The $200 Claude plan gives around $2,300 of API-priced usage per week.",
+          "kind": "claim"
+        },
+        {
+          "t": 1820,
+          "text": "Opus set up to use Sonnet sub-agents will feel faster and be slightly cheaper.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1864,
+      "end": 1920,
+      "title": "OpenAI has lost its strengths",
+      "summary": "OpenAI lacks the smartest, most efficient, cheapest model and the best orchestrator model, and the $200 Codex plan gives far less usage than the $200 Claude plan. Theo expects OpenAI to respond soon.",
+      "kind": "outro",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1886,
+          "text": "The $200 Codex plan gives far less usage than the $200 Claude subscription.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo admits merging bad agent changes trusting AI reviewers; change stack shows PR changes as described stacks with blast radius diagram, shown on a T3 Code PR."
+    }
+  ]
+}

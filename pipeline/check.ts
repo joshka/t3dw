@@ -47,6 +47,22 @@ const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replac
 /** Text with the parts a number check would misread removed: m:ss timestamps and model versions ("GPT-6.1" is "61" in captions). */
 const forNumbers = (s: string) =>
   s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Gemini|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
+const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+/** Ways auto-captions write a figure: "3.75" as "375", "$0.25" as "25 cents", "$3,000" as "3 grand", "$1.38" as "a dollar and 38 cents", "3.5" as "three and a half". */
+function spellings(bare: string): string[] {
+  const out = new Set([bare]);
+  if (bare.includes(".")) out.add(bare.replace(".", ""));
+  const cents = bare.match(/^0\.(\d\d?)$/);
+  if (cents) out.add(`${Number(cents[1])} cents`);
+  const dollars = bare.match(/^(\d+)\.(\d\d)$/);
+  if (dollars) out.add(`${dollars[1]} dollars and ${Number(dollars[2])} cents`), out.add(`dollar and ${Number(dollars[2])} cents`);
+  const thousands = bare.match(/^(\d{1,3})000$/);
+  if (thousands) out.add(`${thousands[1]} grand`), out.add(`${thousands[1]}k`), out.add(`${thousands[1]} thousand`);
+  const half = bare.match(/^(\d)\.5$/);
+  if (half) out.add(`${SMALL[Number(half[1])]} and a half`), out.add(`${half[1]} and 1 2`);
+  if (bare === "100") out.add("hundred");
+  return [...out];
+}
 /** Seconds cited by ?t= links in a point's text, which also count as "near" for its figures. */
 const cited = (s: string) => [...s.matchAll(/[?&]t=(\d+)/g)].map((m) => Number(m[1]));
 
@@ -99,11 +115,12 @@ for (const id of ids) {
       const bare = n.replace(/[$,]/g, "").replace(/\.$/, "");
       const ctx = t === null ? "" : near([t, ...also]);
       if (bare.replace(".", "").length < 2) continue;
-      if (!all.includes(bare)) warn(id, `${where}: "${n}" not found in captions`);
-      else if (t !== null && !ctx.includes(bare)) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
+      const ways = spellings(bare);
+      if (!ways.some((w) => all.includes(w))) warn(id, `${where}: "${n}" not found in captions`);
+      else if (t !== null && !ways.some((w) => ctx.includes(w))) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
     }
     for (const [, q] of text.matchAll(/[“"]([^”"]{12,})[”"]/g)) {
-      const words = norm(q).split(" ").filter((w) => w.length > 2);
+      const words = norm(q).replace(/\.(?!\d)/g, " ").split(" ").filter((w) => w.length > 2);
       const hits = words.filter((w) => all.includes(w)).length;
       if (!all.includes(norm(q).trim()) && hits / words.length < 0.85) warn(id, `${where}: quote not found in captions: "${q.slice(0, 60)}"`);
     }

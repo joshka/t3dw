@@ -1,0 +1,373 @@
+{
+  "video": {
+    "id": "iBrAWpjXNxs",
+    "title": "Please stop using stupid models",
+    "url": "https://youtu.be/iBrAWpjXNxs",
+    "date": "2026-09-18",
+    "duration": 1629,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The debate on AI models"
+      },
+      {
+        "start": 88,
+        "title": "Integrating agents with code"
+      },
+      {
+        "start": 197,
+        "title": "Frontier models and performance"
+      },
+      {
+        "start": 394,
+        "title": "Prompting strategy and expectations"
+      },
+      {
+        "start": 660,
+        "title": "Agent interaction and best practices"
+      },
+      {
+        "start": 922,
+        "title": "Data-driven insights on agent usage"
+      },
+      {
+        "start": 1213,
+        "title": "Mathematical growth of autonomy"
+      },
+      {
+        "start": 1446,
+        "title": "Final thoughts on engineering value"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "David Cramer's take on downgrading models",
+      "summary": "Theo responds to Sentry founder David Cramer (Zeeg), who said Fable and Astra users should switch back to Opus and Sol because tasks won't perform differently. Theo says anyone who believes this sucks at prompting.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "David Cramer",
+        "Sentry",
+        "Fable 5.2",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 47,
+          "text": "People who notice no difference after going back a model generation or down a tier are prompting poorly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 203,
+      "title": "Sponsor read for Greptile Trex",
+      "summary": "Greptile's Trex review agent spins up sandboxes with sub-agents to test PR changes, from zero to ten per review, and returns images and videos of what it tested alongside codebase-indexed context.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Greptile",
+        "Trex"
+      ],
+      "claims": [
+        {
+          "t": 92,
+          "text": "Asking a local agent to pull down and test a big PR finds issues that reading code alone misses.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 203,
+      "end": 430,
+      "title": "Model floors versus ceilings and Astra's inconsistency",
+      "summary": "Astra can do things no previous model could but also fails at basics like understanding 'revert' or centering an icon. Theo argues people overweight a model's best outputs and that frontier models matter most for raising the floor, which is why he dislikes Gemini.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "other-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Fable 5.2",
+        "Opus 5",
+        "Gemini 3.8 Flash"
+      ],
+      "claims": [
+        {
+          "t": 338,
+          "text": "Raising a model's floor is more beneficial than raising its ceiling.",
+          "kind": "claim"
+        },
+        {
+          "t": 408,
+          "text": "OpenAI engineers will fix Astra's worst-case behavior.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 430,
+      "end": 567,
+      "title": "Low expectations lower your prompting bar",
+      "summary": "For narrow ticket-style prompts, Opus, Fable or even Gemini will succeed. Failures make devs lower their expectations and narrow the width of their prompts, so Theo retests old failed prompts on each new frontier model.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 499,
+          "text": "Wider prompts, meaning more steps from start to finish, require models with higher floors.",
+          "kind": "claim"
+        },
+        {
+          "t": 523,
+          "text": "When a new frontier model comes out, retry prompts that failed on older models to find new capabilities.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 567,
+      "end": 681,
+      "title": "End-to-end bug fixes from a screenshot",
+      "summary": "Theo screenshots a T3 Code user's bug report on his phone and tells the agent to fix it, test it, record a video and babysit the PR through review. He says paying an engineer's salary in tokens is worth it if Julius ships three times more.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 636,
+          "text": "Spending up to two extra salaries in tokens is worth it if it makes a rare engineer three times more productive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 681,
+      "end": 793,
+      "title": "Stop watching agents and fix the codebase",
+      "summary": "A poll on watching agents disappointed Theo. He cites Jaymon running overnight autonomous jobs to surface failure points, and says to adjust prompts a little but the codebase a lot, since agents failing means new devs would too.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "long-running-agents"
+      ],
+      "things": [
+        "Jaymon"
+      ],
+      "claims": [
+        {
+          "t": 703,
+          "text": "Developers should watch their agents less and push their trust further.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 771,
+          "text": "If agents struggle in your codebase, an experienced new hire would too, and the fix belongs in the codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 793,
+      "end": 956,
+      "title": "File names in prompts and wider prompting",
+      "summary": "A poll on mentioning file names in prompts; Theo calls frequent users Atlassian devs. He says new models matter because they are stupid less often, and shows a Maria PR on rewind history that the model wrote and documented with visuals.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code",
+        "Maria",
+        "Fable 5.2",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 818,
+          "text": "T3 Code has 12K PRs and 300,000 users.",
+          "kind": "claim"
+        },
+        {
+          "t": 887,
+          "text": "Tell the agent the problem and let it find files, verify in a simulator and attach a video to the PR.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 956,
+      "end": 1113,
+      "title": "Run length and likelihood of success",
+      "summary": "Theo's two metrics are how long the model runs without input and how likely the result works when a human returns. He has had 6-hour unattended runs merged 10 minutes after filing, and says he likes Fable because it is less dumb, not smarter.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1023,
+          "text": "Making tasks wider increases the chance Opus hits a failure, which Fable does less often.",
+          "kind": "claim"
+        },
+        {
+          "t": 1069,
+          "text": "Each generation bump exponentially extends how long a model runs before it is 50% likely to do something stupid.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1113,
+      "end": 1207,
+      "title": "Subscription costs and valuing your time",
+      "summary": "Maria spent 3 to 4 days refining skills from traces so one prompt now lands a PR. Theo says two $200 subs to Claude and Codex give about $8K and $12K of tokens, and that cheaper models cost more of his time before and after runs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Maria",
+        "Claude Code",
+        "Codex",
+        "David Khourshid",
+        "XState"
+      ],
+      "claims": [
+        {
+          "t": 1137,
+          "text": "$200 Claude and Codex subs yield roughly $8K of Claude tokens and $12K of OpenAI tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 1160,
+          "text": "A cheaper model can end up more expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1207,
+      "end": 1342,
+      "title": "Measuring his own prompt durations",
+      "summary": "Theo has Opus analyze his agent history since March. Median prompt went from 53 seconds to 2 minutes 20 seconds, P95 from under 7 to over 16 minutes, and the top 5% nearly doubled from 12 to 22 minutes when Fable and Sol arrived.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-5.5",
+        "GPT-5.6",
+        "Fable 5.2",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1274,
+          "text": "His top 1% longest agent runs are at least 10 times longer than before, some running 2 days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1342,
+      "end": 1507,
+      "title": "Why small failure-rate cuts compound",
+      "summary": "Theo works through 0.95 per 10-minute window compounding to about 30% success at 4 hours, versus about 50% at 97%. He says Ralph loops and long specs couldn't fix coherency, producing broken Cursor 2 and 3.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Cursor",
+        "Ralph loops"
+      ],
+      "claims": [
+        {
+          "t": 1416,
+          "text": "A 2 point drop in per-window failure rate raises 4-hour success by about 20 points.",
+          "kind": "claim"
+        },
+        {
+          "t": 1485,
+          "text": "Cursor is getting stable now because 4 to 8 hour runs are more likely to come out good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1507,
+      "end": 1640,
+      "title": "Why experienced leaders undervalue new models",
+      "summary": "Theo says Cramer and David Khourshid prompt like it's February because senior leaders won't hand off the planning and vetting around code. He closes asking viewers how wide their prompts are.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers",
+        "anthropic-models"
+      ],
+      "things": [
+        "David Cramer",
+        "David Khourshid"
+      ],
+      "claims": [
+        {
+          "t": 1552,
+          "text": "Talented leaders test models only on code-writing, which models have handled for 6 months, so they miss the gains.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Trex review orchestrator runs sub-agents in sandboxes to test PR changes and returns images and videos as proof."
+    }
+  ]
+}

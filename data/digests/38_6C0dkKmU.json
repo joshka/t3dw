@@ -1,0 +1,59 @@
+{
+  "id": "38_6C0dkKmU",
+  "tldr": "Haiku 5.5 is Anthropic's first small model Theo thinks is sometimes worth using.",
+  "watch": "<b>Skim 5:22–19:40</b> for pricing and the cost charts",
+  "summary": "Anthropic released Haiku 5.5 at about 75% less than Haiku 4.5 and halved Sonnet 5.5's cache read price. Haiku went from zero to almost 40% on Terminal Bench, where GPT-6 Luna got 16.4%, but on Slopolytics Luna and GPT-6.1 Sol are still slightly better per dollar. Run alone on an audit of T3 Code's PRs, Haiku used up his GitHub rate limit and stopped. Opus 5.5 orchestrating Haiku sub-agents planned the same job sensibly. Theo won't use Haiku to write code and is sticking with Opus for coding and Sol for review, letting Opus call Haiku for data gathering and categorizing.",
+  "points": [
+    {
+      "t": 322,
+      "lead": "Sonnet cache reads halved.",
+      "text": "20 cents to 10 cents per million, the same as GPT-6.1 Sol",
+      "detail": "Before this, Sonnet 5.5's cache read price matched Opus, and cache reads are about 30 to 50% of an agentic bill."
+    },
+    {
+      "t": 368,
+      "lead": "Haiku 5.5 is very cheap.",
+      "text": "1 cent cache reads, 10 cents input, 50 cents output per million tokens",
+      "detail": "Haiku 4.5 output cost $5 per million and Sonnet 5.5 costs $10."
+    },
+    {
+      "t": 413,
+      "lead": "Price rises 5x past 100k context.",
+      "text": "Output goes from 50 cents to $2.50 per million above 100k tokens",
+      "detail": "Lydia at Anthropic suggests setting Haiku's auto-compact window to 100k. His fish slop build cost about $1, with 47 of 51 requests over the tier ([30:10](https://youtu.be/38_6C0dkKmU?t=1810))."
+    },
+    {
+      "t": 525,
+      "lead": "Big benchmark jump.",
+      "text": "More than double Haiku 4.5 on most benchmarks, almost 40% on Terminal Bench",
+      "detail": "It also beats Luna on computer use. It runs at 100 to 200 TPS, about 180 in his Claude Code. ThePrimeagen got worse results than Luna with reasoning off ([10:15](https://youtu.be/38_6C0dkKmU?t=615))."
+    },
+    {
+      "t": 951,
+      "lead": "Sol and Luna still edge it.",
+      "text": "At API prices the best-value line is Luna, GPT-6.1 Sol, then Opus 5.5",
+      "detail": "Haiku makes sense for Anthropic spend commitments, Claude Code-only subscribers, or Opus calling same-family sub-agents ([17:47](https://youtu.be/38_6C0dkKmU?t=1067)). Sonnet 5.5 on Max costs $7.60 per task and he says it \"makes no sense at all.\""
+    },
+    {
+      "t": 1202,
+      "lead": "Claude subscribers get API credit.",
+      "text": "$200 a month on the 20x plan, $100 on 5x, for apps using Haiku or Sonnet",
+      "detail": "He says Anthropic planned something worse and changed it after talking with people like him."
+    },
+    {
+      "t": 1380,
+      "lead": "Haiku sub-agents won the egg drop.",
+      "text": "Opus alone took 3.5 minutes and $0.47; with 10 Haiku sub-agents, under a minute and $0.14",
+      "detail": "Opus alone made 25 attempts, the Haiku setup made 86. He'll stop forcing Opus or Sol sub-agents in his Claude MD."
+    },
+    {
+      "t": 2033,
+      "lead": "Haiku burned his GitHub rate limit.",
+      "text": "Parallel PR fetches used most of 5,000 requests an hour, then it stopped without retrying",
+      "detail": "Rerun on Opus with Haiku sub-agents, Opus planned about 100 agents at 15 PRs each. He argues writing code is the cheap part and the cost is in gathering context and verification ([31:38](https://youtu.be/38_6C0dkKmU?t=1898))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

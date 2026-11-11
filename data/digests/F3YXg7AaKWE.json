@@ -1,0 +1,59 @@
+{
+  "id": "F3YXg7AaKWE",
+  "tldr": "Jev is a fast, cheap classification model that Theo loves as a smart if statement in code.",
+  "watch": "<b>Skim 9:45–19:37</b> for cost, benchmarks and demos",
+  "summary": "Typesafe AI, founded by former OpenAI researcher Dio, released Jev, a \"system one\" model that classifies data and always returns JSON in the format you give it. Input costs about 4 cents per million tokens, output is free, and answers come back in 70 to 500 ms. It can't reason, so Theo beat it at checkers while barely paying attention. He says using it as an LLM judge or for context compaction makes no sense. If a person could answer the question within 10 seconds of seeing the information, Jev probably fits. Theo thinks it's excellent when used like a library or an if statement inside code, and wrong as a replacement for Fable.",
+  "points": [
+    {
+      "t": 291,
+      "lead": "Instant, but not smart.",
+      "text": "His checkers game gets moves back almost instantly, and he crushed it barely paying attention",
+      "detail": "Jev has no vision, so it gets the board state as data. In a Doom demo it runs 10 decisions a second for under $7 an hour, but turns left and right wildly because each frame is a fresh decision ([18:04](https://youtu.be/F3YXg7AaKWE?t=1084))."
+    },
+    {
+      "t": 630,
+      "lead": "Very cheap and very fast.",
+      "text": "About 4 cents per million input tokens versus $10 for Fable, output tokens free",
+      "detail": "It classifies in 70 to 500 ms where LLMs take 3 to over 300 seconds. The output shape is deterministic and the content isn't, and every answer comes with a confidence score."
+    },
+    {
+      "t": 767,
+      "lead": "Don't use it as a judge.",
+      "text": "It can't reason or explore a codebase, and its context window is only 32k tokens",
+      "detail": "He calls it \"roughly as intelligent as a switch statement.\" He criticizes Braintrust for suggesting Jev as an LLM judge scorer ([22:16](https://youtu.be/F3YXg7AaKWE?t=1336))."
+    },
+    {
+      "t": 833,
+      "lead": "Only Sol and Opus classified better.",
+      "text": "27 questions in 0.114 seconds at near-zero cost, Terra took 9 seconds and cost 170x more",
+      "detail": "The homepage claims 193.6x faster and 444.6x cheaper, which Typesafe says is the high end of real gains. The reference answers are the average of GPT-6 Astra and Fable 5.1, so those models aren't in the list."
+    },
+    {
+      "t": 1017,
+      "lead": "Zero format errors.",
+      "text": "Jev scores 0% on structured output and tool call errors",
+      "detail": "Haiku has a 45.5% structured output error rate, and Astra has more errors than Terra and Luna combined."
+    },
+    {
+      "t": 1223,
+      "lead": "Email triage at 200 ms each.",
+      "text": "Ryan classified 100 emails with 8 workers, 240 ms P95, 38 per second",
+      "detail": "Theo wants image support so he can flag emails and other PII in video frames. Other demos booked flights in about 7 seconds and won wiki races from page HTML."
+    },
+    {
+      "t": 1401,
+      "lead": "Jev compaction is a bad idea.",
+      "text": "Compaction writes a summary, and Jev lacks the context and reasoning traces to do it",
+      "detail": "Models are trained on their own compaction, and deleting earlier history invalidates the cache for everything after it. He says people who benched it found it performs poorly."
+    },
+    {
+      "t": 1604,
+      "lead": "It sorted his T3 Code history.",
+      "text": "32,311 messages across 1,118 threads, nearly half bug fixing and 20% PR work",
+      "detail": "Raising the confidence threshold from 80% to 90% dropped scope-expansion threads from 22% to 6.8%. It was poor at picking which threads to use for videos, flagging about half of them."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

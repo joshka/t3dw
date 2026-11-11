@@ -1,0 +1,59 @@
+{
+  "id": "NE006pkiAnk",
+  "tldr": "Theo found Gemini 4 Argon wrong more often than right in code audits and will auto-close its PRs.",
+  "watch": "<b>Skim 22:52–33:50</b> for the audit numbers and the failed SQLite PR",
+  "summary": "Google released Gemini 4 Argon, its first Pro-class model in 8 months, at $2 in and $10 out per million tokens, rising to $4 and $20 on December 1. It got the first perfect score on Theo's Skatebench and makes decent homepages with the Anthropic design skill. It uses a lot of tokens and hit cache only 70 to 80% of the time, and on his codebase audits most of its claims were false. Asked to fix T3 Code's SQLite connections, it spent 30 minutes on a 1,200 line PR that failed CI, where the real fix was 21 lines. Theo will only use it for YouTube data, plans to auto-close Gemini PRs to T3 Code, and is sticking with Opus 5.5.",
+  "points": [
+    {
+      "t": 225,
+      "lead": "Costs more than Opus for less.",
+      "text": "On Slopolytics it scores above Astra and Sol but below Opus 5.5 high, and costs more",
+      "detail": "Google's launch chart lists a Muse Wonderful price of $4/$20, which Theo says is wrong and makes him trust it less."
+    },
+    {
+      "t": 270,
+      "lead": "The cheap price is misleading.",
+      "text": "Token hungry, with 70 to 80% cache hits versus 99%+ on other models",
+      "detail": "The $2/$10 price is introductory and doubles to $4/$20 on December 1 ([10:14](https://youtu.be/NE006pkiAnk?t=614)). He allows the cache numbers could be an Antigravity or T3 Code bug."
+    },
+    {
+      "t": 482,
+      "lead": "First perfect Skatebench score.",
+      "text": "100% on naming skateboard tricks versus 79% for Opus 5.5 Max, with efficient token use",
+      "detail": "The API errored so often during early testing that he had to rework the bench to get around it."
+    },
+    {
+      "t": 659,
+      "lead": "Front end is decent.",
+      "text": "Good homepages with the Anthropic design skill, generic top navs without it or with the taste skill",
+      "detail": "He still rates Fable 5.1 the best at front end."
+    },
+    {
+      "t": 1039,
+      "lead": "Fish Slop showed no big model smell.",
+      "text": "Food sank and never expired so fish starved, and a power-up expires before monsters spawn",
+      "detail": "A second pass fixed the feeding but not the submarine model or the useless damage power-up."
+    },
+    {
+      "t": 1439,
+      "lead": "Most audit claims were false.",
+      "text": "TS Rust audit scored 4.38 with 24 of 36 claims false, Sol scored 8.84 with none wrong",
+      "detail": "- T3 Code bug audit: 14 of 40 false; Sol took 10 minutes for $1 with nothing wrong\n- Lakebed: 2.25 out of 10, 56 of 78 findings wrong\n- Architecture audit: 47 false claims versus Muse Wonderful's 4 ([28:36](https://youtu.be/NE006pkiAnk?t=1716))"
+    },
+    {
+      "t": 1782,
+      "lead": "A 1,200 line PR for a 21 line fix.",
+      "text": "The SQLite PR ignored repo PR rules, failed CI and missed two existing PRs",
+      "detail": "Opus 5.5 reviewed the thread and closed it, noting Gemini \"does not test its own theory.\""
+    },
+    {
+      "t": 2189,
+      "lead": "Gemini PRs will be auto-closed.",
+      "text": "He plans to auto-close T3 Code PRs from Argon or standard Muse Wonderful",
+      "detail": "He has merged nothing Argon shipped. The Antigravity ACP also dropped a run after an hour and 2 minutes ([34:57](https://youtu.be/NE006pkiAnk?t=2097)), and a Gemini ban could risk his whole Google account. He will keep Gemini for YouTube data, since it gets generous YouTube API access, one of the best ways to fetch transcripts ([14:43](https://youtu.be/NE006pkiAnk?t=883))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

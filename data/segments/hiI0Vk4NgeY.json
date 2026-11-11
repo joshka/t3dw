@@ -1,0 +1,466 @@
+{
+  "video": {
+    "id": "hiI0Vk4NgeY",
+    "title": "Anthropic Rebuilt Git (yes really)",
+    "url": "https://youtu.be/hiI0Vk4NgeY",
+    "date": "2026-10-16",
+    "duration": 2884,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The limitations of git"
+      },
+      {
+        "start": 144,
+        "title": "Mobile app development"
+      },
+      {
+        "start": 228,
+        "title": "Anthropic's source control"
+      },
+      {
+        "start": 456,
+        "title": "Monorepos and scale"
+      },
+      {
+        "start": 639,
+        "title": "The design of Scion"
+      },
+      {
+        "start": 1072,
+        "title": "Data structures and APIs"
+      },
+      {
+        "start": 1332,
+        "title": "Scaling with cache layers"
+      },
+      {
+        "start": 1676,
+        "title": "Engineering with AI"
+      },
+      {
+        "start": 2008,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 2231,
+        "title": "Security and operations"
+      },
+      {
+        "start": 2396,
+        "title": "Rethinking development"
+      },
+      {
+        "start": 2655,
+        "title": "Broader ecosystem impact"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 134,
+      "title": "Git and GitHub limits for agent-scale work",
+      "summary": "Theo says Git was designed for expensive code and human review, and GitHub has external estimates of up to 7% downtime. Anthropic went from 2,500 merged changes per day in May to over 30,000 in September and built its own source control.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra",
+        "code-review"
+      ],
+      "things": [
+        "Git",
+        "GitHub",
+        "JJ",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "External estimates put GitHub downtime as high as 7% across its services.",
+          "kind": "claim"
+        },
+        {
+          "t": 66,
+          "text": "Git itself is not the right solution for working in parallel across many people and agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 134,
+      "end": 222,
+      "title": "Sponsor read for Infinite Red",
+      "summary": "Theo says AI handles web dev but struggles with shipping mobile apps, and he turned to James at Infinite Red, a React Native, Expo, Swift and Kotlin consultancy whose clients include Domino's and Microsoft.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Infinite Red",
+        "React Native",
+        "Expo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 222,
+      "end": 471,
+      "title": "Merge velocity and Theo's 50 PR night",
+      "summary": "Anthropic migrated to an in-house version control system in 5 months as merges grew tenfold. Theo describes merging three pages of T3 Code PRs, 50+, in about 4 hours between nightly releases, and argues de-risking the merge button makes teams ship faster.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Anthropic",
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 289,
+          "text": "Anthropic averaged about 2,500 merged changes a day in May 2026 and over 30,000 a day by September.",
+          "kind": "claim"
+        },
+        {
+          "t": 425,
+          "text": "Teams not shipping this fast either cannot for safety reasons or have not set up tooling that makes merging less risky.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 471,
+      "end": 606,
+      "title": "Prior art: Meta, Graphite, monorepos",
+      "summary": "Meta built its own system around Mercurial because giant checkouts didn't work with Git, and Graphite brought Meta-style stacked diffs to GitHub before joining Cursor. Both Anthropic and OpenAI use monorepos, with OpenAI's code in openai/openai on GitHub.",
+      "kind": "tangent",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Meta",
+        "Mercurial",
+        "Graphite",
+        "Cursor",
+        "OpenAI",
+        "Codex",
+        "Ping Labs"
+      ],
+      "claims": [
+        {
+          "t": 584,
+          "text": "The ChatGPT and Codex app sidebars are bad because most OpenAI employees work in one monorepo project.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 606,
+      "end": 831,
+      "title": "Why Git fails Anthropic's monorepo",
+      "summary": "Anthropic built Scion plus the Antique review tool and code search in 5 months. Main branch history is almost 100 GB, the working copy over 25 GB, and 25 million CI checkouts a day would mean 600 PB of Git traffic, so several hundred Git mirrors were not enough and agents are always online anyway.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Scion",
+        "Antique",
+        "Git",
+        "Piper",
+        "Sapling",
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 696,
+          "text": "Fetching natively, Anthropic's 25 million daily CI checkouts would be 600 petabytes of Git traffic per day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 831,
+      "end": 1058,
+      "title": "Scion design principles",
+      "summary": "Scion assumes clients are always online, puts history, blame, commits and merges on the server, exposes all queries via API, scales horizontally with no materialized repo copy, makes commits lock-free, discourages refs, and treats working copies as optional and sparse.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Scion"
+      ],
+      "claims": [
+        {
+          "t": 966,
+          "text": "Lock-free commits matter because 500 agents committing shouldn't block another 500.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1058,
+      "end": 1326,
+      "title": "Change sets and derived data",
+      "summary": "Change sets list changed files with pointers to full file contents in blob storage, with metadata in Spanner and separate author and committer fields. Blame, path history and commit skip lists are recursively derived data, so the server can add indices without changing clients.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Scion",
+        "Spanner"
+      ],
+      "claims": [
+        {
+          "t": 1303,
+          "text": "A hard API boundary stops clients from inventing slow, CPU-heavy workarounds against internals.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1326,
+      "end": 1711,
+      "title": "Content addressing and tiered caching",
+      "summary": "Diffs are computed on demand from immutable content-addressed blobs, so servers cache without coordination. Clients request wanted trees and blobs through a node daemon, regional caches and authoritative servers, each tier above 99% cache hit rate, with a footprint 200x smaller than the old Git mirrors.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Scion",
+        "Spanner"
+      ],
+      "claims": [
+        {
+          "t": 1373,
+          "text": "Immutable data is more scalable than mutable data nearly all the time.",
+          "kind": "claim"
+        },
+        {
+          "t": 1687,
+          "text": "Scion's infra uses 200x less CPU and memory than Anthropic's previous Git mirroring.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1711,
+      "end": 1845,
+      "title": "Bespoke software and Lust",
+      "summary": "Theo's Lust project compiles a Rust subset to speed up TS Rust builds and already compiles over 40% of TS Rust files using Opus 5.5. Scion makes CI checkouts two orders of magnitude faster and gave CI a 25% CPU capacity win.",
+      "kind": "tangent",
+      "topics": [
+        "long-running-agents",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Lust",
+        "TS Rust",
+        "Opus 5.5",
+        "Scion"
+      ],
+      "claims": [
+        {
+          "t": 1777,
+          "text": "More companies will reinvent the painful pieces of their stack that slow them down.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1800,
+          "text": "Rust build times are slow due to LLVM, not the borrow checker.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1845,
+      "end": 2047,
+      "title": "Small teams and cheaper switching",
+      "summary": "Mythos preview rewrote Anthropic's handwritten ingestion pipeline with 20x less memory and 4x speed, and a team of seven built Scion and Antique. Theo moved his analytics to his own ClickHouse on R2 for over 10x cheaper, and T3 Code CI spent almost 1,000 hours waiting on Git checkouts, roughly $350 to $600.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Mythos 5.2",
+        "Scion",
+        "Antique",
+        "ClickHouse",
+        "R2",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1934,
+          "text": "Switching costs have dropped so much that writing your own alternative is now often cheaper than staying with a vendor.",
+          "kind": "claim"
+        },
+        {
+          "t": 2000,
+          "text": "T3 Code CI spent almost 1,000 hours waiting for Git checkouts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2047,
+      "end": 2185,
+      "title": "Engineers telling Claude no",
+      "summary": "Anthropic engineers rate Claude better at coding but supply system-level judgment, often rejecting constraint violations and over-engineering prompted by adversarial review. They now review intent rather than every line, and Scion has hermetic simulations and fuzzing.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude Code",
+        "Scion"
+      ],
+      "claims": [
+        {
+          "t": 2116,
+          "text": "Cross-model-family review makes over-engineering and scope creep worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2185,
+      "end": 2276,
+      "title": "Gemini jab and Scion benchmarks",
+      "summary": "Theo contrasts Claude finding missing-index optimizations with Gemini 4 Argon hallucinating SQLite columns. Scion pulls are 25x faster, checkouts 14x, status 207x, commits 30%, and new worktrees 84x versus Git in developer environments.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Gemini 4 Argon",
+        "Scion",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 2208,
+          "text": "Anyone saying Gemini is in a good state for engineering can't be trusted.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2276,
+      "end": 2458,
+      "title": "Directory permissions, review rules, super fans",
+      "summary": "Scion supports per-directory permissions, which Theo ties to his commit-your-env-vars take, and programmatic approval rules he mocks as a sign of compute shortage. Claude tag super fans watch telemetry per component, and Theo notes Claude uptime now beats OpenAI's.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "code-review"
+      ],
+      "things": [
+        "Scion",
+        "Claude tag",
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2343,
+          "text": "Building programmatic diff categorization instead of using Claude suggests Anthropic may be compute constrained.",
+          "kind": "claim"
+        },
+        {
+          "t": 2369,
+          "text": "Theo has had more Codex and OpenAI outages than Claude outages recently.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2458,
+      "end": 2659,
+      "title": "Rethinking priors and post-merge testing",
+      "summary": "Theo urges skeptical engineers to reinvent trusted tools, citing his TypeScript rewrite. Anthropic dropped the global merge queue lock for post-merge and pre-deploy testing, matching Theo's view that fast recovery beats adding friction, and he pitches Claude squashing approved changes into main.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2570,
+          "text": "Every team will ship broken code, so reducing damage and fixing quickly matters more than adding gates.",
+          "kind": "claim"
+        },
+        {
+          "t": 2638,
+          "text": "Claude is now better at resolving merge conflicts than Theo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2659,
+      "end": 2862,
+      "title": "Why Scion won't be released",
+      "summary": "Anthropic says Scion only fits enormous monorepos and needs its own review, search and CI. Theo notes his TS Rust rewrite cost $20,000 to $25,000 of Opus 5.5 tokens and predicts a company-specific Git alternative could cost a few thousand dollars in a year.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "Scion",
+        "Git",
+        "GitHub",
+        "GitLab",
+        "TS Rust",
+        "Opus 5.5",
+        "Fable 5.2",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 2707,
+          "text": "By next year a company could build its own Scion-like Git alternative for a few thousand dollars in tokens.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2773,
+          "text": "Anthropic expects this class of scaling problem to become common in 6 to 12 months.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2862,
+      "end": 2885,
+      "title": "Outro",
+      "summary": "Theo resists building his own Git clone and asks whether viewers want deep dives or more vibe coding.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 134,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo hit walls shipping mobile apps with AI and says James at Infinite Red made shipping, pipelines and agent verification much easier."
+    }
+  ]
+}

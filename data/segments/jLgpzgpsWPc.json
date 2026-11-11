@@ -1,0 +1,452 @@
+{
+  "video": {
+    "id": "jLgpzgpsWPc",
+    "title": "Elon promised this one would be good...",
+    "url": "https://youtu.be/jLgpzgpsWPc",
+    "date": "2026-09-22",
+    "duration": 1673,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Grok 4.7"
+      },
+      {
+        "start": 54,
+        "title": "Sponsor: Blacksmith"
+      },
+      {
+        "start": 184,
+        "title": "Analyzing Model Claims"
+      },
+      {
+        "start": 464,
+        "title": "Official Benchmarks review"
+      },
+      {
+        "start": 720,
+        "title": "Community and Data analysis"
+      },
+      {
+        "start": 936,
+        "title": "User feedback and pricing"
+      },
+      {
+        "start": 1080,
+        "title": "Design flaws and weird behaviors"
+      },
+      {
+        "start": 1233,
+        "title": "Real-world testing"
+      },
+      {
+        "start": 1349,
+        "title": "Fishslop performance test"
+      },
+      {
+        "start": 1542,
+        "title": "Conclusion on Grok 4.7"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Grok 4.7 hype versus benchmark results",
+      "summary": "Elon hyped Grok 4.7 for over a month as better than any model at real-world coding thanks to SpaceX's training data, yet it scores lower than Grok 4.6 on several benchmarks. Theo frames the video around benchmarks no longer reflecting reality.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Grok 4.5",
+        "Elon Musk",
+        "SpaceX"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Benchmarks no longer represent how good models are in real use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 180,
+      "title": "Blacksmith CI runners sponsor read",
+      "summary": "Blacksmith replaces GitHub Actions runners with a one-line change, claiming 50% faster builds and 60% lower cost. Theo says his team runs hundreds of PRs a day with 8 to 30 checks each, and he merged three PRs from Codesmith's CI suggestions.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "Codesmith"
+      ],
+      "claims": [
+        {
+          "t": 67,
+          "text": "Using GitHub CI would cost his team tens of thousands to over a hundred thousand dollars a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 180,
+      "end": 299,
+      "title": "Official claims versus Elon's earlier promises",
+      "summary": "xAI says Grok 4.7 is served at the same price and speed as 4.6, while Elon had promised a new 2.1 trillion parameter base with better token efficiency. Artificial Analysis measured about 38k tokens per task for Grok 4.6 XHigh and 81k for Grok 4.7, with Grok 4.7 at $3.74 per task versus $3.26 for Astra.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Grok 4.7",
+        "Grok 4.6",
+        "Artificial Analysis",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Michael Truell",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 226,
+          "text": "Elon's claim that Grok 4.7 would be more token efficient was false.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 299,
+      "end": 459,
+      "title": "Rebutting Michael Truell's token usage defense",
+      "summary": "Michael Truell said 4.7 used 5% more tokens per median request and 20 to 30% more at P99 in production. Theo argues per-request numbers hide the rise in requests per prompt from tool calls, which agentic benchmarks capture.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Michael Truell",
+        "Cursor",
+        "SpaceX",
+        "Grok 4.7",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 390,
+          "text": "Tokens per request is misleading because one prompt can trigger many requests through tool calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 459,
+      "end": 525,
+      "title": "Theo's own cost data for Grok 4.7",
+      "summary": "In his own bench, Grok 4.7's first run would have cost $20 at API prices, while no other model broke $10 except one Astra run at $11.44. Every Opus 5 run was under a fourth of Grok's price.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Grok 4.7",
+        "GPT-6 Astra",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 504,
+          "text": "A new Opus release would likely be similarly priced and bench much better than Grok 4.7.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 525,
+      "end": 704,
+      "title": "Cherry-picked benchmarks in the announcement",
+      "summary": "Cursor Bench omits Astra because OpenAI banned SpaceX from its models, and Grok's efficiency only shows at its lowest reasoning level. Terminal Bench shows Fable 5.1 20 points higher, and Theo calls the selection of legal, electrical and clinical benches cherry-picked; he notes Grokbot harness training is likely a real benefit.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "Cursor Bench",
+        "Grok 4.7",
+        "GPT-6 Astra",
+        "Fable 5.1",
+        "Grokbot",
+        "Terminal Bench",
+        "HealthBench",
+        "GDPval",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 639,
+          "text": "In real-world engineering Fable 5.1 beats both Sol and Astra in many cases.",
+          "kind": "claim"
+        },
+        {
+          "t": 661,
+          "text": "xAI cherry-picked an unusual set of benchmarks for this release.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 704,
+      "end": 797,
+      "title": "Cognition Frontier Code bench regression",
+      "summary": "Theo calls Cognition's Frontier Code bench noisy, with scores spiking across reasoning levels. Grok 4.7 scored below Grok 4.6 overall, which Cognition attributes to overcoping that makes its PRs less likely to merge.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Cognition",
+        "Frontier Code",
+        "Grok 4.7",
+        "Grok 4.6",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": []
+    },
+    {
+      "start": 797,
+      "end": 935,
+      "title": "Artificial Analysis index results",
+      "summary": "Grok 4.7 barely beat GLM 5.3 Max and scored below Muse Spark 1.3 on the aggregate index. On the coding agent index Grok Build got 56 versus 62 for Codex and Claude Code, and Theo argues a six point gap means a model does something stupid far more often.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Grok 4.7",
+        "GLM 5.3",
+        "Muse Spark 1.3",
+        "GPT-6 Astra",
+        "Fable 5.1",
+        "Grok Build",
+        "Codex",
+        "Claude Code",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 866,
+          "text": "Small benchmark gaps translate into large differences in how long a model can work without mistakes.",
+          "kind": "claim"
+        },
+        {
+          "t": 890,
+          "text": "Grok 4.7 will require more upfront spec and handholding than Astra or Fable 5.1.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 935,
+      "end": 1073,
+      "title": "Pricing and usage limits per Ben Davis",
+      "summary": "Ben Davis, Theo's Nerdsip co-host and a Grok fan, found pricing doubles over 200k tokens and $40 of usage burned 8% of the weekly limit on the $300 plan. Artificial Analysis saw a big jump on AA Briefcase to third place but a lower presentation ELO than 4.6.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "other-models"
+      ],
+      "things": [
+        "Ben Davis",
+        "Nerdsip",
+        "Grok 4.7",
+        "Grok Code Fast",
+        "Grokbot",
+        "Artificial Analysis",
+        "Opus 5",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 912,
+          "text": "The higher cost is not a caching bug; Grok 4.7 uses about twice the tokens of prior Grok models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1005,
+          "text": "Other labs' $200 plans give 8 to 12 thousand dollars of usage a month, far more than Grok's $300 plan now does.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1073,
+      "end": 1143,
+      "title": "Grok 4.7 front-end designs are awful",
+      "summary": "Theo shows Grok 4.7's UI outputs and calls them among the worst front-end designs he has seen from any model, worse than he remembers GPT-5. Anthropic remains best at design, with Astra now decent and steerable.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.7",
+        "GPT-6 Astra",
+        "Anthropic",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 1073,
+          "text": "Anthropic is still the king of design.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1143,
+      "end": 1234,
+      "title": "Delayed release and RL looping behavior",
+      "summary": "Elon said the release slipped a week because RL penalized response length too much, so they retrained it to work longer and verify more, likely erasing the efficiency gains. Theo shows a Grok Build session where the model loops forever declaring itself the machine and Bellard.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Elon Musk",
+        "Grok 4.7",
+        "Grok Build"
+      ],
+      "claims": [
+        {
+          "t": 1165,
+          "text": "The extra RL for longer responses and verification is likely where the token efficiency disappeared.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1234,
+      "end": 1300,
+      "title": "Translation feature leaking system prompt",
+      "summary": "Clicking show translation on a Spanish K-pop tweet on X returned markdown that appeared to describe how translations are done. Theo says the model's weirdness leaks through standard API endpoints.",
+      "kind": "tangent",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "X",
+        "Grok 4.7"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1300,
+      "end": 1479,
+      "title": "Codebase improvement bench on T3 Code",
+      "summary": "Theo had models review T3 Code's codebase for improvements, judged by Fable 5.1 and Astra. Astra ranked first, Grok 4.7 second, and Fable 5.1 third with five suggestions instead of eight, but Grok's worst-case cost was twice Astra and Fable.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6 Astra",
+        "Grok 4.7",
+        "Fable 5.1",
+        "Gemini 3.7 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1300,
+          "text": "Grok 4.7 has a higher floor than models of its tier and digs deeper, finding things Fable and Astra missed.",
+          "kind": "claim"
+        },
+        {
+          "t": 1434,
+          "text": "Grok 4.7's capability jump does not match its cost jump.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1479,
+      "end": 1548,
+      "title": "Fish slop 3D demo results",
+      "summary": "Grok 4.7 took almost an hour and a half to build the fish slop game and the first run animated everything backwards. Mouse tracking, the submarine and the fish were bad, compared with Astra's decent result from the same prompt.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.7",
+        "GPT-6 Astra"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1548,
+      "end": 1683,
+      "title": "Verdict: last-gen performance at current price",
+      "summary": "Theo calls Grok 4.7 a flop and a stepping stone: more expensive, slower and less subsidized than Codex and Claude subscriptions. He recommends it mainly for people stuck on Cursor inference.",
+      "kind": "outro",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Grok 4.7",
+        "Grok 4.5",
+        "Cursor",
+        "SpaceX",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1594,
+          "text": "More RL may make Grok 4.7 more efficient and a better value.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1617,
+          "text": "Grok 4.7 is hard to recommend unless Cursor is your primary inference source.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team runs hundreds of PRs daily with 8 to 30 CI checks each; a Codesmith demo produced three CI improvement PRs he merged."
+    }
+  ]
+}

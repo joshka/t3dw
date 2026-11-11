@@ -1,0 +1,59 @@
+{
+  "id": "ejjBbaq9RmY",
+  "tldr": "Theo backs Addy Osmani's Opus 5.5 prompting guide and adds his own rule to never use max reasoning.",
+  "watch": "<b>Skim 4:06–15:05</b> for the remote run demo and the max reasoning numbers",
+  "summary": "Addy Osmani, now at Anthropic, wrote a guide to Opus 5.5, and Theo mostly agrees with it. The main advice is to give the whole task with a clear done state, skip \"think hard\" lines, and read what the model needs from you when a run ends. A thread of Theo's on max reasoning ran six and a half hours without getting anywhere, then finished in 10 minutes on high. On Skate Bench, max cost 13x more than XHigh and raised accuracy from 78% to 79%. He also covers steering runs mid-task, design prompts that list what to avoid, a Claude.md rule about when to stop, and reviewing Opus code with OpenAI models. He leaves his own setting on High or XHigh and says not to touch max.",
+  "points": [
+    {
+      "t": 334,
+      "lead": "Prompt the agent to move the work.",
+      "text": "He had Opus set up the run on his machine left book through his fleet repo",
+      "detail": "He pre-approved copying env vars so it wouldn't stop to ask, and told it not to pop computer use windows on his laptop. Even so, the remote thread stopped after phase zero of seven and he had to reprompt ([9:20](https://youtu.be/ejjBbaq9RmY?t=560))."
+    },
+    {
+      "t": 469,
+      "lead": "Give it an out to ask.",
+      "text": "Models are RL'd never to give up, so they answer their own questions",
+      "detail": "Ending the prompt with permission to ask questions makes the model more willing to stop when confused."
+    },
+    {
+      "t": 629,
+      "lead": "Name the finish line.",
+      "text": "Say what you want, what done means, and when to stop and ask",
+      "detail": "Addy's example migrates the payments endpoint. Done means every endpoint uses the new client, the old one is deleted and tests pass, and it stops only for a test failure it can't explain."
+    },
+    {
+      "t": 696,
+      "lead": "Never use max reasoning.",
+      "text": "Other levels set a ceiling, max removes the model's ability to think less",
+      "detail": "His own max thread ran six and a half hours, then finished in 10 minutes on high ([4:06](https://youtu.be/ejjBbaq9RmY?t=246)). On Skate Bench, XHigh averaged 338 tokens and 6 seconds (slowest 31s). Max averaged 5,000 tokens and 50 seconds (slowest 600s), cost 13x more, and went from 78% to 79%. He uses High or XHigh."
+    },
+    {
+      "t": 973,
+      "lead": "Tell Opus what design to avoid.",
+      "text": "Without direction Opus 5.5 falls back to default styles, Fable 5.1 designs better by default",
+      "detail": "List specific patterns to skip, like cream backgrounds or pill-shaped buttons, then iterate. He pastes annotated screenshots from Shutter."
+    },
+    {
+      "t": 1090,
+      "lead": "Add a keep-going rule to Claude.md.",
+      "text": "Stop only when blocked or before destructive actions, he pasted it into his own",
+      "detail": "He also tells Opus it may use sub agents, since it's reluctant to spawn them otherwise ([20:25](https://youtu.be/ejjBbaq9RmY?t=1225)). His most common prompt is asking about the risks of merging, which decides whether a big agent PR needs reading ([21:54](https://youtu.be/ejjBbaq9RmY?t=1314))."
+    },
+    {
+      "t": 1358,
+      "lead": "OpenAI models review better.",
+      "text": "On his T3 Code review bench, Astra and Grok 4.7 each had eight supported findings",
+      "detail": "GPT-6.1 Sol found nine of lower quality and Fable five over two runs. Opus 5.5 was almost twice as successful as Opus 5 with no unresolved or contradicted findings."
+    },
+    {
+      "t": 1543,
+      "lead": "Asking for reasoning can get flagged.",
+      "text": "Anthropic hides reasoning traces to prevent distillation, flagged messages move to older models",
+      "detail": "Opus 5.5 is the first Opus with Fable-level bio and cyber safeguards."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

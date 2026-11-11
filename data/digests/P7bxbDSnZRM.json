@@ -1,0 +1,59 @@
+{
+  "id": "P7bxbDSnZRM",
+  "tldr": "Theo defaults to Fable 5.1 for code and GPT-6 Astra for everything else.",
+  "watch": "<b>Skim 33:10–50:02</b> for the code mergeability comparison and the botched revert",
+  "summary": "Theo compared Fable 5.1 and GPT-6 Astra after running nearly a billion tokens a day through both. Astra wins clearly at science, 3D rendering and computer use, and it is much cheaper per task and on subscription limits. Fable 5.1 writes more mergeable code, follows UI instructions better and uses skills reliably. Astra's quality swings between brilliant and terrible, and it caused both regressions out of about 150 yolo-merged PRs. If he could keep only one he would pick Astra, but he defaults to Fable for code and Astra for everything else.",
+  "points": [
+    {
+      "t": 235,
+      "lead": "Astra wins science.",
+      "text": "Astra on low scored 54.3% on Terminal Bench Science for $11, beating max Fable 5.1",
+      "detail": "Fable 5 on high scored 25% for $34, and Fable 5.1 on xhigh scored 50% for less. He says anyone doing science should get a Codex subscription."
+    },
+    {
+      "t": 341,
+      "lead": "Astra's 3D is a generation ahead.",
+      "text": "Fable still handles animation, cursor response and camera movement far better",
+      "detail": "Astra's fish slop submarine game looks next-gen but moves worse and needed a performance fix. He prototypes 3D demos with Astra and has Fable clean up the detail work ([8:25](https://youtu.be/P7bxbDSnZRM?t=505))."
+    },
+    {
+      "t": 596,
+      "lead": "Astra dominates computer use.",
+      "text": "Much faster than GPT-5.6 Sol, he bought another Mac Mini to run it 24/7",
+      "detail": "He credits part of the gain to Codex changes on macOS and says Fable is not comparable here."
+    },
+    {
+      "t": 1504,
+      "lead": "Astra rewrites fast but ignores UI.",
+      "text": "TS Rust went from about 30% to 82.6% test pass, but ping.gg's custom UI was thrown away",
+      "detail": "The TS Rust run used 40 sub-agents over about three days. His ping.gg prompt said \"Reuse as much UI code as possible\" and Astra kept none of it ([27:42](https://youtu.be/P7bxbDSnZRM?t=1662))."
+    },
+    {
+      "t": 1990,
+      "lead": "Fable 5.1 writes more mergeable code.",
+      "text": "Fable PRs average two follow-ups before merge, Astra's average six",
+      "detail": "On his vibe chart GPT-5.6 Sol is 2 to 3 out of 10, Astra is at or slightly above Fable 5, and Fable 5.1 is near 10. He hands Astra's stuck PRs to Fable 5.1 to land."
+    },
+    {
+      "t": 2540,
+      "lead": "Astra botched a simple revert.",
+      "text": "It deleted unrelated listeners, committed his Tailnet host and merged without the fix",
+      "detail": "Both regressions out of about 150 yolo-merged PRs came from Astra. The same prompt to Fable found the PR and restored the testimonial autoscroll in five minutes ([47:43](https://youtu.be/P7bxbDSnZRM?t=2863))."
+    },
+    {
+      "t": 3458,
+      "lead": "Astra is cheaper per task.",
+      "text": "Artificial Analysis puts Astra at $3.26 per task and Fable 5.1 at $7.60",
+      "detail": "Fable 5.1's cheaper cache reads barely matter since cache reads are about 3% of his spend and cache writes are over 60%. Astra did in 27K tokens what Fable 5.1 needed almost 80K for ([61:52](https://youtu.be/P7bxbDSnZRM?t=3712))."
+    },
+    {
+      "t": 3781,
+      "lead": "Codex limits go about 4x further.",
+      "text": "$200 gets about $12K usable on Astra versus $4K of Fable on Claude",
+      "detail": "Claude only lets half the usage go to Fable and has 5-hour limits that Codex Pro lacks. Raphael counted eight free Codex resets in 30 days ([68:29](https://youtu.be/P7bxbDSnZRM?t=4109))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

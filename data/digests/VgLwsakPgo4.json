@@ -1,0 +1,59 @@
+{
+  "id": "VgLwsakPgo4",
+  "tldr": "Theo argues Nvidia's grip is slipping to Huawei chips, Apple's M5 Ultra and OpenAI's Jalapeno.",
+  "watch": "<b>Skim 11:02–20:14</b> for Huawei, the Mac Studio and Jalapeno",
+  "summary": "Nvidia charges a large premium for GPUs that have both a fast chip and a lot of memory, and its $4,000 DGX Spark trades speed for RAM. Z.ai served the free Aux Alpha model, which turned out to be GLM 5.3 Flash, entirely on Huawei chips at per-token costs comparable to Nvidia. Apple's Mac Studio M5 Ultra gets up to 512GB of unified memory at 1.2TB/s, which Theo says kills the Spark. SemiAnalysis reports OpenAI's Jalapeno chip beats every Nvidia, AMD and Google chip it tested on tokens per megawatt. Theo thinks Nvidia is scared and has good reason to be.",
+  "points": [
+    {
+      "t": 292,
+      "lead": "Nvidia prices on memory.",
+      "text": "The RTX Pro 6000 costs $12k to $16k and is no faster than a 5090",
+      "detail": "The 5090 launched at $2,000 and now sells around $4,500 with 32GB of GDDR7. The RTX Pro 6000 has 96GB of error-correcting GDDR7, and he says Nvidia did this before RAM got expensive."
+    },
+    {
+      "t": 387,
+      "lead": "Two GPUs can't share memory.",
+      "text": "Consumer hardware has no link fast enough to split a model across two 5090s",
+      "detail": "A 33GB model that doesn't fit on one 5090 has to be split, and every trip between cards is like a chef running to a fridge a mile away."
+    },
+    {
+      "t": 503,
+      "lead": "The DGX Spark is slow.",
+      "text": "$4,000 for 128GB of LPDDR5 and about 6,000 CUDA cores versus 24,000+ on a 5090",
+      "detail": "It ships a cluttered Ubuntu on a 20-core ARM chip. Nvidia sells cheap RAM or a cheap fast chip but charges up to 10x for both. Its 200Gbps NIC lets you link several Sparks, though setup is painful."
+    },
+    {
+      "t": 662,
+      "lead": "Aux Alpha ran on Huawei chips.",
+      "text": "The free anonymous model was GLM 5.3 Flash, served by Z.ai with no Nvidia",
+      "detail": "He believes it offered around 100 trillion free tokens a day on OpenRouter and Open Code. Per-token cost was comparable to Nvidia GPUs."
+    },
+    {
+      "t": 777,
+      "lead": "Mac Studio M5 Ultra kills the Spark.",
+      "text": "Up to 512GB unified memory at 1.2TB/s, 10x faster time to first token than M1 Ultra",
+      "detail": "He puts its memory bandwidth at almost six times the Spark's and only 30 to 40% slower than the 5090. He calls it Apple's first real play in AI."
+    },
+    {
+      "t": 988,
+      "lead": "OpenAI's Jalapeno beats Nvidia on efficiency.",
+      "text": "216GB HBM4, 700W, 13.4 petaflops FP4, best tokens per megawatt SemiAnalysis tested",
+      "detail": "It hit over 700 TPS per user on DeepSeek R1 at concurrency one and is a general inference chip. Only smaller models have been tested, and OpenAI designs for power because data center power is its limit."
+    },
+    {
+      "t": 1214,
+      "lead": "Jensen says he's fine with it.",
+      "text": "On Jim Cramer he said many XPU projects get canceled and Nvidia's share is growing",
+      "detail": "Theo mocks it as sounding scared."
+    },
+    {
+      "t": 1324,
+      "lead": "Even big customers want out.",
+      "text": "He reads the Hugging Face buy as good faith, and Musk is building Terafab",
+      "detail": "Training still runs on CUDA, so more open training sells more Nvidia chips. Terafab is 25 times the size of Apple Park. Theo owns AMD stock and says AMD is far behind ([23:38](https://youtu.be/VgLwsakPgo4?t=1418))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

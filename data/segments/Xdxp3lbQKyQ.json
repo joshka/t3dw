@@ -1,0 +1,625 @@
+{
+  "video": {
+    "id": "Xdxp3lbQKyQ",
+    "title": "Ox Alpha is INSANE",
+    "url": "https://youtu.be/Xdxp3lbQKyQ",
+    "date": "2026-08-27",
+    "duration": 2594,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The mystery model reveal"
+      },
+      {
+        "start": 134,
+        "title": "Security audit sponsorship"
+      },
+      {
+        "start": 227,
+        "title": "Agentic coding workflows"
+      },
+      {
+        "start": 418,
+        "title": "Deep dive into model performance"
+      },
+      {
+        "start": 625,
+        "title": "Pricing and technical specs"
+      },
+      {
+        "start": 735,
+        "title": "Intelligence vs behavior"
+      },
+      {
+        "start": 920,
+        "title": "Real-world auditing results"
+      },
+      {
+        "start": 1241,
+        "title": "Cost efficiency breakdown"
+      },
+      {
+        "start": 1341,
+        "title": "Comparative analysis"
+      },
+      {
+        "start": 1517,
+        "title": "Official benchmarks"
+      },
+      {
+        "start": 1814,
+        "title": "UI design capabilities"
+      },
+      {
+        "start": 2082,
+        "title": "Gaming and 3D simulation"
+      },
+      {
+        "start": 2216,
+        "title": "Hardware infrastructure"
+      },
+      {
+        "start": 2274,
+        "title": "DNSimple sponsorship"
+      },
+      {
+        "start": 2392,
+        "title": "Final model rankings"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 118,
+      "title": "Anonymous Aux Alpha drop revealed as GLM 5.3 Flash",
+      "summary": "Aux Alpha launched anonymously through Open Code and OpenRouter with capacity for 100 trillion tokens per day, compared with roughly 150 trillion per day for all Gemini traffic and Theo's own heaviest days near 7 billion. Ben Davis benched it on public DeepSWE problems, where it scored 80% against 52% for Sol. Theo calls those numbers misleading and reveals the model is GLM 5.3 Flash.",
+      "kind": "intro",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Aux Alpha",
+        "GLM 5.3 Flash",
+        "Open Code",
+        "OpenRouter",
+        "Ben Davis",
+        "Gemini",
+        "GPT-6.1 Sol",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 95,
+          "text": "The DeepSWE numbers shared for Aux Alpha are misleading, but the model is still good.",
+          "kind": "claim"
+        },
+        {
+          "t": 118,
+          "text": "GLM 5.3 Flash behaves on par with Opus 4.8 at a tenth to a hundredth of the price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 118,
+      "end": 229,
+      "title": "CodeRabbit security review sponsor read",
+      "summary": "CodeRabbit's security product reviews every pull request and checks dependencies, and its deep audit scans a whole codebase. Theo ran it on T3 Code and his other projects, then shows medium and low findings with a Fix with AI button that opens a pull request.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 140,
+          "text": "Frontier models like Fable refuse a lot of security audit work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 229,
+      "end": 411,
+      "title": "Running Aux Alpha in Codex via T3 Code",
+      "summary": "The model has a 1 million token context window and takes images, audio and video, which non-Flash GLM 5.3 could not. Theo wires it into Codex through a proxy and OpenRouter and asks it to prioritize open PRs, then steers it mid-task to skip Codex-made PRs and output HTML. GitHub rate limits and his Codex hacks break the live demo.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Codex",
+        "Claude Code",
+        "T3 Code",
+        "OpenRouter",
+        "Wispr Flow",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 301,
+          "text": "The model is not RL'd on Codex's quirks but still works fine in it.",
+          "kind": "claim"
+        },
+        {
+          "t": 367,
+          "text": "Open-weight agentic models often stop after a mid-task steer instead of continuing the work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 411,
+      "end": 609,
+      "title": "Earlier run auditing hundreds of T3 Code PRs",
+      "summary": "In a run from 5 days earlier, the model spun up six sub-agents to audit every PR updated in that window; when sub-agent auth kept failing it switched to auditing directly. It finished hundreds of PRs in about 20 minutes with linked PRs, Theo merged all eight easy picks, and a follow-up pass over 352 remaining non-draft PRs listed more merges, closes and fixed issues.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "T3 Code",
+        "Codex",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 478,
+          "text": "The agent debugged its own failing delegation flow and unblocked itself.",
+          "kind": "claim"
+        },
+        {
+          "t": 500,
+          "text": "Many frontier models output bare PR numbers instead of links, and this model added links unprompted.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 609,
+      "end": 727,
+      "title": "Speeds, pricing and model size",
+      "summary": "Theo uses a legacy Z.ai coding plan around $80 a month. On OpenRouter, Baseten serves the open weights at up to 114 tokens per second while Z.ai has slowed to 33 TPS with 4.4 second time to first token. Discounted pricing is 7.5 cents per million input and 25 cents per million output, and the model is 320B total parameters with 18B active, a tenth of Kimi K3's 3 trillion.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Z.ai",
+        "OpenRouter",
+        "Baseten",
+        "Kimi K3",
+        "Qwen",
+        "Gemini Flash 2"
+      ],
+      "claims": [
+        {
+          "t": 677,
+          "text": "At 25 cents per million output tokens, GLM 5.3 Flash is priced like Gemini Flash 2.",
+          "kind": "claim"
+        },
+        {
+          "t": 701,
+          "text": "GLM 5.3 Flash is a tenth the size of Kimi K3 with comparable performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 727,
+      "end": 839,
+      "title": "Users misjudging reasoning levels and model choice",
+      "summary": "On T3 Chat, the worst users always pick the highest reasoning setting, burn through usage and complain, when a model like Luna would serve them. Others want a model picked per domain, which Theo says is too simplistic.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "Luna",
+        "GLM",
+        "Grok",
+        "Fable 5.2",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 773,
+          "text": "Users who always pick extra high reasoning burn their usage and then complain.",
+          "kind": "claim"
+        },
+        {
+          "t": 817,
+          "text": "Models don't divide neatly into being good at math versus front end.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 839,
+      "end": 1116,
+      "title": "Intelligence versus behavior framework",
+      "summary": "Theo splits capability into intelligence (knowledge) and behavior (staying on task, absorbing steers, unblocking itself). GPT-4.5 was huge and knowledgeable but not agentic, and Gemini 3.1 Pro scores 95-97% on Skatebench, where no other model beats 88%, yet loses track when coding. Fable leans intelligence, Sol is RL'd hard to behave, and GLM 5.3 Flash is the first not-so-smart model that behaves very well thanks to Z.ai's environment-based post-training.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GPT-4.5",
+        "Gemini 3.1 Pro",
+        "Skatebench",
+        "Fable 5.2",
+        "GPT-6.1 Sol",
+        "GLM 5.3 Flash",
+        "Z.ai"
+      ],
+      "claims": [
+        {
+          "t": 885,
+          "text": "GPT-4.5 was rumored to be around 10 trillion parameters.",
+          "kind": "claim"
+        },
+        {
+          "t": 956,
+          "text": "Gemini 3.1 Pro is the only model scoring in the 90s on Theo's extended Skatebench.",
+          "kind": "claim"
+        },
+        {
+          "t": 1070,
+          "text": "GLM 5.3 Flash behaves well because Z.ai RL'd it heavily in provisioned real-work environments.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1116,
+      "end": 1252,
+      "title": "Reviewing the HTML PR report output",
+      "summary": "The generated HTML page included a snapshot time and covered all repo PRs filtered to Fable-made ones, exactly as Theo literally asked. It flagged three high-confidence merges and a high-value PR fixing clients freezing on busy threads, which Theo plans to merge.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Fable 5",
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1160,
+          "text": "Even well-behaved OpenAI models often widen scope after a steer and review PRs they shouldn't.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1252,
+      "end": 1410,
+      "title": "Audit cost of 12 cents and vision check",
+      "summary": "The model computed its own token usage, first estimating 50 cents and, after Theo pasted a screenshot to confirm vision works, correcting to 12.06 cents with cache for about 6 billion mostly cached input and 300k output tokens. A similar run on Fable over only his PRs cost over $100, and Theo plans a bot that runs this every 3 hours.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "code-review",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Fable 5.2",
+        "Z.ai",
+        "OpenRouter",
+        "DGX Spark"
+      ],
+      "claims": [
+        {
+          "t": 1275,
+          "text": "Running a PR audit on Fable for only his own PRs cost over $100.",
+          "kind": "claim"
+        },
+        {
+          "t": 1344,
+          "text": "Auditing over a thousand open PRs cost about 12 cents.",
+          "kind": "claim"
+        },
+        {
+          "t": 1344,
+          "text": "Theo will set up a bot that runs the audit every 3 hours and pings him about mergeable PRs.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1410,
+      "end": 1521,
+      "title": "Replacing DeepSeek V4 Flash for cheap tasks",
+      "summary": "Theo never understood using DeepSeek V4 Flash because its open weights lack vision and it gets distracted on long tasks, even the 0731 snapshot. GLM 5.3 Flash covers those one-off and auditing uses with vision and better focus, though he still codes with Sol and Fable.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DeepSeek V4 Flash",
+        "GLM 5.3 Flash",
+        "GPT-6.1 Sol",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1455,
+          "text": "Anything people use DeepSeek V4 Flash for, GLM 5.3 Flash does better.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1521,
+      "end": 1748,
+      "title": "Official blog post and benchmarks",
+      "summary": "The anonymous free window made it the top OpenRouter model, and it did 43 trillion tokens on Open Code. It adds hybrid sparse and linear attention with flat long-context pricing and a 30 trillion token multimodal pre-training corpus. It costs 9 cents per task against Luna's 5 cents with meaningfully higher intelligence, scores 57 to Kimi K3's 60 on the index, and on Z.ai's code bench uses about 70k tokens where Opus 4.8 uses 120k.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "OpenRouter",
+        "Open Code",
+        "Luna",
+        "Kimi K3",
+        "GLM 5.2",
+        "Terra",
+        "Opus 4.8",
+        "Fable 5.2",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1543,
+          "text": "The anonymous free release was a smart call that got Theo to try a model he would have ignored.",
+          "kind": "claim"
+        },
+        {
+          "t": 1635,
+          "text": "At a fixed intelligence level costs fall exponentially; only more intelligence gets pricier.",
+          "kind": "claim"
+        },
+        {
+          "t": 1724,
+          "text": "The model used Codex computer use surprisingly well and fixed its own layout bugs visually.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1748,
+      "end": 1953,
+      "title": "Coding value and token efficiency",
+      "summary": "On a real-world coding bench it scored 63% on max, cheaper than Luna at that level and above Sol medium at about a sixth the price, tying Muse Spark. It averages around 47k tokens per task on Artificial Analysis versus 20k for Luna on max, and Theo explains token efficiency matters for speed and context use.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local",
+        "openai-models",
+        "other-models"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Luna",
+        "GPT-6.1 Sol",
+        "Muse Spark",
+        "Gemini 3.1 Pro",
+        "Artificial Analysis",
+        "Sonnet 5"
+      ],
+      "claims": [
+        {
+          "t": 1797,
+          "text": "GLM 5.3 Flash beat Sol medium on real-world coding at about a sixth of the price.",
+          "kind": "claim"
+        },
+        {
+          "t": 1885,
+          "text": "Fewer tokens per task means faster completion and less risk of filling the context window.",
+          "kind": "claim"
+        },
+        {
+          "t": 1862,
+          "text": "More token-efficient versions of the model should follow.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1953,
+      "end": 2086,
+      "title": "Design bench results with skills",
+      "summary": "On Dara's design bench the default outputs are consistent but generic, the design skill gives its best showing yet despite broken animations, and the taste skill produces good pages with scroll card effects. Theo notes its copy doesn't read like typical LLM text.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Dara",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 2042,
+          "text": "With the right markdown skill the model designs well and writes unusually natural copy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2086,
+      "end": 2222,
+      "title": "Fish Slop game, 3D port and Blender",
+      "summary": "Its Fish Slop build has logic bugs like fish stopping after eating, but good animation ordering, text effects and added sound. A 3D port worked though rough, and Z.ai showed it building realistic kitchen and restaurant scenes in Blender over 12 hours.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "long-running-agents"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Fish Slop",
+        "Blender",
+        "Z.ai",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 2132,
+          "text": "Frontier models have done worse on Fish Slop than this cheap model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2222,
+      "end": 2266,
+      "title": "Served on Huawei Ascend chips",
+      "summary": "Research by Barrel shows the model runs entirely on Huawei Ascend 910B chips, heavily optimized around memory limits. Theo credits non-Nvidia hardware for how cheaply Z.ai can serve it.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Huawei Ascend 910B",
+        "Nvidia",
+        "Z.ai"
+      ],
+      "claims": [
+        {
+          "t": 2244,
+          "text": "Z.ai serves it cheaply because it runs on Huawei chips rather than Nvidia.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2266,
+      "end": 2393,
+      "title": "DNSimple sponsor read",
+      "summary": "DNSimple offers SDKs in many languages including Elixir and a CLI covering everything its libraries and Terraform provider can do, useful for agents. It is a small founder-run company whose humans handle support.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "DNSimple",
+        "Elixir",
+        "Terraform"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2393,
+      "end": 2540,
+      "title": "Tier list placement next to Sol",
+      "summary": "Theo moves GLM 5.3 Flash up beside Sol, ranking unique value over raw smarts, and drops DeepSeek V4 Flash a tier. With Fable, Sol and GLM 5.3 Flash he sees almost no reason to use others; Muse Spark is 10x pricier off the contributor tier, and V4 Flash vision is only an API feature.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "anthropic-models",
+        "openai-models",
+        "other-models"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "GPT-6.1 Sol",
+        "Fable 5.2",
+        "DeepSeek V4 Flash",
+        "Muse Spark",
+        "Kimi K3",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 2449,
+          "text": "With Fable, Sol and GLM 5.3 Flash there is practically no reason to use other models on the list.",
+          "kind": "claim"
+        },
+        {
+          "t": 2518,
+          "text": "Downloadable DeepSeek V4 Flash has no vision; vision exists only through a DeepSeek API endpoint.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2540,
+      "end": 2603,
+      "title": "Wrap-up recommendation",
+      "summary": "Theo recommends trying GLM 5.3 Flash as a cheap, thorough, well-behaved model and mocks guesses that Aux Alpha was a Gemini model.",
+      "kind": "outro",
+      "topics": [
+        "open-weights-and-local",
+        "other-models"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "Aux Alpha",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 2562,
+          "text": "Try GLM 5.3 Flash if you want something cheap, capable and well-behaved.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 118,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Ran the deep security audit on T3 Code and other projects, found real issues to fix, and Fix with AI opens PRs."
+    },
+    {
+      "t": 609,
+      "name": "Z.ai",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "Pays about $80 a month for a legacy Z.ai coding plan and used it to run GLM 5.3 Flash in Codex."
+    },
+    {
+      "t": 2266,
+      "name": "DNSimple",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "DNSimple's team personally helped him with DNS problems; read claims SDKs in many languages and a full-featured CLI agents can use."
+    }
+  ]
+}

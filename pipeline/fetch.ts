@@ -39,19 +39,18 @@ function fromDescription(text: string) {
   const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
   const urls = (s: string) => s.match(/https?:\/\/\S+/g) ?? [];
   const i = lines.findIndex((l) => /for sponsoring/i.test(l));
-  const sponsor =
-    i < 0
-      ? null
-      : {
-          name: lines[i].match(/thanks?(?: you)?(?: to)? (.+?) for sponsoring/i)?.[1].trim() ?? null,
-          // the link is on the same line or the next one; skip his generic "sponsor me" page
-          url: [...urls(lines[i]), ...urls(lines[i + 1] ?? "")].find((u) => !u.includes("sponsor-me")) ?? null,
-        };
+  // "Thank you A & B for sponsoring!" then one link per sponsor, in the same order, before the generic "sponsor me" line.
+  const names = i < 0 ? [] : (lines[i].match(/thanks?(?: you)?(?: to)? (.+?) for sponsoring/i)?.[1].trim() ?? "").split(/\s*(?:&|\band\b)\s*/).filter(Boolean);
+  const block = i < 0 ? [] : lines.slice(i, lines.findIndex((l, n) => n > i && /sponsor-me|want to sponsor/i.test(l)) >>> 0);
+  const links = block.flatMap(urls).filter((u) => !u.includes("sponsor-me"));
+  const sponsors = names.map((name, n) => ({ name, url: links[n] ?? null }));
+  const sponsor = sponsors[0] ?? null; // kept for older readers; `sponsors` has every one
   const s = lines.findIndex((l) => /^sources?:?$/i.test(l));
   const sources = s < 0 ? [] : lines.slice(s + 1).filter((l, n, all) => all.slice(0, n + 1).every((x) => /^https?:\/\//.test(x))).flatMap(urls);
   return {
     blurb: lines[0] ?? "",
     sponsor,
+    sponsorLinks: sponsors,
     sources,
     editor: lines.find((l) => /for the awesome edit/i.test(l))?.match(/@(\w+)/)?.[1] ?? null,
   };

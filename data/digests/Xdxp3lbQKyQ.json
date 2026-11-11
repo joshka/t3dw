@@ -1,0 +1,59 @@
+{
+  "id": "Xdxp3lbQKyQ",
+  "tldr": "The anonymous Aux Alpha model is GLM 5.3 Flash, a tiny cheap model Theo now ranks beside Sol.",
+  "watch": "<b>Skim 6:51–23:30</b> for the PR audits, his behavior argument and the 12 cent cost",
+  "summary": "An anonymous model called Aux Alpha launched free on Open Code and OpenRouter with capacity for 100 trillion tokens a day. It turned out to be Z.ai's GLM 5.3 Flash, with 320B total parameters, 18B active, and support for images, audio and video. Theo had it audit hundreds of T3 Code PRs, merged eight easy ones it found, and worked out that one full audit cost about 12 cents. He says it is the first not-very-smart model that behaves well, staying on task and taking steers mid-run, though he still codes with Sol and Fable. He moves it up beside Sol on his tier list and drops DeepSeek V4 Flash a tier.",
+  "points": [
+    {
+      "t": 411,
+      "lead": "Audited hundreds of PRs in 20 minutes.",
+      "text": "When sub-agent auth kept failing, it switched to auditing directly instead of waiting",
+      "detail": "It linked every PR, which he says even frontier models often skip. He merged all eight easy picks, and a follow-up pass over 352 remaining non-draft PRs listed more merges and closes."
+    },
+    {
+      "t": 677,
+      "lead": "Very cheap and very small.",
+      "text": "7.5 cents per million in, 25 cents out, 320B total and 18B active parameters",
+      "detail": "That is a tenth the size of Kimi K3's 3 trillion. On OpenRouter, Baseten serves it at up to 114 tokens per second while Z.ai has slowed to 33."
+    },
+    {
+      "t": 839,
+      "lead": "Behavior counts apart from intelligence.",
+      "text": "Staying on task, absorbing steers and unblocking itself, which GLM 5.3 Flash does well",
+      "detail": "GPT-4.5 had huge knowledge but couldn't do agentic work. Gemini 3.1 Pro scores 95-97% on Skatebench, where no other model beats 88%, yet loses track when coding. He credits Z.ai's post-training in real work environments."
+    },
+    {
+      "t": 1116,
+      "lead": "It did exactly what he asked.",
+      "text": "He said all repo PRs by mistake, and it audited all of them, filtered to Fable-made ones",
+      "detail": "It flagged three high-confidence merges and a PR fixing clients freezing on busy threads, which he plans to merge."
+    },
+    {
+      "t": 1252,
+      "lead": "The full audit cost 12 cents.",
+      "text": "About 6 billion mostly cached input tokens and 300k output",
+      "detail": "Its first estimate of 50 cents ignored caching. A similar run on Fable over only his own PRs cost over $100 ([21:15](https://youtu.be/Xdxp3lbQKyQ?t=1275)). He plans a bot that runs this every 3 hours."
+    },
+    {
+      "t": 1588,
+      "lead": "Strong value on benchmarks.",
+      "text": "9 cents per task against Luna's 5, index score 57 against Kimi K3's 60",
+      "detail": "- On a real-world coding bench it scored 63% on max, above Sol medium at about a sixth the price ([29:33](https://youtu.be/Xdxp3lbQKyQ?t=1773))\n- It averages about 47k tokens per task on Artificial Analysis, against 20k for Luna on max ([30:41](https://youtu.be/Xdxp3lbQKyQ?t=1841))"
+    },
+    {
+      "t": 2222,
+      "lead": "Served on Huawei chips.",
+      "text": "Runs entirely on Huawei Ascend 910B, which he credits for the low serving cost",
+      "detail": ""
+    },
+    {
+      "t": 2393,
+      "lead": "Ranked next to Sol.",
+      "text": "The tier list ranks unique value, and DeepSeek V4 Flash drops a tier",
+      "detail": "V4 Flash's open weights have no vision and it gets distracted on long tasks ([23:30](https://youtu.be/Xdxp3lbQKyQ?t=1410)). With Fable, Sol and GLM 5.3 Flash he sees \"practically zero reason to use anything else\"."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

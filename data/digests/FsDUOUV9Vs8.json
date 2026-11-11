@@ -1,0 +1,59 @@
+{
+  "id": "FsDUOUV9Vs8",
+  "tldr": "Anthropic made claude.ai about 3x faster by having Claude measure first, though Theo found new cache bugs.",
+  "watch": "<b>Skim 5:34–9:40</b> for the sidebar bugs, then <b>24:00–27:40</b> on why the benchmarks caused them",
+  "summary": "Anthropic says a two week August sprint run through Claude Tag, its Slack bot, made claude.ai and Claude Desktop about three times faster, with over 3,000 changes merged and no incidents. Fresh load at p75 went from 3.1s to 0.55s, and Cowork message send went from 1s to 48ms. Claude picked the journeys to measure, built deterministic benchmarks like instruction counts, and added CI ratchets that only go down. Testing live, Theo found threads vanishing after a quick refresh and deleted threads lingering because the IndexedDB sidebar cache is never invalidated. He thinks optimizing raw request and call counts pushed Claude to cut sidebar refreshes. His conclusion is that having the model measure first and then improve works far better, and that working around slop is the new engineering meta.",
+  "points": [
+    {
+      "t": 197,
+      "lead": "About 3x faster in two weeks.",
+      "text": "p75 fresh load 3.1s to 0.55s, desktop launch over 6s to about 3s",
+      "detail": "Starting a Claude Code session went from 0.8s to 0.3s, and Cowork message send from 1s to 48ms. Theo noticed earlier gains in June, when claude.ai moved to TanStack Router."
+    },
+    {
+      "t": 357,
+      "lead": "The sidebar cache is broken.",
+      "text": "Refreshing right after sending loses the thread, deleted threads stay in the sidebar",
+      "detail": "The IndexedDB cache isn't invalidated. T3 Chat instead shows cached sidebar data faded until server data arrives ([9:42](https://youtu.be/FsDUOUV9Vs8?t=582))."
+    },
+    {
+      "t": 809,
+      "lead": "GPT models still better at perf work.",
+      "text": "Theo finds OpenAI models dig into performance harder, partly due to Codex's computer use tooling",
+      "detail": "Anthropic used an internal model roughly comparable to Opus 5.5 with no guardrails."
+    },
+    {
+      "t": 1255,
+      "lead": "Ask for wacky ideas.",
+      "text": "A boil-the-ocean prompt to GPT-6 Astra led to a custom Lakebed runtime",
+      "detail": "He forked Rusty V8 for a 2 to 4x improvement. Planning took 20 minutes and the build roughly 7 hours."
+    },
+    {
+      "t": 1523,
+      "lead": "Counting calls encourages bad cuts.",
+      "text": "Optimizing request or V8 call counts invites removing non-blocking refreshes like the sidebar's",
+      "detail": "Theo suspects this, plus layout shift tests that penalize correct cache updates ([37:31](https://youtu.be/FsDUOUV9Vs8?t=2251)), caused the bugs he saw."
+    },
+    {
+      "t": 1844,
+      "lead": "Ratchets that only go down.",
+      "text": "Instructions cut 48% and 31% on two hot paths, wall clock down 78% and 44%",
+      "detail": "A daily job lowers each CI ceiling. Theo's own T3 Code action compares payloads to a baseline and comments on PRs so agents catch regressions ([27:38](https://youtu.be/FsDUOUV9Vs8?t=1658))."
+    },
+    {
+      "t": 2564,
+      "lead": "Threads kept going on their own.",
+      "text": "Single threads put up 50 to 100 PRs, found 6,900 hooks in the composer",
+      "detail": "A :root selector added 24ms to every DOM change. Em dashes forced UTF-16 strings and froze syntax highlighting, fixed in 20 lines; T3 Code runs highlighting in a WASM worker instead ([47:18](https://youtu.be/FsDUOUV9Vs8?t=2838))."
+    },
+    {
+      "t": 3734,
+      "lead": "Holding 120 FPS while streaming.",
+      "text": "A 120Hz headless Chrome rig led to nearly 60 PRs in one thread",
+      "detail": "Main thread blocking on long replies dropped from over 750ms to 200ms. They also rejected a 900 line PR that saved 2ms per send."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

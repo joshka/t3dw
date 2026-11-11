@@ -1,0 +1,59 @@
+{
+  "id": "ND_kRgU_WlY",
+  "tldr": "Opus 5.5 ported TS Go to Rust in 2 weeks, giving a TypeScript checker that runs well in WASM.",
+  "watch": "<b>Skim 13:22–21:30</b> for the port, cost and benchmarks. The isolate demo is at 31:20",
+  "summary": "Theo released TS Rust, a Rust rewrite of the TypeScript compiler, type checker and LSP that agents built without him reading any code. About $400k of Codex tokens got to roughly 84% compatibility. Opus 5.5 then finished it in 2 weeks by porting Microsoft's Go version line by line. It is about 2x faster than TS Go and 12.5x faster than TypeScript 6, though Bun Check is faster still. His real goal was a type checker that compiles well to WebAssembly, so a whole agent dev loop can run inside a V8 isolate as inference gets cheaper and VMs get pricier. He says engineering as we knew it is dead.",
+  "points": [
+    {
+      "t": 802,
+      "lead": "Opus ported the Go version.",
+      "text": "It translated TS Go to Rust line by line, including Go's standard library and goroutines",
+      "detail": "The first build was 2 to 3x slower than Go. He then set a /goal of at least 2x faster and let it run for 2 weeks on six Claude accounts. He thinks a direct JavaScript to Rust port would not have been viable."
+    },
+    {
+      "t": 921,
+      "lead": "About $500 of subscription usage.",
+      "text": "$24k at API prices, or 925% to 983% of one account's weekly limit",
+      "detail": "That is about 2.5 months of a Claude sub, and a free reset brought the real cost down. The $400k of Codex tokens on the earlier attempt reached about 84% compatibility ([0:00](https://youtu.be/ND_kRgU_WlY?t=0))."
+    },
+    {
+      "t": 1013,
+      "lead": "It ported the bugs too.",
+      "text": "Of six issues opened, five were bugs in TSC 7 itself, one was specific to TS Rust",
+      "detail": ""
+    },
+    {
+      "t": 1054,
+      "lead": "2x TS Go, 13x+ TypeScript 6.",
+      "text": "With the Effect plugin built in, about 4x faster than Bun Check plus Effect on T3 Code",
+      "detail": "Bun Check raised incorrect errors on Sentry and tRPC and he thinks it failed on the Effect repo. He still recommends Bun Check over TS Rust for almost everything because he has more faith it will be maintained."
+    },
+    {
+      "t": 1289,
+      "lead": "The real reason is WASM.",
+      "text": "Go must bundle its garbage collector, so WASM builds go over 10MB and perform oddly",
+      "detail": "TS Go lost the ability to run TypeScript in the browser, in V8 isolates and through the old JS compiler APIs."
+    },
+    {
+      "t": 1380,
+      "lead": "Agent VMs will cost more than inference.",
+      "text": "VM prices rise 25 to 30% a year while inference falls 10 to 100x",
+      "detail": "Opus 5 scored in the 50-point range for $5.86 a task. GPT-6.1 Sol matched it for 32 cents about 4 months later. Cursor Cloud gives every thread a free VM for now, which only works while inference dwarfs VM cost ([24:53](https://youtu.be/ND_kRgU_WlY?t=1493))."
+    },
+    {
+      "t": 1880,
+      "lead": "A full dev loop in a V8 isolate.",
+      "text": "A GPT-6.1 Sol agent built a working app with just-bash and TS Rust in WASM",
+      "detail": "It used under 216MB of RAM and peaked around 4% CPU, and it still works with the file system set to read-only. The GPT-6 Astra version picked esbuild and used 2x the RAM idling. Run on Cloudflare Workers, idle time between tokens would cost no CPU ([40:29](https://youtu.be/ND_kRgU_WlY?t=2429))."
+    },
+    {
+      "t": 2500,
+      "lead": "The prompts were short.",
+      "text": "Trust your judgment, a /goal for full TS Go compatibility, then a goal of 2x faster",
+      "detail": "Most of his work went into the environment, like OS fixes for memory crashes and SSH access to his other VPSes. He compares it to working as a manager who removes blockers."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

@@ -1,6 +1,6 @@
 ---
 // One transcript segment: a summary line that expands to claims, topics and related moments elsewhere.
-import { fmt, href, isContent, relatedTo, shortDate, topics, yt, type Segment, type Video } from "../lib/data";
+import { fmt, href, isContent, relatedTo, shortDate, sponsorUrl, topics, yt, type Segment, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -11,6 +11,8 @@ const { video: v, segment: s, showRelated = true } = Astro.props;
 const related = showRelated ? relatedTo(s.key) : [];
 const topicTitle = (slug: string) => topics.find((t) => t.slug === slug)?.title ?? slug;
 const kindLabel = s.kind === "point" ? "" : s.kind;
+// Link a sponsor read to whichever sponsor its title names.
+const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
 ---
 
 <section class:list={["seg", { skip: !isContent(s) }]} id={`t-${s.start}`} data-nav>
@@ -58,7 +60,7 @@ const kindLabel = s.kind === "point" ? "" : s.kind;
         <span class="txt">
           <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
           <span class="kind">{s.kind}</span> {s.title}
-          {s.kind === "sponsor" && v.sponsor?.url && <Fragment> · <a href={v.sponsor.url} rel="sponsored noopener">{v.sponsor.url.replace(/^https?:\/\//, "")}</a></Fragment>}
+          {readUrl && <Fragment> · <a href={readUrl} rel="sponsored noopener">{readUrl.replace(/^https?:\/\//, "")}</a></Fragment>}
         </span>
       </div>
     )

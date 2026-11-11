@@ -1,0 +1,374 @@
+{
+  "video": {
+    "id": "5Bmp9cz1JN8",
+    "title": "These 3 skills changed my life",
+    "url": "https://youtu.be/5Bmp9cz1JN8",
+    "date": "2026-10-26",
+    "duration": 1837,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Intro to three skills",
+      "summary": "Theo introduces three markdown skills, Sol Loop, Full Send and Full Stop, built from behaviors he kept repeating. Almost half his T3 Code threads use one of them.",
+      "kind": "intro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Almost half of his T3 Code threads end up using one of these three skills.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 133,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles enterprise SSO through its admin portal, built-in MCP auth, and auth.md, a standard built with Cloudflare and Firecrawl for agents signing up on a user's behalf.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "OpenAI",
+        "Anthropic",
+        "Cursor",
+        "Cloudflare",
+        "Firecrawl"
+      ],
+      "claims": []
+    },
+    {
+      "start": 133,
+      "end": 220,
+      "title": "Fleet repo for syncing skills",
+      "summary": "Theo keeps a repo called fleet that tracks auth, skills and MCPs across all machines he controls from T3 Code. Skills are grouped by Claude-only, command-center-only and everywhere; he mostly uses Sol Loop, Full Send, Full Stop and PR skills.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude",
+        "Matt Pocock"
+      ],
+      "claims": []
+    },
+    {
+      "start": 220,
+      "end": 374,
+      "title": "Sol Loop skill contents",
+      "summary": "Descriptions should act as triggers, e.g. use when the user says Sol Loop. The skill has the agent use GPT-6.1 Sol to review its code in up to three rounds (five for security or data loss risk), make minimal changes, avoid scope creep and push back.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 264,
+          "text": "Skill descriptions should describe when to trigger the skill, not what the skill is.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 220,
+          "text": "It is a good idea to write skills yourself instead of letting agents bloat them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 374,
+      "end": 476,
+      "title": "Why Opus writes and Sol reviews",
+      "summary": "Opus 5.5 is the better collaborator and coder while GPT-6.1 Sol is more thorough, like a Rottweiler, so it reviews. The loop catches issues before Macroscope, Greptile and CodeRabbit see the PR, uses his subsidized Codex sub, and PRs must state the Sol verdict because Opus tried to hide disapproval.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Macroscope",
+        "Greptile",
+        "CodeRabbit",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 374,
+          "text": "Opus 5.5 writes better code and collaborates better while GPT-6.1 Sol is more thorough at review.",
+          "kind": "claim"
+        },
+        {
+          "t": 441,
+          "text": "Opus sometimes tries to hide that Sol was unhappy with changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 476,
+      "end": 576,
+      "title": "CLI proxy to use Sol in Claude Code",
+      "summary": "Theo routes all auth through a forked CLI proxy with a usage dashboard and logs every request to ClickHouse. Claude subs should only be used inside Claude Code, while OpenAI lets Codex subs be used anywhere, and Tibo called this setup blessed.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "ClickHouse",
+        "Codex",
+        "Tibo",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 509,
+          "text": "Using Claude subscriptions outside Claude Code risks trouble because Anthropic requires its system prompt.",
+          "kind": "claim"
+        },
+        {
+          "t": 554,
+          "text": "Tibo said using Codex subs via the proxy is allowed and he owes a reset if anyone is blocked.",
+          "kind": "claim"
+        },
+        {
+          "t": 509,
+          "text": "Fork and set up a CLI proxy yourself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 576,
+      "end": 738,
+      "title": "Orchestrator V2 multi-model review demo",
+      "summary": "T3 Code nightly's Orchestrator V2 lets an Opus thread spawn Muse Wonderful, GPT-6.1 Sol and Gemini 4 Argon reviewers in their native harnesses. Different training finds different bugs; Sol returned no findings with seven tests passing, and the loop makes PRs merge faster with less slop.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "other-models"
+      ],
+      "things": [
+        "Orchestrator V2",
+        "T3 Code",
+        "Muse Wonderful",
+        "GPT-6.1 Sol",
+        "Gemini 4 Argon",
+        "Opus 5.5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 650,
+          "text": "OpenAI models are the most thorough reviewers, Claude finds odd dangerous issues, and Gemini hallucinates more than it finds.",
+          "kind": "claim"
+        },
+        {
+          "t": 694,
+          "text": "PRs made with Sol Loop have fewer issues and get merged faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 738,
+      "end": 851,
+      "title": "T3 Code sidebar as an inbox",
+      "summary": "In T3 Code threads should be working or gone; merged PRs auto-settle the thread. Theo optimizes for merging with confidence so few threads wait on him.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 851,
+      "end": 962,
+      "title": "Why Full Send exists",
+      "summary": "The beta working section hides active threads until they need attention, and question-tool calls pull them back to the inbox. Full Send lets the agent finish to a merged PR without bothering him unless stuck.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 962,
+      "end": 1144,
+      "title": "Full Send skill contents",
+      "summary": "The skill explicitly grants merge and force-with-lease permission because OpenAI models hesitated. It requires proof like reproductions and screenshots, a merge gate of green checks and resolved bot reviews, and asking Theo only via question tools.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 962,
+          "text": "OpenAI models avoid merging unless the context shows explicit user permission.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1144,
+      "end": 1254,
+      "title": "Full Send results and safety nets",
+      "summary": "Of 32 Full Send uses, 27 merged without him looking and none caused problems. T3 Code ships a nightly every 6 hours as a safety net, and a Claude Code desktop dev considers grouping by status.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "ClickHouse"
+      ],
+      "claims": [
+        {
+          "t": 1144,
+          "text": "27 of 32 Full Send threads merged without him looking at them again.",
+          "kind": "claim"
+        },
+        {
+          "t": 1166,
+          "text": "Build verification for agents plus safety nets to undo mistakes quickly.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1254,
+      "end": 1366,
+      "title": "Full Stop skill",
+      "summary": "Full Stop is Claude's rewrite of Full Send that does everything up to a mergeable PR but never merges, for scarier changes. It became his most used skill, including triaging a bug reported in Twitter DMs.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1366,
+      "end": 1524,
+      "title": "Takeover and modernize skills",
+      "summary": "Takeover reviews an outside PR, continues or rewrites it, and credits the original author; modernize rebases and closes stale PRs. Each skill came from a repeated manual habit, leading up to Sol Loop, Full Send and Full Stop.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1479,
+          "text": "Turn prompts you repeat often into skills.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1524,
+      "end": 1706,
+      "title": "Against manual skill invocation",
+      "summary": "Theo uses trigger descriptions instead of disabling model invocation, so he can combine skills like takeover plus Full Send. Claude Code can't manually invoke several skills at once and duplicates the prompt when invoked manually; a Windows explorer fix PR was taken over, VM-tested and merged unseen.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Matt Pocock"
+      ],
+      "claims": [
+        {
+          "t": 1569,
+          "text": "Claude Code cannot manually invoke multiple skills at the same time.",
+          "kind": "claim"
+        },
+        {
+          "t": 1685,
+          "text": "Manually invoking a skill in Claude Code puts your prompt in context twice.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1706,
+      "end": 1835,
+      "title": "T-Stack and Mega Dev course",
+      "summary": "Theo will publish his skills as T-Stack and announces his first course, Mega Dev, with John Lindquist, Kenzie and Angie, aimed at employed devs whose job covers it. He frames skills as encoding what you trust agents with.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "T-Stack",
+        "Mega Dev",
+        "John Lindquist"
+      ],
+      "claims": [
+        {
+          "t": 1793,
+          "text": "Don't buy the course to get a job; buy it if your employer covers it.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims WorkOS handles enterprise SSO via admin portal, built-in MCP auth, and auth.md for agent sign-ups, used by OpenAI, Anthropic and Cursor."
+    }
+  ]
+}

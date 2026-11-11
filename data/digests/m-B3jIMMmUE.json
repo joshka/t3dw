@@ -1,0 +1,59 @@
+{
+  "id": "m-B3jIMMmUE",
+  "tldr": "Theo says engineers under-prompt, and many features they want are things an agent can just be asked for.",
+  "watch": "<b>Skim 13:35–18:50</b> for the T3 triage example and what it replaced",
+  "summary": "Theo says engineers think in features and don't ask agents for enough. A friend wanted a tool call timing feature in T3 Code, so Theo asked GPT-6 Astra and got a report showing one home directory search took 41.7 minutes. A context visualizer he prompted for showed Railway's proxy had been adding 70,000 tokens to every request for two months. T3 Code's npx t3 triage command was going to be thousands of lines of code and became five lines plus 30 lines of markdown that hand a support playbook to Claude Code or Codex. He thinks at least half of T3 Code feature requests could be prompted, and that building primitives for agents is harder and more fun engineering than before.",
+  "points": [
+    {
+      "t": 289,
+      "lead": "Ask instead of requesting features.",
+      "text": "A friend wanted tool call timings in T3 Code, Theo just prompted for the breakdown",
+      "detail": "The report showed one home directory search took 41.7 minutes and another almost 10 ([9:00](https://youtu.be/m-B3jIMMmUE?t=540)). Earlier audits found most Claude tool call failures were ripgrep commands written for Bash that broke in Zsh."
+    },
+    {
+      "t": 471,
+      "lead": "His dashboard should have been a chat.",
+      "text": "He kept adding buttons for managing 40 threads, then realized a meta thread could do it",
+      "detail": ""
+    },
+    {
+      "t": 584,
+      "lead": "Context management barely matters.",
+      "text": "Railway's proxy added 70,000 tokens to every request for two months and he never noticed",
+      "detail": "He found it through a context window visualizer he asked an agent to make. He's also prompted bug visualizers and a tool merging his Tidal data dump with old Last.fm scrobbles."
+    },
+    {
+      "t": 699,
+      "lead": "No sub-agent picker needed.",
+      "text": "He told GPT-6.1 Sol to run two Opus 5.5 delegates, then hand findings to Grok 4.7",
+      "detail": "If you repeat the same instruction, put it in skills or CLAUDE.md files."
+    },
+    {
+      "t": 860,
+      "lead": "T3 triage is mostly a prompt.",
+      "text": "npx t3 triage pipes machine facts and a support playbook into Claude Code or Codex",
+      "detail": "The agent asks what went wrong, clones the open source repo, checks upstream fixes, scrubs secrets and comments on existing issues before filing new ones. It went from a planned thousands of lines to five lines of code plus 30 of markdown ([17:21](https://youtu.be/m-B3jIMMmUE?t=1041))."
+    },
+    {
+      "t": 1201,
+      "lead": "Ask agents what they can do.",
+      "text": "He had Codex describe its computer use, then had Opus clone it in T3 Code",
+      "detail": "The PR is still open. He also asks agents what logging they lack, like data to debug T3 Code's rendering flicker ([18:49](https://youtu.be/m-B3jIMMmUE?t=1129))."
+    },
+    {
+      "t": 1382,
+      "lead": "Connect your email to ChatGPT.",
+      "text": "He went from checking five inboxes 10 times a day to about once",
+      "detail": "With dot and the T3 Code MCP in Codex, an AWS bill email can kick off agents that investigate the costs."
+    },
+    {
+      "t": 1498,
+      "lead": "Engineering feels harder and better.",
+      "text": "He now builds an OS, compilers and a JavaScript runtime instead of app stacks",
+      "detail": "He calls the period of feeling less like an engineer a trough of despair and thinks brain-rot critics are stuck in it ([30:35](https://youtu.be/m-B3jIMMmUE?t=1835)). At least half of T3 Code feature requests could be prompted ([26:50](https://youtu.be/m-B3jIMMmUE?t=1610))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

@@ -1,0 +1,59 @@
+{
+  "id": "8WbW_n95wc4",
+  "tldr": "Theo says Sonnet 5.5 isn't worth picking yourself but is a cheap, fast sub-agent for Opus.",
+  "watch": "<b>Skim 7:34–24:40</b> for pricing, effort levels and the audit bench",
+  "summary": "Anthropic released Sonnet 5.5, claiming it is 30% faster and up to 30% cheaper than Sonnet 5, and it jumped from 10.3 to 70.6% on Terminal Bench 4. Its input and output prices are half of Opus 5.5's, but cache reads stayed at 20 cents per million, so agentic work often costs as much as Opus. It also uses a lot of tokens, which cancels out its speed, and its front end designs are weak. On Theo's codebase audit bench it scored slightly above Opus at about half the price in around 5 minutes. He won't select it himself but expects Opus to use it for investigative sub-agent work, and he thinks OpenAI has lost its strengths.",
+  "points": [
+    {
+      "t": 319,
+      "lead": "Big benchmark jump.",
+      "text": "70.6% on Terminal Bench 4 versus 10.3 for Sonnet 5, the best score to date",
+      "detail": "It scored slightly below Opus 5.5 on GDPval and is the first Sonnet to beat Pokémon Red from screenshots. Theo says smaller Anthropic models now feel like slightly dumber, faster versions of Fable, and Claude-isms in writing are reduced."
+    },
+    {
+      "t": 454,
+      "lead": "Cache reads keep it expensive.",
+      "text": "$2 in, $10 out, but cache reads stay at 20 cents per million",
+      "detail": "Fable 5.1 and Opus 5.5 got big cache read discounts and Sonnet didn't, so cache reads are 50%+ of Sonnet's cost versus under 5% with Fable. On Artificial Analysis it was neck and neck with Fable 5.1 for the most expensive run ever ([11:06](https://youtu.be/8WbW_n95wc4?t=666))."
+    },
+    {
+      "t": 688,
+      "lead": "Don't use max effort.",
+      "text": "Max raises the floor of reasoning tokens and makes models overthink",
+      "detail": "In his benchmarks low to xhigh added about 5% tokens, xhigh to max added 1,500%. Sonnet max cost $7.60 on Artificial Analysis versus $3.26 for Astra max. On Frontier Code xhigh beat max, putting Sonnet above GPT-6.1 Sol, which he calls DOA ([14:50](https://youtu.be/8WbW_n95wc4?t=890)). Low effort is bad too. Anthropic models suck with too little reasoning budget, and medium is stronger on Opus than on Sonnet ([16:19](https://youtu.be/8WbW_n95wc4?t=979))."
+    },
+    {
+      "t": 1047,
+      "lead": "Token use cancels the speed.",
+      "text": "271,920 tokens per Cursor Bench task versus 218K for Opus, over 5x Sol and Astra",
+      "detail": "He saw about 150 TPS for Sonnet and 100 for Opus on subscriptions, yet the fish slop demo took 43 minutes on Sonnet and 36 on Opus."
+    },
+    {
+      "t": 1139,
+      "lead": "Weak at front end design.",
+      "text": "Readability issues, hideous cards and bad animations, worse than Opus and much worse than Fable",
+      "detail": "He still ranks Fable 5.1 best for design and Opus as the most steerable."
+    },
+    {
+      "t": 1256,
+      "lead": "Best as an Opus sub-agent.",
+      "text": "On his Orchestrator V2 audit bench it beat Opus slightly at half the price in about 5 minutes",
+      "detail": "Astra had the best plan by far. Opus took almost twice as long and Astra almost three times. \"We shouldn't be calling Sonnet directly.\""
+    },
+    {
+      "t": 1592,
+      "lead": "Fish slop game came out great.",
+      "text": "Recognizable 3D models, 120fps, the best alien yet, $16 at API prices",
+      "detail": "It used over 3.5x Opus's input tokens at similar cost, though the Opus run accidentally used a Fable sub-agent."
+    },
+    {
+      "t": 1751,
+      "lead": "OpenAI has lost its strengths.",
+      "text": "The $200 Claude plan gives about $2,300 a week of usage, far more than $200 Codex",
+      "detail": "He estimates almost $10K a month across his six Claude accounts. OpenAI no longer has the smartest, most efficient, cheapest or best orchestrating model ([31:04](https://youtu.be/8WbW_n95wc4?t=1864))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

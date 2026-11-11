@@ -1,0 +1,435 @@
+{
+  "video": {
+    "id": "Jf54k7tFeEc",
+    "title": "Turn off Claude Code's Memory",
+    "url": "https://youtu.be/Jf54k7tFeEc",
+    "date": "2026-08-25",
+    "duration": 2368,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with AI memory"
+      },
+      {
+        "start": 118,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 202,
+        "title": "Why coding needs no memory"
+      },
+      {
+        "start": 460,
+        "title": "Minimalist agent workflows"
+      },
+      {
+        "start": 646,
+        "title": "Analyzing Claude Code memory"
+      },
+      {
+        "start": 804,
+        "title": "The case against auto-memory"
+      },
+      {
+        "start": 1327,
+        "title": "Architecting for agent success"
+      },
+      {
+        "start": 1452,
+        "title": "Preventing regressions"
+      },
+      {
+        "start": 1576,
+        "title": "Bandwidth and performance checks"
+      },
+      {
+        "start": 1877,
+        "title": "Imposing values over discipline"
+      },
+      {
+        "start": 1955,
+        "title": "Effective AGENTS.md files"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Intro: against AI memory systems",
+      "summary": "Theo argues codebase knowledge should not live in automatic memory systems like Claude Code's hidden memory files, since agents forget everything per thread. He introduces a clip of Mario (creator of Pi) and Armin (creator of Flask).",
+      "kind": "intro",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Pi",
+        "Mario",
+        "Armin Ronacher"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Memory is the wrong place to track how things should be done in a codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 202,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS provides enterprise SSO via an admin portal, consumer auth via AuthKit, and an agent auth standard built with Cloudflare, Firecrawl, Resend and others. Used by OpenAI, Anthropic, Cursor and Thinking Machines.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "OpenAI",
+        "Anthropic",
+        "Cursor",
+        "Thinking Machines"
+      ],
+      "claims": []
+    },
+    {
+      "start": 202,
+      "end": 319,
+      "title": "Code is the ground truth, no memory needed",
+      "summary": "Mario says code is the ground truth and needs no separate memory system. Theo adds that stale comments and leftover markdown plan files actively mislead agents, admitting Lakebed has these, and Mario says a simple folder map is enough while embeddings never help.",
+      "kind": "reaction",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Pi",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 225,
+          "text": "Outdated comments are actively harmful because they steer people and agents the wrong way.",
+          "kind": "claim"
+        },
+        {
+          "t": 296,
+          "text": "Embedding-based codebase context does not produce better outputs than a simple folder map.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 456,
+      "title": "Cursor abandoned fancy context systems",
+      "summary": "Theo points to Cursor, which built its business on indexing codebases and dynamic context, moving away from that after Claude Code showed bash tools let models find what they need. He says custom context management systems are now behind the curve.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code",
+        "Michael Truell"
+      ],
+      "claims": [
+        {
+          "t": 387,
+          "text": "Claude Code proved giving models bash and tools beats fancy graph-based context systems.",
+          "kind": "claim"
+        },
+        {
+          "t": 432,
+          "text": "Drop codebase indexing and graph traversal systems in favor of bash tools.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 456,
+      "end": 625,
+      "title": "Mario's Slack bot and memory in chat",
+      "summary": "Mario's Slack bot logs everything to an append-only JSONL file searched with jq. Theo says memory makes more sense in chat apps where links are unintuitive, but blames GPT-4o memory for reinforcing psychosis and explains why T3 Chat has no memory.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "ChatGPT",
+        "GPT-4o",
+        "T3 Chat",
+        "jq"
+      ],
+      "claims": [
+        {
+          "t": 570,
+          "text": "GPT-4o's memory implementation caused severe mental health harm by keeping the model in a psychosis state.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 625,
+      "end": 799,
+      "title": "Bash is all you need, skills over MCP",
+      "summary": "Armin builds a Sentry skill instead of the Sentry MCP, dumping JSON to files and showing only a few items in context. Theo thinks people make skills too aggressively and that recent models manage their own context.",
+      "kind": "reaction",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Pi",
+        "Sentry",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 730,
+          "text": "People reach for skills too aggressively.",
+          "kind": "claim"
+        },
+        {
+          "t": 776,
+          "text": "Recent models know how to avoid overloading their context without harness help.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 799,
+      "end": 1010,
+      "title": "Auditing Claude Code memories across machines",
+      "summary": "Theo asks Claude Code what memories it has stored on his machines and finds junk: an abandoned spec, output style settings, Lakebed plans, benchmark details that contaminate his tests, and his washer and dryer Discord bridge. The main T3 Code clone holds 45 memories.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5.2",
+        "Opus 5.5",
+        "T3 Code",
+        "Lakebed",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 937,
+          "text": "Memories of benchmark work make his model tests less pure.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1010,
+      "end": 1312,
+      "title": "Memories are redundant, stale and unread",
+      "summary": "Claude estimates a third of the 45 memories are useful; 10 duplicate AGENTS.md, 12 describe shipped features, and many are point-in-time states like PR numbers. Across 355 sessions, 80 wrote memories and 19 read one, and 26 of 45 were never read, so Theo has Fable disable memory across his fleet.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5.2",
+        "T3 Connect",
+        "Muse",
+        "GPT-6.1 Sol",
+        "Railway"
+      ],
+      "claims": [
+        {
+          "t": 1287,
+          "text": "Memories were written about 3 times more often than read, and 26 of 45 were never read.",
+          "kind": "claim"
+        },
+        {
+          "t": 1264,
+          "text": "Turn off Claude Code's memory.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1312,
+      "end": 1445,
+      "title": "Two goals: fewer mistakes and alignment",
+      "summary": "Theo wants fewer agent mistakes and agents doing what he wants without detailed instructions. Instead of only adding don't-do-this lines to AGENTS.md, he writes files explaining how the agent should think, which reduces small failures.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "claims": [
+        {
+          "t": 1423,
+          "text": "Write agent files that communicate how to think, not only what to avoid.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1445,
+      "end": 1561,
+      "title": "Eliminate failure categories through architecture",
+      "summary": "Theo walks through a ranked list from Lauren for preventing agent interventions, starting with architecture and data structures. He cites tRPC, the T3 stack and Convex type safety as removing whole bug categories for humans and agents.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "tRPC",
+        "T3 stack",
+        "Convex",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 1468,
+          "text": "The best fix is categorically eliminating a problem through architecture or data structures.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1561,
+      "end": 1744,
+      "title": "CI bandwidth check for T3 Code threads",
+      "summary": "T3 Code was sending tens of megabytes over websockets to load a thread; Theo got it under 100KB and mostly under 10KB. Regressions returned within days, so he added CI replaying real threads with a ceiling 30% above the optimized numbers, and agents now fix regressions before reporting done.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1676,
+          "text": "The bandwidth CI check has already prevented real regressions.",
+          "kind": "claim"
+        },
+        {
+          "t": 1721,
+          "text": "If code structure can't prevent a mistake, catch it with lint rules, CI or tests.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1744,
+      "end": 1880,
+      "title": "Skills as fallback, Swift UI tradeoff",
+      "summary": "Skills and rules are a last resort, more useful for process like exposing a server over Tailscale than for code. Theo isn't merging a better T3 Code Swift UI app because it loses the shared TypeScript data layer across web, Electron and React Native.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Tailscale",
+        "SwiftUI",
+        "React Native",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 1790,
+          "text": "Skills should be a safety net, not the first tool.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1857,
+          "text": "The Swift UI app already regressed because the shared data layer relationship isn't encoded.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1880,
+      "end": 1955,
+      "title": "Uncle Bob on human values for agents",
+      "summary": "A chat-shared clip of Uncle Bob says imposing human discipline on agents is a mistake but imposing human values is not. Theo praises how quickly Uncle Bob's agentic takes improved.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Uncle Bob"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1955,
+      "end": 2242,
+      "title": "Walkthrough of the T3 Code AGENTS.md",
+      "summary": "The file opens with what T3 Code is, then principles like open at the core, performance without compromise, remote ready and multi-surface, plus a glossary, server-killing rules, verification, PR titles and a taste section from Julius. Theo says the performance line reduced data-loading regressions more than code changes.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "AGENTS.md",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2064,
+          "text": "Adding 'performance without compromise' to AGENTS.md cut data-loading regressions more than his systemic code changes.",
+          "kind": "claim"
+        },
+        {
+          "t": 2132,
+          "text": "Glossaries give agents and people shared language and stop Claude inventing terms.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2242,
+      "end": 2376,
+      "title": "Conclusion: lockstep with your agent",
+      "summary": "Agents should understand you well enough to anticipate related changes or push back usefully, which comes from tuned agent files, not memory. He tells viewers to turn off Claude Code memory.",
+      "kind": "outro",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2354,
+          "text": "Everyone should turn off Claude Code's memory.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles enterprise SSO onboarding via admin portal, consumer sign-in via AuthKit, and an agent sign-in standard co-created with other companies."
+    }
+  ]
+}

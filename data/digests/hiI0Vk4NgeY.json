@@ -1,0 +1,59 @@
+{
+  "id": "hiI0Vk4NgeY",
+  "tldr": "Anthropic replaced Git with Scion, an in-house server-side source control system, in 5 months.",
+  "watch": "<b>Skim 10:06–28:30</b> for how Scion works and its speedups",
+  "summary": "Anthropic went from about 2,500 merged changes a day in May to over 30,000 in September, and Git became its biggest bottleneck. A team of seven built Scion, a server-centric version control system, plus the Antique review tool, and migrated the monorepo in 5 months. Scion assumes clients are always online, keeps history, commits and merges on the server, and stores immutable content-addressed blobs behind tiered caches. It runs on a footprint 200x smaller than the old Git mirrors and makes pulls 25x and status 207x faster. Anthropic won't release it, and Theo thinks companies could build their own Git alternative for a few thousand dollars in tokens within a year.",
+  "points": [
+    {
+      "t": 290,
+      "lead": "Merges grew twelvefold.",
+      "text": "About 2,500 changes a day in May 2026, over 30,000 by September",
+      "detail": "Theo ties this to de-risking the merge button. He merged three pages of T3 Code PRs, 50+, in about 4 hours between nightly releases ([7:04](https://youtu.be/hiI0Vk4NgeY?t=424))."
+    },
+    {
+      "t": 674,
+      "lead": "Git couldn't handle the monorepo.",
+      "text": "Main history is almost 100 GB, the working copy over 25 GB",
+      "detail": "25 million CI checkouts a day would mean 600 PB of Git traffic. Several hundred internal Git mirrors bought time but stopped scaling, and nearly all clients are agents that are always online anyway."
+    },
+    {
+      "t": 831,
+      "lead": "The server does the work.",
+      "text": "History, blame, commits, merges and rebases happen server-side, exposed via API",
+      "detail": "Commits are lock-free and scale with change size, refs are discouraged except main and release branches, and working copies are optional and sparse. Change sets list the changed files with pointers to full contents in blob storage, with metadata in Spanner. Diffs, blame and path history are derived on demand ([17:59](https://youtu.be/hiI0Vk4NgeY?t=1079))."
+    },
+    {
+      "t": 1529,
+      "lead": "Tiered caches, 200x smaller footprint.",
+      "text": "Node daemon, regional caches and authoritative servers each hit over 99% cache rate",
+      "detail": "CI checkouts got two orders of magnitude faster and CI gained a 25% CPU capacity win ([30:00](https://youtu.be/hiI0Vk4NgeY?t=1800)). For comparison, T3 Code CI spent almost 1,000 hours waiting on Git checkouts, roughly $350 to $600 ([33:41](https://youtu.be/hiI0Vk4NgeY?t=2021))."
+    },
+    {
+      "t": 1845,
+      "lead": "Seven people built it.",
+      "text": "Mythos preview rewrote the ingestion pipeline with 20x less memory, 4x faster",
+      "detail": "Theo says switching costs have collapsed. He moved his analytics to his own ClickHouse on R2 for more than 10x cheaper."
+    },
+    {
+      "t": 2047,
+      "lead": "Engineers mostly tell Claude no.",
+      "text": "Claude writes better code, but violates system constraints and over-engineers from adversarial review",
+      "detail": "Reviewers now check the intent of each change rather than every line. Theo contrasts Claude's index optimizations with Gemini 4 Argon hallucinating SQLite columns."
+    },
+    {
+      "t": 2232,
+      "lead": "Big speedups over Git.",
+      "text": "Pulls 25x, checkouts 14x, status 207x, new worktrees 84x, commits only 30%",
+      "detail": "Anthropic also dropped the global merge queue lock. It tests post-merge and pre-deploy instead, and Claude fixes conflicts ([42:06](https://youtu.be/hiI0Vk4NgeY?t=2526))."
+    },
+    {
+      "t": 2659,
+      "lead": "Scion won't be released.",
+      "text": "It only fits enormous monorepos and needs its own review, search and CI",
+      "detail": "Theo's TS Rust rewrite cost about $20k to $25k of Opus 5.5 tokens, and he predicts a company-specific Git alternative could cost a few thousand dollars by next year."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

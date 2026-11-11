@@ -1,0 +1,59 @@
+{
+  "id": "jLgpzgpsWPc",
+  "tldr": "Theo calls Grok 4.7 a flop with last-gen performance at a current-generation price.",
+  "watch": "<b>Skim 21:40–27:30</b> for his own benches and the verdict",
+  "summary": "Elon promised Grok 4.7 would beat every model at real-world coding, but it scores below Grok 4.6 on several benchmarks. It uses about twice the tokens per task, and xAI's announcement leans on cherry-picked benches. On Theo's T3 Code review bench it came second behind Astra and ahead of Fable 5.1, but its worst-case cost was twice theirs. Its front-end designs and fish slop demo were awful, and usage limits on the $300 plan now run out fast. He likes using the model but calls it a flop and a stepping stone, worth it mainly for people stuck on Cursor inference.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Same price, double the tokens.",
+      "text": "Grok 4.6 XHigh used about 38k tokens per task, Grok 4.7 used 81k",
+      "detail": "On Artificial Analysis a task cost $1.86 with 4.6, $3.74 with 4.7 and $3.26 with Astra. In Theo's own bench Grok 4.7's first run would have cost $20 at API prices, while every Opus 5 run was under a fourth of that ([7:39](https://youtu.be/jLgpzgpsWPc?t=459))."
+    },
+    {
+      "t": 367,
+      "lead": "Truell's defense counts requests.",
+      "text": "Michael Truell cited 5% more tokens at median, 20 to 30% at P99, per request",
+      "detail": "Theo says one prompt can trigger many requests through tool calls, so per-request numbers hide the increase that agentic benchmarks catch. \"Either I'm right and this is misleading or I'm wrong and you're lying.\""
+    },
+    {
+      "t": 525,
+      "lead": "The announcement cherry-picks benches.",
+      "text": "Cursor Bench leaves out Astra, and Fable 5.1 is 20 points higher on Terminal Bench",
+      "detail": "OpenAI banned SpaceX from its models, so Astra can't appear on Cursor Bench. Grok is only meaningfully token-efficient at its lowest reasoning level. He thinks training on the Grokbot harness is likely a real benefit."
+    },
+    {
+      "t": 797,
+      "lead": "Artificial Analysis scores are rough.",
+      "text": "Barely above GLM 5.3 Max and below Muse Spark 1.3 on the aggregate index",
+      "detail": "On the coding agent index Grok Build got 56 against 62 for Codex and Claude Code. He says six points means the model does something stupid far more often. Cognition's Frontier Code bench also put 4.7 below 4.6, blaming overcoping ([12:06](https://youtu.be/jLgpzgpsWPc?t=726))."
+    },
+    {
+      "t": 959,
+      "lead": "Usage limits now feel bad.",
+      "text": "Ben Davis burned 8% of his weekly limit on the $300 plan with $40 of usage",
+      "detail": "Pricing doubles over 200,000 tokens and rises again in fast mode. The $300 plan used to be basically unlimited Grok."
+    },
+    {
+      "t": 1096,
+      "lead": "Front-end output is awful.",
+      "text": "Among the worst designs he has seen from any model, worse than he remembers GPT-5",
+      "detail": ""
+    },
+    {
+      "t": 1143,
+      "lead": "A delayed RL fix likely cost efficiency.",
+      "text": "Retrained to work longer and verify more, and some sessions now loop forever",
+      "detail": "Elon said the release slipped a week because RL penalized response length too much. In one Grok Build session the model repeats \"I'm the machine\" and \"I'm Bellard\" endlessly."
+    },
+    {
+      "t": 1322,
+      "lead": "Second on his codebase bench.",
+      "text": "Astra first, Grok 4.7 second, Fable 5.1 third on T3 Code improvement suggestions",
+      "detail": "Judged by Fable 5.1 and Astra. Fable made five suggestions where the others made eight. Grok's worst-case cost was twice Astra's and Fable's, and its fish slop game took almost an hour and a half and came out bad ([24:39](https://youtu.be/jLgpzgpsWPc?t=1479))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

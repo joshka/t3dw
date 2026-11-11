@@ -1,0 +1,59 @@
+{
+  "id": "iBrAWpjXNxs",
+  "tldr": "Theo says new frontier models matter because they fail less often, which lets prompts run longer.",
+  "watch": "<b>Skim 15:56–25:07</b> for his two metrics, his prompt-length data and the failure math",
+  "summary": "Sentry founder David Cramer posted that Fable and Astra users could switch back to Opus and Sol without seeing a difference. Theo says that only holds for narrow, ticket-style prompts. Frontier models raise the floor, so they do something stupid less often, and that matters more the wider and longer a prompt runs. His own agent logs show median prompt length going from 53 seconds to 2 minutes 20 seconds since March, and his longest runs nearly doubled when Fable and Sol arrived. He thinks Cramer and David Khourshid prompt like it's February because they won't hand the planning and vetting around code to the agent.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "A higher floor beats a higher ceiling.",
+      "text": "Astra does things no model could, yet has failed to understand \"revert\" or center an icon",
+      "detail": "He says people focus too much on a model's best outputs. His dislike of Gemini comes from its low floor, like reading the same file 26 times before making a change."
+    },
+    {
+      "t": 430,
+      "lead": "Narrow prompts hide the difference.",
+      "text": "Ticket-style prompts work on Opus, Fable or even Gemini",
+      "detail": "Failures make devs lower their bar and narrow their prompts. He retests prompts that failed before on each new frontier model ([8:43](https://youtu.be/iBrAWpjXNxs?t=523))."
+    },
+    {
+      "t": 567,
+      "lead": "From a screenshot to a merged PR.",
+      "text": "He pastes a user's bug screenshot and asks the agent to fix, test, record a video and babysit the PR",
+      "detail": "More tokens are fine by him. If Julius ships three times more by spending his salary in tokens, he calls it a no-brainer."
+    },
+    {
+      "t": 681,
+      "lead": "Change the codebase more than prompts.",
+      "text": "If agents trip up in your codebase, a new dev would too",
+      "detail": "A poll showed most viewers still watch their agents, which disappointed him. Jaymon runs overnight autonomous jobs to find the failure points and fix them."
+    },
+    {
+      "t": 793,
+      "lead": "Stop naming files in prompts.",
+      "text": "He calls people who often name files \"Atlassian devs\"",
+      "detail": "Let the agent find the files, push builds to your phone and attach a video to the PR. A Maria PR fixing rewind history was written and visually documented by the model and merged quickly ([15:10](https://youtu.be/iBrAWpjXNxs?t=910))."
+    },
+    {
+      "t": 956,
+      "lead": "Two metrics that matter.",
+      "text": "How long the model runs without you, and how likely it works when you return",
+      "detail": "He has had 6-hour unattended runs merged 10 minutes after filing. \"I don't like Fable cuz it's way smarter. I like Fable cuz it's less dumb.\""
+    },
+    {
+      "t": 1113,
+      "lead": "Cheaper models cost more of his time.",
+      "text": "Two $200 subs give about $8K of Claude tokens and $12K from OpenAI",
+      "detail": "A dumber model needs more of his time before a run starts and after it stops. Maria spent 3 to 4 days refining skills from traces, and now one prompt lands a PR."
+    },
+    {
+      "t": 1297,
+      "lead": "His prompts run far longer now.",
+      "text": "Median went from 53s to 2m20s, P95 from under 7 to over 16 minutes",
+      "detail": "His top 5% went from 12 to 22 minutes when Fable and Sol arrived. With a 5% failure rate per 10 minutes, success at 4 hours is about 30%. At 3% it is about 50% ([22:22](https://youtu.be/iBrAWpjXNxs?t=1342))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

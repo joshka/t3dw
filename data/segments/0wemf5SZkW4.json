@@ -1,0 +1,400 @@
+{
+  "video": {
+    "id": "0wemf5SZkW4",
+    "title": "Boris Is Right Again (I Hate It)",
+    "url": "https://youtu.be/0wemf5SZkW4",
+    "date": "2026-08-24",
+    "duration": 2028,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Is coding solved?"
+      },
+      {
+        "start": 81,
+        "title": "Sponsor: Blacksmith"
+      },
+      {
+        "start": 168,
+        "title": "Analyzing the Cloud Code bug"
+      },
+      {
+        "start": 351,
+        "title": "Defining coding vs engineering"
+      },
+      {
+        "start": 454,
+        "title": "Engineering is more than code"
+      },
+      {
+        "start": 625,
+        "title": "The impact of planning quality"
+      },
+      {
+        "start": 751,
+        "title": "The necessity of verification"
+      },
+      {
+        "start": 894,
+        "title": "Agents in the verification loop"
+      },
+      {
+        "start": 1010,
+        "title": "Infrastructure hurdles"
+      },
+      {
+        "start": 1125,
+        "title": "The future of software engineering"
+      },
+      {
+        "start": 1537,
+        "title": "Code review vs verifying results"
+      },
+      {
+        "start": 1582,
+        "title": "Summarizing the consensus"
+      },
+      {
+        "start": 1602,
+        "title": "Debating with Matt Pocock"
+      },
+      {
+        "start": 1834,
+        "title": "Strategic vs tactical work"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Boris's coding is solved tweet and Matt's pushback",
+      "summary": "Boris tweeted that coding is solved but bugs are not, and Matt Pocock mocked it. Theo says both are right because they use the same words to mean different things.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris",
+        "Matt Pocock",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Engineers still writing code by hand are largely falling behind.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 166,
+      "title": "Blacksmith sponsor read",
+      "summary": "Theo credits Blacksmith CI with helping him land many PRs a day, cutting CI times by 2x or more. The read cites 2x faster hardware, 4x faster cache downloads, 40x faster Docker builds and sticky disks that take 3 seconds instead of over a minute.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 338,
+      "title": "Truncated update text bug in Claude Code desktop",
+      "summary": "Peter's post showed Claude Code desktop truncating update text that a model wrote without checking it rendered. Theo says humans would have viewed it in a browser before a PR, agents don't by default, and reviewers now merge code nobody ran.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "Claude Code",
+        "Peter",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "By default agents do not check how their changes render before putting up a PR.",
+          "kind": "claim"
+        },
+        {
+          "t": 270,
+          "text": "A PR going up no longer implies anyone tested the change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 449,
+      "title": "What counts as coding",
+      "summary": "Theo disputes Boris calling the truncation a UX issue rather than a bug. He argues coding as typing in an editor, or even rough idea to working code, is solved, while the end-to-end engineering job is not.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "If coding means typing code in an editor, coding is solved.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 609,
+      "title": "Password game and bad versus missing plans",
+      "summary": "Neal.fun's password game shows deliberately bad software is still coded. Theo separates bad output caused by missing detail in requests from bad output caused by bad details.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Neal.fun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 609,
+      "end": 768,
+      "title": "Plan quality and outcome ranges",
+      "summary": "Good plan plus good engineers yields roughly 8 to 10 out of 10, a bad plan yields 1 to 4 regardless of engineers, and an empty plan ranges 1 to 10. Strong coders execute bad plans rather than push back.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 700,
+          "text": "A bad plan yields bad software regardless of how good the coders are.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 768,
+      "end": 974,
+      "title": "Verification layer catches what plans miss",
+      "summary": "QA, staging, previews and slow rollouts let engineers check results against the plan and feed failures back into planning. Swapping engineers for agent swarms makes this layer more necessary, since nobody checked the Claude Code desktop text.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 835,
+          "text": "Good plans and good engineers only produce good experiences when there is a system to verify changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 974,
+      "end": 1134,
+      "title": "Why Claude Code desktop is hard to verify",
+      "summary": "If a codebase is too hard for a human to spin up and test, agents can't either. Claude Code desktop is an Electron app needing a graphical VM per thread, and Claude models are weaker at computer use, so it improves slower than the easily tested web app.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "Electron",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 996,
+          "text": "If it is too hard for you to spin up and test a codebase, it is too hard for agents.",
+          "kind": "claim"
+        },
+        {
+          "t": 1044,
+          "text": "Claude models are much worse at computer use than models from other labs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1044,
+          "text": "Claude Code desktop improves slower than the web app because it is harder to set up for testing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1134,
+      "end": 1292,
+      "title": "Coding versus software engineering",
+      "summary": "Theo says the whole loop of planning, coding and verification is software engineering, which is not solved. Boris said coding, and a new engineer who can't run the test build is as stuck as an agent.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Boris",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 1178,
+          "text": "Software engineering is not solved even though agents write code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1292,
+      "end": 1448,
+      "title": "Agents execute specs; bugs need better tooling",
+      "summary": "Agents make a well-specced change about 99% of the time and fix it on feedback about 95% of the time, but autonomous bug finding needs better codebases and lab tools. A new GitHub CLI update lets agents upload proof images or videos without committing them.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "GitHub CLI",
+        "Anthropic",
+        "OpenAI",
+        "Google Chrome"
+      ],
+      "claims": [
+        {
+          "t": 1292,
+          "text": "Given a well-specced change, agents make it 99% of the time and fix mistakes on feedback 95% of the time.",
+          "kind": "claim"
+        },
+        {
+          "t": 1403,
+          "text": "With a detailed bug report and minimal verification, most frontier models can fix bugs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1448,
+      "end": 1607,
+      "title": "Tailscale dev servers in T3 Code and reviewing results",
+      "summary": "Theo changed thousands of lines in T3 Code so dev servers run over Tailscale with a read-only data snapshot, letting him and agents verify work remotely. He says finding bugs by reading code is over; humans must check results.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "Tailscale"
+      ],
+      "claims": [
+        {
+          "t": 1494,
+          "text": "Agents will eventually notice missing verification tooling and open PRs to set it up.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1541,
+          "text": "The era of finding bugs by reading code has ended; any such bug agents can catch.",
+          "kind": "claim"
+        },
+        {
+          "t": 1518,
+          "text": "Check the results of agent changes, not just the code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1607,
+      "end": 1808,
+      "title": "Boris's three-stage timeline reply",
+      "summary": "Boris says models code better than him, partly do adjacent engineering work, and show early signs of doing most computer work. He stopped hand-writing code last November; Opus 4.8 first felt better than him and Fable finds optimizations he couldn't.",
+      "kind": "reaction",
+      "topics": [
+        "anthropic-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris",
+        "Matt Pocock",
+        "Opus 4.8",
+        "Fable 5.2",
+        "Ryan Carniato",
+        "Solid.js"
+      ],
+      "claims": [
+        {
+          "t": 1694,
+          "text": "Top engineers like Ryan Carniato are already using Fable to test complex ideas in parallel.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1808,
+      "end": 1985,
+      "title": "Tactical versus strategic programming",
+      "summary": "Matt cites John Ousterhout: AI solved tactical programming but acts like a tactical tornado without strategic thinking. Theo agrees, but says agents are useful consultants for strategy and execute bold plans fast once humans set up pipelines and verification.",
+      "kind": "reaction",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Matt Pocock",
+        "John Ousterhout",
+        "T3 Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1831,
+          "text": "Agents will not proactively maintain codebase health and architecture.",
+          "kind": "claim"
+        },
+        {
+          "t": 1961,
+          "text": "To get agents acting like engineers, do the engineering upfront yourself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1985,
+      "end": 2040,
+      "title": "Wrap-up and question to viewers",
+      "summary": "Theo filmed this offline and asks viewers whether coding being solved and engineering being unsolved goes too far or not far enough.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo says CI times dropped 2x or more, and his agents found sticky disks that cut cache downloads from over a minute to 3 seconds."
+    }
+  ]
+}

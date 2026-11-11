@@ -28,6 +28,7 @@ export type Video = {
   duration: number;
   blurb?: string;
   sponsor?: { name: string | null; url: string | null } | null;
+  sponsorLinks?: { name: string; url: string | null }[];
   sources?: string[];
   sponsors?: { t: number; name: string; relation: "paid" | "invested" | "reacted-video"; firsthand: boolean; take: string }[];
   editor?: string | null;
@@ -79,3 +80,11 @@ export const shortDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateS
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 /** Internal link that respects BASE_PATH. */
 export const href = (path: string) => `${base}${path}`;
+
+/** Theo's soydev.link URL for a sponsor named in a segment or take ("Vercel (Eve)", "dnsimple", "General Translation"). */
+export const sponsorUrl = (v: Video, name: string) => {
+  const slug = (x: string) => x.replace(/\W/g, "").toLowerCase();
+  // the name may be the sponsor's ("Vercel (Eve)") or a segment title that mentions it ("Sentry sponsor read")
+  const n = slug(name);
+  return (v.sponsorLinks ?? []).find((l) => l.url && (n.includes(slug(l.name)) || slug(l.name).includes(n)))?.url ?? null;
+};

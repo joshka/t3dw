@@ -1,0 +1,360 @@
+{
+  "video": {
+    "id": "VgLwsakPgo4",
+    "title": "NVIDIA Just Lost Their Lead",
+    "url": "https://youtu.be/VgLwsakPgo4",
+    "date": "2026-08-29",
+    "duration": 1527,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 128,
+      "title": "Nvidia's dominance and who wants out",
+      "summary": "Nvidia went from gamer graphics chips to the most valuable company in the world, held up by CUDA and big deals with the US government, OpenAI, Anthropic and xAI. China, cut off from top Nvidia chips by export bans, relies on Huawei chips, and OpenAI is building its own.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Nvidia",
+        "CUDA",
+        "OpenAI",
+        "Anthropic",
+        "xAI",
+        "Huawei",
+        "Z.ai",
+        "Hugging Face",
+        "Jim Cramer"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "OpenAI could not function if Nvidia decided to charge them 10 times more.",
+          "kind": "claim"
+        },
+        {
+          "t": 115,
+          "text": "Nvidia's monopoly on AI compute is about to crumble.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 128,
+      "end": 203,
+      "title": "Browserbase sponsor read",
+      "summary": "Most of an agent's context comes from the web, so agents need internet access. Browserbase offers a search API, a fetch API that returns markdown, and hosted Chromium browsers for forms and logins.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase"
+      ],
+      "claims": [
+        {
+          "t": 182,
+          "text": "Over 85% of APIs on the web cannot be accessed by simply curling them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 203,
+      "end": 387,
+      "title": "GPU chip versus memory and Nvidia pricing",
+      "summary": "A GPU is the compute silicon plus high-bandwidth memory, and Nvidia prices on memory. The RTX 5090 launched at $2,000 and now sells around $4,500 with 32GB GDDR7, while the RTX Pro 6000 costs $12,000 to $16,000 for similar or slower speed but 96GB of ECC GDDR7.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Nvidia",
+        "RTX 5090",
+        "RTX Pro 6000",
+        "CUDA"
+      ],
+      "claims": [
+        {
+          "t": 341,
+          "text": "The RTX Pro 6000 is the same speed or slower than the 5090 despite costing several times more.",
+          "kind": "claim"
+        },
+        {
+          "t": 365,
+          "text": "Nvidia charges more for RAM because buyers needing a fast chip and lots of memory will pay far more than gamers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 387,
+      "end": 503,
+      "title": "Why you can't just connect two GPUs",
+      "summary": "Using a kitchen analogy with a fridge a mile away, linking GPUs means constant slow data trips. A 33GB model that doesn't fit on a 5090 must be split across cards, and consumer hardware has no interconnect fast enough to share memory.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 481,
+          "text": "There is no way on consumer hardware to get reasonable bandwidth between two 5090s to share memory.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 503,
+      "end": 662,
+      "title": "DGX Spark tradeoffs",
+      "summary": "The $4,000 DGX Spark runs a cluttered Ubuntu on a 20-core ARM chip with 128GB of slower LPDDR5 unified memory and about 6,000 CUDA cores versus 24,000+ on a 5090. Nvidia sells cheap RAM or a cheap fast chip but charges up to 10x for both; the Spark's 200Gbps NIC allows linking units.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DGX Spark",
+        "Nvidia",
+        "RTX 5090",
+        "RTX Pro 6000",
+        "Ubuntu"
+      ],
+      "claims": [
+        {
+          "t": 548,
+          "text": "Linux on ARM is hell, so the Spark is only useful for inference.",
+          "kind": "claim"
+        },
+        {
+          "t": 618,
+          "text": "Nvidia makes buyers pay 10x or more to get both lots of RAM and a high-end chip.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 662,
+      "end": 753,
+      "title": "Aux Alpha served on Huawei chips",
+      "summary": "The anonymous Aux Alpha model on OpenRouter and Open Code offered huge free throughput and turned out to be GLM 5.3 Flash. Z.ai served all that traffic on Huawei chips with per-token cost comparable to Nvidia GPUs.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Aux Alpha",
+        "GLM 5.3",
+        "Huawei",
+        "OpenRouter",
+        "Open Code",
+        "Xiaomi",
+        "Z.ai"
+      ],
+      "claims": [
+        {
+          "t": 707,
+          "text": "A Chinese lab served massive traffic with no Nvidia hardware in its stack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 753,
+      "end": 988,
+      "title": "Mac Studio M5 Ultra threatens DGX Spark",
+      "summary": "Apple's new Mac Studio M5 Ultra offers up to 512GB of unified memory at 1.2TB/s and 10x faster time to first token than the M1 Ultra. Theo argues its memory bandwidth is close to the 5090 and far above the Spark, killing the Spark category.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Apple",
+        "Mac Studio",
+        "M5 Ultra",
+        "M5 Max",
+        "DGX Spark",
+        "RTX 5090",
+        "RTX Pro 6000",
+        "Cerebras",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 823,
+          "text": "Time to first token on an M5 Ultra Mac Studio is 10 times faster than on an M1 Ultra.",
+          "kind": "claim"
+        },
+        {
+          "t": 939,
+          "text": "The M5 Ultra kills almost every reason to buy a DGX Spark.",
+          "kind": "claim"
+        },
+        {
+          "t": 964,
+          "text": "This is Apple's first real play in the AI space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 988,
+      "end": 1214,
+      "title": "OpenAI's Jalapeno chip per SemiAnalysis",
+      "summary": "SemiAnalysis reports OpenAI's Jalapeno is a general inference chip with 216GB of HBM4, 700W and 13.4 petaflops FP4, beating Nvidia, AMD and Google chips on tokens per megawatt. It hit over 700 TPS per user on DeepSeek R1 at concurrency one, though only smaller models were tested.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Jalapeno",
+        "OpenAI",
+        "SemiAnalysis",
+        "Nvidia",
+        "Blackwell",
+        "Rubin",
+        "AMD",
+        "Google",
+        "DeepSeek R1",
+        "GPT-OSS",
+        "Codex",
+        "Jensen Huang"
+      ],
+      "claims": [
+        {
+          "t": 1077,
+          "text": "Jalapeno is a generalized inference chip, not one optimized only for OpenAI models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1191,
+          "text": "OpenAI is limited by data center power, so tokens per megawatt is what matters.",
+          "kind": "claim"
+        },
+        {
+          "t": 1214,
+          "text": "Electricity is going to be a big deal for AI.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1214,
+      "end": 1324,
+      "title": "Jensen Huang responds on Jim Cramer",
+      "summary": "Theo watches Jensen tell Jim Cramer he is fine with OpenAI's chip, noting many XPU projects get canceled and Nvidia's market share is growing. Theo mocks it as sounding scared.",
+      "kind": "reaction",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Jensen Huang",
+        "Jim Cramer",
+        "Nvidia",
+        "Jalapeno",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1324,
+      "end": 1418,
+      "title": "Hugging Face purchase and Terafab",
+      "summary": "Theo reads Nvidia buying Hugging Face as a good-faith push for open training, which still happens on CUDA and sells more chips. Elon Musk's Terafab chip fab, 25 times the size of Apple Park, shows even Nvidia's big customers want out.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Hugging Face",
+        "Nvidia",
+        "Terafab",
+        "Elon Musk",
+        "SpaceX AI",
+        "Tesla",
+        "Anthropic",
+        "Intel"
+      ],
+      "claims": [
+        {
+          "t": 1324,
+          "text": "Nvidia's Hugging Face bid aims to encourage more training, which keeps customers on CUDA.",
+          "kind": "claim"
+        },
+        {
+          "t": 1371,
+          "text": "Elon has more GPUs than Anthropic, which now rents GPUs from him.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1418,
+      "end": 1463,
+      "title": "AMD investment disclosure",
+      "summary": "Theo discloses he owns AMD stock as a regular buyer. He says AMD is far behind and will take a while to catch up.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "AMD"
+      ],
+      "claims": [
+        {
+          "t": 1440,
+          "text": "AMD is a potential big winner but is very behind for now.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1463,
+      "end": 1530,
+      "title": "Nvidia has reason to be scared",
+      "summary": "AI tools help chipmakers like OpenAI catch up faster, so labs may compete with Nvidia directly. Theo repeats that the future will be fought on electricity.",
+      "kind": "outro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Nvidia",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1485,
+          "text": "The future is going to be fought on electricity rather than chips.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 128,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Offers search and fetch APIs plus hosted Chromium browsers so agents can access web content curl cannot reach."
+    },
+    {
+      "t": 1418,
+      "name": "AMD",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo owns AMD stock bought normally and says the company is far behind Nvidia's competitors for now."
+    }
+  ]
+}

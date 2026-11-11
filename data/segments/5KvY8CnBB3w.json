@@ -1,0 +1,431 @@
+{
+  "video": {
+    "id": "5KvY8CnBB3w",
+    "title": "Stop Pretending You Understand Your Codebase",
+    "url": "https://youtu.be/5KvY8CnBB3w",
+    "date": "2026-09-07",
+    "duration": 1716,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The myth of total understanding"
+      },
+      {
+        "start": 152,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 237,
+        "title": "Defining partial understanding"
+      },
+      {
+        "start": 335,
+        "title": "Programming as theory building"
+      },
+      {
+        "start": 570,
+        "title": "The reality of legacy systems"
+      },
+      {
+        "start": 757,
+        "title": "Working with incomplete theories"
+      },
+      {
+        "start": 946,
+        "title": "Efficiency and mental load"
+      },
+      {
+        "start": 1184,
+        "title": "Trade-offs in software"
+      },
+      {
+        "start": 1292,
+        "title": "Pure vs. impure engineering"
+      },
+      {
+        "start": 1577,
+        "title": "The future of vibe coding"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 136,
+      "title": "Nobody understands large important codebases",
+      "summary": "Theo argues that the more important and larger a codebase is, such as operating systems or Postgres, the less anyone understands all of it. Good developers have intuition for where things should go rather than memorized files, and he introduces Sean's article defending not understanding your codebase.",
+      "kind": "intro",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Postgres",
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "If you fully understand all the code in your projects, you are probably not working on very important or serious things.",
+          "kind": "claim"
+        },
+        {
+          "t": 69,
+          "text": "A good codebase is one where people can find the right place for something quickly, not one where everyone knows where everything is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 246,
+      "title": "Depot sponsor read",
+      "summary": "Depot pitched as a fix for slow Docker builds, CI and remote agent sandboxes, with shared layer caching across team and CI and up to 40x faster Docker builds. Running depot claude starts Claude in an isolated sandbox built from your Docker image.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Claude Code",
+        "PostHog",
+        "Docker"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "Depot claims up to 40 times faster real-world Docker builds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 338,
+      "title": "Small-codebase vs large-codebase programmers",
+      "summary": "Sean contrasts devs on small low-turnover codebases like Redis or The Witness with those on huge high-turnover ones like Google search or GitHub, saying the first group is overrepresented online. Theo agrees partial understanding is fine but says depth should vary by area and you should know how pieces fit together.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Sean",
+        "Redis",
+        "The Witness",
+        "GitHub",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "You should understand how pieces of a big codebase come together before changing your isolated section, without knowing every piece's internals.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 517,
+      "title": "Naur's programming as theory building",
+      "summary": "Peter Naur's paper says code is a byproduct of the programmer's theory, which can't be fully written down, and that a new team should rebuild from scratch. Theo connects this to agents, which are a 100% turnover team every new thread, and says setting up codebases for fresh capable agents is a rewarding challenge.",
+      "kind": "reaction",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Peter Naur",
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "There is no way to write everything an agent needs to know about a codebase as prose; intuition built over time can't be fully captured.",
+          "kind": "claim"
+        },
+        {
+          "t": 427,
+          "text": "Agents are like 100% team turnover because every new thread starts with no memory of the previous one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 517,
+      "end": 679,
+      "title": "Why large systems can't be rewritten from scratch",
+      "summary": "Sean says big systems have thousands of quirks no team can reimplement, illustrated with the wicked features article and XKCD spacebar heating joke. Successful rewrites carve the old system into chunks, and Theo says he always works in the existing codebase first before considering a rewrite, AI or not.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "XKCD",
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 611,
+          "text": "A successful rewrite starts by carving the existing codebase into isolated chunks and rewriting one at a time.",
+          "kind": "claim"
+        },
+        {
+          "t": 657,
+          "text": "You need enough understanding to contribute meaningfully to a codebase before considering a rewrite, and AI has not changed this.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 679,
+      "end": 770,
+      "title": "Gemini-backed Rust rewrite DM rant",
+      "summary": "Theo describes a DM citing a hallucinated Gemini 3.1 Pro chat claiming T3 Code, VS Code and Cursor are doomed because each thread spawns a new Electron instance, followed by a plug for the sender's Rust alternative. He says such rewriters make competent rewriters look bad.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "Gemini 3.1 Pro",
+        "T3 Code",
+        "VS Code",
+        "Cursor",
+        "Electron",
+        "Codex",
+        "Claude Code",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 701,
+          "text": "Threads in Electron apps like Codex or Claude Code do not each spawn a new Electron instance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 770,
+      "end": 839,
+      "title": "Abandoned codebases get revived",
+      "summary": "Sean notes big companies often have codebases nobody knows anymore, and he has revived them by understanding one flow end to end and branching out. Theo adds that AI makes ramping up on legacy code easier by answering questions and verifying behavior.",
+      "kind": "reaction",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 793,
+          "text": "AI makes ramping up on an unfamiliar legacy codebase much easier, even without the original developers' historical knowledge.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 839,
+      "end": 951,
+      "title": "Everyone has an incorrect theory: Twitch GraphQL story",
+      "summary": "Theo tells of a top full stack dev at Twitch who never had to run the GraphQL codegen command that generates TypeScript types from the schema and was confused by type errors. Being effective requires not knowing everything.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "GraphQL",
+        "TypeScript",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 929,
+          "text": "Learning everything about a codebase costs so much effort it stops you from getting work done.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 951,
+      "end": 1065,
+      "title": "Offloading details to tools like TypeScript",
+      "summary": "Theo says TypeScript freed his brain from checking types on every call, so he understood less detail but shipped faster with fewer bugs. He recommends offloading tedium to compilers, linters or AI, and says new devs struggle moving from codebases they wrote to large existing ones at places like Twitch and Amazon.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript",
+        "Twitch",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "Automate anything that frees brain space from details, via compilers, type checkers, linters or AI, as long as overall understanding doesn't drop.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1042,
+          "text": "New devs should go into their first job knowing they can't know everything in the codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1065,
+      "end": 1181,
+      "title": "Working confidently with partial theories",
+      "summary": "Sean says modern systems are too big for any team to hold, so engineers must make educated guesses and own the consequences. Naur's 1985 examples were 200,000 line programs and GCC grew from about 100,000 lines in 1987 to over 14 million in 2015; Theo notes compilers are easier to rewrite because of testable inputs and outputs, as with Bun's Rust rewrite.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents"
+      ],
+      "things": [
+        "GCC",
+        "Bun",
+        "Peter Naur",
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 1134,
+          "text": "GCC grew from about 100,000 lines in 1987 to over 14 million lines by 2015.",
+          "kind": "claim"
+        },
+        {
+          "t": 1158,
+          "text": "Compilers are easier to rewrite because verifiable inputs and outputs allow strong end-to-end tests, unlike user-facing products.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1181,
+      "end": 1291,
+      "title": "Theory building is one tradeoff among many",
+      "summary": "Sean says LLMs make a detailed mental theory harder but give a quick partial theory, and lists other things that hurt understanding: other contributors, legal features like accessibility, turnover, security upgrades and dependencies. Theo adds supporting iOS or Android as complexity worth accepting.",
+      "kind": "reaction",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 1203,
+          "text": "LLMs make a detailed mental theory harder to build but let you build and leverage a partial theory quickly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1291,
+      "end": 1447,
+      "title": "Pure vs impure software engineering",
+      "summary": "Sean's older article splits pure engineering, solving technical problems perfectly as in open source libraries, from impure engineering, solving real problems efficiently at paid jobs. Theo says what feels like real engineering and what earns money barely overlap, which fuels fights on Twitter.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Sean",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 1357,
+          "text": "The work that feels like real engineering and the work that makes engineers worth paying have almost no overlap.",
+          "kind": "claim"
+        },
+        {
+          "t": 1425,
+          "text": "At work you are paid to adopt the employer's engineering values, which may mean sacrificing a full theory of the codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1447,
+      "end": 1585,
+      "title": "Reactions on Lobsters and Hacker News",
+      "summary": "Sean's post was tagged vibe coding on Lobsters, and an HN commenter dismissed him as writing vocabulary explainers. Theo says understanding your tech lead and team matters and that engineers who can't work with others to solve real problems are worse than an LLM.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Lobsters",
+        "Hacker News",
+        "Seth Godin",
+        "Sean"
+      ],
+      "claims": [
+        {
+          "t": 1561,
+          "text": "If you cannot work with your team and users to solve real problems, you are worse than an LLM now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1585,
+      "end": 1675,
+      "title": "Rewriting T3 Code mobile in SwiftUI unread",
+      "summary": "Responding to Nick's tweet predicting hands-off vibe coding as code volume explodes, Theo says he is porting the T3 Code mobile app from React Native to SwiftUI without reading any of the 60,000+ lines. He steers it using failure cases and knowledge of the original, with only one or two bugs like project selection needing more.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "SwiftUI",
+        "React Native",
+        "Nick"
+      ],
+      "claims": [
+        {
+          "t": 1585,
+          "text": "As AI multiplies code volume, fully hands-off vibe coding will become the default (Nick's prediction, which Theo agrees with).",
+          "kind": "prediction"
+        },
+        {
+          "t": 1653,
+          "text": "Theo's T3 Code mobile SwiftUI port is 60,000+ lines he has not read a single line of.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1675,
+      "end": 1720,
+      "title": "Outro and thanks to Sean",
+      "summary": "Theo recommends Sean's blog and says he both understands his codebases better than ever and less than ever, which feels like being a new developer again.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Sean"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 136,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims shared Docker layer caching across team and CI, up to 40x faster builds, and depot claude for isolated agent sandboxes."
+    }
+  ]
+}

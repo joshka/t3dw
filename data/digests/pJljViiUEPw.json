@@ -1,0 +1,59 @@
+{
+  "id": "pJljViiUEPw",
+  "tldr": "Astra on ultrafast is fun to build with but costs 6x, so Theo says skip the $500 plan for now.",
+  "watch": "<b>Skim 12:00–23:30</b> for the Slopolytics build and its cost",
+  "summary": "OpenAI's ultrafast mode runs GPT-6 Astra at 320 to 340 tokens per second, and output goes from $50 to $300 per million tokens. Reviewing two small PRs cost Theo $600, and a few UI tweaks used 3% of his $500 plan. He built Slopolytics with it in a thread of 50+ quick messages, at about $550 against $90 on standard Astra and $12 on GPT-6.1 Sol. He says he wouldn't have built it at all without the in-the-loop speed. Tibo has confirmed GPT-6.1 Sol ultrafast is coming, and at the same 6x multiplier it would cost about what standard Astra does. For now he only burns ultrafast before limit resets and advises against the $500 tier.",
+  "points": [
+    {
+      "t": 47,
+      "lead": "Ultrafast costs 6x.",
+      "text": "$300 per million output tokens versus $50, and $450 for long context",
+      "detail": "Cache reads cost $6 per million and cache writes $75 ([3:51](https://youtu.be/pJljViiUEPw?t=231))."
+    },
+    {
+      "t": 187,
+      "lead": "$600 for two small PR reviews.",
+      "text": "Both PRs were under 100 lines; the $500 plan lasts about 2.1 hours",
+      "detail": "The $500 ultrafast plan gives about $1,000 of usage a week ([4:37](https://youtu.be/pJljViiUEPw?t=277))."
+    },
+    {
+      "t": 421,
+      "lead": "Tool calls become the bottleneck.",
+      "text": "When inference drops to 30 seconds, waiting on tools can double runtime",
+      "detail": "He told Astra to avoid slow tools like the preview browser. It handled a stream of mid-run steering messages fine, which he says feels like the flow state of hand coding."
+    },
+    {
+      "t": 581,
+      "lead": "A few tweaks cost 3% of $500.",
+      "text": "$46.32 on ultrafast, $7.72 on standard Astra, $1.10 on GPT-6.1 Sol",
+      "detail": "ThePrimeagen burned over half his limit in an hour ([11:36](https://youtu.be/pJljViiUEPw?t=696)). He says \"When you give users a knob, they will turn it all the way.\""
+    },
+    {
+      "t": 720,
+      "lead": "Slopolytics was built on ultrafast.",
+      "text": "Astra's ugly 90-second draft overtook Opus 5.5's prettier 15 to 20 minute draft",
+      "detail": "The thread had 50+ messages, often five prompts in four minutes with replies under 30 seconds. Features like the model comparison panel and hover highlighting came from that back and forth ([17:47](https://youtu.be/pJljViiUEPw?t=1067))."
+    },
+    {
+      "t": 948,
+      "lead": "Slopolytics groups models by family.",
+      "text": "Artificial Analysis shows only max reasoning, so in-family comparisons are impossible",
+      "detail": "With reasoning toggles, Sonnet looks very token-inefficient on max but reasonable on high, using fewer tokens than Opus."
+    },
+    {
+      "t": 1270,
+      "lead": "$550 versus $12 on Sol.",
+      "text": "He argues the real alternative was not building it at all",
+      "detail": "Measured speeds were about 30 TPS regular, 60 fast and 320 to 340 ultrafast. He says he makes better UIs with Astra than with Fable or Opus because he stays in the loop."
+    },
+    {
+      "t": 1502,
+      "lead": "GPT-6.1 Sol ultrafast is coming.",
+      "text": "Tibo confirmed it; at 6x it would cost about what standard Astra does",
+      "detail": "He thinks it could make the $500 plan a good value. Until then he only uses ultrafast to burn limits before resets and says not to upgrade to $500 for it ([25:48](https://youtu.be/pJljViiUEPw?t=1548))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

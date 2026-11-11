@@ -1,4 +1,4 @@
-// One-off: convert the hand-written prototype digest (markdown + inline HTML) into data/digests/<id>.json.
+// One-off: convert the first-session prototype digest (written by Claude in conversation) (markdown + inline HTML) into data/digests/<id>.json.
 // Future digests are generated straight to JSON; this only carries over the first 10.
 //
 //   node pipeline/import-digest.ts prototype/2026-11-10-theo-last10.md

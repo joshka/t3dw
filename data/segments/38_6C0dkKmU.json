@@ -1,0 +1,624 @@
+{
+  "video": {
+    "id": "38_6C0dkKmU",
+    "title": "finally a good small model",
+    "url": "https://youtu.be/38_6C0dkKmU",
+    "date": "2026-10-09",
+    "duration": 2470,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of small models"
+      },
+      {
+        "start": 142,
+        "title": "Security with Code Rabbit"
+      },
+      {
+        "start": 220,
+        "title": "Haiku 5.5 announcement"
+      },
+      {
+        "start": 420,
+        "title": "Context and pricing strategy"
+      },
+      {
+        "start": 536,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 711,
+        "title": "Slopalytics and cost efficiency"
+      },
+      {
+        "start": 1180,
+        "title": "Platform and integration updates"
+      },
+      {
+        "start": 1310,
+        "title": "Real-world agentic use cases"
+      },
+      {
+        "start": 1696,
+        "title": "Coding and PR auditing"
+      },
+      {
+        "start": 2208,
+        "title": "Portfolio strategy and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 136,
+      "title": "Anthropic's weak small models and Haiku 5.5",
+      "summary": "Haiku 4.5 launched October last year, was expensive, and Theo configured his agents to avoid it, even having Claude call GPT-6.1 Sol instead. After Opus 5.5 and Sonnet 5.5 broke the poor-distillation pattern, he introduces Haiku 5.5 as the missing cheap sub-agent model.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Haiku 4.5",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Fable 5.2",
+        "Mythos 5.2",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Anthropic historically focuses on its biggest model and poorly distills it into cheaper ones, which is why Opus quality dropped up to Opus 5.",
+          "kind": "claim"
+        },
+        {
+          "t": 23,
+          "text": "Haiku 4.5 should be avoided entirely because it is not good.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 226,
+      "title": "CodeRabbit security review sponsor read",
+      "summary": "CodeRabbit gives security callouts in PRs with a fix button that runs approved models, plus repo-wide deep scans that take 30 to 60 minutes. Theo says he addressed over half the findings from two scans.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "CodeRabbit"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "Most strong coding models refuse security work, while CodeRabbit has arranged access to models that will give real security feedback.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 226,
+      "end": 322,
+      "title": "Haiku 5.5 announcement and Sonnet cache cut",
+      "summary": "Anthropic pitches Haiku 5.5 for summaries, compaction, classification, sub-agent work, support and browser use, at about 75% lower cost than Haiku 4.5. Theo is most excited that Sonnet 5.5's cache read price was halved, since it had matched Opus.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Haiku 4.5",
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Slopolytics",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 322,
+          "text": "Cache reads make up about 30 to 50% of an agentic bill, so Sonnet 5.5 having Opus's cache read price erased most of the price gap.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 322,
+      "end": 413,
+      "title": "Haiku 5.5 and Sonnet 5.5 pricing",
+      "summary": "Sonnet 5.5 cache reads dropped from 20 cents to 10 cents per million, matching GPT-6.1 Sol. Haiku 5.5 costs 1 cent per million cache reads, 12.5 cents cache writes, 10 cents input and 50 cents output, versus $5 output for Haiku 4.5 and $10 for Sonnet 5.5.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Sonnet 5.5",
+        "Haiku 4.5",
+        "GPT-6.1 Sol",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 368,
+          "text": "Haiku 5.5 is about 20x cheaper than Sonnet 5.5 on input and output tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 413,
+      "end": 525,
+      "title": "The 100k context price tier",
+      "summary": "Above 100k tokens of context Haiku 5.5's price rises 5x, for example output goes from 50 cents to $2.50 per million. Theo reads this as making short classification jobs nearly free while protecting Anthropic from heavy Claude Code use; Lydia suggests setting Haiku's auto-compact window to 100k.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 436,
+          "text": "Larger contexts need much more RAM to hold, which justifies higher pricing past a threshold.",
+          "kind": "claim"
+        },
+        {
+          "t": 502,
+          "text": "Setting Haiku 5.5's auto-compact window to 100k keeps it and its sub-agents in the cheaper price tier.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 525,
+      "end": 615,
+      "title": "Benchmarks against Haiku 4.5 and Luna",
+      "summary": "Haiku 5.5 more than doubles Haiku 4.5 on most benchmarks and went from zero to almost 40% on Terminal Bench, while GPT-6 Luna scored 16.4%. It also beats Luna substantially on computer use.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Haiku 4.5",
+        "Luna"
+      ],
+      "claims": [
+        {
+          "t": 549,
+          "text": "Haiku 5.5 more than doubled Luna's Terminal Bench score.",
+          "kind": "claim"
+        },
+        {
+          "t": 593,
+          "text": "Haiku 5.5 looks like a solid small model for computer use work.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 615,
+      "end": 702,
+      "title": "Speed and ThePrimeagen's no-reasoning results",
+      "summary": "Haiku 5.5 runs at 100 to 200 TPS depending on provider, and Theo saw around 180 TPS in Claude Code. ThePrimeagen got worse pass rates than Luna with reasoning off, which Theo attributes to Anthropic models being trained poorly for no-reasoning use.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Luna",
+        "ThePrimeagen",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 638,
+          "text": "OpenAI trains its models to work well with reasoning off and Anthropic does not.",
+          "kind": "claim"
+        },
+        {
+          "t": 659,
+          "text": "For no-reasoning categorization work, use a dedicated classification API rather than Haiku, unless you need vision, in which case Luna is likely better.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 702,
+      "end": 881,
+      "title": "Slopolytics tokens per task and Anthropic Pareto line",
+      "summary": "Sonnet 5.5 on max averaged almost 200k tokens per task versus 78k for Fable, costing more than Fable 5.1. With max levels hidden, Haiku 5.5 is the cheapest Anthropic option, Opus costs almost five times as much for similar scores, and the Pareto line runs Haiku, Sonnet high, then Opus.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Slopolytics",
+        "Artificial Analysis",
+        "Haiku 5.5",
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6.1 Sol",
+        "Haiku 4.5"
+      ],
+      "claims": [
+        {
+          "t": 813,
+          "text": "On aggregate Artificial Analysis scores, Sonnet 5.5 performs worse than Opus 5.5 at the same or slightly higher cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 768,
+          "text": "GPT-6.1 Sol on low costs about the same as Haiku 5.5 on low because of token efficiency.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 881,
+      "end": 1045,
+      "title": "Adding other labs' models to the chart",
+      "summary": "On linear pricing Sonnet X-High costs $2.75 per task while Sonnet 5.5 Max costs $7.60. Gemini 4 Argon and Grok add nothing, GPT-6 Astra low joins the Pareto line, Luna extends it leftward, and GPT-6.1 Sol largely displaces Haiku; MiMo 2.5 Pro is noted as an underrated open-weight value.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "other-models",
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Slopolytics",
+        "Gemini 4 Argon",
+        "Grok",
+        "GPT-6 Astra",
+        "Luna",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5",
+        "MiMo 2.5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 904,
+          "text": "Do not use Sonnet 5.5 on Max reasoning.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1022,
+          "text": "For best intelligence per dollar on API pricing, the stack is GPT-6 Luna, GPT-6.1 Sol and Opus 5.5.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1045,
+      "end": 1180,
+      "title": "Reasons to pick Haiku within one provider",
+      "summary": "Sol and Luna remain slightly better per dollar, but Haiku 5.5 makes sense for teams with Anthropic spend commitments, Claude Code-only subscribers, or Opus orchestrating same-family models. Theo recounts mocking a reply defending Haiku 4.5, and updated data shows Sonnet shifted left after the cache price cut.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Haiku 4.5",
+        "GPT-6.1 Sol",
+        "Luna",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Claude Code",
+        "Codex",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1090,
+          "text": "Using Haiku is no longer irresponsible the way it was with Haiku 4.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1180,
+      "end": 1312,
+      "title": "API credits for Claude subscribers",
+      "summary": "Claude 20x ($200) subscribers now get $200 of API credit monthly and 5x subscribers get $100, so apps built in Claude Code can embed Haiku or Sonnet. Theo says Anthropic changed a worse plan after talking with him, and the Python and TypeScript SDKs gain computer and browser use.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code",
+        "Codex",
+        "Agent SDK",
+        "Haiku 5.5",
+        "Grok",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1247,
+          "text": "Anthropic had planned something worse for subscription and SDK integrations and changed course after listening to people like Theo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1312,
+      "end": 1470,
+      "title": "Opus with Haiku sub-agents egg drop demo",
+      "summary": "In Anthropic's demo Opus 5.5 alone took 3.5 minutes, 25 attempts and $0.47 to design a safe egg drop, while Opus with 10 Haiku 5.5 sub-agents took under a minute, 86 attempts and $0.14. Theo says Haiku wins where many verified tries beat one careful try and plans to stop forcing Opus or Sol sub-agents in his Claude MD.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Haiku 5.5",
+        "Sonnet 5.5",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1312,
+          "text": "Haiku 5.5's best use is being called by agents and applications, not being selected directly as a coding model.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1424,
+          "text": "For tasks where more attempts beat smarter attempts, Haiku 5.5 will dominate.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1470,
+      "end": 1653,
+      "title": "Community video and design demos",
+      "summary": "A community-made video built with Haiku 5.5 cost 60 cents and took under 20 minutes. Front-end designs are decent with Anthropic's design skill and revert to generic LLM design without it, while Grok's outputs are far worse.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models",
+        "other-models"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Opus 5.5",
+        "Grok",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 1562,
+          "text": "The new Claude design skill substantially improves Anthropic models' front-end output.",
+          "kind": "claim"
+        },
+        {
+          "t": 1632,
+          "text": "Haiku 5.5 may make the $20 Claude plan usable for code.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1653,
+      "end": 1699,
+      "title": "Haiku auditing T3 Code's open PRs",
+      "summary": "T3 Code has about 1,500 open PRs, and Theo sets Haiku 5.5 to find performance-related PRs and categorize all of them into an HTML page.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1699,
+      "end": 1833,
+      "title": "Fish slop game test and its cost",
+      "summary": "Haiku 5.5's fish slop build lacks mouse movement and sound, has bad corners and early alien timing; Theo says its lows beat GPT-6 Astra's but its highs are a tenth as high. It cost about $1, with 9.73 million cache read tokens and 47 of 51 requests over the 100k tier.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "GPT-6 Astra",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 1810,
+          "text": "Capping the context at 100k would have made the game cheaper but probably much worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1833,
+      "end": 1898,
+      "title": "PR audit results and merging with Opus",
+      "summary": "Haiku found 40 performance PRs but called them merge ready only because GitHub reported clean. Theo pastes one, a retry fix from 18 seconds to 6 milliseconds, into Opus and asks it to verify, fix and merge.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Opus 5.5",
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1898,
+      "end": 2033,
+      "title": "Writing code is the cheap part",
+      "summary": "Theo argues the costly parts of agentic coding are gathering context, verification, tests and retries, while emitting a code file from cached context costs pennies even on Fable. Haiku is useful for exploration, research and multiple verifiable attempts, not as the coder.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1943,
+          "text": "Generating 500 output tokens once input is cached costs only a few pennies even on the most expensive Fable.",
+          "kind": "claim"
+        },
+        {
+          "t": 1988,
+          "text": "For most problems the smarter model should write the code, with Haiku used for prep and verification work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2033,
+      "end": 2167,
+      "title": "Haiku hits GitHub rate limit, Opus orchestrates",
+      "summary": "Haiku's parallel fetches used most of the 5,000 GitHub requests per hour, saved error bodies as data, and stopped without scheduling a retry, locking Theo out of T3 Code's GitHub integration. Rerunning on Opus with Haiku sub-agents, Opus plans roughly 100 agents at 15 PRs each.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Opus 5.5",
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2077,
+          "text": "Small models corner themselves and create problems for the user as well as themselves.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2167,
+      "end": 2280,
+      "title": "Failure cost and the Opus plus Haiku lineup",
+      "summary": "If Opus solves a task in 100k tokens and Haiku burns a million failing, Haiku costs more. With full Haiku data, Opus and Haiku cover Anthropic's Pareto line and Sonnet offers almost nothing.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Haiku 5.5",
+        "Sonnet 5.5",
+        "GPT-6.1 Sol",
+        "Luna"
+      ],
+      "claims": [
+        {
+          "t": 2256,
+          "text": "You can skip Sonnet 5.5 entirely and use only Opus and Haiku.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2280,
+      "end": 2369,
+      "title": "GPT-6.1 Sol as a second-opinion auditor",
+      "summary": "Theo treats GPT-6.1 Sol as a different model family that offers an outside perspective. His skills have Opus write code and consult Sol before opening PRs, which he says lets him land code faster.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 2325,
+          "text": "Having Sol review Opus's work before PRs catches the mistakes Opus misses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2369,
+      "end": 2486,
+      "title": "Verdict and outlook for Fable and OpenAI",
+      "summary": "Haiku 5.5 now sits near Luna on cost versus intelligence, and Anthropic has one small model that is sometimes worth using. Theo hopes Fable 5.5 matches the 5.5 lineup and says OpenAI should worry because his Claude subs are more useful than Codex.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Haiku 5.5",
+        "Luna",
+        "Fable 5.2",
+        "GPT-6 Astra",
+        "Codex",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 2439,
+          "text": "OpenAI needs its next Astra training run to be excellent because Anthropic is now dominating.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 136,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He ran repo deep scans and addressed over half the findings, some of them serious enough he wants them censored."
+    }
+  ]
+}

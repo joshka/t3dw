@@ -1,0 +1,585 @@
+{
+  "video": {
+    "id": "ND_kRgU_WlY",
+    "title": "You can rewrite typescript in rust for $420k",
+    "url": "https://youtu.be/ND_kRgU_WlY",
+    "date": "2026-10-10",
+    "duration": 2860,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Announcing TS-Rust"
+      },
+      {
+        "start": 149,
+        "title": "Vector search with Qdrant"
+      },
+      {
+        "start": 261,
+        "title": "The history of TSC"
+      },
+      {
+        "start": 416,
+        "title": "Why the checker is complex"
+      },
+      {
+        "start": 555,
+        "title": "The case for Go and Rust"
+      },
+      {
+        "start": 804,
+        "title": "Inside the TS-Rust port"
+      },
+      {
+        "start": 1047,
+        "title": "Benchmarking results"
+      },
+      {
+        "start": 1209,
+        "title": "Beyond performance"
+      },
+      {
+        "start": 1375,
+        "title": "The future of AI infrastructure"
+      },
+      {
+        "start": 1697,
+        "title": "Architecting for the agent era"
+      },
+      {
+        "start": 2060,
+        "title": "The engineering behind the demo"
+      },
+      {
+        "start": 2666,
+        "title": "Concluding thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 135,
+      "title": "TS Rust announcement and headline numbers",
+      "summary": "Theo announces TS Rust, a Rust rewrite of the TypeScript compiler, type checker and LSP built by agents over 5 months without him reading code. He says $400,000 of Codex tokens reached about 84% compatibility, while Opus 5.5 finished it in 2 weeks for about $20,000; it is 12.5x faster than TypeScript 6 and about 2x faster than TS Go, with Bun Check being even faster.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "TS Rust",
+        "Opus 5.5",
+        "Codex",
+        "TS Go",
+        "Bun Check",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "$400,000 of Codex tokens got nowhere while $20,000 of Opus 5.5 completed the port in 2 weeks.",
+          "kind": "claim"
+        },
+        {
+          "t": 46,
+          "text": "The furthest OpenAI models got was roughly 84% compatibility.",
+          "kind": "claim"
+        },
+        {
+          "t": 88,
+          "text": "TS Rust is 12.5x faster than TypeScript 6 and about 2x faster than TS Go.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 135,
+      "end": 266,
+      "title": "Sponsor read for Qdrant vector search",
+      "summary": "Qdrant is an open source, Rust-based vector search engine available as cloud or self-hosted. His team uses the cloud version to search his videos, dedupe T3 Code GitHub issues, and index thumbnail faces, where vague queries beat keyword search.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Qdrant",
+        "T3 Code",
+        "Canva",
+        "Discord"
+      ],
+      "claims": []
+    },
+    {
+      "start": 266,
+      "end": 422,
+      "title": "What the TypeScript compiler does and esbuild",
+      "summary": "TSC turns TypeScript into JavaScript by stripping type syntax, which is borderline trivial. esbuild, written in Go by Evan Wallace, made transpiling and bundling fast but does not type check.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "TypeScript",
+        "esbuild",
+        "Figma"
+      ],
+      "claims": [
+        {
+          "t": 355,
+          "text": "Turning TypeScript files into JavaScript files is easy, borderline trivial.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 422,
+      "end": 556,
+      "title": "Why type checking is the hard and slow part",
+      "summary": "Type checking is where most compile time goes, so big codebases split transpilation from checking; at Twitch this took hot reload from 30 to 60 seconds down to under 5. The TypeScript type system is Turing complete (someone ported Doom into it), and encoding JavaScript's quirks in another language is much harder.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript",
+        "Twitch",
+        "esbuild"
+      ],
+      "claims": [
+        {
+          "t": 511,
+          "text": "Rewriting the TypeScript checker in a non-JavaScript language is inherently hard because it must faithfully encode JavaScript's weirdness.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 556,
+      "end": 802,
+      "title": "Why Microsoft picked Go for TS Go",
+      "summary": "Despite being a Go hater, Theo argues Go fits JavaScript tooling: built-in concurrency, syntax close to JS for line-by-line porting, and garbage collection whose pauses wash out in multi-second jobs like compiling. GC latency spikes only matter for millisecond-scale request handling.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Go",
+        "TS Go",
+        "Microsoft",
+        "Rust",
+        "Melkey"
+      ],
+      "claims": [
+        {
+          "t": 580,
+          "text": "Go is probably the right language for most JavaScript build and dev tooling.",
+          "kind": "claim"
+        },
+        {
+          "t": 760,
+          "text": "Garbage collection barely matters for long-running processes like compiling large apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 802,
+      "end": 921,
+      "title": "Opus ported TS Go to Rust line by line",
+      "summary": "Opus did not port from JavaScript; it faithfully ported the Go version to Rust, including a Go standard library crate and goroutines reimplemented in runtime.rs. The first build was 2 to 3x slower than Go, so he set a /goal to be at least 2x faster and let it run for 2 weeks across six Claude accounts.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "TS Rust",
+        "Opus 5.5",
+        "TS Go",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 802,
+          "text": "Porting all of TypeScript directly from JS to Rust would not have been viable for the models.",
+          "kind": "claim"
+        },
+        {
+          "t": 876,
+          "text": "Go was a much better starting point for a Rust port than JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 921,
+      "end": 1013,
+      "title": "Real cost of the port on Claude subscriptions",
+      "summary": "The Opus 5.5 work would have been about $24,000 at API prices, but it used 925% to 983% of one account's weekly limit, about 2.5 months of a Claude sub. With a free reset he estimates roughly $500 of subscription usage, which he calls good value.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 921,
+          "text": "The TS Rust work was about $24,000 of inference at full API prices.",
+          "kind": "claim"
+        },
+        {
+          "t": 945,
+          "text": "The work equalled about 10 weekly limits, roughly $500 of subscription usage.",
+          "kind": "claim"
+        },
+        {
+          "t": 991,
+          "text": "The Microsoft team did not waste effort, since AI could not have ported JS to Rust viably but could port Go to Rust.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1013,
+      "end": 1199,
+      "title": "Compatibility audit and benchmarks versus Bun Check",
+      "summary": "Of six issues opened, only one was specific to TS Rust; five were bugs in TSC 7 faithfully ported. TS Rust includes the Effect TS Go plugin, making it about 4x faster than Bun Check plus Effect for T3 Code, and Bun Check raised incorrect errors on Sentry and tRPC and failed on the Effect repo.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "t3-code"
+      ],
+      "things": [
+        "TS Rust",
+        "Bun Check",
+        "Effect",
+        "T3 Code",
+        "tRPC",
+        "Sentry",
+        "Excalidraw",
+        "TS Go"
+      ],
+      "claims": [
+        {
+          "t": 1036,
+          "text": "TS Rust ported TypeScript's own bugs, making it a true drop-in replacement for TSC 7.",
+          "kind": "claim"
+        },
+        {
+          "t": 1109,
+          "text": "For T3 Code, TS Rust is about 4x faster than Bun Check because Bun needs the Effect check on top.",
+          "kind": "claim"
+        },
+        {
+          "t": 1153,
+          "text": "He recommends Bun Check over TS Rust for most uses because he trusts it will be maintained.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1176,
+          "text": "TS Rust is typically 13x faster than TSC 6 and 2x faster than TS Go.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1199,
+      "end": 1289,
+      "title": "Silly reason: models supposedly couldn't do it",
+      "summary": "Rewriting TypeScript in another language was his impossible reach goal and a past Twitter flame war topic. He had never tried Anthropic models because of usage burn, but Opus 5.5 burned slowly enough, and now he is running out of tasks too hard for models.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "TS Rust"
+      ],
+      "claims": [
+        {
+          "t": 1267,
+          "text": "He is out of engineering ideas that are too much for current models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1289,
+      "end": 1380,
+      "title": "Real reason: WebAssembly without garbage collection",
+      "summary": "Go apps must bundle their garbage collector into WASM, making builds over 10MB with odd performance, which is why esbuild struggled with WASM. TS Go lost the ability to run TypeScript in browsers, V8 isolates and the old JS compiler APIs.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "WebAssembly",
+        "TS Go",
+        "esbuild",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1334,
+          "text": "It is hard to bundle a Go app as WASM under 10MB because the garbage collector must be included.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1380,
+      "end": 1493,
+      "title": "Inference cost falls fast at fixed intelligence",
+      "summary": "Artificial Analysis's cost efficiency chart shows Opus 5 costing $5.86 per task at the 50-point level and GPT-6.1 Sol matching it for 32 cents about 4 months later. The 30-point level fell from $2.50 in February to 3 cents by December.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Opus 5",
+        "GPT-6.1 Sol",
+        "DeepSeek-R1",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1447,
+          "text": "At a given level of intelligence, cost drops 10x a year at minimum.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1493,
+      "end": 1695,
+      "title": "Agent compute VMs get pricier as inference gets cheaper",
+      "summary": "Cursor Cloud gives each thread a free VM with 16 or 32GB RAM, affordable now because inference dwarfs VM cost. VM prices rise 25 to 30% a year from RAM demand while inference falls 10 to 100x, so soon running a model like GLM 5.3 Flash will cost less than its VM; Claude Code already gives subscribers credits for cloud compute.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code",
+        "GLM 5.3"
+      ],
+      "claims": [
+        {
+          "t": 1561,
+          "text": "Agent VM compute rises 25 to 30% a year while inference drops 10 to 100x a year.",
+          "kind": "claim"
+        },
+        {
+          "t": 1583,
+          "text": "Inference will soon be cheaper than the VM the agent runs on.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1606,
+          "text": "Free VMs for agents will not last.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1695,
+      "end": 1880,
+      "title": "How Cloudflare Workers use V8 isolates",
+      "summary": "Cloudflare runs code in V8 isolates spun up per request instead of per-customer Linux VMs, which is why it is cheap to run and not just cheaply priced. The trade-off is no file system, no native code and no persistent servers.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "V8",
+        "Vercel",
+        "Heroku",
+        "Hetzner"
+      ],
+      "claims": [
+        {
+          "t": 1858,
+          "text": "Cloudflare's low prices reflect genuinely lower costs, and Vercel charges similar margins on higher costs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1880,
+      "end": 2108,
+      "title": "Demo: full agent dev loop inside a V8 isolate",
+      "summary": "Using just-bash, Malte's in-memory fake bash, plus TS Rust compiled to WASM, a GPT-6.1 Sol agent built a working app entirely in an isolate using under 216MB RAM and about 4% CPU. The GPT-6 Astra version picked esbuild and used 2x the RAM idling; the demo works with the file system set read-only.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "just-bash",
+        "Vercel",
+        "TS Rust",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "esbuild",
+        "Cloudflare",
+        "Bolt"
+      ],
+      "claims": [
+        {
+          "t": 1997,
+          "text": "The whole agent, its environment and the app ran in under 216MB of RAM peaking at about 4% CPU.",
+          "kind": "claim"
+        },
+        {
+          "t": 2019,
+          "text": "WebAssembly is a poor fit for Go and an excellent fit for Rust.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2108,
+      "end": 2339,
+      "title": "Docker VMs versus V8 isolates in the stack",
+      "summary": "Traditional clouds run full operating systems per customer on Docker-style shims, so each container costs real resources. A Chrome tab is far cheaper than a Postgres Docker instance thanks to Google's billions spent on V8, which Cloudflare builds on.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Docker",
+        "AWS",
+        "Chrome",
+        "V8",
+        "Google",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2294,
+          "text": "Virtualizing whole operating systems at the app layer is wasteful compared to V8 isolates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2339,
+      "end": 2500,
+      "title": "Isolates as cheap build environments for agents",
+      "summary": "Isolates were good for hosting but not building, and Cloudflare sandboxes run on separate Docker compute. Faking a file system lets the whole dev loop run in a Worker, where idle time between inference tokens costs no CPU; he hints this relates to Lakebed.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "just-bash",
+        "TS Rust",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 2453,
+          "text": "As inference gets cheaper, isolate-based agent environments will become essential.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2500,
+      "end": 2655,
+      "title": "The prompts and environment work behind TS Rust",
+      "summary": "His prompts were short: trust your judgment, /goal to reach full TS Go compatibility with parallel sub-agents, then a goal of at least 2x faster. The real work was fixing the environment, like OS fixes for memory crashes and adding SSH access to other VPSes, acting as a manager removing blockers.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "agent-friendly-codebases",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "TS Rust",
+        "TS Go"
+      ],
+      "claims": [
+        {
+          "t": 2612,
+          "text": "Success came from the environment and setup for agents, not the prompts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2655,
+      "end": 2723,
+      "title": "Plug for his paid Mega Dev course",
+      "summary": "Mega Dev is his first paid course, aimed at employed developers maximizing AI use, taught with Angie, Kent and John Lindquist. He advises not paying out of pocket and getting an employer to expense it.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Mega Dev",
+        "Kent C. Dodds",
+        "John Lindquist",
+        "Egghead"
+      ],
+      "claims": [
+        {
+          "t": 2699,
+          "text": "Only buy the course if your employer pays for it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2723,
+      "end": 2870,
+      "title": "Reflection on testing crazy ideas with Opus",
+      "summary": "He recalls reverse engineering StackBlitz's WASM runtime and says he can now test long-held ideas by telling Opus to build them, including running the demo on Cloudflare. He says traditional engineering is dead and those dismissing AI dev will lack employment within 3 months.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "StackBlitz",
+        "Bolt",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2813,
+          "text": "People who think AI dev isn't the future will lack employment in 3 months.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 135,
+      "name": "Qdrant",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team uses Qdrant Cloud to search his videos, find duplicate T3 Code issues, and index thumbnail faces, beating keyword search on vague queries."
+    }
+  ]
+}

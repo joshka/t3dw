@@ -1,0 +1,513 @@
+{
+  "video": {
+    "id": "vu8X3YroB-w",
+    "title": "OpenAI fights back",
+    "url": "https://youtu.be/vu8X3YroB-w",
+    "date": "2026-09-29",
+    "duration": 1858,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to GPT-6.1 Soul"
+      },
+      {
+        "start": 97,
+        "title": "Sponsor message: Depot"
+      },
+      {
+        "start": 202,
+        "title": "Performance benchmarks and costs"
+      },
+      {
+        "start": 354,
+        "title": "Pricing and subscription models"
+      },
+      {
+        "start": 597,
+        "title": "Model behavior and reliability"
+      },
+      {
+        "start": 802,
+        "title": "Audit and code review performance"
+      },
+      {
+        "start": 1173,
+        "title": "Comparative benchmark analysis"
+      },
+      {
+        "start": 1337,
+        "title": "Fish slop: UX and design critique"
+      },
+      {
+        "start": 1566,
+        "title": "Real-world workflow integration"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 4,
+      "end": 94,
+      "title": "GPT-6.1 Sol arrives after GPT-6 Sol",
+      "summary": "After Opus 5.5 launched, OpenAI released GPT-6 Sol and Luna, which Theo skipped as unimpressive; GPT-6.1 Sol is cheap, capable and better than Astra. He had early access and says OpenAI controlled only the timing, not the content, and did not pay him.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Sol",
+        "Luna",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "GPT-6 Astra",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 27,
+          "text": "GPT-6.1 Sol is better than GPT-6 Astra while being much cheaper.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 94,
+      "end": 203,
+      "title": "Depot CI sponsor read",
+      "summary": "Depot claims CI up to 10x faster and Docker builds up to 40x faster on bare metal AMD EPYC machines, plus a CLI agents can run to trigger CI and failure analysis. Theo says releases were blocked before switching and Pick Thing's Bun migration failures were easier to read in Depot.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 203,
+      "end": 296,
+      "title": "Terminal Bench and Deep SWE results",
+      "summary": "Theo ran Terminal Bench himself and calls the numbers provisional since max runs take 8+ hours per task. On Deep SWE, 6.1 Sol on low cost 21 cents versus $1.46 for Astra low and $14.65 for Opus 5.5 on max at the same score, 73x cheaper than Opus.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "Terminal Bench",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 249,
+          "text": "GPT-6.1 Sol sets state of the art scores on Terminal Bench 4 and Deep SWE.",
+          "kind": "claim"
+        },
+        {
+          "t": 296,
+          "text": "6.1 Sol matches Opus 5.5 on Deep SWE at 73x lower cost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 296,
+      "end": 412,
+      "title": "Signs 6.1 Sol is a new model",
+      "summary": "Theo infers 6.1 Sol was not meant to be a dot release because it shipped a week after GPT-6 Sol, is much smarter and has slower tokens per second. Tibo announced the Pro $200 plan returns but usage will net out at half the API-dollar value of the old Pro plan.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Sol",
+        "Tibo",
+        "Codex",
+        "Claude Code",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 342,
+          "text": "Slower tokens per second suggests 6.1 Sol is a bigger model.",
+          "kind": "claim"
+        },
+        {
+          "t": 388,
+          "text": "The $200 Claude Code plan yields $8,000 to $9,000 of usage per month and the $200 Codex plan over $12,000.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 412,
+      "end": 525,
+      "title": "Pricing and halved cache read cost",
+      "summary": "6.1 Sol costs $2 per million input and $10 per million output, a fifth of Astra's price, with cache reads at 10 cents, a 95% discount instead of OpenAI's usual 90%. Theo argues this cuts into margins rumored near 95%, explaining the subscription usage change.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 458,
+          "text": "OpenAI cut cache read pricing in half for the first time, making agentic use much cheaper.",
+          "kind": "claim"
+        },
+        {
+          "t": 501,
+          "text": "This may mark the start of the end of subscription subsidization.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 525,
+      "end": 589,
+      "title": "Per-task cost versus Opus 5.5",
+      "summary": "Theo's Terminal Bench runs on his own VMs, minus three H100 tasks, score higher than any model before. The most expensive 6.1 Sol run was about $1.38 per task while the cheapest Opus 5.5 run was $5.12.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Terminal Bench"
+      ],
+      "claims": [
+        {
+          "t": 567,
+          "text": "There is a 4 to 5x cost gap between the cheapest Opus 5.5 run and the most expensive 6.1 Sol run.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 589,
+      "end": 747,
+      "title": "Less spiky than Astra, trusted with wires",
+      "summary": "Astra's random dumb spikes made Theo churn to Fable 5.1 and Opus 5.5; 6.1 Sol is mostly fixed, with lower peaks. He had it scan emails for unpaid invoices and fill out wire transfers in Chrome without a mistake; Julius called it incredible and Ben called it boring.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Fable 5.1",
+        "Opus 5.5",
+        "Julius",
+        "Codex",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 656,
+          "text": "GPT-6.1 Sol is much less spiky than Astra, though its peaks are lower.",
+          "kind": "claim"
+        },
+        {
+          "t": 680,
+          "text": "6.1 Sol is slightly below Opus 5.5 at 3D tasks and below Astra at computer use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 747,
+      "end": 840,
+      "title": "Computer use and deep code audits",
+      "summary": "Theo defaults to 6.1 Sol for computer use and deep code reviews, calling OpenAI models Rottweilers at finding bugs. On an Orchestrator V2 audit it scored about the same as Astra at roughly half the price, more thorough than cheaper Opus and Sonnet.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "openai-models",
+        "t3-code"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Orchestrator V2",
+        "Opus 5.5",
+        "Sonnet 5.5"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "With an ultrafast mode, 6.1 Sol would be excellent at computer use.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 840,
+      "end": 953,
+      "title": "D3 improvement bench and blind Opus review",
+      "summary": "On finding improvements in D3 code, 6.1 Sol scored 87.4 versus Astra 83.8 and Grok 4.7 80.7, costing $2.15 versus $5 for Opus 5.5 and almost $9 for Sonnet 5.5. A blind Opus 5.5 review ranked it frontier tier for scoped review work, first in a 10-model bench.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Grok 4.7",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "D3"
+      ],
+      "claims": [
+        {
+          "t": 885,
+          "text": "6.1 Sol has lower token prices than Sonnet and OpenAI's usual token efficiency, giving extreme price to performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 953,
+      "end": 1020,
+      "title": "Weak at long unattended runs",
+      "summary": "Opus judged 6.1 Sol below frontier for long unattended building because it follows process rules even when stuck and never asks for help. Its TS Rust port runs burned tokens with no progress, while Opus restarted it and got it working in a night on two Claude subs; it also made mistakes managing Theo's machine fleet.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "TS Rust",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 998,
+          "text": "Anthropic is far ahead for long unattended rewrite work.",
+          "kind": "claim"
+        },
+        {
+          "t": 1020,
+          "text": "Theo says he is done using Astra after this model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1020,
+      "end": 1180,
+      "title": "Opus guesses the price and recalculates",
+      "summary": "Opus guessed $5 in and $30 out before hearing the real $2/$10 with 10-cent cache reads, which it called very aggressive since agent workloads are 96% cache reads. Its cost estimate for Theo's sessions fell from $5,700 to $1,550, and average context per request was about 110,000 tokens versus 360,000 for Sonnet.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Sonnet 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1066,
+          "text": "Agent workloads are about 96% cache reads, so cache pricing matters more than headline token prices.",
+          "kind": "claim"
+        },
+        {
+          "t": 1112,
+          "text": "Opus predicted OpenAI will raise this model's price later.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1180,
+      "end": 1295,
+      "title": "OpenRouter's router versus 6.1 Sol",
+      "summary": "OpenRouter's new cost-optimizing router sent about 60% of requests to DeepSeek 4.1 Flash, took 20 minutes and 104 steps per task versus 4.6 minutes and 19 steps for Astra low, and cost more. 6.1 Sol low got the same score for an eighth the price, finishing in 4.8 minutes for 21 cents and tying Opus 5.5's 50-minute max runs.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local",
+        "openai-models"
+      ],
+      "things": [
+        "OpenRouter",
+        "DeepSeek 4.1",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 1203,
+          "text": "A non-reasoning router given no context cannot judge problem difficulty well.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1295,
+      "end": 1338,
+      "title": "Use Opus with 6.1 Sol as helper",
+      "summary": "Theo recommends 6.1 Sol for everything if your work fits it, otherwise keep Opus and let it call Sol. He plans to have Opus 5.5 call 6.1 Sol for root-causing bugs, codebase analysis, triage and reviewing Opus's work.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1295,
+          "text": "Use 6.1 Sol for everything if your work fits its strengths; otherwise keep Opus and let it delegate to Sol.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1338,
+      "end": 1567,
+      "title": "Fish slop demo",
+      "summary": "6.1 Sol's fish game has excellent graphics but janky movement, lower frame rate, a random game over and 20+ pieces of unnecessary UI copy, which Theo reported to OpenAI. He calls it bad at front end and design but good at Blender, and the game cost about $5 to generate.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Sonnet 5.5",
+        "Opus 5.5",
+        "Blender",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1477,
+          "text": "6.1 Sol has regressed at UI and should not be used for front end design.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1544,
+          "text": "Game development is about to flip as models understand 3D space and tooling.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1567,
+      "end": 1679,
+      "title": "Reviewing a T3 Code PR",
+      "summary": "Barred from merging 6.1 Sol code into open source during testing, Theo used it to review a Claude Code fix for a disappearing worktree setup window in T3 Code. It found blocked follow-up messages and setup progress disappearing early, issues missed by Fable and Opus, preventing a regression.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "T3 Code",
+        "Claude Code",
+        "Fable 5.2",
+        "Opus 5.5",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 1656,
+          "text": "Code written by 6.1 Sol is harder to justify merging than code from Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1679,
+      "end": 1768,
+      "title": "TS Rust cleanup by 6.1 Sol",
+      "summary": "Opus 5.5 took the stuck TS Rust port from 83.7% to 100% in under a day. A 6.1 Sol audit then found 1.3 million of the 1.8 million lines were unused because Opus had rewritten the code in a new crate and left the old OpenAI-generated code behind.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TS Rust",
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1679,
+          "text": "Sol is better at reviewing while Opus is a better collaborator and implementer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1768,
+      "end": 1860,
+      "title": "Verdict and sign-off",
+      "summary": "6.1 Sol replaces Sonnet for Theo and becomes Opus's reviewer inside Claude Code, but Opus 5.5 remains his daily driver and he keeps his Claude subs. He warns the release may mark the end of the subsidization era and signs off at 3 a.m.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1768,
+          "text": "Theo has almost no reason to use Sonnet now that 6.1 Sol exists.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 94,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo says releases were blocked before switching and Pick Thing's Bun migration CI failures were easier to read; read claims 10x faster CI, 40x Docker builds."
+    }
+  ]
+}

@@ -1,0 +1,424 @@
+{
+  "video": {
+    "id": "dLhcLqoff6k",
+    "title": "I'm done with terminals",
+    "url": "https://youtu.be/dLhcLqoff6k",
+    "date": "2026-08-17",
+    "duration": 1877,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Farewell to the terminal"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor: Blacksmith CI"
+      },
+      {
+        "start": 146,
+        "title": "The road to GUI development"
+      },
+      {
+        "start": 290,
+        "title": "Experiencing UI-based coding"
+      },
+      {
+        "start": 550,
+        "title": "Limitations of current tools"
+      },
+      {
+        "start": 821,
+        "title": "Requirements for the ideal tool"
+      },
+      {
+        "start": 1135,
+        "title": "Building T3 Code"
+      },
+      {
+        "start": 1358,
+        "title": "Remote control and mobility"
+      },
+      {
+        "start": 1620,
+        "title": "The future of AI coding tools"
+      },
+      {
+        "start": 1819,
+        "title": "Closing thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 79,
+      "title": "Theo's history as a terminal user",
+      "summary": "Theo has used terminals since age 13, starting with GNU screen and later tmux for Minecraft servers and SSH. After a reboot he went eight-plus hours without opening a terminal and realized he no longer works in one.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers",
+        "harnesses"
+      ],
+      "things": [
+        "GNU screen",
+        "tmux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 79,
+      "end": 143,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith replaces GitHub Actions runners with faster, cheaper CI, 4x faster cache downloads, observability into job failures and timing, SSH into runners and native Mac runners used for T3 Code's iOS and Mac builds.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 143,
+      "end": 202,
+      "title": "Preempting bias accusations about T3 Code",
+      "summary": "Theo says he built T3 Code because he believes terminals are the wrong place to code, not the other way around. To avoid plugging his own tool he demos in the ChatGPT (formerly Codex) app.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "ChatGPT",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 155,
+          "text": "T3 Code exists because of Theo's belief that the terminal is the wrong place to code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 202,
+      "end": 296,
+      "title": "Antigravity's agent manager as first spark",
+      "summary": "Antigravity's hotkey-opened agent manager showed agents across multiple project windows in one sidebar of projects and threads. Theo found Antigravity a mess overall but credits this view as his first taste of the idea.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Antigravity"
+      ],
+      "claims": []
+    },
+    {
+      "start": 296,
+      "end": 388,
+      "title": "Cursor plus terminal split workflow",
+      "summary": "Theo pushed Cursor to add one-click copy of worktree paths so he could cd into them. He was split about 50/50, prompting in Cursor and doing diffs, git history and running code with stock git CLI in the terminal.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 388,
+      "end": 549,
+      "title": "Codex app beats tmux for parallel work",
+      "summary": "The Codex app gave per-project threads in their own worktrees, image pasting, clean copy and paste, smooth scrolling and click-to-switch. Tmux hotkey systems broke down beyond about five parallel tasks; cmux came closest with a sidebar and remains his default terminal.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "tmux",
+        "cmux",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 435,
+          "text": "Theo still highly recommends cmux for managing many terminal sessions.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 549,
+      "end": 705,
+      "title": "Closed source GUIs and split subsidies",
+      "summary": "Codex being closed source meant regressions he couldn't fix, and it was rebranded into the ChatGPT app. Getting subsidized pricing meant Claude in the CLI and Codex in the GUI, while Open Code or Pi lose subscription subsidies, so he defaulted to OpenAI models for the better app.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "ChatGPT",
+        "Claude Code",
+        "Open Code",
+        "Pi",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 683,
+          "text": "Developers who haven't tried a GUI should try the Codex app.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 615,
+          "text": "The Claude Code desktop app is not very good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 705,
+      "end": 887,
+      "title": "Mental overhead of tracking terminal sessions",
+      "summary": "Theo ran about 30 tmux terminals on one Linux box for Claude Code and Codex tasks, including the TypeScript Rust port, and lost track of sessions. He spent effort making image paste work through cmux over SSH into tmux; about half his prompts include screenshots.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "tmux",
+        "cmux",
+        "Claude Code",
+        "Codex",
+        "TS Rust"
+      ],
+      "claims": [
+        {
+          "t": 841,
+          "text": "Roughly half of Theo's prompts include images.",
+          "kind": "claim"
+        },
+        {
+          "t": 773,
+          "text": "Terminal setups are too rigid for workloads that shift between one and ten parallel projects.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 887,
+      "end": 1048,
+      "title": "SSH fragility and mobile remote control",
+      "summary": "SSH breaks on imperfect connections; he got sticky keys running Claude Code over SSH because it bound to Wi-Fi instead of 10 gig Ethernet. Termius on mobile was fragile, while Codex remote control from the ChatGPT phone app worked better but was buggy and Mac-only, spawning five-plus processes per thread.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Termius",
+        "Mosh",
+        "SSH3",
+        "Codex",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 979,
+          "text": "Doing real Claude Code work through a terminal on a phone is not acceptable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1048,
+      "end": 1141,
+      "title": "Requirements list and Linux for agents",
+      "summary": "He wanted image pasting, all models with subscription subsidies (8 to 14 grand of usage for 200 dollars), remote control, Linux support, mobile, performance, low battery impact and managing many tasks. On Linux worktrees take 2 seconds versus 30 seconds to 2 minutes, and his 32-core Framework Desktop rarely passes a third utilization.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Framework Desktop",
+        "Ryzen AI Max",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1072,
+          "text": "Linux is much better for agentic work because worktrees spin up in 2 seconds instead of 30 seconds to 2 minutes.",
+          "kind": "claim"
+        },
+        {
+          "t": 1120,
+          "text": "Terminals only satisfy the Linux support requirement on his list.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1141,
+      "end": 1318,
+      "title": "Origin of T3 Code and Julius",
+      "summary": "Theo abandoned a native Swift Codex GUI over text scrolling problems, rebuilt it on Electron with a websocket architecture, creating T3 Code. Julius, a terminal hater, made it reliable with worktrees, Claude, Open Code, Grok and Cursor integrations.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "Electron",
+        "SwiftUI",
+        "Codex",
+        "Open Code",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1318,
+      "end": 1385,
+      "title": "Official SDK use and remote control",
+      "summary": "T3 Code uses the official Anthropic Agent SDK and Codex, negotiated with the labs, and the Codex team credits it as inspiration. Any machine running T3 Code can be controlled from another computer, app.t3.codes or open source iOS and Android apps.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1385,
+      "end": 1542,
+      "title": "Coding in Ubers and durable agents",
+      "summary": "Theo used to code in Ubers but long agent runs died when he closed his laptop or lost data, forcing him to plan his day around it. Now he sends a task like a deep audit to GPT-6.1 Sol, quits T3 Code, and the work continues and is visible at app.t3.codes.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6.1 Sol",
+        "Opus 4.5",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1542,
+      "end": 1612,
+      "title": "Tailscale pairing and T3 Connect setup",
+      "summary": "npx t3 pair with Tailscale gives a pairing code or URL, then serve hosts it. npx t3 connect signs in with GitHub or Google and runs a background instance on Linux, with Mac support coming, so an old PC can become a controllable agent box.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Connect",
+        "Tailscale",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1588,
+          "text": "Set up Linux on an old laptop or PC, install Claude Code or Codex, and run npx t3 connect to control it remotely.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1612,
+      "end": 1749,
+      "title": "Why open source dev tools matter",
+      "summary": "Theo says he could have sold T3 Code to OpenAI or Anthropic. Editors went from closed (Visual Studio, Sublime) to open with Atom and VS Code, used by over 80% of devs, and AI tools like Cursor, Claude Code and Codex reverted to closed source just as agents make customization easy.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Atom",
+        "VS Code",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Sublime Text",
+        "Visual Studio"
+      ],
+      "claims": [
+        {
+          "t": 1656,
+          "text": "VS Code became the standard used by over 80% of developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1749,
+      "end": 1883,
+      "title": "Use any GUI, terminals hold you back",
+      "summary": "He recommends any decent GUI such as T3 Code, Codex, Cursor Glass or Conductor. Moving off terminals took him from three or four PRs a week to as many as 20 PRs a day, and he compares terminal-based AI tools to skeuomorphic design.",
+      "kind": "outro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Cursor",
+        "Conductor"
+      ],
+      "claims": [
+        {
+          "t": 1794,
+          "text": "Theo went from 3-4 PRs a week to up to 20 PRs a day after moving to a GUI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1861,
+          "text": "The terminal only isn't holding you back if you're not building big enough.",
+          "kind": "claim"
+        },
+        {
+          "t": 1749,
+          "text": "Use a GUI for managing agents instead of a terminal.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 79,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo hasn't chosen GitHub Actions in months; Blacksmith's observability helps diagnose slow T3 Code CI, and native Mac runners build their iOS and Mac apps."
+    }
+  ]
+}

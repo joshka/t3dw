@@ -1,0 +1,296 @@
+{
+  "video": {
+    "id": "Be-NqsW-wuk",
+    "title": "Claude watermarks your code now",
+    "url": "https://youtu.be/Be-NqsW-wuk",
+    "date": "2026-08-14",
+    "duration": 1918,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The AI watermarking dilemma"
+      },
+      {
+        "start": 107,
+        "title": "Database sponsor segment"
+      },
+      {
+        "start": 179,
+        "title": "EU AI Act transparency rules"
+      },
+      {
+        "start": 330,
+        "title": "The difficulty of media marking"
+      },
+      {
+        "start": 646,
+        "title": "Limitations of SynthID"
+      },
+      {
+        "start": 894,
+        "title": "Anthropic's approach to text"
+      },
+      {
+        "start": 1152,
+        "title": "Technical challenges of text marks"
+      },
+      {
+        "start": 1565,
+        "title": "C2PA and removal tools"
+      },
+      {
+        "start": 1724,
+        "title": "Conclusion on AI regulation"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 96,
+      "title": "Anthropic adds watermarks under EU AI Act",
+      "summary": "The EU AI Act requires machine-readable marking of AI content, and Anthropic's docs say Claude models launched in the EU on or after August 2nd, 2026 will embed watermarks in generated text and signed provenance metadata in files. Theo expects it to fail at its goal.",
+      "kind": "intro",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude",
+        "EU AI Act"
+      ],
+      "claims": [
+        {
+          "t": 70,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 96,
+      "end": 178,
+      "title": "ClickHouse managed Postgres sponsor read",
+      "summary": "ClickHouse now offers managed Postgres on local NVMe drives, claimed up to 10x faster for IO-heavy workloads, with changes synced to ClickHouse within seconds for analytics. Theo says it would have helped build the T3 Chat wrapped feature.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "ClickHouse",
+        "Postgres",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 178,
+      "end": 338,
+      "title": "EU code of practice on AI content transparency",
+      "summary": "The code has a provider section for marking and detection and a deployer section for labeling deepfakes and text. Article 50 requires outputs be marked in machine-readable format, with an exemption for assistive editing that doesn't substantially alter input.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "EU AI Act"
+      ],
+      "claims": [
+        {
+          "t": 246,
+          "text": "Only the Article 50 marking requirement is legally obligatory; the rest of the code is voluntary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 590,
+      "title": "Why image watermarks are easy to add",
+      "summary": "Theo shows a PNG and JPEG that look identical but share no bytes, then hand-encodes a pixel pattern into a 623 KB image. Compression flattens similar pixels, so converting to JPEG destroys such watermarks.",
+      "kind": "demo",
+      "topics": [
+        "ai-watermarking"
+      ],
+      "things": [
+        "Maria"
+      ],
+      "claims": [
+        {
+          "t": 571,
+          "text": "Re-exporting as JPEG or rescaling evades nearly every AI image detection watermark he has tried.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 590,
+      "end": 848,
+      "title": "Breaking SynthID style noise patterns",
+      "summary": "Google's SynthID and GPT Image 2 overlay noise patterns; Theo shows a 1% sharpen, blur, or resize re-encodes every byte and destroys the pattern with no visible change.",
+      "kind": "demo",
+      "topics": [
+        "ai-watermarking",
+        "other-models"
+      ],
+      "things": [
+        "SynthID",
+        "Google",
+        "Gemini",
+        "GPT Image 2",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 707,
+          "text": "A 1% sharpen pass is imperceptible but fully destroys applied watermark patterns.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 848,
+      "end": 1080,
+      "title": "Anthropic's text watermark and provenance docs",
+      "summary": "Small text leaves little room to hide data. Anthropic says watermarks apply at model level across API, Claude Code, Cowork, AWS and Google Cloud, use C2PA metadata for files, and list limitations like short or edited text.",
+      "kind": "point",
+      "topics": [
+        "ai-watermarking",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude",
+        "Claude Code",
+        "C2PA",
+        "AWS",
+        "Google Cloud"
+      ],
+      "claims": [
+        {
+          "t": 960,
+          "text": "Anthropic says text watermarks may persist through some editing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1080,
+      "end": 1160,
+      "title": "Only catches lowest-effort copy pasters",
+      "summary": "Any basic edit breaks the marks, so only raw copy-paste and auto-reply bots get caught. Anthropic will ship a detection API and other labs will follow; a joke shows a hidden acrostic message.",
+      "kind": "point",
+      "topics": [
+        "ai-watermarking"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1093,
+          "text": "Other labs will add similar text watermarking soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1160,
+      "end": 1400,
+      "title": "How LLM text watermarking works",
+      "summary": "From Sean Goedecke's post: text is already compressed, so model re-scoring yields false positives and is costly; SynthID biases sampling toward tokens with high keyed scores, detected via aggregate score.",
+      "kind": "point",
+      "topics": [
+        "ai-watermarking",
+        "other-models"
+      ],
+      "things": [
+        "SynthID",
+        "Sean Goedecke",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 1273,
+          "text": "Some YouTubers get flagged as AI because models were trained on how they speak.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1400,
+      "end": 1562,
+      "title": "Unicode tricks and why removal is trivial",
+      "summary": "Labs use unusual Unicode spaces and homoglyphs, which Vercel once used for its toolbar. They can be replaced, SynthID marks removed by paraphrasing, and a public checker lets people tweak until negative.",
+      "kind": "point",
+      "topics": [
+        "ai-watermarking"
+      ],
+      "things": [
+        "Vercel",
+        "OpenAI",
+        "Anthropic",
+        "SynthID"
+      ],
+      "claims": [
+        {
+          "t": 1539,
+          "text": "Required interoperability conflicts with the security by obscurity text watermarking depends on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1562,
+      "end": 1723,
+      "title": "C2PA works by signing human content",
+      "summary": "C2PA metadata can be removed but not faked, so signing human-made media such as camera chips is the viable direction. It doesn't apply to plain chat text, and repos already strip marks, even as a Claude skill.",
+      "kind": "point",
+      "topics": [
+        "ai-watermarking"
+      ],
+      "things": [
+        "C2PA",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1606,
+          "text": "Long term, signing human-generated content is the only solution that will work.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1723,
+      "end": 1930,
+      "title": "Watermarking is a losing cat and mouse game",
+      "summary": "Text watermarks are either expensive to detect or cheap to bypass, so they catch only low-effort spammers and some students. Theo calls for verifying real content and public education.",
+      "kind": "outro",
+      "topics": [
+        "ai-watermarking",
+        "safety-and-alignment"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1864,
+          "text": "The watermarking phase will pass quickly.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 96,
+      "name": "ClickHouse",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Managed Postgres on NVMe, claimed up to 10x faster IO, synced to ClickHouse within seconds; he says it would have helped T3 Chat wrapped."
+    }
+  ]
+}

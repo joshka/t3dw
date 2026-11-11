@@ -1,0 +1,392 @@
+{
+  "video": {
+    "id": "c7W8jpsjtCc",
+    "title": "xAI just caught up (Grok 4.6 is here)",
+    "url": "https://youtu.be/c7W8jpsjtCc",
+    "date": "2026-08-13",
+    "duration": 1531,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Grok 4.6"
+      },
+      {
+        "start": 91,
+        "title": "Sponsor: Mux"
+      },
+      {
+        "start": 186,
+        "title": "Technical breakdown and benchmarks"
+      },
+      {
+        "start": 384,
+        "title": "Safety, performance, and strategy"
+      },
+      {
+        "start": 734,
+        "title": "UI design capability testing"
+      },
+      {
+        "start": 858,
+        "title": "Game development testing"
+      },
+      {
+        "start": 1073,
+        "title": "Real-world engineering audit"
+      },
+      {
+        "start": 1215,
+        "title": "Final assessment and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "Grok 4.6 release overview",
+      "summary": "Since acquiring Cursor, xAI has shipped models faster, and Grok 4.5 was the first non-Anthropic, non-OpenAI model Theo could see daily driving. Grok 4.6 is fast, cheap and handles long sub-agent tasks, and Artificial Analysis puts it level with GPT-5.6 Sol at about a fifth the price.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok 4.5",
+        "xAI",
+        "Cursor",
+        "Grok Build",
+        "Artificial Analysis",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "Grok 4.6 is neck and neck with GPT-5.6 Sol on Artificial Analysis at roughly a fifth the price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 187,
+      "title": "Sponsor read for Mux video",
+      "summary": "Mux handles video hosting, processing, moderation, captions and summaries, and its new Robots product lets AI answer questions about uploaded videos. Theo says he has built on Mux for eight years.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Mux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 187,
+      "end": 330,
+      "title": "Post-training on Grok 4.5 and benchmarks",
+      "summary": "Grok 4.6 is a new post-training on the Grok 4.5 base, using RL methods gained from Cursor. DeepSWE rose from 54% to 66%, Frontier Code from 56.6 to 61.3, and Cursor Bench passed GPT-5.6 Sol, though Theo distrusts the intelligence index because Opus 5 scores well yet produces sloppy code in his use.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok 4.5",
+        "Cursor",
+        "Artificial Analysis",
+        "Opus 5",
+        "Fable 5",
+        "GPT-5.6 Sol",
+        "DeepSWE",
+        "Cursor Bench",
+        "Frontier Code"
+      ],
+      "claims": [
+        {
+          "t": 198,
+          "text": "Grok 4.6 is not a new pre-train but a new post-training run on Grok 4.5 enabled by Cursor's RL work.",
+          "kind": "claim"
+        },
+        {
+          "t": 244,
+          "text": "Opus 5 is significantly worse to use than Fable and Sol despite benchmark scores.",
+          "kind": "claim"
+        },
+        {
+          "t": 300,
+          "text": "xAI accidentally trained some Cursor Bench data into earlier models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 330,
+      "end": 465,
+      "title": "Access via X Premium and training details",
+      "summary": "Grok 4.6 is in Cursor and Grok Build with 2x usage for the first week; Theo uses it through his $40 X Premium tier and in T3 Code's built-in Grok bindings. xAI describes a longer supplemental training run, regenerated SFT trajectories and agentic RL, and claims more self-verification, which Theo did not see in his game tests.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Grok 4.6",
+        "X Premium",
+        "Grok Build",
+        "Cursor",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 441,
+          "text": "xAI says Grok 4.6 checks its own work more on long runs, but Theo's game generation tests did not reflect that.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 465,
+      "end": 536,
+      "title": "Safeguards and security audit kickoff",
+      "summary": "xAI added safeguards and its widest pre-deployment testing suite. Theo starts a security audit of Lakebed and reviews evals, noting best-in-class AA Briefcase and Harvey Lab results and dismissing GDPval.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Lakebed",
+        "GDPval",
+        "AA Briefcase",
+        "Harvey"
+      ],
+      "claims": []
+    },
+    {
+      "start": 536,
+      "end": 713,
+      "title": "Pricing, token usage and Grok 4.7 tease",
+      "summary": "Grok 4.6 scores 61 on the index, 5 points over 4.5 and 23 over 4.3, and Elon says 4.7 is 3 to 4 weeks away with SpaceX data. Pricing is $2 in and $6 out per million and 84 cents per task versus $3.14 for Fable, but cost per task more than doubled over 4.5 as tokens per run rose over 30% and cache reads went from 3 to 5 cents.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok 4.5",
+        "Grok 4.7",
+        "Elon Musk",
+        "SpaceX",
+        "Kimi K3",
+        "Fable 5",
+        "Opus 5",
+        "GPT-5.6 Sol",
+        "Terra",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 558,
+          "text": "Elon says Grok 4.7 is significantly better than 4.6 and will be ready in 3 to 4 weeks.",
+          "kind": "prediction"
+        },
+        {
+          "t": 603,
+          "text": "Grok 4.6 costs 84 cents per task versus $3.14 for Fable 5.",
+          "kind": "claim"
+        },
+        {
+          "t": 625,
+          "text": "Grok 4.6 uses over 30% more tokens per run than 4.5, losing its efficiency edge over GPT-5.6 Sol.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 713,
+      "end": 852,
+      "title": "Grok 4.6 landing page designs",
+      "summary": "Theo reviews Grok 4.6 site designs, finding noisy purple GPT-5.0 era slop, too many cards and generic brutalism, with only slight improvement using Claude's design skill. Fable, Opus and even GPT-5.6 Sol produce clearly better designs.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Fable 5",
+        "Opus 5",
+        "GPT-5.6 Sol",
+        "Muse Spark"
+      ],
+      "claims": [
+        {
+          "t": 852,
+          "text": "Grok 4.6 is not good at design compared to Fable, Opus or Sol.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 852,
+      "end": 1081,
+      "title": "Fish Slop game ports in 2D and 3D",
+      "summary": "Rebuilding Theo's Fish Slop aquarium game, Grok 4.6 got sizing, controls and pacing wrong in 2D, and its 3D port opened to a black screen, the first model to fail that outright. After a fix it had inverted left and right controls, while Muse and the open-weight Kimi K3 produced far better 3D versions.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Fish Slop",
+        "Opus 4.5",
+        "Kimi K3",
+        "Muse",
+        "Grok Build"
+      ],
+      "claims": [
+        {
+          "t": 942,
+          "text": "Grok 4.6 is the first new model to outright fail Theo's 3D port of Fish Slop.",
+          "kind": "claim"
+        },
+        {
+          "t": 1057,
+          "text": "Kimi K3 produced the best 3D fish modeling of any model Theo has tested.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1081,
+      "end": 1126,
+      "title": "Lakebed security audit results",
+      "summary": "The audit found a prior audit in git history and flagged the auth broker, worker isolation and control plane, suggested the public suffix list and removing identity tokens from URLs. Theo calls it decent though it missed deeper issues.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "code-review"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Lakebed"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1126,
+      "end": 1218,
+      "title": "Auditing T3 Code's Cursor ACP to SDK migration",
+      "summary": "Grok 4.6 correctly identified problems with T3 Code's outdated Cursor ACP adapter and limits of the Cursor SDK such as no GUI approvals and no reused login. A plan mode bug lost the plan, showing T3 Code's Grok integration needs work.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Grok 4.6",
+        "T3 Code",
+        "Cursor SDK",
+        "Cursor",
+        "Julius",
+        "GPT-5.6 Sol"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1218,
+      "end": 1340,
+      "title": "Grok builds 1000-line T3 Code PR",
+      "summary": "Asked about gaps in T3 Code's Grok Build support, Grok 4.6 made a plan, built a thousand-line PR, babysat Macroscope review comments while labeling replies by model, then started a stacked PR from Theo's local event history.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "long-running-agents"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok Build",
+        "T3 Code",
+        "Macroscope",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1340,
+      "end": 1445,
+      "title": "Scorecard versus Fable and Sol",
+      "summary": "Theo rates Fable, Sol and Grok 4.5 on cost, intelligence, speed, thoroughness and orchestration. Grok 4.6 gets about 6 on cost, 6.5 on intelligence, 5.5 on speed and 6.5 on orchestration, with regressions in cost and speed.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok 4.5",
+        "Fable 5",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1377,
+          "text": "Sol is very thorough and writes too much code, while Fable is thoughtful but misses things.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1445,
+      "end": 1515,
+      "title": "Grok lost its speed and cost edge",
+      "summary": "Grok's only leading traits were speed and cost, and both regressed because lower token efficiency means more tokens and longer runs. Theo won't use 4.6 much but expects 4.7 to catch up given the intelligence gains.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.6",
+        "Grok 4.5",
+        "Grok 4.7",
+        "Elon Musk"
+      ],
+      "claims": [
+        {
+          "t": 1469,
+          "text": "The rate of intelligence gains suggests Grok 4.7 will improve much more across categories.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1515,
+      "end": 1535,
+      "title": "Call for competition and sign-off",
+      "summary": "Theo wants more competition pushing models cheaper and asks viewers whether the release excites them.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Mux",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Mux handles video processing, moderation, captions and AI questions about uploads via Robots; Theo says he has used it eight years."
+    }
+  ]
+}

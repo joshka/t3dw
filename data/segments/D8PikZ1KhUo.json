@@ -1,0 +1,801 @@
+{
+  "video": {
+    "id": "D8PikZ1KhUo",
+    "title": "If you have a Claude sub, watch this",
+    "url": "https://youtu.be/D8PikZ1KhUo",
+    "date": "2026-10-02",
+    "duration": 3996,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to agent maxing"
+      },
+      {
+        "start": 90,
+        "title": "Sponsor: Parallel"
+      },
+      {
+        "start": 163,
+        "title": "Getting more tokens"
+      },
+      {
+        "start": 323,
+        "title": "Accessing tokens effectively"
+      },
+      {
+        "start": 761,
+        "title": "Practical token management"
+      },
+      {
+        "start": 1748,
+        "title": "Using tokens well"
+      },
+      {
+        "start": 2315,
+        "title": "T3 Code workflow"
+      },
+      {
+        "start": 3006,
+        "title": "Using tokens poorly"
+      },
+      {
+        "start": 3545,
+        "title": "Token usage while sleeping"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 87,
+      "title": "Thread count challenge and ban risk",
+      "summary": "Theo says anyone running fewer than five agent threads right now is wasting the moment. Across 30+ Claude accounts shared by him and friends, the only bans were two temporary ones for a friend who registered on a VPN with Theo's business card, and both were reinstated quickly.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "Of 30+ Claude accounts used by Theo and friends, only two were banned, temporarily, due to VPN registration with another person's business card.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 87,
+      "end": 162,
+      "title": "Parallel sponsor read",
+      "summary": "Sponsor read for Parallel search API, with a live demo where Parallel returns results in about a second versus over 6 seconds for OpenAI's search endpoint. Also covers monitors, extract endpoints, an MCP, 5,000 free requests a month and $80 signup credit.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Parallel",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 162,
+      "end": 240,
+      "title": "Video roadmap and goals",
+      "summary": "The plan: getting more tokens, accessing them, using them well, using them poorly, and using them while asleep. Theo says these habits let him do 100+ PRs a day part-time and wants viewers to adapt the ideas rather than copy them.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 196,
+          "text": "Theo has been doing 100+ PRs a day part-time using these methods.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 240,
+      "end": 328,
+      "title": "Preempting criticism of the approach",
+      "summary": "Theo answers expected objections: friends at AWS, Microsoft and Fortune 500 companies use these strategies, and his reported 300k+ token spend actually costs about $1,000 per $50,000 of tokens at worst.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "AWS",
+        "Microsoft",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 283,
+          "text": "Theo puts in roughly $1,000 for every $50,000 of tokens he uses, worst case.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 328,
+      "end": 444,
+      "title": "Subscription versus API token math",
+      "summary": "$200 on the API buys $200 of tokens, while a $200 Claude sub yields around $8,000 in tokens, $4,000 of it Fable due to a separate 50% Fable limit. The $100 Claude tier gives half the total but a quarter of the hourly limits, and the $200 Codex sub is roughly $12,000 of inference with no split between Astra and cheaper models.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Claude",
+        "Codex",
+        "Fable 5.2",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 376,
+          "text": "A $200 Claude subscription yields around $8,000 of tokens per month, of which $4,000 can be Fable.",
+          "kind": "claim"
+        },
+        {
+          "t": 399,
+          "text": "Theo does not recommend the $100 Claude tier because its 5-hour limits are a quarter of the $200 tier's.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 422,
+          "text": "The $200 Codex sub is roughly $12,000 of inference with no distinction between Astra and cheaper models.",
+          "kind": "claim"
+        },
+        {
+          "t": 353,
+          "text": "Many large companies have employees use personal subscriptions with data sharing turned off instead of the API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 444,
+      "end": 607,
+      "title": "Fable pricing and lab margins",
+      "summary": "Fable costs $10 per million input and $50 per million output, while Mythos preview was quoted to Project Glasswing partners at $25 in and $125 out. Theo cites napkin math putting API margins near 95% and argues Anthropic cut the price to keep its lead, which in turn forced OpenAI to price Astra low.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Mythos 5.2",
+        "GPT-6 Astra",
+        "Anthropic",
+        "OpenAI",
+        "SpaceX"
+      ],
+      "claims": [
+        {
+          "t": 468,
+          "text": "Mythos preview was quoted at $25 per million in and $125 per million out, so current Fable pricing is far below the original intent.",
+          "kind": "claim"
+        },
+        {
+          "t": 489,
+          "text": "Rumored API margins for labs are around 95%.",
+          "kind": "claim"
+        },
+        {
+          "t": 583,
+          "text": "Astra is as cheap as it is because of competitive pressure from Fable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 607,
+      "end": 697,
+      "title": "Codex resets and data settings",
+      "summary": "Tibo gave out 14 Codex resets in 30 days, so a weekly limit acts more like a three-day one, and new $200 Codex subscriptions are temporarily paused. Theo says turning off 'improve the model for everyone' makes personal sub terms effectively match team accounts, so paying API prices for privacy wastes 80 to 90 cents per dollar.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Codex",
+        "Tibo",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 607,
+          "text": "Tibo gave out 14 Codex resets in 30 days.",
+          "kind": "claim"
+        },
+        {
+          "t": 630,
+          "text": "OpenAI has temporarily paused new subscriptions on the $200 Codex tier.",
+          "kind": "claim"
+        },
+        {
+          "t": 653,
+          "text": "Turn off model training in Codex data controls as soon as you set up an account.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 697,
+      "end": 765,
+      "title": "When to still use the API",
+      "summary": "Theo says the API is still required for anything serving users, and using subscriptions to serve public traffic deserves a ban. The subsidies are for experimenting with coding, not reselling.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 719,
+          "text": "Use the API, not subscriptions, for any user-facing inference.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 765,
+      "end": 946,
+      "title": "Avoiding bans and the CLI proxy",
+      "summary": "Swapping auth across two Claude Code tabs doesn't scale, so Theo advises against signing into Claude Code or Codex on VPSs, VPNs or multiple machines, since Anthropic watches server IPs for resale and distillation. He adds a ban disclaimer and introduces CLI Proxy API, which holds Codex and Claude auth and exposes an endpoint for the agents.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "distillation-and-lab-secrecy",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "CLI Proxy API",
+        "Anthropic",
+        "AWS",
+        "Hetzner",
+        "Gemini 4 Argon"
+      ],
+      "claims": [
+        {
+          "t": 809,
+          "text": "Do not sign in to Claude Code on a VPS, since Anthropic is aggressive about server IPs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 856,
+          "text": "Route all subscription traffic through one residential IP to avoid looking suspicious.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 878,
+          "text": "Claude Code auth breaks every two to three days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 946,
+      "end": 1060,
+      "title": "Other subscriptions are barely subsidized",
+      "summary": "Open Code, T3 Chat and Cursor subscriptions get far smaller subsidies; Theo guesses Cursor gets 30 to 50% off versus 95 to 98% for individual Claude and Codex subs. A Codex reset is announced mid-recording on a Friday evening, and Grok models can't stay coherent long enough to token max.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "other-models"
+      ],
+      "things": [
+        "Cursor",
+        "Open Code",
+        "T3 Chat",
+        "Codex",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 969,
+          "text": "Cursor probably gets 30 to 50% off from Anthropic, versus 95 to 98% off for individual subscribers.",
+          "kind": "claim"
+        },
+        {
+          "t": 992,
+          "text": "OpenAI gives resets on Friday evenings so power users burn compute before enterprises return Monday.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1060,
+      "end": 1174,
+      "title": "Forked proxy dashboard and account prioritization",
+      "summary": "Theo heavily forked CLI proxy (originally via the Vibe proxy fork) and suggests redoing the dashboard as a first task. The key change is routing to accounts whose weekly limit expires soonest instead of evenly, and he notes 100% of the 5-hour limit on the 20x plan equals 40% of the 7-day Fable limit.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "CLI Proxy API",
+        "Vibe proxy",
+        "Fable 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1104,
+          "text": "Configure the proxy to burn accounts whose reset comes soonest first.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1151,
+          "text": "100% of the 5-hour limit on the 20x plan equals 40% of the 7-day Fable limit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1174,
+      "end": 1219,
+      "title": "Opus 5.5 update insert",
+      "summary": "Theo, recording later, says Opus 5.5 behaves like Fable 5.1 so the advice still applies, and it is hard to hit limits on a single sub with it, possibly removing the need for many subs or the proxy. He calls Opus 5 a dumpster fire.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 1196,
+          "text": "Opus 5.5 on one Claude sub is hard to hit limits with.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1219,
+      "end": 1333,
+      "title": "WebSockets and session affinity",
+      "summary": "Theo recommends enabling WebSockets for Codex subs in the proxy for faster message passing, and checking session and account affinity because prompt caches are account specific. Switching accounts mid-thread forces cache rewrites, though caches only last 5 minutes.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "CLI Proxy API",
+        "Codex",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1243,
+          "text": "Enable WebSocket support for Codex in the proxy to cut latency.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1266,
+          "text": "Keep threads on the same account because caches are account specific.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1333,
+      "end": 1541,
+      "title": "Tailscale and fleet management repo",
+      "summary": "The proxy runs on his desktop BB1 and is exposed only over Tailscale with no API key. A private fleet management repo documents how each box is set up, so a new machine gets configured by an agent; five Claude and four Codex accounts route through one residential IP, and pointing Claude Code and Codex at it is a config change that works because of Bedrock support.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Tailscale",
+        "CLI Proxy API",
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Bedrock",
+        "Helium"
+      ],
+      "claims": [
+        {
+          "t": 1474,
+          "text": "All five of Theo's Claude accounts and four Codex accounts route through one home machine on a residential IP.",
+          "kind": "claim"
+        },
+        {
+          "t": 1496,
+          "text": "Custom endpoints will keep working because Claude Code and Codex must support Bedrock users.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1541,
+      "end": 1742,
+      "title": "Claude sub rules and reset mechanics",
+      "summary": "Theo warns never to use Claude subs outside Claude Code or accounts will be banned. Codex resets restart the 7-day timer and come banked or immediate (he has 10 banked), while Claude resets only refill the percentage, so unused weekly allowance should be treated as lost money.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1562,
+          "text": "Only use Claude models through Claude subs inside Claude Code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1631,
+          "text": "Banked resets cost OpenAI more because they can be used during enterprise peak hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 1652,
+          "text": "Labs may start pushing subsidized usage toward off hours.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1742,
+      "end": 1905,
+      "title": "De-risking both sides of merge",
+      "summary": "Referencing his one-handed coding video, Theo says the goal is spending tokens so he cares less. He estimates 10 to 15% of his tokens go to coding and 85 to 90% to verification, and says if reverting a bad change takes over 15 seconds you aren't ready for vibe coding.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1833,
+          "text": "About 10 to 15% of Theo's token use is coding and the rest is verifying code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1882,
+          "text": "If undoing a bad change takes more than 15 seconds, fix your systems before vibe coding.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1905,
+      "end": 1972,
+      "title": "Netflix subscription comparison rant",
+      "summary": "Theo mocks a chat comment comparing token maxing to maximizing a Netflix subscription, saying Netflix doesn't help build businesses or save 40x.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Netflix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1972,
+      "end": 2264,
+      "title": "Bring agents in at the problem stage",
+      "summary": "Theo now involves agents when he starts thinking, once finding a simple solution to a problem he'd mulled for 3 weeks. He hands agents bug screenshots instead of prescribed fixes, compares it to managing a team, and says to think about problems agents can't solve.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2062,
+          "text": "Give the agent the problem instead of your solution to save tokens and thinking.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2220,
+          "text": "Thinking about problems agents can't solve is a better use of time than ones they can.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2264,
+      "end": 2405,
+      "title": "Running many threads and keeping track",
+      "summary": "A full problem-to-merge agent run with AI review cycles can take over an hour, time better spent prompting other threads. Theo says competitors to T3 Code break down past three threads and that threads should be treated as tasks, not histories.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2310,
+          "text": "Alternatives to T3 Code fall apart when you have more than three threads going.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2405,
+      "end": 2516,
+      "title": "Settle feature and queuing prompt",
+      "summary": "T3 Code's settle removes finished threads so the sidebar works like inbox zero. Theo files a live prompt asking for a message queue with a steer option, pointing the agent to Codex screenshots online.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Orchestrator V2",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2427,
+          "text": "End each day with all threads either settled or running.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2516,
+      "end": 2717,
+      "title": "Remote machines and background prompts",
+      "summary": "Theo picks which machine runs a thread, since his MacBook will be closed, and sends a T3 Connect device-settings UI fix with the problem, candidate solutions, and permission to build or produce HTML mocks. Cmd+Enter sends threads in the background, and Maria built auto load balancing across connected servers.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra",
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Connect",
+        "Maria"
+      ],
+      "claims": [
+        {
+          "t": 2649,
+          "text": "Tell agents to build directly if confident, otherwise produce mocks to choose from.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2717,
+      "end": 2874,
+      "title": "Humans are the single-threaded bottleneck",
+      "summary": "Theo says agents are multi-threaded and humans aren't, so prompts should include everything needed to finish: build it, file a PR, spin up a Tailscale environment, babysit the PR. Merged PRs make T3 Code threads disappear, and about half his threads are archived without him reading the final message.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code",
+        "Tailscale"
+      ],
+      "claims": [
+        {
+          "t": 2829,
+          "text": "Maximize the chance a thread is ready to merge the next time you check it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2852,
+          "text": "Around half of Theo's threads get archived without him seeing the final message.",
+          "kind": "claim"
+        },
+        {
+          "t": 2762,
+          "text": "Models still don't know how long work takes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2874,
+      "end": 3010,
+      "title": "Worktrees, auto-settle and sidebar design",
+      "summary": "New T3 Code threads default to separate worktrees, and models now resolve git branch conflicts themselves. Threads auto-settle after 3 untouched days (Theo uses 7), working threads are semi-transparent, and watching an agent work is a waste of time.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2988,
+          "text": "Watching an agent while it works is one of the worst uses of your time.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3010,
+      "end": 3055,
+      "title": "Agent malware fear rant",
+      "summary": "Theo says anyone who thinks their agent is more likely to install malware than they are is less capable than their agent.",
+      "kind": "tangent",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 3055,
+      "end": 3301,
+      "title": "Using tokens instead of your brain",
+      "summary": "Theo uses agents to summarize Julius's Orchestrator V2 work, triage his PRs, find emails, and have Codex collect medical records over 30+ minutes. T3 Code's shared sidebar spans his MacBooks, Alvin, BB1 and cloud servers; setup is npx t3 connect or npx t3 serve with Tailscale, and free T3 Connect allows three devices.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Connect",
+        "Julius",
+        "Orchestrator V2",
+        "Codex",
+        "ChatGPT",
+        "Tailscale"
+      ],
+      "claims": [
+        {
+          "t": 3169,
+          "text": "Without Tailscale, free T3 Code users can connect three devices via T3 Connect.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3301,
+      "end": 3546,
+      "title": "Silly prompts and overnight threads",
+      "summary": "Theo says if your agent prompts don't feel silly you aren't offloading enough, citing a prompt to scan all his GitHub projects for ideas worth reviving to burn leftover limits. He shows a sidebar with 12+ threads started before bed across five Claude subs, some running 18 hours, and triages them like email.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 3524,
+          "text": "Agents are very good at triaging large numbers of PRs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3546,
+      "end": 3800,
+      "title": "Move dev work to a home Linux box",
+      "summary": "Theo recommends an old computer with at least 8GB RAM and four cores running Ubuntu, Tailscale and CLI proxy. He mocks VPSs, comparing $275/month on Hetzner for 32GB to a $700 box, shows his 32-core server Alvin near 0% CPU with six threads, and says macOS bottlenecks parallel work.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "Ubuntu",
+        "Tailscale",
+        "CLI Proxy API",
+        "Hetzner",
+        "T3 Code",
+        "GMKtec",
+        "macOS"
+      ],
+      "claims": [
+        {
+          "t": 3592,
+          "text": "An old free computer with 8GB RAM and four cores is enough for agent work.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3707,
+          "text": "Alvin, a 32-core box, rounds to 0% CPU with six agent threads running.",
+          "kind": "claim"
+        },
+        {
+          "t": 3731,
+          "text": "macOS bottlenecks parallel agent work and Linux avoids it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3800,
+      "end": 3934,
+      "title": "CI contention and engineering as fun",
+      "summary": "Heavy local Rust CI can saturate a box, so move CI to GitHub, Blacksmith or Depot, or queue it; Maria moved to the Blacksmith CLI to fix RAM limits. Theo says he still sees agents make mistakes but no longer watches, and optimizing this setup is the most fun engineering has been.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "engineering-careers"
+      ],
+      "things": [
+        "Blacksmith",
+        "Depot",
+        "GitHub",
+        "Maria"
+      ],
+      "claims": [
+        {
+          "t": 3821,
+          "text": "Maria moved to the Blacksmith CLI so CI no longer ran on her RAM-constrained machine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3934,
+      "end": 4010,
+      "title": "Outro and Maria's remote setup",
+      "summary": "Maria got a Linux box for remote work and said it is the best. Theo invites T3 Code contributions and offers a future video on how subsidies end.",
+      "kind": "outro",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Maria",
+        "T3 Code"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 87,
+      "name": "Parallel",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "In his live demo Parallel search returned in about a second versus over 6 seconds for OpenAI's endpoint; read adds monitors, extract, MCP, $80 credit."
+    }
+  ]
+}

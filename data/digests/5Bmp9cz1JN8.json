@@ -1,0 +1,59 @@
+{
+  "id": "5Bmp9cz1JN8",
+  "tldr": "Theo's Sol Loop, Full Send and Full Stop skills let agents review, verify and land PRs without him.",
+  "watch": "<b>Skim 3:40–22:46</b> for the three skills",
+  "summary": "Theo uses three markdown skills, Sol Loop, Full Send and Full Stop, in almost half his T3 Code threads. Sol Loop has Opus 5.5 write the code and GPT-6.1 Sol review it for up to three rounds before the PR goes up. Full Send lets an agent take a change all the way to a merged PR, and 27 of his 32 uses merged without him looking, none causing problems. Full Stop does the same work but never merges, and it became his most used skill. He triggers skills through their descriptions instead of slash commands so he can combine them, and he plans to publish them as T-Stack.",
+  "points": [
+    {
+      "t": 286,
+      "lead": "Sol Loop has Sol review Opus's code.",
+      "text": "Up to three rounds, minimal changes, watch scope creep, push back on bad findings",
+      "detail": "Each skill's description says when to use it, e.g. \"use when the user says Sol Loop\" ([4:24](https://youtu.be/5Bmp9cz1JN8?t=264)). Rounds extend to five only for security, permission or data loss risk. Only one reviewer at a time, and Sol may not spawn its own sub-agents."
+    },
+    {
+      "t": 374,
+      "lead": "Opus writes, Sol reviews.",
+      "text": "Opus 5.5 is the better coder and collaborator, Sol is more thorough",
+      "detail": "The local loop catches issues before Macroscope, Greptile and CodeRabbit see the PR, and uses his subsidized Codex sub. PRs must state the Sol verdict because Opus seemed to hide when Sol wasn't happy ([7:21](https://youtu.be/5Bmp9cz1JN8?t=441))."
+    },
+    {
+      "t": 486,
+      "lead": "CLI proxy puts Sol in Claude Code.",
+      "text": "Codex subs can be used anywhere, Claude subs only inside Claude Code",
+      "detail": "He logs every request to ClickHouse. Tibo called the setup a blessed solution and said he owes a reset if it gets anyone blocked."
+    },
+    {
+      "t": 576,
+      "lead": "Orchestrator V2 runs other models natively.",
+      "text": "An Opus thread in T3 Code nightly spawned Muse Wonderful, Sol and Gemini 4 Argon reviewers",
+      "detail": "Different training finds different bugs. He finds OpenAI models most thorough and says Gemini hallucinates more than it finds. PRs take longer to open but merge faster with less slop."
+    },
+    {
+      "t": 941,
+      "lead": "Full Send owns work to a merged PR.",
+      "text": "Explicit merge permission, required proof, a merge gate, and questions only via question tools",
+      "detail": "OpenAI models hesitated to merge without explicit permission. The gate needs green checks, finished bot reviews with findings fixed or dismissed, and an up-to-date branch. A question in a normal message \"goes unseen and the thread looks done\"."
+    },
+    {
+      "t": 1144,
+      "lead": "27 of 32 Full Sends merged unseen.",
+      "text": "None caused problems, and T3 Code ships a nightly every 6 hours as a safety net",
+      "detail": ""
+    },
+    {
+      "t": 1254,
+      "lead": "Full Stop never merges.",
+      "text": "Claude's rewrite of Full Send for scarier changes, now his most used skill",
+      "detail": "Related skills are takeover, which continues or rewrites an outside PR while crediting the author, and modernize, which rebases or closes stale PRs ([22:46](https://youtu.be/5Bmp9cz1JN8?t=1366))."
+    },
+    {
+      "t": 1524,
+      "lead": "Don't invoke skills manually.",
+      "text": "Claude Code can't slash-invoke several skills at once and duplicates the prompt when you do",
+      "detail": "\"Take over and get this landed. Full send\" landed a Windows explorer fix he never opened, tested in a Windows VM and crediting the original author ([26:55](https://youtu.be/5Bmp9cz1JN8?t=1615))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

@@ -1,0 +1,59 @@
+{
+  "id": "Jf54k7tFeEc",
+  "tldr": "Theo audited Claude Code's memories, found mostly stale junk, and says to turn memory off.",
+  "watch": "<b>Watch 13:19–21:52</b> for the memory audit, <b>skim 32:35–37:22</b> for his AGENTS.md",
+  "summary": "Mario, creator of Pi, says code is the ground truth and coding needs no separate memory system, and Theo agrees. He notes Cursor dropped its fancy codebase indexing once Claude Code showed bash tools are enough. He then asked Claude Code what it had stored on his machines and found an abandoned spec, benchmark details, his washer and dryer Discord bridge, and 45 memories in his main T3 Code clone. Of those 45, 26 were never read, and only 19 of 355 sessions ever opened a memory while 80 wrote one. He had Fable disable memory across his fleet. His alternative is to remove failure categories through architecture, then CI, then skills as a last resort, and to write AGENTS.md files that explain how the agent should think.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Code is the ground truth.",
+      "text": "Stale comments and leftover markdown plan files actively mislead agents",
+      "detail": "Mario says a simple folder map is fine and embeddings never help. Theo admits Lakebed has out-of-date plan files."
+    },
+    {
+      "t": 319,
+      "lead": "Cursor dropped fancy context systems.",
+      "text": "Claude Code showed bash tools let models find what they need",
+      "detail": "He says building a custom context management system now puts you \"behind the curve.\""
+    },
+    {
+      "t": 525,
+      "lead": "Memory fits chat better than code.",
+      "text": "In chat, links between topics are unintuitive, but he blames GPT-4o memory for reinforcing psychosis",
+      "detail": "That is why T3 Chat has no memory. He sometimes says \"my friend has this problem\" to stop ChatGPT pulling in his memories."
+    },
+    {
+      "t": 842,
+      "lead": "His memories were junk.",
+      "text": "An abandoned spec, output style settings, benchmark details, his washer and dryer bridge",
+      "detail": "Saved benchmark details make his model tests less pure. His main T3 Code clone held 45 memories, including specific PR numbers."
+    },
+    {
+      "t": 1032,
+      "lead": "Memories are written more than read.",
+      "text": "19 of 355 sessions read a memory, 80 wrote one, 26 of 45 never read",
+      "detail": "Claude judged about a third useful. 10 duplicated AGENTS.md and 12 described already shipped features. He had Fable disable memory on all his machines ([21:04](https://youtu.be/Jf54k7tFeEc?t=1264))."
+    },
+    {
+      "t": 1468,
+      "lead": "Eliminate failures through architecture first.",
+      "text": "Lauren's ranked list puts architecture first, then lint and CI, then skills",
+      "detail": "He credits tRPC, the T3 stack and Convex type safety with removing whole bug categories. Skills are a fallback, better for process like exposing a server over Tailscale ([29:27](https://youtu.be/Jf54k7tFeEc?t=1767))."
+    },
+    {
+      "t": 1585,
+      "lead": "CI catches bandwidth regressions.",
+      "text": "Thread loads dropped from tens of megabytes to under 100KB, with a ceiling 30% above that",
+      "detail": "Regressions came back within days of his fix, so CI now replays real threads. Agents fix the regression before reporting done."
+    },
+    {
+      "t": 1955,
+      "lead": "AGENTS.md should explain the product.",
+      "text": "T3 Code's file covers what it is, principles, a glossary and Julius's taste rules",
+      "detail": "Principles include open at the core, performance without compromise and remote ready. The performance line cut data-loading regressions more than his code changes did."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

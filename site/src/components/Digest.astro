@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, shortDate, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, shortDate, sponsorUrl, yt, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -11,6 +11,7 @@ const { video: v, titleLink = "video" } = Astro.props;
 const d = v.digest;
 // Theo's own sponsors and disclosures; sponsors of a video he is reacting to aren't his.
 const sponsors = (v.sponsors ?? []).filter((s) => s.relation !== "reacted-video");
+const linkFor = (name: string) => sponsorUrl(v, name);
 ---
 
 <section class="video" id={`v-${v.id}`} data-nav>
@@ -27,7 +28,7 @@ const sponsors = (v.sponsors ?? []).filter((s) => s.relation !== "reacted-video"
       <p class="sponsor">
         {s.relation === "paid" ? (
           <Fragment>
-            Sponsored by {v.sponsor?.url ? <a href={v.sponsor.url} rel="sponsored noopener">{s.name}</a> : s.name}
+            Sponsored by {linkFor(s.name) ? <a href={linkFor(s.name)} rel="sponsored noopener">{s.name}</a> : s.name}
             {" · "}<span class="who">{s.firsthand ? "Theo uses it:" : "The read:"}</span> {s.take}
           </Fragment>
         ) : (

@@ -1,0 +1,469 @@
+{
+  "video": {
+    "id": "FHGfSjDGUIw",
+    "title": "the hard truth about token spend",
+    "url": "https://youtu.be/FHGfSjDGUIw",
+    "date": "2026-10-27",
+    "duration": 2167,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 138,
+      "title": "Lauren's 1.5 trillion token Cursor usage",
+      "summary": "Lauren (Potato), creator of P stack and the React compiler, moved from Meta to Cursor and her Cursor profile shows 1.5 trillion tokens in 30 days. A viral post by Peter claims this is $132 million a year in wasted tokens, and Theo, who stays under 100 billion, says most of those numbers make no sense.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Lauren",
+        "Cursor",
+        "P stack",
+        "React compiler",
+        "David Cramer",
+        "Peter"
+      ],
+      "claims": [
+        {
+          "t": 94,
+          "text": "Lauren's token use is more pioneering than she gets credit for on Twitter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 138,
+      "end": 262,
+      "title": "Depot sponsor read",
+      "summary": "Depot sells faster CI for agent workflows: Depot CI as a programmable engine that runs without GitHub, Depot Cache for monorepo tools, shared Docker layer caching, a registry, and Depot Code, a Git server backed by blob storage. The read cites 10 to 20x faster builds for real users.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "Turborepo",
+        "Nx",
+        "Bazel",
+        "Gradle",
+        "Docker"
+      ],
+      "claims": []
+    },
+    {
+      "start": 262,
+      "end": 339,
+      "title": "Spotting confident wrong takes about AI",
+      "summary": "The lesson of the video is learning to recognize people who post agreeable but numerically wrong takes about AI. Theo says to ignore Peter and Zeeg on AI until they stop being adamantly wrong.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Peter",
+        "David Cramer"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "You should not listen to Peter or Zeeg about AI because most of what they say about it is factually wrong.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 460,
+      "title": "Why $8 per million tokens is wrong",
+      "summary": "Cursor's token count aggregates cache read, cache write, input and output, which are priced very differently. Theo, using almost only Opus 5.5 ($5 in, $25 out), averages 41 cents per million tokens because cache reads cost 20 cents, and input plus output tokens are under 8% of his spend, so Peter's $8 figure is about 20x off.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Grok",
+        "Cursor",
+        "Peter",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 411,
+          "text": "Theo's blended cost across all token types on Opus 5.5 is 41 cents per million tokens, about 20x below Peter's $8 assumption.",
+          "kind": "claim"
+        },
+        {
+          "t": 438,
+          "text": "Input and output tokens make up less than 8% of Theo's total token spend; the rest is cache read and cache write.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 460,
+      "end": 599,
+      "title": "Cursor's Anthropic deal and realistic cost estimate",
+      "summary": "Peter compares a $13M budget to 26 staff engineers at $500k each and still gets $100k a month at 80 cents per million. Theo says Cursor, now owned by SpaceX AI which rents compute to Anthropic, likely has a big discount, putting Lauren near 20 cents per million or about $25k a month.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Cursor",
+        "SpaceX AI",
+        "Anthropic",
+        "Peter",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 483,
+          "text": "26 staff engineers with no token budget would be less productive than Lauren alone with unlimited tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 552,
+          "text": "Lauren's effective cost is probably around 20 cents per million tokens, about $25k a month.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 599,
+      "end": 715,
+      "title": "Marketing value and the real annual cost",
+      "summary": "Companies spend over $1M on events that get less attention than one Lauren tweet, and her tokens fixed Cursor's speed and bugs and improve Grokbot through thousands of PRs a month. With deep cache hits Theo guesses 10 cents per million, about $15k a month, and calls $132M fake with a worst case near $3M and likely around $800k a year.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Lauren",
+        "Cursor",
+        "Grokbot",
+        "SpaceX AI"
+      ],
+      "claims": [
+        {
+          "t": 693,
+          "text": "Lauren's yearly spend at full prices is at worst about $3M and more likely around $800k to $1M, not $132M.",
+          "kind": "claim"
+        },
+        {
+          "t": 693,
+          "text": "With inference getting cheaper, this cost could fall to about $1,000 a year within a year.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 715,
+      "end": 833,
+      "title": "Artificial Analysis cost per task trends",
+      "summary": "Sonnet 4.5 first broke 20 on the intelligence index in September 2025 at 56 cents per task; GPT-6 Luna low matches it a year later at 0.45 cents, a 100x drop. Sonnet 4.6 Max hit 30 at $2.50 and GPT-6 Luna high matches it for 3 cents within about 8 months.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Sonnet 4.5",
+        "Sonnet 4.6",
+        "Luna"
+      ],
+      "claims": [
+        {
+          "t": 809,
+          "text": "Cost at a fixed intelligence level used to fall 10x a year and now falls about 100x in 6 to 8 months.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 833,
+      "end": 1037,
+      "title": "Responding to Zeeg's lab-insider jab",
+      "summary": "Zeeg said lab people don't understand cost because they don't pay for tokens. Theo replied that cost per intelligence level drops about 10x yearly, that GLM 5.3 Flash and DeepSeek 4.1 Flash beat last year's best model GPT-5 High and are nicer to use, and that retiring old inefficient models doesn't mean prices aren't falling.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "David Cramer",
+        "GPT-5",
+        "GLM 5.3",
+        "DeepSeek 4.1",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 924,
+          "text": "Intelligence is getting cheaper; people just keep choosing the smarter model, like refusing to buy last year's iPhone.",
+          "kind": "claim"
+        },
+        {
+          "t": 969,
+          "text": "GLM 5.3 Flash is more pleasant to work with than GPT-5 or any model from last year.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1037,
+      "end": 1108,
+      "title": "Why people like wrong anti-AI takes",
+      "summary": "Theo says the real problem is that people like and share David's takes because they want to believe AI will stay expensive and that they should keep writing code themselves.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "David Cramer"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1108,
+      "end": 1221,
+      "title": "Token price comparisons and benchmark saturation",
+      "summary": "Comparing GPT-5 to DeepSeek V4 Flash, input tokens were 21x cheaper and output 55x cheaper, netting 20x even with 3x more tokens, and GLM 5.3 Flash is 29x cheaper in bench runs. Benchmarks are unreliable now because cheap models saturate them, which means new benchmarks are needed, not that the gains are fake.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5",
+        "DeepSeek",
+        "GLM 5.3",
+        "ThePrimeagen",
+        "David Cramer"
+      ],
+      "claims": [
+        {
+          "t": 1131,
+          "text": "GLM 5.3 Flash is 29 times cheaper than GPT-5 in bench runs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1154,
+          "text": "Benchmarks are unreliable today because they are saturated or poorly designed, so we need newer harder ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1221,
+      "end": 1354,
+      "title": "Old models fail in modern harnesses",
+      "summary": "Zeeg claims a task costing 10 cents a year ago still costs the same. Theo plugged GPT-4o into Open Code and it couldn't call tools; GPT-6 Luna is 100x cheaper than GPT-5 and smarter, and GPT-6.1 Sol is far smarter yet cheaper, while equal cost only happens because models now run dev servers and browsers themselves, which he once mocked Windsurf for.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-4o",
+        "Open Code",
+        "Luna",
+        "GPT-6.1 Sol",
+        "GPT-5",
+        "Windsurf",
+        "David Cramer"
+      ],
+      "claims": [
+        {
+          "t": 1267,
+          "text": "Every model released this year is at least 30 times more likely to solve a task in a harness than GPT-4o.",
+          "kind": "claim"
+        },
+        {
+          "t": 1288,
+          "text": "GPT-6 Luna is 100 times cheaper than GPT-5 and better in every way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1354,
+      "end": 1539,
+      "title": "Skate Bench cost drop since O1",
+      "summary": "O1, the first reasoning model from December 2024 at $15 in and $60 out, scored 67.7% on Skate Bench at 12 cents per task. Gemini 3 Flash a year later scored higher at 58x lower cost, and GLM 5.3 Flash scored 70.8% at $0.00016 per question, 680x cheaper in under two years.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Skate Bench",
+        "O1",
+        "O1 Pro",
+        "Gemini 3 Flash",
+        "GLM 5.3"
+      ],
+      "claims": [
+        {
+          "t": 1469,
+          "text": "Gemini 3 Flash beat O1 on Skate Bench at 58x lower cost exactly one year later.",
+          "kind": "claim"
+        },
+        {
+          "t": 1491,
+          "text": "Cost at a fixed intelligence level drops closer to 100x per year than 10x.",
+          "kind": "claim"
+        },
+        {
+          "t": 1539,
+          "text": "Soon the VM running an agent's bash commands will cost more than the model inference.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1539,
+      "end": 1673,
+      "title": "Tasks cost the same because the work changed",
+      "summary": "Fixing a bug once meant finding the file, selecting code, command K with Sonnet 3.5, saving and rerunning the dev server yourself; now he hands the model a screenshot and says fix. Three years ago there were no reasoning models or tool calls, so he compared two years instead and challenged Zeeg to use O1 for real code versus GLM 5.3 Flash.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Sonnet 3.5",
+        "Cursor",
+        "O1",
+        "Gemini 3 Flash",
+        "GLM 5.3",
+        "David Cramer"
+      ],
+      "claims": [
+        {
+          "t": 1583,
+          "text": "Per-ticket cost may look flat because the model now does the work the human used to do.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1673,
+      "end": 1805,
+      "title": "Tone of the debate and lab margins",
+      "summary": "Theo says this isn't a difference of opinion; he has built many benchmarks and keeps a terabyte of his model history in ClickHouse. He offered to turn David's real tasks from 12 months ago into a benchmark and got essays back, and argues falling prices are erasing OpenAI and Anthropic margins.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "ClickHouse",
+        "David Cramer",
+        "OpenAI",
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1783,
+          "text": "Inference is getting cheap enough that OpenAI and Anthropic are losing their margins fast.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1805,
+      "end": 1938,
+      "title": "Lauren is exploring ignoring cost",
+      "summary": "Using equivalent cheaper models, Lauren's cost could drop to about $3,000 a month in a few months and $100 a month in a year, but everyone chases smarter models. Theo says she isn't normalizing million-dollar spend; her spend covers product, research, P stack, and marketing, and he'd approve even $2-3M a month as Cursor CEO.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "long-running-agents"
+      ],
+      "things": [
+        "Lauren",
+        "Cursor",
+        "Grokbot",
+        "P stack"
+      ],
+      "claims": [
+        {
+          "t": 1805,
+          "text": "At constant intelligence Lauren's monthly cost could fall to $100 a month by next year if trends continue.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1894,
+          "text": "A $10M token spend today will cost about $10,000 in a year or two.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1938,
+      "end": 2052,
+      "title": "Verify numbers and watch motive attacks",
+      "summary": "Theo says go after him instead, since he is spending $500k on a TypeScript rewrite for fun. He recommends pasting suspicious tweets into Claude or Codex to check the math and distrusting people who attack motives instead of engaging with points.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "TS Rust",
+        "Claude",
+        "Codex",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 1961,
+          "text": "Screenshot suspicious number claims and ask Claude or Codex to verify them.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2030,
+          "text": "People who answer with motive attacks like being paid by labs instead of addressing points are bad sources.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2052,
+      "end": 2170,
+      "title": "Calling out friends and admitting past mistakes",
+      "summary": "Theo names David Cramer, Sentry founder, past sponsor and friend, and Peter as people not to listen to on AI until they correct themselves. He lists his own public reversals on the intelligence ceiling, Windsurf running commands, falling costs, and Anthropic's RL.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "David Cramer",
+        "Sentry",
+        "Peter",
+        "Windsurf",
+        "Anthropic"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 138,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Depot claims faster CI, monorepo caching, shared Docker cache up to 10x faster, and 10 to 20x faster builds for users."
+    }
+  ]
+}

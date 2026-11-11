@@ -1,0 +1,59 @@
+{
+  "id": "USeyDcWyVCc",
+  "tldr": "A wave of CVEs and two key-stealing attacks hit at once, and Theo says the attacks matter more.",
+  "watch": "<b>Skim 15:10–27:43</b> for the Open Code and Railway attacks and why keys are stolen",
+  "summary": "Node, PHP, GitLab, Oracle and others published CVEs on the same day that Open Code and Railway disclosed attacks that leaked user API keys. The PHP bugs score 9.2, give root access and drew an FBI warning, and Chainguard broke the disclosure embargo hours early. Theo says agents now make any public patch quick to find and exploit, so update speed is what's left to protect you. He argues the stolen keys are resold to labs that Anthropic and OpenAI refuse to sell to, which use them for distillation. He thinks every platform storing API keys is now a target, and he tells viewers to keep software updated and keys isolated and easy to revoke.",
+  "points": [
+    {
+      "t": 292,
+      "lead": "Node patched a joke certificate.",
+      "text": "The October 21 release fixed OpenSSL, c-ares, SQLite and a compromised CA cert",
+      "detail": "The CA that issued the cert had its private key set to the number four."
+    },
+    {
+      "t": 429,
+      "lead": "Agents shrink the safe window.",
+      "text": "Agents can scan every commit for security fixes and write exploits for old versions",
+      "detail": "Most exploits target bugs that are already fixed but not yet updated. If frontier models refuse to write the exploit, an open-weight model will ([8:39](https://youtu.be/USeyDcWyVCc?t=519))."
+    },
+    {
+      "t": 541,
+      "lead": "The PHP bugs give root access.",
+      "text": "Two CVEs scored 9.2, FBI says update or take systems offline",
+      "detail": "The exploit is a memory bug known as PHP to shell. The PHP Foundation says Chainguard broke the embargo by shipping patched container images hours early ([10:32](https://youtu.be/USeyDcWyVCc?t=632))."
+    },
+    {
+      "t": 702,
+      "lead": "An old model found them.",
+      "text": "GPT-5.6 Sol found the PHP bugs, and Wiz found them independently",
+      "detail": "Several open-weight models are now nearly as capable as 5.6 Sol. He says multiple groups finding the same bugs undermines private disclosure."
+    },
+    {
+      "t": 771,
+      "lead": "The 70% of websites stat is useless.",
+      "text": "Most PHP sites are dead WordPress installs with no traffic",
+      "detail": "None of his open tabs, including YouTube, Twitter, Twitch and GitHub, run PHP. A fishing charter site he built for his uncle in high school got hacked once he stopped maintaining it."
+    },
+    {
+      "t": 910,
+      "lead": "Open Code leaked users' API keys.",
+      "text": "Bring-your-own keys stored on its servers were used for $400 to $3,000 of abuse in minutes",
+      "detail": "Some users had OpenAI accounts suspended. Open Code is working with the labs on refunds, reinstatements and rolling keys."
+    },
+    {
+      "t": 999,
+      "lead": "Railway lost environment variables.",
+      "text": "Some encrypted variables were decrypted, and deploys have been down for 16 hours",
+      "detail": "He blames the deploy outage on Railway's incompetence rather than the hack, and will reconsider hosting important software there. He also cut fly.io from sponsorships for instability."
+    },
+    {
+      "t": 1181,
+      "lead": "Stolen keys feed distillation.",
+      "text": "Labs banned by Anthropic buy stolen keys to generate Claude training data",
+      "detail": "Agent traces in bash are scarce and must be manufactured. Anthropic's ID checks, new-account limits and region bans make forgotten keys valuable on black markets ([24:19](https://youtu.be/USeyDcWyVCc?t=1459)), so \"every platform that hosts API keys is a target now.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

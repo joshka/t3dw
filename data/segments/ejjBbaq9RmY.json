@@ -1,0 +1,522 @@
+{
+  "video": {
+    "id": "ejjBbaq9RmY",
+    "title": "Getting the most out of Opus 5.5",
+    "url": "https://youtu.be/ejjBbaq9RmY",
+    "date": "2026-09-25",
+    "duration": 1721,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Opus 5.5"
+      },
+      {
+        "start": 55,
+        "title": "Browserbase integration"
+      },
+      {
+        "start": 148,
+        "title": "Optimizing Opus 5.5 prompts"
+      },
+      {
+        "start": 317,
+        "title": "Hands-on agent setup"
+      },
+      {
+        "start": 580,
+        "title": "Refining agent instructions"
+      },
+      {
+        "start": 720,
+        "title": "Reasoning and steering"
+      },
+      {
+        "start": 921,
+        "title": "Design and steering control"
+      },
+      {
+        "start": 1100,
+        "title": "Claude Code best practices"
+      },
+      {
+        "start": 1269,
+        "title": "Verifying and auditing results"
+      },
+      {
+        "start": 1435,
+        "title": "Final takeaways and checklist"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Opus 5.5 impressions and Addy's guide",
+      "summary": "Theo says Opus 5.5 writes good code and stays on task for long work as long as you avoid max reasoning. He introduces a guide by Addy Osmani, formerly of the Chrome team and now at Anthropic, on getting the most out of the model.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Addy",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "Opus 5.5 is very good at code and long tasks as long as you don't use max reasoning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 157,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase offers search and fetch APIs plus real browsing so agents can reach web data, handle logins, CAPTCHAs and paywalled pages. The read notes Google recommends Browserbase in a computer use demo repo.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "Google",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 246,
+      "title": "Three things to try first with Opus 5.5",
+      "summary": "Addy's first tips are handing over the whole task with a clear done state, deleting 'think carefully' lines, and reading what the model needs from you when long runs end. Theo calls the first one prompting wider and gives an example done state of feature, screenshot and PR.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 201,
+          "text": "Top Anthropic and OpenAI models keep working until they reach a clearly defined done state.",
+          "kind": "claim"
+        },
+        {
+          "t": 179,
+          "text": "Define what complete means, such as building the feature, verifying with a screenshot and filing a PR.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 334,
+      "title": "Max reasoning thread ran six and a half hours",
+      "summary": "A T3 Code thread on his laptop with Opus 5.5 on max reasoning ran for six and a half hours without getting anywhere. After switching to high reasoning and telling it to continue, it finished in 10 minutes.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 267,
+          "text": "You should not use max reasoning on Opus 5.5.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 334,
+      "end": 469,
+      "title": "Prompting an agent to move work to another machine",
+      "summary": "Instead of manually SSHing and cloning, he told Opus 5.5 to set up the run on his machine 'left book' via his fleet repo, verify the repo, env vars and Claude Code plus T3 Code, and explicitly allowed copying environment variables. He also told it not to spam his laptop with computer use windows, a Codex habit that annoyed him.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 5.5",
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Moonlight"
+      ],
+      "claims": [
+        {
+          "t": 379,
+          "text": "Grant explicit permission up front for actions the agent will need so it doesn't stop to ask.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 423,
+          "text": "Being explicit about what you don't want is even better than stating what you want.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 469,
+      "end": 560,
+      "title": "Giving the model an out to ask questions",
+      "summary": "He ended the prompt by telling the model to ask questions if anything breaks, because models are RL'd to never give up and will answer their own questions. The run went fine and flagged real connection issues with left book.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 492,
+          "text": "Models are RL'd to not give up, so without an explicit out they push through instead of asking.",
+          "kind": "claim"
+        },
+        {
+          "t": 515,
+          "text": "Add a line inviting the model to ask questions when something doesn't work as expected.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 560,
+      "end": 629,
+      "title": "Remote thread stopped after phase zero",
+      "summary": "After about 17 minutes the setup was done and the thread appeared in T3 Code, but it only finished phase zero of the seven-phase ping rewrite plan. He reprompted to complete all phases and only report back with a Tailscale link to test.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "T3 Code",
+        "Tailscale",
+        "Opus 5.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 629,
+      "end": 696,
+      "title": "Name the finish line in one message",
+      "summary": "Addy's guide says to state what done looks like, since Opus 5.5 may still stop to ask permission. His example migrates the payments endpoint, defines done as every endpoint on the new client, old one deleted and tests passing, and only stops for unexplained test failures.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Addy"
+      ],
+      "claims": [
+        {
+          "t": 696,
+          "text": "A good prompt states what you want, what done means, and an out if it gets confused.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 696,
+      "end": 905,
+      "title": "Why max reasoning is a bad idea",
+      "summary": "Reasoning levels set a ceiling on thinking, but max removes the model's ability to think less. On Skate Bench, X high averaged 338 tokens and 6 seconds per response with a 31 second slowest; max averaged 5,000 tokens and 50 seconds with a 600 second slowest, cost 13x more, and improved accuracy from 78% to 79%.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Skate Bench",
+        "Addy",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 742,
+          "text": "Max reasoning forces the model to think more rather than just allowing it to.",
+          "kind": "claim"
+        },
+        {
+          "t": 813,
+          "text": "Max on Skate Bench cost 13 times more for one extra correct answer.",
+          "kind": "claim"
+        },
+        {
+          "t": 860,
+          "text": "Use high or X high reasoning; low is too weak and max should never be used.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 696,
+          "text": "Stop telling models to think hard; they already know how much to think.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 905,
+      "end": 973,
+      "title": "Steering a running task",
+      "summary": "Modern models like Opus, Fable and Astra handle mid-run follow-up messages well. Older models were trained per message and would drop earlier tasks after an interruption, but now treat new messages as steering.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 905,
+          "text": "Type follow-ups into a running task instead of restarting, since long runs make restarts expensive.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 973,
+      "end": 1090,
+      "title": "Getting good design out of Opus 5.5",
+      "summary": "On Dara's which AI comparison, Fable 5.1 made better default designs than Opus 5.5. Opus 5.5 falls back to default styles without direction, so give a list of specific patterns to avoid, iterate, and paste annotated screenshots from a tool like Shutter.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "Shutter",
+        "Dara"
+      ],
+      "claims": [
+        {
+          "t": 1043,
+          "text": "Generic instructions like avoid generic looks just swap one default style for another.",
+          "kind": "claim"
+        },
+        {
+          "t": 1066,
+          "text": "List the specific design patterns you don't want and add more after each iteration.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1090,
+      "end": 1225,
+      "title": "Claude.md rules for when to stop",
+      "summary": "Opus 5.5 sometimes stops to report or offer to continue, so put a rule in Claude.md saying to keep going and only stop when blocked or before destructive actions. Theo pastes the rule into his own Claude.md and has Opus 5.5 commit and push it across his fleet.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1114,
+          "text": "Name the stops you want in Claude.md, such as only before deleting data or force pushing.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1225,
+      "end": 1271,
+      "title": "Telling Opus to use sub agents",
+      "summary": "Splitting audits, migrations and large reviews across sub agents keeps work within context. Theo finds Opus 5.5 reluctant to spawn sub agents unless told it may, so he adds that permission to prompts.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1249,
+          "text": "Opus 5.5 is less willing to spin up sub agents unless explicitly allowed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1271,
+      "end": 1358,
+      "title": "Reading results and asking about risk",
+      "summary": "Opus 5.5 reports more clearly than Opus 5, so read what it's blocked on first. Theo's most common prompt asks the risks of merging the code today, which helps decide whether to read a large agent PR.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 1314,
+          "text": "Ask the agent what the risks of merging this code today are before reviewing it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1358,
+      "end": 1475,
+      "title": "Cross-family code review and his review bench",
+      "summary": "Theo finds OpenAI models better reviewers. On his T3 Code review bench, Astra and Grok 4.7 each had eight supported findings, GPT-6.1 Sol nine of lower quality, Fable five over two runs, and Opus 5.5 nearly doubled Opus 5 with no unresolved findings.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals",
+        "openai-models",
+        "other-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Grok 4.7",
+        "Fable 5.1",
+        "Opus 5.5",
+        "Opus 5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1358,
+          "text": "OpenAI models are still better at code review, digging into details Claude models miss.",
+          "kind": "claim"
+        },
+        {
+          "t": 1452,
+          "text": "Swap model families for reviews, including Astra and even Grok.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1475,
+      "end": 1543,
+      "title": "Ask models to flag what they can't verify",
+      "summary": "Give agents tools to verify changes, and ask them to list anything they couldn't confirm. Models know codebases and work autonomously but don't yet know how to work with a human.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1475,
+          "text": "Ask the model to mark the things it cannot confirm.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1520,
+          "text": "Models don't know how to work with humans yet, partly because the data doesn't exist.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1543,
+      "end": 1635,
+      "title": "Flagged messages and hidden reasoning",
+      "summary": "Opus 5.5 is the first Opus with Fable-level bio and cyber safeguards, and flagged messages switch to older models. Asking the model for its reasoning can get flagged because Anthropic hides reasoning traces to prevent distillation.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1589,
+          "text": "Theo hasn't hit many safeguard flags recently.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1635,
+      "end": 1680,
+      "title": "Checklist and attaching screenshots",
+      "summary": "The guide's checklist covers done states, not saying think hard, design exclusions and attaching charts and screenshots. Theo screenshots browser errors instead of copying them, and Claude Code crops high-res images to read text.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1635,
+          "text": "Paste screenshots of errors instead of copying error text.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1680,
+      "end": 1740,
+      "title": "Give agents more leash",
+      "summary": "Agents need verification, clear done states and trust. He teases a video on how Anthropic made the Claude site and desktop app three times faster and repeats not to use max mode.",
+      "kind": "outro",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Provides search, fetch and real browser sessions so agents can access web data, logins and CAPTCHAs; Google recommends it for computer use."
+    }
+  ]
+}

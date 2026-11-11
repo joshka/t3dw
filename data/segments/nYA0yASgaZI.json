@@ -1,0 +1,488 @@
+{
+  "video": {
+    "id": "nYA0yASgaZI",
+    "title": "Does the $200 Codex plan suck now?",
+    "url": "https://youtu.be/nYA0yASgaZI",
+    "date": "2026-10-07",
+    "duration": 2013,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The $200 plan changes"
+      },
+      {
+        "start": 126,
+        "title": "Browserbase and Stagehand"
+      },
+      {
+        "start": 231,
+        "title": "Pricing and subsidization"
+      },
+      {
+        "start": 451,
+        "title": "Model performance and margins"
+      },
+      {
+        "start": 766,
+        "title": "The impact of GPT-6.1 Soul"
+      },
+      {
+        "start": 1037,
+        "title": "Evaluating actual usage value"
+      },
+      {
+        "start": 1369,
+        "title": "General Translation demo"
+      },
+      {
+        "start": 1457,
+        "title": "The $500 plan and Ultrafast"
+      },
+      {
+        "start": 1712,
+        "title": "Final verdict on subscriptions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 116,
+      "title": "Codex $200 plan usage cut",
+      "summary": "A $200 Codex plan used to yield up to $12,000 a month in inference and Claude's $200 plan about $8,000, as labs subsidized plans to feel unlimited. Tibo announced a usage calculation change that halves dollar value, and Theo measured only $570 in a week, around $2,000 a month.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude",
+        "Tibo",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 93,
+          "text": "Theo got only $570 of usage out of a week on the $200 Codex plan, about $2,000 a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 116,
+      "end": 228,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase provides browsers, APIs and search for agents. Stagehand, its open source SDK, lets agents act on pages with plain English and extract Zod-validated data; a demo scans GitHub releases from three repos.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "Stagehand",
+        "Zod"
+      ],
+      "claims": []
+    },
+    {
+      "start": 228,
+      "end": 346,
+      "title": "Both subscription and API prices are fake",
+      "summary": "Theo spends about $20,000 of API-priced usage in 7 days across machines. API prices carry margins historically around 95%, so $100 of tokens costs labs about $2 to $5 in compute, and competition should collapse the gap between subscription and API value.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 258,
+          "text": "Theo uses about $20,000 of API-priced inference in 7 days.",
+          "kind": "claim"
+        },
+        {
+          "t": 300,
+          "text": "Inference margins against hardware and energy have been upwards of 95%, so $100 in tokens costs around $2 to $5.",
+          "kind": "claim"
+        },
+        {
+          "t": 323,
+          "text": "Competition will push API prices down and collapse the subsidization gap.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 461,
+      "title": "Claude sub restrictions versus Codex freedom",
+      "summary": "The Claude sub only works inside Claude Code (T3 Code works because it calls the Agent SDK), not in Pi or other harnesses, and spoofing fails. Codex subs can be used almost anywhere, including CI PR review, except serving user traffic, while Claude caps Fable usage.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Code",
+        "Pi",
+        "Codex",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 392,
+          "text": "Anthropic rejects requests that make Claude Code mimic tools like Pi through the system prompt.",
+          "kind": "claim"
+        },
+        {
+          "t": 400,
+          "text": "Theo hopes Anthropic lifts its Claude Code only restriction soon.",
+          "kind": "prediction"
+        },
+        {
+          "t": 414,
+          "text": "A Codex sub can be used to review PRs on CI but not to resell access to users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 461,
+      "end": 766,
+      "title": "Mythos to Fable pricing cut margins",
+      "summary": "Mythos preview was priced at $125 per million output, implying $6.25 cost at 95% margin and $118.75 profit. Fable 5/Mythos 5 launched at $10 in and $50 out on the same model, dropping margin to 87.5% and profit to $43.75, which explains why Anthropic gives only half the sub allocation for Fable while OpenAI priced Astra identically and allowed full weekly use.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Mythos 5",
+        "Fable 5",
+        "GPT-6 Astra",
+        "Project Glasswing",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 602,
+          "text": "Fable 5 pricing cut Anthropic's margin from about 95% to 87.5% and profit per million output from $118.75 to $43.75.",
+          "kind": "claim"
+        },
+        {
+          "t": 651,
+          "text": "Anthropic priced Fable cheap to make OpenAI's life harder, starting a panic at OpenAI.",
+          "kind": "claim"
+        },
+        {
+          "t": 719,
+          "text": "Claude subs only allow half the weekly allocation to be spent on Fable, while OpenAI allows Astra for the full limit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 766,
+      "end": 992,
+      "title": "GPT-6.1 Sol's low margins",
+      "summary": "Theo guesses GPT-6.1 Sol was planned at Opus 5 pricing of $5 in and $25 out but shipped at $2 in and $10 out with cache reads cut from 20 cents to 10 cents per million. He estimates effective cost about 5x below plan and margins near 50%, so OpenAI cut sub value instead of adding a Sol-specific limit.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "GPT-6 Sol",
+        "Terra",
+        "Opus 5",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 856,
+          "text": "GPT-6.1 Sol costs $2 per million input, $10 per million output and 10 cents per million cached reads.",
+          "kind": "claim"
+        },
+        {
+          "t": 901,
+          "text": "Effective GPT-6.1 Sol costs are probably about 5x cheaper than OpenAI originally planned.",
+          "kind": "claim"
+        },
+        {
+          "t": 925,
+          "text": "Theo guesses OpenAI's margins on GPT-6.1 Sol are around 50%.",
+          "kind": "claim"
+        },
+        {
+          "t": 970,
+          "text": "OpenAI announced the usage change at a bad time while many users still use Astra.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 992,
+      "end": 1128,
+      "title": "Theo's real usage numbers Astra vs Sol",
+      "summary": "With resets every 3 days Theo got up to $24,000 a month before; now about $2,500, having burned $573.86 and killed an account in 29 hours. About 1,800 Astra responses cost $534 versus about 1,500 GPT-6.1 Sol responses with similar output costing $38.27, so Sol-only usage feels practically unlimited.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-6.1 Sol",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1014,
+          "text": "Theo's effective Codex value dropped from about $24,000 a month to about $2,500, roughly 10x.",
+          "kind": "claim"
+        },
+        {
+          "t": 1036,
+          "text": "About 1,800 Astra responses with 766,000 output tokens cost $534 at API prices, while similar GPT-6.1 Sol usage cost $38.27.",
+          "kind": "claim"
+        },
+        {
+          "t": 1106,
+          "text": "Using only GPT-6.1 Sol and never Max gives practically unlimited use on the $200 plan for real-world cases.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1128,
+      "end": 1357,
+      "title": "Claude plan value and Sol cost per task",
+      "summary": "Theo runs six Claude accounts with Opus 5.5 and hasn't touched Fable, calling the Claude plan the better value. On Slopolytics and his own Terminal Bench runs, GPT-6.1 Sol xhigh tied Opus 5.5 at 96 cents per task versus $13.11, so half the sub dollars still means around 5x more tasks.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Slopolytics",
+        "Artificial Analysis",
+        "Terminal Bench",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1128,
+          "text": "Opus 5.5 on the $200 Claude plan is impossible to beat for shipping code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1240,
+          "text": "On Terminal Bench GPT-6.1 Sol xhigh tied Opus 5.5 at 96 cents per task versus $13.11 for Opus.",
+          "kind": "claim"
+        },
+        {
+          "t": 1313,
+          "text": "High on Opus 5.5 uses roughly as many tokens as Max on GPT-6.1 Sol.",
+          "kind": "claim"
+        },
+        {
+          "t": 1335,
+          "text": "The change is not a rug pull unless you keep using Astra.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1357,
+      "end": 1459,
+      "title": "General Translation sponsor read",
+      "summary": "General Translation offers React JSX helpers, number formatting, pluralization and shared dictionaries for consistent translations. The team's agents localized the T3 Code marketing site in two prompts.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation",
+        "T3 Code",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1459,
+      "end": 1533,
+      "title": "The $500 plan was an optics mistake",
+      "summary": "Launching the 25x $500 plan the same time the 20x plan became 10x angered everyone. Theo says $200 subs are marketing, with money made from $8 and $20 consumer plans and API sales, so a plan that hurts marketing failed.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1470,
+          "text": "Pairing the limit cut with a $500 plan launch was a self-inflicted optical blunder.",
+          "kind": "claim"
+        },
+        {
+          "t": 1491,
+          "text": "OpenAI makes its money from consumer plans and API access, not $200 subs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1533,
+      "end": 1741,
+      "title": "Astra ultrafast pricing and cost",
+      "summary": "Astra ultrafast raises $10 in and $50 out pricing to $60 in and $300 out, more with long context; two PR reviews cost $600. It ships the same day Luna and GPT-6.1 Sol own the Pareto frontier, runs on overprovisioned Nvidia because Jane Street bought the Cerebras chips, and the $500 plan gives about $1,000 of ultrafast per week, about 2.1 hours.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Luna",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Slopolytics",
+        "Cerebras",
+        "Nvidia",
+        "Jane Street"
+      ],
+      "claims": [
+        {
+          "t": 1605,
+          "text": "Astra on ultrafast reviewing two PRs cost $600.",
+          "kind": "claim"
+        },
+        {
+          "t": 1628,
+          "text": "Luna and GPT-6.1 Sol define the price-intelligence Pareto frontier; Opus low and medium aren't worth using versus Sol.",
+          "kind": "claim"
+        },
+        {
+          "t": 1696,
+          "text": "Ultrafast runs on Nvidia because Jane Street bought the Cerebras chips.",
+          "kind": "claim"
+        },
+        {
+          "t": 1718,
+          "text": "The $500 plan gives about $1,000 of ultrafast value per week, around 2.1 hours of generation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1741,
+      "end": 1900,
+      "title": "OpenAI burned goodwill with release order",
+      "summary": "Sol's low margins, the limit cut, the $500 plan and ultrafast landed together, wiping out Sol's goodwill. Anthropic closed OpenAI's post-training lead, and Theo's ultrafast $500 usage is about $4,000 a month versus $12,000 on $200 before; OpenAI must ship Opus 5.5 level models that feel unlimited.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "Sonnet 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1807,
+          "text": "Anthropic caught up with OpenAI's lead in post-training small capable models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1831,
+          "text": "Theo's ultrafast usage on the $500 plan is worth about $4,000 a month versus $12,000 on the $200 plan weeks ago.",
+          "kind": "claim"
+        },
+        {
+          "t": 1876,
+          "text": "OpenAI should never brand the $500 plan as the ultrafast plan.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1900,
+      "end": 2020,
+      "title": "Verdict on the $200 Codex plan",
+      "summary": "If you want Astra, get the Claude plan instead; Theo uses Codex mainly for email and computer use and for Claude calling GPT-6.1 Sol sub-agents via T3 Code to review work. He predicts subsidization will drop but new models will do more work on the same plan in a year.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits",
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "Claude",
+        "GPT-6.1 Sol",
+        "T3 Code",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1900,
+          "text": "If you'd buy the $200 Codex plan only for Astra, get the Claude plan instead.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1921,
+          "text": "OpenAI models are more thorough reviewers and find deeper issues than Anthropic models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1944,
+          "text": "The Claude plan is mandatory for regularly shipping serious engineering work.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1967,
+          "text": "Subsidization will decline but the same plan will get more work done in a year.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 116,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Browser infrastructure for agents; Stagehand SDK acts on pages via plain English and extracts Zod-validated data, resilient to page changes."
+    },
+    {
+      "t": 1357,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Their agents localized the T3 Code marketing site in two prompts using JSX helpers and shared dictionaries."
+    }
+  ]
+}

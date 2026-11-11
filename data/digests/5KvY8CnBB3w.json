@@ -1,0 +1,59 @@
+{
+  "id": "5KvY8CnBB3w",
+  "tldr": "Theo agrees with Sean that nobody fully understands a large codebase, and says that's fine.",
+  "watch": "<b>Skim 6:33–11:10</b> for rewrites, and 26:25 for the SwiftUI port",
+  "summary": "Sean's article argues that partial understanding of a codebase is normal and often the best anyone can do in large systems. It pushes back on Peter Naur's paper on programming as theory building, which says a team that loses its theory should rebuild from scratch. Theo agrees, noting that agents are a fully new team with every thread and that rewrites should start by working in the existing code. He tells a Twitch story about a top engineer who never knew the GraphQL codegen step existed, and says offloading detail to TypeScript made him ship faster. He is porting the T3 Code mobile app to SwiftUI without reading any of its 60,000+ lines, and thinks this is where the industry is going.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Big codebases have no full experts.",
+      "text": "The more important the codebase, like an OS or Postgres, the less anyone understands all of it",
+      "detail": "Good developers have an intuition for where things should go. A good codebase is one where knowing every file doesn't matter much."
+    },
+    {
+      "t": 427,
+      "lead": "Agents are 100% turnover.",
+      "text": "Every new thread is a fresh developer, so the codebase has to work for newcomers",
+      "detail": "He finds setting a codebase up for a capable newcomer with no history a fun, rewarding challenge."
+    },
+    {
+      "t": 517,
+      "lead": "Rewrites start in the old code.",
+      "text": "Large systems hold thousands of quirks, so successful rewrites carve the old system into chunks",
+      "detail": "Theo always works in the existing codebase first before considering a rewrite, and says AI hasn't changed that. He was annoyed by a DM citing a hallucinated Gemini 3.1 Pro chat claiming every Codex or Claude Code thread spawns a new Electron instance, which ended in a plug for a Rust alternative ([11:19](https://youtu.be/5KvY8CnBB3w?t=679))."
+    },
+    {
+      "t": 839,
+      "lead": "Everyone has a wrong theory.",
+      "text": "A top Twitch full stack dev never knew he had to run the GraphQL codegen command",
+      "detail": "He was stuck on type errors until Theo DMed him about it. Being effective means you can't know everything."
+    },
+    {
+      "t": 951,
+      "lead": "Offload details to tools.",
+      "text": "TypeScript freed his brain from checking types, so he ships faster with fewer bugs",
+      "detail": "He recommends handing tedium to compilers, linters or AI as long as overall understanding doesn't drop. New devs struggle most moving from code they wrote to huge existing codebases."
+    },
+    {
+      "t": 1111,
+      "lead": "Compilers are easier to rewrite.",
+      "text": "GCC grew from about 100,000 lines in 1987 to over 14 million in 2015",
+      "detail": "Compilers have verifiable inputs and outputs for end-to-end tests, which is why Bun's Rust rewrite could make sense. User-facing products can't be tested that way."
+    },
+    {
+      "t": 1291,
+      "lead": "Real engineering rarely pays.",
+      "text": "What feels like real engineering and what earns money barely overlap",
+      "detail": "Sean's older article splits pure engineering, like open source libraries, from impure engineering at paid jobs. Theo says this mismatch drives a lot of fights on Twitter."
+    },
+    {
+      "t": 1585,
+      "lead": "Porting T3 Code mobile unread.",
+      "text": "Moving it from React Native to SwiftUI without reading any of the 60,000+ lines",
+      "detail": "He steers using failure cases he sees and knowledge of the original app. Only one or two bugs, like project selection for new threads, needed more than mirroring the original."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}

@@ -1,0 +1,714 @@
+{
+  "video": {
+    "id": "jgGyX7MPPVg",
+    "title": "My new favorite model.",
+    "url": "https://youtu.be/jgGyX7MPPVg",
+    "date": "2026-09-23",
+    "duration": 2414,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The evolution of Opus"
+      },
+      {
+        "start": 118,
+        "title": "Sponsor: Work OS"
+      },
+      {
+        "start": 200,
+        "title": "Opus 5.5 core features"
+      },
+      {
+        "start": 388,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 527,
+        "title": "Communication and data policy"
+      },
+      {
+        "start": 662,
+        "title": "Culture and internal changes"
+      },
+      {
+        "start": 793,
+        "title": "Efficiency and cost analysis"
+      },
+      {
+        "start": 950,
+        "title": "Custom visualization analysis"
+      },
+      {
+        "start": 1059,
+        "title": "Practical testing and usage"
+      },
+      {
+        "start": 1227,
+        "title": "Code review capabilities"
+      },
+      {
+        "start": 1407,
+        "title": "Sponsor: Parallel"
+      },
+      {
+        "start": 1487,
+        "title": "Front-end and UI design"
+      },
+      {
+        "start": 1667,
+        "title": "3D game demos"
+      },
+      {
+        "start": 1830,
+        "title": "Fish-lop 3D deep dive"
+      },
+      {
+        "start": 2055,
+        "title": "Model quirks and limitations"
+      },
+      {
+        "start": 2191,
+        "title": "Final verdict and future"
+      },
+      {
+        "start": 2369,
+        "title": "Closing remarks"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 115,
+      "title": "Opus line history and first impressions of 5.5",
+      "summary": "Opus 4.5 changed AI coding last November, while Opus 5 and Sonnet 5 disappointed with sloppy writing and missed details. After a day of use, Theo finds Opus 5.5 cheaper, better at writing, and much better at code and instruction following.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Opus 5",
+        "Sonnet 5",
+        "Opus 5.5",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Opus 5 felt more like a liability than a dependable daily model because of sloppy text and missed issues.",
+          "kind": "claim"
+        },
+        {
+          "t": 92,
+          "text": "Opus 5.5 is cheaper, writes better, and is much better at code and following instructions than Opus 5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 115,
+      "end": 206,
+      "title": "WorkOS sponsor read",
+      "summary": "Codex computer use kept failing to sign into dashboards because sites lack agent auth. The read pitches WorkOS's agent auth standard, built with Cloudflare and Firecrawl, plus its enterprise SSO admin portal.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Codex",
+        "Cloudflare",
+        "Firecrawl",
+        "Neon",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 206,
+      "end": 319,
+      "title": "Opus 5.5 announcement, pricing and speed",
+      "summary": "Opus 5.5 is one of four model drops in two days alongside Grok 4.7, GPT-6.1 Sol and Luna. Anthropic says it matches Fable 5.1 on most work, costs 40% less than Opus 5, is priced at $4 per million input and $20 per million output, cuts cache reads 60% to $0.20 per million, and runs about 30% faster.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Opus 5",
+        "Fable 5.1",
+        "Grok 4.7",
+        "GPT-6.1 Sol",
+        "Luna",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 251,
+          "text": "A tester completed a 680,000 line code migration in under a day with Opus 5.5.",
+          "kind": "claim"
+        },
+        {
+          "t": 274,
+          "text": "Opus 5.5 costs 40% less than Opus 5 on typical workloads at default settings.",
+          "kind": "claim"
+        },
+        {
+          "t": 297,
+          "text": "Opus 5.5 is about 30% faster, which matches Theo's own numbers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 363,
+      "title": "Clearer writing and Sonnet/Haiku 5.5 teaser",
+      "summary": "Anthropic says Opus 5.5 writes more naturally and puts key information first, framing readability as a safety benefit. Sonnet 5.5 and Haiku 5.5 are coming in the following weeks, the first Haiku release in a year.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 341,
+          "text": "Anthropic is losing badly to OpenAI on cheaper small models but leads on large ones.",
+          "kind": "claim"
+        },
+        {
+          "t": 341,
+          "text": "Sonnet 5.5 and Haiku 5.5 will ship in the coming weeks.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 363,
+      "end": 457,
+      "title": "Official benchmark results versus Fable",
+      "summary": "On Terminal Bench 4, Opus 5.5 on medium beats Fable 5.1 on max, costing $2.94 versus $20. Frontier Code peaks at medium, and Cursor Bench no longer includes Astra because OpenAI banned Cursor from its models.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Cursor",
+        "Terminal Bench",
+        "Cursor Bench",
+        "Frontier Code"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Opus 5.5 medium scores higher than Fable 5.1 max on Terminal Bench 4 at $2.94 versus $20.",
+          "kind": "claim"
+        },
+        {
+          "t": 434,
+          "text": "OpenAI has banned Cursor from using its models, so Cursor Bench lacks Astra.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 457,
+      "end": 546,
+      "title": "Theo's cost versus score visualizer",
+      "summary": "Using Artificial Analysis data, Theo's own chart shows Opus 5.5 high costing more than GPT-6 Astra high but scoring 53 versus 50.9. He finds low and max effort poor and medium through XHigh good.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6 Astra",
+        "Luna",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 478,
+          "text": "Opus 5.5 high scored 53 on Artificial Analysis versus 50.9 for GPT-6 Astra high, at higher cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 501,
+          "text": "Avoid low and max effort on Opus 5.5; medium, high and XHigh work well.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 546,
+      "end": 614,
+      "title": "Writing examples Opus 5 vs 5.5",
+      "summary": "Anthropic's example shows Opus 5 giving a jargon-filled answer with three em dashes, while Opus 5.5 clearly attributes a billing drop to a commit bug. Theo removed his unslop instructions from his CLAUDE.md and does not plan to re-add them.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5",
+        "Opus 5.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 592,
+          "text": "Opus 5.5 writes well enough that Theo dropped his unslop prompt instructions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 614,
+      "end": 659,
+      "title": "Zero data retention makes Opus the business default",
+      "summary": "Fable and Mythos do not offer proper zero data retention, so many companies cannot enable them. Opus supports ZDR, so Theo expects Opus 5.5 to become the most popular coding model by far.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Mythos 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 637,
+          "text": "Opus 5.5 will quickly become the most popular coding model because ZDR is available on it.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 659,
+      "end": 751,
+      "title": "Anthropic employees posting more freely",
+      "summary": "An Anthropic employee tweeted an apology for Opus 5, which Theo reads as Anthropic loosening its tight control over what staff post. He also teases a Dark Souls clone made by Alex.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Opus 5",
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 682,
+          "text": "Anthropic appears to be letting employees post more openly online, a positive cultural change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 751,
+      "end": 797,
+      "title": "Effort changes no longer bust cache",
+      "summary": "Previously the effort level sat in the system prompt, so changing reasoning level broke the prompt cache. Opus 5.5 lets you change reasoning level mid-session without losing the cache.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 774,
+          "text": "Opus 5.5 allows switching reasoning levels mid-session without busting cache.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 797,
+      "end": 931,
+      "title": "Intelligence index and token inefficiency",
+      "summary": "Opus 5.5 leads the Artificial Analysis index by 5 points over Fable 5.1 but uses almost 120k tokens per task on max versus 73k for Opus 5, 78k for Fable and 27k for GPT-6 Astra. Max runs cost about $6 versus $5.86 for Opus 5, while medium costs $1.34 versus $3.26 for Astra on max.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Opus 5",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Grok 4.7",
+        "Muse Spark",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 842,
+          "text": "Opus 5.5 max uses almost 120,000 tokens per task versus 27k for GPT-6 Astra, a 4x efficiency gap.",
+          "kind": "claim"
+        },
+        {
+          "t": 820,
+          "text": "The 5-point lead over Fable mostly shows how flawed these benchmarks are.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 931,
+      "end": 1017,
+      "title": "Pareto frontier, Grok and MiMo",
+      "summary": "Opus 5.5 sweeps the price-performance Pareto frontier for scores above 50. Grok 4.7 and 4.6 score lower at higher cost, while MiMo V2.6 from Xiaomi performs well for its price.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Grok 4.7",
+        "Grok 4.6",
+        "MiMo V2.6",
+        "Luna",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 931,
+          "text": "Opus 5.5 is the cheapest option at every score above 50 on Artificial Analysis.",
+          "kind": "claim"
+        },
+        {
+          "t": 974,
+          "text": "Grok 4.7 and 4.6 are worse and more expensive than competitors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1017,
+      "end": 1159,
+      "title": "Max effort wastes tokens",
+      "summary": "Artificial Analysis says Opus 5.5 would be 80% pricier without the price and cache cuts. A max-effort thread ran 6.5 hours writing a markdown plan, and on Skatebench max used almost 5,000 reasoning tokens per question versus about 330 on XHigh for a 1% gain.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "Skatebench",
+        "GPT-6.1 Sol",
+        "Luna",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1110,
+          "text": "Going from XHigh to max on Opus 5.5 raises tokens per question over 10x for about a 1% score gain.",
+          "kind": "claim"
+        },
+        {
+          "t": 1135,
+          "text": "Do not use max effort on Opus 5.5.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1085,
+          "text": "Opus 5.5 scored worse than Opus 5 on Skatebench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1159,
+      "end": 1274,
+      "title": "Subscription usage after a heavy day",
+      "summary": "With five Claude subscriptions, a full day of heavy Opus 5.5 use took roughly 20% of a weekly limit, and a Lakebed bug fix PR end to end used 1%. Theo says the $200 Claude plan is now better value than Codex plans.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude Code",
+        "Lakebed",
+        "Codex",
+        "GPT-6 Astra",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1204,
+          "text": "Opus 5.5 found a stale local clone, made a worktree, fixed and verified a Lakebed bug, and merged the PR using 1% of weekly usage.",
+          "kind": "claim"
+        },
+        {
+          "t": 1227,
+          "text": "Opus 5.5 on the $200 Claude sub is better value than Codex plans right now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1274,
+      "end": 1407,
+      "title": "Code review bench shows Anthropic weakness",
+      "summary": "Theo's bench on finding improvements in big codebases favors Grok 4.7 and GPT-6.1 Sol, likely due to Cursor's Bugbot data for Grok. Opus 5.5 nearly doubles Opus 5 but trails OpenAI, and Gemini 3.8 Flash remains meme tier.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Grok 4.7",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Opus 5",
+        "Fable 5.1",
+        "Gemini 3.8 Flash",
+        "Cursor",
+        "Bugbot"
+      ],
+      "claims": [
+        {
+          "t": 1296,
+          "text": "Grok 4.7 is good at thorough code review, probably from Cursor's Bugbot data.",
+          "kind": "claim"
+        },
+        {
+          "t": 1318,
+          "text": "Opus 5.5 nearly doubles Opus 5's accuracy on Theo's codebase review bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1407,
+      "end": 1472,
+      "title": "Parallel sponsor read",
+      "summary": "Parallel's search returned in just over a second versus over 6 seconds for OpenAI's search. The read covers monitors, a responses API, extract endpoints, an MCP, 5,000 free monthly requests and $80 credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Parallel",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1472,
+      "end": 1636,
+      "title": "Front-end design versus Fable",
+      "summary": "Opus 5.5 pages with the Claude Code design skill look like Tailwind templates or pastel big-shadow styles, and Fable 5.1 still has better taste and animation. Mia's 100 HTML generations convinced her Opus 5.5 is the best she has tested.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra",
+        "Claude Code",
+        "Mia"
+      ],
+      "claims": [
+        {
+          "t": 1541,
+          "text": "Fable is still better than Opus 5.5 for front-end design taste.",
+          "kind": "claim"
+        },
+        {
+          "t": 1565,
+          "text": "Use Opus 5.5 as default but reach for Fable for marketing pages and big design overhauls.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1636,
+      "end": 1819,
+      "title": "Community demos and 3D games",
+      "summary": "Max ported T3 Code into Minecraft, and ex-Sora researcher Gabriel called Opus 5.5 crazy good. Alex made a Dark Souls clone and flight sim, and Bijan Bowen built a Tony Hawk style game in C++ without an engine plus 3JS FPS demos.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Opus 5.5",
+        "T3 Code",
+        "Minecraft",
+        "Sora",
+        "Bijan Bowen",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1797,
+          "text": "Opus 5.5 seems stronger at 3JS in the browser than native tech.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1819,
+      "end": 1993,
+      "title": "Theo's Fishslop 3D demo",
+      "summary": "An initial Fishslop 3D build on default medium ran at 120 FPS, then an XHigh refinement added an animated stingray, cinematic camera and a working gameplay loop. Theo calls it the first model version that made him see the game's potential.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Grok 4.7"
+      ],
+      "claims": [
+        {
+          "t": 1940,
+          "text": "Opus 5.5 produced the first Fishslop 3D version with a convincing gameplay loop.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1993,
+      "end": 2175,
+      "title": "Context window paranoia quirk",
+      "summary": "Anthropic models still fear running out of context, while OpenAI trained this out and trusts compaction. A Claude Code instance monitoring another worried the worker was 10% from autocompact and work would be lost in a crash, which Theo calls nonsense.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude Code",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 2038,
+          "text": "OpenAI caps context to 272K by default while Anthropic leans on its million-token window.",
+          "kind": "claim"
+        },
+        {
+          "t": 2129,
+          "text": "Most benchmarks never hit compaction, so this quirk is invisible in scores.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2175,
+      "end": 2291,
+      "title": "Spikiness and early PR quality",
+      "summary": "From about five PRs, Opus 5.5 shows similar or fewer severe issues and slightly more nitpicks than Fable 5.1. It is smaller and dips lower than Fable, which matters more as jobs get longer.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "code-review",
+        "long-running-agents"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 2245,
+          "text": "Opus 5.5 is smaller and dumber than Fable and will make more mistakes on long jobs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2291,
+      "end": 2338,
+      "title": "Value on Claude plans and five hour limit",
+      "summary": "Opus 5.5 gives far more usage than Fable or Codex plan models, and Anthropic raised the five hour limit. OpenAI's top plans still have no weekly limit.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.1",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2315,
+          "text": "Anthropic bumped the five hour usage limit for Claude subscriptions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2338,
+      "end": 2420,
+      "title": "GPT-6.1 Sol next and wrap-up",
+      "summary": "GPT-6.1 Sol is cheaper than Opus and coming in a separate video, with OpenAI's dev day next week. Opus 5.5 is a big win for people at companies restricting models and for maximizing subscriptions.",
+      "kind": "outro",
+      "topics": [
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2338,
+          "text": "Anthropic leads pre-training while OpenAI leads post-training, though Anthropic caught up here.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 115,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims its agent auth standard lets agents sign in for users and its admin portal handles enterprise SSO setup."
+    },
+    {
+      "t": 1407,
+      "name": "Parallel",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His live test returned Parallel search results in about a second versus over 6 seconds for OpenAI's search endpoint."
+    }
+  ]
+}

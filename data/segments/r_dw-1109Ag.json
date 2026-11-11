@@ -1,0 +1,603 @@
+{
+  "video": {
+    "id": "r_dw-1109Ag",
+    "title": "My New Favorite Model",
+    "url": "https://youtu.be/r_dw-1109Ag",
+    "date": "2026-09-03",
+    "duration": 3306,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "Fable 5.1 first impressions and plan",
+      "summary": "Fable 5.1 is out and Theo calls it awesome after a day of heavy use, with 89 PRs landed in 24 hours. He notes mixed signals on price, instruction following and benchmarks, and promises a deeper real-world analysis than his Opus 5 video.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Fable 5",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "Opus 5 looked good in tests and benchmarks but was much worse once its code was actually merged.",
+          "kind": "claim"
+        },
+        {
+          "t": 66,
+          "text": "His team landed 89 PRs in 24 hours using Fable 5.1.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 220,
+      "title": "Blacksmith and Codesmith sponsor read",
+      "summary": "Blacksmith runs T3 Code's CI, halved CI times and costs 60% less than GitHub runners. Its Codesmith agent's right-size skill found the T3 Code Mac runner pegged at 100% CPU and proposed halving build time for $61 a month, and filed a real PR.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "Codesmith",
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 220,
+      "end": 330,
+      "title": "Fable and Mythos are the same model",
+      "summary": "Theo lays out the video's structure, then explains that Fable 5.1 and Mythos 5.1 share the same weights and differ only in the safeguards in front of them, comparing it to ghost kitchens on Uber Eats. Mythos is only available through trusted access programs for cybersecurity and life sciences work.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Mythos 5.1",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 262,
+          "text": "Fable 5.1 and Mythos 5.1 are the same model with different restrictions on requests and responses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 330,
+      "end": 577,
+      "title": "Pricing changes and how cache reads work",
+      "summary": "Fable 5.1 keeps $10 input and $50 output per million tokens but cuts cache reads 75% to $0.25, which Anthropic says makes typical work 25% cheaper and agentic work up to 45% cheaper. Theo explains that every tool call re-reads the history, shows 42.8 billion cached versus 710 million uncached input tokens in his own usage, and notes cache writes were about $1,200 of roughly $2,000 spent.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Fable 5",
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 398,
+          "text": "A $200 a month Claude Code subscription can get up to about $8,000 a month of usage.",
+          "kind": "claim"
+        },
+        {
+          "t": 486,
+          "text": "Without caching his Claude Code usage would have cost about $135,000 more.",
+          "kind": "claim"
+        },
+        {
+          "t": 554,
+          "text": "Cache write costs are now the biggest part of agentic spend and need to come down.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 577,
+      "end": 737,
+      "title": "Cache lifetime, ZDR and enterprise safeguards",
+      "summary": "Caches last 5 minutes by default, so plain chat benefits less from the discount. Fable previously required Anthropic to store all requests, blocking zero data retention customers, so Anthropic introduced enterprise frontier safeguards that run on the customer's own infra, and claims 60% fewer false positives; Theo hit only one flag while draining most of five accounts in 24 hours.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Opus 5",
+        "Anthropic",
+        "OpenAI",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 667,
+          "text": "Enterprises have been moving to OpenAI's Sol or staying on Opus because Fable's data retention policy blocked them.",
+          "kind": "claim"
+        },
+        {
+          "t": 689,
+          "text": "He only hit the safeguards once despite draining most of five accounts' limits in 24 hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 737,
+      "end": 941,
+      "title": "Anthropic's published benchmarks",
+      "summary": "On Terminal Bench low effort Fable 5.1 scores 40% versus 21.5% at $5.70 versus $12.30, and max scores 55.8 versus 45.8; Mythos scores higher because Fable falls back to Opus on flagged tasks. On Cursor Bench it reaches about 73% versus just over 70, with the most expensive run at $9.64 per task versus $17.32 for Fable 5, though it is still far less token efficient than Sol.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Fable 5",
+        "Mythos 5.1",
+        "Opus 5",
+        "Terminal Bench",
+        "Cursor Bench",
+        "Humanity's Last Exam",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 825,
+          "text": "Fable 5.1 does not benefit much from reasoning effort beyond high.",
+          "kind": "claim"
+        },
+        {
+          "t": 873,
+          "text": "Fable 5.1 on low effort is a compelling option for a lot of work.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 919,
+          "text": "Claude models are far behind OpenAI on computer use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 941,
+      "end": 1032,
+      "title": "Science results: binders, Venus map, GPU kernels",
+      "summary": "Mythos 5.1 designed protein binders with a nearly 50% hit rate across 12 targets versus a usual 10 to 15%, and 10x the best contest submissions on three targets. It also built a more accurate Venus surface map from 30-year-old NASA radar data and wrote a kernel speeding up computational biology models by up to 2.5x.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Mythos 5.1",
+        "NASA"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1032,
+      "end": 1186,
+      "title": "Alignment results and anti-distillation history lock",
+      "summary": "Anthropic reports no new risk categories, better alignment than Mythos 5 and more precise bio and cyber safeguards. New accounts can no longer edit prior context in multi-turn conversations, blocking tricks for extracting hidden reasoning, which Theo calls annoying for builders like the Pi team.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Mythos 5.1",
+        "Mythos 5",
+        "Pi",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1143,
+          "text": "The edit restriction will make it much harder to build on top of the Claude APIs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1164,
+          "text": "Restricting the history lock only to new accounts is stupid, and it will eventually apply to all accounts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1186,
+      "end": 1344,
+      "title": "Watermarks and Artificial Analysis cost findings",
+      "summary": "Claude output now carries EU AI Act watermarks with a detection API coming. Artificial Analysis measured Fable 5.1 as its top scorer with about 4% of tokens served by Opus 5 fallback, but it still cost more per task than Fable 5 because it used 1.7x the output tokens, though it owns the intelligence versus output tokens Pareto frontier.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Fable 5.1",
+        "Fable 5",
+        "Opus 5",
+        "GPT-5.6 Sol",
+        "Grok 4.6"
+      ],
+      "claims": [
+        {
+          "t": 1231,
+          "text": "Fable 5.1 writes more output tokens than Fable 5, which burns usage faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 1321,
+          "text": "Avoid Fable 5.1 for long one-shot tasks that cheaper models can do; its savings come in agentic work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1344,
+      "end": 1433,
+      "title": "Physics reasoning versus hallucination bench",
+      "summary": "Sol still leads Fable 5.1 on physics reasoning, while Anthropic models top Artificial Analysis's Omniscience hallucination bench with Sol in the 60% range. Theo reads this as Anthropic prioritizing accuracy and OpenAI prioritizing finding new information.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GPT-5.6 Sol",
+        "Fable 5.1",
+        "GPT-5.5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1411,
+          "text": "Anthropic's focus on killing hallucinations makes its models less willing to experiment beyond their weights.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1433,
+      "end": 1566,
+      "title": "Marketing page designs on Which-AI",
+      "summary": "Darrel's Which-AI site shows Fable 5.1 producing tasteful animated home pages far better than Fable 5. Designs with Anthropic's front-end design skill looked much better than without it or with a taste skill.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Which-AI",
+        "Fable 5.1",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1478,
+          "text": "Fable 5.1 is a generational leap in home page design.",
+          "kind": "claim"
+        },
+        {
+          "t": 1522,
+          "text": "The Claude design skill is worth using again with Fable 5.1.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1566,
+      "end": 1788,
+      "title": "Fish Slap rebuilds and Blender house demo",
+      "summary": "Fable 5.1 rebuilt Theo's Fish Slap game with better animation, sound and movement, and a 3D version using Blender with realistic fish but odd controls. He suspects shared new training data since Muse Spark, GLM and Kimi K3 show similar animation, and shows Alex from Anthropic's demo designing and rendering a house walkthrough.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Fish Slap",
+        "Blender",
+        "Muse Spark",
+        "GLM",
+        "Kimi K3",
+        "Fable 5.1",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1657,
+          "text": "Labs appear to share a new pool of training data that improves 2D and 3D spatial work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1788,
+      "end": 1898,
+      "title": "General Translation sponsor read",
+      "summary": "General Translation localizes apps with codebase integration, shared context across projects, consistent terminology and voice, and a code-first setup agents can adopt. Theo says he asked to invest after struggling with localization at Twitch, and lists Cursor, Ramp and ClickHouse as users.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation",
+        "Twitch",
+        "Cursor",
+        "Ramp",
+        "ClickHouse"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1898,
+      "end": 2101,
+      "title": "Prompt guide: effort levels and progress updates",
+      "summary": "Theo recommends pruning your Claude MD for Fable 5.1, starting at high effort, and trying low for simple tasks. The model sends fewer progress updates, as in a 24 minute audio-repair run with over 60 tool calls and little text, and you can simply ask for more updates.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1922,
+          "text": "Delete your Claude MD contents and add parts back only as needed with this model.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1944,
+          "text": "Low and medium effort handle many tasks but miss hidden complexity.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2101,
+      "end": 2279,
+      "title": "Prompt guide: history, prose, autonomy, compaction",
+      "summary": "Editing earlier history now breaks the thread and its reasoning, so harnesses must be append-only. The guide covers denser prose and a no mannered prose instruction, less bold and bullets, unmarked quoting, prompts to stop asking permission, steering compaction, and limiting extra test files.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 2146,
+          "text": "His unslop skill plus Fable 5.1's defaults already produce readable output without tuning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2279,
+      "end": 2479,
+      "title": "PR linking audit miss and the takeover skill",
+      "summary": "In one audit Fable 5.1 wrongly said T3 Code never auto-links PRs to threads, the only misunderstanding Theo hit. He now uses a takeover skill that hands a stuck PR to a new agent, which landed most looping PRs such as remote connection removal.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 2390,
+          "text": "Letting a second agent take over a stuck PR works better than copying its review back to the first agent.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2479,
+      "end": 2590,
+      "title": "Long-stuck T3 Code PRs finally landing",
+      "summary": "Fable 5.1 fixed user-invocable skills with the dollar sign for Claude Code in T3 Code, landed a streaming projection change in about 450 lines after eight prior failed PRs, and smoothed T3 Code's Grok integration.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Grok",
+        "Fable 5.1"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2590,
+      "end": 2748,
+      "title": "Lakebed slop audit and autonomous cleanup",
+      "summary": "A slop audit of Lakebed led to sub-agents filing 10 PRs that all merged after passing CI, CodeRabbit, Cursor BugBot and Macroscope, touching 340 files and deleting 13K lines net. A quality audit rated the codebase 5.8 of 10, produced seven more merged PRs, and some cases became 85 to 90% faster without Theo reading the code.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases",
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "Lakebed",
+        "Fable 5.1",
+        "CodeRabbit",
+        "Cursor BugBot",
+        "Macroscope"
+      ],
+      "claims": [
+        {
+          "t": 2725,
+          "text": "This cleanup work would not have happened at all if he had to be hands-on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2748,
+      "end": 2861,
+      "title": "T3 Code V2 audit and letting agents merge",
+      "summary": "Fable 5.1 proposed a from-scratch T3 Code V2 and found a spike of 90 PRs landed in 24 hours on a 2.5 person team. Theo now tells it to merge PRs when ready and hasn't been burned yet after dozens of merges, with threads auto-archiving on merge.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 2793,
+          "text": "Fable 5.1 is picky enough that he trusts it to merge its own PRs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2861,
+      "end": 3134,
+      "title": "Measured comparison against Fable 5 and Sol",
+      "summary": "Comparing his first 24 hours of Fable 5.1 against his best 24-hour windows of Fable 5 and 5.6 Sol, Fable 5.1 shipped 13 PRs with a median 489 lines, 11 files per PR versus 4, and spanned up to four packages. Review bots found 0.4 high severity issues per thousand lines versus 2.06 for Fable 5 and 1.02 for Sol, follow-up commits fell from over 60 to 24, though merges took longer than Sol's 30 minutes.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Fable 5",
+        "GPT-5.6 Sol",
+        "Opus 5",
+        "T3 Code",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 2838,
+          "text": "Opus 5 is bad and he would not use it willingly.",
+          "kind": "claim"
+        },
+        {
+          "t": 2978,
+          "text": "None of his Fable 5.1 PRs were closed as slop or superseded.",
+          "kind": "claim"
+        },
+        {
+          "t": 3090,
+          "text": "Sol's analysis concluded Fable 5.1 acts like a maintainer that carries work through review and merge.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3134,
+      "end": 3270,
+      "title": "Rising trust and abstraction with each model",
+      "summary": "Theo traces his workflow from tab complete to pointing agents at files, to reviewing only PRs, to having the model find, fix and merge PRs on its own. He expects Fable 5.1 to burn limits faster because it does more work and orchestrates sub-agents better.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "code-review",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 3226,
+          "text": "Fable 5.1 will burn through limits faster because users will let it do more, not because it is less efficient.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3270,
+      "end": 3310,
+      "title": "Verdict and sign-off",
+      "summary": "Theo calls Fable 5.1 the first clear-win dot update from Anthropic in a while, unlike Opus 4.6 or 4.7, recommends trying it, and asks whether to make a prompt guide video.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.1",
+        "Opus 4.6",
+        "Opus 4.7",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 3270,
+          "text": "Try Fable 5.1 and stop using Opus.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Runs all T3 Code CI, halved CI times; Codesmith's right-size check proposed halving Mac build time for $61/month and filed a PR."
+    },
+    {
+      "t": 1811,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims it localizes apps with codebase integration, consistent terminology and voice across surfaces, and a code-first setup agents can adopt."
+    },
+    {
+      "t": 1811,
+      "name": "General Translation",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He says he begged to invest after seeing how much easier it made localization than his experience at Twitch."
+    }
+  ]
+}

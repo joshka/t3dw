@@ -1,0 +1,300 @@
+{
+  "video": {
+    "id": "vRS2leJLAI0",
+    "title": "I thought AI was gonna get cheaper?",
+    "url": "https://youtu.be/vRS2leJLAI0",
+    "date": "2026-10-12",
+    "duration": 1098,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The rising cost of AI"
+      },
+      {
+        "start": 91,
+        "title": "Railway sponsorship break"
+      },
+      {
+        "start": 210,
+        "title": "Measuring AI costs correctly"
+      },
+      {
+        "start": 446,
+        "title": "Price trends per intelligence"
+      },
+      {
+        "start": 779,
+        "title": "Why our AI bills are growing"
+      },
+      {
+        "start": 960,
+        "title": "Final thoughts on AI value"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Why AI bills keep rising",
+      "summary": "Theo contrasts Sam Altman's 'intelligence too cheap to meter' and 10x-cheaper-per-year promise with his own spend going from roughly $800-1,000 for all of 2025 to about $1,000 a day in 2026. ThePrimeagen's tweet about GPT-6 Astra being more expensive prompted the video, and Theo's short answer is that AI did get cheaper and we measure it wrong.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Sam Altman",
+        "ThePrimeagen",
+        "GPT-6 Astra",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "AI did actually get cheaper; people are measuring cost the wrong way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 207,
+      "title": "Railway sponsor read",
+      "summary": "Theo, who was almost Railway's fourth hire, hosts his Lakebed cloud on Railway with production, staging and per-PR environments his agents provisioned through Railway's MCP and CLI. He says he hasn't opened the dashboard in weeks and his monthly bill is under $50.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "Lakebed",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 207,
+      "end": 336,
+      "title": "Token cost and three cost dimensions",
+      "summary": "GPT-6 Astra costs $50 per million output and $10 per million input tokens, far above GPT-5 medium's $10 output. Theo splits cost into price per token, tokens per task and cost per level of intelligence, and points to GLM 5.3 Flash at 15 cents in and 50 cents out per million as a cheap model that beats GPT-5 at agentic work.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "GPT-5",
+        "GLM 5.3 Flash",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 244,
+          "text": "Price per token is one of the worst ways to measure AI cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 312,
+          "text": "GLM 5.3 Flash runs circles around GPT-5 for real-world agentic work at a 20th to 30th the price per token.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 336,
+      "end": 496,
+      "title": "Tokens per task and Pareto frontier",
+      "summary": "A Gemini Flash model that is over 10x cheaper per token than Astra is under 3x cheaper per task because it burns tokens, and Sonnet 5 cost more per task than Astra. On Artificial Analysis's cost versus intelligence chart, a score of 45-46 costs 82 cents per task while reaching the 50s costs $3.26.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Gemini",
+        "Sonnet 5",
+        "GPT-6 Astra",
+        "Fable 5.2",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "Sonnet 5 was more expensive per task than Astra because it burns tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 427,
+          "text": "For input-heavy categorization jobs, pick the cheapest model for input tokens; for agentic dev work, caching, reliability and token efficiency matter more.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 587,
+      "title": "GPT-5-level intelligence is 20x cheaper",
+      "summary": "Theo fixes a capability level instead of a price and finds DeepSeek V4 Flash scores roughly like GPT-5 Codex High. DeepSeek V4 Flash is 21x cheaper on input and 55x cheaper on output, netting around 20x cheaper even assuming it is 3x less token efficient.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "DeepSeek V4 Flash",
+        "GPT-5",
+        "GPT-5 Codex"
+      ],
+      "claims": [
+        {
+          "t": 564,
+          "text": "Intelligence at a fixed level has become about 20x cheaper, beating the promised 10x.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 587,
+      "end": 766,
+      "title": "Artificial Analysis cost-per-level history",
+      "summary": "Tasks scoring under 10 fell from 60 cents to 2 cents over about two years, and the 10-20 band fell from $15 with O1 preview to 16 cents with Grok-3 mini within months. The 20s band went from $1.55 with O3 to 4.7 cents, and in the 40s Opus 4.7 at $3.85 was quickly undercut by 5.6 Terra, GLM 5.3 and GLM 5.3 Flash at a hundredth the price.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models",
+        "open-weights-and-local",
+        "anthropic-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "O1 preview",
+        "Grok-3 mini",
+        "O3",
+        "GPT-5 mini",
+        "DeepSeek 3.2",
+        "Opus 4.7",
+        "Terra",
+        "GLM 5.3",
+        "GLM 5.3 Flash"
+      ],
+      "claims": [
+        {
+          "t": 633,
+          "text": "Price for the 10-20 intelligence band dropped almost 99% in about four months.",
+          "kind": "claim"
+        },
+        {
+          "t": 701,
+          "text": "Each new level of intelligence arrives at only slightly higher cost than the previous frontier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 766,
+      "end": 858,
+      "title": "Bills rise because usage rose",
+      "summary": "Models went from autocompleting a function to taking a screenshot of a bug and landing the fix, running longer with less intervention. Theo frames higher bills as a Jevons paradox effect where cheaper, better models get used far more.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "subscriptions-and-limits"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 835,
+          "text": "AI bills are going up because people use expensive models more, not because models got more expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 858,
+      "end": 949,
+      "title": "GLM 5.3 Flash beats GPT-5 outright",
+      "summary": "Theo says GLM 5.3 Flash is better than GPT-5 in every realistic way, with better vision, tool calls and long-running agentic work, lacking only some built-in knowledge. With a search tool it would beat GPT-5 on knowledge tasks by an order of magnitude.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "GLM 5.3 Flash",
+        "GPT-5",
+        "Fable 5.1"
+      ],
+      "claims": [
+        {
+          "t": 858,
+          "text": "Fable 5.1-level intelligence at GLM 5.3 Flash pricing is going to happen.",
+          "kind": "prediction"
+        },
+        {
+          "t": 949,
+          "text": "Small models with good tools massively outperform last year's smartest models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 949,
+      "end": 1019,
+      "title": "His wrong 'AI has peaked' take",
+      "summary": "Two years ago Theo made a video saying AI wasn't going to keep improving because GPT-4 variants flatlined on benchmarks. He calls it the worst take of his life and says the plateau was really saturated benchmarks.",
+      "kind": "tangent",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-3.5",
+        "GPT-4"
+      ],
+      "claims": [
+        {
+          "t": 973,
+          "text": "The apparent plateau after GPT-4 came from needing new benchmarks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1019,
+      "end": 1100,
+      "title": "10x cheaper promise achieved",
+      "summary": "Theo concludes Altman's 10x-cheaper promise was blown out of the water, while admitting $1,500 days of spend are wild. LLM spend tracks the productivity gained, and he expects prices to keep falling.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 1088,
+          "text": "Models will continue to get cheaper and more capable.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Railway",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Hosts Lakebed and his video pipeline on Railway; agents provision prod, staging and per-PR environments via MCP, costing under $50 a month."
+    }
+  ]
+}

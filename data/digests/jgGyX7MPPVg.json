@@ -1,0 +1,59 @@
+{
+  "id": "jgGyX7MPPVg",
+  "tldr": "Opus 5.5 is cheaper, writes clearly, codes far better than Opus 5, and is Theo's new default.",
+  "watch": "<b>Skim 13:17–21:14</b> for token cost, max effort and subscription usage",
+  "summary": "Anthropic released Opus 5.5, which it says matches Fable 5.1 on most work and costs 40% less to run than Opus 5. Prices dropped to $4 per million input and $20 per million output, cache reads are 60% cheaper, and it runs about 30% faster. It leads the Artificial Analysis index but uses almost 120k tokens per task on max, and Theo says max effort wastes tokens. A full day of heavy use took about 20% of one weekly Claude limit. Fable 5.1 still has better front-end taste and Opus still gets paranoid about its context window, but Theo calls the $200 Claude plan better value than Codex and expects Opus 5.5 to become the most used coding model.",
+  "points": [
+    {
+      "t": 274,
+      "lead": "Cheaper and faster.",
+      "text": "$4 in and $20 out per million, cache reads $0.20, about 30% faster",
+      "detail": "Anthropic says it costs 40% less than Opus 5 on typical workloads and performs at Fable 5.1's level on most work. Changing effort no longer busts the prompt cache, since effort used to sit in the system prompt ([12:31](https://youtu.be/jgGyX7MPPVg?t=751))."
+    },
+    {
+      "t": 384,
+      "lead": "Medium beats Fable on max.",
+      "text": "Terminal Bench 4 at $2.94 for Opus 5.5 medium versus $20 for Fable 5.1 max",
+      "detail": "On Theo's own chart from Artificial Analysis data, Opus 5.5 high costs more than GPT-6 Astra high but scores 53 to 50.9 ([8:01](https://youtu.be/jgGyX7MPPVg?t=481)). He finds low and max poor and medium through XHigh good."
+    },
+    {
+      "t": 546,
+      "lead": "Writing is much clearer.",
+      "text": "Theo deleted his unslop instructions from CLAUDE.md and won't re-add them",
+      "detail": "Anthropic's Opus 5 example had three em dashes in one answer. Opus 5.5 states the billing bug and its cause up front."
+    },
+    {
+      "t": 614,
+      "lead": "Zero data retention makes it the business default.",
+      "text": "Fable and Mythos lack proper ZDR, so many companies can only enable Opus",
+      "detail": "Theo expects Opus 5.5 to become the most popular coding model by far for this reason alone."
+    },
+    {
+      "t": 842,
+      "lead": "It burns a lot of tokens.",
+      "text": "Almost 120k tokens per task on max, versus 73k for Opus 5 and 27k for Astra",
+      "detail": "Max costs almost $6 per task, Opus 5 was $5.86. Medium costs $1.34 versus $3.26 for Astra on max. Artificial Analysis says it would be 80% pricier without the price and cache cuts ([16:57](https://youtu.be/jgGyX7MPPVg?t=1017)). Don't use max effort. A max thread of his ran six and a half hours writing a markdown plan and got halfway, and on Skatebench max used almost 5,000 reasoning tokens per question versus about 330 on XHigh, for a 1% gain ([17:20](https://youtu.be/jgGyX7MPPVg?t=1040))."
+    },
+    {
+      "t": 1159,
+      "lead": "Usage barely moved.",
+      "text": "A day of heavy use took about 20% of one weekly limit, a Lakebed bug fix PR 1%",
+      "detail": "He says the $200 Claude plan is now better value than Codex plans. Anthropic also raised the five hour limit ([38:35](https://youtu.be/jgGyX7MPPVg?t=2315))."
+    },
+    {
+      "t": 1274,
+      "lead": "Weaker at deep code review.",
+      "text": "Grok 4.7 and GPT-6.1 Sol lead his codebase improvement bench",
+      "detail": "Opus 5.5 nearly doubles Opus 5's score. He suspects Cursor's Bugbot data helps Grok."
+    },
+    {
+      "t": 1472,
+      "lead": "Fable still wins on front end.",
+      "text": "Opus 5.5 pages look like Tailwind templates or pastel big-shadow styles",
+      "detail": "Mia ran 100 HTML generations and called it the best model she has tested. The Fishslop 3D demo impressed him most. An XHigh refinement added an animated stingray, cinematic camera and a working gameplay loop at 120 FPS ([30:19](https://youtu.be/jgGyX7MPPVg?t=1819))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-11",
+  "reviewed": false
+}
