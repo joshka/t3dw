@@ -2,7 +2,6 @@
 // Vectors are cached in cache/index.db (rebuildable, git-ignored), so only new or changed segments are embedded.
 //
 //   pnpm embed
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -40,11 +39,8 @@ const stale = segs.filter((s) => {
 });
 
 if (stale.length) {
-  // OPENAI_API_KEY if set; otherwise the macOS Keychain entry "t3rants-openai"
-  const apiKey =
-    process.env.OPENAI_API_KEY ??
-    execFileSync("security", ["find-generic-password", "-a", process.env.USER!, "-s", "t3rants-openai", "-w"], { encoding: "utf8" }).trim();
-  const openai = new OpenAI({ apiKey });
+  // the OpenAI SDK reads OPENAI_API_KEY from the environment
+  const openai = new OpenAI();
   for (let i = 0; i < stale.length; i += 256) {
     const batch = stale.slice(i, i + 256);
     const res = await openai.embeddings.create({ model: MODEL, input: batch.map((s) => s.text) });

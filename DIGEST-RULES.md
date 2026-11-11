@@ -94,7 +94,7 @@ Big gaps separate videos; small gaps group the parts within one video.
 - A local SQLite database (with sqlite-vec) holds transcripts, segments and vectors. It's a cache that can be rebuilt, and git ignores it.
 - Commit: segment and label JSON, digests, related-moment links. Don't commit: raw transcripts or embeddings.
 - Embeddings use OpenAI `text-embedding-3-small` (Anthropic has no embeddings API), with a local Ollama model as the fallback.
-- Secrets come from the environment (`OPENAI_API_KEY`; Anthropic via `ant auth` or `ANTHROPIC_API_KEY`). `embed.ts` also falls back to a macOS Keychain entry named `t3rants-openai`. Never write keys into the project.
+- Secrets come from the environment (`OPENAI_API_KEY`; Anthropic via `ant auth` or `ANTHROPIC_API_KEY`). Never write keys into the project.
 - Names: `data/glossary.yaml` lists canonical names and their caption misspellings (e.g. GPT-6.1 Sol, never "Soul"). Every prompt that reads a transcript includes it. Add names there when a new one shows up garbled.
 - Model choice: Opus 5.5 for every model step (segment, digest, arcs, verify). Tested against Haiku and Sonnet on 2026-11-10: Haiku dropped or lumped facts, Sonnet reversed one claim, Opus had no slips and extracted the most claims. No Fable; Josh doesn't want Fable time spent on this without a strong benefit.
 - Repo holds shared information only. Machine-specific setup (schedulers, keychain entries, local paths) stays out of it.
