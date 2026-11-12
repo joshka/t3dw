@@ -37,7 +37,7 @@ const { values: opts } = parseArgs({
     retry: { type: "string", multiple: true, default: [] },
     report: { type: "boolean" },
     days: { type: "string", default: "7" },
-    limit: { type: "string", default: "10" },
+    limit: { type: "string", default: "30" },
   },
 });
 
@@ -89,11 +89,11 @@ function check(ids: string[]) {
 const heldIds = () => (existsSync(HELD) ? readdirSync(HELD).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : []);
 const heldArcs = () => (existsSync(HELD_ARCS) ? readdirSync(HELD_ARCS).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : []);
 
-function hold(id: string, step: string, reasons: string[]) {
+function hold(id: string, step: string, reasons: string[], known?: { title: string; date: string }) {
   const dir = join(HELD, id);
   mkdirSync(dir, { recursive: true });
   for (const [name, from] of Object.entries(FILES)) if (existsSync(join(from, `${id}.json`))) renameSync(join(from, `${id}.json`), join(dir, `${name}.json`));
-  const v = existsSync(join(dir, "video.json")) ? readJson(join(dir, "video.json")) : { title: "?", date: "?" };
+  const v = existsSync(join(dir, "video.json")) ? readJson(join(dir, "video.json")) : (known ?? { title: "?", date: "?" });
   writeFileSync(
     join(HELD, `${id}.md`),
     `# ${id}: ${v.title} (${v.date})\n\nHeld ${now()} at ${step}. https://youtu.be/${id}\n\n## Reasons\n\n${reasons.map((r) => `- ${r.replaceAll("\n", "\n  ")}`).join("\n")}\n\n` +
@@ -223,7 +223,14 @@ for (const id of opts.retry!) {
 // pull: new uploads -> cache/subs and data/videos
 if (!opts.dry) {
   const r = node("fetch.ts", ["--limit", opts.limit!]);
-  if (!r.ok) failures.push(`pull: ${r.out.trim().split("\n").at(-1)}`);
+  if (!r.ok) failures.push(`pull: ${r.out.split("\n").find((l) => l.startsWith("yt-dlp failed")) ?? r.out.trim().split("\n").at(-1)}`);
+  // listed for a day with no captions: hold it so you hear about it once, not never (or on every run)
+  for (const m of r.out.matchAll(/^NO_CAPTIONS (\S+) (\S+) ?(.*)$/gm)) {
+    const [, id, since, title] = m;
+    if (heldIds().includes(id)) continue;
+    hold(id, "pull", [`no English auto-captions since ${since} (captions turned off, still processing, or yt-dlp can't read them); \`pnpm sync --retry ${id}\` once they exist`], { title: title || "?", date: "?" });
+    newlyHeld.push(id);
+  }
   // fetch rewrites data/videos for held videos too; their copy lives in cache/held
   for (const id of heldIds()) rmSync(join(VIDEOS, `${id}.json`), { force: true });
   // metadata changes for published videos (a description edit, a fetch.ts fix)

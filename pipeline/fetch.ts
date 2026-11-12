@@ -1,37 +1,89 @@
 // List the channel's latest uploads, download captions + metadata for new ones, and write data/videos/<id>.json.
 //
-//   pnpm pull            latest 10 uploads
+//   pnpm pull            latest 30 uploads (listing is free; only new and recent videos are downloaded)
 //   pnpm pull --limit 70
 //   pnpm pull --refresh  rewrite data/videos/ from the cache without downloading
-import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+//
+// Metadata for uploads from the last week is downloaded again on every run, so title and description edits arrive.
+// Captions are never replaced once cached: digests are checked against them.
+// Exits 1 when yt-dlp fails and gets nothing, so a broken yt-dlp doesn't look like a quiet week.
+// A listed video with no captions 24h after it was first seen prints `NO_CAPTIONS <id> <first seen> <title>` (sync holds it).
+import { execFileSync, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { CHANNEL, DATA, SUBS, videoInfo, writeJson } from "./common.ts";
+import { CHANNEL, DATA, ROOT, SUBS, videoInfo, writeJson } from "./common.ts";
 
-const { values: opts } = parseArgs({ options: { limit: { type: "string", default: "10" }, refresh: { type: "boolean" } } });
+const { values: opts } = parseArgs({ options: { limit: { type: "string", default: "30" }, refresh: { type: "boolean" } } });
 const VIDEOS = join(DATA, "videos");
+const TMP = join(ROOT, "cache", "pull-tmp");
+const PENDING = join(ROOT, "cache", "pending-captions.json"); // id -> when it was first listed without captions
+const RECENT_DAYS = 7;
+const STALE_HOURS = 24;
 mkdirSync(SUBS, { recursive: true });
 mkdirSync(VIDEOS, { recursive: true });
 
 const ytdlp = (...args: string[]) => execFileSync("yt-dlp", args, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+/** Like ytdlp, but keeps stderr for the error summary and still shows it. */
+const ytdlpTee = (...args: string[]) => {
+  const r = spawnSync("yt-dlp", args, { encoding: "utf8", maxBuffer: 64 << 20 });
+  process.stderr.write(r.stderr ?? "");
+  if (r.status !== 0) throw Object.assign(new Error(r.error ? String(r.error) : `yt-dlp exited ${r.status}`), { stderr: r.stderr });
+};
 const cached = (id: string) => existsSync(join(SUBS, `${id}.en.json3`)) && existsSync(join(SUBS, `${id}.info.json`));
+const uploaded = (id: string) => {
+  const d: string = existsSync(join(SUBS, `${id}.info.json`)) ? (JSON.parse(readFileSync(join(SUBS, `${id}.info.json`), "utf8")).upload_date ?? "") : "";
+  return d.length === 8 ? Date.parse(`${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}`) : NaN;
+};
 
 let ids: string[];
+const titles = new Map<string, string>();
+let failed = false;
 if (opts.refresh) {
   ids = readdirSync(SUBS).filter((f) => f.endsWith(".info.json")).map((f) => f.split(".")[0]);
 } else {
-  ids = ytdlp("--flat-playlist", "--playlist-end", opts.limit!, "--print", "id", CHANNEL).trim().split("\n");
-  const missing = ids.filter((id) => !cached(id));
-  if (missing.length) {
-    // Captions can lag a fresh upload; anything still missing is skipped and retried next run.
-    try {
-      ytdlp("--skip-download", "--write-auto-subs", "--sub-langs", "en", "--sub-format", "json3", "--write-info-json",
-        "--no-warnings", "-o", join(SUBS, "%(id)s"), ...missing.map((id) => `https://youtu.be/${id}`));
-    } catch (e) {
-      console.error(`yt-dlp failed for some videos: ${(e as Error).message.split("\n")[0]}`);
-    }
+  const listing = ytdlp("--flat-playlist", "--playlist-end", opts.limit!, "--print", "%(id)s\t%(live_status)s\t%(title)s", CHANNEL).trim().split("\n");
+  ids = [];
+  for (const line of listing) {
+    const [id, status, title] = line.split("\t");
+    if (status === "is_upcoming") continue; // a scheduled premiere: nothing to fetch yet
+    ids.push(id);
+    titles.set(id, title);
   }
+  const missing = ids.filter((id) => !cached(id));
+  const recent = ids.filter((id) => cached(id) && Date.now() - uploaded(id) < RECENT_DAYS * 864e5);
+  const want = [...missing, ...recent];
+  if (want.length) {
+    // into a scratch dir, so a refresh replaces info.json but never the cached captions
+    rmSync(TMP, { recursive: true, force: true });
+    mkdirSync(TMP, { recursive: true });
+    let error = "";
+    try {
+      ytdlpTee("--skip-download", "--write-auto-subs", "--sub-langs", "en", "--sub-format", "json3", "--write-info-json",
+        "--no-warnings", "-o", join(TMP, "%(id)s"), ...want.map((id) => `https://youtu.be/${id}`));
+    } catch (e) {
+      // stderr went to the terminal; give the summary yt-dlp's own last ERROR line, not the command
+      const stderr = String((e as { stderr?: string }).stderr ?? "");
+      error = stderr.split("\n").filter((l) => l.startsWith("ERROR")).at(-1) ?? (e as Error).message.split("\n")[0];
+    }
+    let got = 0;
+    for (const f of readdirSync(TMP)) {
+      const keep = f.endsWith(".info.json") || (f.endsWith(".en.json3") && !existsSync(join(SUBS, f)));
+      if (f.endsWith(".info.json")) got++;
+      if (keep) renameSync(join(TMP, f), join(SUBS, f));
+    }
+    rmSync(TMP, { recursive: true, force: true });
+    if (error) console.error(`yt-dlp failed for ${got ? "some" : "all"} of ${want.length} videos: ${error}`);
+    if (error && !got) failed = true;
+  }
+  // captions can lag a fresh upload: retry each run, and speak up once a day has passed
+  const pending: Record<string, string> = existsSync(PENDING) ? JSON.parse(readFileSync(PENDING, "utf8")) : {};
+  const still: Record<string, string> = {};
+  for (const id of ids.filter((id) => !cached(id))) {
+    still[id] = pending[id] ?? new Date().toISOString();
+    if (Date.now() - Date.parse(still[id]) > STALE_HOURS * 36e5) console.log(`NO_CAPTIONS ${id} ${still[id]} ${titles.get(id) ?? ""}`);
+  }
+  writeJson(PENDING, still);
 }
 
 /** Sponsor, sources, blurb and editor credit from Theo's description, which follows the same template on every video. */
@@ -67,3 +119,4 @@ for (const id of ids) {
   written++;
 }
 console.log(`data/videos: wrote ${written} of ${ids.length}`);
+if (failed) process.exit(1);
