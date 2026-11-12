@@ -1,0 +1,59 @@
+{
+  "id": "OBNVzWYMKbE",
+  "tldr": "Gemini 4 Carbon still hallucinates and is slow, but it handled a T3 Code security fix best.",
+  "watch": "<b>Skim 18:22–24:42</b> for the security fix story",
+  "summary": "Google released Gemini 4 Carbon, which topped Cursor Bench 4, but in Theo's code-analysis benches it still made false claims 18% of the time, half of Argon's 36%. It is the slowest model on Artificial Analysis, and its $2/$10 introductory price doubles to Opus pricing on December 1. When an independent developer reported two T3 Code vulnerabilities found with Mythos, Fable 5.2 rerouted to Opus 4.8 and Mythos proposed a fix Theo rejected. Carbon proposed the separation he wanted and got 7 to 9 out of 10 in Council review. Theo keeps Opus 5.5 as his default and says to use Carbon for cyber security work only.",
+  "points": [
+    {
+      "t": 221,
+      "lead": "False claims halved, still high.",
+      "text": "18% false claims across his evals, down from Argon's 36%",
+      "detail": "- Rust codebase review: 23 false of 79 claims, where most models have zero to one\n- T3 Code analysis: 23 of 86, versus Argon's 47 of 92\n- Even Muse Wonderful scores 14.5% ([5:12](https://youtu.be/OBNVzWYMKbE?t=312))"
+    },
+    {
+      "t": 312,
+      "lead": "It is the slowest model.",
+      "text": "22 minutes average per task on low, 27 on high, versus 3:01 for Opus on low",
+      "detail": "High tokens per second doesn't make it fast. \"Like, I'm sorry if you think TPS means speed.\""
+    },
+    {
+      "t": 402,
+      "lead": "Price doubles December 1.",
+      "text": "$2/$10 per million tokens becomes $4/$20, which is Opus pricing",
+      "detail": "Gemini caches implicitly. He measured a 20% cache miss chance in 5 seconds and 34% in 30 seconds, adding up to 50% more requests ([8:13](https://youtu.be/OBNVzWYMKbE?t=493))."
+    },
+    {
+      "t": 582,
+      "lead": "Front ends look templated.",
+      "text": "Same pill, centered text and cut-off screenshot layout with different colors",
+      "detail": "He doubts Open Code's praise because they also liked Argon, and he reverted everything he merged from Argon."
+    },
+    {
+      "t": 898,
+      "lead": "Avoid it for code review.",
+      "text": "It invents column names, line numbers and architecture facts",
+      "detail": "Google claims a 9x drop in eval cheating (Argon cheated up to 4% of the time) and 0% on prompt injection benches."
+    },
+    {
+      "t": 990,
+      "lead": "DeepMind fixed T3 Code's ACP bindings.",
+      "text": "Some hallucinations came from missing line numbers in the old ACP setup",
+      "detail": "Only SpaceX (Grok Build) and DeepMind have landed changes in T3 Code. DeepMind also clarified the policy on using a Gemini sub in other tools and added a T3 Code identifier."
+    },
+    {
+      "t": 1303,
+      "lead": "Carbon handled the security fix best.",
+      "text": "It proposed separating known machine flows from raw URL flows and found two extra issues",
+      "detail": "Mythos wanted six-digit codes on the remote machine, which Theo rejected before arguing it round ([20:57](https://youtu.be/OBNVzWYMKbE?t=1257)). Council gave Carbon's fix 9/10 from Opus 5.5 and Muse, 7.5 from GPT-6.1 Sol and 7 from Terra."
+    },
+    {
+      "t": 1549,
+      "lead": "Opus 5.5 stays his default.",
+      "text": "Carbon struggles in big codebases, though Argon to Carbon is a bigger jump than Flash to Argon",
+      "detail": "He may promote it from jester in Council. The 3D fish slop retry took almost 25 minutes and was still broken, so he says not to use it for 3D ([27:41](https://youtu.be/OBNVzWYMKbE?t=1661))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-12",
+  "reviewed": false
+}
