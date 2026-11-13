@@ -1,0 +1,65 @@
+{
+  "id": "XtykeVoSmP8",
+  "tldr": "Theo says use Opus 5.5 by default and switch to Fable 5.2 for creative work or to finally ship.",
+  "watch": "<b>Skim 20:08–41:50</b> for the Opus versus Fable comparison",
+  "summary": "Theo cuts the model list to Opus 5.5 and Fable 5.2 and calls everything else cope without very specific reasons. On a budget, the most expensive Claude sub you can afford is the cheapest option, since $100 buys roughly $3,000 to $5,000 of usage. He runs Opus on high, calls low and max garbage, and sees no reason to pick Sonnet 5.5 or use Haiku 5.5 for code. Fable 5.2 runs at about 106 TPS, the same as Opus, and Opus can orchestrate sub-agents fine, so neither speed nor orchestration decides between them. Opus is the meticulous teacher's pet that rarely misses things, and Fable is the lazy smart one that tries different ideas and will say code is fine to merge. His rule is to use Opus until you want more from it.",
+  "points": [
+    {
+      "t": 180,
+      "lead": "Claude subs are the budget option.",
+      "text": "A $100 Claude sub gets about $3k to $5k of usage, more than any other subscription",
+      "detail": "Priced by subscription cost on Artificial Analysis, Opus leads. DeepSeek V4.1 Flash is the only open-weight model on the Pareto line, and MiniMax M3.1 costs more than Opus 5.5 on max."
+    },
+    {
+      "t": 450,
+      "lead": "Run Opus on high.",
+      "text": "Medium ends turns too early, low and max are garbage",
+      "detail": "Fable 5.2 consistently scores worse on max than xhigh because max forces long thinking even on simple tasks. He uses Opus xhigh for Windows dev, big log analysis and exploratory PRs ([13:14](https://youtu.be/XtykeVoSmP8?t=794))."
+    },
+    {
+      "t": 610,
+      "lead": "Skip Sonnet, keep Haiku off code.",
+      "text": "Sonnet 5.5 on max cost about as much as Opus, Haiku is for bulk pattern matching",
+      "detail": "Sonnet produced the most output tokens of any modern model on max in the Artificial Analysis index. He would use Haiku to scan every file for a pattern, never for side tasks or writing code."
+    },
+    {
+      "t": 977,
+      "lead": "Subs give far less Fable.",
+      "text": "Fable is capped at half your weekly limit, about $3k a month versus $14k of Opus",
+      "detail": "Addy Osmani's article says Fable 5.2 high beat Opus 5.5 max at half the API cost per task, but that doesn't hold on the $200 plan."
+    },
+    {
+      "t": 1095,
+      "lead": "Fable is as fast as Opus.",
+      "text": "Fable 5.2 runs about 106 TPS, Opus 5.5 about 112, Haiku 255",
+      "detail": "Fable 5.1 ran at 88 TPS. Gemini 4 Carbon does 60 to 70 TPS after a 10 second startup. He also rewrote the TypeScript compiler in Rust with Opus as commander and implementer, so Fable isn't needed for sub-agents ([15:46](https://youtu.be/XtykeVoSmP8?t=946))."
+    },
+    {
+      "t": 1276,
+      "lead": "Opus won't challenge the task.",
+      "text": "It rarely misses things but bloats specs and allows feature creep",
+      "detail": "Adding \"If you think this is a good idea, do it. Otherwise, suggest something else\" to prompts gave him meaningfully better Opus outputs."
+    },
+    {
+      "t": 1667,
+      "lead": "Fable found a 150x fix Opus missed.",
+      "text": "Unresolved to-do lists pulled whole T3 Code thread histories into the projection",
+      "detail": "Opus built a thorough repro for slow multi-day threads but didn't notice the cause. Fable verified the setup and exposed the goal separately, cutting data over the wire by about 150x in some cases."
+    },
+    {
+      "t": 2145,
+      "lead": "Opus for provable work, Fable for creative.",
+      "text": "Use Opus until you want more, or its options feel too similar",
+      "detail": "Verifiable work you can hill climb, like the TypeScript-in-Rust rewrite, suits Opus. Graphics, unique visualizers or infrastructure ideas suit Fable."
+    },
+    {
+      "t": 2329,
+      "lead": "Use Fable to land stuck code.",
+      "text": "It lets minor issues slide where Opus keeps circling",
+      "detail": "In his review evals Fable scores below Opus and Sonnet, partly because GPT-6.1 Sol as judge punishes misses. An audit showed the gap doesn't matter, and everything Fable called good to merge has been fine."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-13",
+  "reviewed": false
+}
