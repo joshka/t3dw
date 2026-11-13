@@ -13,7 +13,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 2. **One-line summary.** One sentence, about 100 characters at most, with the main outcome or claim. Bold.
 3. **Meta line.** Length · upload date · what to watch or skim and why (e.g. "Skim 23:01–29:00 for the subscription limit math"). Use "Skip" when nothing in it is worth watching.
 4. **Summary paragraph.** 4–6 sentences telling what happened (see Writing).
-5. **Points.** 5–8 `<details>` items. The `<summary>` is one point and ends with a timestamp link. Expanding it shows the detail.
+5. **Points.** 5–8 `<details>` items. The `<summary>` is one point and ends with a timestamp link. Expanding it shows the detail. The 5–8 count is a guideline, not a hard limit: a dense video can have 9 or 10 if each one earns its place.
 
 ## Sponsors and attribution
 

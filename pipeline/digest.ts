@@ -29,7 +29,7 @@ const Digest = z.object({
         detail: z.string().describe('markdown shown when expanded: at most 2 short sentences or 2-3 bullets, numbers, at most one short quote of his exact words, extra moments as [m:ss](https://youtu.be/ID?t=N); "" if the line is complete'),
       }),
     )
-    .describe("5-8 points in video order. Choose what a skimmer most needs; leave out minor facts"),
+    .describe("Usually 5-8 points (a guideline) in video order. Choose what a skimmer most needs; leave out minor facts"),
 });
 
 const rules = readFileSync(join(ROOT, "DIGEST-RULES.md"), "utf8");

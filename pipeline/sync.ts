@@ -27,7 +27,7 @@ const ARCS = join(DATA, "arcs");
 // a video's files: what gets committed together, or held together
 const FILES = { video: VIDEOS, segments: SEGMENTS, digest: DIGESTS } as const;
 // check warnings that don't hold a video
-const BENIGN = [/no sponsor link found/, /^no digest$/];
+const BENIGN = [/no sponsor link found/, /^no digest$/, /^\d+ points \(guideline is/];
 
 const { values: opts } = parseArgs({
   options: {
@@ -102,6 +102,7 @@ function hold(id: string, step: string, reasons: string[], known?: { title: stri
       `- A \`new:<slug>\` topic needs adding to data/topics.yaml (or renaming in segments.json) first.\n`,
   );
   console.log(`HELD ${id} at ${step}: ${reasons[0]}`);
+  heldLines.push(`HELD ${id} "${v.title}" at ${step}: ${reasons.map((x) => x.split("\n")[0]).join("; ")} (cache/held/${id}.md)`);
 }
 
 function commitVideo(id: string, note = "") {
@@ -174,6 +175,8 @@ process.on("exit", () => existsSync(LOCK) && readFileSync(LOCK, "utf8").startsWi
 
 const failures: string[] = [];
 const newlyHeld: string[] = [];
+// one line per new hold with every reason, printed under the summary so the reasons are never only mid-log
+const heldLines: string[] = [];
 let commits = 0;
 
 if (!opts.dry) {
@@ -302,6 +305,7 @@ if (opts.dry) {
     );
     newlyHeld.push(`arc ${slug}`);
     console.log(`HELD arc ${slug}: ${problems[0]}`);
+    heldLines.push(`HELD arc ${slug}: ${problems.join("; ")} (cache/held/arcs/${slug}.md)`);
   }
 }
 
@@ -328,5 +332,6 @@ if (!opts.dry && commits) {
 }
 
 console.log(`\n${commits} commit${commits === 1 ? "" : "s"}, ${newlyHeld.length} newly held${newlyHeld.length ? ` (${newlyHeld.join(", ")})` : ""}, ${failures.length} failure${failures.length === 1 ? "" : "s"}`);
+for (const h of heldLines) console.log(h);
 for (const f of failures) console.log(`FAIL ${f}`);
 process.exit(failures.length || newlyHeld.length ? 1 : 0);

@@ -46,6 +46,8 @@ const STYLE: [RegExp, string][] = [
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replace(/[^a-z0-9$.% ]+/g, " ").replace(/\s+/g, " ");
+/** Captions with a shared unit spelled out on both ends of a range: "3 to five grand" becomes "3 grand to five grand". */
+const ranges = (s: string) => s.replace(/\b(\w+) (to|or) (\w+) (grand|thousand|k|million|billion|percent)\b/g, "$1 $4 $2 $3 $4");
 /** Text with the parts a number check would misread removed: m:ss timestamps and model versions ("GPT-6.1" is "61" in captions). */
 const forNumbers = (s: string) =>
   s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Gemini|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
@@ -59,11 +61,26 @@ function spellings(bare: string): string[] {
   const dollars = bare.match(/^(\d+)\.(\d\d)$/);
   if (dollars) out.add(`${dollars[1]} dollars and ${Number(dollars[2])} cents`), out.add(`dollar and ${Number(dollars[2])} cents`);
   const thousands = bare.match(/^(\d{1,3})000$/);
-  if (thousands) out.add(`${thousands[1]} grand`), out.add(`${thousands[1]}k`), out.add(`${thousands[1]} thousand`);
+  if (thousands) for (const k of [thousands[1], SMALL[Number(thousands[1])]].filter(Boolean)) out.add(`${k} grand`), out.add(`${k}k`), out.add(`${k} thousand`);
   const half = bare.match(/^(\d)\.5$/);
   if (half) out.add(`${SMALL[Number(half[1])]} and a half`), out.add(`${half[1]} and 1 2`);
   if (bare === "100") out.add("hundred");
   return [...out];
+}
+/** For a figure the captions lack: what they say where it came from (the point's time, or segments that state it), so a hold shows the evidence. */
+function saidNear(lines: [number, string][], segs: { start: number; end: number; summary: string; claims?: { text: string }[] }[], n: string, ts: number[]): string {
+  const ranges = ts.length ? ts.map((t) => [t - 60, t + 60]) : segs.filter((g) => [g.summary, ...(g.claims ?? []).map((c) => c.text)].some((x) => x.includes(n))).map((g) => [g.start - 20, g.end]);
+  const bare = n.replace(/[$,%]/g, "").replace(/\.\d*$/, "");
+  const lead = bare.replace(/0{3,}$/, "") || bare;
+  const re = new RegExp(`\\b(${[lead, SMALL[Number(lead)]].filter(Boolean).join("|")})\\b`, "i");
+  const inRange = lines.filter(([t]) => ranges.some(([a, b]) => t >= a && t <= b));
+  // the figure itself, else the nearest amount word (a wrong figure may still have been said as "grand", "percent", ...)
+  for (const rx of [re, /\b(grand|thousand|million|billion|percent|dollars?|bucks|cents|k)\b/i])
+    for (const [t, text] of inRange) {
+      const m = rx.exec(text);
+      if (m) return `; captions at ${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")} say "…${text.slice(Math.max(0, m.index - 70), m.index + 80).trim()}…"`;
+    }
+  return "";
 }
 /** Seconds cited by ?t= links in a point's text, which also count as "near" for its figures. */
 const cited = (s: string) => [...s.matchAll(/[?&]t=(\d+)/g)].map((m) => Number(m[1]));
@@ -96,7 +113,7 @@ for (const id of ids) {
   }
   const d = dg.data;
   if (d.tldr.length > 110) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100)`);
-  if (d.points.length < 5 || d.points.length > 8) warn(id, `${d.points.length} points (rules say 5-8)`);
+  if (d.points.length < 5 || d.points.length > 8) warn(id, `${d.points.length} points (guideline is 5-8)`);
   for (const p of d.points) if (p.t !== null && (p.t < 0 || p.t > video.duration)) err(id, `point "${plain(p.lead)}" timestamp ${p.t}s is outside the video`);
 
   const texts: { where: string; text: string; t: number | null; also?: number[] }[] = [
@@ -109,8 +126,8 @@ for (const id of ids) {
   // numbers and quotes against the captions
   if (!existsSync(join(SUBS, `${id}.en.json3`))) continue;
   const lines = transcriptLines(id);
-  const all = norm(lines.map((l) => l[1]).join(" "));
-  const near = (ts: number[]) => norm(lines.filter(([s]) => ts.some((t) => Math.abs(s - t) <= 240)).map((l) => l[1]).join(" "));
+  const all = ranges(norm(lines.map((l) => l[1]).join(" ")));
+  const near = (ts: number[]) => ranges(norm(lines.filter(([s]) => ts.some((t) => Math.abs(s - t) <= 240)).map((l) => l[1]).join(" ")));
   for (const { where, text, t, also = [] } of texts) {
     // figures with at least two digits or a decimal ($2.45, 52, 400, 1.8); single digits are too common to check
     for (const n of new Set(forNumbers(text).match(/\$?\d[\d,]*\.?\d*(?=[k%×x\s.,;)]|$)/g) ?? [])) {
@@ -118,7 +135,7 @@ for (const id of ids) {
       const ctx = t === null ? "" : near([t, ...also]);
       if (bare.replace(".", "").length < 2) continue;
       const ways = spellings(bare);
-      if (!ways.some((w) => all.includes(w))) warn(id, `${where}: "${n}" not found in captions`);
+      if (!ways.some((w) => all.includes(w))) warn(id, `${where}: "${n}" not found in captions${saidNear(lines, segments, n, t === null ? [] : [t, ...also])}`);
       else if (t !== null && !ways.some((w) => ctx.includes(w))) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
     }
     for (const [, q] of text.matchAll(/[“"]([^”"]{12,})[”"]/g)) {
