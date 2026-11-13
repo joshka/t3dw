@@ -1,9 +1,9 @@
 {
   "slug": "long-running-agents",
-  "text": "On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra ran 40 sub-agents on the TS Rust port and took it from about 30% of TypeScript's tests to over 80% in three days before stalling at 82.6%. By [Sep 18](iBrAWpjXNxs@956) Theo judged models by how long they run without input and how likely the result works, with some of his runs lasting 2 days. On [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took the stuck port from 83.7% to 100% in under a day, and a GPT-6.1 Sol audit found 1.3 million of its 1.8 million lines were unused leftovers. He credited the environment over the prompts on [Oct 10](ND_kRgU_WlY@2500), describing his job as fixing memory crashes and adding compute like a manager removing blockers. On [Oct 28](NBCM_ZoWZo8@246) his Skate 3 bench thread ran 4 days on over 12 billion tokens from 25 prompts, and his Lust compiler, built to speed up TS Rust, cut a 17-minute Cargo build to 12 seconds, though he told people not to build this way today. As of [Nov 10](yh5IAUow4Hc@2324) he says Fable gets unblocked and solves hard problems in long runs but does not make better human-judgment decisions.",
+  "text": "On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra ran 40 sub-agents on the TS Rust port and took it from about 30% of TypeScript's tests to over 80% in three days before stalling at 82.6%. By [Sep 18](iBrAWpjXNxs@956) Theo judged models by how long they run without input and how likely the result works, with some of his runs lasting 2 days. On [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took the stuck port from 83.7% to 100% in under a day, and a GPT-6.1 Sol audit found 1.3 million of its 1.8 million lines were unused leftovers. He credited the environment over the prompts on [Oct 10](ND_kRgU_WlY@2500), and on [Oct 28](NBCM_ZoWZo8@246) his Skate 3 bench thread ran 4 days on over 12 billion tokens from 25 prompts while his Lust compiler cut a 17-minute Cargo build to 12 seconds, though he told people not to build this way today. On [Nov 10](yh5IAUow4Hc@2324) he said Fable gets unblocked and solves hard problems in long runs but does not make better human-judgment decisions. On [Nov 13](XtykeVoSmP8@886) he said Opus 5.5 ran the TS Rust rewrite as both commander and implementer without real problems, so Fable does not unlock sub-agent orchestration. He now uses Fable for the subtle catches, as at [27:47](XtykeVoSmP8@1667) when it spotted that unresolved to-do lists were pulling whole histories into slow multi-day T3 Code threads after Opus missed it, and the fix cut data sent by about 150x in some cases.",
   "through": {
-    "id": "yh5IAUow4Hc",
-    "date": "2026-11-10"
+    "id": "XtykeVoSmP8",
+    "date": "2026-11-13"
   },
   "videos": {
     "c7W8jpsjtCc": "79d11d174265",
@@ -38,8 +38,9 @@
     "ebILGCoN4UU": "2d0557f5973e",
     "TFCDWrEBaFM": "cce713a43696",
     "GtJKFhztgdM": "a7bc57688739",
-    "yh5IAUow4Hc": "bb8fe1c2edaf"
+    "yh5IAUow4Hc": "bb8fe1c2edaf",
+    "XtykeVoSmP8": "4d45eb915e9a"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-11"
+  "generated": "2026-11-13"
 }
