@@ -1,0 +1,71 @@
+{
+  "id": "5BrgFY5jIn4",
+  "tldr": "Theo now says Gemini 4 Carbon is five times slower in real agent work and not worth using.",
+  "watch": "<b>Skim 4:58–14:30</b> for the speed and caching numbers, skip the Varun section",
+  "summary": "Theo audited his real usage after his first Gemini 4 Carbon video and found it consistently five times slower than other models on like-for-like work. Most of the delay comes before work starts. Carbon takes over 11 seconds from the request hitting Google's server to doing anything, and that repeats on every step. Its caching misses about 30% of the time, and its price doubles on December 1st. He spends a section attacking Varun at DeepMind over Windsurf and his public replies, while praising other Gemini staff. He says the only reason to use Carbon is that it flags cybersecurity work less, and recommends a $20 Claude subscription instead.",
+  "points": [
+    {
+      "t": 46,
+      "lead": "Five times slower.",
+      "text": "Auditing his real usage, Carbon was consistently 5x slower than other models on like-for-like work",
+      "detail": "He says his previous video was not harsh enough and that Google \"does not give a single flying\" about people using its inference."
+    },
+    {
+      "t": 224,
+      "lead": "Only useful for security work.",
+      "text": "Carbon is slightly less likely to flag cybersecurity tasks, otherwise no reason to use it",
+      "detail": "The price doubles on December 1st. He says Google staff are all hands on deck on the speed problems."
+    },
+    {
+      "t": 298,
+      "lead": "Benchmarks understate the slowdown.",
+      "text": "Artificial Analysis times single requests, and most of its tasks aren't multi-turn",
+      "detail": "Of nine times Carbon ran as a judge in his skill, later runs were stopped by the parent after he told agents not to wait for it. That flattered Carbon's numbers."
+    },
+    {
+      "t": 410,
+      "lead": "11 seconds before it starts.",
+      "text": "The delay happens before the request lands, and compounds over Gemini's extra steps",
+      "detail": "In a live run Fable finished a step with a slow tool call before Gemini did ([7:43](https://youtu.be/5BrgFY5jIn4?t=463))."
+    },
+    {
+      "t": 510,
+      "lead": "Azure had the same problem.",
+      "text": "OpenAI models on Azure took 10 to 15 seconds to first token, sometimes 100 to 200",
+      "detail": "His complaints got Azure fixed. He calls DeepMind the lab most responsive to feedback and hopes this video helps staff there internally or as a job reference."
+    },
+    {
+      "t": 601,
+      "lead": "He attacks Varun over Windsurf.",
+      "text": "Says Varun left a 130-person company with two friends and took the money to DeepMind",
+      "detail": "He contrasts it with his 50/50 equity split with Mark on T3. Later he asks Varun to DM him instead of replying publicly ([14:29](https://youtu.be/5BrgFY5jIn4?t=869))."
+    },
+    {
+      "t": 687,
+      "lead": "Websockets wouldn't fix it alone.",
+      "text": "He suggested Codex-style websockets to avoid resending history, Varun said prefill drives latency",
+      "detail": "Theo concedes that probably wouldn't solve it immediately."
+    },
+    {
+      "t": 780,
+      "lead": "Slower to start than Sol is to finish.",
+      "text": "Carbon also reads a file 8 to 16 times on average",
+      "detail": "Google is the only lab where reading a cache you just wrote fails about 30% of the time. Over a whole turn, Carbon waits longer to start than Opus and Sol spend responding almost combined ([17:55](https://youtu.be/5BrgFY5jIn4?t=1075))."
+    },
+    {
+      "t": 959,
+      "lead": "Vertex hosting is unusable.",
+      "text": "People use Antigravity endpoints against the terms of service, and effort in the model name breaks analytics",
+      "detail": "Muse Wonderful, by contrast, plugged straight into his tools, though it isn't on the API."
+    },
+    {
+      "t": 1146,
+      "lead": "Get a $20 Claude sub.",
+      "text": "He'll only use Gemini for reviews and says Claude gives more inference and value",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-14",
+  "reviewed": false
+}
