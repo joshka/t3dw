@@ -6,7 +6,8 @@ export const ROOT = join(import.meta.dirname, "..");
 export const SUBS = join(ROOT, "cache", "subs");
 export const DATA = join(ROOT, "data");
 export const SEGMENTS = join(DATA, "segments");
-export const CHANNEL = "https://www.youtube.com/@t3dotgg/videos";
+// by channel ID: handles change (@t3dotgg became @theo in Nov 2026 and the old one 404s)
+export const CHANNEL = "https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA/videos";
 
 export type VideoInfo = {
   id: string;

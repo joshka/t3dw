@@ -35,7 +35,7 @@ export type Video = {
   segments: Segment[];
   digest?: Digest;
 };
-export const CHANNEL_URL = "https://www.youtube.com/@t3dotgg";
+export const CHANNEL_URL = "https://www.youtube.com/@theo";
 export type Topic = { slug: string; title: string; about: string };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
