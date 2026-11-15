@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, writeJson } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, withRetry, writeJson } from "./common.ts";
 
 export const ARCS = join(DATA, "arcs");
 const NON_CONTENT = ["sponsor", "intro", "outro"];
@@ -88,6 +88,7 @@ for (const s of slugs) if (!topics[s]) throw new Error(`unknown topic ${s}`);
 const client = new Anthropic();
 mkdirSync(ARCS, { recursive: true });
 let cost = 0;
+const failed: string[] = [];
 
 for (const slug of slugs) {
   const entries = timeline(slug);
@@ -103,7 +104,7 @@ for (const slug of slugs) {
     const added = entries.filter((e) => !(e.video.id in prev.videos));
     const changed = Object.keys(prev.videos).some((id) => hashes[id] !== prev.videos[id]); // removed or re-segmented
     if (!added.length && !changed) mode = "skip";
-    else if (!changed && added.every((e) => e.video.date > prev.through.date)) (mode = "append"), (fresh = added);
+    else if (!changed && added.every((e) => e.video.date >= prev.through.date)) (mode = "append"), (fresh = added);
   }
   if (mode === "skip") continue;
   console.log(`${slug}: ${mode} (${fresh.length} of ${entries.length} videos)`);
@@ -114,15 +115,25 @@ for (const slug of slugs) {
     mode === "build"
       ? `Topic: ${topic.title}. ${topic.about}\n\nMoments, oldest first. [videoId@start] is the moment key:\n\n${momentsText(entries)}\n\nWrite the paragraph.`
       : `Topic: ${topic.title}. ${topic.about}\n\nThe current paragraph, written through ${prev.through.date}:\n\n${prev.text}\n\nNewer moments, oldest first. [videoId@start] is the moment key:\n\n${momentsText(fresh)}\n\nRewrite the paragraph so it takes in the newer moments and ends with where things stand now. Keep what still holds, with its citations; shorten older parts if needed to stay within 7 sentences.`;
-  const message = await client.messages
-    .stream({
-      model: opts.model!,
-      max_tokens: 32000,
-      output_config: { effort: "medium", format: zodOutputFormat(Arc) },
-      messages: [{ role: "user", content: `${INTRO}\n\n${task}` }],
-    })
-    .finalMessage();
-  if (message.stop_reason !== "end_turn") throw new Error(`${slug}: stopped with ${message.stop_reason}`);
+  // one topic failing (after retries) shouldn't cost the others their update; the exit code still reports it
+  let message;
+  try {
+    message = await withRetry(slug, () =>
+      client.messages
+        .stream({
+          model: opts.model!,
+          max_tokens: 32000,
+          output_config: { effort: "medium", format: zodOutputFormat(Arc) },
+          messages: [{ role: "user", content: `${INTRO}\n\n${task}` }],
+        })
+        .finalMessage(),
+    );
+    if (message.stop_reason !== "end_turn") throw new Error(`stopped with ${message.stop_reason}`);
+  } catch (e) {
+    failed.push(`${slug}: ${(e as Error).message.split("\n")[0]}`);
+    console.error(`  error: ${failed.at(-1)}`);
+    continue;
+  }
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   const arc = Arc.parse(JSON.parse(text));
   const latest = entries.at(-1)!.video;
@@ -138,4 +149,8 @@ for (const slug of slugs) {
   cost += (i * 4 + o * 20) / 1e6; // Opus 5.5 list price per token
   console.log(`  ${i} in / ${o} out, $${((i * 4 + o * 20) / 1e6).toFixed(3)}`);
 }
-if (cost) console.log(`total $${cost.toFixed(2)}`);
+if (cost) console.log(`total ${cost.toFixed(2)}`);
+if (failed.length) {
+  console.error(`error: ${failed.length} topic${failed.length > 1 ? "s" : ""} failed: ${failed.join("; ")}`);
+  process.exit(1);
+}

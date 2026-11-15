@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, writeJson } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson } from "./common.ts";
 
 
 const Segmentation = z.object({
@@ -81,14 +81,16 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     .replace("{minutes}", String(Math.round(info.duration / 60)))
     .replace("{transcript}", transcriptText(id));
   // Streamed so a long segmentation isn't cut off by the non-streaming output cap.
-  const message = await client.messages
-    .stream({
-      model,
-      max_tokens: 64000,
-      output_config: { effort: "medium", format: zodOutputFormat(Segmentation) },
-      messages: [{ role: "user", content: prompt }],
-    })
-    .finalMessage();
+  const message = await withRetry(id, () =>
+    client.messages
+      .stream({
+        model,
+        max_tokens: 64000,
+        output_config: { effort: "medium", format: zodOutputFormat(Segmentation) },
+        messages: [{ role: "user", content: prompt }],
+      })
+      .finalMessage(),
+  );
   if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   const { segments, sponsors } = Segmentation.parse(JSON.parse(text));

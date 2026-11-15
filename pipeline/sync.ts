@@ -52,6 +52,11 @@ function run(cmd: string, args: string[], { quiet = false } = {}) {
   if (!quiet && out.trim()) console.log(out.trimEnd().replace(/^/gm, "  "));
   return { ok: r.status === 0, out: r.error ? String(r.error) : out };
 }
+/** The line of a failed step's output that says why: its last error line, not a trailing "Node.js v26" banner. */
+const reason = (out: string) => {
+  const lines = out.trim().split("\n").map((l) => l.trim()).filter(Boolean);
+  return lines.findLast((l) => /^(error|fatal|\w*Error)\b|^yt-dlp failed/i.test(l)) ?? lines.at(-1) ?? "";
+};
 const node = (script: string, args: string[] = [], o?: { quiet?: boolean }) => run(process.execPath, [join("pipeline", script), ...args], o);
 const git = (...args: string[]) => {
   const r = run("git", args, { quiet: true });
@@ -188,7 +193,7 @@ if (!opts.dry) {
   if (run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {
     const r = run("git", ["pull", "--ff-only", "-q"]);
     if (!r.ok) {
-      console.error("git pull --ff-only failed; sort out the branch by hand");
+      console.error(`git pull --ff-only failed (a network problem, or the branch has diverged and needs sorting out by hand):\n${r.out.trim()}`);
       process.exit(1);
     }
   }
@@ -226,7 +231,7 @@ for (const id of opts.retry!) {
 // pull: new uploads -> cache/subs and data/videos
 if (!opts.dry) {
   const r = node("fetch.ts", ["--limit", opts.limit!]);
-  if (!r.ok) failures.push(`pull: ${r.out.split("\n").find((l) => l.startsWith("yt-dlp failed")) ?? r.out.trim().split("\n").at(-1)}`);
+  if (!r.ok) failures.push(`pull: ${r.out.split("\n").find((l) => l.startsWith("yt-dlp failed")) ?? reason(r.out)}`);
   // listed for a day with no captions: hold it so you hear about it once, not never (or on every run)
   for (const m of r.out.matchAll(/^NO_CAPTIONS (\S+) (\S+) ?(.*)$/gm)) {
     const [, id, since, title] = m;
@@ -287,7 +292,7 @@ if (opts.dry) {
   node("arcs.ts", ["--dry", ...arcSlugs]);
 } else {
   const r = node("arcs.ts", arcSlugs);
-  if (!r.ok) failures.push(`arcs: ${r.out.trim().split("\n").at(-1)}`);
+  if (!r.ok) failures.push(`arcs: ${reason(r.out)}`);
   const touched = changes(ARCS).map(([, p]) => p.replace(/^data\/arcs\/|\.json$/g, ""));
   const { arcProblems } = check([]);
   for (const slug of touched) {
@@ -312,7 +317,7 @@ if (opts.dry) {
 // related moments
 if (!opts.dry) {
   const r = node("embed.ts");
-  if (!r.ok) failures.push(`embed: ${r.out.trim().split("\n").at(-1)}`);
+  if (!r.ok) failures.push(`embed: ${reason(r.out)}`);
   const paths = [ARCS, join(DATA, "related.json")];
   git("add", "--", ...paths);
   if (git("diff", "--cached", "--name-only", "--", ...paths)) {
@@ -322,7 +327,10 @@ if (!opts.dry) {
 }
 
 // build as the last gate before pushing: Cloudflare builds the same thing
-if (!opts.dry && commits) {
+// also push commits an earlier run couldn't (a network blip at push time)
+const ahead = () => run("git", ["rev-list", "--count", "@{u}..HEAD"], { quiet: true });
+const unpushed = !opts.dry && ahead().ok && Number(ahead().out.trim()) > 0;
+if (!opts.dry && (commits || unpushed)) {
   const r = run("pnpm", ["--silent", "build"], { quiet: true });
   if (!r.ok) failures.push(`build failed, not pushing:\n${r.out.trim().split("\n").slice(-15).join("\n")}`);
   else if (!opts["no-push"] && run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {

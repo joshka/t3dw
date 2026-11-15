@@ -64,3 +64,22 @@ export function writeJson(path: string, value: unknown) {
   writeFileSync(`${path}.tmp`, JSON.stringify(value, null, 2) + "\n");
   renameSync(`${path}.tmp`, path);
 }
+
+/**
+ * Retry a model call on transient failures: a dropped stream or connection, overload, rate limit, a 5xx.
+ * The SDK retries failed requests, but not a stream cut off mid-response, which is what a network blip looks like.
+ * Other 4xx errors (bad request, auth) are thrown at once.
+ */
+export async function withRetry<T>(label: string, fn: () => Promise<T>, waits = [20, 60, 180]): Promise<T> {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await fn();
+    } catch (e) {
+      const status = (e as { status?: number }).status;
+      const transient = status === undefined || status === 408 || status === 409 || status === 429 || status >= 500;
+      if (!transient || attempt >= waits.length || e instanceof SyntaxError) throw e;
+      console.error(`  ${label}: ${(e as Error).message.split("\n")[0]}; retrying in ${waits[attempt]}s`);
+      await new Promise((r) => setTimeout(r, waits[attempt] * 1000));
+    }
+  }
+}

@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, transcriptText, writeJson } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, transcriptText, withRetry, writeJson } from "./common.ts";
 
 const DIGESTS = join(DATA, "digests");
 const EXAMPLES = ["Hq2c7pww1Ds", "GtJKFhztgdM"]; // style examples: digests shaped by Josh's feedback in the first session
@@ -99,14 +99,16 @@ for (const id of ids) {
     .replace("{minutes}", String(Math.round(video.duration / 60)))
     .replace("{segments}", segText)
     .replace("{transcript}", transcriptText(id));
-  const message = await client.messages
-    .stream({
-      model: opts.model!,
-      max_tokens: 64000,
-      output_config: { effort: "medium", format: zodOutputFormat(Digest) },
-      messages: [{ role: "user", content: prompt }],
-    })
-    .finalMessage();
+  const message = await withRetry(id, () =>
+    client.messages
+      .stream({
+        model: opts.model!,
+        max_tokens: 64000,
+        output_config: { effort: "medium", format: zodOutputFormat(Digest) },
+        messages: [{ role: "user", content: prompt }],
+      })
+      .finalMessage(),
+  );
   if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   const digest = Digest.parse(JSON.parse(text));
