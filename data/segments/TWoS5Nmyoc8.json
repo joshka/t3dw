@@ -1,0 +1,322 @@
+{
+  "video": {
+    "id": "TWoS5Nmyoc8",
+    "title": "Stop Searching For the Perfect Model",
+    "url": "https://youtu.be/TWoS5Nmyoc8",
+    "date": "2026-11-16",
+    "duration": 1677,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 135,
+      "title": "Multiple models without routers, T-Stack intro",
+      "summary": "Theo says most of his shipped code now comes from multiple models, but he rejects routers or picking the right model per task. He credits Lauren's P Stack at Cursor as inspiration for his own T-Stack skills repo.",
+      "kind": "intro",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "T-Stack",
+        "P Stack",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "Constantly picking which model to use or building routers and pipelines to pick models is not useful.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 135,
+      "end": 247,
+      "title": "Macroscope sponsor read",
+      "summary": "T3 Code merges 100 to nearly 400 PRs a day, and Macroscope has reviewed every PR. A .macroscope folder defines custom agents per file type, which Julius uses to enforce Effect usage and UI component reuse.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Macroscope",
+        "T3 Code",
+        "Julius",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "T3 Code merges between about 100 and nearly 400 PRs per day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 247,
+      "end": 403,
+      "title": "Council skill purpose and same-family models",
+      "summary": "Chat reacts positively to Council. Theo says Council has different model families review a change, because Anthropic's 5.5 models are distilled from the same base and reviewing with them is like asking the same person at different times of day.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Council",
+        "Typefully",
+        "Fable 5.5",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 358,
+          "text": "Anthropic's 5.5 models are likely all distilled from the same base model, probably the unreleased Fable 5.5, so they behave similarly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 403,
+      "end": 519,
+      "title": "Using model uniqueness instead of task routing",
+      "summary": "Theo mostly sticks with Opus 5.5 and switches only to burn tokens from another subscription. He built Council to compare Muse, Sol and Opus feedback and found each regularly caught things the others missed, including in design scoring.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "other-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6.1 Sol",
+        "Muse Wonderful"
+      ],
+      "claims": [
+        {
+          "t": 448,
+          "text": "You should not feel you need to pick the right model for each task; bring all model families in on hairy changes instead.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 519,
+      "end": 698,
+      "title": "How Council scoring and orchestration work",
+      "summary": "Reviewers score 1 to 10 and work continues until a set bar like 9.5 is met, combined with the full stop skill. In T3 Code the orchestrator lets Opus spawn Claude Code, Codex and Muse reviewers, with Gemini 4 Argon as an ignored jester whose flubs get logged.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "t3-code",
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Council",
+        "T3 Code",
+        "Orchestrator V2",
+        "Claude Code",
+        "Codex",
+        "Gemini 4 Argon",
+        "Antigravity",
+        "DeepMind"
+      ],
+      "claims": [
+        {
+          "t": 653,
+          "text": "DeepMind has been landing PRs to improve Gemini support in T3 Code, and the Antigravity ACP will reach parity with the CLI.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 698,
+      "end": 811,
+      "title": "Council run score statistics",
+      "summary": "Across real runs Opus scored changes 7.4 before Council and 8.9 after two or more rounds, Muse went 7.7 to 9.1, and Sol 7.6 to 9.1. Of 144 reviewer scores, 21 started below 7 and only 2 stayed there, while 128 ended at 9 or higher.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-skills"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Muse Wonderful",
+        "GPT-6.1 Sol",
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 762,
+          "text": "Even with one subscription, having Opus review its own work improves it, since review is a different role than writing.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 811,
+      "end": 994,
+      "title": "Concrete bugs Council caught",
+      "summary": "Opus caught Muse deleting tests that guarded past bugs and restoring tests that could not fail. Sol loop found three security holes in T3 Code's guest share feature, and a turn-recovery PR went from 5 to 9 out of 10 over three rounds.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Muse Wonderful",
+        "GPT-6.1 Sol",
+        "T3 Connect",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 926,
+          "text": "Sol loop caught three real security holes in guest share, including browser caches serving visuals after a share was revoked.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 994,
+      "end": 1129,
+      "title": "Reviewers with machine access and custom bars",
+      "summary": "Unlike PR review bots, Council agents can run and test code on the machine and question the parent agent. Theo also sets unusual bars such as how likely a change is to annoy Theo, scored by several models.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals",
+        "agent-skills"
+      ],
+      "things": [
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 1060,
+          "text": "Asking models to score how likely Theo is to approve a change is a lossy but useful way to steer agent work toward your preferences.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1129,
+      "end": 1265,
+      "title": "Rebuilding Tailscale setup for Corey Quinn",
+      "summary": "Corey Quinn rejected Theo's Tailscale fix for T3 Code. Theo told the agent it could scrap the PR, build what Corey would want, and have Council score until all reviewers gave 9.5 for Corey's satisfaction.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "Corey Quinn",
+        "Tailscale",
+        "T3 Code",
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 1219,
+          "text": "Agents need explicit permission to delete code because they are reluctant to do it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1265,
+      "end": 1447,
+      "title": "Token burn and runaway review loops",
+      "summary": "Council hits Theo's weekly Muse limit on the $200 plan in two to three days. One thread spawned 600+ sub agents over 20+ rounds and grew a 1,000 line PR past 20,000, so he added run caps; Opus honors them but Sol keeps going, and he lowered reasoning from extra high to high.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "agent-skills",
+        "openai-models"
+      ],
+      "things": [
+        "Muse Wonderful",
+        "GPT-6.1 Sol",
+        "Opus 5.5",
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 1400,
+          "text": "Do not use Council if you pay API prices for tokens; it is worth it only when stacking subscriptions.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1378,
+          "text": "OpenAI models, Sol especially, ignore instructions to stop when review loops make no progress.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1447,
+      "end": 1601,
+      "title": "Agents shouldn't bother you until mergeable",
+      "summary": "Theo found Opus's reasoning traces garbage, possibly obfuscated against distillation, and watching them led him to steer needlessly. He argues threads should stay out of view until ready, and about 80% of his agent PRs are now mergeable on open.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "distillation-and-lab-secrecy",
+        "code-review"
+      ],
+      "things": [
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1578,
+          "text": "About 80% of PRs his threads open can be merged immediately.",
+          "kind": "claim"
+        },
+        {
+          "t": 1536,
+          "text": "You should not watch agent threads until the work is ready for you.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1601,
+      "end": 1690,
+      "title": "Wrap-up and T-Stack feedback request",
+      "summary": "Theo asks viewers to aim for agents that return working mergeable code, points to the T-Stack repo in the description, and requests feedback on token waste and problems.",
+      "kind": "outro",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "T-Stack"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 135,
+      "name": "Macroscope",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviewed every T3 Code PR; Julius wrote custom .macroscope agents enforcing Effect usage and UI component reuse, helping merge up to ~400 PRs daily."
+    }
+  ]
+}

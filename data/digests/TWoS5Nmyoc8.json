@@ -1,0 +1,59 @@
+{
+  "id": "TWoS5Nmyoc8",
+  "tldr": "Theo's Council skill has several model families review each change until all score it 9.5.",
+  "watch": "<b>Skim 5:19–16:40</b> for how Council works and what it caught",
+  "summary": "Theo still mostly uses Opus 5.5 and rejects routers that pick a model per task. His T-Stack repo includes Council, a skill that has Claude, OpenAI and Muse models review a change and score it 1 to 10 until every reviewer gives it a set bar like 9.5. Anthropic's 5.5 models are distilled from the same base, so he says reviewing with them is like asking one person at different times of day. In his real runs, Opus went from scoring the changes 7.4 to 8.9 on average, with the other reviewers ending at 9.1, and reviewers caught deleted guard tests, three security holes and turn-recovery bugs. Council burns a lot of tokens and once ran away to 600+ sub agents, so he added round caps and says it only makes sense if you stack subscriptions. He thinks agents should stay out of view until their code is mergeable, and about 80% of his agent PRs now are.",
+  "points": [
+    {
+      "t": 21,
+      "lead": "Don't route models by task.",
+      "text": "He sticks with Opus 5.5 and switches mainly to burn another subscription's tokens",
+      "detail": "Using Sol for data, Opus for UI and Muse Wonderful for prose is the lesson he doesn't want you to take ([7:06](https://youtu.be/TWoS5Nmyoc8?t=426))."
+    },
+    {
+      "t": 337,
+      "lead": "Council uses different model families.",
+      "text": "Anthropic's 5.5 models share a distilled base, so same-family reviews add little",
+      "detail": "He likens it to asking the same person for a review at 10am, 5pm and 10pm."
+    },
+    {
+      "t": 519,
+      "lead": "Reviewers score until a bar is met.",
+      "text": "\"Full stop with council 9.5\" means no bothering him until every reviewer gives 9.5",
+      "detail": "In T3 Code, Opus spawns reviewers in Claude Code, Codex and the Muse harness. Gemini 4 Argon joins as a jester whose score is ignored and whose mistakes get logged as gemini_flub ([10:31](https://youtu.be/TWoS5Nmyoc8?t=631))."
+    },
+    {
+      "t": 741,
+      "lead": "Every reviewer ended near 9.",
+      "text": "Opus went 7.4 to 8.9, Muse 7.7 to 9.1, Sol 7.6 to 9.1 after 2+ rounds",
+      "detail": "Of 144 reviewer scores, 21 started below 7 and only 2 stayed there, and 128 ended at 9 or higher. Opus scored its own code lowest, so even self-review helps."
+    },
+    {
+      "t": 811,
+      "lead": "Council caught real bugs.",
+      "text": "Deleted guard tests, three guest share security holes, a turn-recovery PR going from 5 to 9",
+      "detail": "- Opus caught Muse deleting tests that guarded past bugs and restoring three that couldn't fail\n- Sol loop found guest share holes like the browser cache serving visuals after a share was revoked ([15:06](https://youtu.be/TWoS5Nmyoc8?t=906))"
+    },
+    {
+      "t": 994,
+      "lead": "Reviewers can run the code.",
+      "text": "Unlike PR bots, Council agents test on the machine and question the parent agent",
+      "detail": "He also sets odd bars like how likely a change is to piss Theo off, and had Council rework a rejected Tailscale PR until all reviewers scored it 9.5 for whether Corey Quinn would be happy ([18:49](https://youtu.be/TWoS5Nmyoc8?t=1129))."
+    },
+    {
+      "t": 1265,
+      "lead": "It's a token furnace.",
+      "text": "Hits his weekly Muse limit on the $200 plan in two to three days",
+      "detail": "One thread spun up 600+ sub agents over 20+ rounds and grew a 1,000 line PR past 20,000. He added a round cap. Opus honors it and Sol keeps going, so he dropped reasoning from XHigh to High. Don't use it at API prices."
+    },
+    {
+      "t": 1447,
+      "lead": "Stay out of threads until they're ready.",
+      "text": "About 80% of PRs his threads open are now mergeable right away",
+      "detail": "He calls Opus's reasoning traces garbage. Reading them made him send a needless steer just as Opus did the right thing."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-16",
+  "reviewed": false
+}
