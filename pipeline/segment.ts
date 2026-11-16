@@ -80,22 +80,36 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     .replace("{date}", info.date)
     .replace("{minutes}", String(Math.round(info.duration / 60)))
     .replace("{transcript}", transcriptText(id));
-  // Streamed so a long segmentation isn't cut off by the non-streaming output cap.
-  const message = await withRetry(id, () =>
-    client.messages
-      .stream({
-        model,
-        max_tokens: 64000,
-        output_config: { effort: "medium", format: zodOutputFormat(Segmentation) },
-        messages: [{ role: "user", content: prompt }],
-      })
-      .finalMessage(),
-  );
-  if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
-  const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  const { segments, sponsors } = Segmentation.parse(JSON.parse(text));
-  console.log(`${id} (${model}): ${segments.length} segments, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
-  return { video: info, model, segments, sponsors };
+  // The model sometimes returns only the opening segment and stops (TWoS5Nmyoc8 did it twice running). When the
+  // segments end well short of the video, send its answer back once with where it stopped and ask for all of it.
+  const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
+  for (let attempt = 1; ; attempt++) {
+    // Streamed so a long segmentation isn't cut off by the non-streaming output cap.
+    const message = await withRetry(id, () =>
+      client.messages
+        .stream({
+          model,
+          max_tokens: 64000,
+          output_config: { effort: "medium", format: zodOutputFormat(Segmentation) },
+          messages,
+        })
+        .finalMessage(),
+    );
+    if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
+    const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    const { segments, sponsors } = Segmentation.parse(JSON.parse(text));
+    console.log(`${id} (${model}): ${segments.length} segments, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
+    const end = segments.at(-1)?.end ?? 0;
+    if (attempt >= 2 || info.duration - end <= 90) return { video: info, model, segments, sponsors };
+    console.log(`  segments stop at ${end}s of ${info.duration}s; asking for the whole video`);
+    messages.push(
+      { role: "assistant", content: text },
+      {
+        role: "user",
+        content: `Your segmentation stops at ${end}s, but the transcript runs to ${info.duration}s. Segment the whole video, from 0 to ${info.duration}s, with every segment's end equal to the next one's start. Return the complete segmentation, not only the part after ${end}s.`,
+      },
+    );
+  }
 }
 
 const { values: opts, positionals } = parseArgs({
