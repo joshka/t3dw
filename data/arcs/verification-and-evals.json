@@ -1,9 +1,9 @@
 {
   "slug": "verification-and-evals",
-  "text": "On [Aug 24](0wemf5SZkW4@166) Theo pointed to truncated update text in Claude Code desktop as proof that agents don't check how their changes render by default, and at [24:08](0wemf5SZkW4@1448) he said finding bugs by reading code is over, so humans must check the results. By [Sep 16](NvVbCqDgfCs@1410) his agents were verifying with computer use, review bots and sub-agents before contacting him, and of about 150 autonomously merged PRs only two had regressions. On [Oct 2](D8PikZ1KhUo@1742) he estimated that only 10 to 15% of his tokens go to writing code and the rest to verifying it. On [Oct 28](NBCM_ZoWZo8@1203) he described hill climbing as needing a verification method with no human in it, ideally a programmatic pass or fail or another agent judging, which is how TS Rust reached 7,884 commits. On [Nov 3](xq0eB8vxeqk@1600) he turned past MCP misuse into an eval, had an agent hit a perfect score and then cut tool tokens 52%, saying any problem turned into a score is one agents will push up. On [Nov 6](TFCDWrEBaFM@940) he cited Boris's estimate that verification makes Claude's results two to three times better and said people struggling with agents usually haven't given them a way to check their work. As of [Nov 13](XtykeVoSmP8@2145) he recommends Opus for verifiable, hill-climbable work like the TypeScript rewrite and Fable for creative work that can't be proven.",
+  "text": "On [Aug 24](0wemf5SZkW4@166) Theo pointed to truncated update text in Claude Code desktop as proof that agents don't check how their changes render, and at [24:08](0wemf5SZkW4@1448) he said humans must now check results instead of finding bugs by reading code. By [Sep 16](NvVbCqDgfCs@1410) his agents verified with computer use, review bots and sub-agents before contacting him, and of about 150 autonomously merged PRs only two had regressions. On [Oct 2](D8PikZ1KhUo@1742) he estimated that only 10 to 15% of his tokens go to writing code and the rest to verifying it. On [Oct 28](NBCM_ZoWZo8@1203) he said hill climbing needs a verification method with no human in it, which is how TS Rust reached 7,884 commits, and on [Nov 3](xq0eB8vxeqk@1600) he turned past MCP misuse into an eval that an agent maxed out before cutting tool tokens 52%. On [Nov 6](TFCDWrEBaFM@940) he cited Boris's estimate that verification makes Claude's results two to three times better, and on [Nov 13](XtykeVoSmP8@2145) he recommended Opus for verifiable work like the TypeScript rewrite and Fable for creative work that can't be proven. On [Nov 16](TWoS5Nmyoc8@247) he showed Council, which has different model families review a change because Anthropic's 5.5 models likely share a base, and at [11:38](TWoS5Nmyoc8@698) real runs moved Opus from 7.4 to 8.9 and Sol from 7.6 to 9.1 after two or more rounds, with Sol's loop catching three security holes in T3 Code's guest share feature at [13:31](TWoS5Nmyoc8@811). He now recommends having Opus review its own work even with a single subscription, and at [16:34](TWoS5Nmyoc8@994) he lets Council reviewers run code on the machine and score changes on bars like how likely Theo is to approve them.",
   "through": {
-    "id": "XtykeVoSmP8",
-    "date": "2026-11-13"
+    "id": "TWoS5Nmyoc8",
+    "date": "2026-11-16"
   },
   "videos": {
     "c7W8jpsjtCc": "de024bc86fc0",
@@ -54,8 +54,9 @@
     "yh5IAUow4Hc": "98eb93d927bb",
     "OBNVzWYMKbE": "6a784fadcfd8",
     "5BrgFY5jIn4": "dbcab6a24916",
-    "XtykeVoSmP8": "3bd3d5e8d09e"
+    "XtykeVoSmP8": "3bd3d5e8d09e",
+    "TWoS5Nmyoc8": "6d248230f8b3"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-14"
+  "generated": "2026-11-16"
 }
