@@ -38,6 +38,7 @@ const { values: opts } = parseArgs({
     report: { type: "boolean" },
     days: { type: "string", default: "7" },
     limit: { type: "string", default: "30" },
+    since: { type: "string" }, // with a large --limit, a backfill: older listed uploads are left out
   },
 });
 
@@ -230,7 +231,7 @@ for (const id of opts.retry!) {
 
 // pull: new uploads -> cache/subs and data/videos
 if (!opts.dry) {
-  const r = node("fetch.ts", ["--limit", opts.limit!]);
+  const r = node("fetch.ts", ["--limit", opts.limit!, ...(opts.since ? ["--since", opts.since] : [])]);
   if (!r.ok) failures.push(`pull: ${r.out.split("\n").find((l) => l.startsWith("yt-dlp failed")) ?? reason(r.out)}`);
   // listed for a day with no captions: hold it so you hear about it once, not never (or on every run)
   for (const m of r.out.matchAll(/^NO_CAPTIONS (\S+) (\S+) ?(.*)$/gm)) {

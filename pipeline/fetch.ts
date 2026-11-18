@@ -3,6 +3,7 @@
 //   pnpm pull            latest 30 uploads (listing is free; only new and recent videos are downloaded)
 //   pnpm pull --limit 70
 //   pnpm pull --refresh  rewrite data/videos/ from the cache without downloading
+//   pnpm pull --limit 250 --since 2026-01-01   a backfill: listed videos uploaded before --since get no data/videos file
 //
 // Metadata for uploads from the last week is downloaded again on every run, so title and description edits arrive.
 // Captions are never replaced once cached: digests are checked against them.
@@ -14,7 +15,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { CHANNEL, DATA, ROOT, SUBS, videoInfo, writeJson } from "./common.ts";
 
-const { values: opts } = parseArgs({ options: { limit: { type: "string", default: "30" }, refresh: { type: "boolean" } } });
+const { values: opts } = parseArgs({ options: { limit: { type: "string", default: "30" }, refresh: { type: "boolean" }, since: { type: "string" } } });
 const VIDEOS = join(DATA, "videos");
 const TMP = join(ROOT, "cache", "pull-tmp");
 const PENDING = join(ROOT, "cache", "pending-captions.json"); // id -> when it was first listed without captions
@@ -115,6 +116,7 @@ for (const id of ids) {
     continue;
   }
   const info = JSON.parse(readFileSync(join(SUBS, `${id}.info.json`), "utf8"));
+  if (opts.since && videoInfo(id).date < opts.since) continue;
   writeJson(join(VIDEOS, `${id}.json`), { ...videoInfo(id), ...fromDescription(info.description ?? "") });
   written++;
 }
