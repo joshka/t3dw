@@ -1,0 +1,495 @@
+{
+  "video": {
+    "id": "YUznWuxA-jE",
+    "title": "Opus 4.6 Is The Best Coding Model Ever Made*",
+    "url": "https://youtu.be/YUznWuxA-jE",
+    "date": "2026-02-06",
+    "duration": 1852,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Opus 4.6 first impressions"
+      },
+      {
+        "start": 93,
+        "title": "WorkOS ad break"
+      },
+      {
+        "start": 176,
+        "title": "Model capabilities"
+      },
+      {
+        "start": 277,
+        "title": "Pricing comparison"
+      },
+      {
+        "start": 372,
+        "title": "Agent team orchestration"
+      },
+      {
+        "start": 460,
+        "title": "Long-running autonomous tasks"
+      },
+      {
+        "start": 561,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 632,
+        "title": "Opus use cases"
+      },
+      {
+        "start": 691,
+        "title": "Model interaction issues"
+      },
+      {
+        "start": 803,
+        "title": "Sonnet 5 conspiracy"
+      },
+      {
+        "start": 930,
+        "title": "Retrieval challenges"
+      },
+      {
+        "start": 1026,
+        "title": "Security features"
+      },
+      {
+        "start": 1147,
+        "title": "History steering issues"
+      },
+      {
+        "start": 1284,
+        "title": "Anthropic security approach"
+      },
+      {
+        "start": 1408,
+        "title": "New API effort levels"
+      },
+      {
+        "start": 1456,
+        "title": "Real-world testing"
+      },
+      {
+        "start": 1720,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Opus 4.6 and Codex 5.3 drop same day",
+      "summary": "Theo jokes that Sonnet 5 never came and instead Codex 5.3 and Opus 4.6 dropped together. He calls Opus 4.6 the smartest coding model but says it lost some of the magic, and he got no early access.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex 5.3",
+        "Opus 4.5",
+        "Haiku"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Opus 4.6 is the smartest AI coding model ever made.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 172,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS is the auth provider used by OpenAI, Anthropic and T3 Chat, with an admin portal for enterprise SSO like Okta. T3 Chat lost deals before switching, and the first million users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "Okta",
+        "Radix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 172,
+      "end": 272,
+      "title": "Opus 4.6 announcement and benchmarks",
+      "summary": "Opus 4.6 plans more carefully, sustains agentic tasks longer and gets a 1 million token context window in beta, which raises context rot risk. It scores near 70% on ARC-AGI v2 and high on Humanity's Last Exam.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.6",
+        "ARC-AGI",
+        "Humanity's Last Exam",
+        "GPT 5.2 Pro"
+      ],
+      "claims": [
+        {
+          "t": 204,
+          "text": "A 1 million token context window reduces compaction but makes the model more vulnerable to context rot.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 272,
+      "end": 372,
+      "title": "Opus pricing versus GPT 5 models",
+      "summary": "Opus stays at $5 in and $25 out per million tokens, versus $1.25/$10 for GPT 5 and 5.1 and $1.75/$14 for GPT 5.2 and 5.2 Codex. Anthropic is a disproportionately high bill on T3 Chat relative to usage.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "GPT 5",
+        "GPT 5.2",
+        "GPT 5.2 Codex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 325,
+          "text": "Opus is not two to four times better than GPT 5 and 5.1 despite costing that much more.",
+          "kind": "claim"
+        },
+        {
+          "t": 349,
+          "text": "Anthropic models cost T3 Chat a disproportionately high amount relative to their usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 372,
+      "end": 462,
+      "title": "Agent teams orchestration in Claude Code",
+      "summary": "Claude Code's experimental agent teams let multiple instances share tasks and message each other. Theo had it spin up five agents to audit a codebase; it burns tokens, improves big-task quality, but crashes often and won't trigger reliably.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.6",
+        "tmux"
+      ],
+      "claims": [
+        {
+          "t": 417,
+          "text": "Agent teams burn a lot of tokens but meaningfully improve output for large cross-cutting tasks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 462,
+      "end": 576,
+      "title": "Anthropic's C compiler and long-running agents",
+      "summary": "Anthropic's agent team built a 100,000 line Rust C compiler that builds Linux 6.9 on x86, ARM and RISC-V over nearly 2,000 sessions and $20,000 in API costs. Cursor ran a week-long harness peaking above 1,000 commits per hour; Theo notes longer runs mean more unnoticed errors, cost and less steering.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 531,
+          "text": "Long agent runs have higher failure rates, lower motivation to fix them, and higher cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 553,
+          "text": "If agents can handle task durations two to three times longer without intervention, development will change dramatically.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 576,
+      "end": 644,
+      "title": "METR task-length chart and GPT 5.2 speed",
+      "summary": "Opus 4.5 had a 50% success rate on tasks taking humans up to 5 hours, and GPT 5.2 jumped about an hour and a half beyond it. GPT 5.2 took 26 times longer than Opus to complete the same task.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "GPT 5.2",
+        "METR"
+      ],
+      "claims": [
+        {
+          "t": 622,
+          "text": "GPT 5.2 took 26 times longer than Opus to complete the same task.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 644,
+      "end": 804,
+      "title": "Opus 4.6 is slower and templated",
+      "summary": "Theo still prefers Claude Code for machine config tasks, and a Linux migration with Opus 4.6 went smoother than with 4.5. But tasks take five to ten minutes instead of one to two, and two unrelated audits ended with identical formatting and the same closing question.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Opus 4.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 690,
+          "text": "Opus 4.6 takes five to ten minutes on things Opus 4.5 did in one to two.",
+          "kind": "claim"
+        },
+        {
+          "t": 759,
+          "text": "Opus 4.6's prose has regressed into a templated style.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 804,
+      "end": 963,
+      "title": "Sonnet 5 became Opus 4.6 theory",
+      "summary": "Theo reads a rumor tweet about Sonnet 5 and speculates it was rebranded as Opus 4.6 to keep prices high, since Opus usage grew after the 4.5 price cut. Over 200k context, Opus input doubles to $10 per million and output nearly doubles, mirroring Sonnet's long-context pricing.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Sonnet 5",
+        "Opus 4.6",
+        "Sonnet 4.5"
+      ],
+      "claims": [
+        {
+          "t": 827,
+          "text": "There is a real chance Sonnet 5 became Opus 4.6.",
+          "kind": "prediction"
+        },
+        {
+          "t": 896,
+          "text": "Sonnet 4.5 costs $3 in and $15 out per million under 200k context, with output rising to $22.50 above it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 963,
+      "end": 1121,
+      "title": "Long-context retrieval and context rot",
+      "summary": "Opus 4.6 scores 76% on needle-in-haystack retrieval versus 18.5% for Sonnet 4.5. TOON benchmarks showed GPT-5 Nano at 90.9% while Haiku 4.5 matched Grok 4 Fast below 60%; Theo argues large-context model variants are dumber and tool-based search beats huge context.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Sonnet 4.5",
+        "TOON",
+        "GPT-5 Nano",
+        "Grok 4 Fast",
+        "Haiku 4.5",
+        "Gemini 2.5 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1009,
+          "text": "Anthropic models are bad at retrieval through large context.",
+          "kind": "claim"
+        },
+        {
+          "t": 1052,
+          "text": "Don't use the large context window expecting better results; almost every use case doesn't need it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1121,
+      "end": 1298,
+      "title": "Cybersecurity and blocked prefill attacks",
+      "summary": "Opus 4.6 is better at vulnerability reporting, though OpenAI models are absent from that chart even as many CVEs came from Codex users. The API now refuses incomplete assistant messages to stop partial-turn prefill attacks, illustrated with a blue ice cream example.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex",
+        "Dax",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1121,
+          "text": "Many recent CVEs, including the Next.js one, were found with AI tools, largely by Codex users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1276,
+          "text": "Blocking incomplete assistant messages at the API is the right call.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1298,
+      "end": 1409,
+      "title": "Hidden reasoning ties chats to providers",
+      "summary": "OpenAI and Google hide reasoning tokens and require thread IDs, so switching providers loses reasoning history. Theo credits Anthropic for exposing reasoning but fears the prefill change sets a precedent for server-held histories.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "OpenAI",
+        "Gemini",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1365,
+          "text": "Providers expecting coherent server-side histories would reduce model-swapping flexibility.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1409,
+      "end": 1454,
+      "title": "Effort levels, US inference, $50 credit",
+      "summary": "The API adds low to high plus max effort levels and a US-only inference option at a 10% price increase. Claude subscribers can claim $50 in extra usage for Opus 4.6 from the usage tab.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1432,
+          "text": "Claude subscribers should claim the $50 extra usage credit in the dashboard.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1454,
+      "end": 1707,
+      "title": "Hands-on: thoroughness and dumb audits",
+      "summary": "Opus 4.5 had changed token encryption in one of five places in Theo's auth project Shoo; 4.6 fixed the bug from a screenshot. 4.6 skipped the React Native app in a React review and flagged placeholder .env.example secrets and local dev credentials as critical issues.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "code-review"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Opus 4.5",
+        "Codex",
+        "Convex",
+        "Shoo",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 1522,
+          "text": "Codex models read files for 15+ minutes before starting, more thorough than Opus 4.6.",
+          "kind": "claim"
+        },
+        {
+          "t": 1684,
+          "text": "Opus 4.6's security audit made mistakes a new hire would be questioned for.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1707,
+      "end": 1795,
+      "title": "Verdict on Opus 4.6",
+      "summary": "Theo liked Opus 4.5 for computer tasks, design and Convex knowledge despite cost. 4.6 reduces errors but is slower, worse to talk to and still over-eager; he rates it 5 to 10% better in some ways and 3 to 5% worse in others.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Opus 4.5",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1773,
+          "text": "Opus 4.6 is a 5 to 10% improvement in some ways and a 3 to 5% loss in others.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1795,
+      "end": 1860,
+      "title": "Try the tools yourself, 5.3 video coming",
+      "summary": "Subscription endpoints perform differently than API ones, making speed hard to measure. Theo recommends playing with the tools yourself and teases a GPT 5.3 video after weeks of early access.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "GPT 5.3"
+      ],
+      "claims": [
+        {
+          "t": 1795,
+          "text": "Try the models and tools yourself to find what works for you.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Chat lost enterprise deals over SSO formats like Okta before switching to WorkOS; first million users are free."
+    }
+  ]
+}

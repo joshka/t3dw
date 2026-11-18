@@ -1,0 +1,77 @@
+{
+  "id": "YUznWuxA-jE",
+  "tldr": "Opus 4.6 is the smartest coding model, but Theo finds it slower and more templated than 4.5.",
+  "watch": "<b>Skim 10:44–13:24</b> and <b>24:14–29:55</b> for his hands-on take",
+  "summary": "Anthropic released Opus 4.6 on the same day as Codex 5.3, with a 1 million token context window in beta, near 70% on ARC-AGI v2, and experimental agent teams in Claude Code. Pricing stays at $5 in and $25 out per million tokens, still well above GPT 5.2. Anthropic's agent team built a 100,000 line Rust C compiler that builds Linux for $20,000 in API costs. In Theo's use it made fewer errors and fixed bugs 4.5 introduced, but took five to ten minutes on tasks 4.5 did in one to two, wrote in a templated way, and still flagged dumb security issues. He rates it 5 to 10% better in some ways and 3 to 5% worse in others.",
+  "points": [
+    {
+      "t": 172,
+      "lead": "1M context and huge benchmarks.",
+      "text": "1M token context in beta, near 70% on ARC-AGI v2",
+      "detail": "He warns the bigger window also raises the risk of context rot."
+    },
+    {
+      "t": 272,
+      "lead": "Opus is still expensive.",
+      "text": "$5 in, $25 out per million versus $1.75/$14 for GPT 5.2",
+      "detail": "GPT 5 and 5.1 were $1.25/$10. On T3 Chat, Anthropic is a disproportionately high bill relative to usage."
+    },
+    {
+      "t": 394,
+      "lead": "Agent teams work but crash.",
+      "text": "Spun up five agents to audit a codebase, but crashes often and won't trigger reliably",
+      "detail": "It burns a lot of tokens but improves output on big tasks that touch many things."
+    },
+    {
+      "t": 462,
+      "lead": "Agents built a C compiler.",
+      "text": "100,000 lines of Rust, builds Linux 6.9 on x86, ARM and RISC-V",
+      "detail": "Nearly 2,000 Claude Code sessions and $20,000 in API costs. Cursor ran a week-long harness peaking above 1,000 commits per hour. Theo says longer runs mean more unnoticed errors, more cost and less steering."
+    },
+    {
+      "t": 690,
+      "lead": "Slower and more templated.",
+      "text": "Tasks take 5 to 10 minutes instead of 1 to 2, outputs follow identical formats",
+      "detail": "Two audits on different projects ended with the same format and the same question, \"Want me to fix any of these?\" A Linux machine migration did go smoother than with 4.5 ([11:06](https://youtu.be/YUznWuxA-jE?t=666))."
+    },
+    {
+      "t": 827,
+      "lead": "Sonnet 5 may have become Opus 4.6.",
+      "text": "He speculates it was rebranded to keep prices high",
+      "detail": "Over 200k context, Opus input doubles to $10 per million and output nearly doubles to almost $40, the same structure as Sonnet's long-context pricing."
+    },
+    {
+      "t": 942,
+      "lead": "Big context makes models dumber.",
+      "text": "76% needle-in-haystack versus 18.5% for Sonnet 4.5, but tool search still wins",
+      "detail": "In TOON benchmarks GPT-5 Nano hit 90.9% while Haiku 4.5 matched Grok 4 Fast below 60%. He points to the earlier Claude Code slowdown blamed on routing to the dumber large-context variant."
+    },
+    {
+      "t": 1143,
+      "lead": "Partial prefill is now blocked.",
+      "text": "The API refuses incomplete assistant messages to stop jailbreaks",
+      "detail": "He calls it the right call but worries it sets a precedent for chat histories held on provider servers, as OpenAI and Google already do by hiding reasoning tokens ([21:38](https://youtu.be/YUznWuxA-jE?t=1298))."
+    },
+    {
+      "t": 1409,
+      "lead": "Effort levels and $50 credit.",
+      "text": "Low to high plus max effort, US-only inference at 10% more",
+      "detail": "Claude subscribers can claim $50 in extra usage for Opus 4.6 from the usage tab."
+    },
+    {
+      "t": 1454,
+      "lead": "Better fixes, dumb audits.",
+      "text": "Fixed a 4.5 bug from a screenshot, but flagged .env.example placeholders as critical",
+      "detail": "In his auth project Shoo, 4.5 had changed token encryption in one of at least five places. 4.6 skipped the React Native app in a React review until told to look."
+    },
+    {
+      "t": 1707,
+      "lead": "Good, but not great.",
+      "text": "5 to 10% better in some ways, 3 to 5% worse in others",
+      "detail": "Fewer errors, but slower, worse to talk to and still over-eager. He says the speed hit is the bigger one."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
