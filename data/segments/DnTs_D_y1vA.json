@@ -1,0 +1,331 @@
+{
+  "video": {
+    "id": "DnTs_D_y1vA",
+    "title": "Fumble of the decade",
+    "url": "https://youtu.be/DnTs_D_y1vA",
+    "date": "2026-02-13",
+    "duration": 1201,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The decline of Heroku"
+      },
+      {
+        "start": 31,
+        "title": "Acquisition and free tier"
+      },
+      {
+        "start": 88,
+        "title": "Disastrous shutdown process"
+      },
+      {
+        "start": 136,
+        "title": "Kernel browser automation"
+      },
+      {
+        "start": 237,
+        "title": "What happened to Heroku"
+      },
+      {
+        "start": 360,
+        "title": "Leadership failures"
+      },
+      {
+        "start": 561,
+        "title": "Reliability of free tiers"
+      },
+      {
+        "start": 603,
+        "title": "Serverless vs traditional"
+      },
+      {
+        "start": 841,
+        "title": "Alternative platforms"
+      },
+      {
+        "start": 979,
+        "title": "Choosing the right platform"
+      },
+      {
+        "start": 1120,
+        "title": "Final recommendations"
+      },
+      {
+        "start": 1174,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 112,
+      "title": "Heroku moves to sustaining engineering",
+      "summary": "Heroku was the easiest way to deploy a server by linking a GitHub repo, was acquired by Salesforce, killed its free tier in 2022, and is now moving to a sustaining engineering model with layoffs.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Heroku",
+        "Salesforce",
+        "AWS",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Heroku turned off its free tier in September 2022 after Salesforce saw it as a money pit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 112,
+      "end": 238,
+      "title": "Kernel sponsor read",
+      "summary": "Kernel provides hosted browsers for AI agents to use services without APIs. Novaflow migrated to it in two days with zero downtime; Theo sent three pages of feedback that was mostly addressed within days.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Kernel",
+        "Novaflow",
+        "Playwright",
+        "Puppeteer"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "Novaflow says 80% of over 400 EHR and EMR systems have little or no API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 238,
+      "end": 359,
+      "title": "Heroku's announcement and layoffs",
+      "summary": "The blog post says existing credit card customers see no change, but enterprise contracts end for new customers. Theo says over half the team was likely laid off while teams were close to bringing back a free tier.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Heroku",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 268,
+          "text": "Heroku will no longer offer enterprise contracts to new customers and existing ones move to credit card billing.",
+          "kind": "claim"
+        },
+        {
+          "t": 336,
+          "text": "Heroku teams were close to bringing back the free tier before the layoffs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 559,
+      "title": "Leadership exits led to Heroku's decline",
+      "summary": "Heroku CEO Bob Wise sought a new CPO in July 2024 and left four months later. Theo compares it to Emmett Shear neglecting product at Twitch and notes Salesforce laid off nearly 1,000 people while the $25 plan stayed at 512MB RAM for a decade.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Heroku",
+        "Salesforce",
+        "Bob Wise",
+        "Twitch",
+        "Emmett Shear",
+        "Amazon",
+        "Agentforce"
+      ],
+      "claims": [
+        {
+          "t": 427,
+          "text": "Losing your CPO and CEO within four months is basically a guarantee of death for a company.",
+          "kind": "claim"
+        },
+        {
+          "t": 472,
+          "text": "The Heroku layoffs were probably planned from the moment the CEO left.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 559,
+      "end": 604,
+      "title": "Acquisition to checked-out leadership pattern",
+      "summary": "Acquired companies often die when leadership stops caring, and Theo argues the same may be happening to GitHub, where few pre-acquisition people remain.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Heroku",
+        "GitHub",
+        "Salesforce"
+      ],
+      "claims": [
+        {
+          "t": 581,
+          "text": "GitHub may be following the same post-acquisition decline as Heroku.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 604,
+      "end": 783,
+      "title": "Servers versus serverless cost models",
+      "summary": "Traditional servers run 24/7 regardless of traffic, while Lambda-style serverless boots on request with cold starts and one request per lambda. Vercel's fluid compute routes multiple requests to one instance to cut costs for long LLM requests.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "AWS Lambda",
+        "Vercel",
+        "Heroku",
+        "AWS EC2"
+      ],
+      "claims": [
+        {
+          "t": 716,
+          "text": "Serverless is cheaper for low-traffic services but costlier at high traffic due to per-request lambdas.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 783,
+      "end": 845,
+      "title": "Why Vercel's free tier is safe",
+      "summary": "An idle deploy on Vercel, Cloudflare or Netlify costs the platform nothing, so free tiers and preview environments are cheap to offer.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 783,
+          "text": "Deploying something on Vercel costs Vercel nothing until traffic hits it, so its free tier is relatively safe.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 845,
+      "end": 983,
+      "title": "Railway and PlanetScale free tier history",
+      "summary": "Railway cut its free tier due to abuse and GCP costs, then moved to its own racked servers and now offers a 30-day trial with $5 credit then $1/month. PlanetScale's free tier mirrored its $30 paid tier and was cut because it didn't bring the big customers it sells to.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "PlanetScale",
+        "GCP",
+        "Jake Cooper",
+        "Shoe"
+      ],
+      "claims": [
+        {
+          "t": 896,
+          "text": "Theo's upcoming auth service Shoe runs on Railway, which is not sponsoring this video.",
+          "kind": "claim"
+        },
+        {
+          "t": 940,
+          "text": "PlanetScale's base tier was $30/month because every database runs multiple replicas.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 983,
+      "end": 1121,
+      "title": "Judging free tier risk by cost and customer",
+      "summary": "Ask how much the free tier costs the platform and who they sell to. Railway's strength is small projects so its cheap plans are safer; PlanetScale targets Cash App scale so its free tier was always at risk.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "PlanetScale",
+        "Vercel",
+        "Cash App"
+      ],
+      "claims": [
+        {
+          "t": 1077,
+          "text": "A $5 VPS with Postgres collapses under real scale, which is why PlanetScale exists.",
+          "kind": "claim"
+        },
+        {
+          "t": 983,
+          "text": "Assess free tier risk by its cost to the provider and whether free users are the provider's target market.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1121,
+      "end": 1209,
+      "title": "Where to move off Heroku",
+      "summary": "Go serverless if possible, preferably Vercel; Cloudflare and Netlify are fine, Cloud Run is cheaper, Lambda only for experts. For VPS-style hosting he only confidently recommends Railway and Render, and says Heroku users should start migrating.",
+      "kind": "outro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Netlify",
+        "Cloud Run",
+        "AWS Lambda",
+        "Railway",
+        "Render",
+        "Heroku"
+      ],
+      "claims": [
+        {
+          "t": 1143,
+          "text": "If you can go serverless you should, and Vercel is the best choice.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1166,
+          "text": "Heroku users should start moving off now.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 134,
+      "name": "Kernel",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He sent three pages of feedback that was mostly fixed within days and built his first app in minutes; Novaflow migrated in two days."
+    }
+  ]
+}

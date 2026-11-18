@@ -1,0 +1,59 @@
+{
+  "id": "DnTs_D_y1vA",
+  "tldr": "Heroku is moving to maintenance mode with layoffs, and Theo says users should start migrating off.",
+  "watch": "<b>Skim 9:19–18:41</b> for the free tier risk explainer; skip the sponsor at 1:52",
+  "summary": "Heroku, owned by Salesforce since its acquisition, is moving to a sustaining engineering model. Credit card customers see no change, but enterprise contracts end for new customers. Theo thinks over half the team was laid off just as some teams were close to bringing back a free tier. He traces the decline to the CEO and CPO both leaving within four months in 2024. He then explains which free tiers are safe. Serverless platforms like Vercel pay nothing for idle deploys, while Railway dedicates a server to you and PlanetScale's free tier was always at risk because it sells to huge companies. He recommends Heroku users start moving now, to serverless if possible, or to Railway or Render for servers.",
+  "points": [
+    {
+      "t": 238,
+      "lead": "Heroku goes into maintenance mode.",
+      "text": "No new features, credit card customers unchanged, enterprise contracts end for new customers",
+      "detail": "Existing enterprise customers have to switch to paying by credit card."
+    },
+    {
+      "t": 314,
+      "lead": "Layoffs hit teams near a comeback.",
+      "text": "Likely over half the team cut while teams were close to restoring the free tier",
+      "detail": "He says they were close \"to getting to the start of the race\" and then gave up."
+    },
+    {
+      "t": 359,
+      "lead": "Leadership left first.",
+      "text": "CEO Bob Wise sought a new CPO in July 2024 and left four months later",
+      "detail": "He compares it to Emmett Shear focusing on keeping Amazon out of Twitch and neglecting product. The $25 plan stayed at one dyno with 512MB RAM for a decade ([8:58](https://youtu.be/DnTs_D_y1vA?t=538))."
+    },
+    {
+      "t": 559,
+      "lead": "Acquired companies die this way.",
+      "text": "Leaders stop caring after acquisition, and he argues GitHub may be heading the same way",
+      "detail": ""
+    },
+    {
+      "t": 604,
+      "lead": "Idle serverless deploys cost nothing.",
+      "text": "Vercel, Cloudflare and Netlify only pay when someone visits, so their free tiers are safe",
+      "detail": "Traditional servers run 24/7 regardless of traffic. Lambda runs one request per instance, while Vercel's fluid compute routes multiple requests to one instance, which matters for minutes-long LLM requests."
+    },
+    {
+      "t": 845,
+      "lead": "Railway rebuilt its free tier.",
+      "text": "Moved off GCP to its own racked servers, now a 30-day trial with $5 then $1/month",
+      "detail": "Abuse and GCP costs had forced the earlier cuts. Railway runs real always-on servers, which he uses for his upcoming auth service."
+    },
+    {
+      "t": 918,
+      "lead": "PlanetScale's free tier was doomed.",
+      "text": "It matched the $30 tier and didn't bring the big customers they sell to",
+      "detail": "He judges free tier risk by how much it costs the platform and who they sell to. PlanetScale targets companies at Cash App scale, so the free tier \"has always been on the chopping block\"."
+    },
+    {
+      "t": 1121,
+      "lead": "Move off Heroku now.",
+      "text": "Go serverless, preferably Vercel; for servers he only confidently recommends Railway and Render",
+      "detail": "Cloudflare's DX is fine, Netlify offers nothing different enough over Vercel, Cloud Run is cheaper, and Lambda is only for people who know what they're doing. A full comparison video is coming."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
