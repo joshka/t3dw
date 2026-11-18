@@ -1,0 +1,71 @@
+{
+  "id": "vtWMgVCMsx8",
+  "tldr": "GLM-5 is the best open weight coding model Theo has used, close to Opus 4.5 at a fraction of the cost.",
+  "watch": "<b>Skim 3:56–16:28</b> for the Ping migration and benchmarks",
+  "summary": "Z.ai released GLM-5, an open weight model under a plain MIT license with 744B parameters (40B active). Theo ran an hour-long migration of his old Ping codebase on it for free in Kilo Code, and afterwards the app worked with every core dependency except tRPC updated. Only Codex 5.3 had come close on that task before. The model has no image input, Z.ai's own Z Code app couldn't run bun commands, and hosts are slow at launch. Artificial Analysis rates it the open weights leader with the lowest hallucination rate it has measured, at about a third of Opus 4.6's cost to run the benchmarks. It won't replace Codex 5.3 as his daily driver, but he recommends it to anyone saving money or self-hosting.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Best open weight model for code.",
+      "text": "Neck and neck with Codex 5.2 and Opus 4.5, behind Opus 4.6 and Codex 5.3",
+      "detail": "He says it gave him a much better experience than Gemini 3 Pro. He paid $80 a month for Z.ai's Max plan, as proof Z.ai isn't paying him."
+    },
+    {
+      "t": 199,
+      "lead": "A fifth to a sixth of Opus's price.",
+      "text": "OpenRouter lists about $1 per million input and $3 per million output",
+      "detail": "Kilo Code and Modal host it free for now. Latency at launch was 7+ seconds on many platforms."
+    },
+    {
+      "t": 243,
+      "lead": "Migrated Ping in an hour.",
+      "text": "Ran 59 minutes 30 seconds on Kilo's free tier, and the app worked afterwards",
+      "detail": "It updated every core dependency other than tRPC. The only failure was an Ably client error ([15:21](https://youtu.be/vtWMgVCMsx8?t=921)). He also noted it has good git etiquette ([17:12](https://youtu.be/vtWMgVCMsx8?t=1032))."
+    },
+    {
+      "t": 311,
+      "lead": "No image input.",
+      "text": "He guesses 20 to 50% of his prompts include an image",
+      "detail": "Z Code works around it with an image-reading tool, and he suggests pairing it with Kimi K2.5 for images ([21:00](https://youtu.be/vtWMgVCMsx8?t=1260))."
+    },
+    {
+      "t": 400,
+      "lead": "Too big to run at home.",
+      "text": "744B parameters, 40B active, about 1.5 TB, under an MIT license",
+      "detail": "It is mixture of experts, pretrained on 28.5 trillion tokens, and uses DeepSeek sparse attention. He sees it as more useful to hosts like Modal, Cerebras or Groq."
+    },
+    {
+      "t": 625,
+      "lead": "Benchmarks match Anthropic's last model.",
+      "text": "Ties Opus 4.5 on SWE-bench Verified, beats Codex 5.2 and Gemini on Terminal Bench",
+      "detail": "It won Humanity's Last Exam with tools and got the best BrowseComp score he knows of. Front end builds succeed 98% of the time while back end correctness sits at 26 to 27%."
+    },
+    {
+      "t": 810,
+      "lead": "Z Code wraps Claude Code.",
+      "text": "It couldn't run bun commands, so he went back to Kilo",
+      "detail": ""
+    },
+    {
+      "t": 1192,
+      "lead": "Lowest hallucination rate measured.",
+      "text": "Artificial Analysis scores it 50, the open weights leader, because it abstains more",
+      "detail": "Hallucination rate is around 30% versus Gemini 3 Pro's 88%. Running the index cost $500 for GLM-5, $1500 for Opus 4.6, $2300 for 5.2 high and $3200 for Codex xhigh."
+    },
+    {
+      "t": 1373,
+      "lead": "Home page designs are usable.",
+      "text": "Font clipping and backdrop issues, but better than what he gets from GPT models",
+      "detail": "They fall short of Opus 4.6 with a design skill."
+    },
+    {
+      "t": 1463,
+      "lead": "Open labs are catching up.",
+      "text": "He expects only Anthropic, OpenAI, Z.ai, DeepSeek, MiniMax and Moonshot to matter by year end",
+      "detail": "Grok 4 scores 41. The whole migration would have cost about $10 at API rates versus $100+ on closed models ([25:29](https://youtu.be/vtWMgVCMsx8?t=1529))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
