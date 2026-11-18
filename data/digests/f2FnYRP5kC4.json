@@ -1,0 +1,65 @@
+{
+  "id": "f2FnYRP5kC4",
+  "tldr": "Opus 4.5 with Anthropic's front-end design skill beat Gemini 3 Pro, GPT-5.2 and Kimi K2.5 at design.",
+  "watch": "<b>Skim 17:18–29:45</b> for the Opus-with-skill results and the iteration round",
+  "summary": "Theo gave Gemini 3 Pro, Opus 4.5 and GPT-5.2 the same prompt to build five distinct marketing homepages for an image studio called T4 Canvas. Each ran once without and once with the front-end design skill, a markdown file from the Claude Code GitHub. Without the skill Opus made the worst set, full of purple gradients and noise textures, and Gemini made the best. With the skill Opus produced some of the best designs. When asked for five more based on chat's two favorites, it followed them closely while Gemini ignored them. GPT-5.2 read the skill even when told not to and stayed samey, and Kimi K2.5 needed hand fixes and still overdid things. Chat voted for Opus with the skill, and Theo says that is why he still uses Claude Code for design.",
+  "points": [
+    {
+      "t": 269,
+      "lead": "Ask for five designs at once.",
+      "text": "Five unique designs at /1 to /5 in one context push the model toward variety",
+      "detail": "The model knows the other four and makes each one differ. He guesses GPT-5 models have about 10 trained templates, Opus about 20 and Gemini one or two."
+    },
+    {
+      "t": 359,
+      "lead": "The skill is one markdown file.",
+      "text": "Anthropic's front-end design skill steers models away from generic AI aesthetics",
+      "detail": "It bans fonts like Roboto, Inter and Arial and \"purple gradients on white backgrounds\", and tells the model to vary themes and fonts."
+    },
+    {
+      "t": 493,
+      "lead": "Default Opus was the worst.",
+      "text": "Similar layouts, purple-pink-blue gradients, a bento box, noise textures, none usable",
+      "detail": ""
+    },
+    {
+      "t": 583,
+      "lead": "GPT-5.2 used the skill anyway.",
+      "text": "It cited system priority, then made text-heavy editorial pages with the same structure",
+      "detail": "With the skill it took eight rolls to get one design that looked different ([13:55](https://youtu.be/f2FnYRP5kC4?t=835))."
+    },
+    {
+      "t": 672,
+      "lead": "Gemini designs well but breaks.",
+      "text": "Gemini CLI kept hanging, one design crashed on a hallucinated API, layouts had cropping bugs",
+      "detail": "Without the skill it had the widest variety and the best default page. With the skill it made two or three strong designs plus a generic template and an ugly glass one ([16:13](https://youtu.be/f2FnYRP5kC4?t=973))."
+    },
+    {
+      "t": 1061,
+      "lead": "The skill transformed Opus.",
+      "text": "From the worst five designs to some of the best, plus a design switcher at the bottom",
+      "detail": "He thinks Gemini still does the colorful brutalist style better than Opus."
+    },
+    {
+      "t": 1174,
+      "lead": "Kimi K2.5 isn't usable.",
+      "text": "Bad with harnesses, failed builds, overdone vaporwave and terminal looks, and the banned purple",
+      "detail": "He calls it surprisingly good for an open-weight model, but he would use none of the designs."
+    },
+    {
+      "t": 1451,
+      "lead": "Opus iterates, Gemini doesn't.",
+      "text": "Asked for five more based on chat's favorites, Gemini ignored them and Opus followed them",
+      "detail": "Chat voted for Opus with the skill overall. Theo says starting in Gemini and iterating in Opus is \"not the worst idea\" ([28:39](https://youtu.be/f2FnYRP5kC4?t=1719))."
+    },
+    {
+      "t": 1786,
+      "lead": "Install it from skills.sh.",
+      "text": "Vercel's directory lists it at number five, installed with one pasted command",
+      "detail": "He installs it globally with symlinks so every tool shares it, and complains the tool picker list is too long."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
