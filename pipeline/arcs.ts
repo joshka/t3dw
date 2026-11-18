@@ -17,7 +17,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, withRetry, writeJson } from "./common.ts";
+import { DATA, inTopic, ROOT, SEGMENTS, type TopicDef, withRetry, writeJson } from "./common.ts";
 
 export const ARCS = join(DATA, "arcs");
 const NON_CONTENT = ["sponsor", "intro", "outro"];
@@ -54,13 +54,14 @@ type Seg = { start: number; title: string; summary: string; kind: string; topics
 type Video = { id: string; title: string; date: string };
 type Entry = { video: Video; segments: Seg[] };
 
-const topics = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, { title: string; about: string }>;
+const topics = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, TopicDef>;
 const all: { video: Video; segments: Seg[] }[] = readdirSync(SEGMENTS).map((f) => JSON.parse(readFileSync(join(SEGMENTS, f), "utf8")));
 
 /** A topic's content segments per video, oldest first (same order and filter as the site's topicTimeline). */
 export function timeline(slug: string): Entry[] {
+  const match = inTopic(topics, slug);
   return all
-    .map(({ video, segments }) => ({ video, segments: segments.filter((s) => !NON_CONTENT.includes(s.kind) && s.topics.includes(slug)) }))
+    .map(({ video, segments }) => ({ video, segments: segments.filter((s) => !NON_CONTENT.includes(s.kind) && match(s)) }))
     .filter((e) => e.segments.length)
     .sort((a, b) => a.video.date.localeCompare(b.video.date) || a.video.id.localeCompare(b.video.id));
 }

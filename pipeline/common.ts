@@ -84,3 +84,11 @@ export async function withRetry<T>(label: string, fn: () => Promise<T>, waits = 
     }
   }
 }
+
+export type TopicDef = { title: string; about: string; from?: string[] };
+
+/** Whether a segment belongs to a topic: tagged with it, or for a derived topic (`from:` in topics.yaml), with any of its sources. */
+export function inTopic(topics: Record<string, TopicDef>, slug: string) {
+  const tags = new Set([slug, ...(topics[slug]?.from ?? [])]);
+  return (s: { topics: string[] }) => s.topics.some((t) => tags.has(t));
+}

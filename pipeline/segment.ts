@@ -74,7 +74,7 @@ Transcript, one line per ~20 seconds, [n] is seconds from the start:
 
 async function segment(client: Anthropic, model: string, id: string, topics: Record<string, { about: string }>, glossary: string) {
   const info = videoInfo(id);
-  const prompt = PROMPT.replace("{topics}", Object.entries(topics).map(([s, t]) => `- ${s}: ${t.about}`).join("\n"))
+  const prompt = PROMPT.replace("{topics}", Object.entries(topics).filter(([, t]) => !(t as { from?: string[] }).from).map(([s, t]) => `- ${s}: ${t.about}`).join("\n"))
     .replace("{glossary}", glossary)
     .replace("{title}", info.title)
     .replace("{date}", info.date)

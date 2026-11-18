@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, SEGMENTS, SUBS, transcriptLines } from "./common.ts";
+import { DATA, inTopic, SEGMENTS, SUBS, type TopicDef, transcriptLines } from "./common.ts";
 
 const Video = z.object({ id: z.string(), title: z.string(), date: z.string(), duration: z.number().positive() }).passthrough();
 const Segments = z.object({
@@ -32,7 +32,9 @@ const err = (id: string, msg: string) => errors.push(`${id}: ${msg}`);
 const warn = (id: string, msg: string) => warnings.push(`${id}: ${msg}`);
 const read = (...p: string[]) => JSON.parse(readFileSync(join(DATA, ...p), "utf8"));
 
-const topics = new Set(Object.keys(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8"))));
+const topicDefs = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, TopicDef>;
+const topics = new Set(Object.keys(topicDefs));
+const derived = new Set(Object.keys(topicDefs).filter((s) => topicDefs[s].from));
 const { values: opts, positionals: args } = parseArgs({ allowPositionals: true, options: { json: { type: "boolean" } } });
 const ids = args.length ? args : readdirSync(SEGMENTS).map((f) => f.replace(".json", ""));
 
@@ -96,6 +98,7 @@ for (const id of ids) {
   segments.forEach((s, i) => {
     if (i && s.start !== segments[i - 1].end) err(id, `gap or overlap before segment at ${s.start}s`);
     for (const t of s.topics) if (!topics.has(t)) (t.startsWith("new:") ? warn : err)(id, `topic "${t}" not in topics.yaml (segment ${s.start}s)`);
+    for (const t of s.topics) if (derived.has(t)) err(id, `topic "${t}" is derived from other topics and can't be assigned (segment ${s.start}s)`);
   });
   if (Math.abs(segments.at(-1)!.end - video.duration) > 90) warn(id, `segments end at ${segments.at(-1)!.end}s, video is ${video.duration}s`);
   if (!existsSync(join(DATA, "videos", `${id}.json`))) warn(id, "no data/videos entry (run pnpm pull)");
@@ -165,9 +168,10 @@ for (const f of existsSync(ARCS) ? readdirSync(ARCS) : []) {
   const a = parsed.data;
   if (!topics.has(slug)) err(where, "topic not in topics.yaml");
   const moments = new Map<string, { date: string; text: string }>();
+  const match = inTopic(topicDefs, slug);
   for (const { video, segments } of allSegs)
     for (const s of segments)
-      if (!["sponsor", "intro", "outro"].includes(s.kind) && s.topics.includes(slug))
+      if (!["sponsor", "intro", "outro"].includes(s.kind) && match(s))
         moments.set(`${video.id}@${s.start}`, { date: video.date, text: `${s.title} ${s.summary} ${((s as any).claims ?? []).map((c: any) => c.text).join(" ")}` });
   const vids = new Set([...moments.keys()].map((k) => k.split("@")[0]));
   const missing = [...vids].filter((id) => !(id in a.videos));

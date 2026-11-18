@@ -36,7 +36,7 @@ export type Video = {
   digest?: Digest;
 };
 export const CHANNEL_URL = "https://www.youtube.com/@theo";
-export type Topic = { slug: string; title: string; about: string };
+export type Topic = { slug: string; title: string; about: string; from?: string[] };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
   ([slug, t]) => ({ slug, ...t }),
@@ -64,11 +64,14 @@ export const relatedTo = (key: string) => (related[key] ?? []).map((r) => byKey.
 export const isContent = (s: Segment) => !["sponsor", "intro", "outro"].includes(s.kind);
 
 /** Every content segment tagged with a topic, oldest video first so arcs read forwards in time. */
-export const topicTimeline = (slug: string) =>
-  [...videos].reverse().flatMap((v) => {
-    const segs = v.segments.filter((s) => isContent(s) && s.topics.includes(slug));
+export const topicTimeline = (slug: string) => {
+  // a derived topic (from: in topics.yaml) gathers its source topics' segments, as pipeline/common.ts inTopic does
+  const tags = new Set([slug, ...(topics.find((t) => t.slug === slug)?.from ?? [])]);
+  return [...videos].reverse().flatMap((v) => {
+    const segs = v.segments.filter((s) => isContent(s) && s.topics.some((t) => tags.has(t)));
     return segs.length ? [{ video: v, segments: segs }] : [];
   });
+};
 
 export const fmt = (t: number) => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(t % 60).padStart(2, "0");
