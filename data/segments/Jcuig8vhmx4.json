@@ -1,0 +1,433 @@
+{
+  "video": {
+    "id": "Jcuig8vhmx4",
+    "title": "AI mistakes you're probably making",
+    "url": "https://youtu.be/Jcuig8vhmx4",
+    "date": "2026-01-24",
+    "duration": 2768,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Common AI mistakes"
+      },
+      {
+        "start": 69,
+        "title": "Sponsor: G2I"
+      },
+      {
+        "start": 160,
+        "title": "Selecting the right problem"
+      },
+      {
+        "start": 303,
+        "title": "Testing AI with known problems"
+      },
+      {
+        "start": 565,
+        "title": "Context management"
+      },
+      {
+        "start": 720,
+        "title": "Avoiding context rot"
+      },
+      {
+        "start": 833,
+        "title": "Markdown over code"
+      },
+      {
+        "start": 1201,
+        "title": "Hacking vs using context"
+      },
+      {
+        "start": 1290,
+        "title": "Using outdated tools"
+      },
+      {
+        "start": 1603,
+        "title": "Broken environments"
+      },
+      {
+        "start": 1865,
+        "title": "MCP hell"
+      },
+      {
+        "start": 2006,
+        "title": "Keeping configuration simple"
+      },
+      {
+        "start": 2237,
+        "title": "Just talk to it"
+      },
+      {
+        "start": 2277,
+        "title": "Plan mode and iteration"
+      },
+      {
+        "start": 2575,
+        "title": "Case study: Hydration error"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Why AI feels useless in real codebases",
+      "summary": "Theo addresses skeptics who find AI useful only for side projects and says most bad experiences come from a common set of mistakes he keeps seeing.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 67,
+      "end": 160,
+      "title": "G2I hiring sponsor read",
+      "summary": "Sponsor read for G2I, a network of over 8,000 AI-onboarded engineers with 7-day work trials and first candidates within five days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 387,
+      "title": "Mistake one: using AI only as a last resort",
+      "summary": "People reach for AI only after the obvious and hard fixes fail, handing it the hardest, least understood problems. Adam's prompt to Opus 4.5 in Cursor about a hydration error is the example.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Cursor",
+        "Ben Davis",
+        "Adam"
+      ],
+      "claims": [
+        {
+          "t": 273,
+          "text": "Most people use AI as a safety net after their own solutions fail rather than on problems they already know how to solve.",
+          "kind": "claim"
+        },
+        {
+          "t": 362,
+          "text": "Try AI tools first on problems you already know how to solve so you can compare its solution to yours.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 387,
+      "end": 570,
+      "title": "Turning solved bugs into personal evals",
+      "summary": "Give agents the context you would give a junior engineer. Freeze the code state before a fix the agent couldn't make, write the needed info into markdown, and rerun every new model against it since benchmarks suck.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 480,
+          "text": "Frozen real-world bugs with known fixes are better tests of new models than public benchmarks.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 549,
+          "text": "Given the same context you had, the AI will usually solve the problem roughly the way you did.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 570,
+      "end": 875,
+      "title": "Repomix and context rot",
+      "summary": "Theo attacks Repomix for flattening whole codebases into context, saying it cost T3 Chat hundreds of thousands of dollars. LLMs are next-token predictors, performance drops past about 50k tokens, and agents like Claude Code use search tools instead.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Repomix",
+        "T3 Chat",
+        "Opus 4.5",
+        "Gemini",
+        "Sonnet 4",
+        "Claude Code",
+        "Open Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 594,
+          "text": "Repomix users have cost T3 Chat probably multiple hundreds of thousands of dollars.",
+          "kind": "claim"
+        },
+        {
+          "t": 712,
+          "text": "Even Opus starts performing worse once context passes about 50k tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 736,
+          "text": "Sonnet 4 drops from 100% to under 60% on retrieval tasks as context grows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 875,
+      "end": 1058,
+      "title": "Good context and tuning CLAUDE.md",
+      "summary": "Less context is better. Codex searches thoroughly before editing while Opus jumps to editing, so Opus needs more upfront direction. Theo added notes to T3 Chat's agent file to stop pnpm dev runs and to run pnpm generate after Convex schema changes.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Opus 4.5",
+        "Claude Code",
+        "T3 Chat",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 875,
+          "text": "Codex is slightly better than Opus in Claude Code because it reads relevant files before making a precise change.",
+          "kind": "claim"
+        },
+        {
+          "t": 1034,
+          "text": "Updating the agent file took 5 seconds and has saved him hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1058,
+      "end": 1281,
+      "title": "Agent files as a gotchas list",
+      "summary": "At Twitch, docs that misled Theo were fixed before his PR merged. Agents forget everything each run, so the agent file should start small and collect gotchas rather than be copied templates or init output.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "Repomix"
+      ],
+      "claims": [
+        {
+          "t": 1126,
+          "text": "Copying someone else's CLAUDE.md or running the init command is the wrong way to build the file.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1172,
+          "text": "Agents struggle in big codebases because of accumulated unwritten opinions, not size itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1281,
+      "end": 1442,
+      "title": "Judging AI by outdated tools",
+      "summary": "Experience with Sonnet 3.5 in Windsurf says little about today's tools. Unlike GraphQL or React, AI capabilities change in months, with problems unsolvable 6 months ago solved 3 months ago.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Sonnet 3.5",
+        "Windsurf",
+        "GraphQL",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1397,
+          "text": "Problems no AI could solve six months ago started being solved three months ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1442,
+      "end": 1602,
+      "title": "Subscribe plug and companies blocking tools",
+      "summary": "A subscribe plug, then empathy for devs stuck on Copilot by slow approval. Sentry and Microsoft let staff use any tool while Amazon pushes employees onto its Kiro fork.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Copilot",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Sentry",
+        "Microsoft",
+        "Amazon",
+        "Kiro",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1509,
+          "text": "If your company blocks new AI tools, use them anyway or find a better company.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1602,
+      "end": 1875,
+      "title": "Broken environments confuse agents",
+      "summary": "Monorepos where type checks need a cd are broken. In the Vibe Kanban repo an ESLint tsconfig path bug made agents chase errors; Cursor's one-click fix solved it in one shot.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Vibe Kanban",
+        "Cursor",
+        "ESLint"
+      ],
+      "claims": [
+        {
+          "t": 1648,
+          "text": "Fixing the environment beats documenting its quirks in agent files.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1832,
+          "text": "Agents can fix the very environment problems that trip them up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1875,
+      "end": 2126,
+      "title": "MCP hell and over-configuration",
+      "summary": "Theo uses zero MCP servers and one skill, Anthropic's frontend design skill, plus a one-line CC alias with dangerously skip permissions. He calls Oh My OpenCode bloated and says stock Claude Code or Codex beats heavy setups.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Oh My OpenCode",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1988,
+          "text": "Skills are mostly context bloat and should only be added for specific problems.",
+          "kind": "claim"
+        },
+        {
+          "t": 2060,
+          "text": "A skeptic with stock Codex will have a better time than one with a heavily customized setup.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2126,
+      "end": 2283,
+      "title": "Pete's stock Codex config",
+      "summary": "Pete ships 500+ commits a day on stock Codex with GPT-5.2 Codex high, web search enabled, and a few feature flags. His 'just talk to it' post argues simple prompts beat complex orchestration.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Pete",
+        "Codex",
+        "GPT-5.2 Codex"
+      ],
+      "claims": [
+        {
+          "t": 2193,
+          "text": "Codex's web search tool is off by default and should be turned on.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2283,
+      "end": 2589,
+      "title": "Revert instead of appending fixes; plan mode",
+      "summary": "Appending corrections leaves bad history for autocomplete, so revert and improve the first prompt. Plan mode surfaces questions to build a good prompt; fix plans or agent files depending on what went wrong, and give type-check commands.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2328,
+          "text": "When output is bad, revert and improve the starting prompt rather than append corrections.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2520,
+          "text": "If you're not often one-shotting tasks, the problem is in your prompts, context, agent files or environment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2589,
+      "end": 2768,
+      "title": "Adam's hydration error and wrap-up",
+      "summary": "Adam lacked the exact error React 19 provides as a hydration diff; once he gave it to the model, it fixed the bug. Theo recaps the lessons and signs off.",
+      "kind": "outro",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Adam",
+        "React 19",
+        "Playwright"
+      ],
+      "claims": [
+        {
+          "t": 2612,
+          "text": "Give the exact error, user context and a browser verification tool like Playwright for frontend bugs.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Network of over 8,000 AI-onboarded engineers, 7-day work trials, candidates within five days, and recorded candidate answers to your questions."
+    }
+  ]
+}

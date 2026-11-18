@@ -1,0 +1,65 @@
+{
+  "id": "Jcuig8vhmx4",
+  "tldr": "Theo says AI disappoints in real codebases because of a handful of fixable usage mistakes.",
+  "watch": "<b>Skim 9:30–31:15</b> for context, agent files and broken environments",
+  "summary": "Theo lists the mistakes he keeps seeing from people who find AI useless outside side projects. They hand it only problems they've already failed to solve, flood it with context through tools like Repomix, and judge it by old tools like Sonnet 3.5 in Windsurf. They also leave broken environments that send agents chasing errors and stack up MCP servers and skills. He uses zero MCP servers and one skill, and points to Pete shipping 500+ commits a day on stock Codex. When output is bad, he says to revert and fix the first prompt or the agent file rather than appending corrections.",
+  "points": [
+    {
+      "t": 273,
+      "lead": "Don't use AI as a last resort.",
+      "text": "Try it first on problems you already know how to solve, then compare",
+      "detail": "Adam asked Opus 4.5 in Cursor about a hydration error only after everything else failed. He didn't know React 19 shows a hydration diff, and once he gave the model that exact error it fixed the bug ([44:15](https://youtu.be/Jcuig8vhmx4?t=2655))."
+    },
+    {
+      "t": 457,
+      "lead": "Turn solved bugs into evals.",
+      "text": "Freeze the code before a fix the agent missed and rerun new models against it",
+      "detail": "Put the info needed to solve it in a markdown file next to the frozen state. \"Those types of tests are gold because benchmarks suck.\" He offers to pay for such reproductions."
+    },
+    {
+      "t": 570,
+      "lead": "Don't dump the whole codebase.",
+      "text": "Repomix-style flattening causes context rot, past about 50k tokens models get worse",
+      "detail": "He says Repomix has cost him and T3 Chat probably hundreds of thousands of dollars. Claude Code, Open Code and Cursor do well because they give models search tools instead."
+    },
+    {
+      "t": 875,
+      "lead": "Less context is better.",
+      "text": "Codex searches thoroughly before editing, Opus jumps to edits so needs more direction",
+      "detail": ""
+    },
+    {
+      "t": 942,
+      "lead": "Use CLAUDE.md as a gotchas list.",
+      "text": "Start small and add notes when the agent makes mistakes, don't copy templates or init output",
+      "detail": "In T3 Chat he told it not to run pnpm dev and to run pnpm generate after Convex schema changes. \"This took 5 seconds and it's already saved me hours.\""
+    },
+    {
+      "t": 1281,
+      "lead": "Don't judge by outdated tools.",
+      "text": "Sonnet 3.5 in Windsurf says little about today; problems unsolvable 6 months ago got solved 3 months ago",
+      "detail": "He sympathises with people stuck on Copilot by slow approvals and with Amazon staff pushed onto Kiro. Sentry and Microsoft let staff pick tools ([25:09](https://youtu.be/Jcuig8vhmx4?t=1509))."
+    },
+    {
+      "t": 1602,
+      "lead": "Fix broken environments.",
+      "text": "If a type check needs a cd, the environment is broken and agents chase the errors",
+      "detail": "In the Vibe Kanban repo an ESLint tsconfig path bug threw errors on every file. Cursor's one-click fix solved it in one shot."
+    },
+    {
+      "t": 1875,
+      "lead": "Skip MCPs and extra skills.",
+      "text": "He uses zero MCP servers and only Anthropic's frontend design skill",
+      "detail": "His CC alias adds dangerously skip permissions. He says stock Claude Code or Codex beats a bloated Oh My OpenCode setup, and Pete ships 500+ commits a day on stock Codex with GPT-5.2 Codex high and web search on ([35:47](https://youtu.be/Jcuig8vhmx4?t=2147))."
+    },
+    {
+      "t": 2283,
+      "lead": "Revert instead of appending fixes.",
+      "text": "Bad history stays in context, so improve the first prompt and use plan mode",
+      "detail": "If the plan was wrong, fix the plan. If the agent misunderstood the codebase, fix the agent file. Give it a type-check command."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
