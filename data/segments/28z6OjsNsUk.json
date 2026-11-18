@@ -1,0 +1,516 @@
+{
+  "video": {
+    "id": "28z6OjsNsUk",
+    "title": "What happens now?",
+    "url": "https://youtu.be/28z6OjsNsUk",
+    "date": "2026-01-15",
+    "duration": 2950,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The evolving cost of code"
+      },
+      {
+        "start": 107,
+        "title": "Sponsor: SpaceTimeDB"
+      },
+      {
+        "start": 235,
+        "title": "Democratization of software"
+      },
+      {
+        "start": 355,
+        "title": "CLI tools vs. traditional UI"
+      },
+      {
+        "start": 468,
+        "title": "The surge of personal software"
+      },
+      {
+        "start": 611,
+        "title": "Code generation and saturation"
+      },
+      {
+        "start": 799,
+        "title": "SaaS vs. disposable tools"
+      },
+      {
+        "start": 968,
+        "title": "Technical philosophy for tools"
+      },
+      {
+        "start": 1136,
+        "title": "Spreadsheets as a model"
+      },
+      {
+        "start": 1278,
+        "title": "The cost of survival"
+      },
+      {
+        "start": 1370,
+        "title": "The new role of engineers"
+      },
+      {
+        "start": 1548,
+        "title": "Distribution as the new goal"
+      },
+      {
+        "start": 1744,
+        "title": "The importance of communication"
+      },
+      {
+        "start": 1965,
+        "title": "Dunning-Kruger in software"
+      },
+      {
+        "start": 2130,
+        "title": "The value of true experience"
+      },
+      {
+        "start": 2375,
+        "title": "Leverage and competitive edge"
+      },
+      {
+        "start": 2559,
+        "title": "The reality of AI coding"
+      },
+      {
+        "start": 2721,
+        "title": "Conclusion and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 98,
+      "title": "Code got cheap, software got expensive",
+      "summary": "Code used to be expensive enough to justify large teams of highly paid engineers, and now it is plentiful while software itself costs as much or more. Theo compares the shift to compilers abstracting away assembly and introduces Chris Gregory's article as the reference.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Chris Gregory",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 67,
+          "text": "Like compilers made assembly irrelevant, the code underneath software will matter less and less.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 98,
+      "end": 226,
+      "title": "SpaceTime database sponsor read",
+      "summary": "Sponsor read for SpaceTime, a database built by game developers for their MMO, where TypeScript, Rust or C# reducer code runs on the same box as the data. It pitches real-time sync for things like shared cursors, TypeScript table definitions and a React library.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "SpaceTime"
+      ],
+      "claims": []
+    },
+    {
+      "start": 226,
+      "end": 339,
+      "title": "Personal disposable software and senior devs",
+      "summary": "The article argues the barrier to building software collapsed but building something that matters has not, and that we are entering an era of personal disposable software. Theo disagrees that Lovable and Replit users moving over is the story and says senior developers adopting Claude Code is more interesting because they already know how to orchestrate people.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.5",
+        "Open Code",
+        "Lovable",
+        "Replit"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Programs too small to be worth writing before are now worth it because building is cheap and specifying is the expensive part.",
+          "kind": "claim"
+        },
+        {
+          "t": 291,
+          "text": "Senior developers embrace Claude Code because it feels like orchestrating a capable person who is bad at planning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 472,
+      "title": "Terminal input frustrations in CLI agents",
+      "summary": "Theo demos option-delete and undo behaving differently in Open Code and Claude Code, deleting newlines and failing to restore text. He explains Open Code uses the terminal's alternate buffer, so it must reimplement standard behaviors, and says CLIs make him feel less in control.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "Claude Code",
+        "tmux",
+        "GNU screen"
+      ],
+      "claims": [
+        {
+          "t": 430,
+          "text": "Open Code's alternate buffer mode gives it a better UI than Claude Code but forces it to reimplement standard terminal input behavior.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 472,
+      "end": 593,
+      "title": "Pete's output and personal software surge",
+      "summary": "Pete, who already had a $100 million exit, ships huge amounts of free open source software, including Clawdbot and Codex Bar, which Theo uses to track rate limits across AI subscriptions; Pete hits around 530 commits on some days. People now describe tools they need instead of hunting for a SaaS that solves 80% of the problem.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "engineering-careers"
+      ],
+      "things": [
+        "Pete",
+        "Clawdbot",
+        "Codex Bar"
+      ],
+      "claims": [
+        {
+          "t": 523,
+          "text": "Success now comes down to how good your ideas are and how well you can describe them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 593,
+      "end": 793,
+      "title": "Most new code runs zero or one times",
+      "summary": "At Twitch, Theo's code ranged from one-off migrations to code running thousands of times a minute, but nearly all of it ran more than once. Now most generated code runs zero to one times, and he predicts endpoints may generate new code per request instead of binding to a fixed binary.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 659,
+          "text": "The vast majority of code now being output will be run zero to one times, dragging down the average.",
+          "kind": "claim"
+        },
+        {
+          "t": 702,
+          "text": "Endpoints will increasingly generate new code specific to the shape of each request.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 793,
+      "end": 972,
+      "title": "From SaaS to scratchpads",
+      "summary": "Theo now spins ideas up in a Claude Code sandbox directory instead of trying new SaaS products, and has a Ralph loop building a Linear clone in Elixir in the background. He argues Rust's reliability mattered when software was expensive, and describes Claude Code writing thousand-line setup scripts for a new 5090 Linux box that he then threw away.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Linear",
+        "Elixir",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 882,
+          "text": "Rust's guarantees against needing to iterate on software matter much less now that code is cheap, except in kernels, medical and embedded software.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 972,
+      "end": 1154,
+      "title": "Problem size versus difficulty threshold",
+      "summary": "Theo sketches a chart where people solve problems when their size outweighs their difficulty, citing Linus Torvalds as someone who fixes whatever bothers him regardless of difficulty. AI tools eliminated the small-but-annoying zone, and Opus moved the difficulty line much higher given the right tools, prompts and evals.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Linus Torvalds",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1108,
+          "text": "It is hard to find something Opus can't do given the right tools, prompt and evals.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1154,
+      "end": 1355,
+      "title": "Throwaway code and the spreadsheet analogy",
+      "summary": "Theo estimates about 50,000 lines of code thrown away after one use in recent weeks, mostly never put in a git repo. The article contrasts SaaS lock-in with bespoke tools and calls Claude Code Excel for devs; Theo cites Rich Harris's Rethinking Reactivity talk on spreadsheets and notes Linus uses AI for visualization side code.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Rich Harris",
+        "Linus Torvalds",
+        "Excel",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 1333,
+          "text": "Developers need to accept that most code they produce will be thrown away or never run.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1355,
+      "end": 1515,
+      "title": "Brittle vibe-coded apps and fixes",
+      "summary": "The article says weekend apps crumble in the real world because maintenance and edge cases are the real cost. Theo counters that Ben's vibe-coded internal sponsor tooling holds up daily, and suggests AI-driven input adapters and better data primitives like Convex can fix brittleness such as changed CSV formats or offline sync.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Ben",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1468,
+          "text": "Tools will detect input or output errors and adjust code automatically, such as reformatting changed CSVs.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1515,
+      "end": 1625,
+      "title": "Engineering shifts to systems and orchestration",
+      "summary": "Theo agrees engineering is not ending but says he doesn't know what it will look like even in March. Value moves to architecture and orchestration; he calls environment variables and auth the biggest pain points for these tools and questions whether rigor will still matter if models double in quality.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1581,
+          "text": "Environment variables and authentication are among the biggest problems AI coding tools have.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1625,
+      "end": 1804,
+      "title": "Distribution matters more than code",
+      "summary": "Feeds are flooded with dubious claims of 5-figure MRR for afternoon apps. Theo was sent three near-identical tools for parallel agent management, Auto Claude, Vibe Kanban and Webdev Cody's Automaker, all appearing within weeks, and argues communication and distribution now matter more than coding ability.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Auto Claude",
+        "Vibe Kanban",
+        "Automaker",
+        "Webdev Cody"
+      ],
+      "claims": [
+        {
+          "t": 1716,
+          "text": "Claims of 10K MRR on weekend projects from creators without distribution are usually engagement plays.",
+          "kind": "claim"
+        },
+        {
+          "t": 1782,
+          "text": "The bottleneck has shifted from generating code to distribution.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1804,
+      "end": 1964,
+      "title": "Fixing brand pitches and motivation",
+      "summary": "Theo often spends three to six months helping sponsors fix onboarding and messaging before running an ad, and nearly half have rewritten their homepage as a result. He argues people who found coding too hard will find marketing and distribution just as hard, and coasting engineers are in trouble.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1849,
+          "text": "A poorly communicated product can be cloned and outmarketed by someone who vibe codes an alternative.",
+          "kind": "claim"
+        },
+        {
+          "t": 1941,
+          "text": "Engineers who learned to code years ago and have coasted since are in trouble.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1964,
+      "end": 2327,
+      "title": "Land the plane poll and YouTuber anecdote",
+      "summary": "Theo polls chat on whether they could land a plane if the pilot collapsed and says nobody uncertified could. He recounts a developer who wanted an easy YouTube channel but doesn't watch YouTube, contrasts his own six to eight hours of daily viewing, and admits he planned to hire a marketer for T3 Chat before learning marketing and sales himself.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2259,
+          "text": "Most people believe they'd excel at a skilled task if only the immediate obstacle in front of them were removed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2327,
+      "end": 2508,
+      "title": "Engineering leverage no longer differentiates",
+      "summary": "Theo argues removing coding friction won't make unmotivated people succeed. His own edge at Twitch was getting late projects back on schedule by shipping fast, which Claude Code now does faster and cheaper; taste, timing and audience understanding now matter.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 2418,
+          "text": "Claude Code does what Theo did at Twitch faster, more efficiently and cheaper.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2508,
+      "end": 2669,
+      "title": "The 20 to 1 ratio and Retool",
+      "summary": "Products used to need 10 to 20 engineers per person who understood what to build, and that ratio is collapsing toward one to one. Retool, where his CTO Mark worked, grew to a multi-billion valuation selling internal dashboards and now struggles as vibe coding replaces it.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Retool",
+        "Mark"
+      ],
+      "claims": [
+        {
+          "t": 2600,
+          "text": "Vibe coding has reduced the value of internal-tool platforms like Retool enough that it is struggling to survive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2669,
+      "end": 2779,
+      "title": "Reviewing AI code and AI code review",
+      "summary": "The article says AI output must be reviewed like a teammate's PR; Theo increasingly just tells the model what it did wrong and skips reading code for small problems. He recommends running AI reviewers like CodeRabbit and Greptile before human review so teammates focus on understanding and alignment, noting those companies sponsor him.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "Greptile",
+        "Opus 4.5",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 2714,
+          "text": "Run AI code review before sending code to teammates so they don't waste time on syntax mistakes.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2758,
+          "text": "Letting AI review AI-written code is good, but asking humans to review code you didn't check is not fair.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2779,
+      "end": 2934,
+      "title": "Motivation is the key differentiator",
+      "summary": "The article concludes AI is poor at architecting maintainable systems and leaders firing dev teams are making a mistake. Theo adds that a motivated vibe coder will outvalue a checked-out experienced engineer, and burnt-out developers likely won't survive the transition.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 2866,
+          "text": "Developers who are burnt out and can't find excitement in these tools probably won't survive the transition.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2934,
+      "end": 2950,
+      "title": "Linear clone finished, sign-off",
+      "summary": "The background Linear clone run finished in 35 minutes and 50 seconds, and Theo signs off telling viewers to stay motivated.",
+      "kind": "outro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Linear",
+        "Elixir"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 98,
+      "name": "SpaceTime",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Database where TypeScript, Rust or C# reducers run beside the data, enabling real-time sync like shared cursors with end-to-end type safety."
+    }
+  ]
+}
