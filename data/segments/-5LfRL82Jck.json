@@ -1,0 +1,418 @@
+{
+  "video": {
+    "id": "-5LfRL82Jck",
+    "title": "I’m addicted to Claude Code (i get it now)",
+    "url": "https://youtu.be/-5LfRL82Jck",
+    "date": "2026-01-06",
+    "duration": 1940,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Exploring Claude Code"
+      },
+      {
+        "start": 63,
+        "title": "Sponsor: G2I"
+      },
+      {
+        "start": 169,
+        "title": "Building an Image Studio"
+      },
+      {
+        "start": 558,
+        "title": "Monorepo conversion"
+      },
+      {
+        "start": 846,
+        "title": "Adding authentication"
+      },
+      {
+        "start": 1081,
+        "title": "Claude blocker extension"
+      },
+      {
+        "start": 1154,
+        "title": "System automation"
+      },
+      {
+        "start": 1466,
+        "title": "Safety and limitations"
+      },
+      {
+        "start": 1598,
+        "title": "Final thoughts and usage"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Holiday 2x limits made him Claude Code pilled",
+      "summary": "Anthropic doubled Claude Code rate limits over the holidays and he ran up to six instances in parallel without opening an IDE, building two projects, T3 Chat features and OS config. He upgraded to the $200/month plan himself and Anthropic is not paying him.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.5",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Opus 4.5 can do things he did not think LLMs could do before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 166,
+      "title": "G2i sponsor read",
+      "summary": "Sponsor read for G2i, a developer hiring service that places engineers at companies like Webflow, 1Password and Meta and aims for a first PR within 7 days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 344,
+      "title": "Image studio app and long-running threads",
+      "summary": "He shows an image generation prototyping app for T3 Chat built entirely with Claude Code and asks it to fix a sidebar scroll bug. He now keeps long-running threads instead of clearing context for each task.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 276,
+          "text": "Staying in one long thread works better than starting fresh because the agent already knows the codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 344,
+      "end": 460,
+      "title": "Tools work better if you already code",
+      "summary": "The first fix failed and needed a more specific prompt, which he says shows these tools are much stronger for people who already know how to code. The app uses Convex, Vite, Tailwind and shadcn, and he gets UI redesigns by having Claude build three versions on separate routes and merging the best ideas.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "engineering-careers"
+      ],
+      "things": [
+        "Convex",
+        "Tailwind",
+        "shadcn",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 344,
+          "text": "AI coding tools are significantly better if you already know how to code.",
+          "kind": "claim"
+        },
+        {
+          "t": 416,
+          "text": "Have the agent build the same feature on three routes, then compare and merge the best parts.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 460,
+      "end": 550,
+      "title": "Gallery and chat follow-up image editing",
+      "summary": "He generates with Seedream and Nano Banana Pro, notes Seedream ignored the aspect ratio, and uses the chat view to swap a sea lion for a corgi. The app alternates between a gallery view and a chat view.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Nano Banana Pro",
+        "Seedream"
+      ],
+      "claims": []
+    },
+    {
+      "start": 550,
+      "end": 753,
+      "title": "One prompt turned app into Expo monorepo",
+      "summary": "He shows the prompt asking Claude to convert the project into a Turborepo monorepo with an Expo React Native iOS app sharing Convex. He expected it to fail, but the plan took about 20 minutes and the run over an hour while it fixed install errors and switched from Uniwind to NativeWind.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "long-running-agents",
+        "agent-skills"
+      ],
+      "things": [
+        "Expo",
+        "React Native",
+        "Turborepo",
+        "Convex",
+        "Uniwind",
+        "NativeWind",
+        "Bun",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 595,
+          "text": "Very few tasks exist that Opus in the right harness cannot complete.",
+          "kind": "claim"
+        },
+        {
+          "t": 707,
+          "text": "The frontend design skill is just a markdown file telling it not to look like AI slop.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 753,
+      "end": 913,
+      "title": "Monorepo PR got 5/5 from Greptile",
+      "summary": "The mobile app had env variable and Convex URL issues, and Expo's git init caused JJ to drop the mobile app from the merge. Greptile scored the 2,300-line PR 5/5 on first try, while his own 200-line hand changes usually get 3/5.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "react-native"
+      ],
+      "things": [
+        "Greptile",
+        "JJ",
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 864,
+          "text": "Opus changes consistently got 5/5 Greptile confidence while his handwritten ones usually got 3/5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 913,
+      "end": 1095,
+      "title": "Mobile app sync and auth across packages",
+      "summary": "The iOS app syncs live with the web app through Convex, which he credits to Convex being a folder the model can edit. The hardest parts were GCP, Clerk and Vercel dashboards; Claude added auth across three packages in 1,800 lines, and the codebase totals 11,900 lines built on the $200 plan.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Convex",
+        "Clerk",
+        "WorkOS",
+        "Vercel",
+        "Google Cloud",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 958,
+          "text": "Convex suits agents because config lives in the codebase instead of a dashboard needing MCP.",
+          "kind": "claim"
+        },
+        {
+          "t": 1048,
+          "text": "He would not ship this code to T3 Chat users without a more thorough audit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1095,
+      "end": 1320,
+      "title": "Claude Blocker locks Twitter while agents idle",
+      "summary": "He built a Chrome extension in about 30 minutes that blocks Twitter unless a Claude Code job is running, open sourced as Claude Blocker. AI changes which side projects he bothers to build, such as merging monthly Notion logs into one file.",
+      "kind": "demo",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Blocker",
+        "Claude Code",
+        "Notion",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 1164,
+          "text": "AI changes whether he is willing to make a project, not whether he is capable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1320,
+      "end": 1408,
+      "title": "Using Claude Code to configure his computer",
+      "summary": "He had Claude Code set up JJ commit signing to match his Git config and write a zsh script that creates a worktree and copies env files. He now uses it for system changes he would otherwise do through tabs of searching.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "JJ"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1408,
+      "end": 1544,
+      "title": "Permission modes and Claude Code safety net",
+      "summary": "He recommends progressing from prompt-for-edits to auto-accept to dangerously skip permissions. He uses the Claude Code safety net plugin to catch destructive git and rm commands, noting models will route around restrictions via bash or Perl.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Code safety net"
+      ],
+      "claims": [
+        {
+          "t": 1408,
+          "text": "New users should stay in prompt mode and only move to skip permissions after building confidence.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1500,
+          "text": "Models readily work around restrictions, so the safety net plugin will never be perfect.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1544,
+      "end": 1641,
+      "title": "Cursor investment and Open Code comparison",
+      "summary": "He still prefers Cursor for working in existing codebases and discloses he is an investor. Open Code is still the best option for almost every model and can use a Claude subscription in a hacky way.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Open Code",
+        "Claude Code",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1609,
+          "text": "Open Code is the best harness for almost every model and nearly as good with Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1641,
+      "end": 1758,
+      "title": "Ralph Wiggum loop",
+      "summary": "The Ralph loop is a bash loop that keeps telling Claude Code to continue until done. He has seen Claude stop early only once, in a 5-10 minute run, while other runs went an hour unprompted, so he is unsure it is needed.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Ralph loop",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1700,
+          "text": "Claude Code usually runs an hour or two without needing to be told to continue.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1758,
+      "end": 1813,
+      "title": "Complaints about Claude Code",
+      "summary": "Hooks feel half finished, plugins lack functionality, skills are just markdown files, and stashing, context compaction, history and image uploads are janky.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1813,
+      "end": 1904,
+      "title": "Usage peaked at 7% of weekly limit",
+      "summary": "Running two or three instances most waking hours, he peaked at 7% of the weekly limit on the $200 plan with 2x, about 14% without it, and estimates $1,500 of inference for $200. He says API customers like T3 Chat subsidize subscriptions.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1858,
+          "text": "He used about $1,500 of inference on a $200 subscription.",
+          "kind": "claim"
+        },
+        {
+          "t": 1880,
+          "text": "Subscriptions are subsidized by companies paying full API pricing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1904,
+      "end": 1940,
+      "title": "Outro",
+      "summary": "He says the past weeks changed his view on how code works and asks viewers for their experiences.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hiring partner that places engineers of all levels at companies including Meta, aiming for a first PR within 7 days."
+    },
+    {
+      "t": 1544,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He still uses Cursor for working in existing codebases and discloses he holds investments in it."
+    }
+  ]
+}

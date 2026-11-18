@@ -1,0 +1,83 @@
+{
+  "id": "-5LfRL82Jck",
+  "tldr": "Two weeks of doubled holiday limits made Theo a Claude Code convert running several agents at once.",
+  "watch": "<b>Skim 9:10–22:00</b> for the monorepo prompt and Claude Blocker",
+  "summary": "Anthropic doubled Claude Code limits over the holidays, and Theo ran up to six instances in parallel on the $200 plan without opening an IDE. He built an image studio app for T3 Chat prototyping, then had Opus 4.5 turn it into a Turborepo monorepo with an Expo iOS app from one prompt that ran over an hour. Greptile scored the 2,300-line PR 5/5, and the whole codebase reached 11,900 lines. He also built Claude Blocker, a Chrome extension that locks Twitter unless an agent is working, and used Claude Code to configure his own machine. His peak usage was 7% of the weekly limit, about $1,500 of inference for $200. He still prefers Cursor for existing codebases and says Claude Code has changed how he thinks code gets written.",
+  "points": [
+    {
+      "t": 254,
+      "lead": "Keep long-running threads.",
+      "text": "He no longer clears context per task, since the thread already knows the codebase",
+      "detail": ""
+    },
+    {
+      "t": 344,
+      "lead": "These tools favor people who code.",
+      "text": "The sidebar fix failed until he gave a more specific prompt",
+      "detail": "For UI redesigns he has Claude build the same feature on /1, /2 and /3 routes, then asks it to merge the best ideas from each."
+    },
+    {
+      "t": 550,
+      "lead": "One prompt built a mobile app.",
+      "text": "Web app became a Turborepo monorepo with an Expo iOS app sharing Convex",
+      "detail": "He wrote the prompt as a joke expecting failure. The plan took about 20 minutes and the run over an hour, fixing install errors and switching from Uniwind to NativeWind."
+    },
+    {
+      "t": 775,
+      "lead": "Greptile gave it 5/5.",
+      "text": "2,300 lines added, while his own 200-line changes usually get 3/5",
+      "detail": "Expo's init created a nested Git repo, so JJ ignored the mobile app and he merged without it, which he says shows how little he reviewed. A later 1,800-line auth change across three packages also got 5/5 ([17:04](https://youtu.be/-5LfRL82Jck?t=1024))."
+    },
+    {
+      "t": 936,
+      "lead": "Convex made sync free.",
+      "text": "Mobile and web stay in sync, and the model just edits the Convex folder",
+      "detail": "The hardest parts were the GCP, Clerk and Vercel dashboards. The codebase totals 11,900 lines, all built on the $200 plan."
+    },
+    {
+      "t": 1095,
+      "lead": "Claude Blocker locks Twitter.",
+      "text": "A Chrome extension built in 30 minutes, unlocked only while a Claude Code job runs",
+      "detail": "Open source on GitHub. He says AI changes which side projects he bothers to build, such as merging monthly Notion logs into one file."
+    },
+    {
+      "t": 1320,
+      "lead": "Claude Code configures his computer.",
+      "text": "Set up JJ commit signing and a zsh worktree script that copies env files",
+      "detail": ""
+    },
+    {
+      "t": 1408,
+      "lead": "Work up to skipping permissions.",
+      "text": "Prompt-for-edits, then auto-accept, then dangerously skip permissions with the safety net plugin",
+      "detail": "The Claude Code safety net plugin catches destructive git and rm commands, though models will route around limits with bash or Perl scripts."
+    },
+    {
+      "t": 1544,
+      "lead": "Cursor still wins for real work.",
+      "text": "He uses it in existing codebases and discloses he's an investor",
+      "detail": "Open Code is still the best option for almost every model and can use a Claude subscription in a hacky way."
+    },
+    {
+      "t": 1654,
+      "lead": "Unsure the Ralph loop is needed.",
+      "text": "Claude stopped early only once, in a 5-10 minute run, while others ran an hour",
+      "detail": ""
+    },
+    {
+      "t": 1758,
+      "lead": "The harness still has rough edges.",
+      "text": "Half-finished hooks, limited plugins, and janky stashing, compaction, history and image uploads",
+      "detail": ""
+    },
+    {
+      "t": 1813,
+      "lead": "Peaked at 7% of weekly limit.",
+      "text": "About 14% without 2x, roughly $1,500 of inference for $200",
+      "detail": "He says API customers like T3 Chat subsidize subscriptions. \"On the other, you're welcome, you ungrateful bastards.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
