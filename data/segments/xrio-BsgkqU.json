@@ -1,0 +1,408 @@
+{
+  "video": {
+    "id": "xrio-BsgkqU",
+    "title": "Claude Code has a big problem",
+    "url": "https://youtu.be/xrio-BsgkqU",
+    "date": "2026-01-30",
+    "duration": 2433,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The React TUI controversy"
+      },
+      {
+        "start": 145,
+        "title": "Sponsor: Trigger.dev"
+      },
+      {
+        "start": 304,
+        "title": "Technical details of rendering"
+      },
+      {
+        "start": 384,
+        "title": "React's rendering philosophy"
+      },
+      {
+        "start": 575,
+        "title": "Terminal rendering limitations"
+      },
+      {
+        "start": 780,
+        "title": "Standard vs alternative buffers"
+      },
+      {
+        "start": 969,
+        "title": "The problem with Claude Code"
+      },
+      {
+        "start": 1104,
+        "title": "React for CLI limitations"
+      },
+      {
+        "start": 1224,
+        "title": "Handling resizing and events"
+      },
+      {
+        "start": 1298,
+        "title": "Why choose React for terminals"
+      },
+      {
+        "start": 1483,
+        "title": "Flexbox and yoga in CLI"
+      },
+      {
+        "start": 1610,
+        "title": "Meta's approach to performance"
+      },
+      {
+        "start": 1833,
+        "title": "Claude's engineering philosophy"
+      },
+      {
+        "start": 1965,
+        "title": "Handling terminal updates"
+      },
+      {
+        "start": 2063,
+        "title": "Claude chill and proxying"
+      },
+      {
+        "start": 2158,
+        "title": "Final thoughts on TUI vs UI"
+      },
+      {
+        "start": 2219,
+        "title": "Moving to GUI alternatives"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 134,
+      "title": "Claude Code rendering drama intro",
+      "summary": "An Anthropic engineer's thread on fixing Claude Code flicker said React takes about 11 of a 16 ms frame budget, leaving 5 ms to write ANSI output, and people mocked it. Theo calls Claude Code's performance unacceptable but says terminal rendering has nuance, and discloses he invested in Bun, a key dependency of Claude Code.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "ThePrimeagen",
+        "Bun",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Claude Code's performance characteristics are unacceptable in many cases.",
+          "kind": "claim"
+        },
+        {
+          "t": 113,
+          "text": "Anthropic should open source Claude Code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 134,
+      "end": 300,
+      "title": "Trigger.dev sponsor read",
+      "summary": "Theo built a thumbnail-generation app with Trigger.dev tasks defined in TypeScript, with automatic retries within 10 seconds, batch triggering and a live dashboard of runs, logs and traces. It is Apache 2 open source and self-hostable on Docker or Kubernetes.",
+      "kind": "sponsor",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Trigger.dev",
+        "Playwright"
+      ],
+      "claims": []
+    },
+    {
+      "start": 300,
+      "end": 377,
+      "title": "The Claude Code thread on frame budgets",
+      "summary": "The thread describes Claude Code as closer to a small game engine: React builds a scene graph, then layout, rasterize, diff and generate ANSI within a 16 ms budget. Some terminal setups triggered garbage collection too often, and the fix required porting the whole rendering engine.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 377,
+      "end": 582,
+      "title": "How React and the virtual DOM work",
+      "summary": "Theo contrasts old imperative DOM updates via getElementById and onclick with React's state-first model, where everything recomputes on change and a virtual DOM diff decides what to commit to the browser.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 560,
+          "text": "The browser DOM is not super slow, just too slow to update aggressively without diffing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 582,
+      "end": 785,
+      "title": "Terminals are slower than the DOM",
+      "summary": "Boris said terminals are far less efficient than the DOM. In the standard scrollback buffer, editing earlier output requires ANSI escape sequences, so terminals are throttled by bytes sent and long histories bloat output and memory.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Boris",
+        "Ghostty"
+      ],
+      "claims": [
+        {
+          "t": 717,
+          "text": "Browsers are throttled by update count while terminals are throttled by bytes pushed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 785,
+      "end": 1010,
+      "title": "Standard buffer versus alt mode",
+      "summary": "Open Code uses alt mode, takes over the screen and reimplements selection and copy itself, while Claude Code uses the standard scrollback and must rewrite history with extra text, sometimes clearing it. Paste behaves differently per terminal, so Claude Code once patched terminals like Ghostty for keybinds.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "Claude Code",
+        "Ghostty"
+      ],
+      "claims": [
+        {
+          "t": 893,
+          "text": "Open Code feels better largely because it runs in alt mode.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1010,
+      "end": 1103,
+      "title": "ncurses history and Codex in Rust",
+      "summary": "ncurses dates to 1993, descending from a 1980s Berkeley curses library made for a text adventure game. Codex was rewritten from TypeScript to Rust using Ratatui, still on the standard buffer, which you can detect by selecting text.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "ncurses",
+        "Codex",
+        "Ratatui",
+        "Ink"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1103,
+      "end": 1308,
+      "title": "Ink and why React suits terminals poorly",
+      "summary": "Ink is React for CLIs, but in an append-only terminal React's willingness to rerender produces large text payloads. Resizing breaks Codex's history while Claude Code rerenders correctly, since terminals have no resize event like window.onresize.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Ink",
+        "React",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1263,
+          "text": "Claude Code handles window resizing better than almost any other CLI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1308,
+      "end": 1581,
+      "title": "Resize handling, responsiveness and Yoga",
+      "summary": "Chatter Bitplane theorizes Claude Code intercepts SIGWINCH, queries the pseudo terminal size, and rerenders. Codex won't rewrap old text on resize. Ink uses Yoga for flexbox layout in the CLI, and Twitch chat color contrast code is C++ shared across platforms.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "react-native"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Yoga",
+        "Ink",
+        "T3 Chat",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1581,
+      "end": 1849,
+      "title": "Boris and Meta's rebuild-underneath philosophy",
+      "summary": "Boris helped move Facebook to React, which isolates component damage for large teams. Meta solves problems by rebuilding underneath them: Hack and HHVM for PHP, React Compiler, Hermes and Static Hermes, Sapling instead of git, and a failed Skiplang attempt.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris",
+        "Meta",
+        "React",
+        "Hack",
+        "HHVM",
+        "React Compiler",
+        "Hermes",
+        "Sapling",
+        "Skiplang"
+      ],
+      "claims": [
+        {
+          "t": 1762,
+          "text": "Meta calculated rewriting PHP was cheaper than rewriting Facebook, and was right.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1849,
+      "end": 2050,
+      "title": "Why Claude Code chose React and bought Bun",
+      "summary": "Theo believes Boris picked React and Ink so people and agents could contribute without breaking each other, planning to rewrite slow parts later; they now use a forked Ink with native parts. Buying Bun is the same Meta playbook. The thread's framing reads like internal guidance for a team with strong engineers.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Boris",
+        "Claude Code",
+        "Ink",
+        "Bun",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1891,
+          "text": "Large text buffers trigger frequent garbage collection, causing missed frames.",
+          "kind": "claim"
+        },
+        {
+          "t": 2050,
+          "text": "React's model is why a team of about 50 can work on Claude Code without breaking each other's work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2050,
+      "end": 2212,
+      "title": "Claude Chill demo",
+      "summary": "David's Claude Chill proxies Claude Code to avoid sync blocks of thousands of lines when only about 20 are visible, rendering only the last rows. In Theo's demo scrolling needs a lookback mode and resizing gets laggier with flicker.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Chill",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2189,
+          "text": "Fast terminal rendering demos fall apart on resize, selection and copy-paste.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2212,
+      "end": 2327,
+      "title": "Moving from terminal to GUI agents",
+      "summary": "Theo now vibe codes in Conductor, a GUI for Claude Code and Cursor with thread hotkeys and multiple projects. He loves tmux and screen for git and dev commands but expects people to move agent tools out of the terminal.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Conductor",
+        "Cursor",
+        "Open Code",
+        "Claude Code",
+        "Codex",
+        "tmux",
+        "Textual"
+      ],
+      "claims": [
+        {
+          "t": 2234,
+          "text": "More people will move from CLI agents to GUI apps.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2257,
+          "text": "The industry will keep overinvesting in terminal UIs past where it makes sense.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2327,
+      "end": 2460,
+      "title": "Verdict defending the Claude Code team",
+      "summary": "The team optimizes for ease of change and not breaking users while targeting 60 fps. Theo notices occasional lag but finds Claude Code fine daily and still ahead of every other AI coding CLI he has used.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 2395,
+          "text": "Claude Code is still far ahead of every other AI coding CLI Theo has used.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 134,
+      "name": "Trigger.dev",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built a video thumbnail generator on it; automatic retries within 10 seconds sharply cut error rates for flaky browser and image jobs."
+    },
+    {
+      "t": 90,
+      "name": "Bun",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He was an investor in Bun, a key dependency of Claude Code that Anthropic later bought."
+    }
+  ]
+}

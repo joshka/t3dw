@@ -1,0 +1,65 @@
+{
+  "id": "xrio-BsgkqU",
+  "tldr": "Theo defends Claude Code's React-based renderer, blaming the terminal for most of its slowness.",
+  "watch": "<b>Skim 9:42–35:00</b> for the terminal rendering explanation",
+  "summary": "An Anthropic engineer explained how they fixed Claude Code's flicker. React takes about 11 of a 16 ms frame budget, leaving 5 ms to write ANSI output, and people mocked it. Theo calls Claude Code's performance unacceptable at its worst but says terminals are the bigger problem. Updating earlier output in the standard scrollback means sending ever more escape-sequence text, so long sessions bloat output and memory and trigger garbage collection. He thinks Boris picked React and Ink so a team of 50 and their agents could change the code without breaking each other, planning to rewrite the slow parts later, which they are now doing with a forked Ink and the Bun purchase. He finds Claude Code fine day to day and still ahead of every other AI coding CLI, though he now prefers GUI tools like Conductor.",
+  "points": [
+    {
+      "t": 309,
+      "lead": "Claude Code renders like a game engine.",
+      "text": "React builds a scene graph, then layout, rasterize, diff and ANSI output within 16 ms",
+      "detail": "Some terminal setups triggered garbage collection too often, and the fix meant porting the whole rendering engine."
+    },
+    {
+      "t": 582,
+      "lead": "Terminals are slower than the DOM.",
+      "text": "Terminals are throttled by bytes sent, and editing old output needs ANSI escape sequences",
+      "detail": "Longer histories need more text per update, and holding that string buffer uses a lot of memory."
+    },
+    {
+      "t": 785,
+      "lead": "Open Code uses alt mode, Claude Code doesn't.",
+      "text": "Alt mode takes over the screen and reimplements selection and copy",
+      "detail": "Claude Code stays in the standard scrollback and has to rewrite history with extra text, sometimes clearing it entirely. Selecting text is the easiest way to tell which buffer an app uses ([18:00](https://youtu.be/xrio-BsgkqU?t=1080))."
+    },
+    {
+      "t": 1219,
+      "lead": "Claude Code handles resizing well.",
+      "text": "Codex's history breaks or won't rewrap on resize, Claude Code rerenders correctly",
+      "detail": "Terminals have no resize event like window.onresize. Chatter Bitplane thinks Claude Code intercepts SIGWINCH and queries the pseudo terminal size ([22:10](https://youtu.be/xrio-BsgkqU?t=1330))."
+    },
+    {
+      "t": 1581,
+      "lead": "Boris brought Meta's approach.",
+      "text": "React isolates component damage, and slow parts get rebuilt underneath later",
+      "detail": "Meta rewrote PHP as Hack and HHVM instead of rewriting Facebook, and built the React Compiler and Static Hermes. Theo sees buying Bun as the same playbook ([32:16](https://youtu.be/xrio-BsgkqU?t=1936))."
+    },
+    {
+      "t": 1870,
+      "lead": "They already forked Ink.",
+      "text": "The fork has native parts, but large buffers still cause GC and missed frames",
+      "detail": ""
+    },
+    {
+      "t": 2050,
+      "lead": "Claude Chill trades away other behavior.",
+      "text": "David's proxy renders only the last rows instead of 5,000-line sync blocks",
+      "detail": "In Theo's demo scrolling needed a lookback mode and resizing got laggier with flicker."
+    },
+    {
+      "t": 2212,
+      "lead": "Agents should leave the terminal.",
+      "text": "He now vibe codes in Conductor, a GUI for Claude Code and Cursor",
+      "detail": "He still uses tmux and screen for git and dev commands."
+    },
+    {
+      "t": 2327,
+      "lead": "Claude Code is fine to use.",
+      "text": "Occasional lag, but still ahead of every other AI coding CLI he has used",
+      "detail": "The team optimizes for ease of change and not breaking users while targeting 60 fps."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
