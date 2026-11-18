@@ -1,9 +1,9 @@
 {
   "slug": "long-running-agents",
-  "text": "On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra ran 40 sub-agents on the TS Rust port and took it from about 30% of TypeScript's tests to over 80% in three days before stalling at 82.6%. By [Sep 18](iBrAWpjXNxs@956) Theo judged models by how long they run without input and how likely the result works, with some of his runs lasting 2 days. On [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took the stuck port from 83.7% to 100% in under a day, and a GPT-6.1 Sol audit found 1.3 million of its 1.8 million lines were unused leftovers. He credited the environment over the prompts on [Oct 10](ND_kRgU_WlY@2500), and on [Oct 28](NBCM_ZoWZo8@246) his Skate 3 bench thread ran 4 days on over 12 billion tokens from 25 prompts while his Lust compiler cut a 17-minute Cargo build to 12 seconds, though he told people not to build this way today. On [Nov 10](yh5IAUow4Hc@2324) he said Fable gets unblocked and solves hard problems in long runs but does not make better human-judgment decisions. On [Nov 13](XtykeVoSmP8@886) he said Opus 5.5 ran the TS Rust rewrite as both commander and implementer without real problems, so Fable does not unlock sub-agent orchestration. He now uses Fable for the subtle catches, as at [27:47](XtykeVoSmP8@1667) when it spotted that unresolved to-do lists were pulling whole histories into slow multi-day T3 Code threads after Opus missed it, and the fix cut data sent by about 150x in some cases.",
+  "text": "On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra ran 40 sub-agents on the TS Rust port and took it from about 30% of TypeScript's tests to 82.6% before stalling. On [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took the stuck port from 83.7% to 100% in under a day, and a GPT-6.1 Sol audit found 1.3 million of its 1.8 million lines were unused leftovers. On [Oct 28](NBCM_ZoWZo8@246) his Skate 3 bench thread ran 4 days on over 12 billion tokens from 25 prompts while his Lust compiler cut a 17-minute Cargo build to 12 seconds, though he told people not to build this way today. On [Nov 13](XtykeVoSmP8@886) he said Opus 5.5 ran the TS Rust rewrite as both commander and implementer without real problems, and at [27:47](XtykeVoSmP8@1667) Fable caught that unresolved to-do lists were slowing multi-day T3 Code threads after Opus missed it. On [Nov 18](9KvI-zg4mfo@2382) he said OpenAI models failed TS Rust after over $300,000 in tokens while Opus finished it in under two weeks for around $20,000, and Astra later ran 7 days with no compiler improvements, made it 56% slower chasing size, and ran 4 more days with nothing before Opus made it 50% faster in two days. At [36:36](9KvI-zg4mfo@2196) he said Astra blocks long goals with questions about internal details, so he runs cron agents to check on it, and its explanations are unreadable. He now switches to Opus 5.5 at the end of Astra runs just to get a readable summary.",
   "through": {
-    "id": "XtykeVoSmP8",
-    "date": "2026-11-13"
+    "id": "9KvI-zg4mfo",
+    "date": "2026-11-18"
   },
   "videos": {
     "c7W8jpsjtCc": "79d11d174265",
@@ -39,8 +39,9 @@
     "TFCDWrEBaFM": "cce713a43696",
     "GtJKFhztgdM": "a7bc57688739",
     "yh5IAUow4Hc": "bb8fe1c2edaf",
-    "XtykeVoSmP8": "4d45eb915e9a"
+    "XtykeVoSmP8": "4d45eb915e9a",
+    "9KvI-zg4mfo": "983f353a80e9"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-13"
+  "generated": "2026-11-18"
 }
