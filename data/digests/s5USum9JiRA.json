@@ -1,0 +1,83 @@
+{
+  "id": "s5USum9JiRA",
+  "tldr": "Kimi K2.5 is the best open weight model by far, but it still trips where Opus and GPT-5.2 don't.",
+  "watch": "<b>Skim 11:32–23:39</b> for his hands-on tests",
+  "summary": "Moonshot released Kimi K2.5, an open weight 1 trillion parameter model that adds vision and agent swarms of up to 100 sub-agents. Its benchmarks come close to Opus 4.5 and GPT-5.2 on coding, and Artificial Analysis ranks it the top open weights model with the lowest hallucination score of any. In Theo's tests the Kimi CLI hung and ran tasks one at a time, and swarms only work on kimi.com. K2.5 built a working image generation studio in Open Code, but it needed screenshots and fixes the big lab models wouldn't. Theo calls it the best bang for your buck and only a few months behind the closed models, which still have a reliability edge.",
+  "points": [
+    {
+      "t": 178,
+      "lead": "Benchmarks near the frontier.",
+      "text": "Beats Gemini 3 Pro on HLE, wins OpenAI's BrowseComp, close to Opus 4.5 on code",
+      "detail": "On coding it's neck and neck with Opus 4.5 and GPT-5.2 extra high. It claims state of the art on a long video bench and rivals Gemini on image benchmarks."
+    },
+    {
+      "t": 312,
+      "lead": "Top open weights model on Artificial Analysis.",
+      "text": "Only OpenAI, Anthropic and Google models rank ahead of it",
+      "detail": "- 1 trillion parameter MoE, 32B active, 595 GB of weights\n- 82 million reasoning tokens on their index, now a hybrid reasoning model\n- -1 on the AA Omniscience hallucination index, the best for an open weight model"
+    },
+    {
+      "t": 604,
+      "lead": "Speed is average.",
+      "text": "31 TPS on Moonshot's API, 133 TPS on Fireworks at the same price without caching",
+      "detail": "For reference GPT-5.2 runs at about 47 TPS and Opus 4.5 at about 40."
+    },
+    {
+      "t": 692,
+      "lead": "Swarms only work on kimi.com.",
+      "text": "The Kimi CLI ran a lint task linearly, hung 3 hours, cut 645 errors to about 20",
+      "detail": "Swarms aren't available over the API or in the CLI."
+    },
+    {
+      "t": 822,
+      "lead": "Swarm research didn't fix his app.",
+      "text": "Kimi skipped the swarm 2 of 3 times, then spawned five specialist sub-agents",
+      "detail": "The sub-agents covered SwiftUI, UIKit, gestures, keyboard handling and ChatGPT's UX, and recommended a UIKit wrapper. Codex implemented it in his SwiftUI T3 Chat prototype and the scrolling was just as broken ([17:03](https://youtu.be/s5USum9JiRA?t=1023))."
+    },
+    {
+      "t": 1092,
+      "lead": "It built a working image studio.",
+      "text": "Under an hour with two follow-up prompts, thinking was off by default in Open Code",
+      "detail": "The rerun with thinking on came out broken until he sent screenshots and it downgraded Tailwind 4 to 3 ([36:08](https://youtu.be/s5USum9JiRA?t=2168)). He still prefers the Opus design."
+    },
+    {
+      "t": 1301,
+      "lead": "The $40 plan runs out fast.",
+      "text": "Nearly hit the 4-hour limit doing a fifth to an eighth of a normal Claude Code day",
+      "detail": "Caching may not work properly in Open Code, and some people report the UI letting them keep going past zero."
+    },
+    {
+      "t": 1419,
+      "lead": "Modified MIT license.",
+      "text": "Products over 100M MAU or $20M monthly revenue must display Kimi K2.5 prominently",
+      "detail": "It's meant to stop labs from rebranding derivatives. Theo prefers real open source but notes labs can't share licensed training data."
+    },
+    {
+      "t": 1639,
+      "lead": "Swarms trained with parallel agent RL.",
+      "text": "An orchestrator invents sub-agents, with rewards shifting from parallelism to correctness",
+      "detail": "Up to 100 sub-agents over 1,500 steps, with an 80% reduction in end-to-end runtime claimed. Theo reads it as rebuilding single-agent runs into synthetic parallel ones."
+    },
+    {
+      "t": 1934,
+      "lead": "Still the harshest writer.",
+      "text": "He feeds it his daily journal and it roasts him harder than any other model",
+      "detail": "\"You're not a chaotic genius. You're a genius who's chaotic.\""
+    },
+    {
+      "t": 2003,
+      "lead": "It doesn't unblock itself.",
+      "text": "Left type errors it never noticed, where the best closed models figure things out",
+      "detail": "He compares it to Peter Steinberger's Claudebot handling raw audio with ffmpeg and speech-to-text on its own."
+    },
+    {
+      "t": 2236,
+      "lead": "Reliability still favors OpenAI and Anthropic.",
+      "text": "Open models and Gemini trip on random things, K2.5 less than any open model so far",
+      "detail": "He worries swarms will make that worse, and expects an open model as good as Opus by end of year."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}

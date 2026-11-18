@@ -1,0 +1,576 @@
+{
+  "video": {
+    "id": "s5USum9JiRA",
+    "title": "Kimi K2.5 might be my new favorite model...",
+    "url": "https://youtu.be/s5USum9JiRA",
+    "date": "2026-01-29",
+    "duration": 2342,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Kimi K2.5"
+      },
+      {
+        "start": 82,
+        "title": "Sponsor: Kernel Browser AI"
+      },
+      {
+        "start": 177,
+        "title": "Benchmarks and Features"
+      },
+      {
+        "start": 313,
+        "title": "Analysis by Artificial Analysis"
+      },
+      {
+        "start": 477,
+        "title": "SkateBench and Spatial Reasoning"
+      },
+      {
+        "start": 609,
+        "title": "Agent Swarm and CLI Issues"
+      },
+      {
+        "start": 788,
+        "title": "Coding and Debugging with Agents"
+      },
+      {
+        "start": 1086,
+        "title": "Building an Image Studio App"
+      },
+      {
+        "start": 1314,
+        "title": "Usage Limits and Cost"
+      },
+      {
+        "start": 1417,
+        "title": "License and Model Training"
+      },
+      {
+        "start": 1555,
+        "title": "Visual Capabilities and Use Cases"
+      },
+      {
+        "start": 1951,
+        "title": "Performance Critique"
+      },
+      {
+        "start": 2163,
+        "title": "Final Thoughts on Future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 75,
+      "title": "Kimi K2.5 release and why K2 was his default",
+      "summary": "Kimi K2 has been Theo's default model in T3 Chat for writing, feedback and search tool calling, but it was weaker at code and had no vision. K2.5 adds vision, agent swarms of up to 100 sub-agents, stays open weight and cheap, and beats Opus 4.5 on some benchmarks.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Kimi K2",
+        "T3 Chat",
+        "Opus 4.5",
+        "MiniMax",
+        "GLM"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Kimi K2.5 fixes all of Theo's issues with K2, including the lack of vision.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 75,
+      "end": 178,
+      "title": "Sponsor read for Kernel browser",
+      "summary": "Kernel gives agents a hosted browser. Theo used it in his YouTube thumbnail generator to scrape his channel's recent videos after failing to get a YouTube API key, with Playwright connecting to a Kernel instance and actions invoked from a Convex backend.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Kernel",
+        "Playwright",
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 178,
+      "end": 312,
+      "title": "Moonshot's published benchmarks for K2.5",
+      "summary": "K2.5 claims state of the art on agentic benchmarks like HLE and BrowseComp, beating Gemini 3 Pro on Humanity's Last Exam and OpenAI's own BrowseComp. On coding it is close to Opus 4.5 and GPT-5.2 extra high, and on image and video benchmarks it rivals Gemini, with state of the art on a long video bench.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Gemini 3 Pro",
+        "Opus 4.5",
+        "GPT-5.2",
+        "Humanity's Last Exam",
+        "BrowseComp"
+      ],
+      "claims": [
+        {
+          "t": 200,
+          "text": "K2.5 is the best open weight model by far and the best value available.",
+          "kind": "claim"
+        },
+        {
+          "t": 290,
+          "text": "This is the first time an open weight model has closed the gap with closed models on visual tasks at a fundamental level.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 312,
+      "end": 487,
+      "title": "Artificial Analysis results for K2.5",
+      "summary": "Artificial Analysis ranks K2.5 as the leading open weights model, behind only OpenAI, Anthropic and Google. It used 82 million reasoning tokens on their index, is a 1 trillion parameter MoE with 32B active and 595 GB of weights, is now a hybrid reasoning model, and scored -1 on the AA Omniscience hallucination index, the best for an open weight model.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Kimi K2.5",
+        "DeepSeek 3.2",
+        "GPT-OSS 120B",
+        "GLM 4.7",
+        "Moonshot AI"
+      ],
+      "claims": [
+        {
+          "t": 334,
+          "text": "K2.5 is about five times more expensive to run than DeepSeek 3.2 or GPT-OSS 120B.",
+          "kind": "claim"
+        },
+        {
+          "t": 421,
+          "text": "Chinese open weight models are far ahead of US ones, with no major US open model since GPT-OSS 120B.",
+          "kind": "claim"
+        },
+        {
+          "t": 465,
+          "text": "K2.5 is willing to say when it doesn't know, which keeps its hallucination score low.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 487,
+      "end": 604,
+      "title": "Skatebench results and spatial reasoning",
+      "summary": "On Theo's Skatebench K2 scored 79%, and K2.5 is a big leap for open weight models there at low cost, though o3 and GPT-5 High still offer better cost value. Gemini 3 Flash beat Gemini 3 Pro, and a voxel spatial reasoning bench Maria shared had Gemini 3 Flash at 11 of 22 while all others scored zero.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Skatebench",
+        "Kimi K2.5",
+        "o3",
+        "o3 Pro",
+        "GPT-5",
+        "Gemini 3 Flash",
+        "Gemini 3 Pro",
+        "Claude Code",
+        "Maria"
+      ],
+      "claims": [
+        {
+          "t": 509,
+          "text": "Skatebench caught spatial reasoning regressions in GPT-5.2.",
+          "kind": "claim"
+        },
+        {
+          "t": 602,
+          "text": "Gemini 3 Flash is unusually good at spatial reasoning compared to other models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 604,
+      "end": 692,
+      "title": "K2.5 inference speed across hosts",
+      "summary": "Moonshot's official API runs K2.5 at 31 TPS while Fireworks reaches 133 TPS at the same price but without caching. Typical 30 to 60 TPS is similar to GPT-5.2 at about 47 and Opus 4.5 at about 40.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Moonshot AI",
+        "Fireworks",
+        "Cerebras",
+        "Groq",
+        "GPT-5.2",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 625,
+          "text": "Hosts like Cerebras and Groq will likely make K2.5 faster once they work out hosting quirks.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 692,
+      "end": 801,
+      "title": "Kimi CLI fails at parallel lint fixing",
+      "summary": "Swarms only exist in the kimi.com web UI, not the API or CLI. Asking the official Kimi CLI to fix lint errors with a swarm ran linearly, hung for 3 hours on a stuck subtask, and cut 645 errors to about 20.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Kimi CLI",
+        "Kimi K2.5",
+        "Prettier"
+      ],
+      "claims": []
+    },
+    {
+      "start": 801,
+      "end": 912,
+      "title": "Agent swarm on kimi.com skipped for SwiftUI task",
+      "summary": "Theo plugs T3 Chat at $8 a month with code cheap-bastard for a $1 first month. On kimi.com he asked for help with keyboard scrolling in his SwiftUI T3 Chat prototype using a Codex-written summary, and in two of three tries Kimi skipped the swarm and refunded the credits.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "t3-code"
+      ],
+      "things": [
+        "kimi.com",
+        "T3 Chat",
+        "SwiftUI",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 912,
+      "end": 1003,
+      "title": "Swarm spawns specialist sub-agents for scroll research",
+      "summary": "Asking it to research deeply and explore paths made it spawn SwiftUI, UIKit, gesture, keyboard, and ChatGPT UX analyst sub-agents with personas. It concluded with a 200-line SwiftUI option and a recommended UIKit table view wrapper.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "react-native"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "SwiftUI",
+        "UIKit",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 1003,
+          "text": "The research found top chat apps still use UIKit for message lists because keyboard animation stays synchronized.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1003,
+      "end": 1092,
+      "title": "Codex implements UIKit plan, app still broken",
+      "summary": "Theo gave the research to Codex, which he finds better than Claude Code at iOS, and it replaced the scroll stack with a UIKit collection view. The result was just as broken and also got stuck loading; he didn't trust Kimi with the iOS change.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "react-native"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.2",
+        "Claude Code",
+        "Opus 4.5",
+        "UIKit"
+      ],
+      "claims": [
+        {
+          "t": 1026,
+          "text": "Codex understands Apple platforms better than Claude Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1092,
+      "end": 1301,
+      "title": "K2.5 builds an image generation studio",
+      "summary": "K2.5 built a working image studio in under an hour with two follow-up prompts, though GPT Image 1.5 broke because it chose webhooks. Open Code failed with payload too large errors from an image, and thinking was off by default, so he reran it with thinking and front-end design and Convex skills.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "design-and-ui",
+        "agent-skills",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Open Code",
+        "GPT Image 1.5",
+        "Opus 4.5",
+        "T3 Canvas",
+        "Convex",
+        "Dax"
+      ],
+      "claims": [
+        {
+          "t": 1185,
+          "text": "Six months ago models could only mock this UI; now open weight models implement the whole app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1301,
+      "end": 1419,
+      "title": "Kimi subscription limits run out fast",
+      "summary": "On the $40 a month middle tier he nearly hit the 4-hour limit and ate much of the weekly balance after doing about a fifth to an eighth of a normal Claude Code or Codex day. Caching may not work in Open Code, and others report usage continuing past zero.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Kimi",
+        "Open Code",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1372,
+          "text": "Don't assume the $20 or $40 Kimi plan gives huge usage.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1349,
+          "text": "The amount of usage per limit will likely go up.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1419,
+      "end": 1548,
+      "title": "Modified MIT license and open weights",
+      "summary": "K2.5's license requires products with over 100 million MAU or $20 million monthly revenue to display Kimi K2.5 prominently, aimed at stopping labs from rebranding derivatives. Theo prefers true open source but notes open weights can't share licensed training data.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Simon Willison",
+        "Kimi K2.5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1527,
+          "text": "These license carveouts will likely be tested in court within about a year.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1548,
+      "end": 1639,
+      "title": "Front-end designs and the maze example",
+      "summary": "Moonshot shows websites built entirely with K2.5 and credits vision-text joint pre-training. In one example it solved a huge maze PNG by locating dots with Python, converting to a binary maze, and running BFS.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Moonshot AI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1639,
+      "end": 1869,
+      "title": "How agent swarms were trained with PARL",
+      "summary": "Swarm runs up to 100 sub-agents over 1,500 steps with no predefined roles, trained via parallel agent RL with an orchestrator and staged reward shaping against serial collapse. Theo reads it as rebuilding single-agent traces into synthetic parallel runs, and claims an 80% runtime reduction.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Moonshot AI",
+        "GLM 4.5",
+        "MiniMax",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 1708,
+          "text": "Chat histories from coding tools are now more valuable training data than web data, and synthetic ideal histories will increasingly be used.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1846,
+          "text": "Every lab except Google will ship something like agent swarms within 3 to 6 months.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1869,
+      "end": 1934,
+      "title": "Swarm demos and the shift to work tasks",
+      "summary": "Moonshot's demo had 100 sub-agents find top 3 YouTubers across 100 niches, which Theo notes just ranks by sub count. The launch focuses on spreadsheets, docs and PDFs, like Claude Cowork.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Claude Cowork",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 1869,
+          "text": "Tools like Open Code need to be rebuilt somewhat to support swarm workflows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1934,
+      "end": 2003,
+      "title": "Kimi's harsh writing and journal roasts",
+      "summary": "Writing quality is what he loves most, yet the launch page barely mentions it. He feeds a daily journal to models for feedback, and K2 and K2.5 are far harsher than others.",
+      "kind": "tangent",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Kimi K2",
+        "Kimi K2.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2003,
+      "end": 2122,
+      "title": "Best models unblock themselves, Kimi doesn't",
+      "summary": "The thinking run produced type errors it never noticed. Theo contrasts it with Peter Steinberger's Claudebot, which handled raw voice data with ffmpeg and speech-to-text, and says no open model unblocks itself like that yet; the iOS scroll fix also failed.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local",
+        "react-native"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Peter Steinberger",
+        "Claudebot",
+        "ffmpeg",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2051,
+          "text": "None of the open source models can unblock themselves the way the best closed models do.",
+          "kind": "claim"
+        },
+        {
+          "t": 2100,
+          "text": "Claude Code is terrible at iOS and Codex is okay.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2122,
+      "end": 2236,
+      "title": "Fixing the broken image studio run",
+      "summary": "The rerun had broken CSS, flickering text, and missing queries, which GPT-5.2 Codex or Opus 4.5 would get right first try. After screenshots it downgraded Tailwind 4 to 3 and the app worked with Convex sync, though he prefers the Opus design.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "GPT-5.2 Codex",
+        "Opus 4.5",
+        "Sonnet 4.5",
+        "Tailwind",
+        "Convex",
+        "Nano Banana Pro"
+      ],
+      "claims": [
+        {
+          "t": 2146,
+          "text": "Open source models will be as good as Opus by end of year.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2236,
+      "end": 2345,
+      "title": "Reliability gap and closing thoughts",
+      "summary": "Only OpenAI and Anthropic deliver consistent reliability; open models and Gemini still trip on random things, and swarms may worsen that. K2.5 shows it less than any open model, and an open model in an open harness can now build real apps.",
+      "kind": "outro",
+      "topics": [
+        "open-weights-and-local",
+        "other-models"
+      ],
+      "things": [
+        "Kimi K2.5",
+        "Gemini",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2281,
+          "text": "An open weight model that feels as good as Opus, Sonnet or GPT-5.2 is coming very soon.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 75,
+      "name": "Kernel",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He uses it to scrape his YouTube channel for a thumbnail generator after failing to get an API key; his agent built it first try with Playwright."
+    }
+  ]
+}
