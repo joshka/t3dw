@@ -1,0 +1,71 @@
+{
+  "id": "El6ot9rE5BU",
+  "tldr": "Theo fears models will freeze today's frameworks; Sam Altman expects models to learn new tools within years.",
+  "watch": "<b>Skim 16:31–28:36</b> for the Vercel eval and drop-in tools",
+  "summary": "At an OpenAI livestream Theo asked Sam Altman whether AI tools will lock in today's frameworks, since models struggle even with two-year-old updates. Altman said models are general reasoning engines and expects them to reliably use something new after one explanation within the next couple of years. Theo compares trained models to compiled code, steerable only by spending context, which overrides some of their built-in intelligence. He points to a Vercel eval where docs in AGENTS.md beat skills, and to drop-in tools like TypeScript Go, uv and Bun that need no new APIs and so spread easily. Tools that change how code is written, like Tailwind v4 and Effect, still trip models up. He says he is still not confident React isn't the last framework.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Altman expects fast learning soon.",
+      "text": "Models should reliably use new tools after one explanation within a couple of years",
+      "detail": "Theo had compared the risk to the US power grid being stuck in its design. Altman's milestone is a model presented with \"something totally new\" that can explore it once and then get it right."
+    },
+    {
+      "t": 362,
+      "lead": "Models are compilers, not runtimes.",
+      "text": "Capabilities are fixed at training, anything new must come through context",
+      "detail": ""
+    },
+    {
+      "t": 432,
+      "lead": "React suits LLMs.",
+      "text": "Encapsulated components, JS/HTML-like syntax and huge code volume",
+      "detail": "In a tokenizer demo, GPT-5 keeps the start of an element as one token and the close bracket separate, while GPT-3 splits it apart. A made-up framework with colon syntax tokenizes differently and runs against RL tuned to today's correct code ([11:05](https://youtu.be/El6ot9rE5BU?t=665))."
+    },
+    {
+      "t": 896,
+      "lead": "Steering with context costs intelligence.",
+      "text": "The more you steer, the less of the model you see, and every token costs more",
+      "detail": "He estimates chats used to be about 50-50 user and model tokens. With CLI agents the model now builds most of its own context."
+    },
+    {
+      "t": 991,
+      "lead": "AGENTS.md beat skills in Vercel's eval.",
+      "text": "Docs in AGENTS.md hit 100%, skills maxed at 79% even when explicitly invoked",
+      "detail": "Without instructions the skills didn't help at all. Kimi K2.5 got so confused by Tailwind v4 that it downgraded the project to Tailwind 3."
+    },
+    {
+      "t": 1244,
+      "lead": "Agent-written AGENTS.md notes half worked.",
+      "text": "Asking the agent to record non-obvious learnings showed what confused it",
+      "detail": "Half or more of its edits were bad and he removed it, but plans to try steering it more. He also mentions Beads, a git-backed issue tracker that gives agents memory."
+    },
+    {
+      "t": 1380,
+      "lead": "More context can make models dumber.",
+      "text": "Giving a model 15 MCPs and unlimited context made it worse",
+      "detail": ""
+    },
+    {
+      "t": 1446,
+      "lead": "Drop-in replacements are winning.",
+      "text": "React Compiler, TypeScript Go, uv, Oxlint, Oxfmt, Rolldown and Bun need no new APIs",
+      "detail": "He thinks these are the most likely tools to be adopted because nobody has to learn anything."
+    },
+    {
+      "t": 1561,
+      "lead": "Paradigm-changing tools still struggle.",
+      "text": "Convex, tRPC, Tailwind v4 and Effect need model workarounds",
+      "detail": "Most models revert to Tailwind v3. Ben Davis built BTCA, which clones a repo in a Daytona sandbox and runs Open Code to research Svelte and Effect for the main agent."
+    },
+    {
+      "t": 1716,
+      "lead": "Code may stay shaped like cars to roads.",
+      "text": "He's still not confident React isn't the last framework",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}

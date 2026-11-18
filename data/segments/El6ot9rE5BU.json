@@ -1,0 +1,351 @@
+{
+  "video": {
+    "id": "El6ot9rE5BU",
+    "title": "I asked Sam Altman about the future of code",
+    "url": "https://youtu.be/El6ot9rE5BU",
+    "date": "2026-02-04",
+    "duration": 1842,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "AI tool concerns"
+      },
+      {
+        "start": 101,
+        "title": "G2I hiring solutions"
+      },
+      {
+        "start": 176,
+        "title": "Model learning limitations"
+      },
+      {
+        "start": 355,
+        "title": "React and LLMs"
+      },
+      {
+        "start": 646,
+        "title": "Tokenization challenges"
+      },
+      {
+        "start": 747,
+        "title": "Context management"
+      },
+      {
+        "start": 972,
+        "title": "Agent evolution"
+      },
+      {
+        "start": 1116,
+        "title": "Context trade-offs"
+      },
+      {
+        "start": 1205,
+        "title": "Agent memory techniques"
+      },
+      {
+        "start": 1415,
+        "title": "Drop-in replacements"
+      },
+      {
+        "start": 1551,
+        "title": "Tooling and frameworks"
+      },
+      {
+        "start": 1691,
+        "title": "Future concerns"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Fear AI freezes today's dev tools",
+      "summary": "Theo worries AI tools will stop frameworks and languages from improving because models only know them as they work today. He asked Sam Altman about it at an OpenAI livestream, and Altman expects models to learn new things faster than humans within a couple of years.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Sam Altman",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 69,
+      "end": 204,
+      "title": "G2I hiring sponsor read",
+      "summary": "G2I hand-picks engineering candidates through a shared Slack channel, collects video answers to your questions, and offers a 7-day trial. Theo says the companies he invests in all hire through it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 317,
+      "title": "Full question and Sam Altman's answer",
+      "summary": "Theo asks whether today's technologies will become foundations that are hard to swap, since models struggle with even 2-year-old updates. Altman says models are general reasoning engines and expects them to reliably use new tools after one explanation within a couple of years.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sam Altman",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "Sam Altman expects models to learn new skills faster than humans within the next couple of years.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 317,
+      "end": 432,
+      "title": "Models are compilers, not runtimes",
+      "summary": "Theo finds Altman transparent and agrees models fail at things missing from training data. He compares trained models to compiled code whose capabilities are fixed, steerable only through context.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 362,
+          "text": "Once a model is trained it can no longer learn and only operates on frozen knowledge.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 432,
+      "end": 665,
+      "title": "Why React suits LLMs and tokenization",
+      "summary": "React's encapsulated components, JS/HTML-like syntax and huge code volume make it easy for models. Using a tokenizer, he shows newer GPT tokenizers keep element openings and close brackets as single tokens while GPT-3 splits them badly.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React",
+        "GPT-5",
+        "GPT-3",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 642,
+          "text": "GPT-5 tokenization keeps HTML element starts together while GPT-3 tears them apart, lowering next-token accuracy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 665,
+      "end": 896,
+      "title": "New syntax fights training and context steering",
+      "summary": "A hypothetical framework with colon syntax tokenizes differently and runs against reward signals tuned to today's correct code. Theo says examples in context can shift the model toward new syntax, but only by spending context.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 779,
+          "text": "Models will get better at working around unfamiliar syntax, though Theo disagrees that the fundamental issue will change.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 896,
+      "end": 991,
+      "title": "Steering with context costs intelligence",
+      "summary": "The more context used to steer a model, the more its baked-in intelligence is overridden, and tokens cost more. With reasoning and CLI agents, models now generate most of their own context instead of a 50-50 user split.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 896,
+          "text": "The more you steer a model with context, the less of the model's own intelligence you get.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 991,
+      "end": 1199,
+      "title": "Vercel eval of skills vs AGENTS.md",
+      "summary": "Vercel found docs embedded in AGENTS.md hit a 100% pass rate while skills maxed at 79% even when explicitly invoked, with no benefit otherwise. Kimi K2.5 got confused by Tailwind v4 and downgraded to Tailwind 3.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "verification-and-evals",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js 16",
+        "Kimi K2.5",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1038,
+          "text": "Vercel's eval got 100% with docs in AGENTS.md versus at most 79% with skills.",
+          "kind": "claim"
+        },
+        {
+          "t": 1174,
+          "text": "Specialization through context comes at the cost of generalization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1199,
+      "end": 1357,
+      "title": "Beads and agent-written AGENTS.md notes",
+      "summary": "Beads is a git-backed issue tracker giving agents memory. Theo tried having the agent add non-obvious learnings to AGENTS.md; about half the edits were bad but the rest showed what the model found confusing.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "agent-skills"
+      ],
+      "things": [
+        "Beads"
+      ],
+      "claims": [
+        {
+          "t": 1335,
+          "text": "More context doesn't fix knowledge gaps; a minimal set of light adjustments works better.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1357,
+      "end": 1446,
+      "title": "What model learning might mean",
+      "summary": "Theo guesses Altman's learning means better context management or knowing when to apply knowledge. He warns it may fail, as dumping 15 MCPs or RAG into models made them dumber.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Sam Altman",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 1380,
+          "text": "Giving a model many MCPs and unlimited context makes it dumber, not smarter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1446,
+      "end": 1561,
+      "title": "Drop-in replacements need no new APIs",
+      "summary": "React Compiler, TypeScript Go, uv, Oxlint, Oxfmt, Rolldown and Bun improve speed without code changes or new APIs. Theo says these are the most likely tools to succeed now.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "React Compiler",
+        "TypeScript Go",
+        "uv",
+        "Oxlint",
+        "Oxfmt",
+        "Rolldown",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1538,
+          "text": "Tools that require no new learning are the most likely to be adopted.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1561,
+      "end": 1716,
+      "title": "Paradigm-changing tools models struggle with",
+      "summary": "Convex, tRPC, Tailwind v4 and Effect change how code is written, and models struggle, often reverting to Tailwind v3. Ben Davis built BTCA, which clones a repo in a Daytona sandbox and runs Open Code to research Svelte and Effect.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "Tailwind",
+        "Effect",
+        "Ben Davis",
+        "BTCA",
+        "Daytona",
+        "Open Code",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 1605,
+          "text": "Effect devs recommend giving the model the entire Effect codebase to search.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1716,
+      "end": 1847,
+      "title": "Cars analogy and React as last framework",
+      "summary": "Like cars fitted to roads, code may stay locked to current syntax. Theo remains unsure React isn't the last framework and asks viewers whether his concern is warranted.",
+      "kind": "outro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React",
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 1783,
+          "text": "Theo is not confident React isn't the last framework.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hand-picks engineering candidates, collects video answers to your questions over shared Slack, and offers a 7-day trial; Theo's portfolio companies use it."
+    }
+  ]
+}
