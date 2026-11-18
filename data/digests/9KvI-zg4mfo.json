@@ -1,0 +1,71 @@
+{
+  "id": "9KvI-zg4mfo",
+  "tldr": "GPT-6.2 Astra tops Theo's benches at half Fable 5.2's cost, but he hates working with it.",
+  "watch": "<b>Skim 34:41–43:30</b> for the letter and the TS Rust failure",
+  "summary": "OpenAI released GPT-6.2 Astra and GPT-6.2 Sol, and in Theo's benches Astra leads while costing about half as much as Fable 5.2 to run. He says it is miserable to use. It asks humans questions meant for its sub-agents, fills disks with garbage and writes explanations nobody can parse. On TS Rust it ran 7 days with zero compiler improvements and made the compiler 56% slower, while Opus then made it 50% faster in two days. Its game work looked great, but several people independently got levels and monsters named Bellweather. He will use Astra only for code review and in his Council.",
+  "points": [
+    {
+      "t": 341,
+      "lead": "The bad \"Terra\" summary was Astra.",
+      "text": "He disguised early-access Astra in T3 Code; it blamed PNPM internals instead of a slow disk",
+      "detail": ""
+    },
+    {
+      "t": 474,
+      "lead": "It trashes the machines it runs on.",
+      "text": "Filled a mostly empty 8 TB drive with garbage and refused to clean it up",
+      "detail": "He had to bring in Opus to free enough storage to keep working. It also asked him to unlock Tart VMs he had never heard of."
+    },
+    {
+      "t": 542,
+      "lead": "It asks you questions meant for sub-agents.",
+      "text": "While remastering Final Fantasy 7 it sent him internal-detail questions he couldn't parse",
+      "detail": "OpenAI added a system prompt rule after his complaints: \"Write the final answer fresh for the reader. Do not copy reasoning shorthand or jargon from tool calls or sub agent briefs.\""
+    },
+    {
+      "t": 779,
+      "lead": "Benchmarks look strong but shaky.",
+      "text": "78.3% on Agents Last Exam vs Fable 5.2's 72.8%, max effort scored lower",
+      "detail": "Effort levels dip inconsistently, Fable was run only on high, and Fable's run used a weak harness while Astra used Codex, so he doesn't fully trust the numbers."
+    },
+    {
+      "t": 1011,
+      "lead": "Computer use is very fast.",
+      "text": "Batches many actions per call, strong at CAD and 3D, tops Vercel's cyber benches",
+      "detail": "Pricing dropped to $8 per million input (from $10), cached input discount went from 90% to 95%, and output to $40 (from $50). Sol's price is unchanged."
+    },
+    {
+      "t": 1147,
+      "lead": "Great visuals, weak playability.",
+      "text": "Fish Slop, a Pokemon ROM hack and an FF7 remaster all looked impressive but broke in play",
+      "detail": "He suggests OpenAI models for 3D assets and Anthropic models for making games pleasant to play. It can't produce pixel art at exact resolutions ([22:41](https://youtu.be/9KvI-zg4mfo?t=1361))."
+    },
+    {
+      "t": 1948,
+      "lead": "Everyone gets \"Bellweather\".",
+      "text": "His Outer Wilds planet, Ben's Majora's Mask dungeon and others all got the same name",
+      "detail": "Ethan Mollick's spy game was set in Bellweather Station and Elliot's monster was named Bellweather. Theo concludes what looked like creativity is a fixed set of concepts."
+    },
+    {
+      "t": 2106,
+      "lead": "It's an excellent reviewer.",
+      "text": "Near-perfect score in his evals with no lying, and a reverse proxy idea that could save $25,000 a month",
+      "detail": ""
+    },
+    {
+      "t": 2382,
+      "lead": "TS Rust went nowhere.",
+      "text": "7 days, zero compiler improvements, 56% slower; Opus then made it 50% faster in two days",
+      "detail": "OpenAI models had failed TS Rust after $300,000+ in tokens, while Opus did it in under two weeks for around $20,000."
+    },
+    {
+      "t": 2610,
+      "lead": "Only for code review and Council.",
+      "text": "He wants a Snow Leopard style release that fixes behavior over benchmarks",
+      "detail": "He credits OpenAI for keeping his early access despite the letter."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
