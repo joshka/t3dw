@@ -1,0 +1,291 @@
+{
+  "video": {
+    "id": "YVq28OTPCKw",
+    "title": "Agentic Coding Has A HUGE Problem",
+    "url": "https://youtu.be/YVq28OTPCKw",
+    "date": "2026-02-11",
+    "duration": 1142,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Everything Theo is building with agents",
+      "summary": "Theo lists projects he is building with AI help alongside his other jobs: lawn (video review tool to replace Frame.io and Adobe), Shu (simple Google sign-in auth across projects), T3 Canvas (image editing he hopes to merge into T3 Chat), the FS2 CLI file syncing tool in Rust, and two Swift projects.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "lawn",
+        "Shu",
+        "T3 Canvas",
+        "T3 Chat",
+        "FS2 CLI"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "Theo says he has never built as much or enjoyed building software as much as he does now with agentic tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 104,
+      "title": "His post on agentic UX problems",
+      "summary": "Despite the output, he hit UX problems bad enough to write an article about them, which got 1.2 million views and reactions from Microsoft execs to vibe coders.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 104,
+      "end": 226,
+      "title": "Sentry agent dashboard sponsor read",
+      "summary": "Sentry's agent dashboard traces agent runs via OpenTelemetry, showing errors, LLM calls, tool calls, tokens and cost per request, including wrapping Claude Code. Setup is an init call plus experimental telemetry on AI SDK generate functions.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sentry",
+        "Claude Code",
+        "AI SDK"
+      ],
+      "claims": []
+    },
+    {
+      "start": 226,
+      "end": 293,
+      "title": "His old single-project dev setup",
+      "summary": "Until about two months ago his setup was a terminal with a dev server tab and a git tab (tig), an IDE workspace, and a browser with localhost and GitHub tabs, all grouped mentally under one project.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 293,
+      "end": 447,
+      "title": "Juggling multiple projects across windows and desktops",
+      "summary": "Working on two projects at once forces choices between tabs, tmux sessions, windows or desktops. He demos macOS desktops where command-tab to Helium jumps to the wrong workspace and windows flicker.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "tmux",
+        "VS Code",
+        "Cursor",
+        "Helium",
+        "macOS"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Color coding editor instances and workspace tricks do not solve multi-project management.",
+          "kind": "claim"
+        },
+        {
+          "t": 425,
+          "text": "macOS desktop and window switching bugs make parallel multi-project work unusable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 584,
+      "title": "Why long agent runs force parallel work",
+      "summary": "Agent tasks now take over an hour; he often runs Codex jobs for one to two hours, so he runs several branches, worktrees or projects in parallel, and splitting each project across apps breaks the mental model. Context switching is fine if work is scoped well.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 470,
+          "text": "Theo often has Codex jobs running one to two hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 538,
+          "text": "Context switching between parallel agent tasks is manageable if you scope work and write down your intent.",
+          "kind": "claim"
+        },
+        {
+          "t": 561,
+          "text": "His ideal is separate desktops with consistent behavior, each a remote computer controlled from one machine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 584,
+      "end": 746,
+      "title": "Terminal confusion, port and auth collisions",
+      "summary": "Terminals running Claude Code don't show which project you're in, localhost storage and cookies are shared across all ports, and non-default ports break auth redirects. He reads his notification-driven story of hunting tabs and killing dev servers.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 630,
+          "text": "Browser storage and cookies on localhost are shared across all ports, so parallel local apps break each other.",
+          "kind": "claim"
+        },
+        {
+          "t": 677,
+          "text": "Running a project on a different port than its auth redirects expect breaks sign-in.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 746,
+      "end": 859,
+      "title": "Why tmux and the Codex app don't fix it",
+      "summary": "He has used GNU screen since age 12 and tmux as default for 8 years, and going without it changed little. The Codex app helps manage generation across projects, but its terminal and diff view are weak, and handling four or five tasks makes the browser and editor problems worse.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "tmux",
+        "GNU screen",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "Terminal multiplexing does not meaningfully solve the multi-project problem.",
+          "kind": "claim"
+        },
+        {
+          "t": 836,
+          "text": "Without Codex he is limited to about two parallel tasks, with Codex four or five, which makes the other pain points worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 859,
+      "end": 927,
+      "title": "IDEs with built-in browsers and Docker",
+      "summary": "Cursor with built-in terminal, git and browser gets closest, but he still needs GitHub, and 1Password and passkey auth in the in-app browser is painful. He won't rework auth across 17 projects for it, and says Docker solves none of this.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "VS Code",
+        "1Password",
+        "Docker",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 882,
+          "text": "Docker solves none of the parallel agentic workflow problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 927,
+      "end": 995,
+      "title": "Background agents hype is a symptom",
+      "summary": "His hot take is that background and cloud agents are popular largely because parallel local work is so hard, yet they only address the terminal side and tend to produce PRs nobody looks at, while locally he tests code more thoroughly.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "code-review"
+      ],
+      "things": [
+        "Slack",
+        "Cursor",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 927,
+          "text": "Much of the hype around background agents comes from how hard parallel local work is.",
+          "kind": "claim"
+        },
+        {
+          "t": 972,
+          "text": "Cloud background agents often produce PRs that never get reviewed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 995,
+      "end": 1041,
+      "title": "No single solution, experiment",
+      "summary": "He nearly started building an operating system for this but lacks the bandwidth, and wrote the post to push others to experiment with many solutions.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1018,
+          "text": "Developers should experiment with many workflows to fix agentic UX since no single solution is correct.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1041,
+      "end": 1153,
+      "title": "Teaser for Niri on Linux and outro",
+      "summary": "He says Niri on Linux fits the problem surprisingly well and a detailed video is coming, then urges viewers to build in parallel, feel the pain, and find their own solutions.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Niri",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 1063,
+          "text": "Theo's next videos may show him on a very different Linux setup.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 104,
+      "name": "Sentry",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Agent dashboard traces tool calls, LLM calls, tokens, errors and cost per agent run with a few lines of AI SDK setup."
+    }
+  ]
+}

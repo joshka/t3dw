@@ -1,0 +1,59 @@
+{
+  "id": "YVq28OTPCKw",
+  "tldr": "Running several long agent jobs in parallel breaks desktop UX, and no current tool fixes it.",
+  "watch": "<b>Skim 7:27–16:35</b> for the problems and why the usual fixes fail",
+  "summary": "Theo is building more than ever with agents, including lawn, Shu, T3 Canvas and the FS2 CLI, but his post about the UX problems got 1.2 million views. Codex jobs now run one to two hours, so he works on several projects at once, and each project's terminal, editor and browser end up scattered across apps and macOS desktops. Localhost shares cookies and storage across ports, and non-default ports break auth redirects. Tmux, the Codex app, Cursor's built-in browser and Docker each fix only part of it, and he thinks background agents are hyped because local parallel work is so painful. He has no solution and wants people to experiment, though he teases that Niri on Linux fits the problem well.",
+  "points": [
+    {
+      "t": 24,
+      "lead": "He's building a lot with agents.",
+      "text": "lawn, Shu, T3 Canvas, the FS2 CLI in Rust, two Swift projects",
+      "detail": "lawn is a video review tool meant to replace Frame.io and Adobe. Shu is a simple Google sign-in auth for his projects. His post on the problems got 1.2 million views ([1:31](https://youtu.be/YVq28OTPCKw?t=91))."
+    },
+    {
+      "t": 293,
+      "lead": "Two projects break the setup.",
+      "text": "Tabs, tmux, windows and desktops all fail, macOS desktops jump and flicker",
+      "detail": "Command-tabbing to Helium from a desktop with no browser sends him to the wrong workspace. \"These things make this unusable.\""
+    },
+    {
+      "t": 447,
+      "lead": "Long agent runs force parallel work.",
+      "text": "Codex jobs take one to two hours, so he runs two or three projects at once",
+      "detail": "Context switching is fine when work is well scoped. The pain is that each project is split across terminal, editor and browser."
+    },
+    {
+      "t": 584,
+      "lead": "Localhost shares cookies across ports.",
+      "text": "Parallel dev servers collide, and non-default ports break auth redirects",
+      "detail": "Terminals running Claude Code don't show which project you're in. His story of a notification ding leading to hunting tabs and killing dev servers starts at [11:40](https://youtu.be/YVq28OTPCKw?t=700)."
+    },
+    {
+      "t": 746,
+      "lead": "Tmux and the Codex app don't fix it.",
+      "text": "Codex lets him run four or five tasks, which makes browser and editor pain worse",
+      "detail": "He has used GNU screen since age 12 and tmux by default for 8 years, and going without it changed little. The Codex app's terminal is bad and its diff view lacks detail to ship confidently."
+    },
+    {
+      "t": 859,
+      "lead": "Cursor's built-in browser gets closest.",
+      "text": "He still needs GitHub, and 1Password and passkeys in the in-app browser are painful",
+      "detail": "He won't rework auth across his 17 projects for an in-app browser. Docker solves none of this."
+    },
+    {
+      "t": 927,
+      "lead": "Background agent hype is a symptom.",
+      "text": "Cloud agents are popular because local parallel work is hard, and only fix the terminal side",
+      "detail": "They tend to produce PRs nobody looks at again, while locally he tests the code more thoroughly."
+    },
+    {
+      "t": 995,
+      "lead": "No single solution, so experiment.",
+      "text": "He nearly started building an OS for this but lacks the bandwidth",
+      "detail": "He says Niri on Linux fits the problem surprisingly well and a detailed video is coming ([17:41](https://youtu.be/YVq28OTPCKw?t=1061))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
