@@ -1,0 +1,71 @@
+{
+  "id": "Z9UxjmNF7b0",
+  "tldr": "Theo says AI coding is past the early stage, and lays out steps and Ramp's playbook to catch up.",
+  "watch": "<b>Skim 5:41–19:50</b> for his three steps; the rest is Ramp's list",
+  "summary": "Andrej Karpathy posted that he has never felt this far behind as a programmer, and Theo agrees most devs feel that way. He writes about 90% of his code with AI and his teams are at least 70%, so he says getting in now is already late. His steps are to push tools like Claude Code with Opus 4.5 to their limits on real tasks, to solve everyday problems with throwaway code, and then to learn orchestration. He walks through a playbook from Raul, head of applied AI at Ramp, covering agent tooling, agent docs, AI code review, evals and inference spend. He tells ICs to use AI tools even without permission, and tells managers that blocking them will drive away their best engineers.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Getting in now is late.",
+      "text": "He still prefers being late on tools like MCP, but AI coding is past that",
+      "detail": "About 90% of his own code is AI-written, and his teams are at least 70%. Companies he advises are at similar numbers."
+    },
+    {
+      "t": 341,
+      "lead": "Step one is finding the limits.",
+      "text": "Use Claude Code, Cursor or Open Code with Opus 4.5 on a real feature, in plan mode",
+      "detail": "Read the output. The goals are an intuition for what the tools can do and more output without less confidence in quality."
+    },
+    {
+      "t": 498,
+      "lead": "Build your own benchmarks.",
+      "text": "Clone a repo from before a week-long task, give the agent the description, save failures",
+      "detail": "Retry the saved failures when models improve. Claude Code one-shot a working image gen studio on Convex with Nano Banana Pro ([7:56](https://youtu.be/Z9UxjmNF7b0?t=476))."
+    },
+    {
+      "t": 565,
+      "lead": "Step two is throwaway code.",
+      "text": "Claude Code reorganized and re-encoded 8 years of old phone media he'd given up on",
+      "detail": "It wrote scripts including a single 3,000-line JS file. He also vibe coded three asset tools, about 10,000 lines, for a 15,000-line fish game. It took him over a year and a half of daily use for this to click ([14:01](https://youtu.be/Z9UxjmNF7b0?t=841))."
+    },
+    {
+      "t": 1003,
+      "lead": "Step three is orchestration.",
+      "text": "He's still learning it, and code that never runs in production can be slop",
+      "detail": "A \"fish bible\" markdown file is kept in sync with his game through Claude.md. He points to Peter's Claude bot, run over Telegram or WhatsApp, and wants a Kanban board for plan, implement and review."
+    },
+    {
+      "t": 1206,
+      "lead": "Ramp's playbook.",
+      "text": "Any harness and model, Opus 4.5 baseline, agents hooked to Linear, GitHub, Datadog, Sentry",
+      "detail": "Ramp's inspect bot found the 20 most common Sentry issues and opened a PR for each. The Claude Code team edits its Claude.md multiple times a day."
+    },
+    {
+      "t": 1392,
+      "lead": "Add AI code review first.",
+      "text": "Greptile on his personal projects, CodeRabbit preferred by the T3 Chat team",
+      "detail": "Ramp's list also says to use latest-gen models, semantic search over fuzzy search, free-form inputs, and to drop custom fine-tuning."
+    },
+    {
+      "t": 1593,
+      "lead": "Reverting depends on the model.",
+      "text": "Peter never reverts, Theo still does, Naman says Codex fixes its own mistakes better",
+      "detail": "Naman says Opus benefits more from reverts."
+    },
+    {
+      "t": 1683,
+      "lead": "Vibe code evals, spend more on inference.",
+      "text": "Build quick benchmarks with the AI SDK and OpenRouter, costs drop week to week",
+      "detail": ""
+    },
+    {
+      "t": 1797,
+      "lead": "Use AI even without permission.",
+      "text": "ICs should leave if blocked, managers who block it lose their best engineers",
+      "detail": "He notes Ramp is hiring. He has no answer yet for students."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
