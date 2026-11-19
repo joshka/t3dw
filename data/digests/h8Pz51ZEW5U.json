@@ -1,0 +1,65 @@
+{
+  "id": "h8Pz51ZEW5U",
+  "tldr": "Node Caged, a Node 25 image with V8 pointer compression, halves memory for a small latency cost.",
+  "watch": "<b>Skim 7:06–17:30</b> for the isolate groups story and the benchmarks",
+  "summary": "Matteo Collina showed Node memory can be cut about 50% by swapping to Node Caged, a Node 25 Docker image built with V8 pointer compression. Pointers shrink from 8 bytes to 4, at the cost of one extra add or subtract per heap access and a 4 GB cap per isolate. Node never enabled it because all threads had to share one 4 GB cage, until Cloudflare paid Igalia to add isolate groups to V8, a 62-line change that took a year to merge. In a Next.js benchmark average latency rose about 2.5% while P99 got 7.8% faster from shorter GC pauses. T3 Chat has no NAN dependencies, and Theo says anyone deploying Node via Docker should try it.",
+  "points": [
+    {
+      "t": 155,
+      "lead": "Pointer compression halves memory.",
+      "text": "V8 heap pointers go from 64 to 32 bits, no code changes, but Node leaves it off",
+      "detail": "Theo compares it to the faster trig flag Cloudflare had enabled in its V8 runtime and later upstreamed to Node after his Vercel vs Cloudflare benchmark fight."
+    },
+    {
+      "t": 267,
+      "lead": "The shared 4 GB cage blocked it.",
+      "text": "Main thread and all worker threads had to fit in one 4 GB space",
+      "detail": "That was fine for Chrome, where each tab has its own process, but Node workers share a process ([12:18](https://youtu.be/h8Pz51ZEW5U?t=738))."
+    },
+    {
+      "t": 538,
+      "lead": "It stores offsets from a base address.",
+      "text": "32-bit offsets added to a base on read, subtracted on write, like Unix time for memory",
+      "detail": "The extra operation costs about as much as an L1 cache hit and happens in C++. Each isolate is capped at 4 GB, and Chrome has used it since 2020."
+    },
+    {
+      "t": 672,
+      "lead": "Nobody compiles Node themselves.",
+      "text": "The feature needed a compile-time flag, so a drop-in Docker image matters",
+      "detail": "His chat poll got one person who compiles from scratch. Theo uses FNM."
+    },
+    {
+      "t": 760,
+      "lead": "62 lines took a year to merge.",
+      "text": "James Snell proposed isolate groups in Nov 2024, merged Oct 2025, eight files",
+      "detail": "Cloudflare sponsored Igalia engineers to build it so each isolate gets its own 4 GB cage. Pointer compression had also been broken since Node 22 and was fixed along the way."
+    },
+    {
+      "t": 894,
+      "lead": "Slightly slower average, faster P99.",
+      "text": "Next.js store benchmark: average 39.7 to 40.7 ms, P90 5% worse, P99 7.8% faster",
+      "detail": "Smaller heaps mean shorter GC pauses. Watt plus compression had a 42% faster P99 than standard Node, though Theo wants an explanation for Watt's +18.1 P99 alone."
+    },
+    {
+      "t": 1052,
+      "lead": "Hello world showed 56% overhead.",
+      "text": "Pure V8 work hits decompression on every op, real apps mostly wait on IO",
+      "detail": "Theo agrees benchmarks should use realistic workloads but still thinks 56% is bad and wants more information on that case."
+    },
+    {
+      "t": 1430,
+      "lead": "Half the RAM means real savings.",
+      "text": "Six M5 2xlarge nodes at about $16,600 a year drop to three, saving about $8,300",
+      "detail": "- 50+ node fleets could save $80,000 to $100,000 a year\n- Edge runtimes have 128 to 512 MB limits\n- A WebSocket box goes from 50,000 to 100,000 connections"
+    },
+    {
+      "t": 1606,
+      "lead": "Check for NAN add-ons first.",
+      "text": "Legacy NAN add-ons break, Node-API ones are fine, over-4 GB isolates won't work",
+      "detail": "Array buffers and native allocations don't count toward the 4 GB. Running npm ls nan on T3 Chat came back clean, and Theo plans to try it and compare against Bun."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
