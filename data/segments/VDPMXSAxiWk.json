@@ -1,0 +1,521 @@
+{
+  "video": {
+    "id": "VDPMXSAxiWk",
+    "title": "Prime is (mostly) right about AI",
+    "url": "https://youtu.be/VDPMXSAxiWk",
+    "date": "2026-05-05",
+    "duration": 2471,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to AI economics"
+      },
+      {
+        "start": 61,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 130,
+        "title": "The evolving token economy"
+      },
+      {
+        "start": 433,
+        "title": "Cost structures and profitability"
+      },
+      {
+        "start": 735,
+        "title": "Training strategies: Pre vs Post"
+      },
+      {
+        "start": 1008,
+        "title": "Compute scarcity and enterprise shifts"
+      },
+      {
+        "start": 1354,
+        "title": "Corporate competitive dynamics"
+      },
+      {
+        "start": 1700,
+        "title": "Enterprise usage and legal terms"
+      },
+      {
+        "start": 1953,
+        "title": "Efficiency trends in AI"
+      },
+      {
+        "start": 2321,
+        "title": "Concluding thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 56,
+      "title": "Responding to Prime's AI economy video",
+      "summary": "Theo introduces ThePrimeagen's video on the AI economy changing. He agrees with much of it but says the economics get lost once Microsoft and Google come up, and places both himself and Prime between AI haters and full AI psychosis.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "ThePrimeagen"
+      ],
+      "claims": []
+    },
+    {
+      "start": 56,
+      "end": 127,
+      "title": "Blacksmith sponsor read, Mac runners",
+      "summary": "Blacksmith now ships Mac runners. T3 Code's x64 Mac builds dropped from 8+ minutes on GitHub to 3:34, and ARM64 builds from 6:11 to under 4 minutes, which is why T3 Code now ships a nightly.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub Actions"
+      ],
+      "claims": [
+        {
+          "t": 112,
+          "text": "Blacksmith is 2x faster than GitHub Actions at less than half the price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 127,
+      "end": 269,
+      "title": "Anthropic pricing test and Cursor's earlier change",
+      "summary": "Prime describes Anthropic's painted door test of moving Claude Code out of the $20 tier. Theo says the breakdown started earlier, in July of the prior year, when Cursor stopped pricing by message count because it pays the labs for every request and some users burned thousands of dollars per 200 messages.",
+      "kind": "reaction",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Cursor",
+        "GitHub Copilot",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "Pricing by number of messages breaks because some messages cost cents and others cost many dollars.",
+          "kind": "claim"
+        },
+        {
+          "t": 224,
+          "text": "One Copilot message solving a cryptography challenge has run for almost an hour and a half on a plan with 1,500 messages a month for $40.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 269,
+      "end": 405,
+      "title": "Anthropic off-peak bonus and peak-hour limits",
+      "summary": "In March Anthropic doubled usage outside peak hours for two weeks to push power users off-peak, then a week and a half later made 5-hour session limits drain faster between 5 and 11 a.m. PT. Cursor audits subscription value and finds a $200 Claude Code plan now yields up to $5,000 of inference, up from $2,000.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "Cursor's internal measurements show a $200 Claude Code subscription can deliver up to $5,000 of inference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 405,
+      "end": 484,
+      "title": "Anthropic wants compute back, not upgrades",
+      "summary": "Theo argues removing Claude Code from the $20 plan aims to claw back compute for enterprise customers, where Anthropic makes most of its revenue. Subscription subsidies are a marketing play paid in compute, which is harder to afford now that they are short on it.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 452,
+          "text": "Anthropic's subscription revenue is mostly a marketing expense, and enterprise revenue is what it cares about.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 484,
+      "end": 641,
+      "title": "Per-request profit versus real cost",
+      "summary": "Prime says per-request profit ignores training costs. Theo adds that compute is estimated at 15 to 20% of API price, but 20x+ subscription subsidies mean some users cost Anthropic money on electricity alone; his own 5090 raised his San Francisco electric bill by about $1,000.",
+      "kind": "reaction",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Opus 4.5",
+        "Opus 4.6",
+        "Opus 4.7",
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 571,
+          "text": "Raw compute cost to labs is likely 15 to 20% of what users pay for API requests.",
+          "kind": "claim"
+        },
+        {
+          "t": 549,
+          "text": "Some subscribers using $5,000 of inference for $200 likely lose Anthropic money on electricity alone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 641,
+      "end": 758,
+      "title": "Dario's each-model-is-a-company framing",
+      "summary": "Theo plays a Dario Amodei clip where a $100 million model earning $200 million is profitable even as the company loses money training ever larger successors. Each model can be profitable while total losses grow with scale.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Dario Amodei",
+        "Anthropic",
+        "Sonnet 3.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 758,
+      "end": 1010,
+      "title": "Pre-training versus post-training costs",
+      "summary": "Theo disputes Prime's claim that Opus 4.6 and 4.7 lost money. Pre-training is the expensive step; Opus 4.5 and GPT-5.5 were likely new pre-trains while follow-ups are cheaper post-training via RL, as with Cursor's Composer 2 fine-tuned from Kimi K2.5.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Opus 4.6",
+        "Opus 4.7",
+        "GPT-5.5",
+        "GPT-5.4",
+        "GPT-5.3 Codex",
+        "Composer 2",
+        "Kimi K2.5",
+        "Grok 4",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 919,
+          "text": "Opus 4.5 was almost certainly a new pre-train and 4.6 and 4.7 were cheaper post-training runs.",
+          "kind": "claim"
+        },
+        {
+          "t": 987,
+          "text": "GPT-5.5 likely cost hundreds of millions to billions while GPT-5.6 will cost far less; Opus 4.5 probably cost near a billion dollars.",
+          "kind": "prediction"
+        },
+        {
+          "t": 964,
+          "text": "Composer 2 allegedly spent 4x more compute on post-training than Kimi spent on pre-training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1010,
+      "end": 1191,
+      "title": "Copilot's per-message pricing makes no sense",
+      "summary": "Prime notes OpenAI's roughly $120 billion raise and Copilot's pricing change. Theo says per-message pricing is like Walmart charging per item; Copilot rates GPT-5.4 at 1x and GPT-5.5 at 7.5x, and his single message has now run 2 hours and will use upwards of $100 of compute.",
+      "kind": "reaction",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "OpenAI",
+        "Microsoft",
+        "GitHub Copilot",
+        "GPT-5.4",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1168,
+          "text": "Copilot is changing pricing because Microsoft moves slowly, not because subsidies ended.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1191,
+      "end": 1346,
+      "title": "Microsoft paused signups over compute",
+      "summary": "Theo says Copilot multipliers reflect available compute, not API prices, and Microsoft needs its Azure GPUs for enterprise deals. Pausing Copilot signups shows a capacity problem, not revenue clawing.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Microsoft",
+        "GitHub Copilot",
+        "Azure",
+        "Nvidia",
+        "Composer 2",
+        "Opus 4.7"
+      ],
+      "claims": [
+        {
+          "t": 1236,
+          "text": "You pause signups because you lack capacity, not because you want more money.",
+          "kind": "claim"
+        },
+        {
+          "t": 1346,
+          "text": "Chips cannot be made fast enough and capacity will be a huge problem.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1346,
+      "end": 1523,
+      "title": "Anthropic and Microsoft share a compute shortage",
+      "summary": "Theo equates the Claude Code $20 plan change with the Copilot signup pause: both companies are out of compute and fab capacity is the limit. He cites Sam Altman pausing ChatGPT Plus signups nearly three years ago; OpenAI then bought all the compute it could.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Microsoft",
+        "Anthropic",
+        "Nvidia",
+        "OpenAI",
+        "Sam Altman",
+        "ChatGPT Plus",
+        "Opus 4.7"
+      ],
+      "claims": [
+        {
+          "t": 1458,
+          "text": "This is the start of compute restrictions shaping company behavior, not the end of subsidies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1523,
+      "end": 1705,
+      "title": "Google gives away more compute than anyone",
+      "summary": "Prime says Google can afford AI spending; Theo demonstrates free AI Overviews with follow-ups even signed out. Google subsidized Opus 4.5 inside Antigravity, then banned users building usage trackers or Open Code bridges, and is compute-constrained on TPUs.",
+      "kind": "reaction",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits",
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Google",
+        "AI Overviews",
+        "Antigravity",
+        "Opus 4.5",
+        "Open Code",
+        "TPU"
+      ],
+      "claims": [
+        {
+          "t": 1659,
+          "text": "Google subsidized harder than anyone and had to claw back faster and more aggressively than anyone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1705,
+      "end": 1795,
+      "title": "RAM prices and Uber's AI budget",
+      "summary": "Theo says the real story is rising compute and RAM prices. Prime cites Uber spending its yearly AI budget in 4 months; Theo notes Uber pays full API rates, so engineers doing his volume cost about $2,000 versus his $200 subscription.",
+      "kind": "reaction",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Uber",
+        "Google",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1774,
+          "text": "Companies like Uber pay full API rates rather than using subsidized subscriptions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1795,
+      "end": 1927,
+      "title": "Why enterprises cannot use consumer plans",
+      "summary": "Some engineers spend more on inference than their salaries. Claude's consumer terms restrict subscriptions to ordinary individual non-commercial use, allow training on flagged content, offer no ZDR, and exclude BAAs and HIPAA coverage without an enterprise contract.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Claude Pro",
+        "Claude Max"
+      ],
+      "claims": [
+        {
+          "t": 1817,
+          "text": "Some company engineers spend more on inference than they are paid in salary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1927,
+      "end": 2200,
+      "title": "Cost of intelligence keeps falling",
+      "summary": "Prime says usage will go down; Theo shows Artificial Analysis data. GPT-5.5 xhigh scores 60 vs GPT-5.4's 57 for $3,350 vs $2,850, 5.5 medium matches 5.4 for $1,200 vs $2,800, and 5.5 low scores 51 for $500 using 7 million tokens, while Opus costs $5,300.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "verification-and-evals",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GPT-5.5",
+        "GPT-5.4",
+        "Sonnet 4.6",
+        "Opus 4.7",
+        "DeepSeek V4"
+      ],
+      "claims": [
+        {
+          "t": 2042,
+          "text": "Real cost is tokens needed per task, not price per token.",
+          "kind": "claim"
+        },
+        {
+          "t": 2109,
+          "text": "At any fixed level of intelligence, prices are dropping fast.",
+          "kind": "claim"
+        },
+        {
+          "t": 2131,
+          "text": "GPT-5.5 low is becoming Theo's default.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2200,
+      "end": 2337,
+      "title": "Copilot multipliers reflect provisioning",
+      "summary": "GPT-5.5 is cheaper per run than 5.4 yet costs 7.5x messages in Copilot and Opus 15x, so multipliers track GPU provisioning and enterprise demand. His 2-hour request has used 0.4% of his Copilot quota.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Microsoft",
+        "GitHub Copilot",
+        "GPT-5.5",
+        "GPT-5.4"
+      ],
+      "claims": [
+        {
+          "t": 2269,
+          "text": "Copilot multipliers exist to move $40 individual users out of the way of enterprise customers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2337,
+      "end": 2406,
+      "title": "Google and Microsoft did not choose differently",
+      "summary": "Prime says Google doesn't need to raise capital. Theo says Google cut subsidies quickly making its product unusable, while Microsoft protected its reputation; Copilot CLI is fine but Google's CLI and IDE are bad.",
+      "kind": "reaction",
+      "topics": [
+        "harnesses",
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Google",
+        "Microsoft",
+        "GitHub Copilot",
+        "Copilot CLI",
+        "VS Code",
+        "Dario Amodei",
+        "Sam Altman"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2406,
+      "end": 2470,
+      "title": "Prime's core point stands, conclusion",
+      "summary": "Theo agrees economics are shifting but says it's about compute, not squeezing users; $100 a month buys enough compute for three startups, and his earlier claim that models hit a ceiling was wrong.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "ThePrimeagen"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 56,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code Mac builds dropped from 8+ min to 3:34 (x64) and 6:11 to under 4 min (ARM), enabling nightly releases."
+    }
+  ]
+}
