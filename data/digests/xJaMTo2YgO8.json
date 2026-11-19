@@ -1,0 +1,89 @@
+{
+  "id": "xJaMTo2YgO8",
+  "tldr": "Theo now builds with GPT-5.5 in Codex and T3 Code, one simple two-sentence thread at a time.",
+  "watch": "<b>Skim 21:19–41:39</b> for the prompting and thread workflow",
+  "summary": "Five months after his last workflow video, Theo has dropped Cursor plan mode and Opus. He now uses GPT-5.5 almost exclusively through the Codex harness, mostly from T3 Code connected to a remote Mac mini, after Codex's desktop remote mode proved unusable. Building Lakebed solo, he started over 100 threads in 5 days, nearly all run one at a time on main, with prompts of two sentences or less. A hand-written agents.md that reads like a letter, reading and answering the model's replies, and Codex computer use for verification did most of the work. He says most developers over-engineer their workflows and should focus on the conversation over the code.",
+  "points": [
+    {
+      "t": 222,
+      "lead": "GPT-5.5 almost exclusively.",
+      "text": "Claude models only for the occasional quick landing page",
+      "detail": "On the $200 plan with his 10x event boost, building a full cloud used about 6% of weekly usage, which would be roughly 60% under normal limits. Cheaper plans hit limits more easily."
+    },
+    {
+      "t": 356,
+      "lead": "Codex harness by default.",
+      "text": "The CLI stays minimal while Codex app features carry over to tools like T3 Code",
+      "detail": "He calls the Codex app the best bet for most people, and says the Claude Code desktop app is a third-class citizen at Anthropic that nobody there uses ([8:11](https://youtu.be/xJaMTo2YgO8?t=491))."
+    },
+    {
+      "t": 579,
+      "lead": "Claude subscriptions get limited in other tools.",
+      "text": "Up to $5,000 of usage in Claude Code, only $200 of credits in T3 Code, Conductor or claude -p",
+      "detail": ""
+    },
+    {
+      "t": 714,
+      "lead": "Codex desktop remote is broken.",
+      "text": "Vanishing model picker, slow history, 30-second to 2-minute terminal lag, flaky image pastes",
+      "detail": "T3 Code's remote mode in the browser types at full speed and pastes images fine. It's set up under Settings > Connections with Tailscale or SSH ([15:07](https://youtu.be/xJaMTo2YgO8?t=907))."
+    },
+    {
+      "t": 964,
+      "lead": "No agent coding over SSH.",
+      "text": "tmux, keybindings and manual worktrees, and images barely work",
+      "detail": "A third to half of his prompts include images. He still uses Codex CLI for dotfiles and quick demos."
+    },
+    {
+      "t": 1144,
+      "lead": "Point agents at other repos.",
+      "text": "For Lakebed auth he cloned his old auth service Shoe and gave the model its path",
+      "detail": ""
+    },
+    {
+      "t": 1435,
+      "lead": "Read what the model says.",
+      "text": "He answered the model's roast of his Lakebed plan section by section to convince it",
+      "detail": "\"devs have this instinct where they care more about the code output and not enough about what it said, and that's entirely backwards.\""
+    },
+    {
+      "t": 1528,
+      "lead": "Almost no skills installed.",
+      "text": "Models are smart enough to just talk to; Matt's grill-me skill is a WhisperFlow binding",
+      "detail": ""
+    },
+    {
+      "t": 1638,
+      "lead": "Agents.md written as a letter.",
+      "text": "No file paths or technical rules, just what he's building and why",
+      "detail": "He wrote it by hand and the agents behaved better almost immediately. It also has a glossary defining you, we, developers and agents ([33:18](https://youtu.be/xJaMTo2YgO8?t=1998)). When the agent pushed back, he listened."
+    },
+    {
+      "t": 1707,
+      "lead": "Plans as HTML.",
+      "text": "Easier to review; after he fixed the first ugly one, later plans copied its style",
+      "detail": ""
+    },
+    {
+      "t": 1840,
+      "lead": "One thread at a time on main.",
+      "text": "Over 100 threads in 5 days, a new thread per task, mostly two-sentence prompts",
+      "detail": "A two-sentence env var prompt produced a spec in under 2 minutes and a working build 10 minutes later. He uses fast mode and never got near Codex limits. He doesn't name files because the model picks them better ([36:20](https://youtu.be/xJaMTo2YgO8?t=2180))."
+    },
+    {
+      "t": 2363,
+      "lead": "Give agents a way to verify.",
+      "text": "Codex computer use set up in the app also works through T3 Code remotely",
+      "detail": "Agents deploy to Lakebed and check the result. Only 4 or 5 of 50+ threads missed on the first try."
+    },
+    {
+      "t": 2499,
+      "lead": "Few PRs on a solo project.",
+      "text": "Only for security or hosting changes, looping the agent on the CodeRabbit CLI until clean",
+      "detail": "PR bloat is real: t3code has 414 open PRs. An agent checked a stale admin branch, found the work already on main, and recommended closing it."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
