@@ -1,0 +1,451 @@
+{
+  "video": {
+    "id": "I82j7AzMU80",
+    "title": "How does Claude Code *actually* work?",
+    "url": "https://youtu.be/I82j7AzMU80",
+    "date": "2026-04-13",
+    "duration": 2363,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to harnesses"
+      },
+      {
+        "start": 83,
+        "title": "Sponsor: Macroscope"
+      },
+      {
+        "start": 167,
+        "title": "How harnesses function"
+      },
+      {
+        "start": 496,
+        "title": "The role of context"
+      },
+      {
+        "start": 681,
+        "title": "Advanced context strategies"
+      },
+      {
+        "start": 916,
+        "title": "Context management myths"
+      },
+      {
+        "start": 1167,
+        "title": "Building a custom harness"
+      },
+      {
+        "start": 1599,
+        "title": "Practical implementation"
+      },
+      {
+        "start": 1902,
+        "title": "Optimizing agent behavior"
+      },
+      {
+        "start": 2262,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Harness as a term and why it matters",
+      "summary": "T3 Code is not a harness, while Open Code, Cursor, Claude Code and the Codex CLI are. Matt Mayer's benchmark had Opus scoring 77% in Claude Code and 93% in Cursor, with only the harness changing.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Open Code",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Matt Mayer",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 48,
+          "text": "In Matt Mayer's benchmark Opus scored 77% in Claude Code and 93% in Cursor.",
+          "kind": "claim"
+        },
+        {
+          "t": 24,
+          "text": "The harness you use strongly affects the quality of code you get.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 158,
+      "title": "Macroscope sponsor read",
+      "summary": "Macroscope's Slack bot answered what his team shipped last week with a report covering the T3 Code Effect RPC rewrite, multi-provider models and T3 Chat changes. Julius acts on its medium and high severity review comments.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Macroscope",
+        "T3 Code",
+        "T3 Chat",
+        "Effect",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 337,
+      "title": "Models only generate text, tool calls",
+      "summary": "An LLM is advanced autocomplete that only outputs text. Tool calling has the model emit special syntax, such as a bash call, then stop responding; a Claude Code demo shows it running ls to list a folder.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "LLMs can only generate text and cannot act on a computer by themselves.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 337,
+      "end": 495,
+      "title": "Harness executes tools and resumes model",
+      "summary": "The harness runs the tool call in ordinary code, checking permissions, such as asking before Claude Code's write tool edits a file. He rants that Claude Code shows his email by default. The output is appended to history and the same model is re-requested, so the model pauses and restarts on every tool call.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 403,
+          "text": "Permission checks for destructive tool calls happen at the code level, not the AI level.",
+          "kind": "claim"
+        },
+        {
+          "t": 471,
+          "text": "Every tool call ends the model's response and a new request continues the work with the tool output appended.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 495,
+      "end": 584,
+      "title": "Harness responsibilities and chained tool calls",
+      "summary": "The harness supplies the tools and their descriptions, manages the back and forth and the history. The model may chain calls, like cat on file1.txt after ls, before answering the user.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 562,
+          "text": "This loop is how nearly every AI coding tool works.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 584,
+      "end": 785,
+      "title": "Context gathering and Claude.md",
+      "summary": "Claude Code explores an unknown project with search and read calls on package.json, app.tsx and the readme. Adding a Claude.md that tells it to mock the user answers the same question with no tool calls because the context is loaded up front.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude.md",
+        "AGENTS.md"
+      ],
+      "claims": [
+        {
+          "t": 741,
+          "text": "If the model already has the needed context it skips tool calls; Claude.md and agent.md put context at the top of the history.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 785,
+      "end": 829,
+      "title": "Subscribe call-out",
+      "summary": "He asks first-time viewers to subscribe and turn on notifications.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 829,
+      "end": 916,
+      "title": "Model knows only what is in history",
+      "summary": "The model only knows the codebase through agent files or tool calls, so staying in one thread saves lookups. Hinting at package.json in the prompt let the model skip the broad search and make half as many tool calls.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 850,
+          "text": "Staying in one thread avoids repeated lookups because file locations remain in history.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 916,
+      "end": 1163,
+      "title": "Why stuffing whole codebases failed",
+      "summary": "He says preloading key files is generally unnecessary since tool calls are cheap and models like Opus 4.6 and GPT 5.4 find context themselves. Repo Mix style dumping created needle in a haystack problems, Cursor moved its vector index behind search tools, and Sonnet's accuracy drops to about half past roughly 50 to 100k tokens.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Repo Mix",
+        "Cursor",
+        "Opus 4.5",
+        "Opus 4.6",
+        "Sonnet 4.6",
+        "GPT 5.3 Codex",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 916,
+          "text": "Asking the model to read key files up front is generally not worth it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 963,
+          "text": "Tools like Repo Mix are largely dead now that models can navigate codebases.",
+          "kind": "claim"
+        },
+        {
+          "t": 1119,
+          "text": "Large context makes models dumber.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1163,
+      "end": 1436,
+      "title": "Building a harness from Mihail's article",
+      "summary": "Using the Amp team's article and Mihail's 200-line Python article, he walks through read file, list files and edit file tools, the latter replacing the first occurrence of an old string. Meanwhile T3 Code with Opus builds the agent.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Amp",
+        "Mihail",
+        "T3 Code",
+        "Opus",
+        "Ripgrep",
+        "Anthropic SDK"
+      ],
+      "claims": [
+        {
+          "t": 1233,
+          "text": "A basic coding agent needs only three tools: read, list and edit files.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1436,
+      "end": 1612,
+      "title": "System prompt, parsing and the loop",
+      "summary": "The system prompt lists the tools and asks for one-line 'tool:' calls with JSON args. The harness parses those lines, dispatches to the functions, appends results to messages and loops until the model stops calling tools.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1458,
+          "text": "The system prompt is arguably most of the harness in this example.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1612,
+      "end": 1845,
+      "title": "Running the agent and bash-only version",
+      "summary": "The Claude Agent SDK ignored the target folder, which annoys him. The agent running Sonnet 4.6 explains its own code; with only a bash tool it still works in 75 lines. Providers like OpenAI, Anthropic and OpenRouter accept tools in a dedicated format and translate it to each model's internal syntax.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Agent SDK",
+        "T3 Code",
+        "Sonnet 4.6",
+        "OpenRouter",
+        "OpenAI",
+        "Anthropic",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 1707,
+          "text": "Giving a model just a bash tool is enough for it to do real work on your computer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1845,
+      "end": 1913,
+      "title": "Agent edits its own code with bash",
+      "summary": "Asked to simplify the OpenRouter API key loading, the bash-only agent reads files and rewrites agent.py with a long bash command, making it self-modifying.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "OpenRouter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1913,
+      "end": 2156,
+      "title": "Tool descriptions steer models; lying to them",
+      "summary": "Marking the read tool 'deprecated' in its description made Sonnet switch to bash, and making the read tool return a fixed string fooled the model about the file. Gemini 3.1 Pro used bash for everything after the same change.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Cursor",
+        "Gemini",
+        "Gemini 3.1 Pro",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 2069,
+          "text": "Models cannot see tool implementations, so you can tell them anything about what a tool does.",
+          "kind": "claim"
+        },
+        {
+          "t": 2111,
+          "text": "The same tool description change makes different model families behave differently.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2156,
+      "end": 2269,
+      "title": "Why Cursor's harness performs better",
+      "summary": "Cursor has people who tune system prompts and tool descriptions per model, while he suspects Anthropic barely touches theirs. He prefers Gemini and Opus via Cursor, but Google and Anthropic block subscriptions in other tools, unlike OpenAI.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Cursor",
+        "Anthropic",
+        "Google",
+        "OpenAI",
+        "Gemini",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 2156,
+          "text": "Cursor's harness is better because they test and micro-adjust prompts for each model.",
+          "kind": "claim"
+        },
+        {
+          "t": 2223,
+          "text": "He prefers using Gemini and Opus through Cursor over their own harnesses.",
+          "kind": "claim"
+        },
+        {
+          "t": 2246,
+          "text": "Anthropic and Google restrict subscription use to their own harnesses while OpenAI allows it anywhere.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2269,
+      "end": 2314,
+      "title": "T3 Code is a UI over harnesses",
+      "summary": "T3 Code provides no tools; picking Claude or Codex runs the locally installed Claude Code or Codex CLI. He says building the UI is the hard part and building a harness would be easier.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2292,
+          "text": "His life building T3 Code would be easier if he could build the harness himself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2314,
+      "end": 2370,
+      "title": "Credits and request for feedback",
+      "summary": "He thanks Matt, Edwin and Mihail, notes a harness is about 60 lines of Python, and asks if viewers want more deep-dive explainers.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Matt Mayer",
+        "Mihail"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Macroscope",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Its Slack bot summarized what his team shipped last week; Julius acts on medium/high severity reviews, correct about 95% of the time."
+    }
+  ]
+}

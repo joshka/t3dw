@@ -1,0 +1,71 @@
+{
+  "id": "I82j7AzMU80",
+  "tldr": "A harness is the loop that runs a model's tool calls, and Theo builds one in about 60 lines of Python.",
+  "watch": "<b>Watch 2:38–19:23</b> for the explanation, <b>skim 31:53–38:34</b> for tool descriptions and Cursor",
+  "summary": "In Matt Mayer's benchmark Opus scored 77% in Claude Code and 93% in Cursor, and the only thing that changed was the harness. Models only generate text. A tool call is special syntax the model writes before it stops, and the harness runs it in normal code, appends the output to the history and requests the same model again. Theo builds a working agent from Mihail's article, then cuts it down to a bash-only version that edits its own code. Rewording one tool description changes which tool Sonnet or Gemini uses. He says Cursor does better because its staff tune prompts and tool descriptions for each model, and that T3 Code is a UI over the Claude Code and Codex harnesses.",
+  "points": [
+    {
+      "t": 24,
+      "lead": "The harness changes scores.",
+      "text": "Opus scored 77% in Claude Code and 93% in Cursor in Matt Mayer's benchmark",
+      "detail": "Open Code, Cursor, Claude Code and the Codex CLI are harnesses. T3 Code and the Codex app are not."
+    },
+    {
+      "t": 202,
+      "lead": "Models only output text.",
+      "text": "A tool call is special syntax the model emits before it stops responding",
+      "detail": ""
+    },
+    {
+      "t": 337,
+      "lead": "The harness runs the tool.",
+      "text": "It checks permissions in code, appends the output, then calls the same model again",
+      "detail": "The model is paused and restarted on every tool call. Claude Code asks before its write tool edits a file, and he rants that it shows his email by default."
+    },
+    {
+      "t": 674,
+      "lead": "Claude.md skips exploration.",
+      "text": "With context loaded up front, the same question needed no tool calls",
+      "detail": "Without it, Claude Code searched and read package.json, app.tsx and the readme. Naming package.json in the prompt cut tool calls by half ([14:32](https://youtu.be/I82j7AzMU80?t=872))."
+    },
+    {
+      "t": 916,
+      "lead": "Don't preload whole codebases.",
+      "text": "Tool calls are cheap and current models find context themselves",
+      "detail": "Repo Mix style dumping created needle in a haystack problems. Sonnet's accuracy falls to nearly 50% once context passes roughly 50 to 100k tokens."
+    },
+    {
+      "t": 1233,
+      "lead": "Three tools make an agent.",
+      "text": "Read file, list files and edit file, plus a prompt asking for one-line tool calls",
+      "detail": "The loop parses lines starting with \"tool:\", runs the matching function, appends results and repeats until the model stops calling tools. Opus built it in T3 Code, and the Claude Agent SDK put it in the wrong folder."
+    },
+    {
+      "t": 1684,
+      "lead": "Bash alone is enough.",
+      "text": "The bash-only agent came to 75 lines and rewrote its own agent.py",
+      "detail": "Providers such as OpenAI, Anthropic and OpenRouter accept tools in a dedicated format and translate them into each model's internal syntax."
+    },
+    {
+      "t": 1957,
+      "lead": "Tool descriptions steer models.",
+      "text": "Marking the read tool deprecated made Sonnet use bash, Gemini 3.1 Pro then used bash for everything",
+      "detail": "Making the read tool return a fixed string fooled the model about the file. \"You can just lie to the models.\""
+    },
+    {
+      "t": 2156,
+      "lead": "Cursor tunes per model.",
+      "text": "Staff adjust prompts and tool descriptions for each new model, he suspects Anthropic barely does",
+      "detail": "He prefers Gemini and Opus through Cursor, but Google and Anthropic block their subscriptions in other tools while OpenAI allows it."
+    },
+    {
+      "t": 2269,
+      "lead": "T3 Code is a UI over harnesses.",
+      "text": "It has no tools and runs your installed Claude Code or Codex CLI",
+      "detail": "He says the UI is the hard part and building a harness would be easier."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
