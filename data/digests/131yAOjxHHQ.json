@@ -1,0 +1,65 @@
+{
+  "id": "131yAOjxHHQ",
+  "tldr": "Anthropic's new programmatic credit cuts Claude sub usage in T3 Code by 25-40x, so Theo cancelled his plan.",
+  "watch": "<b>Skim 4:37–29:30</b> for the breakdown, the rest is him venting",
+  "summary": "Starting June 15, Anthropic moves Agent SDK and Claude-P usage off subscription limits into a separate monthly credit equal to the plan price ($20, $100 or $200), which must be claimed and doesn't roll over. A $200 plan gets an estimated $5,000 to $7,500 of inference in Claude Code's own terminal, so tools like T3 Code, Zed and Jean drop to $200, a 25-40x cut. Theo had built T3 Code on the Agent SDK because Anthropic said that was the supported path, and Matt Pocock and others had asked for clear rules for over half a year. He thinks a small API credit with every sub would have been a good idea, but it was turned into a cut. T3 Code will add an option to run Claude's terminal UI to keep full limits, and Theo cancelled his Claude plan and is moving to Codex.",
+  "points": [
+    {
+      "t": 251,
+      "lead": "Programmatic use gets its own credit.",
+      "text": "From June 15, Agent SDK and Claude-P draw from a $20/$100/$200 monthly credit",
+      "detail": "You have to claim it manually, it doesn't roll over, and once it runs out you pay API rates or usage pauses. Claim emails go out June 8."
+    },
+    {
+      "t": 523,
+      "lead": "Subs are subsidized up to 40x.",
+      "text": "$200 plan buys an estimated $5,000 of inference, likely $7,500 after the limit bumps",
+      "detail": "He says enterprises pay for it. They pay API rates with 20-30% discounts, and employees used to burning tokens on personal subs carry that habit to work."
+    },
+    {
+      "t": 994,
+      "lead": "Months of asking for clarity.",
+      "text": "Matt Pocock, José Valim and Theo asked for usage rules for over half a year",
+      "detail": "Boris said in February that local experimentation with the Agent SDK and Claude-P was encouraged, and in April that they were working on clarity ([15:30](https://youtu.be/131yAOjxHHQ?t=930))."
+    },
+    {
+      "t": 1150,
+      "lead": "The Agent SDK was only worth it for subs.",
+      "text": "He calls it terrible and closed source, and says Pi SDK or Vercel AI SDK are better",
+      "detail": "It is the only meaningful closed-source dependency in T3 Code, built that way to follow Anthropic's rules."
+    },
+    {
+      "t": 1536,
+      "lead": "T3 Code is labeled programmatic.",
+      "text": "The same usage worth $5,000-7,500 in the terminal is capped at $200 in T3 Code",
+      "detail": "Anything off Anthropic's harness, like Open Code, pays API rates. He says this hurts users who need accessible UIs, such as blind users or people needing higher contrast."
+    },
+    {
+      "t": 1738,
+      "lead": "The credit idea itself is good.",
+      "text": "A monthly credit to experiment with building on Claude is something no other provider offers",
+      "detail": "He'd support it for CI integrations and audits. He doesn't support it replacing sub limits for Claude Code wrappers, or being restricted to code Anthropic wrote."
+    },
+    {
+      "t": 2140,
+      "lead": "T3 Code will add a terminal fallback.",
+      "text": "Run Claude's own terminal UI inside T3 Code to keep full limits, shipping before June",
+      "detail": "Zed's Claude ACP adapter is built on the Agent SDK too, so Zed is doing the same thing in its editor."
+    },
+    {
+      "t": 2324,
+      "lead": "Even your own claude -p counts.",
+      "text": "CI integrations, Project Glasswing-style audits and Codex calling Claude-P for review now cost money",
+      "detail": "He calls the change an attack on open source, since any layer between you and Claude Code's UI loses the sub."
+    },
+    {
+      "t": 2620,
+      "lead": "Theo cancelled his Claude plan.",
+      "text": "T3 Code supports Codex, Cursor and Open Code, and most usage is Codex anyway",
+      "detail": "He posted that \"any statement from an Anthropic employee is a lie on a timer\" ([43:16](https://youtu.be/131yAOjxHHQ?t=2596))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

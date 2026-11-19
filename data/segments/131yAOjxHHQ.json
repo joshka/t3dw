@@ -1,0 +1,529 @@
+{
+  "video": {
+    "id": "131yAOjxHHQ",
+    "title": "I’m done.",
+    "url": "https://youtu.be/131yAOjxHHQ",
+    "date": "2026-05-14",
+    "duration": 2751,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Anthropic's policy update"
+      },
+      {
+        "start": 128,
+        "title": "Sponsor: Code Rabbit"
+      },
+      {
+        "start": 223,
+        "title": "Analyzing the new credit system"
+      },
+      {
+        "start": 396,
+        "title": "Defining usage categories"
+      },
+      {
+        "start": 520,
+        "title": "The economic reality of compute"
+      },
+      {
+        "start": 693,
+        "title": "The conflict with open source"
+      },
+      {
+        "start": 836,
+        "title": "The Agent SDK controversy"
+      },
+      {
+        "start": 1111,
+        "title": "The spectrum of programmatic usage"
+      },
+      {
+        "start": 1417,
+        "title": "Steeling manning the decision"
+      },
+      {
+        "start": 1828,
+        "title": "Why this change fails users"
+      },
+      {
+        "start": 2132,
+        "title": "Addressing the impact on T3 Code"
+      },
+      {
+        "start": 2294,
+        "title": "Final thoughts and alternatives"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 118,
+      "title": "Anthropic announces programmatic usage credit",
+      "summary": "Anthropic says paid Claude plans get a monthly credit for Agent SDK, Claude-P, GitHub Actions and third-party apps, and the Claude Code PM cites T3 Code and OpenClaw as examples. Theo says Matt Pocock waited months for clarity on usage terms and this answer feels like the finger.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "T3 Code",
+        "OpenClaw",
+        "Matt Pocock",
+        "Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 70,
+          "text": "The Claude Code PM directly cited T3 Code and OpenClaw as tools that will use the new credits.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 118,
+      "end": 216,
+      "title": "CodeRabbit sponsor read",
+      "summary": "Theo says CodeRabbit has stopped his team from shipping hundreds of bugs, and when he forwarded a follower's onboarding complaint, Arvind replied to the tweet within 45 seconds and looped in product leads.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 216,
+      "end": 317,
+      "title": "Details of the new Claude credit",
+      "summary": "Starting June 15, programmatic usage draws from a separate credit equal to the plan price ($20, $100 or $200 a month) that must be manually claimed, does not roll over, and falls back to API-rate usage credits. Emails go out June 8 and tools like Conductor draw from the same credit.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude",
+        "Agent SDK",
+        "Claude-P",
+        "Conductor"
+      ],
+      "claims": [
+        {
+          "t": 273,
+          "text": "Requiring users to manually claim the credit is a deliberate hurdle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 317,
+      "end": 523,
+      "title": "Spectrum of Claude usage types",
+      "summary": "Theo lays out a spectrum from Claude.ai chat to Claude Code to Open Code to raw API calls, where usage varies more and Anthropic's control shrinks as you move right. Chat on the $20 plan feels near unlimited while API calls are billed per token.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude.ai",
+        "Claude Code",
+        "Open Code",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 523,
+      "end": 700,
+      "title": "How subscription subsidies are paid for",
+      "summary": "The $200 plan can yield an estimated $5,000 of inference, likely $7,500 after the 50% weekly limit bump, close to a 40x subsidy. Theo argues enterprises paying API rates with 20-30% discounts fund it when habituated employees burn tokens at work, which is why Anthropic revenue now tops OpenAI's.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 544,
+          "text": "After the limit increases the $200 plan is worth about $7,500 a month of inference, nearly a 40x subsidy.",
+          "kind": "claim"
+        },
+        {
+          "t": 654,
+          "text": "The subscription subsidy is effectively paid by enterprises whose employees use Claude Code heavily via the API.",
+          "kind": "claim"
+        },
+        {
+          "t": 676,
+          "text": "Anthropic's revenue is reportedly higher than OpenAI's right now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 700,
+      "end": 830,
+      "title": "Open Code token ban and caching",
+      "summary": "Open Code once let users reuse their Claude Code token; Theo says other harnesses like Cursor run Opus better than Claude Code. Dax's tool call pruning in Open Code breaks cache more but ends up cheaper and faster overall.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Open Code",
+        "Claude Code",
+        "Cursor",
+        "Dax",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 700,
+          "text": "Claude Code is the worst harness for Anthropic models and Cursor performs much better with Opus.",
+          "kind": "claim"
+        },
+        {
+          "t": 815,
+          "text": "Pruning tool call history breaks cache but is cheaper and faster overall.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 830,
+      "end": 994,
+      "title": "Agent SDK and Claude-P explained",
+      "summary": "The Agent SDK exposes Claude Code's capabilities programmatically and Claude-P runs the CLI with an inline prompt. Docs barred third-party devs from offering claude.ai login, while Boris said in February local experimentation with the SDK on a subscription was encouraged.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Agent SDK",
+        "Claude-P",
+        "Claude Code",
+        "Boris"
+      ],
+      "claims": []
+    },
+    {
+      "start": 994,
+      "end": 1105,
+      "title": "Months of unanswered clarity requests",
+      "summary": "Matt Pocock, José Valim and Theo asked for clear usage rules for over half a year, and Boris said in April they were working on clarity. Matt's list of okay, not okay and unknown cases shows the ambiguity, and he was ignored despite selling a Claude Code course.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Matt Pocock",
+        "José Valim",
+        "Boris",
+        "Agent SDK",
+        "Claude-P"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1105,
+      "end": 1220,
+      "title": "Agent SDK quality and alternatives",
+      "summary": "Theo calls the Agent SDK terrible and closed source for no reason, pointing to the Pi SDK, Vercel AI SDK and TanStack's as better options. The only reason to use it was subscription access, which is why T3 Code has so much code built around it.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Agent SDK",
+        "Pi",
+        "Vercel AI SDK",
+        "TanStack",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1173,
+          "text": "The only reason to use the Agent SDK was that it let you use a Claude Code subscription.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1220,
+      "end": 1378,
+      "title": "Steelmanning where Anthropic draws the line",
+      "summary": "Theo accepts a line must exist and that OpenClaw burns money, citing his barely used instance spending over $5 a day pinging Opus on a cron. After banning token reuse, tools like Zed, Jean, T3 Code and Hermes Agent moved onto Claude-P and the Agent SDK.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "OpenClaw",
+        "Opus",
+        "Zed",
+        "Jean",
+        "T3 Code",
+        "Hermes Agent",
+        "Claude-P"
+      ],
+      "claims": [
+        {
+          "t": 1286,
+          "text": "His lightly used OpenClaw instance spends over $5 a day of inference just asking Opus if anything needs doing.",
+          "kind": "claim"
+        },
+        {
+          "t": 1286,
+          "text": "Lowering rate limits would be a better fix than blocking tools.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1378,
+      "end": 1536,
+      "title": "UI wrappers versus token farms",
+      "summary": "The Agent SDK is T3 Code's only meaningful closed-source dependency, built to follow Anthropic's rules. Anthropic previously blocked OpenClaw and Hermes by scanning prompts, even commit messages, and Theo says they should separate token-farm tools from UI wrappers.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Agent SDK",
+        "OpenClaw",
+        "Hermes Agent",
+        "Zed"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1536,
+      "end": 1669,
+      "title": "Interactive vs programmatic and three tiers",
+      "summary": "Anthropic labels T3 Code programmatic, so the same usage worth $5,000-7,500 in the terminal drops to $200 there, and anything off Anthropic's harness pays API rates. Theo says this hurts users needing accessible UIs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 1557,
+          "text": "T3 Code is a different interface for the same work and should not count as programmatic use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1669,
+      "end": 1873,
+      "title": "Restaurant analogy and the good idea",
+      "summary": "Using an all-you-can-eat buffet analogy, Theo says a monthly credit to experiment with building on Claude is novel and no other provider offers it. He supports it for CI integrations and audits but not for Claude Code wrappers.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude",
+        "Lydia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1873,
+      "end": 2050,
+      "title": "Flaws in the credit design and workarounds",
+      "summary": "The credit only works on Anthropic-made code, must be claimed, and he proposes it should cover Open Code and API calls with throttling for heavy tools. Claude-P carries the full harness unlike the API; workarounds like tmux-driven fake Claude-P will be patched and he guesses the June 15 delay lets them obfuscate the endpoint.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude-P",
+        "Open Code",
+        "OpenClaw",
+        "Hermes Agent"
+      ],
+      "claims": [
+        {
+          "t": 1983,
+          "text": "Workarounds like a fake Claude-P driven through tmux will get patched.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2007,
+          "text": "The delay to June 15 is likely to push users onto a version with an obfuscated endpoint.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2050,
+      "end": 2140,
+      "title": "Good idea turned into a cut",
+      "summary": "Theo says a small API allowance with any subscription would have been great but became another bludgeon. Using Claude through Zed, T3 Code or Jean drops from thousands of dollars of inference to $200, a 25-40x cut.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Zed",
+        "T3 Code",
+        "Jean",
+        "Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 2095,
+          "text": "Users' Claude capacity in T3 Code is cut by 25 to 40x.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2140,
+      "end": 2279,
+      "title": "T3 Code terminal fallback and ACP impact",
+      "summary": "T3 Code will add an option to run Claude's terminal UI for full limits, shipping before June. Zed's Claude ACP adapter is built on the Agent SDK, so Zed is copying the terminal approach and no open source wrapper can use subscriptions.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Zed",
+        "ACP",
+        "Agent SDK",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2164,
+          "text": "T3 Code will ship a Claude terminal mode before the change goes live in June.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2279,
+      "end": 2461,
+      "title": "What the change bans",
+      "summary": "Theo calls it an attack on open source and confirms even running claude -p yourself counts. Programmatic workflows like Project Glasswing, Jared's Bun rewrite from Zig to Rust, CI integrations, and having Codex call Claude-P for review now cost money.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "code-review"
+      ],
+      "things": [
+        "Lydia",
+        "Project Glasswing",
+        "Bun",
+        "Codex",
+        "Claude-P"
+      ],
+      "claims": [
+        {
+          "t": 2279,
+          "text": "In its current state the change is an attack on open source.",
+          "kind": "claim"
+        },
+        {
+          "t": 2438,
+          "text": "Anthropic did this because it could not reliably tell OpenClaw-style tools from T3 Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2461,
+      "end": 2620,
+      "title": "Personal frustration and distrust",
+      "summary": "Theo says T3 Code is free with no way to pay and has earned more for Anthropic and OpenAI than his team, yet they must now build a terminal fallback. He posts that any Anthropic employee statement should be treated as a lie on a timer.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Anthropic",
+        "OpenAI",
+        "Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 2507,
+          "text": "T3 Code has made more money for Anthropic and OpenAI than for his team.",
+          "kind": "claim"
+        },
+        {
+          "t": 2530,
+          "text": "Future interfaces will be less hands-on, like texting a bot or Slack bots that suggest work.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2620,
+      "end": 2760,
+      "title": "Alternatives and cancelling Claude",
+      "summary": "T3 Code supports Codex, Cursor and Open Code with Gemini, GitHub Copilot and the ACP registry planned, and most usage is Codex anyway. Theo quotes Matt Pocock calling it a 40x cut, cancels his plan and switches to a Codex hoodie.",
+      "kind": "outro",
+      "topics": [
+        "t3-code",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Cursor",
+        "Open Code",
+        "Gemini",
+        "GitHub Copilot",
+        "Matt Pocock"
+      ],
+      "claims": [
+        {
+          "t": 2642,
+          "text": "Codex 5.5 on low fast is very good and worth trying.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 118,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Says it stopped his team shipping hundreds of bugs, and an exec replied to a forwarded onboarding complaint within 45 seconds."
+    }
+  ]
+}
