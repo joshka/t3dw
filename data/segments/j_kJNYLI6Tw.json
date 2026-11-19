@@ -1,0 +1,448 @@
+{
+  "video": {
+    "id": "j_kJNYLI6Tw",
+    "title": "We need to talk about the Claude Code rate limits",
+    "url": "https://youtu.be/j_kJNYLI6Tw",
+    "date": "2026-04-03",
+    "duration": 1976,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Claude rate limit crisis"
+      },
+      {
+        "start": 124,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 230,
+        "title": "Why rate limits changed"
+      },
+      {
+        "start": 318,
+        "title": "The GPU supply problem"
+      },
+      {
+        "start": 434,
+        "title": "Resource allocation struggles"
+      },
+      {
+        "start": 505,
+        "title": "Internal priorities at Anthropic"
+      },
+      {
+        "start": 660,
+        "title": "The compute capacity race"
+      },
+      {
+        "start": 803,
+        "title": "Infrastructure reliability issues"
+      },
+      {
+        "start": 940,
+        "title": "Business model and communication"
+      },
+      {
+        "start": 1153,
+        "title": "Poor communication and optics"
+      },
+      {
+        "start": 1322,
+        "title": "Comparative pricing strategies"
+      },
+      {
+        "start": 1465,
+        "title": "Conspiracies and user frustration"
+      },
+      {
+        "start": 1686,
+        "title": "Final thoughts on Anthropic"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 114,
+      "title": "Anthropic cuts peak-hour session limits",
+      "summary": "After the March 2x off-peak promo, Anthropic now burns 5-hour session limits faster on weekdays 5-11am Pacific while weekly limits stay unchanged; about 7% of users will hit new limits. Competitor analysis says the $200 plan can consume up to $5,000 of compute a month, a 25x subsidy.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "The $200 Claude Max plan can consume up to $5,000 of compute per month, a 25x subsidization.",
+          "kind": "claim"
+        },
+        {
+          "t": 91,
+          "text": "About 7% of users will hit session limits they would not have hit before.",
+          "kind": "claim"
+        },
+        {
+          "t": 114,
+          "text": "Anthropic is getting too much criticism for this change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 114,
+      "end": 224,
+      "title": "Depot sponsor read",
+      "summary": "Depot speeds up Docker builds, citing PostHog at 14x and Mastodon at 18x faster, is often cheaper than GitHub Actions, shares a layer cache across the team, and works by swapping the docker command for depot.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 289,
+      "title": "Note on rate limit bugs and source leak",
+      "summary": "A later insert says the video is unrelated to the Claude Code source leak, and that separate bugs caused users to hit limits; Anthropic shipped fixes but has not reset limits. Cache and context-bloat theories appear untrue.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 245,
+          "text": "Theories that broken caching or intentional context bloat drove usage appear not to be true.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 289,
+      "end": 447,
+      "title": "GPU split between research, product, users",
+      "summary": "Anthropic must divide a fixed GPU pool among research, product and users, which compete adversarially. Revenue went from $100M in 2024 to about $1B in 2025 and a $14B run rate in 2026; over 500 customers spend $1M+ a year and 8 of the Fortune 10 are customers.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Claude Co-work"
+      ],
+      "claims": [
+        {
+          "t": 401,
+          "text": "Anthropic's 2026 revenue is on track for $14 billion even without further growth.",
+          "kind": "claim"
+        },
+        {
+          "t": 423,
+          "text": "Over 500 customers spend more than $1 million a year with Anthropic, up from a dozen two years ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 538,
+      "title": "Reallocating GPUs between models and products",
+      "summary": "When Sonnet 4 launched, Anthropic could only raise T3 Chat's rate limit by cutting its limits on other models, because GPUs are reserved per model. OpenAI shut down the Sora app and API to free compute.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "Sonnet 4",
+        "Sora",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 493,
+          "text": "Anthropic reserves GPUs per model, so raising one model's rate limit meant lowering others for T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 538,
+      "end": 652,
+      "title": "Research-led culture and Mythos training",
+      "summary": "Anthropic was a research company that even contracted out the original Claude site, so research drives decisions and resented giving GPUs to product. Research now needs compute to train the leaked Mythos model, product builds token-heavy features, and users grow.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Mythos 5.2"
+      ],
+      "claims": [
+        {
+          "t": 538,
+          "text": "The original Claude.ai site was built by external contractors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 652,
+      "end": 881,
+      "title": "Anthropic bought too little compute too late",
+      "summary": "GPUs take 18 months to 3 years to arrive, and Anthropic and Google were slow to buy, relying on Amazon and a Google-financed leased data center, while OpenAI bought everything available. Efficiency work like Google's TurboQuant follows; Anthropic's experiments caused degradation and uptime near 98% officially, maybe 95%, versus GitHub around 90%.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "Amazon",
+        "xAI",
+        "TurboQuant",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 675,
+          "text": "GPU purchases take 18 months to 3 years to land in data centers.",
+          "kind": "claim"
+        },
+        {
+          "t": 746,
+          "text": "Anthropic and Google were slow to buy compute and are now far behind.",
+          "kind": "claim"
+        },
+        {
+          "t": 835,
+          "text": "Anthropic's uptime is about 98% officially and probably closer to 95% per external monitors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 881,
+      "end": 1064,
+      "title": "Peak load and the value of each user group",
+      "summary": "Load spikes in morning hours, leaving GPUs idle off-peak. Research earns nothing now, subscriptions pay a flat fee regardless of usage so extra GPUs only reduce churn, and enterprise/API usage converts extra GPUs directly into revenue.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1019,
+          "text": "Giving enterprise and API users more GPUs makes Anthropic more money, while giving subscribers more does not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1064,
+      "end": 1131,
+      "title": "Why users got treated like researchers",
+      "summary": "Anthropic employees routinely lose GPU allocation, so leadership likely saw cutting subscriber usage in the enterprise-heavy window as just the users' turn, without much thought.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1131,
+      "end": 1311,
+      "title": "Change shipped before announcement, only on Twitter",
+      "summary": "Users hit limits before the change was announced, and the only notice was a tweet from Thariq at 12:45pm, after the window ended, with no dashboard, CLI or official post and no numbers. One Max user saw a workflow using 10% now use 100% of the 5-hour limit.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Thariq",
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1175,
+          "text": "The only public confirmation of the change was a personal tweet from Thariq, not an official Anthropic channel.",
+          "kind": "claim"
+        },
+        {
+          "t": 1311,
+          "text": "If the user report is accurate, peak-window limits dropped about 10x.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1311,
+      "end": 1474,
+      "title": "OpenAI's Codex resets and sentiment shift",
+      "summary": "Tibo reset Codex limits across all plans the same day for the plugin launch, during a 2x usage window, and resets are a meme. His post got 9K likes on 888K views while Thariq's got 7K likes on 7M views. Theo says the change itself makes sense given the 25x subsidy and enterprise contention.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Tibo",
+        "Codex",
+        "OpenAI",
+        "Thariq"
+      ],
+      "claims": [
+        {
+          "t": 1381,
+          "text": "Anthropic is burning community trust at a record pace while OpenAI gains goodwill.",
+          "kind": "claim"
+        },
+        {
+          "t": 1451,
+          "text": "The spring break 2x promo was an experiment to see if usage would shift out of the peak window.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1474,
+      "end": 1585,
+      "title": "OpenAI batch, flex and priority pricing",
+      "summary": "OpenAI prices 5.4 at $2.50/$15 per million tokens, batch at half ($1.25/$7.50), and priority at 2x ($5/$30). Peak-hour GPUs used by enterprise are worth far more than idle 1am GPUs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1519,
+          "text": "Batch processing is for background data analysis and not for products like Codex or T3 Code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1585,
+      "end": 1699,
+      "title": "Weekly limits same, redistribution suspicions",
+      "summary": "Thariq says weekly limits are unchanged and only distribution shifts; Theo expects higher off-peak and lower peak limits long term. Pranit suspected the 2x promo masked a quiet cut, and growth forced a change in a week instead of months.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Thariq",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1607,
+          "text": "Anthropic will likely give much higher limits off-peak and lower limits at peak long term.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1699,
+      "end": 1788,
+      "title": "Anthropic-specific problems summarized",
+      "summary": "Theo likes limiting only the peak window, partly because he codes outside it. Anthropic's problems are buying too little compute, less efficient models since Opus is larger than recent OpenAI models, and poor communication.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Opus",
+        "GPT-5.4",
+        "Mythos 5.2",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1742,
+          "text": "Opus is generally agreed to be a larger model than recent OpenAI releases.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1788,
+      "end": 1926,
+      "title": "Defending Thariq from harassment",
+      "summary": "Thariq, a devrel hire of about a year with no team or authority, is the only one communicating while lawyers block his posts; OpenAI has 20 people who speak up. Harassing him is pointless and another lab should poach him.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Thariq",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1834,
+          "text": "Harassing Thariq will not change Anthropic's rate limit decisions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1926,
+      "end": 1980,
+      "title": "Conclusion: Anthropic can't communicate",
+      "summary": "The change is a reasonable response to low compute, but Anthropic does not understand users or communicate transparently; Theo is sticking with Codex.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Codex"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 114,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims Docker builds 14x faster for PostHog and 18x for Mastodon, often cheaper than GitHub Actions, with a shared team layer cache."
+    }
+  ]
+}
