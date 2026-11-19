@@ -58,15 +58,21 @@ const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 function spellings(bare: string): string[] {
   const out = new Set([bare]);
   if (bare.includes(".")) out.add(bare.replace(".", ""));
+  if (bare.startsWith("0.")) out.add(bare.slice(1)); // "0.3%" captioned ".3%"
   const cents = bare.match(/^0\.(\d\d?)$/);
   if (cents) out.add(`${Number(cents[1])} cents`);
   const dollars = bare.match(/^(\d+)\.(\d\d)$/);
   if (dollars) out.add(`${dollars[1]} dollars and ${Number(dollars[2])} cents`), out.add(`dollar and ${Number(dollars[2])} cents`);
   const thousands = bare.match(/^(\d{1,3})000$/);
   if (thousands) for (const k of [thousands[1], SMALL[Number(thousands[1])]].filter(Boolean)) out.add(`${k} grand`), out.add(`${k}k`), out.add(`${k} thousand`);
+  // "1,000" is usually said "a thousand" or "a grand", "1,000,000" "a million"
+  if (bare === "1000") out.add("a thousand"), out.add("a grand");
+  const millions = bare.match(/^(\d{1,3})000000$/);
+  if (millions) for (const k of [millions[1], SMALL[Number(millions[1])]].filter(Boolean)) out.add(`${k} million`);
+  if (bare === "1000000") out.add("a million");
   const half = bare.match(/^(\d)\.5$/);
   if (half) out.add(`${SMALL[Number(half[1])]} and a half`), out.add(`${half[1]} and 1 2`);
-  if (bare === "100") out.add("hundred");
+  if (bare === "100") out.add("hundred"), out.add("a hundred");
   return [...out];
 }
 /** For a figure the captions lack: what they say where it came from (the point's time, or segments that state it), so a hold shows the evidence. */

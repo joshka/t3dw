@@ -34,6 +34,7 @@ const { values: opts } = parseArgs({
   options: {
     "no-push": { type: "boolean" },
     dry: { type: "boolean" },
+    "skip-arcs": { type: "boolean" }, // a backfill in stages: publish videos now, rebuild the arcs once at the end
     release: { type: "string", multiple: true, default: [] },
     retry: { type: "string", multiple: true, default: [] },
     report: { type: "boolean" },
@@ -302,6 +303,8 @@ const topics = Object.keys(parseYaml(readFileSync(join(DATA, "topics.yaml"), "ut
 const arcSlugs = topics.filter((s) => !heldArcs().includes(s));
 if (opts.dry) {
   node("arcs.ts", ["--dry", ...arcSlugs]);
+} else if (opts["skip-arcs"]) {
+  console.log("arcs skipped (--skip-arcs); the next run without it updates them");
 } else {
   const r = node("arcs.ts", arcSlugs);
   if (!r.ok) failures.push(`arcs: ${reason(r.out)}`);
