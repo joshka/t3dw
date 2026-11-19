@@ -1,0 +1,65 @@
+{
+  "id": "gILMoijqeGA",
+  "tldr": "Bun is being ported from Zig to Rust with agents, and Theo expects it to ship with both gains and new bugs.",
+  "watch": "<b>Skim 13:16–20:30</b> for the unsafe count and the TypeScript Go comparison",
+  "summary": "Jared's team is porting Bun from Zig to Rust, and 99.8% of the existing test suite already passes on Linux x64 glibc. The port is 960,000 lines and was started 6 days earlier. Dax is moving Open Code off Bun to Node.js over Windows stability, Electron embedding and doubts about Bun's future under Anthropic. Theo worries the Bun team prioritizes bugs that affect Claude Code, so a rewrite could leave new bugs in package management unfixed. The Rust code has 13,044 unsafe calls against about 73 in uv, which he calls C++ with Rust syntax, though agents could remove unsafe function by function. He trusts Jared's promise not to merge unless it's measurably better, and he expects it to ship with both benefits and issues.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Zig isn't memory safe.",
+      "text": "Comptime is powerful, but Bun has leaks and many Windows problems",
+      "detail": "Theo hit Bun memory issues doing Advent of Code and had constant trouble on Windows. He says there are still stability issues in Bun 1.3.10."
+    },
+    {
+      "t": 319,
+      "lead": "Open Code is moving to Node.js.",
+      "text": "Dax cites Windows stability, Electron embedding, Bun's future and negligible perf gains",
+      "detail": "Open Code ships as a Bun-compiled binary, so it inherits Bun's Windows bugs, and Dax has to replace the Bun.file APIs. Theo says Bun's runtime edge is about 20k vs 60k requests per second with Express, which shouldn't matter for a local agent."
+    },
+    {
+      "t": 478,
+      "lead": "Claude Code's decline worries users.",
+      "text": "Anthropic bought Bun in December 2025, and Claude Code ships as a Bun executable",
+      "detail": "William Johnson's article fears Bun will decline along with Claude Code, citing Anthropic's postmortem and the Open Claw billing mess. Theo is considering moving T3 Code's package management off Bun."
+    },
+    {
+      "t": 659,
+      "lead": "Claude Code bugs get fixed first.",
+      "text": "Theo fears a rewrite adds new bugs in monorepo and package management that stay unfixed",
+      "detail": "He has already seen bugs that don't affect Claude Code get deprioritized, and he says community forks of something this complex won't happen."
+    },
+    {
+      "t": 796,
+      "lead": "Jared wants the compiler to catch leaks.",
+      "text": "Rust enforces lifetimes, and the port is basically the same codebase",
+      "detail": "Theo thinks managing agents puts Jared too far from memory details to catch them himself. Bun 1.3.14, with 4x faster debug builds, may be the last Zig version. Charlie asked whether they're trading 200 known issues for unknown ones."
+    },
+    {
+      "t": 1041,
+      "lead": "13,044 unsafe calls.",
+      "text": "uv has about 73 in 350,000 lines, the Bun port has 681,000 lines of Rust so far",
+      "detail": "571,000 lines of Zig remain, so it's about halfway done. \"They are writing C++ with Rust syntax.\" He sees a path where agents remove unsafe function by function ([19:42](https://youtu.be/gILMoijqeGA?t=1182))."
+    },
+    {
+      "t": 1230,
+      "lead": "TypeScript Go did the same thing.",
+      "text": "A line-by-line port to Go still ran faster before any optimization",
+      "detail": "He says AI pushes treating languages as instructions to a compiler, and the borrow checker gives agents a loop for fixing unsafe code."
+    },
+    {
+      "t": 1413,
+      "lead": "Compile times will hurt.",
+      "text": "Jared is asking how to replace Zig tagged pointers across dozens of crates",
+      "detail": "Theo would be surprised if much of the code wasn't written by Mythos."
+    },
+    {
+      "t": 1549,
+      "lead": "He trusts Jared.",
+      "text": "Jared won't merge unless performance, memory and stability are measurably better",
+      "detail": "Theo calls changing Bun's language in under a month groundbreaking. He expects it to ship with both benefits and issues."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

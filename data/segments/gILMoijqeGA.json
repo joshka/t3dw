@@ -1,0 +1,351 @@
+{
+  "video": {
+    "id": "gILMoijqeGA",
+    "title": "I wish this was clickbait",
+    "url": "https://youtu.be/gILMoijqeGA",
+    "date": "2026-05-12",
+    "duration": 1649,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Bun ecosystem shift"
+      },
+      {
+        "start": 126,
+        "title": "Sponsor: Work OS"
+      },
+      {
+        "start": 203,
+        "title": "Zig challenges and migration"
+      },
+      {
+        "start": 435,
+        "title": "Anthropic and enshittification"
+      },
+      {
+        "start": 663,
+        "title": "Rearchitecting with AI"
+      },
+      {
+        "start": 936,
+        "title": "Borrow checker and unsafe"
+      },
+      {
+        "start": 1051,
+        "title": "Language strategy: Go vs Rust"
+      },
+      {
+        "start": 1236,
+        "title": "Implementation details and risk"
+      },
+      {
+        "start": 1556,
+        "title": "The future of bold rewrites"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 124,
+      "title": "Bun's uncertain future and Rust rewrite",
+      "summary": "Theo, a longtime friend of Jared and Bun supporter, says Bun has gotten harder to use. Dax moved Open Code off Bun to Node.js, and Bun is being rewritten in Rust with 99.8% of the existing test suite passing on Linux x64 glibc.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Bun",
+        "Jared",
+        "Dax",
+        "Open Code",
+        "Node.js",
+        "Zig",
+        "Rust",
+        "Anthropic",
+        "William Johnson"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Theo would be surprised if the Bun Rust rewrite does not end up merging and shipping.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 124,
+      "end": 202,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS auth platform with Radar bot detection and built-in MCP auth. WorkOS also hosts MCP Night in SF on May 21st, which Theo has attended every time.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Radar",
+        "MCP Night"
+      ],
+      "claims": []
+    },
+    {
+      "start": 202,
+      "end": 319,
+      "title": "Zig's power and memory safety problems",
+      "summary": "Zig's comptime is powerful but the language is not memory safe, leading to leaks, security issues and Windows problems. Theo has hit Bun memory issues in Advent of Code and many problems on Windows.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Zig",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "Bun stabilized over time but still had serious problems on Windows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 478,
+      "title": "Why Open Code is moving off Bun",
+      "summary": "Tools like Open Code ship as Bun-compiled binaries and inherit its Windows problems; Dax is replacing Bun.file APIs. Dax cites Windows stability, Electron embedding, Bun's uncertain future and negligible perf gains; Theo says Bun's runtime advantage is about 20k vs 60k requests per second with Express.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "Dax",
+        "Bun",
+        "Node.js",
+        "Deno",
+        "Electron",
+        "Claude Code",
+        "Express"
+      ],
+      "claims": [
+        {
+          "t": 364,
+          "text": "Claude Code on Windows still has stability issues on Bun 1.3.10.",
+          "kind": "claim"
+        },
+        {
+          "t": 432,
+          "text": "Bun's runtime speedup is at best about 3x, from roughly 20k to 60k requests per second with Express.",
+          "kind": "claim"
+        },
+        {
+          "t": 455,
+          "text": "If Bun's server speed benefits your local agent, your code is bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 478,
+      "end": 636,
+      "title": "Anthropic ownership and Claude Code decline",
+      "summary": "William Johnson's article notes Anthropic acquired Bun in December 2025 and Claude Code ships as a Bun executable. With Claude Code worsening, the postmortem and the Open Claw billing mess, the author fears Bun will follow; Theo plugs T3 Code as a wrapper for other agents.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Bun",
+        "T3 Code",
+        "Cursor",
+        "Codex",
+        "Open Code",
+        "Pi",
+        "Open Claw",
+        "William Johnson"
+      ],
+      "claims": [
+        {
+          "t": 568,
+          "text": "Anthropic's postmortem was probably the first time it admitted something was its own fault.",
+          "kind": "claim"
+        },
+        {
+          "t": 613,
+          "text": "Theo is considering moving T3 Code's package management off Bun due to edge cases.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 636,
+      "end": 796,
+      "title": "Rewrite risk and Claude Code priorities",
+      "summary": "Theo diagrams how Bun's team prioritizes bugs affecting Claude Code over monorepo and package management bugs, and fears a rewrite will create new technical debt in deprioritized areas. He says community forks of something this complex won't happen.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Bun",
+        "Claude Code",
+        "Node.js",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 704,
+          "text": "Bugs not affecting Claude Code have already been deprioritized by the Bun team.",
+          "kind": "claim"
+        },
+        {
+          "t": 774,
+          "text": "A community fork of Bun is not a realistic fix.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 796,
+      "end": 975,
+      "title": "Jared's reasoning for the Rust port",
+      "summary": "Jared wants compiler-enforced lifetimes to stop memory leaks and crashes; Theo argues managing agents puts him too far from those details. The port is 960,000 lines started 6 days earlier; Bun 1.3.14 with 4x faster debug builds may be the last Zig version, and Charlie asks about trading 200 known issues for unknown ones.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Jared",
+        "Bun",
+        "Rust",
+        "Zig",
+        "Charlie",
+        "LLVM"
+      ],
+      "claims": [
+        {
+          "t": 885,
+          "text": "The Bun Rust rewrite is about 960,000 lines and was started 6 days earlier.",
+          "kind": "claim"
+        },
+        {
+          "t": 930,
+          "text": "Passing a test suite only covers some portion of program behavior.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 975,
+      "end": 1230,
+      "title": "Counting unsafe calls versus uv",
+      "summary": "Theo explains the borrow checker and unsafe, then compares uv (about 350,000 lines of Rust, about 73 unsafe blocks) to the Bun port (681,000 lines Rust, 571,000 Zig remaining) with 13,044 unsafe calls. He calls it C++ with Rust syntax but sees a path where agents remove unsafe function by function.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Rust",
+        "uv",
+        "Charlie",
+        "OpenAI",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1136,
+          "text": "The Bun Rust port contains 13,044 uses of unsafe while being about halfway done.",
+          "kind": "claim"
+        },
+        {
+          "t": 1113,
+          "text": "The Rust code has close to triple the comments of the Zig code, a sign AI wrote it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1230,
+      "end": 1413,
+      "title": "TypeScript Go as a line-by-line port precedent",
+      "summary": "The TypeScript Go port was a deliberate line-by-line rewrite that still ran faster before optimization. Theo argues AI pushes treating languages as compiler instructions, and Rust gives agents a borrow-checker loop for fixing unsafe code.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TypeScript Go",
+        "Go",
+        "Rust",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1391,
+          "text": "Rust compile checks give agents a feedback loop Bun's current memory bugs lack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1413,
+      "end": 1549,
+      "title": "Crate layering and compile time problems",
+      "summary": "Jared asks how to replace Zig tagged pointers without trait overhead across dozens of crates. Theo suspects much of the code was written by Mythos and expects Rust compile times to be a major problem.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Jared",
+        "Mythos 5.2",
+        "Rust",
+        "Zig"
+      ],
+      "claims": [
+        {
+          "t": 1483,
+          "text": "Theo would be surprised if much of the port wasn't written by Mythos.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1549,
+      "end": 1660,
+      "title": "Trusting Jared and final verdict",
+      "summary": "Jared says he won't merge unless it is measurably better in performance, memory and stability. Theo trusts him, calls a sub-month language change groundbreaking, and expects it to ship with both benefits and issues.",
+      "kind": "outro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Jared",
+        "Bun",
+        "TypeScript Go",
+        "Mythos 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1615,
+          "text": "The port will happen and bring both benefits and new issues.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 124,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Auth platform with Radar bot detection and built-in MCP auth, used by OpenAI, Cursor and Vercel; hosts MCP Night in SF."
+    }
+  ]
+}
