@@ -1,0 +1,77 @@
+{
+  "id": "1p334v40npw",
+  "tldr": "Theo says Google's I/O week shows it can't be trusted, from 3.5 Flash costs to banning Railway.",
+  "watch": "<b>Skim 5:31–17:17</b> for pricing, the CLI and Railway",
+  "summary": "Google released Gemini 3.5 Flash, which beats Gemini 3.1 Pro on most benchmarks and runs near 300 tokens per second. It costs $1.50 in and $9 out per million tokens, and it wastes so many tokens that Artificial Analysis found it almost twice as expensive to run as 3.1 Pro. It was the only model to fail his Fish Slap rewrite test. Google is also replacing the open source Gemini CLI with a buggy, closed source Anti-Gravity CLI. On the same day Google Cloud blocked Railway's account, which spends over $2 million a month, taking Railway's web-facing services offline. Theo tells viewers to move anything built on Google off it.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "He fears YouTube will bury this.",
+      "text": "His earlier Anti-Gravity critique was demonetized and flagged as enabling dishonest behavior",
+      "detail": "The flag was later reverted and he got an apology ([18:00](https://youtu.be/1p334v40npw?t=1080))."
+    },
+    {
+      "t": 223,
+      "lead": "3.5 Flash benchmarks well.",
+      "text": "Beats 3.1 Pro almost everywhere, near GPT-5.5 on Terminal Bench, near 300 tokens/sec",
+      "detail": "It trails Opus 4.7 and 5.5 on SWE-Bench Pro and underperformed 3.1 Pro on his SkateBench, so it has less knowledge."
+    },
+    {
+      "t": 331,
+      "lead": "Its price tripled again.",
+      "text": "$1.50 in and $9 out per million, versus $0.50/$3 for 3 Flash",
+      "detail": "2.0 Flash was $0.10/$0.40, so that's over a 20x increase. The announcement page shows no prices at all."
+    },
+    {
+      "t": 397,
+      "lead": "It burns tokens.",
+      "text": "Fourth most expensive model on Artificial Analysis, almost twice 3.1 Pro",
+      "detail": "GPT-5.5 medium used 22 million output tokens on the suite, against 240 million for DeepSeek V4 Flash and 200 million for Sonnet. Being 2x faster doesn't help if it generates four times the tokens."
+    },
+    {
+      "t": 513,
+      "lead": "It failed the Fish Slap rewrite.",
+      "text": "The only model that shipped broken code without running or checking anything",
+      "detail": "After a fix, feeding and aging still didn't work and generated images lacked transparency. GPT-5.5 did the task well and then made a 3D version."
+    },
+    {
+      "t": 596,
+      "lead": "The Anti-Gravity CLI is very buggy.",
+      "text": "Broken scroll, Ctrl+C won't exit, re-signs in every launch, input box jumps",
+      "detail": "It also shows his email with no way to hide it. He calls it \"the buggiest CLI I've used in a while.\""
+    },
+    {
+      "t": 742,
+      "lead": "Gemini CLI goes closed source.",
+      "text": "Folded into a Go-based Anti-Gravity CLI, Pro and Ultra cut off from Gemini CLI on June 18",
+      "detail": "Gemini CLI had over 100k stars and 6,000 merged PRs, and Chinese labs used it as the base for their own CLIs."
+    },
+    {
+      "t": 857,
+      "lead": "Google Cloud blocked Railway.",
+      "text": "Railway's web layer and CDN still ran there, so web-facing services went offline",
+      "detail": "He compares it to Google deleting UniSuper's cloud subscription two years ago, which survived only through a backup at another provider ([16:10](https://youtu.be/1p334v40npw?t=970))."
+    },
+    {
+      "t": 1104,
+      "lead": "He held back because of three people.",
+      "text": "Dimitri, Jack and Gal on Gemini CLI fixed his private feedback",
+      "detail": "He only goes public when private complaints are ignored, which is why he's hard on Anthropic and quiet on OpenAI."
+    },
+    {
+      "t": 1167,
+      "lead": "Anti-Gravity copies Codex.",
+      "text": "Google's own demo opens a folder named Codex",
+      "detail": "He blames internal politics after Google bought the Windsurf founders, which retired the Gemini CLI team's work."
+    },
+    {
+      "t": 1350,
+      "lead": "Move off Google products.",
+      "text": "Google has the infrastructure, TPUs and talent, but teams never stay together long enough",
+      "detail": "He says Cursor has a better chance than Google of making useful dev tools."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

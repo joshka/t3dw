@@ -1,0 +1,405 @@
+{
+  "video": {
+    "id": "1p334v40npw",
+    "title": "I'm scared to make this video",
+    "url": "https://youtu.be/1p334v40npw",
+    "date": "2026-05-20",
+    "duration": 1416,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Google's pattern of failures"
+      },
+      {
+        "start": 95,
+        "title": "Trigger.dev sponsor segment"
+      },
+      {
+        "start": 186,
+        "title": "Gemini 3.5 Flash critique"
+      },
+      {
+        "start": 346,
+        "title": "Cost and performance analysis"
+      },
+      {
+        "start": 512,
+        "title": "Real-world testing failures"
+      },
+      {
+        "start": 592,
+        "title": "Anti-gravity CLI disaster"
+      },
+      {
+        "start": 744,
+        "title": "Open-source strategy shifts"
+      },
+      {
+        "start": 864,
+        "title": "Google Cloud and Railway"
+      },
+      {
+        "start": 1072,
+        "title": "Internal culture and politics"
+      },
+      {
+        "start": 1243,
+        "title": "Final thoughts on Google"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 89,
+      "title": "Why he is scared to criticize Google",
+      "summary": "Theo says a past Anti-Gravity critique got demonetized and manually flagged as enabling dishonest behavior. He previews Google I/O topics: Gemini 3.5 Flash, the Anti-Gravity CLI ending open source support, and Google Cloud banning Railway's account, which spends over $2 million a month.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Google",
+        "Gemini 3.5 Flash",
+        "Antigravity",
+        "Railway",
+        "Google Cloud",
+        "YouTube"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "YouTube manually flagged his earlier Anti-Gravity video as enabling dishonest behavior, which killed distribution for several videos.",
+          "kind": "claim"
+        },
+        {
+          "t": 66,
+          "text": "Google Cloud banned Railway's account, which spends over $2 million a month, taking Railway's service down.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 89,
+      "end": 186,
+      "title": "Trigger.dev sponsor read",
+      "summary": "Trigger.dev runs multi-step TypeScript jobs with real-time progress UI. Ben built it into BTCA web, shown cloning the Bun repo to measure how much is Zig versus Rust with each step visible, and it works on local dev servers.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Trigger.dev",
+        "BTCA",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 186,
+      "end": 331,
+      "title": "Gemini 3.5 Flash benchmark results",
+      "summary": "Theo calls 3.5 Flash Google's best model and notes Gemini 2.0 Flash was the model T3 Chat pushed the most tokens through. It beats Gemini 3.1 Pro on nearly every benchmark, scores near GPT-5.5 on Terminal Bench, trails Opus on SWE-Bench Pro, underperforms 3.1 Pro on SkateBench, and hits near 300 tokens per second on Artificial Analysis.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Gemini 3.5 Flash",
+        "Gemini 3.1 Pro",
+        "Gemini 2.0 Flash",
+        "GPT-5.5",
+        "Opus 4.7",
+        "T3 Chat",
+        "SkateBench",
+        "Terminal Bench",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 223,
+          "text": "Gemini 3.5 Flash underperformed Gemini 3.1 Pro on SkateBench, suggesting less world knowledge.",
+          "kind": "claim"
+        },
+        {
+          "t": 245,
+          "text": "Google focused 3.5 Flash on agentic coding capability rather than knowledge.",
+          "kind": "claim"
+        },
+        {
+          "t": 201,
+          "text": "Google deprecated Gemini 2.0 Flash and pushed T3 Chat to models up to 30 times more expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 331,
+      "end": 513,
+      "title": "3.5 Flash pricing and token waste",
+      "summary": "3.5 Flash costs $1.50 per million input and $9 per million output, triple 3 Flash ($0.50/$3) and over 20x 2.0 Flash ($0.10/$0.40). On Artificial Analysis GPT-5.5 medium used 22 million output tokens versus 240 million for DeepSeek V4 Flash and 200 million for Sonnet, and 3.5 Flash ends up the fourth most expensive model tested, almost twice 3.1 Pro.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Gemini 3.5 Flash",
+        "Gemini 3 Flash",
+        "Gemini 2.0 Flash",
+        "Gemini 3.1 Pro",
+        "GPT-5.5",
+        "DeepSeek V4 Flash",
+        "Sonnet",
+        "GPT-5.4 mini",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 353,
+          "text": "Google left prices off the announcement page because they tripled the Flash price again.",
+          "kind": "claim"
+        },
+        {
+          "t": 420,
+          "text": "OpenAI is the only lab taking token efficiency seriously.",
+          "kind": "claim"
+        },
+        {
+          "t": 491,
+          "text": "A model 2x faster that generates 4x the tokens it needs ends up 2x slower at finishing tasks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 513,
+      "end": 596,
+      "title": "3.5 Flash fails the Fish Slap rewrite",
+      "summary": "Asked to rewrite his game Fish Slap from the original source, 3.5 Flash is the only model that produced broken code without running or checking anything. After a fix the feeding and aging mechanics still failed and generated images lacked transparency, while GPT-5.5 did it well and even made a 3D version.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "Gemini 3.5 Flash",
+        "GPT-5.5",
+        "Fish Slap"
+      ],
+      "claims": [
+        {
+          "t": 536,
+          "text": "Gemini 3.5 Flash is the only model he tested that failed to produce a working Fish Slap rewrite.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 596,
+      "end": 698,
+      "title": "Anti-Gravity CLI bugs",
+      "summary": "In Ghostty the Anti-Gravity CLI's scroll inserts old inputs, Ctrl+C won't exit, it re-signs in every launch, shows his email with no way to hide it, and leaves stale UI and a jumping input box. He calls it the buggiest CLI he has used in a while.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Antigravity",
+        "Ghostty",
+        "Gemini 3.5 Flash"
+      ],
+      "claims": [
+        {
+          "t": 675,
+          "text": "The Anti-Gravity CLI is the buggiest CLI he has used in a while.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 698,
+      "end": 857,
+      "title": "Gemini CLI replaced by closed source CLI",
+      "summary": "Gemini CLI was open source with over 100k stars and 6,000 merged PRs, and Chinese labs used it as a base. Google is folding it into a closed source Anti-Gravity CLI written in Go, and on June 18 Gemini CLI and Code Assist stop serving Google AI Pro and Ultra subscribers.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Antigravity",
+        "Gemini Code Assist",
+        "Google AI Pro",
+        "Google AI Ultra",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 812,
+          "text": "From June 18, Google AI Pro and Ultra subscribers can only use Gemini models in coding tools through Antigravity.",
+          "kind": "claim"
+        },
+        {
+          "t": 835,
+          "text": "Google killed a promising open source CLI for a closed source one that does not function.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 857,
+      "end": 1037,
+      "title": "Google Cloud takes down Railway",
+      "summary": "Theo nearly joined Railway as its fourth employee in 2021 before Jake encouraged him to start his own company. Railway moved servers to its own metal but its web layer and CDN still ran on Google Cloud, which blocked the account; he compares it to Google deleting UniSuper's cloud subscription, saved only by a backup at another provider.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "engineering-careers"
+      ],
+      "things": [
+        "Railway",
+        "Google Cloud",
+        "Jake",
+        "UniSuper",
+        "Azure",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 924,
+          "text": "Google Cloud blocking Railway's account took every web-facing Railway service offline.",
+          "kind": "claim"
+        },
+        {
+          "t": 1014,
+          "text": "These failures are specific to Google Cloud; Azure and AWS would not delete a customer spending $2 million a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 924,
+          "text": "Railway will likely move off Google Cloud soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1037,
+      "end": 1167,
+      "title": "Why he held back criticism of Google",
+      "summary": "His earlier Google Cloud video performed badly, he fears YouTube punishment after a reverted demonetization, and Gemini CLI team members Dimitri, Jack and Gal handled his private feedback well. He only goes public when private complaints are ignored, which is why he is hard on Anthropic and quiet on OpenAI.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Google Cloud",
+        "YouTube",
+        "Dimitri",
+        "Jack",
+        "Gal",
+        "Gemini CLI",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1125,
+          "text": "OpenAI usually fixes issues he reports privately, so he rarely complains about them publicly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1167,
+      "end": 1283,
+      "title": "Anti-Gravity team copies Codex",
+      "summary": "The new Anti-Gravity app looks like the Codex app, and Google's own announcement demo opens a folder named Codex. Theo blames internal politics after Google bought the Windsurf founders, retiring the Gemini CLI team's work, and says Google still hasn't cracked RL so models burn tokens without checking their work.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Antigravity",
+        "Codex",
+        "Windsurf",
+        "Gemini CLI"
+      ],
+      "claims": [
+        {
+          "t": 1190,
+          "text": "Google's official Antigravity announcement video shows a folder named Codex.",
+          "kind": "claim"
+        },
+        {
+          "t": 1259,
+          "text": "Google's models don't know how to check their own work and burn tokens for no reason.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1283,
+      "end": 1394,
+      "title": "Google cannot be trusted",
+      "summary": "Theo says Cursor has a better chance of making useful dev tools than Google and urges people to DM Dimitri, Jack and Gal. He argues Google has the infrastructure, TPUs and talent but no team stays together long enough, and he tells viewers to move off Google products.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "other-models"
+      ],
+      "things": [
+        "Google",
+        "Cursor",
+        "Dimitri",
+        "Jack",
+        "Gal",
+        "Railway"
+      ],
+      "claims": [
+        {
+          "t": 1283,
+          "text": "Cursor has a much bigger chance of making useful things for devs than Google.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1372,
+          "text": "If you build on Google products, move off them because none of it can be trusted.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1394,
+      "end": 1420,
+      "title": "Closing worries and sign-off",
+      "summary": "Theo repeats that his career rests on YouTube, hopes the video still reaches feeds, and asks viewers whether he is overreacting.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "YouTube",
+        "Google"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 89,
+      "name": "Trigger.dev",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Ben built it into BTCA web; the demo runs a multi-step job cloning the Bun repo with each step visible live."
+    }
+  ]
+}
