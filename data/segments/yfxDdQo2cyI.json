@@ -118,7 +118,8 @@
       "summary": "He splits the options into serverless (Vercel, Netlify, Cloudflare, AWS Lambda) and VPS (AWS EC2/EKS, Railway, Render, Fly.io, DigitalOcean, Hetzner, OVH), dismissing GCP and Azure as choices people already know they need. He recommends starting with serverless since 98%+ of apps run fine on it.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Vercel",
@@ -156,7 +157,8 @@
       "summary": "Lambda is hard to set up even with SST, Pulumi or Terraform, lacks usable concurrency, and Amplify is a joke. Rewriting in Rust won't fix cold starts dominated by database connections, and HTTP streaming for Next.js was long broken.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "AWS Lambda",
@@ -181,7 +183,8 @@
       "summary": "Cloudflare runs JS files in V8 isolates on workerd, giving near-zero cold starts and CPU-time-only billing, which makes it much cheaper. It is not Node, so file I/O, many database drivers and native packages like sharp and ffmpeg fail, and he has always given up on WASM workarounds.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Cloudflare",
@@ -212,7 +215,8 @@
       "summary": "Netlify wraps Lambda with CDN, strong GitHub integrations and open source support, and he has never regretted using it. Its main gap is per-request instances without concurrency, offset by background jobs and queues that beat Vercel early.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Netlify",
@@ -228,7 +232,8 @@
       "summary": "He calls the Cloudflare dashboard unrecoverable garbage tied to global outages, notes Pages is being merged into Workers with poor docs, and describes an exec taking seven pages of his notes. Free egress may not stay free in enterprise tiers; hiring Dylan Mulroy may help, but Cloudflare's DX is second worst after AWS.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Cloudflare",
@@ -260,7 +265,8 @@
       "summary": "Nearly everything he has shipped to the web recently runs on Vercel for its GitHub integration, free tier, billing and Next.js support. Fluid Compute mimics Cloudflare's CPU-time pricing and workflow primitives add reliability.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Vercel",
@@ -277,7 +283,8 @@
       "summary": "Compute is often cheaper than Lambda thanks to concurrency, but the $20 per seat pricing grows with team size and nearly all viral Vercel bills came from bandwidth on large static assets. He advises keeping assets over about 400 KB off the CDN and using Blob or UploadThing instead.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Vercel",
@@ -311,7 +318,8 @@
       "summary": "Hetzner and OVH are cheap but Hetzner flagged his Gmail signup and is known for bans that take down production. They offer no integrations, and EU locations aren't near services like PlanetScale, adding latency to save a dollar a month.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Hetzner",
@@ -333,7 +341,8 @@
       "summary": "DigitalOcean's docs taught him to host Minecraft servers and still rank in searches, and it is used by companies like Character AI. Base droplets are $4 for 512 MB, while Hetzner's headline $4 box with 4 GB RAM only applies to cost-optimized EU servers, with regular US-equivalent tiers costing more.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "DigitalOcean",
@@ -356,7 +365,8 @@
       "summary": "A few dollars a month is irrelevant next to the $200 a month he pays each for Claude and Codex. DigitalOcean now markets itself as an inference cloud, which he reads as a sign it may be circling the drain and risk a Heroku-style shutdown.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "DigitalOcean",
@@ -379,7 +389,8 @@
       "summary": "He dropped Fly as a sponsor after its layoffs but praises its Elixir-native, world-class DX, preview environments, OSS sponsorship and Sprites sandboxes for agents. Flame lets one function, like FFmpeg thumbnailing, run on a spun-up GPU box as if called locally.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Fly.io",
@@ -399,7 +410,8 @@
       "summary": "His Fly databases failed multiple times and many customers move databases to PlanetScale, though Fly now offers managed DBs. He watched Fly staff get laid off at ElixirConf 2024 and rates Fly the highest risk of shutting down, above DigitalOcean.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Fly.io",
@@ -422,7 +434,8 @@
       "summary": "Render targets Heroku migrations, has solid revenue and funding, a decent free tier, good GitHub integration and preview environments. Downsides are subscription pricing, a separate cron fee, and egress at $15 per extra 100 GB beyond 500 GB on the $20 tier.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Render",
@@ -445,7 +458,8 @@
       "summary": "He was nearly engineer four at Railway in 2021 and has used it for five years, praising its CLI, docs, service dashboard, DB setup and performance. Flaws include private-only object storage, free egress he doubts will last, and SSL/DNS dashboard confusion; service egress is 5 cents per GB and storage 1.5 cents per GB per month.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Railway",
@@ -477,7 +491,8 @@
       "summary": "Railway just raised $100 million and was near profitable. AWS is reliable and integrated with everything, but a 2 GB 1 vCPU EC2 box costs $22 a month, setup and IAM are painful, and he tells viewers seeking advice not to deploy to AWS.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Railway",
@@ -515,7 +530,8 @@
       "summary": "Top recommendations are Railway, Vercel and Render. Specific-need tier holds Netlify, Cloudflare, Hetzner and Fly.io, and AWS Lambda, EC2, GCP, Azure and IBM Cloud go in a tier for employer-chosen setups.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "web-dev"
       ],
       "things": [
         "Railway",

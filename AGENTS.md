@@ -22,6 +22,7 @@ pnpm pull [--limit N] [--refresh]   # yt-dlp: latest 30 uploads; new ones -> cac
 pnpm segment [--force] [<id>...]   # transcripts -> data/segments/<id>.json (model via --model; Opus 5.5 is the agreed default)
 pnpm digest [--force] [<id>...]    # segments + transcript -> data/digests/<id>.json, newest first (Opus 5.5)
 pnpm arcs [--force] [--dry] [<slug>...]  # topic segments, oldest first -> data/arcs/<slug>.json "where things stand" (Opus 5.5)
+pnpm retag <slug>... [--dry] [-- <id>...]   # tag existing segments with topics added later (reads segment summaries, not transcripts)
 pnpm embed                         # segments -> embeddings in cache/index.db -> data/related.json (OpenAI)
 pnpm check [<id>...]               # free checks: schemas, segment coverage, digest shape, style rules, numbers/quotes vs captions, arc links/figures/staleness
 pnpm sync [--no-push] [--dry]      # the scheduled run: pull, segment, digest, check, commit each passing video, arcs, embed, build, push

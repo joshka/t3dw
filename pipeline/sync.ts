@@ -5,6 +5,7 @@
 //   pnpm sync --no-push       commit locally, don't push
 //   pnpm sync --dry           show what would run, no API calls, no commits
 //   pnpm sync --release <id>  publish a held video as it stands in cache/held/<id>/ (after you've read or fixed it)
+//                             (held before its digest was written: writes the digest and checks it like a new one)
 //   pnpm sync --retry <id>    drop a held video's files and regenerate it on this run
 //   pnpm sync --report        held videos and arcs, proposed topics, names the glossary doesn't know (no run)
 //
@@ -212,8 +213,18 @@ for (const id of opts.release!) {
     continue;
   }
   for (const [name, to] of Object.entries(FILES)) if (existsSync(join(dir, `${name}.json`))) renameSync(join(dir, `${name}.json`), join(to, `${id}.json`));
-  const errors = check([id]).problems(id).filter((p) => p.startsWith("error:"));
-  if (!existsSync(join(DIGESTS, `${id}.json`))) errors.push("error: no digest (use --retry to regenerate)");
+  let errors = check([id]).problems(id).filter((p) => p.startsWith("error:"));
+  // held at the segment check (a new: topic, now added or renamed): the digest was never written, so write it
+  // now and gate it like a fresh one, warnings included, since nobody has read it yet
+  if (!errors.length && !existsSync(join(DIGESTS, `${id}.json`))) {
+    const r = node("digest.ts", ["--", id]);
+    errors = r.ok ? check([id]).problems(id) : [`error: digest failed: ${r.out.trim().split("\n").slice(-3).join(" ")}`];
+    if (errors.length) {
+      hold(id, "release digest", errors);
+      newlyHeld.push(id);
+      continue;
+    }
+  }
   if (errors.length) {
     hold(id, "release", errors);
     failures.push(`release ${id}: ${errors[0]}`);

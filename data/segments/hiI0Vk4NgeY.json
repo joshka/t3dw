@@ -136,7 +136,8 @@
       "summary": "Meta built its own system around Mercurial because giant checkouts didn't work with Git, and Graphite brought Meta-style stacked diffs to GitHub before joining Cursor. Both Anthropic and OpenAI use monorepos, with OpenAI's code in openai/openai on GitHub.",
       "kind": "tangent",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Meta",
@@ -162,7 +163,8 @@
       "summary": "Anthropic built Scion plus the Antique review tool and code search in 5 months. Main branch history is almost 100 GB, the working copy over 25 GB, and 25 million CI checkouts a day would mean 600 PB of Git traffic, so several hundred Git mirrors were not enough and agents are always online anyway.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Scion",
@@ -187,7 +189,8 @@
       "summary": "Scion assumes clients are always online, puts history, blame, commits and merges on the server, exposes all queries via API, scales horizontally with no materialized repo copy, makes commits lock-free, discourages refs, and treats working copies as optional and sparse.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Scion"
@@ -207,7 +210,8 @@
       "summary": "Change sets list changed files with pointers to full file contents in blob storage, with metadata in Spanner and separate author and committer fields. Blame, path history and commit skip lists are recursively derived data, so the server can add indices without changing clients.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Scion",
@@ -228,7 +232,8 @@
       "summary": "Diffs are computed on demand from immutable content-addressed blobs, so servers cache without coordination. Clients request wanted trees and blobs through a node daemon, regional caches and authoritative servers, each tier above 99% cache hit rate, with a footprint 200x smaller than the old Git mirrors.",
       "kind": "point",
       "topics": [
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Scion",
@@ -339,7 +344,8 @@
       "kind": "point",
       "topics": [
         "other-models",
-        "compute-and-infra"
+        "compute-and-infra",
+        "open-source"
       ],
       "things": [
         "Gemini 4 Argon",
@@ -418,7 +424,8 @@
       "kind": "point",
       "topics": [
         "compute-and-infra",
-        "long-running-agents"
+        "long-running-agents",
+        "open-source"
       ],
       "things": [
         "Scion",
