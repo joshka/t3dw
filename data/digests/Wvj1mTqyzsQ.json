@@ -1,0 +1,89 @@
+{
+  "id": "Wvj1mTqyzsQ",
+  "tldr": "Claude Code's full source leaked via npm source maps, and Theo says Anthropic should open source it.",
+  "watch": "<b>Skim 13:07–34:00</b> for the leaked features and his advice",
+  "summary": "Anthropic shipped source maps in the Claude Code npm package, exposing about 390,000 lines of TypeScript for a harness it had kept closed as its secret sauce. Theo got a local build running with Ben's help and walked through unreleased features like Buddy, dream mode, coordinator mode, UltraPlan and Kairos. He dismisses the theories that the leak was intentional or caused by a Bun bug, and argues competitors gain little because Claude Code scores worst among Opus harnesses. Anthropic called it a human packaging error and is sending DMCAs, some to people who only forked the public repo. He says Anthropic should commit to an open source timeline, let engineers talk about the leaked work, and stop the DMCAs.",
+  "points": [
+    {
+      "t": 171,
+      "lead": "Source maps exposed the code.",
+      "text": "They map the 13 MB minified cli.js back to the original TypeScript",
+      "detail": "Tools like Sentry host source maps privately so users never see them. Anthropic leaked source this way once before in an early release and DMCA'd hundreds of repos."
+    },
+    {
+      "t": 475,
+      "lead": "Probably added for better logs.",
+      "text": "His guess is Anthropic wanted production errors while investigating rate limit complaints",
+      "detail": "He says he has no proof or inside info. Ben helped him rebuild missing internal packages to get it running, and also added GPT models and Doom."
+    },
+    {
+      "t": 607,
+      "lead": "It was not intentional.",
+      "text": "Anthropic pulled the npm release and is DMCA'ing even forks of the public repo",
+      "detail": "The Bun serve source map bug doesn't apply either. Jared, Bun's creator, confirmed Claude Code doesn't use Bun serve ([12:21](https://youtu.be/Wvj1mTqyzsQ?t=741))."
+    },
+    {
+      "t": 787,
+      "lead": "Claude Code is a bad harness to copy.",
+      "text": "Opus scored 77% in Claude Code and 93% in Codium's harness on Matt's benchmark",
+      "detail": "On Terminal Bench Claude Code ranks 39th and is last among Opus harnesses. The source references Open Code to match its scrolling behavior."
+    },
+    {
+      "t": 972,
+      "lead": "Missing packages are being squatted.",
+      "text": "Internal workspace packages were registered on npm, likely for malicious use",
+      "detail": "Building the leak blindly could install them. His own build runs in pink and hides the email Claude Code shows on launch."
+    },
+    {
+      "t": 1083,
+      "lead": "Unreleased features in the source.",
+      "text": "Buddy, dream mode, coordinator mode, UltraPlan, UltraReview, auto mode, an undercover flag",
+      "detail": "- Buddy is a companion meant to hatch between April 1st and 7th.\n- Dream mode runs background agents to consolidate memories from past sessions.\n- The undercover flag hides Claude Code use when employees file external PRs and includes \"Do not blow your cover.\""
+    },
+    {
+      "t": 1239,
+      "lead": "Swear detection and anti-distillation.",
+      "text": "A regex flags users swearing, fake tool calls poison data for distillers",
+      "detail": "Feature flags moved to GrowthBook from Statsig, which OpenAI acquired. Random IDs use an avoid list for swear words."
+    },
+    {
+      "t": 1374,
+      "lead": "CLAUDE.md is reinserted every turn.",
+      "text": "Subagents share the prompt cache, and there are five compaction strategies",
+      "detail": "Sharing the cache cuts the cost of coordinator mode, which spins up five or more instances. He finds OpenAI's compaction better since 5.3 Codex."
+    },
+    {
+      "t": 1577,
+      "lead": "Claude rated the code 7/10.",
+      "text": "38 uses of any, god files over 5,000 lines, 1,000+ flag references",
+      "detail": "No tests are in the source maps. The TypeScript alone is about 390,000 lines, while Codex's Rust code is over 515,000 ([29:24](https://youtu.be/Wvj1mTqyzsQ?t=1764))."
+    },
+    {
+      "t": 1735,
+      "lead": "Anthropic blamed human error.",
+      "text": "No customer data or credentials exposed, measures coming to prevent a repeat",
+      "detail": ""
+    },
+    {
+      "t": 1802,
+      "lead": "Kairos is an always-on Claude.",
+      "text": "Wakes on a heartbeat, edits files and updates PRs when feedback lands",
+      "detail": ""
+    },
+    {
+      "t": 1958,
+      "lead": "Commit to open sourcing it.",
+      "text": "A roadmap within a month or two, and staff explaining leaked features daily",
+      "detail": "The secret sauce and feature hiding reasons no longer hold."
+    },
+    {
+      "t": 2203,
+      "lead": "Stop sending DMCAs.",
+      "text": "He points to OpenAI's Jason joking about a T3 Code UI bug as the model",
+      "detail": "\"You're going to become the worst and least respected lab in the industry if you don't let your devs do the right thing here.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
