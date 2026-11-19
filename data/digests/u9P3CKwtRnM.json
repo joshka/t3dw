@@ -1,0 +1,71 @@
+{
+  "id": "u9P3CKwtRnM",
+  "tldr": "Theo now replaces many libraries with prompted code, and thinks prompts are becoming the new library.",
+  "watch": "<b>Skim 6:49–25:34</b> for Takumi, the decision chart and Anthropic's Ink and Bun choices",
+  "summary": "Theo has started ripping out libraries and rewriting them with prompts. He replaced Takumi in T3 Chat Wrapped after it took production down, and antirez is swapping C++ dependencies in Redis for vibe-coded C. He argues that AI makes coding a library yourself easier, while npm exploits make every dependency feel riskier. Anthropic privately rewrote Ink for Claude Code but bought Bun, because Bun wraps the whole project and can't be vibe coded around. He thinks the traits that made a package worth installing now make it easy for AI to replace, and that prompts are becoming the new library.",
+  "points": [
+    {
+      "t": 89,
+      "lead": "Redis is dropping C++ deps.",
+      "text": "Antirez's PR removes 4,000 lines and adds 400 of vibe-coded C",
+      "detail": "Written with Claude Code on Opus 4.5, tested against the original, reviewed by Codex. fast_float went because it needs g++, which many Linux distros lack ([9:47](https://youtu.be/u9P3CKwtRnM?t=587))."
+    },
+    {
+      "t": 236,
+      "lead": "AI code beats is-odd and leftpad.",
+      "text": "Generated code avoids the supply chain and versioning risks of tiny packages",
+      "detail": "He says the people mocking these packages also complain about AI code, even though AI is a net win for the devs who would install is-odd."
+    },
+    {
+      "t": 430,
+      "lead": "Takumi got replaced.",
+      "text": "Its Rust bindings took T3 Chat production down for about 25 seconds",
+      "detail": "He vibe-coded a client-side canvas renderer instead. It's slower, and shared links lose their image. Agents failed at spacing, word wrapping and layout, so he fixed much of it by hand."
+    },
+    {
+      "t": 653,
+      "lead": "Some libraries still earn their place.",
+      "text": "He still uses state management libraries and values Next.js for extensibility",
+      "detail": "With Vite plus React he can't easily server render docs, blogs or terms pages."
+    },
+    {
+      "t": 833,
+      "lead": "His own sync engine was a mistake.",
+      "text": "He moved T3 Chat to Convex, which also lives in the codebase for AI tools",
+      "detail": ""
+    },
+    {
+      "t": 902,
+      "lead": "Prompt an agent instead of installing.",
+      "text": "Copy a library's API like Zustand and have an agent build only the parts you need",
+      "detail": "Peter Steinberger now prefers prompt requests to pull requests. Difficulty has gone down and perceived risk has gone up since the npm exploits."
+    },
+    {
+      "t": 1104,
+      "lead": "Tiny package downloads are rising.",
+      "text": "is-odd holds steady and leftpad keeps climbing, though padding is built into JavaScript",
+      "detail": "He puts this down to more inexperienced people coding with AI."
+    },
+    {
+      "t": 1349,
+      "lead": "Anthropic forked Ink and bought Bun.",
+      "text": "Ink was cheap to rewrite privately, Bun wraps all of Claude Code",
+      "detail": "Ink's creator is busy defending his country, so Sindre Sorhus largely maintains it. Bun builds, bundles and runs Claude Code ([24:25](https://youtu.be/u9P3CKwtRnM?t=1465))."
+    },
+    {
+      "t": 1534,
+      "lead": "Code in the repo helps agents.",
+      "text": "shadcn copies components in, and BTCA clones repos so agents search real code",
+      "detail": "He finds BTCA more reliable than doc-indexing MCPs like Context7."
+    },
+    {
+      "t": 1713,
+      "lead": "Popular packages are now easy to replace.",
+      "text": "An annoying problem with a simple, popular solution is all in the training data",
+      "detail": "Simon Willison says he wouldn't build his S3 credentials package today. Theo ran Matt Pocock's agents.md cleanup prompt as an example of something that could have been a paid library ([29:40](https://youtu.be/u9P3CKwtRnM?t=1780))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,433 @@
+{
+  "video": {
+    "id": "u9P3CKwtRnM",
+    "title": "I don’t really use libraries anymore",
+    "url": "https://youtu.be/u9P3CKwtRnM",
+    "date": "2026-01-23",
+    "duration": 1924,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The decline of libraries"
+      },
+      {
+        "start": 137,
+        "title": "Code review with AI"
+      },
+      {
+        "start": 232,
+        "title": "Library risk and AI"
+      },
+      {
+        "start": 424,
+        "title": "Rewriting complex libraries"
+      },
+      {
+        "start": 553,
+        "title": "When libraries still matter"
+      },
+      {
+        "start": 720,
+        "title": "Complexity vs capability"
+      },
+      {
+        "start": 885,
+        "title": "Prompts as the new library"
+      },
+      {
+        "start": 1045,
+        "title": "The future of open source"
+      },
+      {
+        "start": 1150,
+        "title": "Library relationships"
+      },
+      {
+        "start": 1366,
+        "title": "Forking vs buying"
+      },
+      {
+        "start": 1505,
+        "title": "AI-friendly codebases"
+      },
+      {
+        "start": 1648,
+        "title": "Prompt-based development"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 133,
+      "title": "AI is making libraries less useful",
+      "summary": "Theo says he increasingly rips out libraries and rewrites them with prompts, citing Takumi failing to bundle for T3 Chat Wrapped. Antirez is replacing C++ dependencies in Redis with vibe-coded C, one PR removing 4,000 lines and adding 400, written with Claude Code on Opus 4.5 and reviewed by Codex.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Takumi",
+        "T3 Chat",
+        "Redis",
+        "antirez",
+        "Claude Code",
+        "Opus 4.5",
+        "Codex",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 133,
+      "end": 236,
+      "title": "CodeRabbit sponsor read",
+      "summary": "Theo's team has used CodeRabbit for about a year for PR review. He pairs its CLI with Claude Code so agents review and fix their own changes before a PR, and it also runs inside VS Code, Windsurf and Cursor.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "Claude Code",
+        "VS Code",
+        "Windsurf",
+        "Cursor",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 236,
+      "end": 409,
+      "title": "Tiny packages like is-odd and leftpad",
+      "summary": "Critics of is-odd and leftpad are right that they add supply chain, versioning and dependency-chain risk for code anyone should write. Theo argues AI-generated code removes those risks for less capable devs, so the same critics should welcome it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "is-odd",
+        "leftpad",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "People who complain about trivial npm packages also complain about AI code, even though AI code solves the problem those packages create.",
+          "kind": "claim"
+        },
+        {
+          "t": 385,
+          "text": "For tiny libraries, AI-generated replacements are a net win for less experienced developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 409,
+      "end": 565,
+      "title": "Replacing Takumi for T3 Chat Wrapped",
+      "summary": "Takumi renders JSX to images in Rust, but its bindings broke deployments on Vercel and took T3 Chat production down for about 25 seconds. Theo vibe-coded a client-side canvas renderer instead, accepting worse performance and no server images for shared links, and had to hand-fix spacing, word wrapping and layout where agents failed.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "t3-code"
+      ],
+      "things": [
+        "Takumi",
+        "Vercel",
+        "T3 Chat",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 519,
+          "text": "AI agents become much less useful once work gets into canvas rasterization, spacing and layout details.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 565,
+      "end": 653,
+      "title": "fast_float in Redis and library categories",
+      "summary": "Antirez removed fast_float because it required g++, which many Linux distros lack, blocking Redis builds. Theo sorts libraries into ones beyond your knowledge, like is-odd for beginners, and ones within your knowledge you avoid because they are tedious, like Takumi for him.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "fast_float",
+        "Redis",
+        "antirez",
+        "Webpack",
+        "Takumi"
+      ],
+      "claims": [
+        {
+          "t": 565,
+          "text": "Expecting other people's code to behave in your codebase like your own code is unrealistic, which is why tools like Webpack persist.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 653,
+      "end": 766,
+      "title": "Tedious libraries, state management and Next.js",
+      "summary": "Theo still prefers existing state management libraries and values frameworks like Next.js for extensibility such as auth, SEO and server rendering. Moving to Vite plus React has left him unable to server render docs, blogs or terms pages easily.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vite",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 720,
+          "text": "Theo has regretted picking Next.js before but never because it lacked functionality he needed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 766,
+      "end": 902,
+      "title": "Complexity versus capability chart and Convex",
+      "summary": "Willingness to adopt a dependency drops as your capability rises relative to problem complexity. Theo built his own sync engine for T3 Chat, regretted it, and moved to Convex, which also helps AI tools because its code lives in the codebase.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "is-odd"
+      ],
+      "claims": [
+        {
+          "t": 880,
+          "text": "The willingness to pull in dependencies has changed because a dependency can now serve as a reference for an agent to rebuild.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 902,
+      "end": 1037,
+      "title": "Prompt requests and the new dependency math",
+      "summary": "Peter Steinberger prefers prompt requests to pull requests. Theo suggests copying a library's API like Zustand and telling an agent to implement only the parts you need, since difficulty has dropped while perceived risk has risen after npm exploits.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "code-review"
+      ],
+      "things": [
+        "Peter Steinberger",
+        "Zustand",
+        "Next.js",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 1015,
+          "text": "The cost of implementing things has gone down while the perceived risk of each dependency has gone up, changing adoption math.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1037,
+      "end": 1147,
+      "title": "Open source funding and rising downloads",
+      "summary": "Simon Willison and others argue libraries are dying, but critical projects like FFmpeg cannot be vibe coded and open source funding is unsustainable. npm trends show is-odd steady and leftpad rising, despite padStart being built into JavaScript, because more inexperienced people are coding.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "FFmpeg",
+        "is-odd",
+        "leftpad",
+        "Simon Willison",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 1081,
+          "text": "Theo guessed and confirmed that trivial packages are being downloaded more, not less, due to AI-driven growth in coding.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1147,
+      "end": 1215,
+      "title": "Decision tree for depending on a library",
+      "summary": "Theo frames adoption as questions of whether you can influence the library, have capacity to contribute and how strategically important it is, landing as user, backer, contributor or maintainer. Being able to fork or rebuild changes that calculation.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 1215,
+      "end": 1349,
+      "title": "Ink, terminal rendering and its maintainers",
+      "summary": "Ink is React for CLIs and underlies most coding CLIs, with npm downloads skyrocketing. Claude Code's flicker is blamed on Ink, but Theo says the standard versus alternate buffer choice explains UX differences with Open Code; Ink's creator is busy defending his country so Sindre Sorhus largely maintains it.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "web-dev"
+      ],
+      "things": [
+        "Ink",
+        "Claude Code",
+        "Codex",
+        "Open Code",
+        "React Native",
+        "Sindre Sorhus",
+        "Ky"
+      ],
+      "claims": [
+        {
+          "t": 1261,
+          "text": "The Claude Code flicker problem is not really Ink's fault but comes from terminal buffer rendering choices.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1349,
+      "end": 1534,
+      "title": "Anthropic forked Ink and bought Bun",
+      "summary": "Anthropic privately rewrote Ink for Claude Code instead of contributing, because maintaining it internally is cheap. Bun wraps Claude Code entirely, building, bundling and running it, so acquiring Bun made sense where rewriting it would not.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Ink",
+        "Bun",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 1510,
+          "text": "Developers need to reassess which dependencies are worth forking, rebuilding, funding or avoiding.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1534,
+      "end": 1647,
+      "title": "shadcn and code living in the repo",
+      "summary": "shadcn copies components into your codebase instead of installing packages, and is moving from Radix to Base UI. BTCA clones a library's repo so agents search real code, which Theo finds more reliable than doc-indexing MCPs like Context7.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "harnesses"
+      ],
+      "things": [
+        "shadcn/ui",
+        "Radix",
+        "Base UI",
+        "BTCA",
+        "Context7"
+      ],
+      "claims": [
+        {
+          "t": 1580,
+          "text": "AI tools are better at navigating real code than poorly formatted docs or MCP-indexed documentation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1647,
+      "end": 1780,
+      "title": "Prompts instead of packages",
+      "summary": "Simon Willison built his S3 credentials package because IAM policies were annoying, but says LLMs now handle that. Theo shares prompts instead of code, and argues the traits that made a package worth installing (annoying problem, simple solution, popular) now make it easy for AI to replace.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Simon Willison",
+        "Django",
+        "UploadThing",
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 1735,
+          "text": "The same characteristics that made a package worth installing now make it worth replacing with AI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1758,
+          "text": "New libraries get less attention because agents don't know them, while code in your repo is something agents do know.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1780,
+      "end": 1896,
+      "title": "Matt Pocock's agents.md cleanup prompt demo",
+      "summary": "Theo runs Matt Pocock's prompt for refactoring an agents.md file with progressive disclosure, which found no contradictions and flagged rules he disagrees with removing. In T3 Chat it compared his global and project Claude.md usefully, which he says could have been a paid library.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "web-dev"
+      ],
+      "things": [
+        "Matt Pocock",
+        "Claude Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1780,
+          "text": "Prompts are becoming the new library and more projects will ship as copy-paste prompts.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1896,
+      "end": 1930,
+      "title": "Closing question to viewers",
+      "summary": "Theo asks whether viewers will uninstall their npm packages and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 133,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team has used it about a year and refuses to switch; its CLI with Claude Code cut copy-paste review loops and prevented T3 Chat bugs and outages."
+    }
+  ]
+}
