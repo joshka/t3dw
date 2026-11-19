@@ -1,0 +1,368 @@
+{
+  "video": {
+    "id": "XFSwfwiM8nk",
+    "title": "Linus Entered the AI Debate",
+    "url": "https://youtu.be/XFSwfwiM8nk",
+    "date": "2026-08-03",
+    "duration": 1417,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Linux AI controversy"
+      },
+      {
+        "start": 88,
+        "title": "Sponsor: Macroscope"
+      },
+      {
+        "start": 161,
+        "title": "Understanding Sashiko"
+      },
+      {
+        "start": 318,
+        "title": "Evolution of AI bug reports"
+      },
+      {
+        "start": 490,
+        "title": "Security in the age of AI"
+      },
+      {
+        "start": 542,
+        "title": "Linus's response to critics"
+      },
+      {
+        "start": 707,
+        "title": "Supporting maintainer health"
+      },
+      {
+        "start": 855,
+        "title": "Ethics in open source"
+      },
+      {
+        "start": 1003,
+        "title": "TypeScript and AI parallels"
+      },
+      {
+        "start": 1386,
+        "title": "Embracing AI tools"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 87,
+      "title": "Linus says Linux is not anti-AI",
+      "summary": "Theo opens with Linus Torvalds' mailing list email saying Linux is not an anti-AI project and objectors can fork it or walk away. He frames this as anti-AI holdouts coming around, with even ThePrimeagen finding uses for the tools.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Linus Torvalds",
+        "Linux",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Open weight models are now more capable across the field than any single developer and cheap to use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 87,
+      "end": 158,
+      "title": "Macroscope sponsor read",
+      "summary": "Macroscope is an AI code review bot with a dashboard showing contributor hour estimates and sprint summaries. Its macros let an agent use Macroscope data on a schedule and deliver results to Slack or a webhook.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Macroscope",
+        "Julius",
+        "Slack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 265,
+      "title": "Sashiko, the kernel AI code reviewer",
+      "summary": "Sashiko is an open source agentic Linux kernel review system that ingests patches from mailing lists or Git and works with multiple LLM providers. It found 53.6% of bugs in the last thousand upstream commits with fixed tags using Gemini 3.1 Pro, with false positives estimated within 20%.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Sashiko",
+        "Gemini 3.1 Pro",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 198,
+          "text": "Sashiko found 53.6% of bugs in the last thousand upstream kernel commits with fixed tags using Gemini 3.1 Pro.",
+          "kind": "claim"
+        },
+        {
+          "t": 221,
+          "text": "Gemini 3.1 Pro is a dated model and results would likely improve with an OpenAI or Anthropic model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 265,
+      "end": 330,
+      "title": "AI should verify code, not only write it",
+      "summary": "Theo ties Sashiko to his earlier video on reading less code, arguing AI should review, test and build validation systems around code. He still says most projects should have humans read code before merging.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 286,
+          "text": "Having AI also read code, build test tools and write throwaway tests to verify assumptions is valuable alongside human review.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 330,
+      "end": 507,
+      "title": "Kernel AI bug reports went from junk to legit",
+      "summary": "Greg Kroah-Hartman said in March that AI-generated bug reports flipped from slop to real almost overnight, across all open source security teams, while curl had stopped paying bug bounties over slop. Theo attributes it to Opus 4.5 adoption ramping up after the holidays, and notes AI reviewers give submitters faster feedback than maintainers.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "Greg Kroah-Hartman",
+        "curl",
+        "Daniel Stenberg",
+        "Opus 4.5",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 374,
+          "text": "The jump in AI report quality came from developers building tools around Opus 4.5 in the months after its release, not from the release itself.",
+          "kind": "claim"
+        },
+        {
+          "t": 462,
+          "text": "AI reviewers give patch submitters feedback before a human maintainer would read the patch.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 507,
+      "end": 553,
+      "title": "432 CVEs in a day and the attacker race",
+      "summary": "Theo points to 432 Linux kernel CVEs filed in a single day. He argues maintainers must use AI to find and fix bugs because attackers will otherwise use it to exploit them.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "code-review"
+      ],
+      "things": [
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 507,
+          "text": "432 CVEs were filed against the Linux kernel in a single day.",
+          "kind": "claim"
+        },
+        {
+          "t": 529,
+          "text": "If maintainers don't audit their code with AI, malicious actors will use AI against it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 553,
+      "end": 709,
+      "title": "Linus puts his foot down as BDFL",
+      "summary": "In the Sashiko thread Linus says the anti-LLM position is not the kernel's, AI is clearly useful, and anyone doubting that hasn't used modern tools. Theo notes Linus uses Antigravity and Gemini, and includes a subscribe plug.",
+      "kind": "reaction",
+      "topics": [
+        "other-models",
+        "harnesses"
+      ],
+      "things": [
+        "Linus Torvalds",
+        "Sashiko",
+        "Gemini",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 621,
+          "text": "Whether AI is useful is no longer a valid question, per Linus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 709,
+      "end": 797,
+      "title": "Labs owe open source maintainers more",
+      "summary": "Theo agrees tools should help maintainers and says AI labs started too late, with Claude Code and Codex open source programs and Project Glasswing audits not being enough. He urges developers to pay maintainers, donate tokens or inference, and contribute less burdensomely.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Project Glasswing"
+      ],
+      "claims": [
+        {
+          "t": 753,
+          "text": "Developers should funnel value to open source maintainers through payment, free inference, token donations or useful tooling.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 797,
+      "end": 954,
+      "title": "Technical merit over ethics arguments",
+      "summary": "Linus says the kernel decides on technical merit and that ethics-based objections, like vegetarianism, are personal choices not to be imposed on others. He cites the Free Software Foundation history as why Linux is not GNU/Linux.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Linus Torvalds",
+        "Free Software Foundation",
+        "Nvidia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 954,
+      "end": 999,
+      "title": "Theo's own shift since GPT-5",
+      "summary": "Theo recalls being surprised when GPT-5 launched and going from small edits to barely editing code himself. He predicts every technically serious developer will hit a point where tools exceed their expectations.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 977,
+          "text": "Developers with technical merit who oppose AI will eventually find the tools better than they expected.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 999,
+      "end": 1204,
+      "title": "TypeScript adoption as an analogy",
+      "summary": "Theo compares AI skepticism to early TypeScript pushback, which Microsoft and Anders Hejlsberg built for large teams of mixed skill. He shows a 2022 exchange where Ryan Carniato said four years of daily TypeScript hadn't convinced him.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript",
+        "Microsoft",
+        "Anders Hejlsberg",
+        "Ryan Carniato",
+        "SolidJS",
+        "React Query",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 1111,
+          "text": "TypeScript moved the burden of describing systems from app developers onto library maintainers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1204,
+      "end": 1338,
+      "title": "Raising the floor, lowering the ceiling",
+      "summary": "Theo's diagram says TypeScript greatly raises the floor and slightly lowers the ceiling, and AI does the same; top kernel maintainers likely beat Fable in their area, but outsiders and Linus vibe coding a visualizer with Gemini benefit. He credits TypeScript, after Elixir, Ruby and Java, with leading to the T3 stack.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Ryan Carniato",
+        "Linus Torvalds",
+        "Gemini",
+        "TypeScript",
+        "T3 stack"
+      ],
+      "claims": [
+        {
+          "t": 1227,
+          "text": "The best kernel maintainers can likely write better code than Fable in their specialty.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1338,
+      "end": 1420,
+      "title": "Use AI to validate code, closing",
+      "summary": "Theo points to his reading-code video and says code is now cheap enough to generate for audits of open PRs, verifying changes and elaborate test suites. He says AI has no ceiling in sight, unlike TypeScript.",
+      "kind": "outro",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1362,
+          "text": "Generate code for audits, verification and test suites rather than only for contributions.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1383,
+          "text": "AI does not seem to have a ceiling in sight, unlike TypeScript.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 87,
+      "name": "Macroscope",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team gets fast reviews and he uses the dashboard's contributor hour estimates and sprint summaries to track what Julius and others change."
+    }
+  ]
+}
