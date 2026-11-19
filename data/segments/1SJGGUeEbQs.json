@@ -1,0 +1,638 @@
+{
+  "video": {
+    "id": "1SJGGUeEbQs",
+    "title": "A realistic comparison of Opus and Codex",
+    "url": "https://youtu.be/1SJGGUeEbQs",
+    "date": "2026-02-17",
+    "duration": 3250,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Model comparison overview"
+      },
+      {
+        "start": 62,
+        "title": "ArcJet security sponsorship"
+      },
+      {
+        "start": 196,
+        "title": "Pricing and token analysis"
+      },
+      {
+        "start": 673,
+        "title": "Intelligence and coding"
+      },
+      {
+        "start": 1230,
+        "title": "Complex migration test"
+      },
+      {
+        "start": 1650,
+        "title": "OpenAI safety rerouting"
+      },
+      {
+        "start": 1815,
+        "title": "Niche model strengths"
+      },
+      {
+        "start": 2012,
+        "title": "Security flaws and workflows"
+      },
+      {
+        "start": 2280,
+        "title": "Generous limits and context"
+      },
+      {
+        "start": 2731,
+        "title": "Harness regressions and UI"
+      },
+      {
+        "start": 2974,
+        "title": "Final verdict on models"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Opus 4.6 versus Codex 5.3 setup",
+      "summary": "Theo says he has run both models heavily, including about 20 Opus runs totaling three hours of inference before filming. He finds Codex better overall for code but notes tasks that go either way, and says no lab pays him or gives free inference.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex 5.3",
+        "GLM 5",
+        "MiniMax 2.5"
+      ],
+      "claims": [
+        {
+          "t": 36,
+          "text": "Codex is better overall for code, though some tasks favor Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 197,
+      "title": "ArcJet sponsor read",
+      "summary": "Read for ArcJet security tooling: signup protection that blocks disposable emails and bots, IP rate limits like five registrations per 10 minutes, a shield against SQL injection, and token bucket rate limiting.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "ArcJet",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 197,
+      "end": 403,
+      "title": "API pricing for Opus 4.6 and Codex",
+      "summary": "Opus 4.6 costs $5 per million input and $25 per million output tokens under 200k context, and fast mode is six times more expensive; one small migration cost about $40. Codex 5.3 is not on the API, so he assumes GPT-5.2 pricing of $1.75 in and $14 out, and notes Artificial Analysis found 5.2 Codex cost about $3,300 versus Opus 4.6's $2,500 on the same benchmark because it burns more tokens.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "verification-and-evals",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex 5.3",
+        "GPT-5.2 Codex",
+        "Artificial Analysis",
+        "Cursor",
+        "GitHub Copilot",
+        "Gemini 3 Pro"
+      ],
+      "claims": [
+        {
+          "t": 312,
+          "text": "OpenAI should put Codex 5.3 on the API so it can be benchmarked.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 356,
+          "text": "Codex 5.3 is reportedly held off the API over cybersecurity concerns.",
+          "kind": "claim"
+        },
+        {
+          "t": 390,
+          "text": "Codex 5.3 will likely end up cheaper per run than Opus because it is more concise.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 403,
+      "end": 426,
+      "title": "Joke about OpenAI buying OpenClaw",
+      "summary": "A brain-rot style bit about Sam Altman acquiring OpenClaw after Anthropic asked Claudebot to change its name.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "OpenClaw",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 426,
+      "end": 676,
+      "title": "Subscription usage on Claude versus Codex",
+      "summary": "One Claude Code task used 3% of his weekly limit, while a week of heavy Codex use used 8% (possibly 16% without the temporary app usage doubling). The $20 Codex plan lacks fast inference, while he maxed the $20 Claude plan in two prompts; he gives price to Codex on a technicality.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Codex app"
+      ],
+      "claims": [
+        {
+          "t": 493,
+          "text": "High reasoning is enough and medium often feels better than extra high.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 607,
+          "text": "Hiding fast inference behind OpenAI's $200 tier is bad and should be clearer.",
+          "kind": "claim"
+        },
+        {
+          "t": 630,
+          "text": "Both $200 plans are very hard to max out.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 676,
+      "end": 988,
+      "title": "Porting T3 Canvas into T3 Chat",
+      "summary": "Asked to port his existing T3 Canvas image app into T3 Chat, Codex produced a shoddy UI that hung because the sandbox blocked network calls and Convex type generation. Opus got a working version but dropped half the planned features and misdiagnosed missing Convex environment variables; Codex later finished the half-built features.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Canvas",
+        "Convex",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 922,
+          "text": "Codex is much better at not missing details than Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 988,
+      "end": 1080,
+      "title": "Opus fails at environment variables",
+      "summary": "For a Node script sending emails through Resend, Opus failed to load environment variables and used a package without installing it or creating a package.json until told. Theo contrasts this with Opus completing a 10,000 line port.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Resend"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1080,
+      "end": 1240,
+      "title": "Opus trims scope, Codex fixes blockers",
+      "summary": "Opus ignores blockers and trims scope while Codex fixes them directly. In his auth library repo Opus fixed one example by changing the SDK and broke types in all other examples without running type checks; he calls Codex a measure twice, cut once model.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex 5.3",
+        "Claude Code",
+        "Codex CLI",
+        "Shoo"
+      ],
+      "claims": [
+        {
+          "t": 1080,
+          "text": "Opus ignores blockers and trims scope; Codex embraces blockers and fixes them.",
+          "kind": "claim"
+        },
+        {
+          "t": 1170,
+          "text": "Codex is a better engineer that takes more time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1240,
+      "end": 1400,
+      "title": "Codex 5.3 migrates the old Round codebase",
+      "summary": "Round (ping.gg) was built on the first T3 stack with intertwined old React, tRPC and React Query versions that broke every model's upgrade attempt. Codex 5.3 was the first to solve it by patch-packaging broken deps temporarily, adding and removing six or seven patches across a roughly 12,000 line PR.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Codex 5.3",
+        "Round",
+        "ping.gg",
+        "tRPC",
+        "React Query",
+        "Y Combinator"
+      ],
+      "claims": [
+        {
+          "t": 1308,
+          "text": "Codex 5.3 was the first model to complete the Round dependency migration.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1400,
+      "end": 1561,
+      "title": "Cursor long-running agents overdo it",
+      "summary": "Using Cursor's early long-running feature for an AI SDK v6 migration in T3 Chat, Codex 5.3 ran over 20 hours and added 85,000 lines, at least 80,000 of them tests. Opus did it in 8 minutes 16 seconds, mostly working; Codex can get stuck fixing everything.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "openai-models",
+        "anthropic-models",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Cursor",
+        "Codex 5.3",
+        "Opus 4.6",
+        "AI SDK",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1516,
+          "text": "Learning to read traces and fix your codebase and agents files when a task takes too long is a valuable skill.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1561,
+      "end": 1651,
+      "title": "Switching models and refusal differences",
+      "summary": "He uses Opus to unblock Codex and Codex to clean up Opus, mentioning he invested in Cursor, which allows model switching. Forced to pick one he takes Codex; Codex refuses ethically shaky tasks like fake shipping receipts while Opus complies.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "safety-and-alignment",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Cursor",
+        "Open Code",
+        "Codex",
+        "Opus 4.6"
+      ],
+      "claims": [
+        {
+          "t": 1583,
+          "text": "If forced to use only one, he would pick Codex.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1651,
+      "end": 1809,
+      "title": "OpenAI silently rerouting to GPT-5.2",
+      "summary": "OpenAI reroutes suspected cyber-abuse queries from 5.3 to 5.2 without showing it in the UI, and could flag whole accounts; a bug wrongly rerouted a meaningful share of users. He compares it to Anthropic banning accounts outright and argues for open weights.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-4o",
+        "GPT-5",
+        "Codex 5.3",
+        "GPT-5.2",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1720,
+          "text": "Rerouting is acceptable only per query and shown in the UI, never accountwide and hidden.",
+          "kind": "claim"
+        },
+        {
+          "t": 1765,
+          "text": "More people get banned by Anthropic than hit by OpenAI's rerouting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1809,
+      "end": 1923,
+      "title": "Front end design and Swift",
+      "summary": "Opus wins front end design with the frontend design skill; he has Codex build and Opus fix UI, or Opus mock UI and Codex implement. Codex struggles with Swift, AppKit setup and niche UI bugs in his experience, though it is phenomenal at Rust and solves deeper bugs.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "agent-skills",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex 5.3",
+        "Swift",
+        "AppKit",
+        "SwiftUI"
+      ],
+      "claims": [
+        {
+          "t": 1831,
+          "text": "For frontend work use Opus with the design skill.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1878,
+          "text": "Codex is phenomenal at Rust while Opus more readily uses as any or unsafe.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1923,
+      "end": 2013,
+      "title": "Opus for configuring his own computers",
+      "summary": "For editing zshrc, git config, SSH and network tasks he uses Claude Code with Opus and would keep the $200 sub for that alone. He notes OpenClaw creator Pete still recommends Anthropic models for it.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Claude Code",
+        "OpenClaw",
+        "Pete"
+      ],
+      "claims": [
+        {
+          "t": 1968,
+          "text": "Use Claude Code in the terminal for machine tasks and Codex in real codebases.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2239,
+      "title": "Security flaws Opus left in the port",
+      "summary": "Opus made userId nullable on image generations and used v.any for return types across canvas code. Codex's review missed the v.any issue until prompted while Opus caught it, showing value in cross-model review with the preferred model fixing findings.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex",
+        "Convex",
+        "T3 Canvas"
+      ],
+      "claims": [
+        {
+          "t": 2126,
+          "text": "Using multiple models for review catches issues a single model misses.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2239,
+      "end": 2359,
+      "title": "Usage after the review test",
+      "summary": "The single review used 3% of his Claude Code session limit while Codex usage did not move. Community member Bot Cooper did about 1.3 billion tokens on Codex, over $1,000 of estimated API cost, without hitting 60% of quotas.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2312,
+          "text": "OpenAI subsidizes a huge amount of inference on Codex subscriptions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2359,
+      "end": 2538,
+      "title": "Modern tools versus large codebases",
+      "summary": "Opus handles newer tools like Svelte and Convex better while both lag on Tailwind v4; adding steering to agents files costs elsewhere. In large codebases Codex wins because it studies existing patterns, while Opus reimplements things inconsistently.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Codex",
+        "Convex",
+        "Svelte",
+        "Tailwind",
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 2405,
+          "text": "Every added line of agent steering makes some other problem more likely to go worse.",
+          "kind": "claim"
+        },
+        {
+          "t": 2450,
+          "text": "Codex follows existing codebase patterns; Opus fixes problems with no regard for the rest of the codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2538,
+      "end": 2695,
+      "title": "Giving Codex reference repos for new projects",
+      "summary": "Codex is worse at empty projects, so he clones reference repos locally or forks an existing project, as with his window manager, and tells the model to use it as throwaway reference. He credits Ben's BTCA tool for the idea.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "openai-models"
+      ],
+      "things": [
+        "BTCA",
+        "Ben",
+        "Codex",
+        "Opus 4.6"
+      ],
+      "claims": [
+        {
+          "t": 2603,
+          "text": "Point agents at a locally cloned reference repo to give them context.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2695,
+      "end": 2919,
+      "title": "Claude Code steerability and bugs live",
+      "summary": "Opus abandons its plan after a correction and loses track after compaction. Live, a banner task skipped the homepage and covered docs, pasting an image submitted without it, and compaction failed; Codex then did the task correctly.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.6",
+        "Codex",
+        "Shoo",
+        "GLM 5"
+      ],
+      "claims": [
+        {
+          "t": 2719,
+          "text": "Claude Code is becoming his least favorite harness.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2919,
+      "end": 3008,
+      "title": "Codex steering and trust versus enjoyment",
+      "summary": "Codex queues follow-ups with an option to interrupt and keeps working after corrections; Claude Code's stash loses items on compaction, image paste, thread or model switch, about two thirds of his. He trusts Codex more but likes Opus more.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2964,
+          "text": "He trusts Codex more but likes Opus more.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3008,
+      "end": 3232,
+      "title": "Recommendation and prompting differences",
+      "summary": "He recommends Codex first and Opus if Codex feels unpleasant. Opus needs explicit instructions, no interruptions and plan mode; Codex wants goals and can plan conversationally; switching tools is cheap with shared skills. Codex is coding-only while Opus is general, which makes it nicer.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "agent-skills"
+      ],
+      "things": [
+        "Codex",
+        "Opus 4.6",
+        "Skills.sh",
+        "Cursor",
+        "Sonnet 5"
+      ],
+      "claims": [
+        {
+          "t": 3008,
+          "text": "If unsure, start with Codex and try Opus if you dislike it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3054,
+          "text": "Opus needs a thorough plan mode plan; Codex works with a dynamic plan.",
+          "kind": "claim"
+        },
+        {
+          "t": 3188,
+          "text": "A Sonnet 5 may arrive in the next few weeks and could change things.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3232,
+      "end": 3250,
+      "title": "Get your employer to pay for AI",
+      "summary": "He tells viewers to get employers to pay for both subscriptions or find a new employer.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 3232,
+          "text": "Developers whose employer won't pay for AI tools should push for it or find a new job.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "ArcJet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims ArcJet blocks bot signups, fake emails, SQL injection and offers configurable rate limits; he says he hand-built similar rate limiting for T3 Chat."
+    },
+    {
+      "t": 1561,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He invested in Cursor; its long-running feature ran Codex 5.3 for over 20 hours on an AI SDK migration, and it allows model switching."
+    }
+  ]
+}

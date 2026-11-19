@@ -1,0 +1,77 @@
+{
+  "id": "1SJGGUeEbQs",
+  "tldr": "Theo picks Codex 5.3 over Opus 4.6 for real code, but uses Opus for front end and his own machines.",
+  "watch": "<b>Skim 17:00–25:40</b> for the Round migration and the 85,000-line Cursor run",
+  "summary": "After a week of heavy use, Theo says Codex 5.3 is the better coding model and Opus 4.6 is the nicer one to work with. Opus gets a working result fast but trims scope, skips blockers and leaves bugs, like a nullable userId and v.any types in his T3 Canvas port to T3 Chat. Codex studies the codebase and fixes blockers, and it was the first model to migrate the old Round codebase. It can also overdo things, like a 20-hour Cursor run that added 85,000 lines, mostly tests. Opus wins on front end design, Swift setup, newer tools like Convex and configuring his computers, and he finds Claude Code buggy and hard to steer. He recommends Codex first, and Opus if Codex feels unpleasant.",
+  "points": [
+    {
+      "t": 222,
+      "lead": "Opus costs more per token.",
+      "text": "Opus 4.6 is $5 in and $25 out per million, Codex 5.3 has no API pricing yet",
+      "detail": "He assumes GPT-5.2 pricing of $1.75 in and $14 out. Artificial Analysis found 5.2 Codex cost about $3,300 to run the benchmark versus $2,500 for Opus 4.6, because it burns more tokens. One small Opus migration cost him about $40."
+    },
+    {
+      "t": 449,
+      "lead": "Codex subscriptions last far longer.",
+      "text": "One Claude task used 3% of his weekly limit, a heavy Codex week used 8%",
+      "detail": "The $20 Codex plan lacks fast inference, while he maxed the $20 Claude plan in two prompts. A community member did about 1.3 billion tokens on Codex without hitting 60% of quotas ([38:07](https://youtu.be/1SJGGUeEbQs?t=2287))."
+    },
+    {
+      "t": 1080,
+      "lead": "Opus trims scope, Codex fixes blockers.",
+      "text": "Opus fixed one auth library example and broke types in all the others",
+      "detail": "He calls Codex \"a measure twice, cut once model.\" In the T3 Canvas port, Opus dropped half the planned features and Codex later finished them ([13:54](https://youtu.be/1SJGGUeEbQs?t=834))."
+    },
+    {
+      "t": 1240,
+      "lead": "Codex 5.3 migrated Round.",
+      "text": "First model to upgrade the old T3 stack app, using temporary patch-package fixes",
+      "detail": "It added and removed six or seven patches across a roughly 12,000 line PR. Opus was not close."
+    },
+    {
+      "t": 1400,
+      "lead": "Codex can overdo it.",
+      "text": "An AI SDK v6 migration in Cursor ran 20+ hours and added 85,000 lines",
+      "detail": "At least 80,000 of those lines were tests. Opus did the same migration in 8 minutes 16 seconds, mostly working."
+    },
+    {
+      "t": 1606,
+      "lead": "Codex refuses more.",
+      "text": "It won't build a fake shipping receipt site, Opus will",
+      "detail": "OpenAI also silently reroutes suspected cyber-abuse queries from 5.3 to 5.2 and can flag whole accounts, which he calls unacceptable ([27:31](https://youtu.be/1SJGGUeEbQs?t=1651))."
+    },
+    {
+      "t": 1809,
+      "lead": "Opus wins front end and his laptop.",
+      "text": "Better UI design, Swift and AppKit setup, and editing zshrc, git config and SSH",
+      "detail": "He'd keep the $200 Claude sub just for configuring his computers. Codex is phenomenal at Rust and solves deeper bugs."
+    },
+    {
+      "t": 2013,
+      "lead": "Opus left security flaws.",
+      "text": "It made userId nullable on image generations and used v.any for return types",
+      "detail": "Codex's review missed the v.any issue until prompted, so he has both models review and lets Codex fix the findings."
+    },
+    {
+      "t": 2427,
+      "lead": "Codex wins in large codebases.",
+      "text": "It follows existing patterns, Opus implements things three different ways",
+      "detail": "Opus knows newer tools like Svelte and Convex better. Codex is weaker in empty projects, so he gives it cloned reference repos ([42:18](https://youtu.be/1SJGGUeEbQs?t=2538))."
+    },
+    {
+      "t": 2695,
+      "lead": "Claude Code is hard to steer.",
+      "text": "Opus drops its plan after corrections, and compaction failed live on a banner task",
+      "detail": "Claude Code's stash loses queued messages on compaction, image paste and model switches, about two thirds of his. Codex did the banner task correctly."
+    },
+    {
+      "t": 2964,
+      "lead": "He trusts Codex, likes Opus.",
+      "text": "Recommends Codex first, Opus if you dislike working with Codex",
+      "detail": "Opus needs explicit instructions, no interruptions and plan mode. Codex wants goals and plans conversationally."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
