@@ -1,0 +1,377 @@
+{
+  "video": {
+    "id": "t8hfOyF4ehw",
+    "title": "I can't believe they released this",
+    "url": "https://youtu.be/t8hfOyF4ehw",
+    "date": "2026-07-14",
+    "duration": 1558,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with Ultra"
+      },
+      {
+        "start": 96,
+        "title": "Sponsor: Firecrawl"
+      },
+      {
+        "start": 220,
+        "title": "Demystifying Ultra"
+      },
+      {
+        "start": 606,
+        "title": "Subagent architecture"
+      },
+      {
+        "start": 1075,
+        "title": "Fixing the experience"
+      },
+      {
+        "start": 1146,
+        "title": "Workflows and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 93,
+      "title": "Ultra in GPT-5.6 is not a reasoning level",
+      "summary": "OpenAI shipped three GPT-5.6 models plus new max and ultra options in Codex. Theo argues Ultra is mislabeled as a reasoning level, works badly, and blames Anthropic for starting the trend, and says he now runs GPT-5.6 Sol inside Claude Code.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Codex",
+        "Claude Code",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Ultra is not a reasoning level, and it is also bad.",
+          "kind": "claim"
+        },
+        {
+          "t": 46,
+          "text": "Anthropic started the misleading trend of presenting a sub-agent mode as an effort level.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 93,
+      "end": 215,
+      "title": "Firecrawl sponsor read",
+      "summary": "Firecrawl turns a URL into markdown, JSON and a screenshot, with SDKs, a CLI, search, page interaction, change monitoring and an MCP server. It can be used without an API key on a free tier, and the company is hiring.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Firecrawl"
+      ],
+      "claims": []
+    },
+    {
+      "start": 215,
+      "end": 343,
+      "title": "Where Ultra appears in Codex and Claude Code",
+      "summary": "The Codex terminal lists low through max and ultra as effort levels, and the ChatGPT app recently hid ultra and max from its slider after Theo complained. In Claude Code, picking ultra code from /effort actually sets Fable 5 to XHigh effort and shows ultra code as a separate state.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "ChatGPT",
+        "Claude Code",
+        "Fable 5",
+        "GPT-5.6 Sol",
+        "Terra"
+      ],
+      "claims": [
+        {
+          "t": 251,
+          "text": "Ultra should never have been included in the reasoning effort selector.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 343,
+      "end": 461,
+      "title": "Ultra is a skill that asks for sub-agents",
+      "summary": "Ultra and ultra code append instructions to the system prompt telling the model to use far more sub-agents, via workflows in Claude Code and the V1/V2 agent implementations in Codex. Claude Code pairs it with XHigh effort, while Codex's Ultra runs at max reasoning.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 390,
+          "text": "Anthropic mostly got ultra code right by defaulting to XHigh rather than max effort.",
+          "kind": "claim"
+        },
+        {
+          "t": 437,
+          "text": "Codex Ultra uses max reasoning, which is absurd because max burns tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 461,
+      "end": 595,
+      "title": "Ultra burns tokens and rate limits",
+      "summary": "Max uses up to 2x the tokens of XHigh for 4 to 10% better benchmark results, and Ultra makes every sub-agent max as well since Sol's sub-agent version can't set child reasoning levels. Theo hit his 5-hour limit twice in under an hour on one Ultra fast-mode run, and with OpenAI temporarily removing the 5-hour limit, Ultra could burn a whole weekly limit.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Codex",
+        "Claude Code",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 461,
+          "text": "Max reasoning costs up to twice the tokens of XHigh for only 4 to 10% better results, so it rarely makes sense.",
+          "kind": "claim"
+        },
+        {
+          "t": 528,
+          "text": "The new models don't destroy rate limits with careful use, but Ultra does.",
+          "kind": "claim"
+        },
+        {
+          "t": 528,
+          "text": "Theo blew his first 5-hour limit in 20 minutes using Ultra on fast mode.",
+          "kind": "claim"
+        },
+        {
+          "t": 572,
+          "text": "Be careful, Ultra could use up your entire weekly limit now that the 5-hour limit is removed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 595,
+      "end": 821,
+      "title": "Codex sub-agents V1 versus V2",
+      "summary": "Theo had GPT-5.6 Sol in both Codex and Claude Code analyze the open source Codex CLI. V1 is a simple spawn tool returning results to the root agent, while unfinished V2 adds mailboxes, nested spawning and shared context, and the models cache file now forces Sol and Terra onto V2.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "GPT-5.6 Sol",
+        "Terra"
+      ],
+      "claims": [
+        {
+          "t": 776,
+          "text": "V2 is unfinished and errors if V1 settings like custom limits are configured.",
+          "kind": "claim"
+        },
+        {
+          "t": 797,
+          "text": "A new multi-agent version field routes Sol and Terra to V2 regardless of user config.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 821,
+      "end": 1008,
+      "title": "V2 context sharing, mailboxes and recursion",
+      "summary": "V2 names agents by path like /root/research, shares the full main thread history with every sub-agent by default while filtering tool calls, and lets agents message each other and receive follow-up tasks. There is no depth limit and four run at once by default, which Theo had raised, contributing to his usage burn.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 844,
+          "text": "Sharing the full history with all sub-agents by default is a bad choice that raises cost and causes context pollution.",
+          "kind": "claim"
+        },
+        {
+          "t": 913,
+          "text": "Filtering tool calls out of shared history breaks the cache anyway.",
+          "kind": "claim"
+        },
+        {
+          "t": 985,
+          "text": "V2 has no depth limit, so sub-agents can nest infinitely.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1008,
+      "end": 1079,
+      "title": "V2 is bloated and noisier",
+      "summary": "Theo agrees V2 feels designed by too many people. In his use it runs longer and spawns more agents, but he isn't impressed with output quality, and the context and messaging changes make it noisier while burning more tokens.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1054,
+          "text": "V2's context and message handling make work noisier and burn far more tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1079,
+      "end": 1147,
+      "title": "Just wait and use the defaults",
+      "summary": "Theo tells viewers who feel anxious about keeping up to wait, since OpenAI fixed several of his complaints within about six hours of his Slack message. The defaults are still good.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1101,
+          "text": "If you just wait, these rough edges will be fixed; use the default settings.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1147,
+      "end": 1373,
+      "title": "How Claude Code workflows work",
+      "summary": "Claude Code's workflows write a JavaScript file with meta, phases, typed schemas and programmatic prompts. Theo walks through a review workflow running GPT-5.6 Sol, Terra and Fable 5 reviewers in parallel then a Fable 5 synthesis phase, and a five-phase research, verify, synthesize, critique, finalize workflow.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-5.6 Sol",
+        "Terra",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1147,
+          "text": "Codex Ultra is a copy of Claude Code's ultra code in how it attaches to the effort slider.",
+          "kind": "claim"
+        },
+        {
+          "t": 1171,
+          "text": "Running GPT-5.6 Sol as the model inside Claude Code works better than expected because of workflows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1373,
+      "end": 1510,
+      "title": "Workflows beat tool-call sub-agents",
+      "summary": "Most sub-agent systems rely on repeated tool calls or hardcoded agent roles as in Pi and Open Code, while workflows are written on the fly with a fixed number of phases so they always end. Theo says OpenAI copied Anthropic's bad UX and skipped the good implementation.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Pi",
+        "Open Code",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1440,
+          "text": "Workflows have a fixed number of phases so they always finish, unlike Codex Ultra which ends only when agents decide.",
+          "kind": "claim"
+        },
+        {
+          "t": 1464,
+          "text": "OpenAI copied the wrong parts of ultra code, the UX instead of the workflow implementation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1510,
+      "end": 1560,
+      "title": "Proposed selector and don't use Ultra",
+      "summary": "Maria mocked up a ChatGPT model selector with Ultra as a separate switch beside model and effort, which Theo says Tibo and others agree with. He recommends avoiding Ultra for now and teases his video on GPT-5.6 Sol in Claude Code.",
+      "kind": "outro",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Maria",
+        "Tibo",
+        "ChatGPT",
+        "Codex",
+        "Claude Code",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1536,
+          "text": "Don't use Ultra for now.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 93,
+      "name": "Firecrawl",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Converts URLs to markdown, JSON and screenshots, plus search, page interaction, change monitoring, MCP server and a free tier without an API key."
+    }
+  ]
+}

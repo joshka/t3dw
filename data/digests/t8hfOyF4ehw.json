@@ -1,0 +1,65 @@
+{
+  "id": "t8hfOyF4ehw",
+  "tldr": "Ultra in GPT-5.6 is a sub-agent prompt disguised as a reasoning level, and Theo says to avoid it.",
+  "watch": "<b>Skim 5:43–18:20</b> for why Ultra burns limits and how Codex sub-agents V2 works",
+  "summary": "OpenAI shipped three GPT-5.6 models plus max and ultra options in Codex's effort selector. Theo says Ultra is a skill that appends instructions to the system prompt telling the model to use far more sub-agents, a pattern Anthropic started with ultra code in Claude Code. In Codex, Ultra runs the root agent and every sub-agent at max reasoning, and one fast-mode run hit his 5-hour limit twice in under an hour. Sol and Terra are now forced onto Codex's unfinished sub-agents V2, which shares full thread history with every sub-agent and has no depth limit. Claude Code's workflows instead write a JavaScript file with fixed phases that always end. He thinks OpenAI copied Anthropic's bad UX and skipped the good implementation, and recommends not using Ultra for now.",
+  "points": [
+    {
+      "t": 274,
+      "lead": "Claude Code's ultra code is XHigh.",
+      "text": "Picking ultra code sets Fable 5 to XHigh effort plus workflows, shown as a separate state",
+      "detail": "The ChatGPT app recently hid ultra and max from its effort slider after Theo complained to OpenAI ([3:49](https://youtu.be/t8hfOyF4ehw?t=229))."
+    },
+    {
+      "t": 343,
+      "lead": "Ultra is a skill.",
+      "text": "It appends system prompt instructions telling the model to use far more sub-agents",
+      "detail": "Claude Code does this through workflows, Codex through its V1 and V2 sub-agent implementations."
+    },
+    {
+      "t": 461,
+      "lead": "Ultra makes every agent max.",
+      "text": "Max costs up to 2x the tokens of XHigh for 4 to 10% better results",
+      "detail": "Sol's sub-agent version can't set child reasoning levels, so every spawned sub-agent also runs at max. He wants at least a way to hard set sub-agent reasoning levels."
+    },
+    {
+      "t": 528,
+      "lead": "Ultra can burn a whole week.",
+      "text": "One Ultra fast-mode run hit his 5-hour limit twice in under an hour",
+      "detail": "The first limit went in 20 minutes. With OpenAI temporarily removing the 5-hour limit, nothing warns you before the weekly limit is gone."
+    },
+    {
+      "t": 776,
+      "lead": "Sol and Terra are forced onto V2.",
+      "text": "Codex's models cache file routes the new models to the unfinished sub-agents V2",
+      "detail": "V1 is a simple spawn tool that returns results to the root agent. V2 adds mailboxes, path-named agents like /root/research and nested spawning."
+    },
+    {
+      "t": 844,
+      "lead": "V2 shares the whole thread.",
+      "text": "Every sub-agent gets the full main thread history by default, with tool calls filtered",
+      "detail": "There is no depth limit and four agents run at once by default. Theo had raised that number, which is a big part of how he burned usage. He finds V2 noisier, more token-hungry and not better in output quality ([17:34](https://youtu.be/t8hfOyF4ehw?t=1054))."
+    },
+    {
+      "t": 1079,
+      "lead": "Wait and use the defaults.",
+      "text": "OpenAI fixed several of his complaints within about six hours of his Slack message",
+      "detail": ""
+    },
+    {
+      "t": 1193,
+      "lead": "Claude Code workflows always end.",
+      "text": "They write a JavaScript file with fixed phases, typed schemas and programmatic prompts",
+      "detail": "His example ran GPT-5.6 Sol, Terra and Fable 5 reviewers in parallel, then a Fable 5 synthesis phase. Codex's Ultra ends only when the agents decide to stop ([24:00](https://youtu.be/t8hfOyF4ehw?t=1440))."
+    },
+    {
+      "t": 1510,
+      "lead": "Ultra should be a separate switch.",
+      "text": "Maria mocked up a selector with Ultra beside model and effort, which Tibo agrees with",
+      "detail": "For now he says not to use Ultra."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
