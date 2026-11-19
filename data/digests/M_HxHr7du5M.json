@@ -1,0 +1,71 @@
+{
+  "id": "M_HxHr7du5M",
+  "tldr": "Theo says AI made finding and exploiting bugs cheap, so disclosure and open source must change.",
+  "watch": "<b>Skim 4:06–23:58</b> for the disclosure argument and his proposal",
+  "summary": "A week of AI-assisted findings included Copy Fail (732 bytes to root on every major Linux distro), its follow-ups, 84 compromised TanStack npm packages and remote code execution on github.com. Theo argues three old assumptions have broken. Finding exploits no longer takes well-paid experts, 90-day embargoes no longer hold, and turning a quiet patch into an exploit is now easy because models can tell a fix is a security fix from the commit. He proposes a trusted-actor tier, such as distro maintainers, who learn about fixes before the public, plus a GitHub that can keep parts of an open project private for a while. Personally he assumes all his data is already leaked and is building offline backups against ransomware.",
+  "points": [
+    {
+      "t": 158,
+      "lead": "Copy Fail gives trivial root.",
+      "text": "Linux kernel 6 and 7, exploitable from a small Python script",
+      "detail": "A popular Python library could have hidden 732 bytes of obfuscated code to own its users. Copy Fail 2 and Dirty Frag build on the same flaw ([3:46](https://youtu.be/M_HxHr7du5M?t=226))."
+    },
+    {
+      "t": 268,
+      "lead": "Experts aren't needed anymore.",
+      "text": "An agent in a loop with enough tokens finds real exploits",
+      "detail": "He also sees blog posts disclosing bugs that are unpatched or not yet in stable, so the 90-day disclosure process is barely happening ([5:12](https://youtu.be/M_HxHr7du5M?t=312))."
+    },
+    {
+      "t": 447,
+      "lead": "Embargoes are breaking down.",
+      "text": "Someone spotted Hyunwoo Kim's quiet fix and published it as Copy Fail 2",
+      "detail": "Jeff Kaufman's article notes Quanting Chen independently reported the same ESP bug 9 hours after Kim. Long embargoes create a false sense of non-urgency, so Kaufman suggests very short ones."
+    },
+    {
+      "t": 623,
+      "lead": "Models recognise security patches.",
+      "text": "Gemini 3.1 Pro, GPT-5.5 Thinking and Opus 4.7 all flagged the four-line fix",
+      "detail": "With only the diff, Gemini was sure, GPT said probably, and Claude said probably not. Theo says a bot watching kernel patches could get early access and write exploits run from an npx or uvx command."
+    },
+    {
+      "t": 735,
+      "lead": "Distro maintainers aren't told.",
+      "text": "Kernel security engineers get disclosure, Ubuntu, Arch and Red Hat maintainers don't",
+      "detail": "He rejects the idea that distro maintainers should have to monitor commits the way attackers do."
+    },
+    {
+      "t": 1056,
+      "lead": "Add a trusted-actor tier.",
+      "text": "Verified distro maintainers and IT teams learn severity before the public",
+      "detail": "Companies like Microsoft could pay Linux maintainers for certification. \"we can't live with a pipeline where the people who make Ubuntu get disclosed at the same time as North Korean hackers do\""
+    },
+    {
+      "t": 1303,
+      "lead": "Open source needs staged openness.",
+      "text": "Ship fixes from a private branch, make them public once enough users update",
+      "detail": "He wants a GitHub that can hide certain features, files and PRs for a while, and uses Claude Code's two leaks as an example of why companies want private forks ([19:50](https://youtu.be/M_HxHr7du5M?t=1190)). Git and Apache licensing don't support this, but he thinks doing nothing is worse."
+    },
+    {
+      "t": 1438,
+      "lead": "Assume you're already compromised.",
+      "text": "He now guards against ransomware destroying his data, with offline backups",
+      "detail": "He plans another Synology plugged in every 2 weeks and sends drives to family. He calls running npx on a machine with 1Password risky. He also urges family safe words against voice cloning and paper backups of documents ([26:13](https://youtu.be/M_HxHr7du5M?t=1573))."
+    },
+    {
+      "t": 1665,
+      "lead": "He'd be wrong if CVEs drop.",
+      "text": "Maybe AI only compressed 5 years of easy finds into 3 weeks",
+      "detail": "Monthly CVE counts don't support that so far. OpenAI's Daybreak scans with the non-public GPT-5.5 Cyber, and he wants more Rust and fewer client-exposed databases ([29:16](https://youtu.be/M_HxHr7du5M?t=1756))."
+    },
+    {
+      "t": 1848,
+      "lead": "Update, but wait a day on packages.",
+      "text": "macOS Tahoe 26.5 fixes 79 CVEs, two credited to Claude and Anthropic",
+      "detail": "Keep your OS, Next.js, Node.js and React current. Waiting months leaves you open, since patches often get exploited the day after release."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,486 @@
+{
+  "video": {
+    "id": "M_HxHr7du5M",
+    "title": "AI Is Hacking Everything Now...",
+    "url": "https://youtu.be/M_HxHr7du5M",
+    "date": "2026-05-15",
+    "duration": 2038,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The security crisis begins"
+      },
+      {
+        "start": 96,
+        "title": "Sponsor break: Blacksmith"
+      },
+      {
+        "start": 161,
+        "title": "Analyzing recent exploits"
+      },
+      {
+        "start": 249,
+        "title": "Shifting vulnerability landscape"
+      },
+      {
+        "start": 439,
+        "title": "The failure of disclosure"
+      },
+      {
+        "start": 748,
+        "title": "Widespread supply chain risks"
+      },
+      {
+        "start": 906,
+        "title": "Proposed solutions for security"
+      },
+      {
+        "start": 1044,
+        "title": "The future of open source"
+      },
+      {
+        "start": 1212,
+        "title": "Implementing secure workflows"
+      },
+      {
+        "start": 1477,
+        "title": "Personal security habits"
+      },
+      {
+        "start": 1645,
+        "title": "Revisiting the crisis outlook"
+      },
+      {
+        "start": 1860,
+        "title": "Final thoughts on resilience"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 89,
+      "title": "Wave of AI-found exploits across software",
+      "summary": "A rapid list of recent exploits: Copy Fail (732 bytes to root on every major Linux distro), Copy Fail 2, Dirty Frag, 84 TanStack npm packages compromised, Mythos finding a curl bug, and Wiz finding remote code execution on github.com via a single git push. He argues the security culture of past decades no longer works and that whoever has the most tokens wins.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Copy Fail",
+        "TanStack",
+        "Mythos",
+        "curl",
+        "Wiz",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 59,
+          "text": "This wave of exploits is the end of software as we know it unless the industry gets in front of it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 89,
+      "end": 158,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith macOS runners cut T3 Code's Intel Mac build from almost 9 minutes to 3:34 and the ARM build from over 6 minutes to 3:32, enough that nightly builds now ship on every code change. He also cites Ashby and praises the logs compared with GitHub Actions.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub Actions",
+        "Ashby"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 246,
+      "title": "How the Copy Fail Linux exploit works",
+      "summary": "Copy Fail affects Linux kernel 6 and 7 and allows trivial root escalation even from a small Python script, so a popular Python library could have hidden 732 bytes of obfuscated code to own users. It works by sliding a memory window to reach memory it should not access, and follow-ups like Copy Fail 2 and Dirty Frag build on the same flaw.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Copy Fail",
+        "Copy Fail 2",
+        "Dirty Frag",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 177,
+          "text": "Many Linux distributions do not update their kernel regularly, so patches have to be added at the distro level.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 359,
+      "title": "Broken security truths: experts and 90-day disclosure",
+      "summary": "Two old assumptions are gone: only well-paid experts could find exploits, and the 90-day coordinated disclosure process was enough. An agent in a loop with enough tokens now finds real exploits, and blog posts increasingly disclose bugs that are unpatched or not yet in stable.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 290,
+          "text": "Running an agent in a loop with enough token budget can find exploits in real software today.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 447,
+      "title": "Patch to exploit used to be hard",
+      "summary": "Security fixes were historically merged with bland commit messages and disclosed once enough users updated, relying on attackers needing skill and time to comb every commit. That window between patch and exploitation no longer holds.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Linux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 447,
+      "end": 602,
+      "title": "Jeff Kaufman on disclosure culture breaking",
+      "summary": "Jeff Kaufman's article on Copy Fail 2: Hyunwoo Kim's quiet fix was spotted by someone else and published, ending the embargo. It contrasts coordinated disclosure with Linux's bugs-are-bugs culture and notes a second party independently reported the same ESP vulnerability 9 hours later, so long embargoes create false non-urgency.",
+      "kind": "reaction",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Jeff Kaufman",
+        "Copy Fail 2",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 555,
+          "text": "Two parties independently reporting the same major exploit 9 hours apart is unprecedented and shows how many AI-assisted groups are scanning.",
+          "kind": "claim"
+        },
+        {
+          "t": 579,
+          "text": "Very short embargoes are a reasonable starting point and may need to get shorter over time.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 602,
+      "end": 735,
+      "title": "Models can spot security patches from commits",
+      "summary": "Kaufman gave the four-line Copy Fail 2 fix to Gemini 3.1 Pro, GPT-5.5 Thinking and Claude Opus 4.7, and all three identified it as a security fix; with only the diff, Gemini and GPT still leaned yes. A bot monitoring kernel patches could get early vulnerability access and write exploits runnable from an npx or uvx command.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "other-models",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Gemini 3.1 Pro",
+        "GPT-5.5",
+        "Opus 4.7",
+        "npx",
+        "uvx"
+      ],
+      "claims": [
+        {
+          "t": 690,
+          "text": "Anyone can now cheaply run a bot that monitors Linux patches, flags likely security fixes, and builds exploits for them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 735,
+      "end": 826,
+      "title": "Distro maintainers are left out of disclosure",
+      "summary": "Disclosure goes to kernel security engineers, while maintainers of Ubuntu, Arch, CachyOS, Mint and Red Hat are only asked to keep updating the kernel. He rejects the idea that distro maintainers should have to monitor commits like attackers.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Ubuntu",
+        "Arch Linux",
+        "CachyOS",
+        "Linux Mint",
+        "Red Hat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 826,
+      "end": 938,
+      "title": "TanStack supply chain attack and AI's role",
+      "summary": "Socket found 84 TanStack packages compromised through a CI caching exploit that got a PR to publish on the attacker's behalf, later 121 compromised packages across 84 names, alongside the Vercel and Canvas hacks. He argues AI lowered the skill needed, collapsed timelines, and turned work that needed talented people into a for loop.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Socket",
+        "TanStack",
+        "npm",
+        "Vercel",
+        "Canvas"
+      ],
+      "claims": [
+        {
+          "t": 915,
+          "text": "AI has massively escalated supply chain attacks by lowering the skill required and making patch discovery automatable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 938,
+      "end": 1056,
+      "title": "Expert-only exploit finding is dead",
+      "summary": "He worries about schools, hospitals and a world where all software must be assumed compromised. Keeping Mythos private and restricting Opus 4.7 helps a bit, but open-weight models like Kimi K2.6 can likely exploit a patch such as Copy Fail 2.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-weights-and-local",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Mythos",
+        "Opus 4.7",
+        "Kimi K2.6"
+      ],
+      "claims": [
+        {
+          "t": 1032,
+          "text": "Open-weight models like Kimi K2.6 could probably figure out how to exploit the Copy Fail 2 commit.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1056,
+      "end": 1190,
+      "title": "Proposal for a trusted-actor disclosure tier",
+      "summary": "Disclosure currently has two tiers, project maintainers and everyone else. He proposes verified trusted actors, such as distro maintainers and company IT teams, who learn severity early, possibly paying Linux maintainers for certification, so Ubuntu does not learn at the same time as North Korean hackers.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Linux",
+        "Ubuntu",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1147,
+          "text": "Companies like Microsoft paying to be certified for early disclosure could fund open source.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1190,
+      "end": 1303,
+      "title": "Claude Code leaks and private-fork open source",
+      "summary": "Claude Code's source has leaked twice, and he believes the team avoids open sourcing mainly to hide experimental features. He suggests a model with a public blessed source plus unreleased nightly builds upstreamed later, as some companies do with private forks.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1190,
+          "text": "Open source needs to change fundamentally to handle this security environment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1303,
+      "end": 1438,
+      "title": "Staged-openness GitHub and disclosure flow",
+      "summary": "He wants a GitHub with granular openness to stage features, files and PRs, and a flow where a fix ships in a private staging branch, trusted distro maintainers are told to ship it, and the patch goes public once distribution is sufficient. Git and Apache licensing do not support this, but doing nothing is worse.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "GitHub",
+        "Git",
+        "Apache License",
+        "MIT License",
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 1415,
+          "text": "Without changing how open source works, the world will lose trust in open source software.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1438,
+      "end": 1573,
+      "title": "Assume compromise and keep offline backups",
+      "summary": "He assumes all his private data is already leaked and now guards against ransomware-style destruction of his YouTube assets and brand-deal databases. He plans another Synology for an offline backup plugged in every 2 weeks, sends drives to family, and calls running npx on a machine with 1Password risky.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Synology",
+        "1Password"
+      ],
+      "claims": [
+        {
+          "t": 1527,
+          "text": "Make many backups including offline, air-gapped copies.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1573,
+      "end": 1641,
+      "title": "Talk to your family about security",
+      "summary": "He urges setting up family safe words against voice cloning, explaining SIM swaps, and keeping paper backups of documents. Ask relatives what they would want backed up if all their computers died today.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1595,
+          "text": "Set up safe words with family since a call in your voice from your number may not be you.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1641,
+      "end": 1756,
+      "title": "What if he's wrong: CVEs wind down",
+      "summary": "He could be wrong if AI only found low-hanging fruit, compressing 5 years of discovery into 3 weeks, so incidents drop off. Monthly CVE counts do not support that so far.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Linux"
+      ],
+      "claims": [
+        {
+          "t": 1734,
+          "text": "The apparent drop in CVEs this month is only because a third of the month has passed and it will rise.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1756,
+      "end": 1848,
+      "title": "Maintainers getting there first, OpenAI Daybreak",
+      "summary": "Maintainers need money for tokens and unrestricted models to catch bugs first. OpenAI's Daybreak offers vulnerability scans with the non-public GPT-5.5 Cyber, and secure-by-design means more Rust for memory safety and not exposing whole databases to clients as in Supabase and Firebase exploits.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Daybreak",
+        "GPT-5.5 Cyber",
+        "Rust",
+        "Supabase",
+        "Firebase"
+      ],
+      "claims": [
+        {
+          "t": 1803,
+          "text": "More software should be written in memory-safe languages like Rust instead of C++.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1848,
+      "end": 1963,
+      "title": "macOS 26.5 patches and update hygiene",
+      "summary": "macOS Tahoe 26.5 fixes 79 CVEs, two citing Claude and Anthropic. Keep your OS and dependencies like Next.js, Node.js and React current, but wait a day before installing package updates to avoid supply chain attacks; waiting months leaves you exposed.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "macOS Tahoe",
+        "Claude",
+        "Anthropic",
+        "Next.js",
+        "Node.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1873,
+          "text": "macOS 26.5 fixes 79 separate CVEs in one release.",
+          "kind": "claim"
+        },
+        {
+          "t": 1895,
+          "text": "Keep OS updates current but wait a day before installing package updates.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1963,
+      "end": 2050,
+      "title": "Open source still matters, closing warning",
+      "summary": "He is not advocating closed source; open source is more important than ever but trust in installed code must be rethought. Trust is eroding fast across software and he wanted people to share his fear.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 89,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "macOS runners cut T3 Code's Intel build from almost 9 minutes to 3:34 and ARM from over 6 to 3:32, enabling per-change nightlies.firsthand"
+    }
+  ]
+}
