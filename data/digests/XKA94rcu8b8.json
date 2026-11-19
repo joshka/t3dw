@@ -1,0 +1,65 @@
+{
+  "id": "XKA94rcu8b8",
+  "tldr": "A poisoned Nx Console VS Code extension led to 3,800 GitHub internal repos being stolen.",
+  "watch": "<b>Skim 5:10–25:15</b>, the breach details and his proposed fixes",
+  "summary": "GitHub confirmed that an employee device was compromised by a poisoned VS Code extension and that about 3,800 internal repos were exfiltrated. Nx CEO Jeff later confirmed it was the Nx Console extension. A malicious version was live for 18 minutes on the VS Code marketplace, published with a contributor's GitHub token scraped in an earlier supply chain attack. VS Code's auto-update pulls new versions within minutes, and the marketplace has no review gate or waiting period. Theo says npm's push for trusted publishing fixes nothing, and he wants automatic agent audits, a staging delay and a real unpublish flow. He blames Microsoft, npm and GitHub, and says open source maintainers shouldn't have to carry this.",
+  "points": [
+    {
+      "t": 220,
+      "lead": "Trusted publishing doesn't help.",
+      "text": "Most compromised npm packages, TanStack included, went out through trusted publishing",
+      "detail": "npm invalidated granular write tokens that bypass 2FA. TanStack was hit through GitHub Actions cache poisoning because it used pull_request_target as the trigger instead of pull_request. A PR was filed and deleted to poison the cache, and the next release restored it."
+    },
+    {
+      "t": 332,
+      "lead": "A VS Code extension did it.",
+      "text": "GitHub says a poisoned extension on an employee device led to about 3,800 repos exfiltrated",
+      "detail": "Critical secrets were rotated first. Theo says the VS Code marketplace has been full of typosquatted and malicious extensions for years."
+    },
+    {
+      "t": 469,
+      "lead": "Socket finds attacks before Microsoft.",
+      "text": "It caught Shai-Hulud and the AntV compromise, then raised $60M at a $1B valuation",
+      "detail": "Theo says Microsoft should acquire firms like Socket or give them a button to pull malicious packages, since right now they can only post about it."
+    },
+    {
+      "t": 675,
+      "lead": "Nx Console was live for 18 minutes.",
+      "text": "2.2M installs, verified badge, published May 18 with a stolen contributor token",
+      "detail": "Microsoft didn't flag the upload, and the maintainer got the upload email 6 minutes late. It stayed up 36 minutes on Open VSX. Anyone with auto-update on should rotate every credential on disk."
+    },
+    {
+      "t": 743,
+      "lead": "Attackers still hold stolen tokens.",
+      "text": "The Shai-Hulud haul is too big to process, so new working tokens keep turning up",
+      "detail": "He expects attackers have agents running in loops over the data to find and automate new exploits."
+    },
+    {
+      "t": 833,
+      "lead": "Auto-update is the attack surface.",
+      "text": "Opening the extensions sidebar installs updates within minutes",
+      "detail": "Besides a 12-hour timer and a check on startup, any gallery query triggers updates. Theo's own Chrome extension from over 10 years ago made him a target, including a 2FA bypass."
+    },
+    {
+      "t": 1016,
+      "lead": "AsyncAPI was an earlier case.",
+      "text": "In November 2025, 100 to 200 new repos were compromised daily for a month",
+      "detail": "Stolen tokens from repo secrets pushed a malicious extension to Open VSX. It only stopped when AsyncAPI shipped a clean version that forced updates."
+    },
+    {
+      "t": 1150,
+      "lead": "His fixes for npm and marketplaces.",
+      "text": "Agent audits on popular updates, a staging delay, an hour-long unpublish window, alerts to installers",
+      "detail": "The audit would apply above a threshold like 1,000 installs. He says any one of these would have massively reduced the damage, and a 12-hour delay plus a cheap agent check would remove the incentive ([25:15](https://youtu.be/XKA94rcu8b8?t=1515))."
+    },
+    {
+      "t": 1404,
+      "lead": "Nx took the blame, Theo blames Microsoft.",
+      "text": "He says Nx CEO Jeff is taking too much responsibility",
+      "detail": "He says npm has been \"a rotting [ __ ] corpse for a decade now\" and Microsoft, npm and GitHub haven't given maintainers the tools to do this right."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

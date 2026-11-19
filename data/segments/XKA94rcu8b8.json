@@ -1,0 +1,336 @@
+{
+  "video": {
+    "id": "XKA94rcu8b8",
+    "title": "This is bad...",
+    "url": "https://youtu.be/XKA94rcu8b8",
+    "date": "2026-05-21",
+    "duration": 1636,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "GitHub breach investigation"
+      },
+      {
+        "start": 94,
+        "title": "CodeRabbit sponsor segment"
+      },
+      {
+        "start": 196,
+        "title": "The VS Code extension threat"
+      },
+      {
+        "start": 396,
+        "title": "Marketplace security risks"
+      },
+      {
+        "start": 624,
+        "title": "Analyzing the NX Console hack"
+      },
+      {
+        "start": 833,
+        "title": "Auto-update vulnerabilities"
+      },
+      {
+        "start": 1147,
+        "title": "Proposed security solutions"
+      },
+      {
+        "start": 1412,
+        "title": "Holding Microsoft accountable"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 86,
+      "title": "GitHub internal repositories breached",
+      "summary": "GitHub announced unauthorized access to its internal repositories with no evidence yet of customer data impact. Theo previews the attack vector, the npm worm attacks, and Microsoft's security failures.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "GitHub currently has no CEO and poor uptime.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 86,
+      "end": 198,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit does AI code review on PRs with cross-repo context. Theo has agents run the CodeRabbit CLI in a loop until it has nothing left to flag, which extends runs two to three times longer.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "Clerk",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 198,
+      "end": 310,
+      "title": "npm trusted publishing does not stop attacks",
+      "summary": "npm invalidated granular write tokens that bypass 2FA and recommended trusted publishing. Theo says most compromised packages, including TanStack, were published through trusted publishing after GitHub Actions cache poisoning via a pull_request_target trigger.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "npm",
+        "GitHub Actions",
+        "TanStack"
+      ],
+      "claims": [
+        {
+          "t": 242,
+          "text": "Trusted publishing does not solve supply chain attacks because most compromised packages were published through it.",
+          "kind": "claim"
+        },
+        {
+          "t": 266,
+          "text": "TanStack was compromised by a malicious PR that poisoned the GitHub Actions cache used by the next release.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 310,
+      "end": 469,
+      "title": "Poisoned VS Code extension caused breach",
+      "summary": "GitHub confirmed an employee device was compromised by a poisoned VS Code extension, with about 3,800 internal repos exfiltrated and critical secrets rotated. Theo notes the marketplace has been full of malicious and typosquatted extensions for years.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "VS Code",
+        "GitHub",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 403,
+          "text": "Attackers' claim of 3,800 exfiltrated repos is directionally consistent with GitHub's investigation.",
+          "kind": "claim"
+        },
+        {
+          "t": 358,
+          "text": "The VS Code extension marketplace has as much typosquatting and fake content as real packages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 469,
+      "end": 607,
+      "title": "Socket detects attacks faster than Microsoft",
+      "summary": "Socket found the Shai-Hulud attack and the AntV compromise first, and raised a $60M Series C at a $1B valuation. Theo argues Microsoft should acquire such firms or give them a button to pull malicious packages.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Socket",
+        "npm",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 536,
+          "text": "Raising $60M at a $1B valuation, under 6% of the company, signals Socket does not need the money.",
+          "kind": "claim"
+        },
+        {
+          "t": 585,
+          "text": "npm and GitHub should give Socket a way to automatically remove malicious packages.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 607,
+      "end": 743,
+      "title": "Nx Console extension compromise details",
+      "summary": "Aikido reports the Nx Console extension, with 2.2 million installs and a verified badge, had a malicious version live for 18 minutes on the VS Code marketplace and 36 on Open VSX on May 18. The cause was a contributor GitHub token scraped in an earlier supply chain attack.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Nx",
+        "Nx Console",
+        "Narwhal",
+        "Aikido",
+        "Open VSX",
+        "Lerna"
+      ],
+      "claims": [
+        {
+          "t": 698,
+          "text": "Microsoft did not flag the malicious upload and the maintainer got the notification email 6 minutes late.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 743,
+      "end": 833,
+      "title": "Stolen token hoards fuel ongoing exploits",
+      "summary": "Attackers from the Shai-Hulud wave hold more stolen tokens than they can process and keep finding working ones. Theo expects they use agents in loops to find and automate new exploits.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 789,
+          "text": "Attackers likely run agents over stolen data to find and automate new exploits.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 833,
+      "end": 1016,
+      "title": "Auto-update as an attack surface",
+      "summary": "Theo's popular Chrome extension from over 10 years ago made him a target, including a 2FA bypass. VS Code checks updates every 12 hours, on startup, and whenever the gallery is queried, so opening the extensions sidebar installs updates within minutes.",
+      "kind": "demo",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "VS Code",
+        "Cursor",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 878,
+          "text": "Someone burned a novel 2FA bypass to try to publish malware through Theo's Chrome extension.",
+          "kind": "claim"
+        },
+        {
+          "t": 969,
+          "text": "Opening the VS Code extensions sidebar triggers auto-install of pending updates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1016,
+      "end": 1150,
+      "title": "AsyncAPI extension precedent",
+      "summary": "In November 2025 stolen AsyncAPI tokens from repo secrets were used to push a malicious VS Code extension on Open VSX. Infections continued for a month at 100 to 200 new compromised repos per day until a clean version forced updates.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "AsyncAPI",
+        "Open VSX"
+      ],
+      "claims": [
+        {
+          "t": 1106,
+          "text": "The AsyncAPI compromise produced roughly 100 to 200 new compromised repos per day from November 25 to December 24.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1150,
+      "end": 1404,
+      "title": "Proposed fixes for npm and marketplaces",
+      "summary": "Theo proposes automatic agent audits of updates to popular packages, a staging delay before auto-install, an unpublish window of about an hour, and pushing alerts to everyone who installed a compromised version.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "npm",
+        "VS Code",
+        "Socket",
+        "Aikido"
+      ],
+      "claims": [
+        {
+          "t": 1175,
+          "text": "Packages and extensions above about a thousand installs should be audited automatically on update.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1244,
+          "text": "Maintainers should be able to reverse an npm publish within an hour and notify installers.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1381,
+          "text": "All these measures together would have fully prevented the Nx extension compromise.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1404,
+      "end": 1515,
+      "title": "Nx CEO statement and blame on npm",
+      "summary": "Nx CEO Jeff confirmed the breach came through Nx Console and took responsibility. Theo says the fault lies with npm, GitHub and Microsoft for providing no adequate tools.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Nx",
+        "Narwhal",
+        "npm",
+        "GitHub",
+        "Microsoft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1515,
+      "end": 1645,
+      "title": "Microsoft must fix this",
+      "summary": "A 12-hour delay plus cheap agent analysis of updates would remove the incentive and save thousands of developers. Theo says open source maintainers should not carry this burden and Microsoft must act.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1515,
+          "text": "A 12-hour delay before auto-updates would have removed the hacker's incentive for this attack.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 86,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo has agents rerun the CodeRabbit CLI until clean, making loops run two to three times longer; his team taught it their conventions."
+    }
+  ]
+}
