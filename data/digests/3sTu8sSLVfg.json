@@ -1,0 +1,71 @@
+{
+  "id": "3sTu8sSLVfg",
+  "tldr": "Fable leaves Claude subscriptions on June 23, so Theo shows how he burns through his limits before then.",
+  "watch": "<b>Skim 3:42–14:30</b> for the limit tricks and account swapping",
+  "summary": "Fable (Mythos with safeguards) is on Claude Pro and Max plans until June 22 and gets removed on June 23. Theo ran $4,358 of inference on his laptop and $1,112 on a Mac Mini in 10 days across two $200 Claude Code plans and Codex. He starts the 5-hour and weekly timers early with a throwaway message, swaps accounts mid-workflow with /login, and fills spare limits with PR triage, audit skills and long agent loops on a remote Mac mini. One Ultra Code workflow judging three Lakebed PRs passed 1.6 million tokens in under 30 minutes. He says to approach token maxing with excitement instead of fear of losing your job, and he won't push Anthropic models this hard once Fable leaves the plans.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "Fable leaves subscriptions June 23.",
+      "text": "Available on Pro and Max until June 22, $200 plans can yield up to $8,000 a month",
+      "detail": "He did $4,358 of inference in 10 days on his laptop plus $1,112 on a Mac Mini. He says nobody should spend that much personally long-term."
+    },
+    {
+      "t": 244,
+      "lead": "Start the timers early.",
+      "text": "Send \"hi\" so the 5-hour and weekly windows start counting before real work",
+      "detail": "He had his Hermes agent in Discord set up a cron running claude -p hi every 5 hours. He notes claude -p will stop counting toward rate limits soon, so this won't last."
+    },
+    {
+      "t": 425,
+      "lead": "Use the CLI for account switching.",
+      "text": "Signing out in the Claude Code desktop app loses all history and sessions",
+      "detail": "Anthony from Anthropic confirmed a fix is coming, probably not before Fable leaves the plans."
+    },
+    {
+      "t": 650,
+      "lead": "/login swaps accounts mid-workflow.",
+      "text": "In-flight workflows route to the new account on their next turn",
+      "detail": "Swap before you hit a limit, since workflows don't recover well and a run of 100+ sub-agents often has to restart. His Lakebed PR judging workflow ran 8 agents in parallel and hit nearly a million tokens in under a minute ([13:08](https://youtu.be/3sTu8sSLVfg?t=788))."
+    },
+    {
+      "t": 832,
+      "lead": "A weekly limit is about four 5-hour windows.",
+      "text": "Maxing one 5-hour window used roughly 25% of the weekly limit on his secondary account",
+      "detail": ""
+    },
+    {
+      "t": 921,
+      "lead": "Fable ranks open PRs every morning.",
+      "text": "T3 Code has near 400 issues and 300 PRs, agents surface the easiest to merge",
+      "detail": "The top pick, Magnus's fix for external Git diffs, was merged by Julius within 5 minutes. A small service he built hosts the HTML plans so agents can share readable URLs ([16:27](https://youtu.be/3sTu8sSLVfg?t=987))."
+    },
+    {
+      "t": 1077,
+      "lead": "Run audit skills with leftover limits.",
+      "text": "Paste raw skill markdown like shadcn's improve skill into Claude, keep prompts queued in Raycast notes",
+      "detail": ""
+    },
+    {
+      "t": 1209,
+      "lead": "A remote Mac mini keeps agents running.",
+      "text": "Codex, Claude Code and Hermes reached via SSH, Tailscale, screen share and T3 Code remote",
+      "detail": "Once he could close his laptop he started running long exploratory jobs. Julius is building T3 Connect for phone access."
+    },
+    {
+      "t": 1543,
+      "lead": "Tell Fable to use cheaper sub-agents.",
+      "text": "Fable orchestrates well but defaults to Fable sub-agents, so ask for Opus or Sonnet",
+      "detail": "Other ideas he covers include agents babysitting each other's PRs, browser use for video evidence, and Pete's Codex loop that wakes every 5 minutes to route work into threads ([23:28](https://youtu.be/3sTu8sSLVfg?t=1408))."
+    },
+    {
+      "t": 1652,
+      "lead": "Token max out of excitement.",
+      "text": "One dev can do 10 to 100 times more work, fear just burns tokens and sanity",
+      "detail": "Going in excited got him his own custom cloud and NPM packages he uses daily. When agents fail, ask why and add skills or custom lint rules."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,401 @@
+{
+  "video": {
+    "id": "3sTu8sSLVfg",
+    "title": "Mythos is here, it’s time to start tokenmaxxing",
+    "url": "https://youtu.be/3sTu8sSLVfg",
+    "date": "2026-06-12",
+    "duration": 1840,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The fable model release"
+      },
+      {
+        "start": 139,
+        "title": "Sponsor: Render"
+      },
+      {
+        "start": 224,
+        "title": "Maximizing rate limits"
+      },
+      {
+        "start": 460,
+        "title": "Workflow demo: Lakebed"
+      },
+      {
+        "start": 646,
+        "title": "Orchestrating agent tasks"
+      },
+      {
+        "start": 888,
+        "title": "Triage and triage automation"
+      },
+      {
+        "start": 1095,
+        "title": "Improving codebase health"
+      },
+      {
+        "start": 1219,
+        "title": "Remote agent control"
+      },
+      {
+        "start": 1445,
+        "title": "Scaling and ambition"
+      },
+      {
+        "start": 1655,
+        "title": "Closing thoughts and outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 133,
+      "title": "Fable in subscriptions until June 22",
+      "summary": "Fable (Mythos with safeguards) is on Claude Pro and Max plans only until June 22 before removal on June 23. Theo burned $4,358 of inference on his laptop plus $1,112 on a Mac Mini in 10 days, and says $200 plans can yield up to $8,000 a month of inference.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Mythos 5.2",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Fable will be removed from Claude Pro and Max subscriptions as of June 23 because it is too compute-heavy for the subsidized tier.",
+          "kind": "claim"
+        },
+        {
+          "t": 45,
+          "text": "A $200 Claude plan can get up to $8,000 a month of inference.",
+          "kind": "claim"
+        },
+        {
+          "t": 88,
+          "text": "Nobody should spend 10 grand a month personally on inference long-term, but $200 to $400 for that much inference is compelling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 133,
+      "end": 222,
+      "title": "Render sponsor read",
+      "summary": "Render is pitched as an agent-ready enterprise cloud with no per-seat pricing, private networks, YAML blueprints, Terraform support and workflows with TypeScript and Python SDKs. Code render-theo gives $50 credit.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Render",
+        "AWS",
+        "Terraform"
+      ],
+      "claims": []
+    },
+    {
+      "start": 222,
+      "end": 402,
+      "title": "Starting rate limit timers early",
+      "summary": "Theo runs two $200 Claude Code plans. The 5-hour and weekly windows only start on the first message, so he sends a throwaway \"hi\" to start the timer and has his Hermes agent in Discord set up a cron running claude -p hi every 5 hours.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Hermes agent",
+        "Discord",
+        "Mac Mini"
+      ],
+      "claims": [
+        {
+          "t": 266,
+          "text": "Sending a trivial message starts the 5-hour reset timer so a later heavy session resets sooner.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 332,
+          "text": "claude -p still counts toward rate limits now but that will change soon.",
+          "kind": "prediction"
+        },
+        {
+          "t": 379,
+          "text": "Running OpenClaw and Hermes agent in Discord gives each message its own thread for keeping context.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 402,
+      "end": 584,
+      "title": "Account switching and Lakebed PR workflow",
+      "summary": "Switching accounts in the Claude Code desktop app loses history, which Anthropic says it will fix, so he prefers the CLI. He starts an Ultra Code workflow to have judge sub-agents compare Lakebed file storage PRs 35, 37 and 39, written separately by Codex and Claude Code then synthesized.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "code-review",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Lakebed",
+        "Wispr Flow"
+      ],
+      "claims": [
+        {
+          "t": 448,
+          "text": "The Claude Code CLI is still a much better tool than the desktop app.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 516,
+          "text": "Ultra Code and workflows waste tokens if conserving but are useful for using up limits before a reset.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 584,
+      "end": 832,
+      "title": "Swapping accounts mid-workflow with /login",
+      "summary": "Running /login in any Claude Code terminal reroutes in-flight workflows to the new account on the next turn. The workflow with 13 audit agents hit 368,000 tokens running 8 in parallel and nearly a million in under a minute; interrupted workflows don't recover well when limits hit.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Helium",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 627,
+          "text": "Workflows running eight or more agents in parallel can burn through the 5-hour limit in under an hour.",
+          "kind": "claim"
+        },
+        {
+          "t": 697,
+          "text": "When a limit hits mid-workflow, Claude Code often requires rerunning the whole workflow, so swap accounts before hitting limits.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 832,
+      "end": 876,
+      "title": "How big the weekly limit is",
+      "summary": "From testing on his secondary account, maxing one 5-hour window uses roughly 25% of the weekly limit, so about four full windows per week.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 832,
+          "text": "Hitting 100% of a 5-hour window uses about 25% of the weekly limit.",
+          "kind": "claim"
+        },
+        {
+          "t": 854,
+          "text": "Aim to hit the weekly limit to get the most out of the plan.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 876,
+      "end": 1077,
+      "title": "Daily PR triage and HTML plans",
+      "summary": "T3 Code has near 400 issues and 300 PRs, so Fable ranks open PRs daily by mergeability; a top-ranked fix from Magnus for external Git diffs got merged by Julius within 5 minutes. A self-built service hosts HTML plan files so agents can share readable URLs, such as a Mythos review of a Codex-written PR.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Chat",
+        "Lakebed",
+        "Hermes agent",
+        "Codex",
+        "Julius",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1010,
+          "text": "HTML plans are more readable than markdown and easy to pass between agents.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1032,
+          "text": "The Lakebed review workflow reached 1.6 million tokens and 21% of the session in under 30 minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1077,
+      "end": 1187,
+      "title": "Running audit skills to use spare limits",
+      "summary": "He pastes the raw markdown of shadcn's improve skill into Claude to audit a project, and keeps queued prompts in Raycast notes for when limits are about to reset.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "shadcn",
+        "Vercel",
+        "Raycast",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1099,
+          "text": "Skills are mostly just markdown, so you can copy their content directly into a prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1187,
+      "end": 1386,
+      "title": "Remote Mac mini to keep agents running",
+      "summary": "AI-induced late nights led him to run Codex, Claude Code and Hermes on a Mac mini, reached via SSH, Tailscale, macOS screen share and the T3 Code remote system, with T3 Connect coming. Remote machines made him run longer exploratory jobs.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Mac Mini",
+        "Tailscale",
+        "tmux",
+        "T3 Code",
+        "T3 Connect",
+        "Julius",
+        "Codex",
+        "Claude Code",
+        "Hermes agent"
+      ],
+      "claims": [
+        {
+          "t": 1343,
+          "text": "Claude Code's remote control claims to work but never works when he tries it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1365,
+          "text": "Being able to close the laptop led him to run much longer agent jobs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1386,
+      "end": 1652,
+      "title": "Ambitious agent loops and orchestration tips",
+      "summary": "Agents can babysit PRs reviewing each other, use browser automation for video evidence, and Pete's Codex loop wakes every 5 minutes to route work into threads. Fable is strong at orchestration but defaults to Fable sub-agents, so tell it to use Opus or Sonnet to save tokens.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Fable 5.2",
+        "Opus 5.5",
+        "Sonnet 5.5",
+        "Sentry",
+        "Datadog",
+        "Hermes agent"
+      ],
+      "claims": [
+        {
+          "t": 1431,
+          "text": "Browser use is stronger in Codex than Claude Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1543,
+          "text": "Fable prefers using Fable for its own sub-agents more than any other model.",
+          "kind": "claim"
+        },
+        {
+          "t": 1565,
+          "text": "Explicitly tell Fable to use Opus or Sonnet for sub-agents to avoid burning tokens.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1610,
+          "text": "Set up a way to kick off coding tasks from your phone.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1652,
+      "end": 1831,
+      "title": "Approach token maxing with excitement",
+      "summary": "One developer can now do 10 to 100 times more work but can't always validate it; focus on solving problems, not fear. He built a custom cloud and NPM packages this way and recommends custom lint rules and skills when agents fail.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Mythos 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1652,
+          "text": "Any one developer can do 10 to 100 times more work than before.",
+          "kind": "claim"
+        },
+        {
+          "t": 1786,
+          "text": "When unsure if an agent can do something, ask it and investigate why if it fails.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1831,
+      "end": 1860,
+      "title": "Outro",
+      "summary": "He leaves agents queued to go sleep and asks viewers what they're building.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 133,
+      "name": "Render",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Cloud with no per-seat pricing, private networks, YAML blueprints, Terraform support and durable workflows; code render-theo gives $50 credit."
+    }
+  ]
+}
