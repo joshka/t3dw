@@ -1,0 +1,670 @@
+{
+  "video": {
+    "id": "-Gj0-EIyx6g",
+    "title": "Meta's Claude Code clone is INSANELY cheap",
+    "url": "https://youtu.be/-Gj0-EIyx6g",
+    "date": "2026-08-07",
+    "duration": 2682,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Meta's open-weights journey"
+      },
+      {
+        "start": 63,
+        "title": "Introducing Muse Code"
+      },
+      {
+        "start": 117,
+        "title": "Reptile T-Rex sponsor"
+      },
+      {
+        "start": 176,
+        "title": "Muse Code architecture and benchmarks"
+      },
+      {
+        "start": 330,
+        "title": "Agentic workflows and pricing"
+      },
+      {
+        "start": 428,
+        "title": "Model performance and efficiency"
+      },
+      {
+        "start": 506,
+        "title": "Data training and model flavor"
+      },
+      {
+        "start": 621,
+        "title": "Real-world speed and token metrics"
+      },
+      {
+        "start": 780,
+        "title": "Live code audit experiment"
+      },
+      {
+        "start": 1024,
+        "title": "Coding agent benchmarks"
+      },
+      {
+        "start": 1274,
+        "title": "Design and UI evaluation"
+      },
+      {
+        "start": 1450,
+        "title": "Deep dive into sub-agent orchestration"
+      },
+      {
+        "start": 1608,
+        "title": "T3 codebase integration planning"
+      },
+      {
+        "start": 1811,
+        "title": "Cost-efficiency for massive audits"
+      },
+      {
+        "start": 2012,
+        "title": "Value proposition and final thoughts"
+      },
+      {
+        "start": 2131,
+        "title": "Competitive landscape and final verdict"
+      },
+      {
+        "start": 2267,
+        "title": "Mass pull request auditing"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 111,
+      "title": "Meta's open source record and Muse Code launch",
+      "summary": "Theo credits Meta for React, React Native, VR work and the Llama open-weight models, then notes the industry has moved ahead of Meta. Zuckerberg announced Muse Code, a Claude Code clone powered by the new coding-focused Muse Spark 1.2, in beta.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "harnesses"
+      ],
+      "things": [
+        "Meta",
+        "Muse Code",
+        "Muse Spark 1.2",
+        "Llama",
+        "React",
+        "React Native",
+        "Claude Code",
+        "Mark Zuckerberg"
+      ],
+      "claims": [
+        {
+          "t": 67,
+          "text": "Muse Code is Meta's clone of Claude Code, powered by Muse Spark 1.2.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 111,
+      "end": 174,
+      "title": "Sponsor read for Greptile T-Rex",
+      "summary": "Greptile's T-Rex is a sandbox that runs code during review, clicks through UIs and returns screenshots instead of only reading syntax. Its site lists open source projects and WorkOS bugs it caught.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "T-Rex",
+        "WorkOS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 174,
+      "end": 270,
+      "title": "Meta's internal tooling culture",
+      "summary": "Meta skipped git for a custom stack on Mercurial, pioneered stacked diffs, and rewrote PHP into Hack rather than rewrite its codebase. Google laid off its monorepo tooling teams. Theo says this positions Meta for agent work at scale, and Meta uses Fable and Opus heavily.",
+      "kind": "tangent",
+      "topics": [
+        "open-source",
+        "engineering-careers"
+      ],
+      "things": [
+        "Meta",
+        "Mercurial",
+        "Hack",
+        "Google",
+        "Fable 5",
+        "Opus 5"
+      ],
+      "claims": [
+        {
+          "t": 225,
+          "text": "Google laid off the teams that built tooling to make its monorepos usable.",
+          "kind": "claim"
+        },
+        {
+          "t": 248,
+          "text": "Meta's habit of rewriting languages positions it well for using models on huge codebases.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 270,
+      "end": 338,
+      "title": "Muse Spark 1.2 benchmark claims",
+      "summary": "Meta compares only against Opus and Terra, leaving out Fable and Sol. On Terminal Bench 2.1 it slightly beats Terra and trails Opus 5; on Deep SWE it edges Grok 4.5. Theo doubts Meta's internal coding bench and laughs at a community note calling Meta dead last.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Muse Spark 1.1",
+        "Terminal Bench 2.1",
+        "Deep SWE",
+        "Opus 5",
+        "Terra",
+        "Grok 4.5",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 270,
+          "text": "Meta left Fable and Sol out of its benchmark comparisons.",
+          "kind": "claim"
+        },
+        {
+          "t": 316,
+          "text": "Meta's internal coding bench may not be reliable since it puts Terra and a Gemini Flash model suspiciously close.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 428,
+      "title": "Muse Code features and Meta's chip deals",
+      "summary": "Muse Code keeps background agents active across a session, fans work out to sub-agents in isolated worktrees, and logs every call locally to resume after crashes. Meta ran a kernel task for 1,000 tool calls over 24 hours on Nvidia Hopper; Theo jokes about Google renting TPUs to Meta then buying Nvidia GPUs via xAI.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Muse Code",
+        "Muse Spark 1.2",
+        "Nvidia",
+        "Google",
+        "xAI",
+        "SpaceX",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 361,
+          "text": "Meta says Muse Code built six game features simultaneously in parallel worktrees with no collisions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 428,
+      "end": 589,
+      "title": "Pricing, contributor tier and intelligence index",
+      "summary": "Standard pricing is $1.25 per million input and $4.25 per million output; the contributor tier, which shares data with Meta, is 10 cents in and 20 cents out, a 10 to 20x gap. Artificial Analysis scores it 54, tying GPT-5.5 and Grok 4.5, at 40 cents per task on standard pricing, roughly 2 to 3 cents on contributor tier; hallucination rate fell 10 points.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals",
+        "ai-business"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Artificial Analysis",
+        "Kimi K3",
+        "Grok 4.5",
+        "Luna",
+        "DeepSeek V4 Flash"
+      ],
+      "claims": [
+        {
+          "t": 452,
+          "text": "Meta is effectively giving the contributor tier away because it badly needs training data.",
+          "kind": "claim"
+        },
+        {
+          "t": 521,
+          "text": "On the contributor tier Muse Spark 1.2 would be the cheapest model on the index at about 2 to 3 cents per task.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 589,
+      "end": 681,
+      "title": "Trained on Meta staff and Opus 5 regret",
+      "summary": "Theo has heard up to 50% of Meta staff moved to data labeling to train Muse. Muse Spark 1.2 sits between Kimi K3 and Grok 4.5, which he calls embarrassing for a rich lab's closed model. He says Opus 5 tops lists but its code needed cleanup by Fable and Sol.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "anthropic-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Meta",
+        "Kimi K3",
+        "Grok 4.5",
+        "Opus 5",
+        "Fable 5",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 589,
+          "text": "As many as 50% of Meta staff have reportedly been moved to data labeling or management tasks for model training.",
+          "kind": "claim"
+        },
+        {
+          "t": 657,
+          "text": "Opus 5 is not usable for real code work despite topping benchmarks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 681,
+      "end": 798,
+      "title": "Token efficiency and speed numbers",
+      "summary": "Muse Spark used about 30k tokens per task versus about 36k for Fable 5 and 17k for Sol. OpenRouter shows 191 tokens per second on average, 316 best and 162 at P50, versus Sol around 30 to 50. Theo is waiting on the delayed Cerebras deployment of Sol.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "openai-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Fable 5",
+        "GPT-6.1 Sol",
+        "OpenRouter",
+        "Cerebras",
+        "Azure",
+        "Mistral Medium",
+        "Kimi K3"
+      ],
+      "claims": [
+        {
+          "t": 728,
+          "text": "Muse Spark averages 191 tokens per second on OpenRouter, over 5x Sol.",
+          "kind": "claim"
+        },
+        {
+          "t": 798,
+          "text": "Kimi K3 costs more than twice as much as Muse Spark for similar work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 798,
+      "end": 935,
+      "title": "Auditing T3 Code's event sourcing with Muse",
+      "summary": "In the T3 Code repo Muse gave an architecture overview in under 30 seconds at about 174 TPS, then audited the event sourcing model. It read his skills from the Claude directory and used his HTML plan skill to produce a findings page, which had some slop.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Muse Code",
+        "T3 Code",
+        "Claude Code",
+        "Grok 4.5",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 842,
+          "text": "Muse Code pulls skills and rules from the Claude directory, suggesting Meta is an Anthropic house.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 935,
+      "end": 1071,
+      "title": "Comparing the audit to Fable and DeepSeek",
+      "summary": "Muse finished with an HTML page in under a minute while Fable was still going after four minutes; DeepSeek V4 Flash was also slow. Fable judged its own investigation more accurate than Muse's, while DeepSeek thought Muse's was better.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Fable 5",
+        "DeepSeek V4 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1002,
+          "text": "A good way to learn model strengths is to have several do the same task and then compare each other's results.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1071,
+          "text": "Muse is solid for the price but not trustworthy for heavy end-to-end work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1071,
+      "end": 1255,
+      "title": "Remaking the fish game in 2D and 3D",
+      "summary": "Muse rebuilt his fish game in 2D in 2 minutes 39 seconds and 3D in under five, where Opus 5 took over an hour. The 3D version had broken mouse look, backwards fish and no collisions, though animations and shadows had a distinct taste; it has vision for testing.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Opus 5",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1094,
+          "text": "Muse made both game versions in under five minutes where Opus 5 took over an hour.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1255,
+      "end": 1390,
+      "title": "Design comparison on witchai.dev",
+      "summary": "Landing pages Muse generated have tasteful scroll sections and tilted elements, some brutalist and template-like, reminiscent of Gemini with too much text. Theo says it has a different flavor from other models.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Gemini",
+        "Tailwind",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1390,
+      "end": 1620,
+      "title": "Asking Muse to integrate itself into T3 Code",
+      "summary": "In a worktree with yolo mode, Theo uses Muse Code's live voice-to-text to ask for a Muse provider in T3 Code. Sub-agents hit contributor tier rate limits, total spend was 13 cents, and it researched Antigravity by mistake before realizing Muse was itself.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Muse Code",
+        "T3 Code",
+        "Antigravity",
+        "Open Code",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1437,
+          "text": "Muse Code has the first good terminal voice-to-text he has seen in a CLI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1484,
+          "text": "Making a heavy sub-agent flow while the API rate limits it is a bad design choice.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1620,
+      "end": 1741,
+      "title": "Fable reviews Muse's integration plan",
+      "summary": "Muse Code is closed source with no SDK for ACP, so Theo has Fable plan the integration and review Muse's plan. He notes broken page layouts and hallucination despite Muse's good omniscience score, then feeds Fable's feedback back to Muse, which updates fast.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5",
+        "Muse Code",
+        "Claude Code",
+        "T3 Code",
+        "Kimi K3",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1695,
+          "text": "Muse's omniscience score is good despite visibly hallucinating in his test.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1741,
+      "end": 1810,
+      "title": "Cheap fast models are getting good again",
+      "summary": "OpenAI cut Luna's price by 80%, and Theo uses Luna for background tasks like categorization and titles. DeepSeek V4 Flash has a strong new snapshot, and Muse Spark 1.2 joins them.",
+      "kind": "tangent",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local",
+        "other-models"
+      ],
+      "things": [
+        "Luna",
+        "DeepSeek V4 Flash",
+        "Muse Spark 1.2",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1741,
+          "text": "OpenAI lowered Luna's price by 80%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1810,
+      "end": 2013,
+      "title": "Cost gap, rate limits and Sol's verdict",
+      "summary": "Muse spent about 40 cents for planning while his Fable and Opus runs cost almost $32, a 100x gap. Even on the paid tier sub-agents kept hitting rate limits. Sol scored Muse's plan 4.8 of 10 and Fable's 7.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Fable 5",
+        "Opus 5",
+        "GPT-6.1 Sol",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1832,
+          "text": "Muse's spend was about 100x less than Fable and Opus for comparable planning work.",
+          "kind": "claim"
+        },
+        {
+          "t": 1945,
+          "text": "Rate limits on pay-per-token tiers used as intended are unacceptable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2267,
+      "title": "Why use Muse and the failed integration",
+      "summary": "The paid tier jumped spend to $5.32 in 10 minutes and the T3 Code integration didn't work. Theo says it acts like a modern model without its knowledge, like Grok Code Fast, and that the CLI beats Claude Code but not Pi. Big companies are fighting for fifth while Kimi and GLM pull ahead.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Muse Code",
+        "T3 Code",
+        "Claude Code",
+        "Pi",
+        "Open Code",
+        "Grok 4.5",
+        "Kimi K3",
+        "GLM",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 2013,
+          "text": "The main reason to use Muse is working at Meta.",
+          "kind": "claim"
+        },
+        {
+          "t": 2198,
+          "text": "He would rather wait two to three times longer for mergeable code than retry a fast model five times.",
+          "kind": "claim"
+        },
+        {
+          "t": 2244,
+          "text": "Moonshot and Zai are ahead of Meta; he would still pick Grok 4.5 over Muse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2267,
+      "end": 2446,
+      "title": "Auditing T3 Code's open pull requests",
+      "summary": "Muse reviewed his open PRs in about 4 minutes despite GitHub API errors, producing a page with clickable PR links, confidence scores and merge status that he prefers to other models' versions. He then requests an audit of PRs updated in five days with seven sub-agents running in parallel.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "T3 Code",
+        "GitHub",
+        "Codex",
+        "Claude Code",
+        "Mercurial"
+      ],
+      "claims": [
+        {
+          "t": 2378,
+          "text": "Muse is well suited to cheap code-adjacent analysis such as repo audits for 20 or 30 cents.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2400,
+          "text": "Muse is likely weaker with GitHub because Meta uses internal Mercurial tooling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2446,
+      "end": 2588,
+      "title": "Different flavor and 222 PRs for 10 cents",
+      "summary": "Muse has an early Gemini 3 Pro style with its own touches, a model for enthusiasts not daily coding. Theo wants Muse Code open sourced. It reviewed 222 pull requests in under five minutes for 10 cents, about $2 on the standard tier.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "code-review",
+        "open-source"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Muse Code",
+        "Gemini 3 Pro",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 2493,
+          "text": "No one should use Muse as a day-to-day coding model.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2516,
+          "text": "Meta should open source Muse Code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2516,
+          "text": "Muse audited 222 pull requests in under five minutes for 10 cents on the contributor tier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2588,
+      "end": 2690,
+      "title": "Verdict on Muse Spark 1.2",
+      "summary": "Theo recommends it for cheap signal extraction such as titles, PR categorization, report summaries and log digging, where Fable would cost tens to hundreds of dollars. It won't replace Opus or Fable but feels like a fun toy language.",
+      "kind": "outro",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Muse Spark 1.2",
+        "Fable 5",
+        "Opus 5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2588,
+          "text": "Use Muse for cheap tasks like titles, categorizing PRs, summaries and digging through logs, not blind merging.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 111,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "T-Rex runs code in a sandbox during review, clicks through UIs and returns screenshots, catching bugs like UI overlaps that reading code misses."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "-Gj0-EIyx6g",
+  "tldr": "Meta's Muse Spark 1.2 is fast and very cheap, but Theo wouldn't trust it with real code.",
+  "watch": "<b>Skim 33:30–43:10</b> for the failed integration and the PR audit",
+  "summary": "Zuckerberg released Muse Code in beta, a terminal coding agent that copies Claude Code, running on the new Muse Spark 1.2 model. Standard pricing is $1.25 in and $4.25 out per million tokens, and a contributor tier that shares your data with Meta costs 10 cents in and 20 cents out. In Theo's tests it ran at about 174 tokens per second and rebuilt his fish game in minutes, but the results were broken. Its attempt to add itself as a provider in T3 Code failed, and Sol scored its plan 4.8 of 10 against Fable's 7. Its best result was auditing 222 open T3 Code PRs in under five minutes for 10 cents. He recommends it for cheap signal extraction like titles, PR triage and log digging, and won't use it in place of Opus or Fable.",
+  "points": [
+    {
+      "t": 270,
+      "lead": "Benchmarks skip Fable and Sol.",
+      "text": "Meta compares only against Opus and Terra, and trails Opus 5 on Terminal Bench 2.1",
+      "detail": "On Deep SWE it scores slightly above Grok 4.5. Theo doubts Meta's internal coding bench, which puts Muse close to the leaders."
+    },
+    {
+      "t": 338,
+      "lead": "Built for sub-agents.",
+      "text": "Background agents keep context all session and fan out to sub-agents in isolated worktrees",
+      "detail": "Every model call, tool run and edit goes to a local event log first, so a crash resumes from where it stopped. Meta ran a kernel optimization task for 1,000 tool calls over 24 hours."
+    },
+    {
+      "t": 428,
+      "lead": "Contributor tier is 10 to 20x cheaper.",
+      "text": "10 cents in and 20 cents out per million if Meta gets your data, versus $1.25 and $4.25",
+      "detail": "Artificial Analysis scores it 54, tied with GPT-5.5 and Grok 4.5, at 40 cents per task on standard pricing ([7:55](https://youtu.be/-Gj0-EIyx6g?t=475)). On the contributor tier that would be 2 to 3 cents a task, the cheapest on the chart."
+    },
+    {
+      "t": 681,
+      "lead": "It is very fast.",
+      "text": "OpenRouter shows 191 tokens per second on average, Sol sits around 30",
+      "detail": "- 316 TPS at best and 162 at P50\n- About 30k tokens per task, against about 36k for Fable 5 and 17k for Sol"
+    },
+    {
+      "t": 958,
+      "lead": "Fast audit, less accurate than Fable.",
+      "text": "Muse audited T3 Code's event sourcing in under a minute while Fable took over four",
+      "detail": "Fable judged its own investigation more accurate with better root causes. DeepSeek V4 Flash thought Muse's was meaningfully better."
+    },
+    {
+      "t": 1071,
+      "lead": "Fish game rebuilt in minutes, broken.",
+      "text": "2D in 2:39 and 3D in under five minutes, where Opus 5 took over an hour",
+      "detail": "Mouse look didn't work, fish swam backwards and nothing collided. He liked the animations and shadows, which have a taste he hasn't seen from other models."
+    },
+    {
+      "t": 1484,
+      "lead": "Rate limits hit constantly.",
+      "text": "Sub-agents got rate limited on the contributor tier and again on the paid tier",
+      "detail": "While researching how to integrate Muse into T3 Code, it investigated Antigravity by mistake until told Muse was itself. Total spend at that point was about 13 cents."
+    },
+    {
+      "t": 1810,
+      "lead": "100x cheaper, much worse plan.",
+      "text": "Muse's planning cost about 40 cents, his Fable and Opus runs almost $32",
+      "detail": "Sol scored Muse's integration plan 4.8 of 10 and Fable's 7. After moving to the paid tier, spend went to $5.32 in 10 minutes and the T3 Code integration didn't work ([34:18](https://youtu.be/-Gj0-EIyx6g?t=2058))."
+    },
+    {
+      "t": 2151,
+      "lead": "Acts modern without knowing enough.",
+      "text": "Good at splitting work across sub-agents, poor at seeing complex work through",
+      "detail": "He compares it to Grok Code Fast. The CLI is more stable than Claude Code but Pi still beats it, and he'd still use Kimi, GLM or Grok 4.5 over this model."
+    },
+    {
+      "t": 2267,
+      "lead": "222 PRs reviewed for 10 cents.",
+      "text": "A PR audit page with clickable links, confidence scores and merge status",
+      "detail": "He prefers its layout to other models' versions and might run it daily. On the standard tier the same job would be about $2 ([42:16](https://youtu.be/-Gj0-EIyx6g?t=2536))."
+    },
+    {
+      "t": 2588,
+      "lead": "Use it for cheap signal extraction.",
+      "text": "Titles, PR categorization, report summaries and log digging, never blind merging",
+      "detail": "He wants Meta to open source Muse Code. \"Muse code should just be open source.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
