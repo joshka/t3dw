@@ -1,0 +1,452 @@
+{
+  "video": {
+    "id": "B6C-MWCFfAg",
+    "title": "It’s time to change your database",
+    "url": "https://youtu.be/B6C-MWCFfAg",
+    "date": "2026-01-13",
+    "duration": 2384,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why move from Supabase"
+      },
+      {
+        "start": 87,
+        "title": "Tupel demo"
+      },
+      {
+        "start": 211,
+        "title": "Pricing comparison"
+      },
+      {
+        "start": 341,
+        "title": "Capability differences"
+      },
+      {
+        "start": 740,
+        "title": "Convex development workflow"
+      },
+      {
+        "start": 1272,
+        "title": "Server code and actions"
+      },
+      {
+        "start": 1505,
+        "title": "Convex components"
+      },
+      {
+        "start": 1702,
+        "title": "Dev and production environments"
+      },
+      {
+        "start": 1859,
+        "title": "Limitations and ideal use"
+      },
+      {
+        "start": 2060,
+        "title": "Vibe coding demo"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Why databases and Convex now",
+      "summary": "Peter has built a large amount with AI and recently migrated many projects to Convex with everything working immediately. Robin's video on leaving Supabase prompted this one, and Theo states Convex neither paid for nor approved it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Supabase",
+        "Peter",
+        "Robin"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "This video is not paid for or approved by Convex or anyone in the database space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 203,
+      "title": "Tuple sponsor read",
+      "summary": "A skit with his cat Miles shows his channel manager controlling Theo's machine through Tuple. Theo says he uses Tuple even in the same room and hasn't used Zoom since adopting it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Tuple",
+        "Zoom",
+        "Google Meet",
+        "Opus"
+      ],
+      "claims": []
+    },
+    {
+      "start": 203,
+      "end": 338,
+      "title": "Supabase project limits versus Convex free tier",
+      "summary": "Supabase's free plan allows two active projects, and upgrading an organization to Pro converts every project in it to paid at a minimum of $10 a month each. Theo's personal Convex account has 25 projects that would cost $0, with 40 free deployments and up to six team members.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Supabase",
+        "Convex",
+        "Jamie"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "Upgrading a Supabase organization to Pro makes every project in it a paid instance at a minimum of $10 a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 292,
+          "text": "Convex's free tier allows 40 deployments and up to six team members.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 522,
+      "title": "Convex and Supabase architecture and Supabase pricing",
+      "summary": "Both are open source platforms with storage, realtime sync, compute, auth and SDKs, but Supabase exposes Postgres with row-level security while Convex has you write queries and mutations in code. Supabase's free tier gives 500 MB database and 500 MB RAM, and the $25 Pro plan gives 8 GB disk and 250 GB egress on a dedicated box you must size.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Convex",
+        "Supabase",
+        "Postgres"
+      ],
+      "claims": [
+        {
+          "t": 453,
+          "text": "People still using Supabase should not use it as a sync layer and should treat it only as Postgres storage.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 522,
+      "end": 746,
+      "title": "Convex usage-based pricing and compute model",
+      "summary": "Convex runs isolates on the same box as the database, so idle databases cost little and never sleep; the team built Dropbox's data platforms. Pricing includes 1 million free function calls then $2.20 per million, 50 GB storage on Pro at 20 cents per GB, and file bandwidth at 30 cents per GB which the CEO agrees is too high and is fixing with a CDN component. T3 Chat spends thousands a month on Convex, not much more than PlanetScale.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Convex",
+        "Supabase",
+        "Cloudflare",
+        "Vercel",
+        "Dropbox",
+        "Bunny",
+        "T3 Chat",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 633,
+          "text": "Convex's file bandwidth price of 30 cents per GB is too high, and Convex is building a CDN component to fix it.",
+          "kind": "claim"
+        },
+        {
+          "t": 702,
+          "text": "T3 Chat could halve its Convex bill by reading less from the database but it is cheap enough not to bother.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 746,
+      "end": 934,
+      "title": "Convex folder, schema and typed queries",
+      "summary": "In T3 Chat and his Image Studio app, a convex folder holds schema.ts defining tables like generations and outputs. A list query written in TypeScript gets type errors in the editor when a table or index name is wrong, which agents can also see.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "TanStack Router",
+        "create-t3-app"
+      ],
+      "claims": [
+        {
+          "t": 911,
+          "text": "Convex type errors surface in the editor and LSP so agents can catch broken database code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 934,
+      "end": 1094,
+      "title": "Infrastructure defined in code helps agents",
+      "summary": "All Convex configuration lives in the folder, so agents never juggle prod, dev and dashboard state. Removing a schema status blocked deploy until he deleted the matching rows, after which it redeployed automatically; Claude Code built the whole project.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Convex",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 957,
+          "text": "AI is bad at tracking database state across environments, and Convex removes that problem by keeping all infra as files.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1094,
+      "end": 1274,
+      "title": "Automatic sync, joins and permissions in code",
+      "summary": "Queries sync automatically because data only changes through mutations, which invalidate cached queries. Joins are a map with awaits, and permission checks live in mutation code instead of Supabase RLS buried in the database.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 1229,
+          "text": "Supabase RLS leaves no definitive document in the codebase of who can access what, while Convex permissions are readable source code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1274,
+      "end": 1366,
+      "title": "Environment variable gap and Firebase legacy",
+      "summary": "Environment variables are the one thing still needing the dashboard, and Theo wants T3 ENV style auto-sync from code. A chat comment notes Supabase copied Firebase's rules approach for devs who avoided servers, while Convex tricks you into writing server code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 ENV",
+        "Firebase",
+        "Supabase",
+        "Vercel",
+        "Yash",
+        "Zach",
+        "Jamie"
+      ],
+      "claims": [
+        {
+          "t": 1299,
+          "text": "Convex should auto-sync environment variables declared in code the same way it syncs functions.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1366,
+      "end": 1504,
+      "title": "Actions for external services",
+      "summary": "Queries and mutations must be deterministic, while actions can call external APIs; his Image Studio schedules an action that calls fal for generation and writes results via mutations. Adding 'use node' runs an action on Node.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "fal",
+        "Zod",
+        "Prisma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1504,
+      "end": 1682,
+      "title": "Convex components and work pools",
+      "summary": "Components bundle capabilities like Stripe, AI agents, crons, R2, Resend, collaborative editing and auth. Work pools cap concurrency with queuing and retries, and T3 Chat uses them heavily, whereas Supabase users get pointed to Cloudflare Workers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Stripe",
+        "R2",
+        "Resend",
+        "Better Auth",
+        "Autumn",
+        "Polar",
+        "T3 Chat",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1593,
+          "text": "Point your agent at a Convex component's docs and it will implement it fine.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1682,
+      "end": 1818,
+      "title": "Per-developer environments without seats",
+      "summary": "Every dev runs npx convex dev and gets a deployment on their own account, so their intern Yash didn't need adding to the team. Contributors clone, run one command and sign in, and Convex tasks take zero to two steps.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Mark",
+        "Yash",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 1706,
+          "text": "Convex's per-developer pricing matters less than it seems because devs can use personal dev deployments.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1818,
+      "end": 1885,
+      "title": "Converts like Peter and the Convex team",
+      "summary": "Theo was unsure of Convex for about 4 years and now can't build without it. Peter built a full site with GitHub login, admin, file storage and skill syncing for ClaudeBot in 3 hours.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Peter",
+        "ClaudeBot",
+        "Jamie",
+        "Supabase"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1885,
+      "end": 2089,
+      "title": "Convex downsides and analytics limits",
+      "summary": "Data is only reachable through defined functions, non-TypeScript SDKs are weaker, and queries have row limits so huge analytical scans don't fit. Convex offers aggregate and sharded counter components and streaming exports to Databricks or Snowflake.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Databricks",
+        "Snowflake",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1908,
+          "text": "If you don't use TypeScript for any client, Convex is probably not worth it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2042,
+          "text": "If your main need is flexible analytics queries, use a different database.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2089,
+      "end": 2340,
+      "title": "Claude Code rebuilds Image Studio on Convex",
+      "summary": "Using stock Claude Code with only Anthropic's front-end design skill, he has it build a Vite, React, Bun image studio using Nano Banana Pro via fal and Convex in about 20 minutes. Two errors were pasted back to Claude, and deletes sync to the UI instantly without him writing code.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "agent-skills",
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude Code",
+        "Convex",
+        "fal",
+        "Nano Banana Pro",
+        "Vite",
+        "React",
+        "Bun",
+        "Wispr Flow"
+      ],
+      "claims": [
+        {
+          "t": 2227,
+          "text": "Claude Code lacks working LSP support by default, so it missed type errors Convex surfaced.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2340,
+      "end": 2400,
+      "title": "Recommendation and investment disclosure",
+      "summary": "Theo recommends Convex as the best tool for building apps, says Convex isn't paying him, and discloses he invested because he likes them.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 2340,
+          "text": "Developers should try Convex for building applications.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Tuple",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He uses Tuple for his channel manager to control his machine even in the same room and hasn't used Zoom since."
+    },
+    {
+      "t": 2363,
+      "name": "Convex",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He invested in Convex; T3 Chat spends thousands a month on it and uses work pools heavily."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "B6C-MWCFfAg",
+  "tldr": "Theo says to move off Supabase to Convex, which he calls the best database platform for building apps.",
+  "watch": "<b>Skim 12:26–21:22</b> for how building on Convex works",
+  "summary": "Robin's video on leaving Supabase showed Theo that Supabase's free plan allows two active projects, and that upgrading an organization to Pro makes every project in it paid at $10 a month minimum. Convex gives 40 free deployments and charges by usage, so idle projects cost close to nothing. Everything on Convex is defined in a convex folder of TypeScript, including schema, queries, mutations and permissions, which gives agents type errors and no dashboard state to track. The downsides are that data is only reachable through your own functions, non-TypeScript SDKs are weaker, and big analytical queries don't fit. Theo says Convex isn't paying for the video, discloses he invested, and recommends it for anyone building apps in TypeScript.",
+  "points": [
+    {
+      "t": 226,
+      "lead": "Supabase charges per extra project.",
+      "text": "Free plan allows two active projects, upgrading makes every project in the org paid",
+      "detail": "Each converted project costs a minimum of $10 a month. Theo says he didn't know this before Robin's video."
+    },
+    {
+      "t": 292,
+      "lead": "Convex's free tier is far larger.",
+      "text": "40 free deployments and up to six team members",
+      "detail": "His personal account has 25 projects he says would cost $0, though it turned out Convex had comped that account."
+    },
+    {
+      "t": 430,
+      "lead": "Convex has you write data access in code.",
+      "text": "Supabase exposes Postgres with row-level security, Convex uses queries and mutations",
+      "detail": "He tells people still on Supabase to use it only as a Postgres store and not as a sync layer."
+    },
+    {
+      "t": 588,
+      "lead": "Convex pricing follows usage.",
+      "text": "1M function calls free then $2.20 per million, 50 GB storage on Pro",
+      "detail": "File bandwidth at 30 cents per GB is the one price he calls too high, and Convex's CEO agreed in chat and is building a CDN component. T3 Chat spends thousands a month on Convex, not much more than it paid PlanetScale ([12:04](https://youtu.be/B6C-MWCFfAg?t=724))."
+    },
+    {
+      "t": 886,
+      "lead": "Schema in code gives agents type errors.",
+      "text": "A wrong table or index name shows up as an error in the editor",
+      "detail": "When he removed a status still used by rows, deploy was blocked until he deleted those rows, then it redeployed by itself ([16:42](https://youtu.be/B6C-MWCFfAg?t=1002)). Claude Code wrote the whole Image Studio project."
+    },
+    {
+      "t": 1117,
+      "lead": "Sync and permissions come from mutations.",
+      "text": "Mutations invalidate cached queries, and permission checks live in mutation code",
+      "detail": "Joins are a .map with awaits. With Supabase RLS, he says nothing in the codebase shows who can access what."
+    },
+    {
+      "t": 1274,
+      "lead": "Environment variables still need the dashboard.",
+      "text": "He wants T3 ENV style syncing of env vars from code",
+      "detail": ""
+    },
+    {
+      "t": 1549,
+      "lead": "Components cover jobs like work pools.",
+      "text": "Work pools cap concurrency with queuing and retries, used heavily in T3 Chat",
+      "detail": "Other components cover Stripe, AI agents, crons, R2, Resend, collaborative editing and auth providers. A Supabase user asking for the equivalent was pointed to Cloudflare Workers."
+    },
+    {
+      "t": 1706,
+      "lead": "Every developer gets their own deployment.",
+      "text": "npx convex dev deploys to your own account, so the intern Yash needed no seat",
+      "detail": ""
+    },
+    {
+      "t": 1885,
+      "lead": "Not for analytics or non-TypeScript apps.",
+      "text": "Data only through your functions, row limits per query, weaker non-TS SDKs",
+      "detail": "Convex offers aggregate and sharded counter components and streaming exports to Databricks or Snowflake."
+    },
+    {
+      "t": 2089,
+      "lead": "Claude Code rebuilt Image Studio in 20 minutes.",
+      "text": "Stock Claude Code, Nano Banana Pro via fal, two errors pasted back",
+      "detail": "Deleting an image removed it from the UI instantly without him writing any sync code."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
