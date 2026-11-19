@@ -1,0 +1,77 @@
+{
+  "id": "Q4LoxsIwriA",
+  "tldr": "Kimi K3 is a frontier-class open weight model, best at 3D and UI, but slow and with safety unknowns.",
+  "watch": "<b>Skim 14:30–33:00</b> for the Fish Slap 3D, T3 Code UI and security audit demos",
+  "summary": "Moonshot released Kimi K3, a 2.8 trillion parameter model with vision and a 1M context window, with weights due July 27. Benchmarks put it just behind GPT-5.6 Sol and Fable 5, and Artificial Analysis ranks it third smartest. In a day of testing it ran a 3-hour ping.gg port, built a working 3D Fish Slap game, redesigned T3 Code's sidebar better than the existing one, and completed a Lakebed security audit that Fable and Sol often refuse. It is slow at about 20 TPS, sometimes wastes reasoning, and Moonshot published nothing on safety. Theo calls it frontier-class, slightly less pleasant to work with than the best models, and expects it to pressure Anthropic's Opus pricing.",
+  "points": [
+    {
+      "t": 247,
+      "lead": "Not a local model.",
+      "text": "2.8 trillion parameters, about 1.4 TB at FP8, weights out July 27",
+      "detail": "Until then it only runs on Moonshot's Chinese APIs. Moonshot recommends 64+ accelerators, which Theo prices at about $2.6 million in H100s ([20:24](https://youtu.be/Q4LoxsIwriA?t=1224))."
+    },
+    {
+      "t": 335,
+      "lead": "Benchmarks near the frontier.",
+      "text": "Deep SWE: Sol 73, Fable 5 70, Kimi K3 67.5; 10 points over Sol on Frontier SWE",
+      "detail": "It leads SWE Marathon and spreadsheet bench and scores high on BrowseComp, where Kimi K3 max costs about what Sol high does with a better score ([8:37](https://youtu.be/Q4LoxsIwriA?t=517))."
+    },
+    {
+      "t": 562,
+      "lead": "Priced like Sonnet.",
+      "text": "$3 per million in, $15 out, 30 cents cached; max reasoning effort only at launch",
+      "detail": ""
+    },
+    {
+      "t": 744,
+      "lead": "Ran 3 hours on one prompt.",
+      "text": "Porting ping.gg, it got through 122 tasks before hitting a context limit",
+      "detail": "The subscription doesn't give the full 1M window in his Claude Code setup, so he compacted with Fable to keep going."
+    },
+    {
+      "t": 879,
+      "lead": "Kernel work should worry Anthropic.",
+      "text": "It matched or beat frontier models on four GPU kernel optimization benches",
+      "detail": "Anthropic restricts Fable and Mythos from this kind of ML work, and Moonshot plans to release the weights anyway."
+    },
+    {
+      "t": 1014,
+      "lead": "3D games work.",
+      "text": "Pi with Kimi K3 built a playable Fish Slap 3D with textured fish, a submarine and sound",
+      "detail": "He calls it the best fish model he's seen any lab create."
+    },
+    {
+      "t": 1246,
+      "lead": "Third smartest per Artificial Analysis.",
+      "text": "Scores 57, behind only Sol and Fable, about 23k tokens per task versus Sol's 15k",
+      "detail": "It's the best open weight model on the Omniscience hallucination bench. Using about twice Sol's tokens at $15 out cancels most of the savings, and Moonshot admits a UX gap and overly proactive behavior ([24:51](https://youtu.be/Q4LoxsIwriA?t=1491))."
+    },
+    {
+      "t": 1563,
+      "lead": "Strong at UI.",
+      "text": "Made a true-black T3 Code sidebar Theo judged better than the existing one",
+      "detail": "Its five marketing page designs were slightly better than OpenAI's and slightly behind Claude's. In T3 Code via Open Code it redesigned the UI over 1 hour 5 minutes with one steer, admitted its mistakes and filed a PR with before and after screenshots ([30:10](https://youtu.be/Q4LoxsIwriA?t=1810))."
+    },
+    {
+      "t": 1969,
+      "lead": "Did a security audit others refuse.",
+      "text": "Audited Lakebed with discovery agents and 25 verification agents; no system card exists",
+      "detail": "Theo warns attackers will use it the same way. The word safety does not appear on Moonshot's launch page."
+    },
+    {
+      "t": 2080,
+      "lead": "Slow and sometimes odd.",
+      "text": "About 20 TPS, wasted reasoning, but let sub-agents check off parent to-dos",
+      "detail": "It spent time deciding whether his no-any rule applied to a markdown file. He says even Fable doesn't hand to-dos to sub-agents in Claude Code."
+    },
+    {
+      "t": 2240,
+      "lead": "Cheap in practice.",
+      "text": "About $63 of usage for a day's work, versus $300-400 a day on Fable",
+      "detail": "Subscriptions are $20, $40, $100 and $200 on kimi.com, plus the API, all on Chinese servers, so he'd avoid sensitive data. He hit the $40 five-hour limit in 30 minutes and expects other hosts to be only 11 to 15% cheaper."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,544 @@
+{
+  "video": {
+    "id": "Q4LoxsIwriA",
+    "title": "Kimi K3 is the best model ever made (sometimes)",
+    "url": "https://youtu.be/Q4LoxsIwriA",
+    "date": "2026-07-17",
+    "duration": 2495,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Kimi K3"
+      },
+      {
+        "start": 99,
+        "title": "Depot sponsor segment"
+      },
+      {
+        "start": 193,
+        "title": "Kimi K3 architecture and scale"
+      },
+      {
+        "start": 338,
+        "title": "Benchmarks and performance"
+      },
+      {
+        "start": 587,
+        "title": "Technical design insights"
+      },
+      {
+        "start": 736,
+        "title": "Coding and kernel optimization"
+      },
+      {
+        "start": 940,
+        "title": "Gaming and 3D creation"
+      },
+      {
+        "start": 1128,
+        "title": "Knowledge work and infrastructure"
+      },
+      {
+        "start": 1247,
+        "title": "Third-party analysis"
+      },
+      {
+        "start": 1562,
+        "title": "UI/UX capabilities and real-world testing"
+      },
+      {
+        "start": 1973,
+        "title": "Security audits and workflows"
+      },
+      {
+        "start": 2243,
+        "title": "Usage, pricing, and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Kimi K3 launch intro",
+      "summary": "Kimi K3 is an open weight model that benchmarks near or above Fable 5 and GPT-5.6 Sol. Theo spent a day building with it and plans to cover usage, pricing, economic impact and security concerns of a model this capable being open weight.",
+      "kind": "intro",
+      "topics": [
+        "open-weights-and-local",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Kimi K3",
+        "Fable 5",
+        "GPT-5.6 Sol",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Kimi K3 is at or near the frontier, unlike previous open weight models that only caught up to Opus 4.8 level.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 185,
+      "title": "Depot sponsor read",
+      "summary": "Depot offers GitHub Actions compatible CI plus its own faster CI engine callable from agents via CLI, claims up to 10x faster Actions and 40x faster Docker builds with a shared layer cache. Depot Metal is 30% faster and cut VM spin-up from about 10 seconds to sub-second.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "Docker",
+        "PostHog",
+        "PlanetScale"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 335,
+      "title": "Kimi K3 specs and why it is not local",
+      "summary": "Kimi K3 has 2.8 trillion parameters, native vision and a 1 million token context window; Moonshot has raised almost $4 billion. At FP8 it is about 1.4 TB, far beyond home hardware, and weights release July 27, so for now usage goes through Moonshot's Chinese APIs.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K3",
+        "Moonshot",
+        "GLM 5.2",
+        "Hugging Face",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 268,
+          "text": "Anyone calling Kimi K3 the future of local models is wrong because a 1.4 TB model cannot fit in memory on home machines.",
+          "kind": "claim"
+        },
+        {
+          "t": 290,
+          "text": "Closed frontier models like Opus are estimated at 1 to 3 trillion parameters, making a roughly 3 trillion open model a massive leap.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 517,
+      "title": "Kimi K3 benchmark results",
+      "summary": "On Deep SWE, GPT-5.6 Sol scores 73, Fable 5 70 and Kimi K3 67.5. Kimi K3 sits between Fable and Sol on Frontier SWE with a 10 point lead on Sol, leads SWE Marathon and spreadsheet bench, and scores high on BrowseComp, which matters for offline computer use.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K3",
+        "GPT-5.6 Sol",
+        "Fable 5",
+        "Opus 4.8",
+        "GPT-5.5",
+        "GLM 5.2"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "Fable 5 writes the most mergeable code in Theo's real-world projects.",
+          "kind": "claim"
+        },
+        {
+          "t": 405,
+          "text": "Kimi K3's Frontier SWE score suggests it writes more tasteful code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 517,
+      "end": 606,
+      "title": "Browse cost comparison and API pricing",
+      "summary": "On the BrowseComp cost chart Kimi K3 max is cheaper than Sol max at about Sol high's price with a better score. Pricing is 30 cents cached, $3 per million in and $15 per million out, roughly Sonnet-level.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Kimi K3",
+        "GPT-5.6 Sol",
+        "Sonnet",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 539,
+          "text": "GPT-5.6 Sol still uses the fewest tokens, but Kimi K3 wins on cost because Sol's tokens are pricier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 606,
+      "end": 744,
+      "title": "Availability, reasoning effort and architecture",
+      "summary": "Kimi K3 launches only at max thinking effort with no reasoning controls yet. It jumps from Kimi K2's 1 trillion parameters to 2.8 trillion, larger than DeepSeek V4 Pro's 1.6 trillion, activating 16 of 896 experts with a 2.5x scaling efficiency gain.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K3",
+        "Kimi K2",
+        "DeepSeek V4",
+        "Thinking Machines",
+        "Inkling",
+        "Moonshot"
+      ],
+      "claims": [
+        {
+          "t": 629,
+          "text": "Kimi K3 will not be trivial for other providers to host because of its custom architecture.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 744,
+      "end": 834,
+      "title": "Long-running ping.gg port test",
+      "summary": "Theo had Kimi K3 port his old ping.gg codebase; it ran over 3 hours through 122 tasks from a short prompt before hitting a context limit because the subscription does not give the full 1M window in his Claude Code setup. He compacted with Fable to continue.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Kimi K3",
+        "ping.gg",
+        "Claude Code",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 789,
+          "text": "No open weight model has previously stayed coherent for even half this length on a real migration.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 948,
+      "title": "Kernel optimization and Anthropic's concern",
+      "summary": "Moonshot reports Kimi K3 beat or matched frontier models on four GPU kernel optimization benches after about 15 hours and built a compact Triton-like compiler. Theo notes Anthropic restricts Fable and Mythos from this ML work, so an open model doing it should worry them.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K3",
+        "Fable",
+        "Mythos 5.2",
+        "Anthropic",
+        "GPT-5.6 Sol",
+        "Triton"
+      ],
+      "claims": [
+        {
+          "t": 903,
+          "text": "Anthropic has to be more scared of this release than anyone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 948,
+      "end": 1112,
+      "title": "3D game dev and Fish Slap 3D demo",
+      "summary": "Kimi K3 iterates with live screenshots and can build 3D games. Theo had Pi build a 3D Fish Slap port, which worked with textured fish, a submarine and sound effects while still running.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "harnesses"
+      ],
+      "things": [
+        "Kimi K3",
+        "Pi",
+        "Fish Slap",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1044,
+          "text": "Kimi K3 produced the best fish model Theo has seen from any lab.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1112,
+      "end": 1246,
+      "title": "Chip design, knowledge work and training tricks",
+      "summary": "Moonshot claims chip design, knowledge work, report and video editing abilities; Theo argues OpenAI and Anthropic's enterprise code fixation stops them exploring new capabilities. Training used FP4 stored weights with FP8 activations, and hosting is recommended on 64+ accelerators, about $2.6 million in H100s.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Kimi K3",
+        "OpenAI",
+        "Anthropic",
+        "H100"
+      ],
+      "claims": [
+        {
+          "t": 1090,
+          "text": "OpenAI and Anthropic's focus on coding for enterprise means they no longer find new capabilities the way they used to.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1246,
+      "end": 1404,
+      "title": "Artificial Analysis rankings and token use",
+      "summary": "Artificial Analysis gives Kimi K3 a 57 on its Intelligence Index, behind only Sol and Fable, comparable to Opus 4.8. GDPval rose to 1668 from GLM 5.2's 1514, and it uses about 23k tokens per task versus Sol's 15k and DeepSeek V4 Flash's 45k.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Kimi K3",
+        "Grok 4.5",
+        "GPT-5.6 Sol",
+        "Fable 5",
+        "Opus 4.8",
+        "GLM 5.2",
+        "DeepSeek V4",
+        "Terra",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1292,
+          "text": "Google is so far behind that it would probably buy a company like Moonshot if it could.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1404,
+      "end": 1563,
+      "title": "Hallucination score, cost reality, usability gap",
+      "summary": "Kimi K3 is 21% more token efficient than K2.6 and is the best open weight model on the Omniscience hallucination bench, while 5.6 Luna goes negative. Since it uses about twice Sol's tokens at $15 out, savings cancel out, and Moonshot admits a UX gap and overly proactive behavior.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Kimi K3",
+        "GPT-5.6 Sol",
+        "Luna",
+        "Moonshot",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1494,
+          "text": "If Sol is as cheap for your use case, it may be better because it is nicer to work with.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1517,
+          "text": "Moonshot lacks user feedback data because most Kimi users run it on other providers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1563,
+      "end": 1742,
+      "title": "T3 Code marketing site and sidebar redesigns",
+      "summary": "Using Open Code, Kimi K3 produced five T3 Code marketing page designs, including pills, a terminal style and a Bento box layout, rated slightly better than OpenAI and slightly behind Claude. It then made a true-black sidebar redesign Theo judged better than the existing one.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "t3-code"
+      ],
+      "things": [
+        "Kimi K3",
+        "Open Code",
+        "T3 Code",
+        "Claude",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 1742,
+          "text": "Kimi K3 is the first model good at real UI tasks without paying Anthropic, at a third the price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1742,
+      "end": 1969,
+      "title": "Liquid glass demo and agentic UI work in T3 Code",
+      "summary": "A Kimi-built macOS 27 liquid glass web recreation is shown. In T3 Code via Open Code, Kimi K3 spent 1 hour 5 minutes redesigning the UI with one steer, admitted mistakes like killing dev servers, migrated thread history and filed a PR with before and after screenshots.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "design-and-ui",
+        "agent-skills"
+      ],
+      "things": [
+        "Kimi K3",
+        "Open Code",
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Puppeteer"
+      ],
+      "claims": [
+        {
+          "t": 1856,
+          "text": "Kimi K3 tells you about its mistakes immediately where other models often don't.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1969,
+      "end": 2080,
+      "title": "Lakebed security audit and safety concerns",
+      "summary": "Kimi K3 completed a deep security audit of Lakebed with discovery agents and 25 verification agents, a task Fable and Sol often refuse. Theo warns attackers will use it, and Moonshot's page never mentions safety and no system card exists.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "long-running-agents"
+      ],
+      "things": [
+        "Kimi K3",
+        "Lakebed",
+        "Fable",
+        "GPT-5.6 Sol",
+        "Moonshot"
+      ],
+      "claims": [
+        {
+          "t": 2014,
+          "text": "Anthropic and OpenAI blocking offensive security use will no longer be enough now that an open model this capable exists.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2080,
+      "end": 2240,
+      "title": "Reasoning quirks, speed, and workflow behavior",
+      "summary": "Visible reasoning shows Kimi K3 wasting time on whether a no-any rule applies to markdown, and output runs about 20 TPS, so it feels slow. In Claude Code it built multiple workflows for a Paint port and let sub-agents check off parent to-dos, which even Fable doesn't do.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Kimi K3",
+        "Claude Code",
+        "Fable",
+        "Paint"
+      ],
+      "claims": [
+        {
+          "t": 2195,
+          "text": "Kimi K3 works in Claude Code by switching models with /model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2240,
+      "end": 2446,
+      "title": "How to use it, subscriptions and cost",
+      "summary": "Access is only through kimi.com subscriptions ($20, $40, $100, $200) or the API, all on Chinese servers, so avoid sensitive data. Theo hit the $40 five-hour limit in 30 minutes, upgraded to $200, and estimates about $63 of total usage versus $300-400 a day on Fable.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "open-weights-and-local",
+        "harnesses"
+      ],
+      "things": [
+        "Kimi K3",
+        "Moonshot",
+        "Open Code",
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 2262,
+          "text": "Do not send important sensitive data through Moonshot's servers until the weights are out.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2378,
+          "text": "Start with the $40 subscription to try it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2423,
+          "text": "Third-party hosts will not be much cheaper, historically only 11 to 15% less, unless heavily quantized.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2446,
+      "end": 2500,
+      "title": "Market impact and wrap-up",
+      "summary": "Theo expects Kimi K3 to pressure Anthropic's upcoming Opus pricing and calls the model frontier-class, especially at 3D and UI, though less pleasant to work with than the best models.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kimi K3",
+        "Anthropic",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 2446,
+          "text": "Kimi K3 will force Anthropic to rethink pricing of its next Opus release.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims up to 10x faster GitHub Actions, 40x faster Docker builds via shared cache, and sub-second VM spin-up with Depot Metal."
+    }
+  ]
+}
