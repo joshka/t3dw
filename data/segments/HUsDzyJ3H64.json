@@ -1,0 +1,449 @@
+{
+  "video": {
+    "id": "HUsDzyJ3H64",
+    "title": "I don’t really like GPT-5.5…",
+    "url": "https://youtu.be/HUsDzyJ3H64",
+    "date": "2026-04-24",
+    "duration": 1628,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Initial impressions"
+      },
+      {
+        "start": 56,
+        "title": "Sponsor segment"
+      },
+      {
+        "start": 137,
+        "title": "Model benchmarks"
+      },
+      {
+        "start": 381,
+        "title": "Efficiency and cost"
+      },
+      {
+        "start": 571,
+        "title": "Front-end experiments"
+      },
+      {
+        "start": 980,
+        "title": "Operational frustrations"
+      },
+      {
+        "start": 1179,
+        "title": "Backdoor testing"
+      },
+      {
+        "start": 1243,
+        "title": "Pro model analysis"
+      },
+      {
+        "start": 1478,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 47,
+      "title": "GPT-5.5 disappointment and price hike",
+      "summary": "Theo, recording from an event in Miami, says he is disappointed overall with GPT-5.5 despite its power. It costs $5 per million input tokens and $30 per million output, 2x GPT-5.4 and about 20% above Opus 4.7, though it is more token efficient.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.4",
+        "Opus 4.7",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "GPT-5.5 is priced at $5 per million input tokens and $30 per million output tokens, double GPT-5.4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 47,
+      "end": 137,
+      "title": "Roark sponsor read for iOS development",
+      "summary": "Roark sets up an iOS dev environment in about three clicks after Apple sign-in and runs apps on a real device. Theo vibe coded a hat-changing app using the camera and AR APIs in Swift, and publishing to the App Store takes two clicks.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Roark",
+        "Xcode",
+        "React Native",
+        "Swift"
+      ],
+      "claims": []
+    },
+    {
+      "start": 137,
+      "end": 226,
+      "title": "OpenAI's launch post, safeguards and Nvidia",
+      "summary": "OpenAI calls GPT-5.5 its smartest and most intuitive model, released with its strongest safeguards after red teaming and feedback from nearly 200 early access partners. It is a larger model served on Nvidia GB200 NVL72 systems, and there is no API support yet.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "safety-and-alignment",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GPT-5.5",
+        "OpenAI",
+        "Nvidia",
+        "GB200 NVL72",
+        "Mythos"
+      ],
+      "claims": [
+        {
+          "t": 204,
+          "text": "GPT-5.5 was trained and shipped on Nvidia GB200 NVL72 systems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 226,
+      "end": 385,
+      "title": "OpenAI's benchmark numbers for GPT-5.5",
+      "summary": "Terminal Bench rose to 82.7% from 75.1%, internal Expert SWE bench to 73% from 68.5%, and GDPval to 84.9 from 83.0, though GDPval wins actually fell and ties made up the difference. OSWorld beat Opus 4.7 by 0.7%, and on BrowseComp the non-Pro model trails Gemini 3.1 Pro, which Theo attributes to Google's lead in vision.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.5 Pro",
+        "Terminal Bench",
+        "SWE-bench",
+        "GDPval",
+        "OSWorld",
+        "Toolathon",
+        "BrowseComp",
+        "FrontierMath",
+        "Gemini 3.1 Pro",
+        "Opus 4.7",
+        "Anthropic",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 249,
+          "text": "OpenAI didn't test against Opus because Anthropic banned OpenAI from using its models.",
+          "kind": "claim"
+        },
+        {
+          "t": 273,
+          "text": "GDPval's improvement is misleading because GPT-5.5 won less often than 5.4 and only tied more.",
+          "kind": "claim"
+        },
+        {
+          "t": 341,
+          "text": "Google models remain far ahead at vision and recognition tasks, and Theo still uses them for that.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 385,
+      "end": 569,
+      "title": "Artificial Analysis index and token efficiency",
+      "summary": "GPT-5.5 xhigh tops the Artificial Analysis index using 75M tokens, about half of GPT-5.4, while high used 45M and medium 22M. Medium matches 5.4 xhigh at roughly the same cost, and OpenAI now recommends low and medium reasoning over high.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GPT-5.5",
+        "GPT-5.4",
+        "Opus 4.6",
+        "Opus 4.7"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "GPT-5.5 medium performs nearly identically to GPT-5.4 xhigh while using far fewer tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 455,
+          "text": "GPT-5.5 high used 45M tokens and medium 22M tokens to run the Artificial Analysis index.",
+          "kind": "claim"
+        },
+        {
+          "t": 547,
+          "text": "Use GPT-5.5 on low or medium reasoning unless high is really needed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 569,
+      "end": 776,
+      "title": "Fish Slap game rebuild across models",
+      "summary": "OpenAI's front-end demos are still full of cards but show 3D understanding. Theo had Opus, GPT-5.4 and GPT-5.5 modernize his Insane Aquarium-style game Fish Slap: Opus dropped Phaser for raw canvas and broke feeding logic, 5.4 had a constant resize bug, and 5.5 looked and played best after prompts to remove card UI.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fish Slap",
+        "Insane Aquarium",
+        "Opus",
+        "GPT-5.4",
+        "GPT-5.5",
+        "Phaser"
+      ],
+      "claims": [
+        {
+          "t": 708,
+          "text": "GPT-5.5 produced the best-playing and best-looking version of the game.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 776,
+      "end": 886,
+      "title": "GPT-5.5 barely honors intent on 3D",
+      "summary": "Asked to make the game 3D, GPT-5.5 swapped in 3D assets and a renderer but kept 2D gameplay, and steering failed until he started a stricter new thread. It writes less defensive code than 5.4, which Julius saw writing regression tests to confirm removed features in T3 Code.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "t3-code"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.4",
+        "Julius",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 798,
+          "text": "GPT-5.5 does almost anything you ask but only just barely.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 886,
+      "end": 978,
+      "title": "Sponsors page redesign test",
+      "summary": "GPT-5.5's redesign of Theo's sponsors page added unnecessary pills and a static 'four platinum partners' header with no state, plus awkward text wrapping. Other testers mocked designs in the new GPT image model and then had 5.5 implement them.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT image model"
+      ],
+      "claims": [
+        {
+          "t": 956,
+          "text": "Testers got more creative designs from the GPT image model than from GPT-5.5 directly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 978,
+      "end": 1045,
+      "title": "Praise from Cursor, Lovable and Cognition",
+      "summary": "Opinions he has heard are mixed, with Ben liking it and Julius less so. Cursor's Michael Truell calls it smarter and more persistent, Lovable says it solves auth and real-time sync in fewer turns, and Cognition says it catches bugs other models miss in Devin.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Cursor",
+        "Michael Truell",
+        "Lovable",
+        "Cognition",
+        "Devin",
+        "Ben",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1023,
+          "text": "GPT-5.5 writes better code than any other model Theo has seen.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1045,
+      "end": 1180,
+      "title": "Laziness and stuck context",
+      "summary": "Pro costs $30 in and $180 out, but his complaint is that 5.5 feels lazy and stops early. Bad information can't be prompted out of its context; Ben's thread kept committing after every change even when told to stop, so Theo kills threads constantly despite the 400k window.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.5 Pro",
+        "Ben",
+        "Codex CLI",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1113,
+          "text": "Once wrong information enters GPT-5.5's context, telling it to stop doesn't work and you need a new thread.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1180,
+      "end": 1247,
+      "title": "Pelican bench via Codex endpoints",
+      "summary": "With no API, Theo tested through Codex auth endpoints, which Peter Steinberger confirmed are allowed in tools like Open Claw, JetBrains, Xcode, Open Code, Pi and Claude Code. GPT-5.5 xhigh drew an excellent SVG pelican while medium did worse.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Peter Steinberger",
+        "Open Claw",
+        "JetBrains",
+        "Xcode",
+        "Open Code",
+        "Pi",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1203,
+          "text": "OpenAI allows using Codex subscription auth in third-party tools as an API workaround.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1247,
+      "end": 1360,
+      "title": "GPT-5.5 Pro solving DEF CON puzzles",
+      "summary": "Testing Pro only in the ChatGPT site, Theo solved three DEF CON puzzles unsolved for 5 to 10 years, one of which 5.4 Pro also solved in about 20% more time. It made progress on the Noita iMessage challenge that impressed experts, but the ChatGPT site often froze on long runs.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.5 Pro",
+        "GPT-5.4 Pro",
+        "ChatGPT",
+        "DEF CON"
+      ],
+      "claims": [
+        {
+          "t": 1293,
+          "text": "GPT-5.5 Pro solved three DEF CON puzzles that had been unsolved for 5 to 10 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1360,
+      "end": 1494,
+      "title": "Theo's cipher puzzle solved in 163 minutes",
+      "summary": "His two-part puzzle uses ROT47, a SHA1 that is actually a commit hash in his Dogecoin Simulator repo, a base-23 cipher and AES. Pro solved it in 163 minutes, and locally in under 5 minutes when given the gist link; a harder new puzzle has a $1,000 bounty.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.5 Pro",
+        "Dogecoin Simulator",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1429,
+          "text": "GPT-5.5 Pro took 163 minutes to solve Theo's cipher puzzle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1494,
+      "end": 1587,
+      "title": "How to get value from GPT-5.5",
+      "summary": "The model needs heavy upfront context: detailed prompts, verification methods, clear output descriptions and the right resources. He recommends doing research in a separate thread and starting new threads often because it handles compaction and coherency poorly.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1517,
+          "text": "Give GPT-5.5 more detailed instructions up front and start new threads more often than usual.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1564,
+          "text": "GPT-5.5 is likely the first model on a new pre-training base, so better models will follow from it.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1587,
+      "end": 1630,
+      "title": "Should have been named GPT-6",
+      "summary": "Theo thinks the model is different enough to deserve a new name like GPT-6, and that old prompts, harnesses and skills won't work well with it.",
+      "kind": "outro",
+      "topics": [
+        "openai-models",
+        "agent-skills"
+      ],
+      "things": [
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1608,
+          "text": "Using old prompts, harnesses and skills with GPT-5.5 will give poor results.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 47,
+      "name": "Roark",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built and ran a Swift app swapping hats via camera and AR APIs on his phone, with environment setup taking three clicks."
+    }
+  ]
+}

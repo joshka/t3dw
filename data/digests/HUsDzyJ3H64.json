@@ -1,0 +1,65 @@
+{
+  "id": "HUsDzyJ3H64",
+  "tldr": "GPT-5.5 writes the best AI code Theo has seen, but he finds it lazy and hard to steer.",
+  "watch": "<b>Skim 13:00–19:40</b> for the laziness complaint and the Pro puzzle runs",
+  "summary": "OpenAI released GPT-5.5 at $5 per million input tokens and $30 output, 2x GPT-5.4 and about 20% above Opus 4.7, with no API yet. It tops the Artificial Analysis index while using about half the tokens of 5.4, and OpenAI now recommends low and medium reasoning. In Theo's tests it rebuilt his Fish Slap game better than Opus or 5.4, but it only barely honored requests like making the game 3D. Once bad information gets into its context it can't be prompted out, so he kills threads constantly. GPT-5.5 Pro solved three DEF CON puzzles that had gone unsolved for 5 to 10 years, along with his own cipher. He calls it the smartest model ever made and says it needs detailed upfront prompts, fresh threads, and probably a new name like GPT-6.",
+  "points": [
+    {
+      "t": 23,
+      "lead": "Prices doubled.",
+      "text": "$5 in and $30 out per million tokens, 2x GPT-5.4 and about 20% above Opus 4.7",
+      "detail": "Pro costs $30 in and $180 out ([17:25](https://youtu.be/HUsDzyJ3H64?t=1045)). API support doesn't exist yet."
+    },
+    {
+      "t": 226,
+      "lead": "OpenAI's benchmarks went up modestly.",
+      "text": "Terminal Bench 82.7% from 75.1, internal Expert SWE bench 73% from 68.5",
+      "detail": "GDPval rose to 84.9 from 83.0, but it won less often than 5.4 and ties made up the difference. On BrowseComp the non-Pro model trails Gemini 3.1 Pro, which he puts down to Google's lead in vision."
+    },
+    {
+      "t": 408,
+      "lead": "Far more token efficient.",
+      "text": "XHigh used 75M tokens on Artificial Analysis, about half of 5.4; high 45M, medium 22M",
+      "detail": "5.5 medium performs nearly identically to 5.4 XHigh at roughly the same price. OpenAI recommends sticking with low and medium reasoning for the first time."
+    },
+    {
+      "t": 638,
+      "lead": "Best Fish Slap rebuild of the three.",
+      "text": "Opus broke the feeding logic, 5.4 had a constant resize bug, 5.5 played and looked best",
+      "detail": "5.5 still added cards at the top and bottom until he told it to remove them. Its sponsors page redesign added unnecessary pills and a static \"four platinum partners\" header with no state ([14:46](https://youtu.be/HUsDzyJ3H64?t=886))."
+    },
+    {
+      "t": 776,
+      "lead": "It does what you ask, barely.",
+      "text": "Asked for a 3D game, it swapped in 3D assets and a renderer but kept 2D gameplay",
+      "detail": "Steering failed until he started a stricter new thread. It writes less defensive code than 5.4, which Julius saw writing regression tests to confirm removed features."
+    },
+    {
+      "t": 1045,
+      "lead": "It feels lazy and stops early.",
+      "text": "Like a teammate trying to close the Jira ticket, on both medium and high",
+      "detail": ""
+    },
+    {
+      "t": 1092,
+      "lead": "Bad context can't be prompted out.",
+      "text": "Ben's thread kept committing after every change even when told to stop",
+      "detail": "\"I've had to kill more threads with this model than I ever have in my life.\" He kills threads at compaction too, despite the 400k window."
+    },
+    {
+      "t": 1247,
+      "lead": "Pro solved long-unsolved puzzles.",
+      "text": "Three DEF CON puzzles open for 5 to 10 years; 5.4 Pro solved one in about 20% more time",
+      "detail": "Pro took 163 minutes on his own cipher puzzle (ROT47, a hidden commit hash in his Dogecoin Simulator repo, a base-23 cipher, AES) ([22:40](https://youtu.be/HUsDzyJ3H64?t=1360)). A harder new puzzle has a $1,000 bounty."
+    },
+    {
+      "t": 1494,
+      "lead": "Give it heavy upfront context.",
+      "text": "Detailed prompts, ways to verify, clear output descriptions, research in a separate thread",
+      "detail": "Start new threads often. He says it should have been called GPT-6, since old prompts, harnesses and skills won't work well with it ([26:27](https://youtu.be/HUsDzyJ3H64?t=1587))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
