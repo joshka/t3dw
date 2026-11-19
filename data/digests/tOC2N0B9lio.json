@@ -1,0 +1,59 @@
+{
+  "id": "tOC2N0B9lio",
+  "tldr": "Theo agrees with Karpathy that Claude Tag's per-channel agents are the right idea, but wants it model-agnostic.",
+  "watch": "<b>Skim 7:14–16:40</b> for his own Hermes and OpenClaw setup",
+  "summary": "Anthropic launched Claude Tag, which joins Slack as a team member with chosen tools and codebases and keeps memory per channel. Karpathy called it the third LLM UI paradigm after websites and desktop apps. Anthropic says its internal version creates 65% of its product team's code. Theo's team already gets similar value by running separate Hermes agents in isolated containers, one per channel, and his OpenClaw setup broke because everything lived in one thread. His complaint is that Claude Tag only runs Claude and is limited to Team and Enterprise plans. He thinks channel-level agents will become the norm and suggests trying Hermes or OpenClaw in Discord or Slack instead of paying for Enterprise.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Karpathy calls it a third paradigm.",
+      "text": "After LLMs as websites and as desktop apps, a persistent async entity with org-wide context",
+      "detail": "He later called it \"an org level harness\" and said it is neither a Slack bot nor a claw ([19:20](https://youtu.be/tOC2N0B9lio?t=1160))."
+    },
+    {
+      "t": 212,
+      "lead": "Claude joins Slack as a teammate.",
+      "text": "Gets selected channels, tools and codebases, and anyone in the channel can delegate to it",
+      "detail": "Only on Team and Enterprise plans. Theo's team does the same thing by hand with separate Hermes agents in their own containers, each tied to one channel."
+    },
+    {
+      "t": 344,
+      "lead": "Anthropic uses it heavily internally.",
+      "text": "65% of its product team's code comes from the internal version of Claude Tag",
+      "detail": "One Claude per channel lets anyone pick up where the last person left off. Theo compares it to tagging PR bots like Greptile or CodeRabbit and says GitHub is no multiplayer story."
+    },
+    {
+      "t": 434,
+      "lead": "Channels are the right context boundary.",
+      "text": "Claude Code only offers global or project config, channels match how teams work",
+      "detail": "Claude learns per channel and skips private channels. Theo says nobody has found the right place to split tools and context, but channels are much closer than repos or projects."
+    },
+    {
+      "t": 567,
+      "lead": "Ambient mode could help in Slack.",
+      "text": "Claude flags relevant info, follows up on stalled threads, schedules its own tasks",
+      "detail": "It can work over hours or days and accepts DMs, which he likes less."
+    },
+    {
+      "t": 678,
+      "lead": "OpenClaw's single thread broke for him.",
+      "text": "Pruned context, capabilities leaked across tasks, an 11am job broke unrelated chats",
+      "detail": "He ended up using it only to archive YouTube and SoundCloud links to his NAS. He runs Hermes in a Discord server so each task gets its own thread."
+    },
+    {
+      "t": 790,
+      "lead": "A daily meme job in its own thread.",
+      "text": "Hermes picks five top ProgrammerHumor posts at 11am into an HTML page",
+      "detail": "He set it up by asking in chat, then had it switch to his HTML plan skill with embedded images so he can save them from his phone."
+    },
+    {
+      "t": 999,
+      "lead": "Locking it to Claude is the problem.",
+      "text": "Hermes lets him swap between GLM 5.2, GPT-5.5 and Fable",
+      "detail": "Claude models cost him API cash because his $200 sub couldn't be used, so he went back to OpenAI. He has Codex call claude -p for API design and UI, which Claude Tag can't do, and wants other companies to clone it."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

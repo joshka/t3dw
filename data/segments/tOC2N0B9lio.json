@@ -1,0 +1,340 @@
+{
+  "video": {
+    "id": "tOC2N0B9lio",
+    "title": "The next paradigm shift (according to Karpathy)",
+    "url": "https://youtu.be/tOC2N0B9lio",
+    "date": "2026-06-25",
+    "duration": 1247,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The new AI paradigm"
+      },
+      {
+        "start": 119,
+        "title": "Improving code reviews"
+      },
+      {
+        "start": 214,
+        "title": "Introduction to Claude Tag"
+      },
+      {
+        "start": 353,
+        "title": "Multiplayer AI workflows"
+      },
+      {
+        "start": 576,
+        "title": "Initiative and automation"
+      },
+      {
+        "start": 632,
+        "title": "Personal agent experiments"
+      },
+      {
+        "start": 844,
+        "title": "Channel level abstraction"
+      },
+      {
+        "start": 1002,
+        "title": "The model reliance problem"
+      },
+      {
+        "start": 1154,
+        "title": "The future of org-level AI"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 118,
+      "title": "Karpathy calls Claude Tag a new LLM paradigm",
+      "summary": "Karpathy describes Claude in Slack as the third LLM UI redesign after websites and desktop apps, a persistent asynchronous entity with org-wide tools and context. Theo says he has to defend Anthropic and talk about Slack, and notes Claude Tag is only on Team and Enterprise plans.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Karpathy",
+        "Anthropic",
+        "Claude Tag",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 95,
+          "text": "Claude Tag is only available on Team and Enterprise plans.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 118,
+      "end": 212,
+      "title": "CodeRabbit sponsor read on layered PR diffs",
+      "summary": "Theo complains that GitHub sorts large diffs alphabetically and shows CodeRabbit splitting a PR into logical layers with per-section summaries, comment indicators and a minimap.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 141,
+          "text": "CodeRabbit has prevented more production outages on Theo's services than any other company.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 212,
+      "end": 344,
+      "title": "What Claude Tag is and Theo's team's bespoke agents",
+      "summary": "Claude Tag joins Slack as a team member with access to chosen channels, tools and codebases, and remembers context per channel. Theo's team gets similar value today by deploying separate Hermes agents in isolated containers, each wired to one channel.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Tag",
+        "Slack",
+        "Hermes agent",
+        "OpenClaw",
+        "Discord"
+      ],
+      "claims": [
+        {
+          "t": 276,
+          "text": "Claude Tag is a different approach to context management and tool access for teams, not just another Slack agent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 344,
+      "end": 434,
+      "title": "Multiplayer Claude and Anthropic's internal adoption",
+      "summary": "Anthropic says 65% of its product team's code is created by its internal version of Claude Tag. One Claude per channel lets anyone pick up where others left off, which Theo compares to PR bots like Greptile and CodeRabbit, and he says GitHub is no multiplayer story.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "code-review"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Tag",
+        "Greptile",
+        "CodeRabbit",
+        "Codex",
+        "Claude Code",
+        "Bugbot",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 344,
+          "text": "Anthropic says 65% of its product team's code is created by its internal Claude Tag.",
+          "kind": "claim"
+        },
+        {
+          "t": 412,
+          "text": "If your multiplayer story is GitHub you don't have a multiplayer story.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 567,
+      "title": "Per-channel memory as the right context boundary",
+      "summary": "Claude learns per channel and skips private channels. Theo says Claude Code only offers global or project-specific config, and channels map to how teams work far better than repos or projects for splitting tools and context.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Tag",
+        "Claude Code",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 501,
+          "text": "There is no good abstraction yet for splitting tools and context between people, projects, teams and tasks.",
+          "kind": "claim"
+        },
+        {
+          "t": 523,
+          "text": "Channels are closer to the right context boundary than anything else Theo has seen.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 567,
+      "end": 634,
+      "title": "Ambient initiative, async tasks and DMs",
+      "summary": "With ambient behavior on, Claude flags relevant info and follows up on stalled threads; it can also schedule tasks for itself over hours or days and accept DMs. Theo sees the ambient mode as useful given Slack's chaos.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Tag",
+        "Slack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 634,
+      "end": 790,
+      "title": "Why OpenClaw's single thread broke for Theo",
+      "summary": "Theo runs his Hermes agent in a dedicated Discord server for its threads. With OpenClaw everything lived in one thread, so context got pruned, capabilities leaked across tasks, and an 11am scheduled task would break unrelated conversations, so he limited it to archiving YouTube and SoundCloud links to his NAS.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Hermes agent",
+        "OpenClaw",
+        "Discord"
+      ],
+      "claims": [
+        {
+          "t": 766,
+          "text": "OpenClaw now supports Discord threads.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 790,
+      "end": 955,
+      "title": "Daily ProgrammerHumor meme job demo",
+      "summary": "A Hermes thread runs daily at 11am, picks five top ProgrammerHumor posts and builds an HTML page with embedded images via his HTML plan skill so he can save them on his phone. He set it up by asking in chat, and the same machine lets the agent edit his T3 Code and Codex setups.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Hermes agent",
+        "Reddit",
+        "T3 Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 907,
+          "text": "Most people won't figure out they need separate agent configurations for different channels and purposes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 955,
+      "end": 999,
+      "title": "Channel-level primitive will become the norm",
+      "summary": "Theo says Anthropic makes the separation he built by hand available without configuration, and predicts channel-level agents will become the standard.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Tag",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 977,
+          "text": "Channel-level agent primitives will become the new norm.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 999,
+      "end": 1160,
+      "title": "Problem with Claude Tag being locked to one lab",
+      "summary": "Hermes lets him swap models; he tried GLM 5.2, GPT-5.5, and Fable through paid API since his $200 Claude sub can't be used, then returned to OpenAI for subsidized inference. He has Codex call claude -p for API design and UI, which Claude Tag can't do, and wants other companies to clone it.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "other-models",
+        "anthropic-models",
+        "openai-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Hermes agent",
+        "GLM 5.2",
+        "GPT-5.5",
+        "GPT-5.4",
+        "Fable 5.2",
+        "Codex",
+        "Claude Code",
+        "Claude Tag"
+      ],
+      "claims": [
+        {
+          "t": 1046,
+          "text": "Moving the same agent from GPT-5.4 to GPT-5.5 made it faster, more accurate and better at completing tasks.",
+          "kind": "claim"
+        },
+        {
+          "t": 1091,
+          "text": "GPT-5.5 is weak at API design and UI, so Theo has Codex delegate those to Claude.",
+          "kind": "claim"
+        },
+        {
+          "t": 1137,
+          "text": "Other companies should build clones of Claude Tag so teams aren't reliant on one lab.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1160,
+      "end": 1250,
+      "title": "Karpathy's org-level harness framing and wrap-up",
+      "summary": "Karpathy calls it an org-level harness, not a Slack bot or a claw. Theo, running three companies, says Anthropic is going the right direction and suggests trying OpenClaw or Hermes agent in Discord or Slack instead of paying for Enterprise.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Karpathy",
+        "Anthropic",
+        "Claude Tag",
+        "OpenClaw",
+        "Hermes agent",
+        "Lydia",
+        "T3 Chat",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1205,
+          "text": "Set up OpenClaw or Hermes agent in your own Discord or Slack to see the value without an Enterprise plan.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 118,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Has reviewed lots of his code and prevented many outages; new view breaks PRs into summarized logical layers instead of alphabetical files."
+    }
+  ]
+}
