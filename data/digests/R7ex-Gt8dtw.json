@@ -1,0 +1,77 @@
+{
+  "id": "R7ex-Gt8dtw",
+  "tldr": "Theo says GitHub has lost every kind of trust and he can no longer recommend it.",
+  "watch": "<b>Skim 12:24–22:43</b> for the COO reply and the leadership argument",
+  "summary": "Theo couldn't load T3 Code's pull requests for a whole workday, and a separate merge queue bug reverted PRs that had already merged. GitHub's COO Kyle called it a merge queue regression affecting 0.07% of PRs, with no apology, and Theo says he'd fire him for it. GitHub has no CEO and reports to Microsoft's EVP of Core AI, while its product and engineering teams sit behind a wall with separate reporting chains. A Wiz RCE bug, Mitchell moving Ghostty off GitHub, and a squatted TanStack npm package now shipping malware add to the case. Theo says GitHub fails all four levels of reliability he lists, he can no longer recommend it, and he'll evaluate alternatives in a follow-up.",
+  "points": [
+    {
+      "t": 237,
+      "lead": "Real uptime is about 86.75%.",
+      "text": "Marek's missing GitHub status page counts any service down as downtime",
+      "detail": "GitHub's own monthly chart is zero-indexed at 99.5% and tracking methods probably changed, so he doesn't read much into it."
+    },
+    {
+      "t": 361,
+      "lead": "Reliability has several tiers.",
+      "text": "Does it behave the same, does it work right now, does yesterday's work persist",
+      "detail": "Behavior regressions like the slowing PR diff view aren't enough to make people leave. He adds a fourth tier at [32:06](https://youtu.be/R7ex-Gt8dtw?t=1926), whether others can steal your work and harm your users, and says GitHub fails all four."
+    },
+    {
+      "t": 430,
+      "lead": "His trust started eroding in 2022.",
+      "text": "Webhooks were down two hours, so a Ping client fix never auto-deployed on Vercel",
+      "detail": "He was at VidCon and had to rip out the GitHub integration and deploy manually with the Vercel CLI."
+    },
+    {
+      "t": 744,
+      "lead": "Merges no longer reliably persist.",
+      "text": "A deployed commit can vanish from GitHub, and re-merging may run a migration twice",
+      "detail": "He calls this a split brain, the problem Git was meant to solve."
+    },
+    {
+      "t": 836,
+      "lead": "Kyle's reply downplayed the merge bug.",
+      "text": "2,804 of over 4 million PRs, 0.07%, framed as commits that \"appear reverted\"",
+      "detail": "The outage lasted a few hours, but the percentage uses the whole day. There was no apology, he rejects the idea that legal or comms wrote it, and says as CEO he would fire Kyle."
+    },
+    {
+      "t": 1019,
+      "lead": "GitHub has no CEO.",
+      "text": "It reports to Microsoft's EVP of Core AI, who also runs Azure and Copilot",
+      "detail": "That EVP was CEO of Lacework and sits on Atlassian's board. Theo discloses he invested in the former GitHub CEO's $60 million seed round. Without a CEO, nobody can own failures without getting fired."
+    },
+    {
+      "t": 1207,
+      "lead": "Product and engineering are walled off.",
+      "text": "Separate reporting chains only work with a strong leader above both",
+      "detail": "At Twitch his PM sat on the eng team. Without anyone at the top, he calls the split a dead company."
+    },
+    {
+      "t": 1363,
+      "lead": "A Wiz researcher got RCE.",
+      "text": "Unsanitized git push -o strings went into internal headers, exposing millions of repos",
+      "detail": "GitHub deployed a fix the same day."
+    },
+    {
+      "t": 1437,
+      "lead": "Mitchell is moving Ghostty off GitHub.",
+      "text": "User 1299 since 2008 marked nearly every day in a month with an outage",
+      "detail": "The move will be incremental with a read-only mirror kept on GitHub, and his personal projects stay for now. He made Vagrant hoping GitHub would hire him."
+    },
+    {
+      "t": 1790,
+      "lead": "A TanStack name squat now ships malware.",
+      "text": "npm ignored Tanner Linsley's reports, and the package now steals .env files",
+      "detail": "The squatter demanded $10,000 from Tanner. Socket verified the post-install script exfiltrates .env files to a remote host."
+    },
+    {
+      "t": 1994,
+      "lead": "He can't recommend GitHub anymore.",
+      "text": "Wants a leader appointed, product and eng merged, and a real roadmap",
+      "detail": "He asks for favorite alternatives for a follow-up video."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

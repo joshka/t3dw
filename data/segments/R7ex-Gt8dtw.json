@@ -1,0 +1,426 @@
+{
+  "video": {
+    "id": "R7ex-Gt8dtw",
+    "title": "Github is Falling Apart",
+    "url": "https://youtu.be/R7ex-Gt8dtw",
+    "date": "2026-04-30",
+    "duration": 2110,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The erosion of GitHub trust"
+      },
+      {
+        "start": 166,
+        "title": "Sponsor: Blacksmith CI"
+      },
+      {
+        "start": 236,
+        "title": "Measuring GitHub reliability"
+      },
+      {
+        "start": 320,
+        "title": "Categories of reliability issues"
+      },
+      {
+        "start": 430,
+        "title": "Personal impact and history"
+      },
+      {
+        "start": 602,
+        "title": "The community exodus"
+      },
+      {
+        "start": 754,
+        "title": "Unfathomable merge regressions"
+      },
+      {
+        "start": 839,
+        "title": "Critique of leadership response"
+      },
+      {
+        "start": 1018,
+        "title": "Organizational leadership failures"
+      },
+      {
+        "start": 1200,
+        "title": "Structural and team disunity"
+      },
+      {
+        "start": 1359,
+        "title": "Recent security vulnerabilities"
+      },
+      {
+        "start": 1440,
+        "title": "Reflecting on Mitchell's departure"
+      },
+      {
+        "start": 1798,
+        "title": "Malware and ecosystem safety"
+      },
+      {
+        "start": 1931,
+        "title": "Final thoughts and future path"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 159,
+      "title": "GitHub outages and eroding trust",
+      "summary": "Theo could not load T3 Code pull requests for an entire workday, and a separate merge queue bug reverted previously merged changes. He calls the COO Kyle's reply downplaying and notes Mitchell is moving Ghostty off GitHub.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "T3 Code",
+        "Kyle",
+        "Mitchell Hashimoto",
+        "Ghostty",
+        "GitLab",
+        "Gitea",
+        "Bitbucket"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "A GitHub pull request outage reverted things that had already merged, creating a split brain problem for auto-deploy webhooks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 159,
+      "end": 237,
+      "title": "Blacksmith sponsor read with Mac runners",
+      "summary": "Blacksmith shipped Mac runners, cutting T3 Code's arm Mac build from 6m11s to 3m23s and x64 builds from 9 minutes to 3m34s. It is priced 60% below equivalent GitHub runners and T3 Code still sits in the free tier.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 237,
+      "end": 317,
+      "title": "GitHub uptime charts versus real experience",
+      "summary": "GitHub's official monthly uptime chart is zero-indexed at 99.5% and tracking methods likely changed. Marek's missing GitHub status page counts any service down as downtime and shows 86.75% uptime.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 294,
+          "text": "Counting any outage as downtime, GitHub's uptime is about 86.75%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 317,
+      "end": 430,
+      "title": "Three categories of reliability",
+      "summary": "Theo sets aside GitHub UX complaints, including his unlisted GitHub CLI rant, and splits reliability into behavior changing, being down right now, and work not persisting. Behavior regressions like the slowing pull request diff view are not enough to drive people away.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "GitHub CLI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 430,
+      "end": 587,
+      "title": "2022 webhook outage during Ping client work",
+      "summary": "At VidCon 2022 Theo merged a fix for a Ping client's iPad app but GitHub webhooks were down for two hours, so Vercel never auto-deployed. He had to remove the GitHub integration and deploy manually with the Vercel CLI.",
+      "kind": "tangent",
+      "topics": [
+        "open-source",
+        "engineering-careers"
+      ],
+      "things": [
+        "GitHub",
+        "Ping",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 587,
+      "end": 699,
+      "title": "What GitHub meant to Theo",
+      "summary": "Theo spent more time on pull requests, profiles and issues than reading code, and credits GitHub for his career. He calls the Microsoft acquisition a net positive that made private repos free, and he still pays for GitHub Pro to support it.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers",
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft",
+        "GitHub Pro"
+      ],
+      "claims": [
+        {
+          "t": 610,
+          "text": "Microsoft was a good steward of GitHub for a long time after the acquisition.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 699,
+      "end": 744,
+      "title": "Mitchell's Hacker News comment",
+      "summary": "Theo reads Mitchell's HN comment saying he cried writing the post about leaving GitHub after months of discussion. Theo says he shares the feeling.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Hacker News",
+        "Ghostty"
+      ],
+      "claims": []
+    },
+    {
+      "start": 744,
+      "end": 836,
+      "title": "Merges that don't persist",
+      "summary": "A merged PR with a migration could deploy and then vanish from GitHub, leaving a production commit hash that exists nowhere. Re-merging can run the same migration twice, a split brain Git was meant to prevent.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 793,
+          "text": "Developers can no longer trust GitHub's merge button.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 836,
+      "end": 1019,
+      "title": "Critique of COO Kyle's merge queue reply",
+      "summary": "Kyle's post called it a merge queue regression where commits appear reverted, affecting 2,804 of over 4 million PRs on April 23 (0.07%). Theo says widening the window to a full day shrinks the percentage, notes no apology, rejects blaming legal or comms, and says he would fire Kyle.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Kyle",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 909,
+          "text": "Kyle framed the incident over a whole day to make the affected percentage look small when the outage lasted hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 976,
+          "text": "A comms team would have told him not to post, so the reply reflects Kyle's own view.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1019,
+      "end": 1207,
+      "title": "GitHub has no CEO",
+      "summary": "GitHub's CEO left and was not replaced, so GitHub reports to Microsoft's EVP of Core AI, former Lacework CEO and Atlassian board member. Theo discloses investing in the former CEO's $60 million seed round and argues nobody can own failures without a CEO.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft",
+        "Lacework",
+        "Atlassian",
+        "Bitbucket",
+        "Azure",
+        "Copilot"
+      ],
+      "claims": [
+        {
+          "t": 1183,
+          "text": "Without an unfireable leader who owns failures, GitHub has no path forward.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1207,
+      "end": 1363,
+      "title": "Wall between product and engineering",
+      "summary": "GitHub's product and engineering teams have separate reporting chains, unlike Twitch where Theo's PM sat on the eng team. Theo says that split only works with a strong CEO above both, and without one it is a dead company.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "engineering-careers"
+      ],
+      "things": [
+        "GitHub",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1273,
+          "text": "At a company whose users are developers, product and engineering should be the same team.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1363,
+      "end": 1437,
+      "title": "Wiz researcher's remote code execution bug",
+      "summary": "A Wiz researcher got RCE on GitHub through unsanitized git push -o strings embedded in internal headers, exposing millions of repos. GitHub fixed it the same day.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Wiz",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1437,
+      "end": 1696,
+      "title": "Reading Mitchell's Ghostty leaving post",
+      "summary": "Mitchell, GitHub user 1299 since February 2008, made Vagrant hoping to get hired at GitHub and logged outages in a journal with nearly every day marked. Ghostty will move off GitHub incrementally, keep a read-only mirror, and his personal projects stay for now.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Ghostty",
+        "Vagrant",
+        "GitHub",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1696,
+      "end": 1790,
+      "title": "Why Theo speaks up for maintainers",
+      "summary": "Theo calls GitHub his original YouTube and says his first job came from GitHub projects. He started the channel to advocate for open source maintainers, which is why he goes hard here.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1790,
+      "end": 1926,
+      "title": "TanStack name squat ships malware on npm",
+      "summary": "Tanner Linsley reported a squatted TanStack package to npm for a long time with no action, and the squatter demanded $10,000. That package now ships a post-install script that exfiltrates .env files, verified by Socket.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "TanStack",
+        "npm",
+        "Socket",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1858,
+          "text": "Because npm ignored Tanner's reports, malware is now shipped under the TanStack name.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1926,
+      "end": 1994,
+      "title": "Fourth tier and alternatives teaser",
+      "summary": "Theo adds a fourth reliability tier, whether others can steal your work and harm your users, and says GitHub fails all four. He asks for favorite alternatives for a follow-up video.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1994,
+      "end": 2106,
+      "title": "Apology to GitHub friends and demands",
+      "summary": "Theo wants a leader appointed, product and eng merged, and a real roadmap, and says he can no longer recommend GitHub. He will evaluate alternatives hard.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 2039,
+          "text": "Theo can no longer trust or recommend GitHub.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 159,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Mac runners cut T3 Code arm builds from 6m11s to 3m23s and x64 from 9m to 3m34s, within the free tier."
+    },
+    {
+      "t": 1067,
+      "name": "Former GitHub CEO's startup",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo invested in its $60 million seed round; currently a Git workflow, too early for most people."
+    }
+  ]
+}
