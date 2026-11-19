@@ -1,0 +1,77 @@
+{
+  "id": "Sc5ca-VJdxY",
+  "tldr": "T3 Chat moved from Next.js to TanStack Start to drop Theo's React Router hacks, and it was harder than expected.",
+  "watch": "<b>Skim 34:41–45:47</b> for the deploy failures and the Nitro and 799 workarounds",
+  "summary": "T3 Chat moved from Next.js to TanStack Start in a PR by Julius with 14,000 lines added and 10,000 removed. Theo had forced React Router into Next.js with a static app shell and rewrite rules, and had been looking for a way out since February, including Remix, React Router server mode and a Vite plus Hono rewrite on Cloudflare. After the move, deploys crashed around 60% rollout because of how TanStack lazy loads route bundles, so Julius moved all API routes into Nitro and patched TanStack Start to export what they needed. Theo would have blocked the move had he known about the Nitro work, and he remains skeptical of the new server rendering. He backs it because the code now belongs to Mark and Julius, says it has nothing to do with the Next.js exploit or Vercel, and has no stack recommendation.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Goals were sync and boring tech.",
+      "text": "Fast, scalable, all TypeScript, React without server components, frontend and backend deployed together",
+      "detail": "In sync means a user on frontend 1.1 never hits backend 1.0, and reverts don't break that. Next.js with Vercel skew protection kept both in one package.json ([7:14](https://youtu.be/Sc5ca-VJdxY?t=434))."
+    },
+    {
+      "t": 614,
+      "lead": "React Router was hacked into Next.js.",
+      "text": "A forced static app shell with SSR off, plus a rewrite sending unmatched URLs to it",
+      "detail": "tRPC requests got swallowed by the rewrite, so they needed a custom header to escape it. \"If the NexJS router is not the right router for your app, then Nex.js is not the right framework for your app\"."
+    },
+    {
+      "t": 1001,
+      "lead": "Other exits failed.",
+      "text": "Remix, React Router server mode and a Vite plus Hono rewrite on Cloudflare were all dropped",
+      "detail": "Cloudflare workers cap at 3 MB free and 10 MB paid, while some T3 Chat routes are 20 MB plus of server code ([19:23](https://youtu.be/Sc5ca-VJdxY?t=1163)). With two employees and fluid compute arriving, Vercel stayed."
+    },
+    {
+      "t": 1321,
+      "lead": "Tanner started a port in February.",
+      "text": "He built on Theo's React Router work, then paused to improve SPA support",
+      "detail": "Theo praises Next.js back compat, saying a Next 10 app upgrades to Next 16 with almost no issues ([24:22](https://youtu.be/Sc5ca-VJdxY?t=1462))."
+    },
+    {
+      "t": 1552,
+      "lead": "Data, auth and tracing came first.",
+      "text": "Convex replaced his sync engine, WorkOS took over auth, Effect added tracing",
+      "detail": "Remaining bugs sat between the React Router client and Next.js server. Julius then chose TanStack Start on his own."
+    },
+    {
+      "t": 1767,
+      "lead": "TanStack routing is type safe.",
+      "text": "Route files auto-rewrite, and params like thread ID are inferred from the path string",
+      "detail": ""
+    },
+    {
+      "t": 2081,
+      "lead": "Deploys crashed at 60% rollout.",
+      "text": "undici fetch failures and too many open files errors from lazy route bundling",
+      "detail": "Many routes loading their JS on the same fluid compute instance seemed to overload it. Axiom hit the same issue."
+    },
+    {
+      "t": 2263,
+      "lead": "API routes moved to Nitro.",
+      "text": "Pooya at Vercel suggested it, and TanStack Start was patched to export an H3 event helper",
+      "detail": "This nearly recreates his old Vite plus Hono plan inside the framework. \"We traded one set that were scarier for a set that is overall less scary.\""
+    },
+    {
+      "t": 2495,
+      "lead": "Max duration 799 split off chat.",
+      "text": "One second under the 800 s cap gave chat its own fluid compute group",
+      "detail": "Long chat streams stopped sharing slots with 50 ms tRPC calls. After the migration all API routes share one group again."
+    },
+    {
+      "t": 2747,
+      "lead": "Theo doubts the new SSR.",
+      "text": "Skeletons and first chat loads render on the server, he'd prefer one HTML file",
+      "detail": "He is no longer tech lead and backs his team's decision."
+    },
+    {
+      "t": 2886,
+      "lead": "Ownership was the main win.",
+      "text": "The code is now Mark's and Julius's, and he offers no stack recommendation",
+      "detail": "He would have blocked the move had he known about the Nitro work, and it deepened his appreciation for Next.js."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

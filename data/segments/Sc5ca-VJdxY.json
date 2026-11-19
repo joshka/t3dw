@@ -1,0 +1,416 @@
+{
+  "video": {
+    "id": "Sc5ca-VJdxY",
+    "title": "I moved off of Next.js",
+    "url": "https://youtu.be/Sc5ca-VJdxY",
+    "date": "2026-01-07",
+    "duration": 3149,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 97,
+        "title": "DNSimple sponsorship"
+      },
+      {
+        "start": 200,
+        "title": "Why Next.js initially"
+      },
+      {
+        "start": 414,
+        "title": "Technical migration challenges"
+      },
+      {
+        "start": 663,
+        "title": "Next.js hacks and limitations"
+      },
+      {
+        "start": 960,
+        "title": "Exploring alternatives"
+      },
+      {
+        "start": 1334,
+        "title": "Switching to TanStack Start"
+      },
+      {
+        "start": 1655,
+        "title": "The rewrite process"
+      },
+      {
+        "start": 2045,
+        "title": "Deployment and Nitro challenges"
+      },
+      {
+        "start": 2247,
+        "title": "Patching TanStack Start"
+      },
+      {
+        "start": 2499,
+        "title": "Fluid Compute and maxDuration"
+      },
+      {
+        "start": 2751,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "T3 Chat moved off Next.js to TanStack Start",
+      "summary": "T3 Chat moved from Next.js to TanStack Start in a PR by Julius with 14,000 lines added, 10,000 removed and 478 comments. The migration was hard, they now patch TanStack Start to export things they need, and the move has nothing to do with the recent Next.js exploit.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Next.js",
+        "TanStack Start",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 47,
+          "text": "T3 Chat is patching TanStack Start to export internals it needs to work at its scale.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 204,
+      "title": "DNSimple sponsor read",
+      "summary": "DNSimple offers DNS management through code, with SDKs for every major language including Elixir, about four lines of code to create records, and Terraform configurations. The Linux Foundation and RubyGems run on it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "DNSimple",
+        "Terraform"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 434,
+      "title": "Original goals for the T3 Chat stack",
+      "summary": "Theo wanted T3 Chat to be fast, scalable in code and deployment, keep server and client in sync, all TypeScript, React without server components, and built on boring tech. The client was built on IndexedDB through Dexie with a custom sync engine that was later removed.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "React",
+        "IndexedDB",
+        "Dexie"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "IndexedDB is unreliable across browsers and WebSQL was the better standard.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 614,
+      "title": "Why Next.js fit and what in-sync means",
+      "summary": "Next.js scaled well and, with Vercel skew protection, kept frontend and backend deployed together in one package.json, making reverts and migrations simpler. In sync means a user on frontend version 1.1 never hits backend 1.0 and vice versa.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 592,
+          "text": "Framework choice is not what makes a site slow; the worst AI chat app he used was written in Svelte.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 614,
+      "end": 911,
+      "title": "Hacking React Router into Next.js",
+      "summary": "The Next.js router was built for server rendered apps, so Theo forced a static app shell with SSR disabled and a rewrite rule sending all unmatched URLs to it, with a custom header so tRPC requests weren't swallowed. He calls it hellish and says nobody should do it.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React Router",
+        "tRPC",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 889,
+          "text": "If the Next.js router isn't right for your app, Next.js isn't the right framework for it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 911,
+      "end": 1163,
+      "title": "Stack history and Remix, React Router, Vite plus Hono attempts",
+      "summary": "T3 Chat went from Redis to PlanetScale in March, Convex in May and June, and an Effect backend from July. Theo tried Remix, React Router server mode, and rewrote the app as Vite plus Hono on Cloudflare, reverse engineering Wrangler output to route traffic, then dropped it as too underdocumented.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Redis",
+        "PlanetScale",
+        "Convex",
+        "Effect",
+        "Remix",
+        "React Router",
+        "Vite",
+        "Hono",
+        "Cloudflare",
+        "Wrangler",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1117,
+          "text": "Theo believes he was one of the first to get Vite plus Hono with static assets and dynamic endpoints working on Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1163,
+      "end": 1321,
+      "title": "Cloudflare bundle limits and staying on Vercel",
+      "summary": "Cloudflare workers are capped at 3 MB on free and 10 MB on paid, while some T3 Chat routes are 20 MB plus of server code. With only two employees and fluid compute arriving, Vercel stayed the practical choice.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Mark",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1232,
+          "text": "Any big app will eventually hit Cloudflare's worker bundle size limits.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1321,
+      "end": 1530,
+      "title": "Tanner's early TanStack Start PR and praise for Next.js",
+      "summary": "Tanner Linsley opened a TanStack Start port in February built on Theo's React Router work, then paused to improve SPA support. Theo praises Next.js backwards compatibility, saying a Next 10 app upgrades to Next 16 with almost no issues.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Start",
+        "Tanner Linsley",
+        "Next.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1462,
+          "text": "Next.js 10 apps can be upgraded to Next 16 with almost no issues thanks to codemods.",
+          "kind": "claim"
+        },
+        {
+          "t": 1507,
+          "text": "Waiting a few more months on the Next team's SPA work might have let them drop React Router and the hacks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1530,
+      "end": 1694,
+      "title": "Fixing sync, auth and observability first",
+      "summary": "The real bugs came from Theo's custom sync engine, fixed by the Convex rewrite, then a move to WorkOS for auth and Effect for tracing. Remaining bugs sat between the React Router client and Next.js server, and Julius independently chose TanStack Start.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "WorkOS",
+        "Effect",
+        "Julius",
+        "TanStack Start"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1694,
+      "end": 2081,
+      "title": "Walkthrough of the TanStack Router code",
+      "summary": "Theo shows the PR in Graphite since GitHub can't open it, then the router with Convex, query and tRPC clients, the generated route tree, and auto-rewritten route files. A thread ID route infers params from the path string and loads Convex data in the loader.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "code-review"
+      ],
+      "things": [
+        "TanStack Router",
+        "TanStack Start",
+        "Graphite",
+        "GitHub",
+        "Convex",
+        "tRPC",
+        "Effect",
+        "Axiom"
+      ],
+      "claims": [
+        {
+          "t": 1716,
+          "text": "Graphite makes giant PRs reviewable where GitHub won't open them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2081,
+      "end": 2263,
+      "title": "Deploy failures at 60% rollout",
+      "summary": "Deployments crashed around 60% rollout with undici fetch failures and too many open files errors. The cause appears to be TanStack's lazy route bundling loading JS for many routes on the same fluid compute instance.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "TanStack Start",
+        "Vercel",
+        "Node.js",
+        "Axiom"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2263,
+      "end": 2495,
+      "title": "Moving API routes to Nitro",
+      "summary": "Pooya, Nitro's creator at Vercel, suggested Nitro's route lazy loading. Julius moved all API routes out of TanStack into a Nitro server directory, patching TanStack Start to export the H3 event helper, which nearly recreates the Vite plus Hono plan inside the framework.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Nitro",
+        "Pooya",
+        "Vercel",
+        "TanStack Start",
+        "Nuxt",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 2472,
+          "text": "Any large application has hacks in every direction; they traded scarier hacks for less scary ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2495,
+      "end": 2747,
+      "title": "The max duration 799 fluid compute hack",
+      "summary": "Vercel's hard max request duration was 800 seconds, so setting the chat route to 799 split it into its own fluid compute group so long chat streams didn't share slots with 50 ms tRPC calls. After the migration all API routes share one group.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Malte Ubl",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2635,
+          "text": "Routes with different max durations are deployed to separate fluid compute instances.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2747,
+      "end": 2886,
+      "title": "Server rendering and team ownership",
+      "summary": "T3 Chat now server renders skeletons and first chat loads. Theo is the most skeptical on the team, would prefer one HTML file and client rendering, but backs his team's decision since he is no longer tech lead.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2886,
+      "end": 3155,
+      "title": "Why the move happened and takeaways",
+      "summary": "The move is about ending Theo's hacks, getting better SPA support and handing ownership to Mark and Julius, not hating Next.js or Vercel. Theo would have blocked it had he known about the Nitro work, and offers no stack recommendation.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Start",
+        "Next.js",
+        "Vercel",
+        "Nitro",
+        "Laravel",
+        "Mark",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 3043,
+          "text": "There is no obvious framework recommendation; at scale team needs matter more than the framework.",
+          "kind": "claim"
+        },
+        {
+          "t": 3112,
+          "text": "TanStack Start will probably get where T3 Chat needs it to be.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "DNSimple",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Manage DNS through code with SDKs in every major language, four-line record creation, and Terraform configs; used by Linux Foundation and RubyGems."
+    }
+  ]
+}
