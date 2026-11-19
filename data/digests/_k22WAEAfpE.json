@@ -1,0 +1,59 @@
+{
+  "id": "_k22WAEAfpE",
+  "tldr": "Theo says Anthropic's distillation claims against DeepSeek, Moonshot and MiniMax don't hold up.",
+  "watch": "<b>Skim 11:13–25:56</b> for the numbers and the MiniMax case",
+  "summary": "Anthropic accused DeepSeek, Moonshot and MiniMax of distillation attacks using about 24,000 fraudulent accounts and 16 million exchanges with Claude. Theo says the numbers are small. T3 Chat does about 160,000 requests a day, more than the 150,000 exchanges pinned on DeepSeek, and every tool call round trip counts as a separate exchange. MiniMax had an agent product that offered Anthropic models, and Anthropic's sample prompt fits that product. He believes Chinese proxy resellers of Claude exist, since Anthropic bans Chinese customers, but sees no evidence the named labs distilled anything. He thinks Anthropic is lying and asks them to prove him wrong privately.",
+  "points": [
+    {
+      "t": 161,
+      "lead": "Distillation is often legitimate.",
+      "text": "Training on a smarter model's outputs, which Anthropic itself says can be fine",
+      "detail": "OpenAI hid O1's reasoning traces over this fear and later claimed DeepSeek R1 was trained on O1 outputs. Gemini 3.1 Pro, Grok and GPT-5.x show summarized reasoning, while Anthropic shows raw reasoning, which makes its data more valuable ([4:54](https://youtu.be/_k22WAEAfpE?t=294))."
+    },
+    {
+      "t": 382,
+      "lead": "Cursor does this with Opus.",
+      "text": "It pays retail API prices and can train Composer on opted-in user data",
+      "detail": "He says Composer models taste a bit like Claude. Distillation can bring a model close to the best one but never past it."
+    },
+    {
+      "t": 539,
+      "lead": "The safeguard argument makes no sense.",
+      "text": "A model trained on Claude's refusals shouldn't gain dangerous capabilities Claude blocks",
+      "detail": "He reads the open-weights warning as lobbying from the only major lab with zero open-weight models, one that uses training techniques DeepSeek published."
+    },
+    {
+      "t": 695,
+      "lead": "DeepSeek's 150K is a day of T3 Chat.",
+      "text": "T3 Chat does about 160,000 requests a day, 3 to 4 million a month",
+      "detail": "He thinks DeepSeek is listed first because Anthropic fears its next model. 150K exchanges is about two to three runs of Snitch Bench ([14:14](https://youtu.be/_k22WAEAfpE?t=854))."
+    },
+    {
+      "t": 900,
+      "lead": "Tool calls inflate exchange counts.",
+      "text": "Every tool call round trip is a new exchange, so one prompt can be hundreds",
+      "detail": "Moonshot's 3.4 million and MiniMax's 13 million look large on that basis. One SWE Bench run (2,294 tasks at 50 tool calls each) is about 115,000 exchanges ([19:52](https://youtu.be/_k22WAEAfpE?t=1192))."
+    },
+    {
+      "t": 1103,
+      "lead": "MiniMax used Claude in its product.",
+      "text": "Its agent offered non-MiniMax models, including Anthropic's, at 30 to 100 exchanges a request",
+      "detail": "Anthropic's sample data-analyst prompt maps to that research agent \"one to one\" ([25:56](https://youtu.be/_k22WAEAfpE?t=1556)). Shifting half the traffic to a new model is normal. On T3 Chat over 75% of Opus 4.5 traffic moved to Opus 4.6."
+    },
+    {
+      "t": 1356,
+      "lead": "Proxy resellers in China are real.",
+      "text": "Friends got cheap Claude Code subscriptions through such services, likely harvesting data",
+      "detail": "The one case he knows was shut down a week ago and isn't tied to the named labs. Anthropic made similar wrong claims against Windsurf, xAI and OpenAI."
+    },
+    {
+      "t": 1741,
+      "lead": "Where is the line?",
+      "text": "Will Brown asks if training on Claude-written GitHub code or public outputs counts",
+      "detail": "Theo adds that Anthropic trained on scraped internet data and helped lock the web down, making data hard to get."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

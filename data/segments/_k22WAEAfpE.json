@@ -1,0 +1,508 @@
+{
+  "video": {
+    "id": "_k22WAEAfpE",
+    "title": "Anthropic is lying to us.",
+    "url": "https://youtu.be/_k22WAEAfpE",
+    "date": "2026-02-24",
+    "duration": 1912,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Anthropic's bold claims"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor break: Work OS"
+      },
+      {
+        "start": 159,
+        "title": "Distillation explained"
+      },
+      {
+        "start": 455,
+        "title": "Legitimate vs illicit use"
+      },
+      {
+        "start": 624,
+        "title": "Concerns over open models"
+      },
+      {
+        "start": 712,
+        "title": "Analyzing the data scale"
+      },
+      {
+        "start": 854,
+        "title": "Tool use inflates numbers"
+      },
+      {
+        "start": 1056,
+        "title": "Questioning lab activities"
+      },
+      {
+        "start": 1182,
+        "title": "Benchmarking and detection"
+      },
+      {
+        "start": 1339,
+        "title": "Evidence and proxy services"
+      },
+      {
+        "start": 1556,
+        "title": "Pattern of attacks"
+      },
+      {
+        "start": 1781,
+        "title": "Conclusion and irony"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 77,
+      "title": "Anthropic accuses Chinese labs of distillation",
+      "summary": "Anthropic claims DeepSeek, Moonshot (Kimi) and MiniMax ran distillation attacks using over 24,000 fraudulent accounts and 16 million exchanges. Theo says replies largely disagree and he has a lot to say.",
+      "kind": "intro",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Anthropic",
+        "DeepSeek",
+        "Moonshot",
+        "MiniMax"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Anthropic claims over 24,000 fraudulent accounts generated over 16 million exchanges to extract Claude capabilities.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 77,
+      "end": 161,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles enterprise auth integrations like Okta, SAML, Duo and ADP so startups can sell to large companies. Theo notes Anthropic, OpenAI, Vercel and T3 Chat all use it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 161,
+      "end": 294,
+      "title": "What distillation means and the O1 history",
+      "summary": "Distillation is training a model on a smarter model's outputs. OpenAI hid O1's reasoning traces out of fear of this and later claimed DeepSeek R1 was trained on O1 outputs; Anthropic itself says distillation can be legitimate.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "O1",
+        "DeepSeek R1",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 161,
+          "text": "The phrase 'distillation attack' appears to be a term Anthropic invented for this report.",
+          "kind": "claim"
+        },
+        {
+          "t": 270,
+          "text": "Almost all distillation is legitimate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 294,
+      "end": 382,
+      "title": "Labs hide reasoning traces except Anthropic",
+      "summary": "Gemini 3.1 Pro, Grok and GPT-5.x show summarized reasoning produced by another model to block training on it. Anthropic shows raw reasoning, which helps developers steer models but makes its data more valuable for distillation.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Gemini 3.1 Pro",
+        "Grok",
+        "GPT-5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "Gemini, Grok and GPT-5 models show summarized reasoning instead of the real trace.",
+          "kind": "claim"
+        },
+        {
+          "t": 338,
+          "text": "Anthropic's unobfuscated reasoning traces make its outputs more valuable training data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 382,
+      "end": 515,
+      "title": "Cursor trains Composer on API outputs",
+      "summary": "Cursor pays retail API prices, so it can use opted-in user data from Opus runs to train its own Composer models, which taste like Claude. Distillation can only approach the best model, never exceed it, like shaking sand out of a box of gold.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Cursor",
+        "Composer",
+        "Claude Code",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "A $20 Claude Code subscription gets more Anthropic usage than $20 of Cursor because Anthropic subsidizes its own sub.",
+          "kind": "claim"
+        },
+        {
+          "t": 450,
+          "text": "Distillation will never produce a model smarter than the source model.",
+          "kind": "claim"
+        },
+        {
+          "t": 492,
+          "text": "Using API outputs generated while serving users, as Cursor does, is allowed under terms of service.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 515,
+      "end": 673,
+      "title": "Safeguard and open-weight claims rejected",
+      "summary": "Anthropic says distilled models lose safeguards against bioweapons and cyberattacks and that open-sourcing them multiplies risk. Theo calls this incoherent and says it reads as lobbying against open weights from the only major lab with none, despite using DeepSeek-published techniques.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "open-weights-and-local",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Gemma",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 583,
+          "text": "A model distilled from a safeguarded model cannot gain dangerous capabilities the source refused to provide.",
+          "kind": "claim"
+        },
+        {
+          "t": 627,
+          "text": "Anthropic appears to be pushing the government to outlaw open-weight models.",
+          "kind": "claim"
+        },
+        {
+          "t": 649,
+          "text": "Anthropic likely uses training methods DeepSeek published in 2024.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 673,
+      "end": 854,
+      "title": "DeepSeek's 150K exchanges versus T3 Chat traffic",
+      "summary": "Anthropic attributes 150,000 DeepSeek exchanges via IP and metadata. Theo shares that T3 Chat does about 160,000 requests a day and 3 to 4 million a month, arguing DeepSeek is listed first because Anthropic fears its next model.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "other-models"
+      ],
+      "things": [
+        "DeepSeek",
+        "T3 Chat",
+        "PostHog",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 739,
+          "text": "T3 Chat handles around 160,000 AI requests per day.",
+          "kind": "claim"
+        },
+        {
+          "t": 787,
+          "text": "Anthropic named DeepSeek first to turn US politicians and investors against it, not over real concern.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 854,
+      "end": 900,
+      "title": "Benchmarks and Anthropic banning competitors",
+      "summary": "150K exchanges is about two to three runs of a benchmark like Snitch Bench. Anthropic has banned OpenAI, xAI and Windsurf from its models even for benchmarking.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Snitch Bench",
+        "OpenAI",
+        "xAI",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 854,
+          "text": "150K exchanges is roughly two to three runs of Snitch Bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 900,
+      "end": 1103,
+      "title": "Tool calls inflate exchange counts",
+      "summary": "Moonshot's 3.4 million and MiniMax's 13 million exchanges look big, but each tool call round trip is a separate exchange, so one prompt can produce hundreds. T3 Chat's multi-search makes its own count two to three times higher.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Moonshot",
+        "MiniMax",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1035,
+          "text": "One agent prompt can easily result in hundreds of exchanges as Anthropic defines them.",
+          "kind": "claim"
+        },
+        {
+          "t": 1058,
+          "text": "Theo expects to hit 13 million exchanges solo in his lifetime of normal work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1103,
+      "end": 1192,
+      "title": "MiniMax agent legitimately used Claude",
+      "summary": "MiniMax's agent product offered non-MiniMax models including Gemini and previously Anthropic models, where one request could be 30 to 100 exchanges. DeepSeek's targets need no tool calls, which explains its smaller number.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "MiniMax",
+        "Gemini",
+        "Moonshot",
+        "Kimi",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 1126,
+          "text": "MiniMax's 13 million exchanges could be about 130,000 agent messages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1192,
+      "end": 1287,
+      "title": "SWE Bench math shows numbers are small",
+      "summary": "SWE Bench has 2,294 tasks; at 50 tool calls each, one run is about 115,000 exchanges. Theo says his own GPT-5 testing may have come close to these totals.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "SWE Bench",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 1216,
+          "text": "One SWE Bench run at 50 tool calls per task is about 115,000 exchanges.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1287,
+      "end": 1356,
+      "title": "Traffic shifting to new models is normal",
+      "summary": "Anthropic says MiniMax moved half its traffic to a new model within 24 hours. When Opus 4.6 launched on T3 Chat, over 75% of Opus 4.5 traffic moved to it, so this is normal user behavior; he mentions being a Cursor investor.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.6",
+        "Opus 4.5",
+        "T3 Chat",
+        "Cursor",
+        "MiniMax"
+      ],
+      "claims": [
+        {
+          "t": 1287,
+          "text": "After Opus 4.6 launched on T3 Chat, Opus 4.5 traffic fell to a quarter as over 75% moved to the new model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1356,
+      "end": 1468,
+      "title": "Chinese proxy resellers are real",
+      "summary": "Theo believes commercial proxies resell Claude access in China across many accounts, since Anthropic bans Chinese customers. Friends got cheap Claude Code subscriptions through such services, which likely harvest data.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "Opus",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 1378,
+          "text": "Anthropic claims one proxy managed over 20,000 fraudulent accounts at once.",
+          "kind": "claim"
+        },
+        {
+          "t": 1446,
+          "text": "Sketchy Chinese services likely resell subsidized Claude Code and use the data for training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1468,
+      "end": 1556,
+      "title": "Boy who cried wolf and a challenge",
+      "summary": "Anthropic made similar claims against Windsurf, xAI and OpenAI and was wrong. The one proxy case he knows was shut down a week ago and is unrelated to the named labs; he asks Anthropic to prove him wrong privately.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Anthropic",
+        "Windsurf",
+        "xAI",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1534,
+          "text": "Theo will unlist the video and apologize if Anthropic privately proves its claims.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1556,
+      "end": 1741,
+      "title": "Example prompt matches MiniMax's product",
+      "summary": "Anthropic's sample data-analyst prompt is admittedly benign, and Theo says it maps directly to MiniMax's research agent. He believes the labs used proxies for legitimate access because Anthropic bans China.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "MiniMax",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1649,
+          "text": "The example prompt matches MiniMax's agent product one to one.",
+          "kind": "claim"
+        },
+        {
+          "t": 1672,
+          "text": "Chinese labs likely wanted Claude access for product options, benchmarks or verification.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1741,
+      "end": 1853,
+      "title": "Where is the line and training-data irony",
+      "summary": "Will Brown asks whether training on GitHub code written by Claude or public Claude outputs counts as distillation. Theo notes Anthropic trained on scraped internet data and helped lock down the web, making data scarce.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Will Brown",
+        "Cursor",
+        "GitHub",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1808,
+          "text": "Data was far easier to get in 2020 because OpenAI and Anthropic scraping caused the web to lock down.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1853,
+      "end": 1915,
+      "title": "Anger at Anthropic and sign-off",
+      "summary": "Theo lists grievances including unclear terms of service blamed on an agent's docs change, and promises a correction if proven wrong. If the video vanishes, he may have been wrong or got lawyers.",
+      "kind": "outro",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 77,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims WorkOS provides Okta, SAML, Duo and ADP integrations with one-link setup so startups can sign enterprise customers."
+    },
+    {
+      "t": 1333,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He mentions being an investor in Cursor while explaining how it uses API outputs, saying his views are not affiliated."
+    }
+  ]
+}
