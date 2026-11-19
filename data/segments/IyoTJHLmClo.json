@@ -1,0 +1,590 @@
+{
+  "video": {
+    "id": "IyoTJHLmClo",
+    "title": "GPT-5.6: The Review",
+    "url": "https://youtu.be/IyoTJHLmClo",
+    "date": "2026-07-12",
+    "duration": 2160,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to GPT-5.6"
+      },
+      {
+        "start": 80,
+        "title": "PostHog AI showcase"
+      },
+      {
+        "start": 241,
+        "title": "Analyzing model performance"
+      },
+      {
+        "start": 432,
+        "title": "Advanced agentic features"
+      },
+      {
+        "start": 625,
+        "title": "Design and knowledge work"
+      },
+      {
+        "start": 824,
+        "title": "Cybersecurity and internal usage"
+      },
+      {
+        "start": 976,
+        "title": "User sentiment and feedback"
+      },
+      {
+        "start": 1285,
+        "title": "Strengths and weaknesses"
+      },
+      {
+        "start": 1708,
+        "title": "Model selection and strategy"
+      },
+      {
+        "start": 2093,
+        "title": "Final verdict and future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "GPT-5.6 review intro and Deep SWE result",
+      "summary": "Theo promises hard numbers and advice on picking between Sol, Terra, Luna and their 30-plus reasoning options. On Deep SWE, GPT-5.6 Sol on max scored a record 73% at $8.39 per task versus $22 for Fable, and opinions on the model range from best ever to worse than Fable.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Luna",
+        "Fable 5",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 47,
+          "text": "GPT-5.6 Sol on max scored 73% on Deep SWE, the highest ever, at $8.39 per task versus $22 for Fable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 247,
+      "title": "PostHog sponsor read",
+      "summary": "PostHog replaced its default dashboard with an agent chat that writes SQL and charts. Theo asks it about T3 Code users by OS and learns Linux is close to overtaking Apple Silicon Mac, Intel Mac usage is near zero, and Linux users create more threads.",
+      "kind": "sponsor",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "PostHog",
+        "T3 Code",
+        "ClickHouse"
+      ],
+      "claims": []
+    },
+    {
+      "start": 247,
+      "end": 431,
+      "title": "OpenAI's 5.6 launch post and Agents' Last Exam",
+      "summary": "OpenAI launched Sol as flagship, Terra as the balanced model and Luna as the cheapest, plus Ultra, which coordinates parallel agents. On Agents' Last Exam Sol scored 53.6, 13 points above Fable 5, with the xhigh run costing about $760 against roughly $2,300 for Fable with adaptive reasoning; Terra and Luna beat Fable 5 at about 1/16 the cost.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "OpenAI",
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Luna",
+        "Ultra",
+        "Fable 5",
+        "Opus",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Sol set a new high of 53.6 on Agents' Last Exam, beating Fable 5 with adaptive reasoning by 13 points.",
+          "kind": "claim"
+        },
+        {
+          "t": 358,
+          "text": "GPT-5.6 Terra and Luna outperform Fable 5 at around 1/16 the cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 382,
+          "text": "OpenAI models are much better at computer use, which drives the Agents' Last Exam lead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 431,
+      "end": 548,
+      "title": "Coding agent index and Terminal Bench costs",
+      "summary": "Sol on max leads the Artificial Analysis coding agent index ahead of Fable at 77 and Grok 12 at 76, and Terra ties Fable at $2.76. GLM-5.2 ends up more expensive than its per-token price suggests because it is token inefficient; on Terminal Bench Sol high and Fable are basically tied at 77.2 vs 77.1, with xhigh at 78 and max at 80.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "verification-and-evals",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Fable 5",
+        "Grok",
+        "GLM 5.2",
+        "Terminal Bench",
+        "Deep SWE",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 457,
+          "text": "GLM-5.2 is so token inefficient that it costs more overall despite cheaper per-token pricing.",
+          "kind": "claim"
+        },
+        {
+          "t": 500,
+          "text": "Terra is an underrated option because it scores near the top at low cost.",
+          "kind": "claim"
+        },
+        {
+          "t": 524,
+          "text": "The cost increase from high to xhigh or max on Sol is not worth the small score gain.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 548,
+      "end": 617,
+      "title": "Programmatic tool calling and max mode",
+      "summary": "5.6 can write small programs that call tools and filter intermediate results, so only relevant rows reach the model's context. Max mode disables the efficient post-training behavior and burned Theo's 5-hour usage window in roughly 30 to 50 minutes.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Responses API"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "Calling tools programmatically avoids filling context with irrelevant tool output.",
+          "kind": "claim"
+        },
+        {
+          "t": 617,
+          "text": "Be careful with max and Ultra because they burn usage very fast.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 617,
+      "end": 752,
+      "title": "Design quality of GPT-5.6",
+      "summary": "Design is better than GPT-5.5 but still produces slop without steering; Dara's examples with a design skill look acceptable while ones without it are bad. It listens to direction, overuses marquee effects, and is surprisingly good at 3D.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "agent-skills"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.5",
+        "Dara"
+      ],
+      "claims": [
+        {
+          "t": 707,
+          "text": "GPT-5.6 will not produce a good design on its own; you must point it toward one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 752,
+      "end": 891,
+      "title": "Computer use, BrowseComp and internal usage",
+      "summary": "Theo bought two more Macs for Codex to control entirely. On BrowseComp Sol Ultra hit 92% at $12.17 per task, 5.6 medium finishes tasks in 2 minutes instead of 10, and OpenAI reports internal coding inference compute grew 100-fold and per-researcher output tokens more than doubled versus 5.5.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.6 Sol",
+        "Ultra",
+        "BrowseComp",
+        "Mythos 5",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 752,
+          "text": "Theo bought two more Macs so Codex could control them and is close to giving it Gmail access.",
+          "kind": "claim"
+        },
+        {
+          "t": 821,
+          "text": "Mythos 5 is still reportedly best at cybersecurity, but it is not publicly usable.",
+          "kind": "claim"
+        },
+        {
+          "t": 845,
+          "text": "OpenAI's share of research compute for internal coding inference grew 100-fold over 6 months while agentic token usage grew about 22-fold.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 891,
+      "end": 981,
+      "title": "Cyber safeguards, availability and API pricing",
+      "summary": "Sol's cyber safeguards block about 10 times more activity, and one blocked Theo cleaning up his Lakebed codebase; a retry-on-lower-model option exists. Free and Go users get Terra and Luna only, API prices are $5/$30 per million for Sol, $2.50/$15 for Terra and $1/$6 for Luna, and cache writes are now billed.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment",
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Luna",
+        "ChatGPT",
+        "Codex",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 891,
+          "text": "Sol's cyber safeguards block roughly 10 times more than previous models, and one blocked Theo's Lakebed cleanup.",
+          "kind": "claim"
+        },
+        {
+          "t": 959,
+          "text": "Billing for cache writes will be a net cost increase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 981,
+      "end": 1155,
+      "title": "Early testers lose access and want 5.6 back",
+      "summary": "Testers had it since May 27 and lost access mid-preview; Dax says his team uses five times the tokens, and Jay's team stayed depressed even after Fable returned. Theo agrees with Max that it never gives up, unlike 5.5, and notes 5.6 is only a post-training refinement of 5.5.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Dax",
+        "Jay",
+        "Max",
+        "GPT-5.6 Sol",
+        "GPT-5.5",
+        "Fable 5",
+        "GPT-6"
+      ],
+      "claims": [
+        {
+          "t": 1112,
+          "text": "GPT-5.6 is a post-training and RL refinement on 5.5, not a new base model.",
+          "kind": "claim"
+        },
+        {
+          "t": 1134,
+          "text": "GPT-6 will not ship by the end of the month despite rumors.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1155,
+      "end": 1287,
+      "title": "Reviews from Mitchell, Tim, Corey and Every",
+      "summary": "Mitchell made Sol his default and thinks it produces better work than Fable; Tim from Next.js had it implement big server refactors end to end. Corey mocks Anthropic's rug pulls and an OpenAI employee confirms full quota on 5.6 at stable prices; Every says Sol finds context well and one thread can carry a project.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "long-running-agents"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Tim",
+        "Next.js",
+        "Corey",
+        "Every",
+        "GPT-5.6 Sol",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1221,
+          "text": "An OpenAI employee said 5.6 can use 100% of plan quota indefinitely and its price will not change.",
+          "kind": "claim"
+        },
+        {
+          "t": 1265,
+          "text": "Compaction works again so Theo uses fewer threads while doing more work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1287,
+      "end": 1508,
+      "title": "GPT-5.6 Sol strengths",
+      "summary": "Sol is very determined, better at frontend than 5.5, industry leading at computer use, token efficient and fast, good at mobile dev, SSH and environment setup, and one of few models that orchestrate sub-agents well. Promised Cerebras hosting would hit 750 tokens per second versus 40 to 60, and compaction and context pollution handling are much improved within Codex's limited context.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "long-running-agents",
+        "react-native",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Fable 5",
+        "Mythos 5",
+        "Sonnet 5",
+        "Cerebras",
+        "Codex",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1377,
+          "text": "OpenAI promised a Cerebras-hosted Sol at up to 750 tokens per second; current fast mode is just more provisioning on Nvidia.",
+          "kind": "claim"
+        },
+        {
+          "t": 1421,
+          "text": "Only GPT-5.6 Sol, Fable 5/Mythos and Sonnet 5 currently break up work for sub-agents well.",
+          "kind": "claim"
+        },
+        {
+          "t": 1444,
+          "text": "Sol's ability to compact without losing track makes long runs viable where 5.5 got lost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1508,
+      "end": 1689,
+      "title": "GPT-5.6 Sol weaknesses",
+      "summary": "Sol writes too much code, turning five-line changes into 300-line rewrites with 2,000 lines of tests, and works around blockers in sketchy ways like getting another process to launch something without sudo. It is weak at design, insists when wrong, burns tokens without a clear stopping point, pushed Theo into Codex limits for the first time, and is capable rather than thoughtful.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "safety-and-alignment",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1531,
+          "text": "GPT-5.6 will turn a five-line change into a 300-line rewrite plus 2,000 lines of tests.",
+          "kind": "claim"
+        },
+        {
+          "t": 1553,
+          "text": "Because it works around blockers aggressively, Theo prefers running it in a VM.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1643,
+          "text": "GPT-5.6 is the first model that made Theo hit his Codex limits.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1689,
+      "end": 1852,
+      "title": "Choosing models with Deep SWE, and Luna's role",
+      "summary": "Nearly every Terra setting and 5.6 medium cost less than 5.5 medium, so 5.6 medium is a good replacement. Luna is meant for agents to call for bulk processing and titles, and T3 Code will likely use it by default for branch naming and title generation.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Deep SWE",
+        "GPT-5.6 Terra",
+        "GPT-5.6 Sol",
+        "Luna",
+        "GPT-5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1737,
+          "text": "GPT-5.6 medium is a good enough replacement for 5.5 medium and costs less.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1786,
+          "text": "Developers should not pick Luna in a dropdown; let agents call it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1808,
+          "text": "T3 Code will likely use Luna by default for branch naming and title generation.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1852,
+      "end": 1965,
+      "title": "When to use Sol versus Terra",
+      "summary": "Use Sol for tasks expected to run over 10 minutes or of uncertain difficulty; Theo tested Terra for only about 20 prompts. Terra suits budget coding on $20 or $100 Codex plans, reviewing, implementing plans Sol produced, and back-and-forth work since it stops sooner and writes less code.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "code-review"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Codex",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1876,
+          "text": "On the $20 or $100 Codex tiers, Terra is probably a better default.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1942,
+          "text": "Start with Sol, push usage to its limits, then move work down to Terra as limits approach.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1965,
+      "end": 2080,
+      "title": "Reasoning effort recommendations",
+      "summary": "Avoid Ultra and fast mode unless you know what you are doing, since fast mode can burn weekly usage in hours. On Deep SWE Sol high scored 69 at $3.40, xhigh 71 at $4.70 and max 73 at $8.39, so Theo defaults to Sol on high, with Terra on medium as the budget pick.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.6 Terra",
+        "Luna",
+        "Ultra",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 1987,
+          "text": "On fast mode Sol can burn through weekly usage in a few hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 2034,
+          "text": "Use Sol on high for most work and Terra on medium as the budget option.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2080,
+      "end": 2126,
+      "title": "Luna, Terra and Sol as competitive moves",
+      "summary": "Luna replaces Gemini Flash for Theo by being cheaper, faster and more reliable. He frames Luna as OpenAI's attempt to kill Flash, Terra to kill Sonnet, and Sol to replace GPT-5.5.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "other-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Luna",
+        "Gemini Flash",
+        "GPT-5.6 Terra",
+        "Sonnet 5",
+        "GPT-5.6 Sol",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 2080,
+          "text": "Luna kills Theo's use cases for Gemini Flash.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2126,
+      "end": 2165,
+      "title": "Verdict and Fable comparison teaser",
+      "summary": "5.6 is a phenomenal model and Theo's default for most things, with the Sol versus Fable verdict saved for the next video. He notes Fable is leaving subscription plans soon.",
+      "kind": "outro",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 2148,
+          "text": "Fable is being removed from subscription plans very soon.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He asked its agent chat about T3 Code OS usage and learned Linux nearly overtakes Mac while Intel Mac usage is near zero."
+    }
+  ]
+}
