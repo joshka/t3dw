@@ -1,0 +1,71 @@
+{
+  "id": "Yr9O6KFwbW4",
+  "tldr": "Ralph loops restart an agent with fresh context each iteration, and Theo says the lesson is context engineering.",
+  "watch": "<b>Skim 7:11–20:00</b> for how a proper loop works",
+  "summary": "A Ralph loop, introduced by Jeff Huntley in July, runs an AI agent in a bash loop and gives each iteration a fresh history instead of compacting the old one. Memory lives in files, like a PRD with task statuses and a progress.txt of learnings, and the model picks the most important remaining task each time. Theo says the Claude Code plugin isn't a proper Ralph loop because it runs inside one session and still compacts, and he had little success with it. Peter, who shipped 534 commits on December 28th, mostly uses Codex instead because it holds the original intent through compaction. Theo's conclusion is that Ralph loops, PRD files and Peter's Codex habits all come down to context engineering, and people should take that lesson rather than the tool name.",
+  "points": [
+    {
+      "t": 172,
+      "lead": "A Ralph loop is an agent in a bash loop.",
+      "text": "The original pipes prompt.md into Claude Code in a while true loop until stopped by hand",
+      "detail": "Jeff built it to create a full programming language from scratch."
+    },
+    {
+      "t": 292,
+      "lead": "Compaction loses instructions.",
+      "text": "Summarizing history to fight context rot can drop things like always read this file",
+      "detail": "Every message resends the whole history, so a 20 token follow-up still processes everything before it."
+    },
+    {
+      "t": 431,
+      "lead": "Each iteration starts fresh.",
+      "text": "Key info persists in git commits, progress.txt and the PRD JSON instead of context",
+      "detail": "He compares it to a great engineer whose memory gets wiped, so you build ways to catch them up fast. Ryan Carson's loop picks a story, runs type checks and tests, commits, marks it done and logs learnings."
+    },
+    {
+      "t": 573,
+      "lead": "The Claude Code plugin isn't a real Ralph loop.",
+      "text": "It loops inside one session, so Claude Code controls the loop and context still compacts",
+      "detail": "Theo had little success with it. Ben wraps Open Code from outside with a script and has seen much more success, and Theo plans to try that."
+    },
+    {
+      "t": 705,
+      "lead": "Set a stop condition and max iterations.",
+      "text": "Ryan's loop exits when the model outputs a promise-complete tag",
+      "detail": "Jeff stops his by hand. Theo says to cap iterations anyway because this burns tokens."
+    },
+    {
+      "t": 752,
+      "lead": "Point the prompt at where info lives.",
+      "text": "Tell the agent to study the specs and implementation plan rather than inlining everything",
+      "detail": "Models search well but don't know what to look for, so giving the right path matters most. For unfinished stories, prompts tell the agent to check progress.txt and log what it learned ([14:26](https://youtu.be/Yr9O6KFwbW4?t=866))."
+    },
+    {
+      "t": 979,
+      "lead": "Use CodeRabbit and pre-commit hooks on agents.",
+      "text": "He runs the CodeRabbit CLI on diffs and feeds findings to another agent to fix",
+      "detail": "He'd never put pre-commit hooks on human devs, but \"I gladly put some agents through it.\" Browser testing helps but is slow and expensive."
+    },
+    {
+      "t": 1046,
+      "lead": "Tasks run one at a time.",
+      "text": "The model picks the most important task each loop, which cuts conflict and dependency mess",
+      "detail": "Memoryless parallel agents keep rediscovering that a task is blocked. He hasn't found a parallel background-agent workflow that works for him."
+    },
+    {
+      "t": 1202,
+      "lead": "Peter uses Codex instead.",
+      "text": "534 commits on December 28th, mostly with Codex, which keeps intent through compaction",
+      "detail": "The prompt \"Rename providers to messaging channels\" touched 393 files, adding 8,000 lines and deleting almost 7,000. Codex reads files for 10 to 15 minutes before writing, while Opus is more eager and better for small edits."
+    },
+    {
+      "t": 1362,
+      "lead": "It's all context engineering.",
+      "text": "Learn to manage agent context rather than adopt Ralph loops by name",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}

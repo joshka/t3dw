@@ -1,0 +1,339 @@
+{
+  "video": {
+    "id": "Yr9O6KFwbW4",
+    "title": "We need to talk about Ralph",
+    "url": "https://youtu.be/Yr9O6KFwbW4",
+    "date": "2026-01-16",
+    "duration": 1442,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Ralph Loops"
+      },
+      {
+        "start": 87,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 171,
+        "title": "Defining Ralph Loops"
+      },
+      {
+        "start": 280,
+        "title": "Context Rot and Compaction"
+      },
+      {
+        "start": 440,
+        "title": "Implementation Strategies"
+      },
+      {
+        "start": 542,
+        "title": "Limitations of Plugin Approach"
+      },
+      {
+        "start": 699,
+        "title": "Termination and Setup"
+      },
+      {
+        "start": 783,
+        "title": "Workflow and Requirements"
+      },
+      {
+        "start": 961,
+        "title": "Testing and Optimization"
+      },
+      {
+        "start": 1054,
+        "title": "Linear vs Parallel Execution"
+      },
+      {
+        "start": 1207,
+        "title": "Alternative Approaches"
+      },
+      {
+        "start": 1373,
+        "title": "Context Engineering Summary"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 87,
+      "title": "Intro to Ralph loops and implementations",
+      "summary": "Ralph loops were introduced by Jeff Huntley in July and have surged in interest. Ryan Carson published a step-by-step guide and repo with a Ralph.sh, Jeff replied that it and the Claude Code plugin aren't proper Ralph loops, and Ben and Mickey from Convex have their own versions.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Jeff Huntley",
+        "Ryan Carson",
+        "Claude Code",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 15,
+          "text": "Ralph loops meaningfully increase the scope of tasks you can hand off to an AI and expect it to complete.",
+          "kind": "claim"
+        },
+        {
+          "t": 44,
+          "text": "The Ralph plugin for Claude Code probably isn't a proper Ralph loop.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 87,
+      "end": 172,
+      "title": "WorkOS Vault sponsor read",
+      "summary": "T3 Chat added syncing of API keys across clients using WorkOS Vault. Vault can store data or keep only the decryption side so other users get an encrypted blob, and it supports bring-your-own-key.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 172,
+      "end": 247,
+      "title": "What a Ralph loop is",
+      "summary": "A Ralph loop runs an AI agent in a bash loop, originally `while true` piping prompt.md into Claude Code forever until stopped by hand. Jeff built it to create a full programming language from scratch.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Jeff Huntley",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 247,
+      "end": 431,
+      "title": "Context, context rot and compaction",
+      "summary": "Models predict the next token from the full history, and every message resends all previous context. Too much context causes context rot, and compaction summarizes the history into a smaller blob that can drop important instructions like always reading a specific file.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 409,
+          "text": "Compaction can lose important instructions from the original context.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 431,
+      "end": 546,
+      "title": "Fresh context per iteration with persisted memory",
+      "summary": "A Ralph loop starts each iteration with a fresh history and persists key information to files instead, like an engineer whose memory is wiped and needs catching up. Ryan's version picks a story from a PRD, runs type checks and tests, commits, marks it done in prd.json, and logs learnings to progress.txt.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Ryan Carson"
+      ],
+      "claims": []
+    },
+    {
+      "start": 546,
+      "end": 705,
+      "title": "Why the Claude Code Ralph plugin falls short",
+      "summary": "Jeff has the model pick the most important task from an implementation plan file and update it when done. The Claude Code plugin runs the loop inside one session, so Claude Code controls the loop, context overflows and compacts, and the benefits vanish; Ben wraps Open Code from outside with a script and sees more success.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code",
+        "Jeff Huntley"
+      ],
+      "claims": [
+        {
+          "t": 613,
+          "text": "A proper Ralph loop sits outside Claude Code so it can kill and restart it, with a markdown or JSON file as the source of truth.",
+          "kind": "claim"
+        },
+        {
+          "t": 660,
+          "text": "Theo had little success using the in-session plugin and suspects most people struggling with Ralph loops use it that way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 705,
+      "end": 866,
+      "title": "Stopping conditions and the starting prompt",
+      "summary": "Classic Ralph loops are stopped by hand, while Ryan's has the model output a promise-complete tag and supports max iterations to avoid burning tokens. The prompt should tell the agent to study the specs and implementation plan and where to find more information rather than inlining everything.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Ryan Carson",
+        "Jeff Huntley"
+      ],
+      "claims": [
+        {
+          "t": 730,
+          "text": "Set a max iteration count so a Ralph loop doesn't waste all your tokens.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 820,
+          "text": "Tell the model where to find information and let it decide whether to read it, instead of putting everything in the prompt.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 866,
+      "end": 957,
+      "title": "Handling partial tasks and the PRD format",
+      "summary": "Stories may take more than one run, so prompts tell the agent to check progress.txt for in-progress work and log what it learned. The PRD JSON has a branch name, user stories with loose acceptance criteria, and a passes boolean the model uses to skip finished stories.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 911,
+          "text": "Acceptance criteria can be plain text strings and still work if the agent has tools to validate them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 957,
+      "end": 1046,
+      "title": "Acceptance criteria, CodeRabbit and pre-commit hooks",
+      "summary": "Unit tests, type checks and browser testing help agents verify work, though browser testing is slow and expensive. Theo runs the CodeRabbit CLI against diffs and feeds findings to another agent, and now favors pre-commit hooks for agents despite hating them for humans.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit"
+      ],
+      "claims": [
+        {
+          "t": 979,
+          "text": "Running the CodeRabbit CLI on each diff and having an agent fix findings makes shipped code significantly nicer.",
+          "kind": "claim"
+        },
+        {
+          "t": 1024,
+          "text": "Pre-commit hooks make sense for agents even though they make human developers' lives worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1046,
+      "end": 1202,
+      "title": "Linear task picking instead of parallelism",
+      "summary": "Teams parallelize tasks and must manage conflicts and dependencies, which memoryless agents keep rediscovering. Ralph loops do tasks one at a time in model-chosen priority order, which reduces complexity and increases reliability; Theo hasn't found a parallel background-agent workflow that works for him.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Devin",
+        "Cursor",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1157,
+          "text": "Dropping parallelism reduces complexity and makes the Ralph method more reliable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1202,
+      "end": 1362,
+      "title": "Peter uses Codex instead of Ralph loops",
+      "summary": "Peter ships hundreds of commits a day, 534 on December 28th, and mostly uses Codex, which honors original intent through compaction. A prompt of just \"rename providers to messaging channels\" touched 393 files, adding about 8,000 lines and deleting almost 7,000; Codex reads files for 10 to 15 minutes before writing while Opus is more eager.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Peter",
+        "Codex",
+        "GPT-5.2",
+        "Opus 4.0",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1249,
+          "text": "Codex is good at very long-running tasks and preserves the original prompt's intent across compaction.",
+          "kind": "claim"
+        },
+        {
+          "t": 1272,
+          "text": "If you only want an agent to work longer, you probably don't need a Ralph loop.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1339,
+          "text": "Opus is better for small edits but worse for large refactors because it often doesn't read whole files.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1362,
+      "end": 1448,
+      "title": "It's all context engineering",
+      "summary": "Ralph loops, PRD files and Peter's Codex usage all come down to context engineering, putting the right information in front of the agent at the start. The takeaway is to rethink how you manage agent context rather than adopt Ralph loops by name.",
+      "kind": "outro",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1384,
+          "text": "Models are no better than the context they have.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 87,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Chat used WorkOS Vault to sync users' API keys across clients, storing only encrypted blobs with optional bring-your-own-key."
+    }
+  ]
+}
