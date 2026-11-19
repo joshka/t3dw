@@ -1,0 +1,296 @@
+{
+  "video": {
+    "id": "gVfEtktkvnE",
+    "title": "Did Anthropic finally fix MCP?",
+    "url": "https://youtu.be/gVfEtktkvnE",
+    "date": "2026-08-08",
+    "duration": 1097,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The evolution of MCP"
+      },
+      {
+        "start": 94,
+        "title": "Sponsor: Browserbase demo"
+      },
+      {
+        "start": 167,
+        "title": "Understanding stateless MCP"
+      },
+      {
+        "start": 484,
+        "title": "Expert perspective and tools"
+      },
+      {
+        "start": 741,
+        "title": "Concerns and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Theo's history against MCP and the new spec",
+      "summary": "Theo was against MCP in 2025 as a bloated spec, and stateful servers in Codex waste resources because each needs a dedicated connection even when unused. A new MCP spec makes it stateless, which Simon Willison says recaptured his interest.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "MCP",
+        "Codex",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Much of the MCP tooling his team used was hosted locally because cloud hosting cost too much for servers unused 99% of the time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 163,
+      "title": "Browserbase sponsor read",
+      "summary": "Theo demos Claude Code with the Browserbase MCP adding a to-do to a Lakebed to-do app through a cloud browser, and shows the dashboard where he can watch and take control of the browser.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase",
+        "Claude Code",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 113,
+          "text": "About 85% of the web has no API, so agents need a browser to access it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 163,
+      "end": 295,
+      "title": "MCP 2026-07-28 moves to a stateless core",
+      "summary": "The fifth MCP spec release, dated 2026-07-28, moves from a bidirectional stateful protocol to request-response so servers can run on serverless and edge. Theo mocks the date-based name and explains the old model kept every configured server connected even when a task used none.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "MCP",
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 205,
+          "text": "MCP has moved from a bidirectional stateful protocol to a request-response model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 295,
+      "end": 431,
+      "title": "Codex sub-agents spawning stateful MCP connections",
+      "summary": "Theo spins up Codex and finds the Xcode build MCP init no longer blocks the first message. Previously one prompt with five sub-agents could bind 30 stateful MCP processes on a Mac, which is why syspolicyd ate CPU; stateless endpoints remove this.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Codex",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "One Codex prompt spawning five sub-agents could create 30 stateful MCP connections on the local machine.",
+          "kind": "claim"
+        },
+        {
+          "t": 362,
+          "text": "Spinning up many MCP servers is why macOS syspolicyd consumes CPU for Mac users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 431,
+      "end": 499,
+      "title": "Load balancers, extensions and auth changes",
+      "summary": "The spec also standardizes extensions through apps and tasks and hardens auth. The official site shows how stateful MCP needed sticky load balancing and how stateless removes that, along with the old handshake.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "MCP"
+      ],
+      "claims": []
+    },
+    {
+      "start": 499,
+      "end": 568,
+      "title": "Simon Willison on MCP versus skills",
+      "summary": "Simon Willison's post recounts MCP launching in November 2024, peaking in 2025, then being eclipsed by skills since terminals with curl did most of the same work. He argues MCP tools are easier to audit and small local models can drive them.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Simon Willison",
+        "MCP",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "MCP tools are easier to audit than shell access and simple enough for small laptop models to drive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 568,
+      "end": 681,
+      "title": "One HTTP request and MCP Explorer demo",
+      "summary": "Legacy MCP needed two HTTP requests with a session ID routed to the same backend; stateless uses one. Theo runs Simon's MCP Explorer CLI via uvx against the agentic mermaid.dev demo server to list its tools, and notes Simon's Datasette MCP plugin finally worked after four attempts.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "web-dev"
+      ],
+      "things": [
+        "Simon Willison",
+        "MCP Explorer",
+        "Codex",
+        "Datasette"
+      ],
+      "claims": [
+        {
+          "t": 590,
+          "text": "Legacy MCP required two HTTP requests, the stateless version needs one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 681,
+      "end": 750,
+      "title": "Cheap hosting and MCP as a safety boundary",
+      "summary": "Stateless servers can run on Lambda or Cloudflare Workers and cost $0 when unused. Theo agrees with Simon that self-describing endpoints restrict agents more safely than a CLI, so he will use MCP for sensitive apps.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "safety-and-alignment",
+        "compute-and-infra"
+      ],
+      "things": [
+        "AWS Lambda",
+        "Cloudflare Workers",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 703,
+          "text": "Giving an agent MCP endpoints limits it to what those endpoints allow, unlike a CLI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 750,
+      "end": 916,
+      "title": "Version fragmentation breaks compatibility",
+      "summary": "Theo compares MCP support to his eight tiers of USB-C cables: servers and clients like Claude Code, Codex, Open Code, Pi, Cursor and Antigravity may support only the old spec. The new spec is not backwards compatible with clients expecting bound connections.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Open Code",
+        "Pi",
+        "Cursor",
+        "Antigravity",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 868,
+          "text": "By fixing the standard they broke its universality, since old and new MCP implementations are incompatible.",
+          "kind": "claim"
+        },
+        {
+          "t": 844,
+          "text": "Many existing MCP servers and harnesses will stay on the old spec and hurt adoption.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 916,
+      "end": 1052,
+      "title": "LLMs make upgrading to the new spec easy",
+      "summary": "Theo argues AI tool makers have no excuse not to adopt the new spec since an LLM can implement it in about an hour with Opus or Fable. Tools stuck on old MCP signal they are not shipping, and he assumes AI tools without weekly updates are abandoned.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.2",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 985,
+          "text": "Ignore AI coding tool makers that cannot update to the new MCP spec quickly.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1029,
+          "text": "Updating a harness to the new spec with an LLM and test servers takes about an hour with Opus or Fable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1052,
+      "end": 1095,
+      "title": "Closing verdict on stateless MCP",
+      "summary": "Theo expects some churn from the breaking change but calls the stateless spec more powerful and developer-focused, says he is excited to try MCP again, and asks viewers whether they will stick with CLIs.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "MCP"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He set up Claude Code with the Browserbase MCP, which added a to-do to his Lakebed app through a cloud browser he could watch and control."
+    }
+  ]
+}

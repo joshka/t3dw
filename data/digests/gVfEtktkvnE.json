@@ -1,0 +1,59 @@
+{
+  "id": "gVfEtktkvnE",
+  "tldr": "MCP's new 2026-07-28 spec goes stateless, and Theo now likes it despite version fragmentation.",
+  "watch": "<b>Skim 2:43–15:16</b>, the spec change and his compatibility worry",
+  "summary": "The fifth MCP spec, dated 2026-07-28, replaces the bidirectional stateful protocol with plain request-response, so servers can run on serverless and edge infrastructure. Before, every configured server held a dedicated connection even when unused, and in Codex one prompt with five sub-agents could bind 30 stateful processes on a Mac. Simon Willison says the change brought back his interest, since MCP tools are easier to audit than giving an agent a shell. Theo worries that clients like Claude Code, Codex, Cursor and others may only support the old spec, and the new one isn't backwards compatible. He thinks LLMs make upgrading so easy that tools stuck on old MCP are effectively abandoned, and he's excited to try MCP again.",
+  "points": [
+    {
+      "t": 163,
+      "lead": "MCP goes stateless.",
+      "text": "Spec 2026-07-28 moves to request-response so servers can run on serverless and edge",
+      "detail": "Theo mocks the date-based name, comparing it to the dated Sonnet 3.5 versions. The release also standardizes extensions through apps and tasks and hardens auth ([7:11](https://youtu.be/gVfEtktkvnE?t=431))."
+    },
+    {
+      "t": 271,
+      "lead": "Old MCP kept idle connections open.",
+      "text": "Five configured servers meant five bound connections even on tasks using none",
+      "detail": ""
+    },
+    {
+      "t": 317,
+      "lead": "Codex sub-agents multiplied the cost.",
+      "text": "One prompt with five sub-agents could bind 30 stateful MCP processes locally",
+      "detail": "He says this is why syspolicyd eats CPU on Macs, since spinning up 30 servers looks sketchy to macOS. Stateless endpoints just return JSON when hit."
+    },
+    {
+      "t": 568,
+      "lead": "One HTTP request instead of two.",
+      "text": "No session IDs, sticky load balancing or routing to the same backend",
+      "detail": "Theo runs Simon Willison's MCP Explorer CLI via uvx against the agentic mermaid.dev demo server to list its tools. Simon's Datasette MCP plugin finally felt releasable after four attempts."
+    },
+    {
+      "t": 681,
+      "lead": "Hosting is cheap now.",
+      "text": "Stateless servers run on Lambda or Cloudflare Workers and cost $0 when unused",
+      "detail": ""
+    },
+    {
+      "t": 703,
+      "lead": "MCP as a safety boundary.",
+      "text": "Self-describing endpoints limit what an agent can do, unlike a CLI",
+      "detail": "Simon plans to use MCP more for sensitive LLM apps, and Theo agrees. Simon also notes small local models can drive MCP tools well ([9:05](https://youtu.be/gVfEtktkvnE?t=545))."
+    },
+    {
+      "t": 750,
+      "lead": "Versions will fragment.",
+      "text": "Old clients expect bound connections, so the new spec isn't backwards compatible",
+      "detail": "He compares it to his eight tiers of USB-C cable. \"By fixing the standard, they ruined the nature of the standard.\""
+    },
+    {
+      "t": 916,
+      "lead": "No excuse not to upgrade.",
+      "text": "An LLM can implement the new spec in about an hour with Opus or Fable",
+      "detail": "He assumes any AI tool without meaningful weekly updates has been abandoned internally."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
