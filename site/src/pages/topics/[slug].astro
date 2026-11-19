@@ -10,17 +10,37 @@ export function getStaticPaths() {
 const { topic } = Astro.props as { topic: Topic };
 const timeline = topicTimeline(topic.slug);
 const arc = arcFor(topic.slug);
-const moments = timeline.reduce((n, x) => n + x.segments.length, 0);
+// a derived running joke would repeat its source topics' whole timeline; show the moments its list links to instead
+const linked = new Set([...(arc?.text ?? "").matchAll(/\]\(([\w-]{11}@\d+)\)/g)].map((m) => m[1]));
+const receipts = topic.style && topic.from && linked.size;
+const shown = receipts
+  ? timeline.map((x) => ({ ...x, segments: x.segments.filter((s) => linked.has(s.key)) })).filter((x) => x.segments.length)
+  : timeline;
+const moments = shown.reduce((n, x) => n + x.segments.length, 0);
+const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).filter((t): t is Topic => !!t);
 ---
 
 <Base title={topic.title} description={topic.about}>
   <p class="crumbs"><a href={href("/topics/")}>all topics</a></p>
   <h1>{topic.title}</h1>
   <p class="hint">{topic.about}</p>
-  {arc && <p class="arc-gist" set:html={marked.parseInline(arcLinks(arc.text))} />}
-  <p class="hint">{moments} moments in {timeline.length} {timeline.length === 1 ? "video" : "videos"}, oldest first.</p>
+  {arc && !arc.style && <p class="arc-gist" set:html={marked.parseInline(arcLinks(arc.text))} />}
+  {arc?.style && <div class={`arc-gist arc-list arc-${arc.style}`} set:html={marked.parse(arcLinks(arc.text))} />}
+  <p class="hint">
+    {receipts ? "The moments behind each line" : `${moments} moments`} in {shown.length} {shown.length === 1 ? "video" : "videos"}, oldest first.
+    {sources.length > 0 && (
+      <>
+        {" "}Everything he said: {sources.map((t, i) => (
+          <>
+            {i > 0 && ", "}
+            <a href={href(`/topics/${t.slug}/`)}>{t.title}</a>
+          </>
+        ))}.
+      </>
+    )}
+  </p>
   {
-    timeline.map(({ video, segments }) => (
+    shown.map(({ video, segments }) => (
       <div class="arc-video">
         <h2>
           <span class="arc-date">{shortDate(video.date)}</span>

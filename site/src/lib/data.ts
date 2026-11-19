@@ -36,7 +36,8 @@ export type Video = {
   digest?: Digest;
 };
 export const CHANNEL_URL = "https://www.youtube.com/@theo";
-export type Topic = { slug: string; title: string; about: string; from?: string[] };
+/** style: "joke" or "mantra" makes the arc a dated list (see DIGEST-RULES.md, Running jokes and mantras). */
+export type Topic = { slug: string; title: string; about: string; from?: string[]; style?: "joke" | "mantra" };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
   ([slug, t]) => ({ slug, ...t }),
@@ -94,5 +95,5 @@ export const sponsorUrl = (v: Video, name: string) => {
 
 /** "Where things stand" paragraph from `pnpm arcs`. Moment links are written as [Sep 22](videoId@start). */
 export type Arc = { text: string; through: { id: string; date: string } };
-export const arcFor = (slug: string): Arc | undefined => (existsSync(join(DATA, "arcs", `${slug}.json`)) ? json("arcs", `${slug}.json`) : undefined);
+export const arcFor = (slug: string): (Arc & { style?: string }) | undefined => (existsSync(join(DATA, "arcs", `${slug}.json`)) ? json("arcs", `${slug}.json`) : undefined);
 export const arcLinks = (text: string) => text.replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);

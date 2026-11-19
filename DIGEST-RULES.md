@@ -60,6 +60,14 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - Topics covered by a single video get no arc; it would repeat that video's digest.
 - The arc prompt uses the Writing and Avoid sections above, so editing those changes arcs too.
 
+## Running jokes and mantras
+
+- Some things Theo says are a bit, not a position: he crowns the best model, then hates it a week later and crowns another, and he leans into that for effect. Those pages (`style: joke` in topics.yaml) are a dated list, not a paragraph, written to be read with a smile: one short line per verdict or reversal, with the dates and the flip doing the work. Observe, never criticize or mock him (Josh, 2026-11-18: "best model, 1 hour later I hated it, here's the best model").
+- A joke list may open with one setup line, may drop in a two- or three-word aside now and then (Never mind. Back again.), and ends on his current position, with a dry kicker only when one fits. Vary kickers across pages; the same "until the next release" on every page reads like a template.
+- Mantras (`style: mantra`) are things he keeps telling his audience, like being decent to maintainers and not harassing people he disagrees with. Same dated list, written straight: one line stating the principle, then each time he says it.
+- Most joke pages are derived from the serious topics, so they show only the moments their lines link to, with links to the full topics. The serious arcs stay serious; the joke pages sit in their own section of the topics index.
+- Only what's in the videos counts. "Touch grass" was suggested as a mantra but isn't said in any 2026 video, so there's no page for it.
+
 ## Layout
 
 - The site is Astro (`site/`); styles live in `site/src/styles/digest.css`.

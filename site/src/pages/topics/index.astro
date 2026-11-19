@@ -9,6 +9,9 @@ const rows = topics
   })
   .filter((t) => t.segments > 0)
   .sort((a, b) => b.segments - a.segments);
+// running jokes and mantras get their own list below the topics; they're a different kind of page
+const jokes = rows.filter((t) => t.style);
+const serious = rows.filter((t) => !t.style);
 ---
 
 <Base title="Topics">
@@ -16,13 +19,26 @@ const rows = topics
   <p class="hint">Each topic follows what Theo has said about it across videos, oldest first.</p>
   <div class="topic-list">
     {
-      rows.map((t) => (
+      serious.map((t) => (
         <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
           <span class="tname">{t.title}</span>
           <span class="tabout">{t.about}</span>
           <span class="tcount">
             {t.segments} moments · {t.videos} videos{t.last && ` · latest ${shortDate(t.last)}`}
           </span>
+        </a>
+      ))
+    }
+  </div>
+  <h2 class="topics-jokes">Running jokes and mantras</h2>
+  <p class="hint">The things he keeps saying, and the things he keeps changing his mind about, as dated lists.</p>
+  <div class="topic-list">
+    {
+      jokes.map((t) => (
+        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
+          <span class="tname">{t.title}</span>
+          <span class="tabout">{t.about}</span>
+          <span class="tcount">{t.style === "joke" ? "running joke" : "mantra"}{t.last && ` · latest ${shortDate(t.last)}`}</span>
         </a>
       ))
     }
