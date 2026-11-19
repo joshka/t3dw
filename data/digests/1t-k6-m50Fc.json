@@ -1,0 +1,65 @@
+{
+  "id": "1t-k6-m50Fc",
+  "tldr": "James Garbutt's three pillars of JS bloat; Theo agrees and gives E18E $5,000 to fix it.",
+  "watch": "<b>Skim 11:04–27:31</b> for the axe-object-query story, one-line packages and ponyfills",
+  "summary": "James Garbutt's article The Three Pillars of JavaScript Bloat says npm trees are full of code nobody needs. The pillars are packages that support ancient engines and cross-realm values, packages split down to single lines, and ponyfills kept long after browsers shipped the feature. Theo blames much of the first pillar on HeroDevs, whose changes to axe-object-query nearly doubled SvelteKit's installed packages in a minor bump. He recommends asking why each dependency exists and using E18E's module replacements, knip and the E18E CLI to remove them. He thinks E18E is essential to JavaScript's survival and donated $5,000 to it.",
+  "points": [
+    {
+      "t": 243,
+      "lead": "Old-engine support bloats simple checks.",
+      "text": "is-string pulls in has-tostringtag, has-symbols, call-bound, get-intrinsic and more",
+      "detail": "These packages exist for three reasons. They support ES3 engines, protect against someone mutating globals (like Node's primordials, copied by math-intrinsics), and handle values passed between realms such as iframes. Most people are on an evergreen browser or a Node release from the last 10 years and need none of it."
+    },
+    {
+      "t": 308,
+      "lead": "HeroDevs needs the ancient support.",
+      "text": "They maintain end-of-life codebases and fork things like Node.js 0.8 with security fixes",
+      "detail": "Theo calls it some of the most thankless work in the industry and says these are the people James should ask for examples."
+    },
+    {
+      "t": 664,
+      "lead": "axe-object-query nearly doubled SvelteKit's packages.",
+      "text": "A new maintainer added 16 direct dependencies for old Node back-compat in a minor bump",
+      "detail": "deep-equal alone added 50. People suspected a supply chain attack, which Theo says it wasn't. He thinks HeroDevs should put legacy support in forks, branches or tags instead of the default versions."
+    },
+    {
+      "t": 846,
+      "lead": "One-line packages get huge downloads.",
+      "text": "shebang-regex is two lines with four majors and 133 million weekly downloads",
+      "detail": "- arrify: 32 million a week\n- slash: 96 million\n- cli-boxes, a JSON file: 40 million\n- path-key: 158 million"
+    },
+    {
+      "t": 1166,
+      "lead": "Most tiny packages have one consumer.",
+      "text": "shebang-regex, cli-boxes and onetime are used mainly by the same maintainer's other packages",
+      "detail": "Trees also end up with two versions of is-docker, is-stream, path-key and others. Every extra package widens the supply chain attack surface, and a maintainer of many of these was compromised last year."
+    },
+    {
+      "t": 1323,
+      "lead": "Ponyfills outstay their welcome.",
+      "text": "isArray still gets 160 million installs a week despite native support since 2010",
+      "detail": "globalThis gets 49 million weekly downloads and object.entries 35 million. index-of is 10 lines by TJ, who left JavaScript a decade ago, and still gets 2.3 million ([27:09](https://youtu.be/1t-k6-m50Fc?t=1629)). Libraries should never load polyfills since that mutates the consumer's environment."
+    },
+    {
+      "t": 1651,
+      "lead": "Ask why each package is there.",
+      "text": "File issues with maintainers, use E18E module replacements, knip and the E18E CLI",
+      "detail": "The CLI's migrate command can swap chalk for picocolors, or for native styleText on a new enough Node."
+    },
+    {
+      "t": 1763,
+      "lead": "Half of T3 Code's graph is one library.",
+      "text": "Pierre's diffs library pulls in shiki and many hast utilities",
+      "detail": "He suspects the Anthropic Agent SDK is bundled with Vercel's NCC to hide its sub-dependencies."
+    },
+    {
+      "t": 1920,
+      "lead": "Theo gave E18E $5,000.",
+      "text": "Their total balance was about $17,000, which he says pays one dev once",
+      "detail": "He asks viewers to donate or to get their employers to include E18E in their open source contributions."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

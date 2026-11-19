@@ -1,0 +1,470 @@
+{
+  "video": {
+    "id": "1t-k6-m50Fc",
+    "title": "Saving the web from Javascript bloat",
+    "url": "https://youtu.be/1t-k6-m50Fc",
+    "date": "2026-03-29",
+    "duration": 2003,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to JS Bloat"
+      },
+      {
+        "start": 5,
+        "title": "Sponsor & New Agent Tech"
+      },
+      {
+        "start": 88,
+        "title": "James Garbutt's Bloat Article"
+      },
+      {
+        "start": 201,
+        "title": "JS Dependency Bloat Analysis"
+      },
+      {
+        "start": 245,
+        "title": "Old Runtime & Safety Bloat"
+      },
+      {
+        "start": 462,
+        "title": "Cross-Realm Values"
+      },
+      {
+        "start": 623,
+        "title": "Niche vs. General Needs"
+      },
+      {
+        "start": 845,
+        "title": "Atomic Architecture Issues"
+      },
+      {
+        "start": 1013,
+        "title": "Sponsor & Reusable Snippets"
+      },
+      {
+        "start": 1154,
+        "title": "The Cost of Atomic Packages"
+      },
+      {
+        "start": 1332,
+        "title": "Ponyfills and Old Tech"
+      },
+      {
+        "start": 1550,
+        "title": "Removing Ponyfills"
+      },
+      {
+        "start": 1664,
+        "title": "Solutions for JS Bloat"
+      },
+      {
+        "start": 1848,
+        "title": "Ecosystem Tooling"
+      },
+      {
+        "start": 1918,
+        "title": "Closing & Contribution"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Why so much JavaScript on the web is bloat",
+      "summary": "JavaScript runs everywhere, but most of the JS shipped on the web is unnecessary because of outdated tools, lazy devs, and old decisions nobody revisited. He introduces James Garbutt's article The Three Pillars of JavaScript Bloat.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "James Garbutt"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Most of the JavaScript downloaded on the web is not necessary at all.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 176,
+      "title": "Browserbase sponsor read",
+      "summary": "Ben built a flight-deal finder on Browserbase. GPT 5.4 can write JavaScript that runs on the page to fake clicks and key presses, which Theo found faster and more reliable than browser-use primitives.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 154,
+          "text": "Browser tasks that used to take minutes now take seconds with the JavaScript execution method.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 176,
+      "end": 243,
+      "title": "James Garbutt and the E18E cleanup",
+      "summary": "James works on UnJS, npmx and Chokidar, the file watcher behind hot reloading. The E18E community has been pruning redundant, outdated and unmaintained packages as npm dependency trees keep growing.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "James Garbutt",
+        "E18E",
+        "UnJS",
+        "npmx",
+        "Chokidar"
+      ],
+      "claims": []
+    },
+    {
+      "start": 243,
+      "end": 308,
+      "title": "Pillar one and the is-string dependency tree",
+      "summary": "The is-string package pulls in has-tostringtag, has-symbols, call-bound, get-intrinsic and more. Packages like this exist for three reasons: very old engine support, protection against global mutation, and cross-realm values.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "is-string",
+        "get-intrinsic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 308,
+      "end": 442,
+      "title": "HeroDevs and supporting ancient engines",
+      "summary": "HeroDevs contracts to maintain end-of-life codebases, forking things like Node.js 0.8 with security fixes. One of their changes turned a zero-dependency package used by SvelteKit into about 20 sub-dependencies, which angered Rich Harris.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HeroDevs",
+        "Node.js",
+        "SvelteKit",
+        "Rich Harris"
+      ],
+      "claims": [
+        {
+          "t": 308,
+          "text": "The people who still need ES3 engine support are mostly HeroDevs and their clients.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 442,
+      "end": 553,
+      "title": "ES5 polyfills, Node primordials, math-intrinsics",
+      "summary": "forEach, reduce, Object.keys and Object.defineProperty are ES5 and missing in ES3. Node keeps primordials, copies of globals taken at startup, so user code can't break it, and some maintainers copy that idea into packages like math-intrinsics, which just re-exports Math functions.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Node.js",
+        "V8",
+        "math-intrinsics"
+      ],
+      "claims": [
+        {
+          "t": 508,
+          "text": "Node and V8 are underappreciated gifts to software development.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 553,
+      "end": 664,
+      "title": "Cross-realm values and niche compatibility",
+      "summary": "A RegExp from an iframe fails instanceof checks against the parent page, so Chai uses Object.prototype.toString to detect types across realms. These concerns serve a tiny group, yet they landed in the hot path of everyday packages.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chai"
+      ],
+      "claims": [
+        {
+          "t": 642,
+          "text": "People who need legacy or cross-realm support should seek out special packages instead of everyone paying the cost.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 664,
+      "end": 846,
+      "title": "axe-object-query doubled SvelteKit's dependencies",
+      "summary": "A new maintainer of axe-object-query added 16 direct dependencies for old Node back-compat, with deep-equal alone adding 50, nearly doubling SvelteKit's installed packages in a minor bump. People suspected a supply chain attack; Theo says HeroDevs should use forks or separate tags instead of the default path.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "axe-object-query",
+        "LJ Harb",
+        "HeroDevs",
+        "SvelteKit",
+        "deep-equal",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 823,
+          "text": "Legacy compatibility should live in custom branches, tags, or a differently named fork.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 846,
+      "end": 1008,
+      "title": "Atomic architecture and one-line packages",
+      "summary": "Some authors split code into tiny packages. shebang-regex is two lines with four majors and 133 million weekly downloads; arrify gets 32 million, slash 96 million, cli-boxes (a JSON file) 40 million, and path-key 158 million.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "shebang-regex",
+        "arrify",
+        "slash",
+        "cli-boxes",
+        "path-key",
+        "execa"
+      ],
+      "claims": [
+        {
+          "t": 913,
+          "text": "The Unix philosophy should not be applied at the level of single lines of code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1008,
+      "end": 1052,
+      "title": "G2I sponsor read",
+      "summary": "G2I runs the AI Engineer conference in Miami and React Miami, April 20 to 24, which Theo has attended for 3 years. They also help companies hire engineers.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I",
+        "React Miami",
+        "AI Engineer World Fair"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1052,
+      "end": 1166,
+      "title": "Sindre Sorhus packages and npmx",
+      "summary": "Using npmx, onetime shows 131 million weekly downloads, and Sindre's packages total almost 10 billion downloads a week. string-width is a legitimate case since emoji width is hard; Theo notes AI now makes writing such small utilities easier than adding a library.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sindre Sorhus",
+        "npmx",
+        "onetime",
+        "ky",
+        "string-width",
+        "is-windows"
+      ],
+      "claims": [
+        {
+          "t": 1145,
+          "text": "Libraries are dying because AI makes it easy to write small solutions inline.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1166,
+      "end": 1323,
+      "title": "Single consumers, duplication, supply chain risk",
+      "summary": "shebang-regex, cli-boxes and onetime are mostly used by other packages from the same maintainer, so they are effectively inline code with npm overhead. Trees end up with two versions of is-docker, is-stream, path-key and others, and every extra package widens the supply chain attack surface, as a compromised maintainer showed last year.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "shebang-regex",
+        "cli-boxes",
+        "onetime",
+        "is-docker",
+        "path-key"
+      ],
+      "claims": [
+        {
+          "t": 1255,
+          "text": "Inlining makes duplication almost free while packaging makes it expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1323,
+      "end": 1496,
+      "title": "Polyfills, ponyfills and Temporal",
+      "summary": "isArray still gets 160 million installs a week despite native support since 2010. Polyfills add missing globals like Temporal, which libraries should never load; ponyfills give an importable implementation without mutating the environment.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Temporal",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1430,
+          "text": "No library should load a polyfill; that is the consumer's decision.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1496,
+      "end": 1651,
+      "title": "Twitch Firefox story and stale ponyfills",
+      "summary": "At Twitch one Firefox user on an internal reports dashboard forced Theo to polyfill backwards regex. Ponyfills outstay their welcome: globalThis gets 49 million weekly downloads, index-of 2.3 million, object.entries 35 million; index-of is 10 lines by TJ, who left JavaScript a decade ago.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "Firefox",
+        "globalThis",
+        "index-of",
+        "TJ Holowaychuk"
+      ],
+      "claims": [
+        {
+          "t": 1607,
+          "text": "Once all LTS engine versions support a feature, its ponyfill should be removed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1651,
+      "end": 1763,
+      "title": "Tools to clean up dependencies",
+      "summary": "Ask why each package is there and file issues with maintainers. Tools include the E18E module replacements project, knip for unused code and deps, and the E18E CLI whose analyze and migrate commands can swap chalk for picocolors or native styleText.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "E18E",
+        "knip",
+        "chalk",
+        "picocolors"
+      ],
+      "claims": [
+        {
+          "t": 1695,
+          "text": "Use knip to find unused code, imports and dependencies.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1763,
+      "end": 1853,
+      "title": "Inspecting T3 Code's dependency graph",
+      "summary": "npmgraph shows T3 Code pulling in Effect, Pierre's diffs library, open, WebSocket and Cloudinary; the diffs library accounts for about half the graph via shiki and hast utilities. He suspects the Anthropic Agent SDK is bundled with Vercel's NCC to hide its internals.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "web-dev"
+      ],
+      "things": [
+        "T3 Code",
+        "npmgraph",
+        "Effect",
+        "Pierre diffs",
+        "shiki",
+        "NCC",
+        "Vercel",
+        "Claude Code",
+        "ESLint",
+        "find-up"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1853,
+      "end": 1920,
+      "title": "Closing thoughts of the article",
+      "summary": "Everyone pays for the architecture or compatibility needs of a small group, built by older JS devs in a time before modern APIs. The fix is reversing it so the small group carries its own stack and everyone else gets modern code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "E18E",
+        "npmx"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1920,
+      "end": 2005,
+      "title": "Theo donates $5,000 to E18E",
+      "summary": "Theo contributed $5,000 to E18E, whose total balance was about $17,000, which he says barely pays one dev once. He asks viewers and their employers to donate.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "E18E"
+      ],
+      "claims": [
+        {
+          "t": 1941,
+          "text": "Developers with money should donate to E18E or push their employers to include it in open source funding.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "GPT 5.4 writing on-page JavaScript made browser automation reliable enough that Theo now wants to use it; tasks went from minutes to seconds."
+    },
+    {
+      "t": 1008,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Runs the AI Engineer conference in Miami and React Miami, which Theo has attended 3 years running, and helps companies hire engineers."
+    }
+  ]
+}
