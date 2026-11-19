@@ -1,0 +1,268 @@
+{
+  "video": {
+    "id": "9iUd2Ik-bBI",
+    "title": "My new app is really stupid (I wrote none of the code)",
+    "url": "https://youtu.be/9iUd2Ik-bBI",
+    "date": "2026-02-25",
+    "duration": 736,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Quip Slop"
+      },
+      {
+        "start": 88,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 172,
+        "title": "Building the CLI logic"
+      },
+      {
+        "start": 324,
+        "title": "Developing the web interface"
+      },
+      {
+        "start": 351,
+        "title": "Streaming to Twitch"
+      },
+      {
+        "start": 552,
+        "title": "Challenges and chaos"
+      },
+      {
+        "start": 645,
+        "title": "T3 Chat and conclusions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Revealing the Quipslop side project",
+      "summary": "Theo releases one of the vibe-coded side projects he has been building, an idea he had for months, and reveals its name, Quipslop.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "Quipslop"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 90,
+      "title": "How the AI Quiplash game works",
+      "summary": "Quipslop recreates Jackbox's Quiplash with AI. One model writes a prompt, two models answer, all other models vote, and the winner earns a leaderboard point. Viewers can also vote on twitch.tv/quipslap, and the shoot ran 4 hours past the first filming attempt.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Quipslop",
+        "Quiplash",
+        "Jackbox",
+        "Twitch",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The game is meant to find out which AI model is funniest by having models write prompts, answer and vote.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 158,
+      "title": "Blacksmith sponsor read",
+      "summary": "A reverse pitch listing reasons not to use Blacksmith: if you like 10 minute builds instead of 30 seconds, like paying Microsoft, enjoy unsearchable CI logs, or hate open source. Blacksmith claims to be 50% cheaper and under half the run time, and sponsors open source projects like the Zen browser.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "Microsoft",
+        "GitHub Actions",
+        "Zen"
+      ],
+      "claims": [
+        {
+          "t": 111,
+          "text": "Blacksmith is 50% cheaper and takes less than half the time, over a 70% discount for most users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 158,
+      "end": 222,
+      "title": "Starting with a vibe-coded CLI",
+      "summary": "He built the core loop first as a CLI because managing connections in a UI would have been unpleasant. A DeepSeek-generated prompt about toddlers shows the flow working.",
+      "kind": "demo",
+      "topics": [],
+      "things": [
+        "Quipslop",
+        "DeepSeek"
+      ],
+      "claims": []
+    },
+    {
+      "start": 222,
+      "end": 314,
+      "title": "Fixing repetitive prompts and messy answers",
+      "summary": "A fixed example set made models repeat themes like grandmas and funeral homes, so he collected about 870 example prompts and randomly samples 60 to 80 into each system prompt. He also had to strip quotes, retry empty answers, and randomize A/B order in votes.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Quipslop",
+        "Quiplash"
+      ],
+      "claims": [
+        {
+          "t": 245,
+          "text": "Randomly shuffling a large pool of examples into each system prompt produces much more varied model output than a fixed example set.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 314,
+      "end": 358,
+      "title": "Web UI and moving voting to Twitch",
+      "summary": "The first web UI used a Bun WebSocket server on Railway, but IP address spoofing made identifying voters impossible, so voting moved to Twitch to avoid building auth.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Bun",
+        "Railway",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "IP address spoofing made tracking unique voters on a plain WebSocket server unworkable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 358,
+      "end": 516,
+      "title": "Streaming a headless browser canvas via FFmpeg",
+      "summary": "A headless Chromium launched by Puppeteer renders a pixel-perfect canvas, sends chunks over a local WebSocket to an FFmpeg process that streams to Twitch, with a dry run mode using FFplay. He learned FFmpeg-to-Twitch streaming while working at Twitch on marathon content.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "FFmpeg",
+        "FFplay",
+        "Puppeteer",
+        "Chromium",
+        "Bun",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 425,
+          "text": "FFmpeg is underrated because few people know it can stream and access media devices.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 516,
+      "end": 542,
+      "title": "canvas.captureStream that models missed",
+      "summary": "A MediaRecorder attached to canvas.captureStream produces the video in the browser. The models kept trying macOS window capture instead until he told them to use the canvas stream.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "MediaRecorder"
+      ],
+      "claims": [
+        {
+          "t": 516,
+          "text": "Models did not know that canvas.captureStream with MediaRecorder can produce media directly from a browser canvas.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 542,
+      "end": 637,
+      "title": "DDoS, flood of PRs and leaked stream keys",
+      "summary": "The server went down with 10,000-plus fake connections from someone spamming from one IP. The repo got 19 PRs and 11 issues including two environment variable leaks, and he leaked his own Twitch stream key on camera twice.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Quipslop",
+        "Twitch",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 637,
+      "end": 659,
+      "title": "All prompts done live while filming",
+      "summary": "He notes every fix was prompted live during filming and hints at more launches that week.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Quipslop"
+      ],
+      "claims": []
+    },
+    {
+      "start": 659,
+      "end": 724,
+      "title": "T3 Chat new tier and canvas mode",
+      "summary": "T3 Chat added a $50 tier alongside the $8 tier and a canvas mode for image generation where each image is a conversation, refinable with Nano Banana Pro and GPT Image together. A launch discount gives the first three months of the high tier at 50% off, $25 a month.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat",
+        "Nano Banana Pro",
+        "GPT Image"
+      ],
+      "claims": [
+        {
+          "t": 659,
+          "text": "T3 Chat's canvas mode is the best image generation experience he has found.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 724,
+      "end": 745,
+      "title": "Outro",
+      "summary": "He invites viewers to the Quipslop Twitch stream and asks for feedback on the project.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Quipslop",
+        "Twitch"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims CI builds at 50% lower cost in under half the time, searchable logs and observability, and open source sponsorships."
+    }
+  ]
+}

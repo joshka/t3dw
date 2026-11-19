@@ -1,0 +1,59 @@
+{
+  "id": "9iUd2Ik-bBI",
+  "tldr": "Theo released Quipslop, a vibe-coded AI version of Quiplash streamed live to Twitch.",
+  "watch": "<b>Skim 2:38–9:00</b> for how it was built and what broke",
+  "summary": "Theo released Quipslop, an AI remake of Jackbox's Quiplash. One model writes a prompt, two models answer, the other models vote, and viewers can vote on twitch.tv/quipslap. He built the core loop as a CLI first, then fixed repetitive prompts by sampling 60 to 80 of about 870 examples into each system prompt. The Twitch stream comes from a headless Chromium canvas piped into FFmpeg. Launch day brought a DDoS, 19 PRs, two environment variable leaks, and his own stream key leaked on camera twice.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "AI models play Quiplash.",
+      "text": "One model writes a prompt, two answer, the rest vote, winner gets a leaderboard point",
+      "detail": "Viewers on twitch.tv/quipslap can vote too. Filming ran 4 hours past his first attempt."
+    },
+    {
+      "t": 158,
+      "lead": "Started as a CLI.",
+      "text": "Managing connections in a UI first would have been unpleasant",
+      "detail": ""
+    },
+    {
+      "t": 222,
+      "lead": "Random examples fixed repetitive prompts.",
+      "text": "About 870 example prompts, 60 to 80 randomly sampled into each system prompt",
+      "detail": "With a fixed set, three models in a row wrote about grandmas and four in a row about funeral homes."
+    },
+    {
+      "t": 291,
+      "lead": "Cleaning output was most of the work.",
+      "text": "Stripping quotes, retrying empty answers, randomizing A/B order in votes",
+      "detail": ""
+    },
+    {
+      "t": 314,
+      "lead": "Voting moved to Twitch.",
+      "text": "IP spoofing made voters on the Bun WebSocket server on Railway impossible to identify",
+      "detail": "Using Twitch also let him avoid building auth."
+    },
+    {
+      "t": 358,
+      "lead": "A headless browser canvas streams via FFmpeg.",
+      "text": "Puppeteer Chromium sends MediaRecorder chunks over a local WebSocket to FFmpeg, then Twitch",
+      "detail": "A dry run mode plays it locally in FFplay. He learned FFmpeg-to-Twitch streaming doing marathon content while working at Twitch."
+    },
+    {
+      "t": 516,
+      "lead": "Models didn't know canvas.captureStream.",
+      "text": "They kept trying macOS window capture until he told them to use the canvas",
+      "detail": ""
+    },
+    {
+      "t": 542,
+      "lead": "Launch brought a DDoS and leaks.",
+      "text": "10,000+ fake connections from one IP, 19 PRs, 11 issues, two env var leaks",
+      "detail": "He also leaked his own Twitch stream key on camera twice ([10:13](https://youtu.be/9iUd2Ik-bBI?t=613))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
