@@ -1,0 +1,77 @@
+{
+  "id": "08NqrRQArNw",
+  "tldr": "Theo says closed-source teams are using AI to degrade apps faster, so he now wants open source he can fix.",
+  "watch": "<b>Skim 14:46–25:30</b> for the Cursor rant, the thesis and the T3 Code forks",
+  "summary": "Theo's intern Yash, a high schooler, fixes problems at the source, patching dependencies like AI SDK and filing upstream PRs, and Theo now wants that ability in the software he relies on. Meanwhile the Codex app, Cursor's new Glass app, Notion and macOS 26 have all gotten slower or buggier, which he blames on AI-written code. When he asked Cursor about performance, the team blamed VS Code. He open-sourced T3 Code, which has about 30,000 users and 1.1 thousand forks, and non-developer YouTubers have vibe-coded forks of his app Lawn. He says Claude Code stays closed source because Anthropic is ashamed of the code. He will keep advocating for open source and plans a video arguing it's also the right business call.",
+  "points": [
+    {
+      "t": 158,
+      "lead": "Code is no longer expensive.",
+      "text": "Closed source existed because code was costly to write, and AI made it cheap",
+      "detail": "He says he could build a better Slack in a week, but shared channels and infrastructure keep users locked in ([6:21](https://youtu.be/08NqrRQArNw?t=381))."
+    },
+    {
+      "t": 403,
+      "lead": "Yash patches things at the source.",
+      "text": "His intern reverse engineered T3 Chat's bundle, then quadrupled their patch-package patches in two weeks",
+      "detail": "Yash patched image gen into AI SDK and replaced Theo's custom OpenAI and Google code paths. They dropped the patch when AI SDK shipped image gen itself ([11:15](https://youtu.be/08NqrRQArNw?t=675))."
+    },
+    {
+      "t": 857,
+      "lead": "Codex app updates hurt performance.",
+      "text": "He wrote 90% of his code in it for a month until long threads got borderline unusable",
+      "detail": ""
+    },
+    {
+      "t": 926,
+      "lead": "Cursor Glass is slower than Cursor.",
+      "text": "Julius couldn't use it because it crashed with two codebases open",
+      "detail": "At an event at Cursor's office, the team blamed VS Code for the performance problems. Theo calls VS Code one of the best-performing TypeScript codebases and told them to hire a head of performance."
+    },
+    {
+      "t": 1086,
+      "lead": "\"Closed-source developers cannot be trusted with AI.\"",
+      "text": "Teams all in on AI since Sonnet 3.5 have filled their apps with slop",
+      "detail": "He still rates Cursor's harness highly, saying it makes Gemini 3 and 3.1 Pro usable and beats Claude Code on the same model. Notion only saved his column moves offline, and he doubts much of macOS 26 was hand-written ([20:19](https://youtu.be/08NqrRQArNw?t=1219))."
+    },
+    {
+      "t": 1286,
+      "lead": "Native was worse than Electron.",
+      "text": "His AppKit and SwiftUI orchestrator scrolled live token text badly, so T3 Code uses Electron",
+      "detail": "Adam is moving Open Code's desktop app off Tauri because WebKit is bad."
+    },
+    {
+      "t": 1379,
+      "lead": "Open source keeps T3 Code accountable.",
+      "text": "About 30,000 users and 1.1 thousand forks, including Maria's TUI fork T1 Code",
+      "detail": "Agents make forks cheap to maintain with a cron job that merges upstream and fixes conflicts. The downside is 300 issues and 200+ PRs."
+    },
+    {
+      "t": 1560,
+      "lead": "Non-developers forked Lawn.",
+      "text": "Lawn makes under $600 a month and has 133 forks",
+      "detail": "Jake used Opus 4.6 to self-host it without Stripe or Convex. Quinn from Snazzy Labs vibe-coded final proof flows, a Notion integration and short links."
+    },
+    {
+      "t": 1832,
+      "lead": "AI speeds up the damage.",
+      "text": "Closed-source teams can now make apps worse 10 to 100 times faster",
+      "detail": ""
+    },
+    {
+      "t": 1879,
+      "lead": "Claude Code is closed out of shame.",
+      "text": "Boris called it secret sauce, and it's been buggy since December",
+      "detail": "Its source leaked through source maps on npm, and Anthropic DMCA'd npm and GitHub copies. Gemini CLI, Open Code and Codex CLI are open, and the Codex app server is what let him build T3 Code ([33:54](https://youtu.be/08NqrRQArNw?t=2034))."
+    },
+    {
+      "t": 2193,
+      "lead": "Incentives push toward closing source.",
+      "text": "Malice rewrites open source projects to get around their licenses",
+      "detail": "He'll keep advocating open source and may go back to a Linux laptop. He tells viewers to give money to underfunded open source projects."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

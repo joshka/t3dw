@@ -1,0 +1,533 @@
+{
+  "video": {
+    "id": "08NqrRQArNw",
+    "title": "I’m serious.",
+    "url": "https://youtu.be/08NqrRQArNw",
+    "date": "2026-04-04",
+    "duration": 2385,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The frustration with closed source"
+      },
+      {
+        "start": 74,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 168,
+        "title": "The evolution of open source"
+      },
+      {
+        "start": 406,
+        "title": "Yash and the patch package mindset"
+      },
+      {
+        "start": 859,
+        "title": "Degrading software and the Cursor experience"
+      },
+      {
+        "start": 1093,
+        "title": "Why closed source fails with AI"
+      },
+      {
+        "start": 1273,
+        "title": "Building T3 Code and the power of forking"
+      },
+      {
+        "start": 1561,
+        "title": "Community innovation through forking"
+      },
+      {
+        "start": 1877,
+        "title": "The issues with Claude Code"
+      },
+      {
+        "start": 2194,
+        "title": "The future of open source development"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Why closed source software now bothers him",
+      "summary": "Most daily software like macOS, Notion, Slack and Jira is closed source, and Theo is becoming die-hard about open source, even considering open-sourcing T3 Chat. Software degrading over time is the main reason, since closed source means he can't fix it.",
+      "kind": "intro",
+      "topics": [
+        "open-source",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Code",
+        "Notion",
+        "Obsidian",
+        "Slack",
+        "Linear",
+        "Jira"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Theo is seriously considering open-sourcing T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 158,
+      "title": "WorkOS sponsor read",
+      "summary": "Enterprises like Microsoft approach small startups that can't onboard thousands of employees because they rolled their own auth. WorkOS handles enterprise auth for OpenAI, Anthropic, Carta and Snowflake, and Theo says its team is responsive in Slack for T3 Chat.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "OpenAI",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 269,
+      "title": "Closed source origins and cheap code",
+      "summary": "Closed source made software development a well-paid profession because code was expensive to write. Richard Stallman started open source out of frustration at unfixable software, and now AI has made writing code, the part devs were paid for, cheap.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "engineering-careers"
+      ],
+      "things": [
+        "Richard Stallman"
+      ],
+      "claims": [
+        {
+          "t": 246,
+          "text": "Developers were paid well because turning requirements into correct source code was rare, and AI has removed much of that scarcity.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 269,
+      "end": 403,
+      "title": "Who profits from open source and lock-in",
+      "summary": "AWS made billions selling Elasticsearch without contributing, leading Elastic and Redis to change licenses, though an open standard still beat AWS-only lock-in. He could build a better Slack in a week but shared channels and infrastructure lock users in.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Elasticsearch",
+        "AWS",
+        "Redis",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 381,
+          "text": "Theo could build a better Slack in a week but nobody would switch due to lock-in.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 403,
+      "end": 471,
+      "title": "Intern Yash's T3 Chat user script",
+      "summary": "Yash, a high schooler, showed up with a user script that reverse engineered T3 Chat's webpack bundle and injected the AI SDK client-side to run local models. Theo hired him as an intern.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "Yash",
+        "T3 Chat",
+        "AI SDK"
+      ],
+      "claims": []
+    },
+    {
+      "start": 471,
+      "end": 562,
+      "title": "How patch-package works",
+      "summary": "patch-package lets you edit a file in node_modules and save a patch that auto-applies on install, with a helper for filing PRs. It is built into Yarn and pnpm, and Theo typically uses one or two per larger project.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "patch-package",
+        "Yarn",
+        "pnpm"
+      ],
+      "claims": []
+    },
+    {
+      "start": 562,
+      "end": 675,
+      "title": "Yash ignores code ownership boundaries",
+      "summary": "At Twitch Theo once needed seven teams to approve one-line changes, which taught him to work around dependencies. Yash instead fixes things at the source, quadrupled T3's patches in two weeks, and has shipped more upstream PRs than anyone on the team.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Yash",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 631,
+          "text": "Yash quadrupled the number of patch-package patches in his first two weeks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 675,
+      "end": 857,
+      "title": "Patching image gen into AI SDK",
+      "summary": "Theo's custom image generation paths for OpenAI and Google models couldn't support progressive partial images, so Yash patched image gen into AI SDK itself and deprecated Theo's code. When AI SDK later shipped image gen they dropped the patch, and AI now makes this kind of internal tinkering far easier.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Yash",
+        "AI SDK",
+        "OpenAI",
+        "Google",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 833,
+          "text": "Digging into the internals of dependencies makes you understand them more deeply and is worth doing.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 857,
+      "end": 926,
+      "title": "Codex app updates hurting performance",
+      "summary": "Theo used the Codex app for 90% of his code for a month, but constant updates were a gamble and performance became borderline unusable with long threads and parallel work.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 926,
+      "end": 1086,
+      "title": "Cursor Glass performance and team response",
+      "summary": "Cursor's new Glass app was even slower than core Cursor, and Julius couldn't use it because it crashed with two codebases open. At a Cursor office event the team blamed VS Code for performance, which Theo rejects since VS Code is a well-performing TypeScript codebase.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Cursor Glass",
+        "VS Code",
+        "Julius",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1061,
+          "text": "VS Code is a golden example of a performant TypeScript codebase, contrary to Cursor's excuse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1086,
+      "end": 1219,
+      "title": "Closed-source devs can't be trusted with AI",
+      "summary": "Teams all-in on AI since Sonnet 3.5 have slopified their apps, and Cursor layered slop onto VS Code. Cursor's harness is still excellent, making Gemini 3 and 3.1 Pro usable and outperforming Claude Code on the same model, and Theo told them to hire a head of performance.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models",
+        "other-models"
+      ],
+      "things": [
+        "Cursor",
+        "Sonnet 3.5",
+        "Gemini 3",
+        "Gemini 3.1 Pro",
+        "Opus",
+        "Claude Code",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1110,
+          "text": "Code written by Sonnet 3.5 in a codebase is now a liability.",
+          "kind": "claim"
+        },
+        {
+          "t": 1153,
+          "text": "Cursor's harness often succeeds on prompts where Claude Code fails with the same model.",
+          "kind": "claim"
+        },
+        {
+          "t": 1175,
+          "text": "Cursor needs to hire a head of performance immediately.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1219,
+      "end": 1286,
+      "title": "Notion and macOS 26 quality decline",
+      "summary": "Notion changes only persisted offline so he couldn't move items between columns, which he attributes to AI-built untested code. He calls macOS 26 so bad he doubts much of it was hand-written.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Notion",
+        "macOS 26"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1286,
+      "end": 1379,
+      "title": "Native orchestrator attempt and Electron",
+      "summary": "Frustrated with Codex, he built a native agent orchestrator but AppKit and SwiftUI scrolled live token text worse. He concluded Electron renders text best, and Open Code's Adam is moving its desktop app off Tauri because WebKit is bad.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Electron",
+        "Tauri",
+        "AppKit",
+        "SwiftUI",
+        "WebKit",
+        "Open Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1331,
+          "text": "Good Tauri apps end up unmaintained or rewritten in Electron because the system webview outside Windows is poor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1379,
+      "end": 1560,
+      "title": "Open-sourcing T3 Code and cheap forking",
+      "summary": "T3 Code has about 30,000 users and 1.1 thousand forks, and open source keeps the team accountable, with forks like Maria's TUI T1 Code. Agents make maintaining forks cheap via cron jobs that merge upstream, though the repo now has 300 issues and 200+ PRs.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "T3 Code",
+        "T1 Code",
+        "Maria",
+        "Ghostty",
+        "tmux"
+      ],
+      "claims": [
+        {
+          "t": 1424,
+          "text": "About one in 30 T3 Code users has forked it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1514,
+          "text": "Agents make forking cheap because a cron job can merge upstream and fix conflicts automatically.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1560,
+      "end": 1762,
+      "title": "Lawn forks by non-developer YouTubers",
+      "summary": "Lawn, his Frame.io alternative, makes under $600 a month and has 133 forks. Jake used Opus 4.6 to self-host it without Stripe or Convex, and Quinn of Snazzy Labs vibe-coded final proof flows, Notion integration and short links.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Lawn",
+        "Frame.io",
+        "Opus 4.6",
+        "Convex",
+        "Stripe",
+        "Snazzy Labs",
+        "Notion"
+      ],
+      "claims": [
+        {
+          "t": 1583,
+          "text": "Lawn makes under $600 a month in revenue.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1762,
+      "end": 1832,
+      "title": "Ben's Svelte fork and the prompt joke",
+      "summary": "Ben fixed Lawn bugs by rewriting it in Svelte, and his player kept breaking until Theo shouted a prompt telling the model to use Theo's player instead of Mux, which worked first try.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Lawn",
+        "Svelte",
+        "Mux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1832,
+      "end": 1879,
+      "title": "AI lets closed-source teams break things faster",
+      "summary": "Apps need to be user-customizable because closed-source teams can now degrade software 10 to 100 times faster.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1854,
+          "text": "Closed source teams will make their software worse 10 to 100 times faster with AI.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1879,
+      "end": 2034,
+      "title": "Claude Code being closed source",
+      "summary": "Claude Code and the TypeScript Agent SDK are closed source because Boris saw it as secret sauce. Theo blames users for hyping it, says it wasn't the first such harness, and calls it buggy since December, including image pasting.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "open-source"
+      ],
+      "things": [
+        "Claude Code",
+        "Agent SDK",
+        "Boris",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1967,
+          "text": "Claude Code only took off because of the subscription.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2034,
+      "end": 2193,
+      "title": "Source map leak, DMCAs, open rivals",
+      "summary": "Theo argues Anthropic keeps Claude Code closed out of shame; it leaked via source maps on npm, and Anthropic DMCA'd npm and GitHub copies. Gemini CLI, Open Code and Codex CLI are open, and the Codex app server let him build T3 Code.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "npm",
+        "GitHub",
+        "Gemini CLI",
+        "Open Code",
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2034,
+          "text": "The only reason Claude Code remains closed source is that the team is ashamed of the code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2149,
+          "text": "Theo would be glad if a performant open source T3 Code fork overtook it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2193,
+      "end": 2307,
+      "title": "Malice and incentives to close source",
+      "summary": "Malice offers to rewrite open source projects to dodge their licenses, which chat and Prime said is real. Incentives push toward closed source while closed software gets worse, so he will keep advocating open source and may return to a Linux laptop.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Malice",
+        "ThePrimeagen",
+        "Linux"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2307,
+      "end": 2395,
+      "title": "Open source as business strategy and donating",
+      "summary": "He plans a follow-up arguing open source is the right business call, citing patterns from his last YC batch investments. He urges viewers to fund underfunded open source projects.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Y Combinator"
+      ],
+      "claims": [
+        {
+          "t": 2329,
+          "text": "Open sourcing the right things is almost certainly the right strategic call for companies now.",
+          "kind": "claim"
+        },
+        {
+          "t": 2351,
+          "text": "Give money to open source projects you rely on.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used in T3 Chat; WorkOS team has been very responsive in Slack for requests and changes."
+    }
+  ]
+}
