@@ -1,0 +1,89 @@
+{
+  "id": "RYWrK2hsIB8",
+  "tldr": "Theo used GPT-5.3 Codex for weeks and calls it his default and the best coding model yet.",
+  "watch": "<b>Skim 10:46–16:46</b> for the ping.gg migration and design test, then 34:08–42:23 for his complaints",
+  "summary": "Theo had early access to GPT-5.3 Codex and used it for almost everything he built over 2 to 3 weeks. It explains what it's doing between tool calls, runs faster and uses far fewer tokens than 5.2 Codex. It migrated his ancient ping.gg codebase nearly in one shot and wrote almost all of shoe.dev, though it is still bad at design. His complaints are no API access to verify benchmarks, over-eager refusals and hidden reasoning tokens. He calls it his default and the best AI coding model so far.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "He had 5.3 for weeks.",
+      "text": "Used it for almost everything over 2 to 3 weeks, with no restrictions from OpenAI",
+      "detail": "He thinks it's great but not the massive leap others claim. Matt Shumer reports 8+ hour runs coming back to working code."
+    },
+    {
+      "t": 199,
+      "lead": "5.3 tells you what it's doing.",
+      "text": "It alternates tool calls with short explanations, 5.2 Codex explores silently until done",
+      "detail": "In a side-by-side codebase audit, 5.2 touched 10 files without a single line of output while 5.3 had already reported findings ([7:23](https://youtu.be/RYWrK2hsIB8?t=443))."
+    },
+    {
+      "t": 466,
+      "lead": "Codex has nearly caught up on feel.",
+      "text": "Faster, fewer tokens, and Codex UX now about 7/10 vs Claude Code's 8",
+      "detail": "He rated old Codex UX at 2 or 3. Claude Code is degrading for him, crashing and breaking his Alacritty config on four Linux machines."
+    },
+    {
+      "t": 646,
+      "lead": "It migrated the ancient ping.gg codebase.",
+      "text": "Old Prisma, tRPC, Next.js, React and Tailwind 2 upgraded nearly in one shot, two small errors",
+      "detail": "It temporarily patch-packaged about 10 dependencies to stage upgrades, then removed the patches. Opus and 5.2 fell into doom spirals on the same task."
+    },
+    {
+      "t": 849,
+      "lead": "5.3 wrote nearly all of shoe.dev.",
+      "text": "A copy-paste auth solution for side projects, hosted on Railway, open source soon",
+      "detail": ""
+    },
+    {
+      "t": 939,
+      "lead": "It's still bad at design.",
+      "text": "Every alternative homepage it generated for Shoe ranged from rough to horrible",
+      "detail": "GPT-5 was the first decent web designer and he says it hasn't improved much since, while Opus pulled ahead ([20:14](https://youtu.be/RYWrK2hsIB8?t=1214))."
+    },
+    {
+      "t": 1144,
+      "lead": "Same score with a quarter of the tokens.",
+      "text": "About 56% with 22k output tokens vs 5.2 Codex's 100k",
+      "detail": "He uses medium and high daily and never extra high, which can overthink and \"gaslight itself.\" Opus 4.6 held the Terminal Bench lead for 35 minutes before 5.3 took it."
+    },
+    {
+      "t": 1328,
+      "lead": "Ben's grep bench shows big efficiency gains.",
+      "text": "5.3 averaged 5.5 tool calls vs about 12 for 5.2 Codex, with equal or better accuracy",
+      "detail": "Runtime nearly halved versus 5.2 Codex. Opus 4.6 is now the slowest model on the bench."
+    },
+    {
+      "t": 1396,
+      "lead": "No API means unverifiable numbers.",
+      "text": "5.3 only runs in the Codex harness, so he won't trust OpenAI's benchmarks",
+      "detail": "He asks for at least trusted researchers to get API access, as Anthropic provides. He can't test it in Open Code, Cursor, Snitch Bench or Skate Bench ([35:18](https://youtu.be/RYWrK2hsIB8?t=2118))."
+    },
+    {
+      "t": 1977,
+      "lead": "Opus code breaks more often.",
+      "text": "Half the time he expects Opus code to be broken, Codex code compiles and runs",
+      "detail": "Ben, who hated 5.2, thinks 5.3 is way above Opus 4.5."
+    },
+    {
+      "t": 2141,
+      "lead": "Codex refuses too readily.",
+      "text": "It refused a gag fake UPS page and Every's keyboard redirect feature, Claude handled both",
+      "detail": "He fears refusals could stall whole fields the way Apple's App Store blocked game streaming for over 10 years."
+    },
+    {
+      "t": 2320,
+      "lead": "OpenAI hides reasoning tokens.",
+      "text": "The only lab never to ship full traces, which you pay for and can't move to other models",
+      "detail": "He notes DeepSeek R1 was trained without o1's traces anyway, and speculates the raw traces are messy."
+    },
+    {
+      "t": 2543,
+      "lead": "He wants a 5.3 mini or nano.",
+      "text": "GPT-5 mini and nano are weak at tool calling and 8 months without an update",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

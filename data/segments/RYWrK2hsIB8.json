@@ -1,0 +1,610 @@
+{
+  "video": {
+    "id": "RYWrK2hsIB8",
+    "title": "Never mind (OpenAI won again)",
+    "url": "https://youtu.be/RYWrK2hsIB8",
+    "date": "2026-02-06",
+    "duration": 2612,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "GPT-5.3-Codex introduction"
+      },
+      {
+        "start": 93,
+        "title": "Sponsor: General Translation"
+      },
+      {
+        "start": 197,
+        "title": "Model capabilities comparison"
+      },
+      {
+        "start": 374,
+        "title": "User experience enhancements"
+      },
+      {
+        "start": 640,
+        "title": "Migrating legacy projects"
+      },
+      {
+        "start": 844,
+        "title": "Building 'shoo' project"
+      },
+      {
+        "start": 930,
+        "title": "Front-end design limitations"
+      },
+      {
+        "start": 1011,
+        "title": "Official OpenAI benchmarks"
+      },
+      {
+        "start": 1133,
+        "title": "Performance and efficiency"
+      },
+      {
+        "start": 1272,
+        "title": "Agentic evaluation metrics"
+      },
+      {
+        "start": 1405,
+        "title": "API access concerns"
+      },
+      {
+        "start": 1506,
+        "title": "Codex for self-improvement"
+      },
+      {
+        "start": 1724,
+        "title": "Visual understanding testing"
+      },
+      {
+        "start": 1820,
+        "title": "Real-world autonomous tasks"
+      },
+      {
+        "start": 2011,
+        "title": "Concerns and refusals"
+      },
+      {
+        "start": 2235,
+        "title": "Future model requests"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Early access to GPT-5.3 Codex revealed",
+      "summary": "Theo reveals he had early access to GPT-5.3 Codex alongside the Codex app and has used it for nearly everything for 2 to 3 weeks. He contrasts ThePrimeagen's skepticism with Matt Shumer reporting 8+ hour autonomous runs, and states OpenAI placed no restrictions on his coverage.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "Codex",
+        "ThePrimeagen",
+        "Matt Shumer"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "GPT-5.3 Codex is great but not the massive leap others claim.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 199,
+      "title": "General Translation sponsor read",
+      "summary": "Theo compares building translation systems at Twitch to General Translation's T helper component, which handles variables, context props, currency and date formatting, and text direction, with translations generated at build time.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation",
+        "Twitch",
+        "Cursor",
+        "Mintlify",
+        "ClickHouse"
+      ],
+      "claims": []
+    },
+    {
+      "start": 199,
+      "end": 353,
+      "title": "5.3 narrates its work, 5.2 stays silent",
+      "summary": "OpenAI only told him 5.3 would be a better conversational partner. In a side-by-side codebase audit, 5.3 alternates tool calls with short explanations while 5.2 Codex explores many files without saying anything.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "GPT-5.2 Codex",
+        "Codex",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 288,
+          "text": "Previous Codex models were worse than Opus at back-and-forth updates while working.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 353,
+      "end": 466,
+      "title": "Steering mid-run with queue and send now",
+      "summary": "Codex changed its default so follow-ups send immediately; Theo switches back to queueing with a send-now button so he can steer mid-run or queue later fixes. Meanwhile the 5.2 audit has touched 10 files with no output.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.3 Codex",
+        "GPT-5.2 Codex"
+      ],
+      "claims": [
+        {
+          "t": 353,
+          "text": "5.3 is receptive to being stopped and redirected while working.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 466,
+      "end": 646,
+      "title": "Speed, model feel, and Codex vs Claude Code UX",
+      "summary": "5.3 uses fewer tokens, generates faster and reports sooner, closing Opus's lead in model feel. Theo rates Claude Code UX 8/10, old Codex 2-3, Codex now about 7, while Claude Code crashes and broke his Alacritty config on four Linux machines; plan mode helps.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "Opus",
+        "Claude Code",
+        "Codex",
+        "Cerebras",
+        "Alacritty"
+      ],
+      "claims": [
+        {
+          "t": 488,
+          "text": "Codex models are smarter than Opus, but Opus has felt nicer to use.",
+          "kind": "claim"
+        },
+        {
+          "t": 511,
+          "text": "Codex could not search the web by default until a few weeks ago.",
+          "kind": "claim"
+        },
+        {
+          "t": 578,
+          "text": "Claude Code performance is actively degrading.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 646,
+      "end": 849,
+      "title": "Migrating the ancient ping.gg codebase",
+      "summary": "5.3 migrated ping.gg's old Prisma, tRPC, Next.js, React and Tailwind 2 nearly in one shot with two small errors. It temporarily patch-packaged around 10 dependencies to stage upgrades and then removed the patches, where Opus and 5.2 fell into doom spirals.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "ping.gg",
+        "Prisma",
+        "tRPC",
+        "Next.js",
+        "React",
+        "Tailwind",
+        "NextAuth.js",
+        "Convex",
+        "PlanetScale",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 714,
+          "text": "No other model he tested got close to completing this migration.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 849,
+      "end": 939,
+      "title": "Building Shoe auth project with 5.3",
+      "summary": "Theo built shoe.dev, a copy-paste auth solution for side projects that avoids Google OAuth dashboard setup, hosted on Railway and soon open source. Nearly every line was written by 5.3.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "shoe.dev",
+        "Railway",
+        "WorkOS",
+        "Clerk",
+        "T3 Chat",
+        "UploadThing",
+        "GPT-5.3 Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 939,
+      "end": 1006,
+      "title": "5.3 still fails at design",
+      "summary": "Using the frontend design skill, he has 5.3 generate alternative homepages for Shoe; every result is rough to horrible, so he won't use it for design.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "agent-skills"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "GPT-5.2 Codex"
+      ],
+      "claims": [
+        {
+          "t": 984,
+          "text": "GPT-5.3 Codex is not good at design.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1006,
+      "end": 1191,
+      "title": "Official announcement, benchmarks, and token efficiency",
+      "summary": "OpenAI claims 5.3 is 25% faster, helped build itself, and leads SWE-Bench Pro and Terminal Bench, a lead Opus 4.6 held only 35 minutes. 5.3 matches 5.2 Codex at around 56% with 22k vs 100k output tokens; Theo uses medium and high and says extra high can overthink.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "GPT-5.2 Codex",
+        "Opus 4.6",
+        "SWE-Bench Pro",
+        "Terminal Bench 2.0",
+        "OSWorld",
+        "GDPval"
+      ],
+      "claims": [
+        {
+          "t": 1168,
+          "text": "Extra high reasoning is mostly useless and can perform worse.",
+          "kind": "claim"
+        },
+        {
+          "t": 1191,
+          "text": "Use medium or high reasoning as daily drivers.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1191,
+      "end": 1282,
+      "title": "Frontend claims versus reality",
+      "summary": "5.3 handles the browser and 3D work well but still lacks design taste; GPT-5 was the first decent web designer and hasn't improved much while Opus pulled ahead. OpenAI's landing page comparison shows both versions are bad.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "GPT-5",
+        "Opus",
+        "Gemini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1282,
+      "end": 1396,
+      "title": "Ben's grep bench results",
+      "summary": "Ben's better-context app clones repos for sub-agents, and his grep bench found Haiku efficient while Opus 4.6 is slowest. 5.3 nearly halved runtime versus 5.2 Codex, averaging 5.5 tool calls versus about 12 with equal or better accuracy.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "Ben",
+        "better-context",
+        "grep bench",
+        "Claude Haiku",
+        "Opus 4.6",
+        "Opus 4.5",
+        "GPT-5.2 Codex",
+        "GPT-5.3 Codex",
+        "Gemini 3 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1374,
+          "text": "5.3 uses far fewer tool calls than 5.2 Codex without losing accuracy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1396,
+      "end": 1505,
+      "title": "No API means unverifiable benchmarks",
+      "summary": "5.3 is only usable inside the Codex harness, so outsiders cannot run evals. Theo asks OpenAI to give at least trusted researchers API access as Anthropic does and says he won't trust their numbers until he can run them.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "Cursor",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1418,
+          "text": "OpenAI should give trusted researchers API access at launch.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1505,
+      "end": 1727,
+      "title": "OpenAI researcher using Codex to train Codex",
+      "summary": "Researcher Carol spent over $10,000 of 5.3 inference automating his research, having Codex keep notes and helpers he never reads. Theo does the same with agent.md files and recommends using AI for due diligence on unfamiliar code; Carol reportedly leads an internal usage leaderboard by 10x.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "openai-models"
+      ],
+      "things": [
+        "Carol",
+        "GPT-5.3 Codex",
+        "Codex",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1616,
+          "text": "Let the model maintain agent.md based on its own confusion and prune bad guidance.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1659,
+          "text": "Use AI to fill knowledge gaps on unfamiliar code before working on it yourself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1727,
+      "end": 1818,
+      "title": "Flavio's test of 5.3 checking its own output",
+      "summary": "Recreating the Codex homepage, 5.3 rendered its page via npx, compared it to the reference image and fixed colors and spacing unprompted. On a production bug, 5.2 failed after 11+ minutes while 5.3 solved it in 7:30.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "Flavio",
+        "GPT-5.3 Codex",
+        "GPT-5.2 Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1818,
+      "end": 1954,
+      "title": "Matt Shumer's review and validation tricks",
+      "summary": "Shumer reports 8+ hour on-track runs, good judgment under ambiguity, and long iteration against tests. Theo voice-prompts it to add tests after runs, which catches bugs, and says typed languages help agents steer.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents",
+        "openai-models"
+      ],
+      "things": [
+        "Matt Shumer",
+        "GPT-5.3 Codex",
+        "Opus 4.5",
+        "Opus 4.6",
+        "TypeScript",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1864,
+          "text": "Asking the agent to add tests validating its work after a run often catches and fixes bugs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1908,
+          "text": "Untyped languages are a poor fit for agent work; TypeScript steers agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1954,
+      "end": 2048,
+      "title": "Theo's verdict versus Opus",
+      "summary": "Theo agrees about 70% with Shumer, finding it hard to return to 5.2. He expects Opus code to be broken half the time while Codex code compiles and runs, and notes Ben, who hated 5.2, thinks 5.3 surpasses Opus 4.5.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "Opus",
+        "Opus 4.5",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 1977,
+          "text": "Opus has broken as many of his builds as it has fixed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2048,
+      "end": 2141,
+      "title": "Complaint one, API access delays",
+      "summary": "Anthropic ships to API and Claude Code the same day and Gemini hits the API first, while OpenAI, like Mistral, withholds. GPT-5 was once available day one via Cursor endpoints; now he can't test 5.3 in Open Code, Snitch Bench or Skate Bench.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "openai-models"
+      ],
+      "things": [
+        "Mistral",
+        "Anthropic",
+        "Gemini",
+        "Cursor",
+        "Open Code",
+        "Snitch Bench",
+        "Skate Bench",
+        "GPT-5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2141,
+      "end": 2320,
+      "title": "Complaint two, over-eager refusals",
+      "summary": "Codex refused a gag fake UPS missed-delivery page that Claude Code built instantly, and refused Every's keyboard redirect feature over terms-of-service risk. OpenAI models top safety benches, but Theo fears refusals could stall whole fields like Apple's App Store did to game streaming.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Opus",
+        "Every",
+        "UPS",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 2231,
+          "text": "OpenAI models are the only ones he cannot get to press the button in his safety bench.",
+          "kind": "claim"
+        },
+        {
+          "t": 2276,
+          "text": "Overly strict refusals could stagnate beneficial work in some industries.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2320,
+      "end": 2543,
+      "title": "Complaint three, hidden reasoning tokens",
+      "summary": "OpenAI is the only lab never to ship full reasoning traces, which cost money and stay on OpenAI servers so other models can't continue the chat. Theo notes DeepSeek R1 trained without o1 traces and speculates the raw traces are messy.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "DeepSeek R1",
+        "o1"
+      ],
+      "claims": [
+        {
+          "t": 2387,
+          "text": "Theo speculates OpenAI hides reasoning because raw traces are unreadable or chaotic.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2543,
+      "end": 2588,
+      "title": "Request for new mini and nano models",
+      "summary": "GPT-5 mini and nano are smart and cheap but weak at tool calling, and have gone 8 months without an update; he asks for a 5.3 mini or nano.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5 mini",
+        "GPT-5 nano",
+        "Haiku"
+      ],
+      "claims": [
+        {
+          "t": 2567,
+          "text": "OpenAI could build a 5.3 mini or nano far ahead of competitors.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2588,
+      "end": 2611,
+      "title": "Final verdict and sign-off",
+      "summary": "Theo calls 5.3 his default and the best AI coding model so far, expecting a better one within weeks.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex"
+      ],
+      "claims": [
+        {
+          "t": 2588,
+          "text": "GPT-5.3 Codex is the best AI coding model made so far.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Wrap strings in a T component; agents generate translations at build time, handling variables, context, formatting and text direction."
+    }
+  ]
+}
