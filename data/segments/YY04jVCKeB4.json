@@ -1,0 +1,334 @@
+{
+  "video": {
+    "id": "YY04jVCKeB4",
+    "title": "Open source is dead now?",
+    "url": "https://youtu.be/YY04jVCKeB4",
+    "date": "2026-04-22",
+    "duration": 1580,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The closure of Cal.com"
+      },
+      {
+        "start": 122,
+        "title": "WorkOS sponsorship"
+      },
+      {
+        "start": 177,
+        "title": "Security landscape shift"
+      },
+      {
+        "start": 230,
+        "title": "The math of AI exploits"
+      },
+      {
+        "start": 309,
+        "title": "Lowering the barrier to entry"
+      },
+      {
+        "start": 576,
+        "title": "Strategic trade-offs"
+      },
+      {
+        "start": 737,
+        "title": "Cybersecurity and proof of work"
+      },
+      {
+        "start": 930,
+        "title": "The security economy"
+      },
+      {
+        "start": 1393,
+        "title": "Maintaining open source integrity"
+      },
+      {
+        "start": 1539,
+        "title": "Final thoughts on open source"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 116,
+      "title": "cal.com stops being open source",
+      "summary": "Cal.com, an open source Calendly alternative and one of the earliest T3 stack apps, has closed its source. Theo is friends with the team, used Cal as an example in his recent pro open source videos hoping to pressure them, and failed.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "cal.com",
+        "Calendly",
+        "tRPC",
+        "T3 Stack",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Cal.com has been used for TypeScript compiler tests and the TypeScript Go rewrite because it is one of the best large open source full stack TypeScript apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 116,
+      "end": 172,
+      "title": "WorkOS sponsor read",
+      "summary": "T3 Chat and Vercel rolled their own auth and Cursor used Auth0, and all three regretted it and moved to WorkOS. Guillermo said Vercel could have done more business partnering earlier; the first million users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "Vercel",
+        "Cursor",
+        "Auth0",
+        "Guillermo Rauch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 172,
+      "end": 228,
+      "title": "Reading Cal's announcement",
+      "summary": "Cal says AI lets code be scanned and exploited at near zero cost, so transparency becomes exposure. They are closing the core codebase and releasing an MIT licensed cal.diy for hobbyists, and predict many companies will do the same.",
+      "kind": "reaction",
+      "topics": [
+        "open-source",
+        "security"
+      ],
+      "things": [
+        "cal.com",
+        "cal.diy"
+      ],
+      "claims": []
+    },
+    {
+      "start": 228,
+      "end": 476,
+      "title": "Exploits need security plus domain knowledge",
+      "summary": "Theo frames exploit capability as security knowledge multiplied by domain knowledge, and few people had both, so security experts rarely could navigate a full stack TypeScript codebase. A chat poll of developers rated their security skill mostly under 3 out of 10. AI supplies the domain knowledge, so someone who has done a CTF can now find real exploits.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Project Glasswing",
+        "Claude Mythos"
+      ],
+      "claims": [
+        {
+          "t": 430,
+          "text": "Models now cover domain knowledge, so finding real exploits needs only a little security knowledge.",
+          "kind": "claim"
+        },
+        {
+          "t": 453,
+          "text": "The pool of people able to find serious exploits went from a few thousand to most people who have done a CTF.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 476,
+      "end": 615,
+      "title": "Mythos found a 27-year-old OpenBSD bug",
+      "summary": "Mythos preview found a 27-year-old vulnerability in OpenBSD. Anthropic's method was a script that spawned an agent per file, using each file as a seed to trace the system for CVEs, an idea any vibe coder could have. The model was trained to code, not to hack.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Mythos",
+        "OpenBSD",
+        "Anthropic",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "Domain knowledge no longer matters for finding exploits; you need a little cleverness and money for tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 615,
+      "end": 773,
+      "title": "Closing source only buys time",
+      "summary": "Models are better with source than at deobfuscating minified or compiled code, so hiding source raises the domain bar to about 4 out of 10 for now, but better decompilation will drop it again. Frontend clients still expose endpoints, and agents running overnight remove the time constraint experts used to have.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "cal.com"
+      ],
+      "claims": [
+        {
+          "t": 684,
+          "text": "Cal's closed source move only temporarily raises the bar and the advantage will be lost soon.",
+          "kind": "prediction"
+        },
+        {
+          "t": 750,
+          "text": "Agents that loop for hours without caring about time are why there is a flood of CVEs today.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 773,
+      "end": 931,
+      "title": "Reactions and GPT 5.4 Cyber hardening",
+      "summary": "Tanner argues closing source means fewer good faith developers hardening code. OpenAI released GPT 5.4 Cyber, whitelist only, for defenders to harden software. Peter, creator of Open Claw now at OpenAI, says GPT 5.4 Cyber handles closed source reverse engineering and that rapid hardening is the only way forward.",
+      "kind": "reaction",
+      "topics": [
+        "security",
+        "openai-models"
+      ],
+      "things": [
+        "GPT 5.4 Cyber",
+        "OpenAI",
+        "Anthropic",
+        "Open Claw",
+        "Peter Steinberger",
+        "Tanner"
+      ],
+      "claims": [
+        {
+          "t": 863,
+          "text": "We were only safe because finding exploits in random software wasn't worth elite experts' time, and that has changed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 931,
+      "end": 1040,
+      "title": "Security as proof of work",
+      "summary": "Sam Altman linked Drew's piece arguing cybersecurity is now proof of work. Theo explains proof of work through crypto and CAPTCHAs on T3 Chat: attacks stop when costing $2 to take $1, and continue when they cost 50 cents.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Sam Altman",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1040,
+      "end": 1198,
+      "title": "AISI's The Last Ones benchmark",
+      "summary": "The AI Security Institute's 32-step corporate network attack sim, estimated at 20 human expert hours, had Mythos as the only model to complete it, in 3 of 10 runs. Each attempt had a 100 million token budget, about $12,500 per Mythos run, and no model showed diminishing returns.",
+      "kind": "reaction",
+      "topics": [
+        "security",
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "AI Security Institute",
+        "Claude Mythos",
+        "Opus 4.6",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 1176,
+          "text": "Exploit discovery keeps improving with more tokens, so defenders must outspend attackers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1198,
+      "end": 1398,
+      "title": "Open source security and hardening phase",
+      "summary": "Drew argues open source matters more since many companies' token spend on securing shared libraries is additive while attackers' spend is not, though popular projects are more valuable targets. He predicts a three-phase cycle of development, review, and hardening limited by budget.",
+      "kind": "reaction",
+      "topics": [
+        "open-source",
+        "security",
+        "code-review"
+      ],
+      "things": [
+        "Andrej Karpathy",
+        "LiteLLM",
+        "Axios",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1333,
+          "text": "Coding workflows will add a hardening phase after development and review, run until the budget runs out.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1398,
+          "text": "More spending needs to go into securing open source we all rely on.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1398,
+      "end": 1532,
+      "title": "FFmpeg dismissing reports as CVE slop",
+      "summary": "Google gave FFmpeg a three-plus month heads-up on a bug in a rarely used codec included in most installs, which FFmpeg marked low severity and then attacked Google. Theo says maintainers carry more burden now but calling reports CVE slop invites attackers; FFmpeg's Twitter blocked him after he donated $5,000.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "security"
+      ],
+      "things": [
+        "FFmpeg",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1509,
+          "text": "Attackers don't need maintainers' permission to exploit software, but fixes do, so ignoring reports opens a gap.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1532,
+      "end": 1590,
+      "title": "Keep fighting for open source",
+      "summary": "Theo understands Cal's reasoning but expects more companies to close source out of fear and urges viewers to support and secure open source projects.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "cal.com"
+      ],
+      "claims": [
+        {
+          "t": 1532,
+          "text": "Cal will not be the only project to go closed source for these reasons.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 116,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Chat rolled its own auth, regretted it, and moved to WorkOS, as did Vercel and Cursor; first million users free."
+    }
+  ]
+}

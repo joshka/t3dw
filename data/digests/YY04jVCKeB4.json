@@ -1,0 +1,65 @@
+{
+  "id": "YY04jVCKeB4",
+  "tldr": "Cal.com closed its source over AI-driven exploits, and Theo thinks that only buys them a little time.",
+  "watch": "<b>Skim 3:48–12:53</b> for his argument against closing source",
+  "summary": "Cal.com, one of the earliest T3 stack apps, closed its core codebase because AI makes scanning and exploiting open code nearly free, and released an MIT licensed cal.diy for hobbyists. Theo is friends with the team and had tried to talk them out of it. He argues AI has made domain knowledge nearly free, so finding exploits now takes a little security knowledge and enough money for tokens. Hiding source raises that bar only until models get better at decompiling. He leans on Drew's piece framing security as proof of work, where defenders win by outspending attackers and many companies' spend on shared open source adds up. He expects more companies to close their source out of fear and asks viewers to keep supporting and securing open source.",
+  "points": [
+    {
+      "t": 172,
+      "lead": "Cal.com closed its source.",
+      "text": "Core codebase is closed, an MIT licensed cal.diy stays open for hobbyists",
+      "detail": "Cal says code is now \"scanned, mapped, and exploited at near zero cost\" and predicts many companies will do the same."
+    },
+    {
+      "t": 316,
+      "lead": "AI supplies the domain knowledge.",
+      "text": "Exploits take security knowledge times domain knowledge, and few people had both",
+      "detail": "His chat rated their security skill mostly 3 out of 10 or lower. You used to need about 7/10 on both sides, now 0 or 1 on domain is enough, so most people who have done a CTF can find real exploits."
+    },
+    {
+      "t": 476,
+      "lead": "Mythos found a 27-year-old OpenBSD bug.",
+      "text": "Anthropic's script spawned an agent per file and told it to trace the system for CVEs",
+      "detail": "He says a 15-year-old vibe coder could have come up with that method. The model was trained to code and not to hack."
+    },
+    {
+      "t": 615,
+      "lead": "Closing source only buys time.",
+      "text": "Models read source better than they decompile, but that gap will close",
+      "detail": "Hiding source bumps the domain bar back to about 4/10 for now. Frontend clients still expose every endpoint, and agents can run overnight without the time limits experts had ([12:07](https://youtu.be/YY04jVCKeB4?t=727))."
+    },
+    {
+      "t": 773,
+      "lead": "Others say harden instead.",
+      "text": "Tanner says closing source means fewer good faith developers hardening it",
+      "detail": "OpenAI released GPT 5.4 Cyber, whitelist only, for defenders. Peter, the creator of Open Claw now at OpenAI, says it handles closed source reverse engineering and that rapid hardening is the only way forward."
+    },
+    {
+      "t": 931,
+      "lead": "Security is now proof of work.",
+      "text": "Whoever spends more tokens wins, as in Drew's piece that Sam Altman linked",
+      "detail": "If attacking costs 50 cents to take a dollar, attackers keep going. At $2 to take a dollar, they stop."
+    },
+    {
+      "t": 1085,
+      "lead": "Only Mythos finished the AISI attack sim.",
+      "text": "The Last Ones is a 32-step network takeover, completed in 3 of 10 Mythos runs",
+      "detail": "Humans would need an estimated 20 hours. Each attempt cost about $12,500 with a 100 million token budget, and no model showed diminishing returns."
+    },
+    {
+      "t": 1265,
+      "lead": "Defense spend on open source adds up.",
+      "text": "Ten companies securing one library combine budgets, attackers' spend doesn't combine",
+      "detail": "Popular projects are also more valuable targets. Drew predicts a third phase after development and review, hardening, limited only by budget."
+    },
+    {
+      "t": 1398,
+      "lead": "FFmpeg calling reports CVE slop is dangerous.",
+      "text": "Google gave three-plus months notice, FFmpeg marked it low severity, then attacked Google",
+      "detail": "He says maintainers carry more burden now, but ignoring reports invites attackers. FFmpeg's Twitter account blocked him after he donated $5,000."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
