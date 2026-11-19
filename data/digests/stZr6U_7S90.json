@@ -1,0 +1,65 @@
+{
+  "id": "stZr6U_7S90",
+  "tldr": "Anthropic now rejects Open Claw mentions in system prompts, and Theo has switched his cc alias to Codex.",
+  "watch": "<b>Skim 5:60–19:10</b> for the Open Claw blocking and the Dropbox demo",
+  "summary": "Adding a mention of Open Claw to a Claude Code system prompt now returns a 400 API error on Theo's $200 plan, unless extra usage is turned on, which bills it differently. Anthropic had already blocked Open Code and Open Claw by request headers, so Open Claw had switched to calling claude -p with its own system prompt appended. The same day, Claude Code refused to help him debug Dropbox on his new laptop, saying it is built only for software engineering, while Codex found a duplicate Brew install and fixed it. He suspected a system prompt change, but Pi's creator tracks that prompt and saw no meaningful change, so Theo now guesses injection at the API level. He has repointed his cc alias to Codex and says he will only open Claude Code for content.",
+  "points": [
+    {
+      "t": 21,
+      "lead": "Mentioning Open Claw breaks requests.",
+      "text": "One line about Open Claw in the system prompt returns an API error",
+      "detail": "He pays $200 a month and asked only \"is Claude here?\"."
+    },
+    {
+      "t": 202,
+      "lead": "Open Claw users break the plan economics.",
+      "text": "The $200 plan can yield $5,000+ of inference, and Open Claw burns more",
+      "detail": "Heavy users of Claude Code count as marketing for Anthropic, heavy Open Claw users don't. Open Claw sends a heartbeat every 5 minutes with too much context. He guesses an average $200 Claude Code sub does $100 of inference and an Open Claw one $400. Boris filed PRs to Open Claw to fix caching ([5:37](https://youtu.be/stZr6U_7S90?t=337))."
+    },
+    {
+      "t": 403,
+      "lead": "Header bans led to a claude -p workaround.",
+      "text": "Open Claw called the Claude CLI with an appended system prompt, now banned too",
+      "detail": "With extra usage turned on, the same request goes through and is billed differently. \"I get how they got here, but this is still so dirty.\""
+    },
+    {
+      "t": 608,
+      "lead": "Matt Pocock can't get a straight answer.",
+      "text": "He sells a Claude Code course and has waited weeks to learn what's allowed",
+      "detail": "His post lists dozens of Agent SDK and claude -p cases and says Anthropic's subscription rules are more complicated than TypeScript generics."
+    },
+    {
+      "t": 747,
+      "lead": "T3 Code should still be allowed.",
+      "text": "It calls Claude Code through the Agent SDK with your local auth",
+      "detail": "Theo says he would expect to win in court if Anthropic banned it. He still used Claude for UI work after GPT 5.4, setting up new machines, and debugging his computer."
+    },
+    {
+      "t": 859,
+      "lead": "Claude Code refused to debug Dropbox.",
+      "text": "It relaunched the app, then called the menu bar issue outside its area and wouldn't search",
+      "detail": "It said it is built for software engineering tasks and that this was a Dropbox support question. Theo says it never did this before."
+    },
+    {
+      "t": 1061,
+      "lead": "Codex fixed it.",
+      "text": "After a steering prompt it searched online, found a duplicate Brew install, nuked it",
+      "detail": "It then gave him a reinstall checklist, and Dropbox works again without him opening a browser."
+    },
+    {
+      "t": 1196,
+      "lead": "The system prompt didn't change.",
+      "text": "Pi's creator tracks it and saw no meaningful change, so Theo suspects API injection",
+      "detail": "His earlier theory was that Anthropic edited the prompt to stop claude -p serving Open Claw ([16:34](https://youtu.be/stZr6U_7S90?t=994)). Simon Willison and Dex also criticized billing by system prompt text."
+    },
+    {
+      "t": 1241,
+      "lead": "His cc alias now opens Codex.",
+      "text": "It runs Codex --yolo, and he'll only open Claude Code for content",
+      "detail": "He says Boris told someone personal wrapper use was okay, then Thariq clarified that was not guidance. He recommends using Codex auth in Pi, Open Code or T3 Code ([23:38](https://youtu.be/stZr6U_7S90?t=1418))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

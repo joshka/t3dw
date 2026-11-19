@@ -1,0 +1,341 @@
+{
+  "video": {
+    "id": "stZr6U_7S90",
+    "title": "Claude Code is unusable now",
+    "url": "https://youtu.be/stZr6U_7S90",
+    "date": "2026-04-06",
+    "duration": 1462,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of Claude Code"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor: Clerk"
+      },
+      {
+        "start": 178,
+        "title": "Anthropic's policy changes"
+      },
+      {
+        "start": 445,
+        "title": "Rules and conspiracy theories"
+      },
+      {
+        "start": 752,
+        "title": "Debugging and limitations"
+      },
+      {
+        "start": 1142,
+        "title": "Community reactions and feedback"
+      },
+      {
+        "start": 1321,
+        "title": "Moving to better alternatives"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Claude Code rejects Open Claw prompts",
+      "summary": "Theo says Claude Code is no longer usable for his use cases. On his $200/month plan, adding a mention of Open Claw to the system prompt makes a simple request return an API error.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Claw",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Mentioning Open Claw in the system prompt causes Claude Code requests to be rejected with an API error.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 179,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk ad. Theo says Opus 4.5 added Clerk auth to his T3 Canvas monorepo first try across web and mobile with synced experiences, user components and organizations.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "T3 Canvas",
+        "T3 Chat",
+        "Opus 4.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 179,
+      "end": 360,
+      "title": "Why Open Claw breaks subscription economics",
+      "summary": "Anthropic is GPU constrained and the $200 plan can yield $5,000+ of inference, offset by average users and marketing value from power users. Open Claw heartbeats every 5 minutes burn tokens, and Boris filed PRs to Open Claw to fix caching.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Claw",
+        "Pi",
+        "Boris",
+        "Mario",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "The $200 a month Claude plan can yield up to $5,000 of inference.",
+          "kind": "claim"
+        },
+        {
+          "t": 315,
+          "text": "He estimates the average $200 Claude Code user does about $100 of inference while an average Open Claw user does about $400.",
+          "kind": "claim"
+        },
+        {
+          "t": 337,
+          "text": "Boris filed multiple PRs to Open Claw fixing caching to cut costs with Anthropic models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 360,
+      "end": 585,
+      "title": "Header bans, claude -p workaround, extra usage",
+      "summary": "Anthropic blocked Open Code and Open Claw by request headers, so Open Claw called claude -p with an appended system prompt. Anthropic now rejects Open Claw mentions in the system prompt with a 400 error unless extra usage is turned on, which bills it differently.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Open Claw",
+        "Open Code",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "Anthropic could have rate limited Open Claw users instead of banning them.",
+          "kind": "claim"
+        },
+        {
+          "t": 560,
+          "text": "With extra usage enabled, requests mentioning Open Claw succeed and are billed separately.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 585,
+      "end": 747,
+      "title": "Matt Pocock on unclear subscription rules",
+      "summary": "Matt Pocock, who sells a Claude Code course, listed dozens of ambiguous cases for Agent SDK and claude -p use and has waited weeks for an answer, saying Anthropic's rules are more complicated than TypeScript generics.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Matt Pocock",
+        "Claude Code",
+        "Agent SDK",
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 700,
+          "text": "Matt Pocock asked Anthropic about allowed usage 3 weeks earlier and got only delays.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 747,
+      "end": 837,
+      "title": "T3 Code and his remaining Claude uses",
+      "summary": "T3 Code calls Claude Code through the Agent SDK with your local auth, which Theo believes is allowed and would fight in court. He still used Claude for UI work after GPT 5.4, setting up new machines, and debugging his computer.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits",
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Agent SDK",
+        "Claude Code",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 770,
+          "text": "Theo believes he could win in court if Anthropic banned T3 Code's Agent SDK usage.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 994,
+      "title": "Claude Code refuses Dropbox debugging",
+      "summary": "Debugging Dropbox not showing on his new laptop, Claude Code killed and relaunched it but then refused further help, saying it is built only for software engineering and declining to search.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Dropbox",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 994,
+          "text": "Claude Code never refused this kind of general computer help before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 994,
+      "end": 1061,
+      "title": "Conspiracy theory about system prompt change",
+      "summary": "Theo theorizes Anthropic edited the Claude Code system prompt to restrict it to software tasks so claude -p cannot serve Open Claw.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Claw",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1016,
+          "text": "He suspects Anthropic changed the system prompt to stop Claude Code doing general computer tasks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1061,
+      "end": 1150,
+      "title": "Codex fixes the Dropbox problem",
+      "summary": "Codex relaunched Dropbox, searched online after a steering prompt, found a duplicate Brew install, nuked all installs and gave a reinstall checklist that fixed it without a browser.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Dropbox",
+        "Homebrew"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1150,
+      "end": 1241,
+      "title": "Reactions and Pi creator's evidence",
+      "summary": "Simon Willison and Dex criticize billing based on system prompt text. Bad Logic Games, Pi's creator, tracks Claude Code's system prompt and saw no meaningful change, so Theo guesses API-level injection instead.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Simon Willison",
+        "Dex",
+        "Pi",
+        "Bad Logic Games",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1196,
+          "text": "Claude Code's tracked system prompt showed no meaningful change, per Pi's creator.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1241,
+      "end": 1375,
+      "title": "Replacing his cc alias with Codex",
+      "summary": "Theo repoints his cc alias to Codex --yolo, saying he already preferred Codex and its model. He recounts Boris saying personal wrapper use is okay, then Thariq clarifying it was not guidance.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Boris",
+        "Thariq",
+        "Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 1263,
+          "text": "Codex's model is smarter and can be trusted to work longer than Claude.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1375,
+      "end": 1462,
+      "title": "Done with Claude Code, try Codex",
+      "summary": "Theo will only open Claude Code for content now, recommends Codex and using its auth in Pi, Open Code or T3 Code, and says no lab pays him.",
+      "kind": "outro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI",
+        "Pi",
+        "Open Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1396,
+          "text": "Try Codex because it is open source, has better models and its auth works in other tools.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 68,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Opus 4.5 added Clerk auth to his T3 Canvas monorepo first try across web and mobile, including organizations and user management."
+    }
+  ]
+}
