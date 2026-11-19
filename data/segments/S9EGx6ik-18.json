@@ -1,0 +1,527 @@
+{
+  "video": {
+    "id": "S9EGx6ik-18",
+    "title": "Stop letting your agents write Markdown.",
+    "url": "https://youtu.be/S9EGx6ik-18",
+    "date": "2026-05-13",
+    "duration": 2165,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The shift from Markdown to HTML"
+      },
+      {
+        "start": 76,
+        "title": "Sponsor: CopilotKit"
+      },
+      {
+        "start": 174,
+        "title": "Analyzing HTML effectiveness"
+      },
+      {
+        "start": 284,
+        "title": "Testing AI-generated content"
+      },
+      {
+        "start": 356,
+        "title": "Exploration and planning workflows"
+      },
+      {
+        "start": 483,
+        "title": "Information density and clarity"
+      },
+      {
+        "start": 641,
+        "title": "Sharing and interaction"
+      },
+      {
+        "start": 750,
+        "title": "Data ingestion and agent joy"
+      },
+      {
+        "start": 864,
+        "title": "Practical implementation tips"
+      },
+      {
+        "start": 1084,
+        "title": "Code review and understanding"
+      },
+      {
+        "start": 1290,
+        "title": "Designing prototypes and reports"
+      },
+      {
+        "start": 1395,
+        "title": "Steering models for others"
+      },
+      {
+        "start": 1519,
+        "title": "Custom editing interfaces"
+      },
+      {
+        "start": 1719,
+        "title": "FAQ and staying in the loop"
+      },
+      {
+        "start": 1858,
+        "title": "The future of AI interfaces"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 71,
+      "title": "Markdown overuse and Thariq's HTML article",
+      "summary": "Theo follows up his earlier Markdown video by pointing to Thariq from the Claude Code team, who published 'the unreasonable effectiveness of HTML' and says he stopped writing Markdown files. Karpathy also endorsed asking models to respond in HTML.",
+      "kind": "intro",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Thariq",
+        "Claude Code",
+        "Simon Willison",
+        "Karpathy"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Markdown is being overused as the output format for agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 71,
+      "end": 171,
+      "title": "CopilotKit sponsor read",
+      "summary": "Building AI apps with AI is hard because of persisted threads, streaming and dynamic UI. A CopilotKit demo renders custom React components and an interactive comparison form from a model response, using a hook that takes a name, description and Zod parameters.",
+      "kind": "sponsor",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "CopilotKit",
+        "T3 Chat",
+        "T3 Code",
+        "React",
+        "Zod"
+      ],
+      "claims": []
+    },
+    {
+      "start": 171,
+      "end": 275,
+      "title": "Why Markdown feels restrictive for agents",
+      "summary": "Thariq says he can't read Markdown files over 100 lines, wants color and diagrams, and mostly has Claude edit files anyway, which removes a main Markdown benefit. Theo notes ASCII diagrams in Markdown often have broken padding and removes the front-end design skill because its output all looks the same.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "agent-skills"
+      ],
+      "things": [
+        "Thariq",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 186,
+          "text": "Claude's ASCII diagrams in Markdown frequently have misaligned borders.",
+          "kind": "claim"
+        },
+        {
+          "t": 252,
+          "text": "Theo removed the front-end design skill because its outputs all share a stale look.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 275,
+      "end": 367,
+      "title": "Checking the article with Pangram AI detection",
+      "summary": "Theo runs Thariq's article through Pangram Labs, which reports it as 100% human written, while the example HTML files score as entirely AI generated. He clarifies Pangram is not a sponsor; a friend gifted the subscription.",
+      "kind": "tangent",
+      "topics": [
+        "ai-watermarking"
+      ],
+      "things": [
+        "Pangram Labs"
+      ],
+      "claims": [
+        {
+          "t": 323,
+          "text": "Pangram has had close to a 100% hit rate in Theo's tests of AI text detection.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 367,
+      "end": 479,
+      "title": "Example HTML files for planning and PRs",
+      "summary": "Examples include three debounced search approaches side by side, four UI directions for an empty state, an implementation roadmap and collapsible PR writeups. Theo prefers reading Markdown for plans but asks models for four distinct designs on separate routes in one pass to get more variety.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 410,
+          "text": "Asking for several design options in one prompt yields more variety than asking for them one after another.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 479,
+      "end": 617,
+      "title": "Information density and models failing at images",
+      "summary": "HTML can carry tables, CSS, SVG, scripts and spatial layouts. Theo says models still hallucinate base64 or image URLs, and GPT 5.5 generated an image instead of finding a carpentry part online because its system prompt told it to generate images.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT 5.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 501,
+          "text": "Models still hallucinate base64 encodings or URLs when asked to include images.",
+          "kind": "claim"
+        },
+        {
+          "t": 525,
+          "text": "GPT 5.5 generated an image when asked to find one because its system prompt says to generate images.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 617,
+      "end": 753,
+      "title": "Readability, sharing and the novelty effect",
+      "summary": "Thariq argues HTML specs are easier to read and share via S3 links. Theo shows the examples break on mobile, warns responsive HTML costs more output tokens, and argues much of the current readership boost comes from HTML being novel, while the interactive sliders are a real advantage.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 708,
+          "text": "The novelty of HTML accounts for a big portion of why people read it more right now.",
+          "kind": "claim"
+        },
+        {
+          "t": 662,
+          "text": "The shared example HTML files do not work well on mobile.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 753,
+      "end": 867,
+      "title": "Local context, an HTML skill idea, joy",
+      "summary": "Claude Code can pull context from files, MCPs, the browser and git history to build visualizations. Theo plans a skill defining HTML structure, Tailwind use and output directories, and agrees that anything making devs more engaged, like Neovim, has value.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Slack",
+        "Linear",
+        "Tailwind",
+        "Neovim"
+      ],
+      "claims": [
+        {
+          "t": 799,
+          "text": "A skill specifying HTML shape, styling and where files go would improve this workflow.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 867,
+      "end": 1028,
+      "title": "Prompt first, then skills; fresh sessions",
+      "summary": "Theo agrees to prompt from scratch before writing a skill, and tests skills by pasting their text as a prompt. He now starts new threads over compaction, which got bad in GPT 5.5, using 30+ threads in T3 Code for a simple Azure inference speed benchmark.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "t3-code",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Matt Pocock",
+        "GPT 5.5",
+        "Claude Code",
+        "Azure"
+      ],
+      "claims": [
+        {
+          "t": 914,
+          "text": "Start by asking the model directly and only build a skill after seeing what it gets wrong.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 959,
+          "text": "Compaction got much worse in GPT 5.5 compared to 5.3 and 5.4.",
+          "kind": "claim"
+        },
+        {
+          "t": 1006,
+          "text": "Many short branches and threads beat massaging one long thread.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1028,
+      "end": 1185,
+      "title": "Verification prompts and code in Markdown",
+      "summary": "HTML plans give a verification agent broader context, and Thariq's prompt asks for six distinct onboarding designs in a grid. Theo demos that Markdown viewers syntax-highlight code blocks labeled with a language, so HTML code rendering costs more tokens for little gain, though Markdown is bad at diffs.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "design-and-ui",
+        "code-review"
+      ],
+      "things": [
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1117,
+          "text": "Labeling a Markdown code fence with a language gives syntax highlighting in most parsers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1141,
+          "text": "Rendering code in HTML is as expensive or more for the agent than Markdown code blocks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1185,
+      "end": 1297,
+      "title": "HTML PR explainers and Devin Review",
+      "summary": "Thariq attaches an HTML code explainer to every PR. Theo praises Devin Review, which reorganizes a PR by importance and related changes, and likes steering the explainer toward parts reviewers should focus on.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Devin Review",
+        "GitHub",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1253,
+          "text": "Reviewing PR files in alphabetical order is more pointless than ever given current code volume.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1297,
+      "end": 1430,
+      "title": "Design prototypes and HTML reports",
+      "summary": "Claude Design is HTML based and can prototype before porting to React or Swift. Theo suggests giving an agent Jira access to produce a weekly HTML report for standup as a career hack, and notes harnesses can be built without Claude Code.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "engineering-careers",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Design",
+        "React",
+        "Swift",
+        "Jira",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 1342,
+          "text": "A weekly agent-generated HTML report of completed Jira work makes you look good to leadership.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1386,
+          "text": "Models are still not very good at SVGs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1430,
+      "end": 1518,
+      "title": "Pretending ignorance to steer agents",
+      "summary": "Thariq had Claude write an HTML research file on prompt caching changes from git history. Theo says almost half his prompts pretend he knows less than he does so the model writes for an audience other than him.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1496,
+          "text": "Telling the model you don't understand something produces artifacts suited for other readers.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1518,
+      "end": 1721,
+      "title": "Throwaway editors and Anthropic's broken artifacts",
+      "summary": "Theo says 70%+ of code he generates is thrown out after one run and recommends one-off UIs with copy-as-JSON or prompt export. His Claude artifact for tallying Copilot spending took about 90 seconds to load, which he uses to call Anthropic's engineering terrible.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude",
+        "GitHub Copilot",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1540,
+          "text": "About 70% or more of the code Theo generates is thrown away after running once.",
+          "kind": "claim"
+        },
+        {
+          "t": 1563,
+          "text": "One-off tools should end with an export button that turns the UI state back into something pasteable.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1632,
+          "text": "Claude artifacts are poorly implemented and not worth using.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1721,
+      "end": 1857,
+      "title": "FAQ on tokens, version control and taste",
+      "summary": "Thariq says HTML's expressiveness outweighs token cost given Opus 4.7's 1M context, which Theo calls a silly point. Theo finds dropping Markdown entirely crazy, notes HTML diffs are noisy, and wants a better primitive than raw HTML.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 1744,
+          "text": "The 1M context window does not justify extra token usage from HTML.",
+          "kind": "claim"
+        },
+        {
+          "t": 1812,
+          "text": "Until there is a claude.html equivalent to CLAUDE.md, HTML output is an experiment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1857,
+      "end": 2016,
+      "title": "Karpathy on vision as AI output",
+      "summary": "Karpathy says audio is the preferred input and visuals the preferred output, predicting a progression from text to Markdown to HTML to interactive diffusion-generated video. Theo mentions ThePrimeagen dictating texts and that his team makes audio input impractical.",
+      "kind": "reaction",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Karpathy",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 1948,
+          "text": "Karpathy predicts outputs will progress to interactive video generated by diffusion models.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2016,
+      "end": 2104,
+      "title": "Pasting screenshots in terminal vs T3 Code",
+      "summary": "Theo pastes a Shottr screenshot into terminal Codex, where the image is invisible, then into T3 Code where it shows. He floats letting agents render HTML in T3 Code responses and invites contributors since it is open source.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Shottr",
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2038,
+          "text": "Terminals are the wrong interface for agent work involving images.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2104,
+      "end": 2170,
+      "title": "Output formats still unsolved",
+      "summary": "Karpathy ends with try asking for HTML. Theo says the industry is far from settling output formats and interfaces, HTML is a starting point, and jokes MDX is untapped.",
+      "kind": "outro",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Karpathy",
+        "MDX",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2127,
+          "text": "Attachment to terminals shows how far the industry is from good agent interfaces.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 71,
+      "name": "CopilotKit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Provides hooks to render custom and interactive components from agent responses, handling front end and back end interaction for agent apps."
+    }
+  ]
+}

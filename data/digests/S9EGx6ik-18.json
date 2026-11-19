@@ -1,0 +1,83 @@
+{
+  "id": "S9EGx6ik-18",
+  "tldr": "Theo agrees HTML beats Markdown for some agent output, but calls dropping Markdown entirely crazy.",
+  "watch": "<b>Skim 17:08–28:41</b> for PR explainers, prompting tricks and throwaway editors",
+  "summary": "Thariq from the Claude Code team published \"the unreasonable effectiveness of HTML\" and says he has stopped writing Markdown files for almost everything. Karpathy backed the idea and predicts model output moving from Markdown to HTML and eventually to interactive video. Theo likes HTML for side-by-side design options, PR explainers, reports and throwaway editors with an export button. He thinks much of the current readability boost comes from novelty, notes the examples break on mobile, and says Markdown already syntax-highlights code. He plans his own HTML skill and wants a better primitive than raw HTML, and he considers moving off Markdown entirely crazy.",
+  "points": [
+    {
+      "t": 171,
+      "lead": "Thariq finds Markdown restrictive.",
+      "text": "He won't read Markdown files over 100 lines and has Claude do the edits anyway",
+      "detail": "Theo adds that ASCII diagrams in Markdown often have broken padding. He also removed the front-end design skill because its output all looks the same."
+    },
+    {
+      "t": 410,
+      "lead": "Ask for several designs at once.",
+      "text": "Four distinct options on separate routes in one pass gives more variety than asking one at a time",
+      "detail": "Thariq's example prompt asks for six onboarding designs in a grid, each labeled with its trade-off ([17:28](https://youtu.be/S9EGx6ik-18?t=1048))."
+    },
+    {
+      "t": 479,
+      "lead": "Models still fail at images.",
+      "text": "They hallucinate base64 or image URLs, and GPT 5.5 generated an image instead of finding one",
+      "detail": "He asked for a carpentry part online, and the reasoning trace cited its system prompt telling it to generate images."
+    },
+    {
+      "t": 662,
+      "lead": "Novelty explains much of the readership boost.",
+      "text": "The examples break on mobile, and responsive HTML costs more output tokens",
+      "detail": "He thinks HTML would still beat Markdown if everyone switched, by less than it seems now. Interactive sliders and knobs are a real advantage."
+    },
+    {
+      "t": 914,
+      "lead": "Prompt first, then write a skill.",
+      "text": "To test a skill, paste its text into the input box and see what happens",
+      "detail": "He prefers new sessions over compaction, which got bad in GPT 5.5. A simple Azure inference speed benchmark took him 30+ threads in T3 Code ([16:22](https://youtu.be/S9EGx6ik-18?t=982))."
+    },
+    {
+      "t": 1095,
+      "lead": "Markdown already highlights code.",
+      "text": "Label a code block with its language and most viewers syntax-highlight it, though diffs are bad",
+      "detail": "Rendering code in HTML costs more tokens for little gain."
+    },
+    {
+      "t": 1185,
+      "lead": "HTML PR explainers are a good idea.",
+      "text": "Thariq attaches one to every PR, and Theo praises Devin Review for regrouping PRs by importance",
+      "detail": "You can steer the explainer toward the parts reviewers should focus on."
+    },
+    {
+      "t": 1342,
+      "lead": "Weekly Jira report as a career hack.",
+      "text": "Have an agent turn a week of Jira work into an HTML page to show at standup",
+      "detail": ""
+    },
+    {
+      "t": 1452,
+      "lead": "Pretend to know less.",
+      "text": "Almost half his prompts play dumber than he is, so the model writes for other readers",
+      "detail": ""
+    },
+    {
+      "t": 1518,
+      "lead": "Build throwaway editors.",
+      "text": "Over 70% of his generated code is thrown out after one run, end UIs with copy-as-JSON or prompt",
+      "detail": "His Claude artifact for tallying Copilot spending took upwards of a minute and a half to load, which he used to call Anthropic's engineering \"genuinely hilarious how bad\"."
+    },
+    {
+      "t": 1721,
+      "lead": "Dropping Markdown entirely is crazy.",
+      "text": "He calls the 1M-context token argument silly and notes HTML diffs are noisy",
+      "detail": "He wants a better primitive that is still HTML but has better styling, version control and hosting."
+    },
+    {
+      "t": 1857,
+      "lead": "Karpathy predicts visual output.",
+      "text": "Audio as preferred input, visuals as output, moving toward diffusion-generated interactive video",
+      "detail": "Theo demos that pasted screenshots are invisible in terminal Codex but show in T3 Code, and floats letting agents render HTML in T3 Code responses ([33:36](https://youtu.be/S9EGx6ik-18?t=2016))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
