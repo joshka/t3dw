@@ -1,0 +1,59 @@
+{
+  "id": "iV1EcfZSdCM",
+  "tldr": "On Tencent's AutoCodeBench, Elixir scores highest at 97.5 and C# second at 88.4.",
+  "watch": "<b>Skim 10:57–24:07</b> for the results and why Elixir and C# lead",
+  "summary": "Tencent's AutoCodeBench measures how models perform in different languages, and Theo uses it to rank the languages themselves. Going by simplicity, token efficiency, training data, type feedback and docs, he and chat expected Rust and TypeScript near the top. Both scored about 61%, while Java got 78.7, C++ 74.7, C# 88.4 and Elixir 97.5. He credits Elixir's lead mostly to Hex, where every package gets docs generated from comments in its source, and C#'s to its XML doc comments. He proposes new criteria, such as how hard it is to find a bad solution and whether code only runs when its expectations are met, and thinks Elixir might finally win in an AI world.",
+  "points": [
+    {
+      "t": 315,
+      "lead": "Expected traits for LLMs.",
+      "text": "Simplicity, token efficiency, training data amount and quality, type feedback, documentation",
+      "detail": "By these criteria he predicted Rust and TypeScript near the top, C++ near the bottom, and Elixir just below Ruby."
+    },
+    {
+      "t": 701,
+      "lead": "Rust and TypeScript scored 61%.",
+      "text": "Java 78.7, C++ 74.7, C# 88.4, Elixir 97.5",
+      "detail": "Most languages had 185 to 200 problems. Opus 4.5 thinking was the best model overall."
+    },
+    {
+      "t": 862,
+      "lead": "Elixir's syntax could cut both ways.",
+      "text": "Pipes, pattern-matched function heads and immutability are rare in other languages' training data",
+      "detail": "Being so different keeps models from copying mistakes from other languages, and immutability helps, but he doesn't think the syntax is the main reason."
+    },
+    {
+      "t": 1063,
+      "lead": "Hex docs live in the source.",
+      "text": "Every Hex package gets a HexDocs site built from @moduledoc and @doc comments",
+      "detail": "Docs written next to the code are more likely to stay current, which he thinks makes models good at Elixir. JSDoc doesn't compare because barely anyone uses it. Erlang packages like Cowlib are poorly documented, and he bets Erlang would score much worse ([21:27](https://youtu.be/iV1EcfZSdCM?t=1287))."
+    },
+    {
+      "t": 1379,
+      "lead": "C# wins on XML doc comments.",
+      "text": "Triple-slash XML comments generate deep, high-quality documentation",
+      "detail": "He argues a model trained purely on language docs would be best at C#."
+    },
+    {
+      "t": 1447,
+      "lead": "Fewer ways to solve a problem.",
+      "text": "Elixir and C# have far fewer valid solutions than TypeScript",
+      "detail": "His new criteria ask how easy the right solution is to find, how hard a bad one is, how readable existing code is, how clear dependencies are, and whether code only runs when expectations are met. In TypeScript, bad solutions are \"trivial\" to find."
+    },
+    {
+      "t": 1558,
+      "lead": "Token efficiency doesn't predict scores.",
+      "text": "C# is one of the least token-efficient languages and one of the best performers",
+      "detail": ""
+    },
+    {
+      "t": 1846,
+      "lead": "Effect is less readable than Elixir.",
+      "text": "He still recommends Effect for structuring reliable TypeScript",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

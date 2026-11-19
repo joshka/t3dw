@@ -1,0 +1,437 @@
+{
+  "video": {
+    "id": "iV1EcfZSdCM",
+    "title": "What’s the best programming language for AI?",
+    "url": "https://youtu.be/iV1EcfZSdCM",
+    "date": "2026-01-28",
+    "duration": 1948,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Language benchmark results"
+      },
+      {
+        "start": 83,
+        "title": "AI code review insights"
+      },
+      {
+        "start": 216,
+        "title": "Attributes of AI languages"
+      },
+      {
+        "start": 677,
+        "title": "Benchmark leaderboard"
+      },
+      {
+        "start": 757,
+        "title": "Elixir features for AI"
+      },
+      {
+        "start": 1024,
+        "title": "The Erlang VM advantage"
+      },
+      {
+        "start": 1114,
+        "title": "Documentation in Elixir"
+      },
+      {
+        "start": 1378,
+        "title": "Language design philosophy"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 79,
+      "title": "Which programming language is best for AI",
+      "summary": "Theo frames the question around existing languages rather than AI-specific ones like Nanolang and Nerd, and introduces Tencent's AutoCodeBench as a way to see which languages models perform best in. He teases that the winner is neither TypeScript nor Python.",
+      "kind": "intro",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals"
+      ],
+      "things": [
+        "AutoCodeBench",
+        "Tencent",
+        "Nanolang",
+        "Nerd",
+        "TypeScript",
+        "Python"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "The top language on AutoCodeBench is neither TypeScript nor Python.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 79,
+      "end": 213,
+      "title": "Greptile sponsor read on the AI code review bubble",
+      "summary": "Theo walks through Greptile's post on the AI code review bubble, arguing the review agent should be independent from the coding agent, and describes its Claude Code plugin that feeds review back to the coding agent until no feedback remains.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "Claude Code",
+        "Cognition",
+        "Linear",
+        "Brex",
+        "Scale",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 135,
+          "text": "Greptile predicts a large share of company code will be auto-approved and merged by review agents.",
+          "kind": "prediction"
+        },
+        {
+          "t": 180,
+          "text": "Agents can run much longer when they get review feedback from a different harness or model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 213,
+      "end": 315,
+      "title": "What makes a good language for humans",
+      "summary": "Chat suggests traits like types, pattern matching, readability, docs and tooling. Theo concludes human language preference comes down to whether the human likes it, which can't be measured objectively.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Kotlin",
+        "Go",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "What makes a language good for humans mostly comes down to personal preference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 383,
+      "title": "Traits that make a language good for LLMs",
+      "summary": "Theo collects criteria for model performance in a language: simplicity, token efficiency, amount and quality of training data, feedback mechanisms like type safety, and similarity to other languages.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 383,
+      "end": 657,
+      "title": "Ranking languages against the criteria",
+      "summary": "Theo scores JavaScript, TypeScript, Python, Java, C++, C#, Ruby, Elixir, Go and Rust, adding documentation access as a criterion. His predicted ranking puts Rust and TypeScript near the top and C++ near the bottom, with Elixir just below Ruby.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "JavaScript",
+        "TypeScript",
+        "Python",
+        "Java",
+        "C++",
+        "C#",
+        "Ruby",
+        "Rails",
+        "Elixir",
+        "Go",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 428,
+          "text": "TypeScript should beat JavaScript because a compiler can check types and give feedback to the model.",
+          "kind": "claim"
+        },
+        {
+          "t": 497,
+          "text": "The C# and .NET ecosystem has some of the best documentation in the world.",
+          "kind": "claim"
+        },
+        {
+          "t": 591,
+          "text": "Rust has world-class compiler feedback even if the compiler is slower than the model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 657,
+      "end": 773,
+      "title": "AutoCodeBench results by language",
+      "summary": "Opus 4.5 thinking leads the models overall. By language, Rust and TypeScript both score around 61%, Java 78.7, C++ 74.7, C# 88.4, and Elixir tops the chart at 97.5.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "AutoCodeBench",
+        "Opus 4.5",
+        "Elixir",
+        "C#",
+        "Java",
+        "C++",
+        "Rust",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 751,
+          "text": "Elixir scored 97.5 on AutoCodeBench, the highest of any language.",
+          "kind": "claim"
+        },
+        {
+          "t": 724,
+          "text": "Java and C++ scored meaningfully higher than Rust and TypeScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 773,
+      "end": 862,
+      "title": "Theo's love for Elixir and its pipes",
+      "summary": "Theo says Elixir was the first language that made him productive and credits José Valim as a hero. He shows the pipe operator passing each return value as the first argument to the next function, encoding the data pipeline instead of intermediate variables.",
+      "kind": "tangent",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Elixir",
+        "José Valim",
+        "ElixirConf"
+      ],
+      "claims": []
+    },
+    {
+      "start": 862,
+      "end": 1063,
+      "title": "Elixir pattern matching in function definitions",
+      "summary": "Theo shows a Fibonacci function defined four times with argument patterns and guards, evaluated in order instead of using if statements. He notes ThePrimeagen explored Elixir after hearing about this, and that unique features plus immutability could cut both ways for models.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Elixir",
+        "ThePrimeagen",
+        "Haskell",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1040,
+          "text": "Elixir's unusual syntax may stop models from carrying over mistakes from other languages' training data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1063,
+      "end": 1287,
+      "title": "Hex docs built from source comments",
+      "summary": "Elixir runs on Erlang's BEAM VM and shares that ecosystem with Gleam. Every Hex package gets a HexDocs site generated from @moduledoc and @doc comments in the source, so docs are colocated with code and likely current, which Theo argues makes models good at it, unlike rarely used JSDoc.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Hex",
+        "HexDocs",
+        "Erlang",
+        "BEAM",
+        "Gleam",
+        "Jason",
+        "Tailwind",
+        "JSDoc"
+      ],
+      "claims": [
+        {
+          "t": 1241,
+          "text": "Colocating documentation with source code makes languages easier for LLMs, similar to why Tailwind works well for models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1263,
+          "text": "JSDoc is barely used and arrived too late to give JavaScript the same benefit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1287,
+      "end": 1379,
+      "title": "Checking docs on top Hex packages",
+      "summary": "Theo opens top Hex packages and finds the Erlang ones like Cowlib poorly documented while the Elixir ones like telemetry are good. He bets Erlang would score much worse on the bench.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Hex",
+        "Erlang",
+        "Cowlib",
+        "telemetry",
+        "José Valim"
+      ],
+      "claims": [
+        {
+          "t": 1333,
+          "text": "Erlang would score much worse than Elixir on the benchmark because of weaker documentation.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1379,
+      "end": 1447,
+      "title": "Why C# scores high: XML doc comments",
+      "summary": "Theo attributes C#'s high score to triple-slash XML documentation comments that generate deep docs. He argues a model trained purely on language documentation would be best at C#.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "C#"
+      ],
+      "claims": [
+        {
+          "t": 1402,
+          "text": "A model trained only on programming documentation would be best at C# because its docs are so good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1447,
+      "end": 1645,
+      "title": "New criteria for AI-friendly languages",
+      "summary": "Theo proposes different criteria: how easy it is to find the right solution, how hard to find a bad one, how readable existing code is, how clear dependencies are, and whether the language ensures code only runs when expectations are met. TypeScript fails several, and C# shows token efficiency doesn't predict performance.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TypeScript",
+        "C#",
+        "Elixir",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 1447,
+          "text": "Languages with fewer ways to solve a problem and strong design philosophy perform better with models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1558,
+          "text": "Token efficiency does not map to model performance, since C# is inefficient yet scored near the top.",
+          "kind": "claim"
+        },
+        {
+          "t": 1536,
+          "text": "LSPs help humans hovering in an editor but models do worse when they need a tool call to learn each type.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1645,
+      "end": 1846,
+      "title": "Elixir readability examples versus JavaScript",
+      "summary": "Theo walks through piped string transforms and a query-string parsing example with pattern-matched extract functions, arguing Elixir reads like pseudocode describing what happens while TypeScript code spends effort reassigning values.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Elixir",
+        "JavaScript",
+        "TypeScript",
+        "GPT-5.2"
+      ],
+      "claims": [
+        {
+          "t": 1778,
+          "text": "Elixir code describes the flow of information while TypeScript code mixes in how values and memory are passed around.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1846,
+      "end": 1916,
+      "title": "Effect TS compared to Elixir pipes",
+      "summary": "Theo shows the Effect equivalent of the Elixir snippet and says it is less readable, though he still recommends Effect for structuring reliable TypeScript. He adds that pattern matching ensures code runs only when expected values arrive.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Effect",
+        "TypeScript",
+        "Elixir"
+      ],
+      "claims": [
+        {
+          "t": 1872,
+          "text": "If you use TypeScript, Effect is a good way to make it more reliable.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1916,
+      "end": 1950,
+      "title": "Wrap-up and call for a C# version",
+      "summary": "Theo asks someone deeper in C# to make an equivalent video and suggests Elixir might finally win in an AI-powered world.",
+      "kind": "outro",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "C#",
+        "Elixir",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1938,
+          "text": "Elixir might finally win in an AI-powered world.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 79,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He says he now lets agents auto-merge reviewed PRs and has seen Greptile flag issues many files away from the PR's changes."
+    }
+  ]
+}
