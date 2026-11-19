@@ -1,0 +1,504 @@
+{
+  "video": {
+    "id": "G1xqTjoihfo",
+    "title": "A letter to tech CEOs",
+    "url": "https://youtu.be/G1xqTjoihfo",
+    "date": "2026-04-15",
+    "duration": 2383,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The case for open source"
+      },
+      {
+        "start": 103,
+        "title": "CI/CD for AI agents"
+      },
+      {
+        "start": 200,
+        "title": "Risks of open source"
+      },
+      {
+        "start": 307,
+        "title": "The building block economy"
+      },
+      {
+        "start": 659,
+        "title": "Modular architecture wins"
+      },
+      {
+        "start": 859,
+        "title": "The power of community forks"
+      },
+      {
+        "start": 1230,
+        "title": "Building blocks and AI"
+      },
+      {
+        "start": 1705,
+        "title": "Stickiness through customization"
+      },
+      {
+        "start": 1879,
+        "title": "Conference and community growth"
+      },
+      {
+        "start": 1938,
+        "title": "The patch.md proposal"
+      },
+      {
+        "start": 2263,
+        "title": "Final thoughts on open source"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Why companies should open source now",
+      "summary": "Theo says AI is lowering the quality of closed source software he uses, and that open source code is easier for agents to exploit, fork and clone. He still advises the companies he invests in to go all in on open source and is sharing that private advice publicly.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Companies that don't open source their products may be doomed.",
+          "kind": "prediction"
+        },
+        {
+          "t": 67,
+          "text": "Companies, especially ones he invests in, should go as all in on open source as possible.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 204,
+      "title": "RWX sponsor read",
+      "summary": "RWX is a CI system with an agent skill for a run loop that runs full CI locally from a CLI, with cached parallel steps and a timeline view. A demo run took 2 minutes initially and 22 seconds once cached.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "agent-skills"
+      ],
+      "things": [
+        "RWX",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 314,
+      "title": "Risks of open sourcing and T3 Chat",
+      "summary": "The risks are competitors cloning features with agents, customers self-hosting, and security exploits, which Cal.com is struggling with. T3 Chat stays closed because the team is two and a half people and a security hole could lose millions of dollars in seconds, while T3 Code runs on the user's own sub and machine.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "t3-code"
+      ],
+      "things": [
+        "Cal.com",
+        "T3 Chat",
+        "T3 Code",
+        "Julius",
+        "Mythos 5.2"
+      ],
+      "claims": [
+        {
+          "t": 226,
+          "text": "Agents find security holes much more easily in open source projects than closed ones.",
+          "kind": "claim"
+        },
+        {
+          "t": 292,
+          "text": "A security issue in T3 Chat could lose millions of dollars in seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 314,
+      "end": 544,
+      "title": "The long tail of SaaS features",
+      "summary": "Using AWS, Salesforce and Retool as historical winners, Theo uses made-up numbers: Salesforce has 1,000 features, each customer uses about 50, 25 of those are used by 80% of customers and the rest are scattered. A competitor loses deals because it lacks one niche feature a customer needs.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "AWS",
+        "Salesforce",
+        "Retool"
+      ],
+      "claims": [
+        {
+          "t": 520,
+          "text": "Competitors fail to win customers because they miss one rarely used feature out of the 50 a customer needs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 544,
+      "end": 658,
+      "title": "Why big SaaS wins and plugins fail",
+      "summary": "With a million customers, a feature used by 1% still serves 10,000 customers, so big SaaS companies keep building niche features and lock customers in. Theo says plugin systems are hell to build, cause support costs, and never cover every need.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Salesforce",
+        "Retool"
+      ],
+      "claims": [
+        {
+          "t": 590,
+          "text": "No plugin system is flexible enough to cover every feature customers want.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 658,
+      "end": 866,
+      "title": "Vercel wins by letting you write code",
+      "summary": "Vercel is built on AWS and lacks most of its features, but it nails deploying web apps and lets you plug in anything else through your own code, such as Cloudflare, Supabase or Convex. Modular platforms succeed while AWS's all-in-one attempts like Amplify failed.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "AWS",
+        "Cloudflare",
+        "Supabase",
+        "Convex",
+        "Amplify"
+      ],
+      "claims": [
+        {
+          "t": 772,
+          "text": "Vercel is missing over 95% of what AWS does but succeeds because users can plug in anything via code.",
+          "kind": "claim"
+        },
+        {
+          "t": 821,
+          "text": "Amazon's attempts at all-in-one services like Amplify have failed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 866,
+      "end": 1005,
+      "title": "T3 Code usage and fork numbers",
+      "summary": "The idea clicked on the way to YC Demo Day: let customers build their own weird stuff. T3 Code has had about 42,000 installs, around 16,000 weekly users, almost 9,000 GitHub stars and about 1,500 forks.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "T3 Code",
+        "Y Combinator",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 982,
+          "text": "T3 Code has about 1,500 forks, roughly a tenth of its weekly users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1005,
+      "end": 1117,
+      "title": "Emmanuel's DP Code fork",
+      "summary": "A user named Emmanuel forked T3 Code into DP Code, adding cmux-style terminals, split chat, queuing, commands, plugins and a handoff feature Theo wants to bring upstream. AI has made this kind of customization cheap enough that non-devs can do it.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "DP Code",
+        "cmux",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1096,
+          "text": "AI has drastically lowered the cost of customizing open source software.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1117,
+      "end": 1207,
+      "title": "Every customer running their own fork",
+      "summary": "Theo imagines every customer running a fork. He would never self-host PostHog because of managing ClickHouse, but would love to customize the client while using PostHog's backend, after weeks of support back and forth over a missing chart.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "PostHog",
+        "ClickHouse"
+      ],
+      "claims": [
+        {
+          "t": 1117,
+          "text": "In the future every customer will run their own fork of the software.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1207,
+      "end": 1336,
+      "title": "Mitchell's building block economy article",
+      "summary": "Mitchell Hashimoto, creator of Terraform and Ghostty, wrote that building blocks now drive adoption. Ghostty reached a million daily users in 18 months while libghostty passed multiple million daily users in 2 months.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "HashiCorp",
+        "Terraform",
+        "Ghostty",
+        "libghostty"
+      ],
+      "claims": [
+        {
+          "t": 1251,
+          "text": "libghostty passed Ghostty's user count in 2 months after Ghostty took 18 months to reach a million daily users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1314,
+          "text": "Theo writes his own content by hand and doesn't script videos with AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1336,
+      "end": 1494,
+      "title": "Agents prefer assembling open building blocks",
+      "summary": "Mitchell says AI is best at gluing proven components. Theo cites research on Claude Code's tool choices, recommending Zustand 65% of the time and Vercel 100% for JS deploys, and ties it to why the T3 stack existed.",
+      "kind": "reaction",
+      "topics": [
+        "open-source",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Zustand",
+        "Vercel",
+        "Resend",
+        "Sentry",
+        "T3 Stack",
+        "Mitchell Hashimoto"
+      ],
+      "claims": [
+        {
+          "t": 1381,
+          "text": "Claude Code recommends Zustand 65% of the time and Vercel 100% of the time for JS deployment when unsteered.",
+          "kind": "claim"
+        },
+        {
+          "t": 1472,
+          "text": "AI removes the barrier of picking and assembling the right libraries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1494,
+      "end": 1711,
+      "title": "Factory software trade-offs and commercialization",
+      "summary": "Mitchell lists negatives like security and instability and positives like a lower quality bar, easier saying no to feature requests, and outsourced R&D from forks. He says agents pick open software over commercial but declines to say how to commercialize.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Ghostty"
+      ],
+      "claims": [
+        {
+          "t": 1646,
+          "text": "Agents more readily pick open and free software over closed commercial software.",
+          "kind": "claim"
+        },
+        {
+          "t": 1603,
+          "text": "Mainline apps will become more stable and focused thanks to the building block economy.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1711,
+      "end": 1869,
+      "title": "Stickiness through forkable products like Lawn",
+      "summary": "Theo built Lawn as a Frame.io alternative, and Snazzy Labs and Jake formerly of LTT forked it for video review without paying him. He proposes products where users pay for backend and video infra while forking the frontend in-app.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Lawn",
+        "Frame.io",
+        "Snazzy Labs"
+      ],
+      "claims": [
+        {
+          "t": 1801,
+          "text": "Making forking part of the software would make products very sticky.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1869,
+      "end": 1934,
+      "title": "G2I sponsor read and conferences",
+      "summary": "G2I helped Batter Around raise new hire success from 50% to over 90%. The read promotes React Miami and AI Engineer, which starts April 20, with promo code theo50off.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I",
+        "React Miami",
+        "AI Engineer"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1934,
+      "end": 2185,
+      "title": "patch.md proposal for self-forking software",
+      "summary": "Inspired by patch-package and Soul MD, Theo proposes a patch.md file that records the intent of each user customization so an agent can reapply features when updates cause merge conflicts. He wants T3 Code to have a customize button and coins the term patch-in-place.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "patch.md",
+        "patch-package",
+        "T3 Code",
+        "Claude MD"
+      ],
+      "claims": [
+        {
+          "t": 2115,
+          "text": "Patch-in-place is the path for normal people to edit software and for businesses to iterate without breaking forks.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2161,
+          "text": "T3 Code currently has 314 open pull requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2185,
+      "end": 2253,
+      "title": "Timeline and malleable software",
+      "summary": "Theo expects this shift within a year, maybe three to four months, and points to Pi as a minimal agent users modify. Software malleability matters now that average people can prompt features into existence.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "harnesses"
+      ],
+      "things": [
+        "Pi"
+      ],
+      "claims": [
+        {
+          "t": 2230,
+          "text": "The shift to user-forked software could happen in three to four months.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2253,
+          "text": "Platforms that let users prompt features into existence will be the winners.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2253,
+      "end": 2320,
+      "title": "Summary of why to open source",
+      "summary": "Theo lists the reasons: customers do research for you, you skip supporting 1% features, agents prefer OSS, and community forms, citing Maria's T1 Code terminal version of T3 Code.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Maria",
+        "T1 Code"
+      ],
+      "claims": [
+        {
+          "t": 2298,
+          "text": "Companies should rebuild core features of existing products in a customizable, open way.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2320,
+      "end": 2385,
+      "title": "Portfolio bet and call to build open",
+      "summary": "Theo says he is building his investment portfolio around this thesis and asks viewers to build the open version of the tool they hate at work.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 2341,
+          "text": "Build the open version of the software you hate at work.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "RWX",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "CI with an agent run-loop skill that runs full CI locally with caching; a shown run dropped from 2 minutes to 22 seconds cached."
+    },
+    {
+      "t": 1876,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hiring service that raised Batter Around's new hire success from 50% to over 90%; read also promotes React Miami and AI Engineer."
+    }
+  ]
+}
