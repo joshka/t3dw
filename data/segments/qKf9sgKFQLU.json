@@ -1,0 +1,357 @@
+{
+  "video": {
+    "id": "qKf9sgKFQLU",
+    "title": "OpenAI just dropped their Cursor killer",
+    "url": "https://youtu.be/qKf9sgKFQLU",
+    "date": "2026-02-02",
+    "duration": 1369,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Switching to Codeex"
+      },
+      {
+        "start": 89,
+        "title": "Faster builds with Blacksmith"
+      },
+      {
+        "start": 202,
+        "title": "Understanding Codeex"
+      },
+      {
+        "start": 355,
+        "title": "Building with Codeex"
+      },
+      {
+        "start": 530,
+        "title": "Work trees in Codeex"
+      },
+      {
+        "start": 671,
+        "title": "Codeex cloud environments"
+      },
+      {
+        "start": 803,
+        "title": "Config and skills"
+      },
+      {
+        "start": 1021,
+        "title": "Final thoughts on TUI"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 89,
+      "title": "Theo stopped using Cursor for Codex app",
+      "summary": "Theo says he stopped using Cursor and barely used Claude Code for two weeks because of OpenAI's new Codex desktop app, and bought a second laptop to keep using it under NDA. He notes OpenAI doesn't pay him and the app competes with his investments.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Cursor",
+        "Claude Code",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "He bought a second laptop so he could keep using the Codex app while under NDA.",
+          "kind": "claim"
+        },
+        {
+          "t": 66,
+          "text": "OpenAI pays him nothing and the app competes with many of his investments.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 89,
+      "end": 199,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "Theo's team moved CI to Blacksmith by changing one runs-on line, cutting Rust CLI builds from 2-3 minutes to about 47 seconds. Its dashboard shows job duration distribution, and most T3 Chat jobs now run under 30 seconds.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 110,
+          "text": "Switching runs-on from ubuntu-latest to Blacksmith makes CI 8 to 10 times faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 177,
+          "text": "Most T3 Chat CI jobs now finish under 30 seconds, worst ones up to 11 minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 199,
+      "end": 312,
+      "title": "What the Codex app is and prior tools",
+      "summary": "The Codex app is a Mac UI over the same agent as the Codex CLI, sharing history and config with it. Theo compares it to Conductor (poor performance for him), Codex Monitor, and Antigravity's agent manager, which he praised earlier.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Conductor",
+        "Codex Monitor",
+        "Antigravity",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 222,
+          "text": "The Codex app shares history and config with Codex CLI runs.",
+          "kind": "claim"
+        },
+        {
+          "t": 265,
+          "text": "Conductor had terrible performance issues for him.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 312,
+      "end": 538,
+      "title": "Demo of parallel threads across projects",
+      "summary": "Theo shows Lawn, his Frame.io alternative built mostly in Codex, and asks it to make comment timestamps seek the video. While it runs he commits a blog restructure using auto-generated commit messages and create-PR, then confirms the timestamp fix works.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Lawn",
+        "Frame.io",
+        "VS Code",
+        "Claude Code",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 381,
+          "text": "GPT-5 models are slow in tokens per second but very thorough at scanning the codebase.",
+          "kind": "claim"
+        },
+        {
+          "t": 469,
+          "text": "He pushed the Codex team to add auto-generated commit messages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 538,
+      "end": 672,
+      "title": "Codex worktrees and their problems",
+      "summary": "Theo argues git worktrees are the wrong primitive since a branch can't be checked out twice. Codex copies the project to another directory and syncs back, which he finds thoughtful but not useful, and it defaults to main instead of the current branch.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Git",
+        "Lawn"
+      ],
+      "claims": [
+        {
+          "t": 560,
+          "text": "Worktrees mostly make it harder to figure out where your code is.",
+          "kind": "claim"
+        },
+        {
+          "t": 648,
+          "text": "Having to sync to local then push from a Codex worktree feels bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 672,
+      "end": 855,
+      "title": "Cloud tasks and multi-project history",
+      "summary": "Theo runs the same prompt as a Codex Cloud task, which requires a GitHub-synced repo and manual environment setup. He then shows other projects built in Codex, including a native T3 Chat clone and a file sync tool, with local and cloud history together.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Codex",
+        "Codex Cloud",
+        "GitHub",
+        "T3 Chat",
+        "Lawn"
+      ],
+      "claims": [
+        {
+          "t": 694,
+          "text": "Everything in Codex must be a git repo, and cloud use requires the repo on GitHub.",
+          "kind": "claim"
+        },
+        {
+          "t": 716,
+          "text": "Configuring cloud environments is a very unsolved space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 855,
+      "end": 992,
+      "title": "Settings, environments, and skills browser",
+      "summary": "Theo says there is no clear way to carry environment variables into worktrees and suggests copying Cursor's worktree configs. He shows MCP support and a skills browser with recommended skills like Cloudflare deploy, Atlas, Linear, image gen, and yeet.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "MCP",
+        "Cloudflare",
+        "Atlas",
+        "Linear",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 855,
+          "text": "The Codex app made him lose interest in terminal UIs for real code work.",
+          "kind": "claim"
+        },
+        {
+          "t": 900,
+          "text": "Codex should copy Cursor's worktree configs for environment setup.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 946,
+          "text": "The Codex team fixes his reported issues absurdly fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 992,
+      "end": 1106,
+      "title": "Claude Code vs Codex in daily use",
+      "summary": "Theo uses Claude Code for general computer tasks, shell config, scripts, scraping, and UI passes, and Codex for anything he intends to commit. He traces his tools from VS Code for eight years to Cursor for 1.5 years to Claude Code for two months to this.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "design-and-ui",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "VS Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1014,
+          "text": "If he intends to commit and push, he uses Codex; UI work and one-off scripts go to Claude Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1060,
+          "text": "Codex models have a higher success rate on big heavy tasks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1106,
+      "end": 1221,
+      "title": "Automations as scheduled agent prompts",
+      "summary": "Automations are cron jobs with prompts; Theo sets one to scan T3 Chat commits from the last 72 hours for bugs at 9am daily across two projects. The test run spawns a thread with a worktree and finds no actionable bugs.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "T3 Chat",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 1106,
+          "text": "The automations screen disappears once you have any set up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1221,
+      "end": 1336,
+      "title": "Native clone and GUIs replacing TUIs",
+      "summary": "Frustrated by early memory and battery issues, Theo built a native Swift and AppKit clone of the Codex app, before OpenAI fixed the problems. He repeats his prediction that agent TUIs are a phase and mentions his $4,000 second laptop.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Codex",
+        "Swift",
+        "AppKit",
+        "SwiftUI"
+      ],
+      "claims": [
+        {
+          "t": 1290,
+          "text": "Agent coding TUIs are a phase and most devs will be back in GUIs and IDEs in a few months.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1243,
+          "text": "SwiftUI performs badly, so he used AppKit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1336,
+      "end": 1370,
+      "title": "Wrap-up",
+      "summary": "Theo says no tool has changed his daily work this much in a long time and he's going back to building.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Codex"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 89,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team switched CI by changing one line; Rust CLI builds dropped from 2-3 minutes to about 47 seconds, most T3 Chat jobs under 30 seconds."
+    }
+  ]
+}

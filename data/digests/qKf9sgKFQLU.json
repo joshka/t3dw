@@ -1,0 +1,59 @@
+{
+  "id": "qKf9sgKFQLU",
+  "tldr": "OpenAI's new Codex desktop app replaced Cursor and most of Claude Code in Theo's daily work.",
+  "watch": "<b>Skim 5:12–18:26</b> for the demos",
+  "summary": "OpenAI released a free Codex desktop app for Mac, a UI over the same agent as the Codex CLI that shares its history and config. Theo used it for two weeks under NDA, stopped opening Cursor, and bought a $4,000 second laptop to keep using it. He demos running threads in parallel across projects, worktrees, cloud tasks, a skills browser and scheduled automations. He criticises the worktree implementation and the lack of a clear way to carry environment variables. He now uses Claude Code for general computer tasks and UI passes and Codex for anything he plans to commit, and he expects agent TUIs to give way to GUIs.",
+  "points": [
+    {
+      "t": 199,
+      "lead": "A Mac UI over the Codex CLI.",
+      "text": "Same agent as the CLI, with shared history and config",
+      "detail": "Similar tools came first, including Conductor (terrible performance for him), Codex Monitor and Antigravity's agent manager."
+    },
+    {
+      "t": 381,
+      "lead": "Parallel threads across projects.",
+      "text": "Fixed timestamp seeking in Lawn while committing a blog restructure, both in about 5 minutes",
+      "detail": "Lawn is his Frame.io alternative, built mostly in Codex. Commit can auto-generate a message and create a PR, a feature he says he bullied them into adding."
+    },
+    {
+      "t": 538,
+      "lead": "Worktrees are the weak spot.",
+      "text": "Codex copies the project elsewhere and syncs back, and defaults to main",
+      "detail": "He calls git worktrees the wrong primitive because one branch can't be checked out in two places. He found Codex's version \"one of the most thought out work tree implementations I've seen, but also one of the least useful.\""
+    },
+    {
+      "t": 672,
+      "lead": "Cloud tasks in the same UI.",
+      "text": "Requires a GitHub-synced repo and manual environment setup",
+      "detail": "He calls cloud environment config a very unsolved space."
+    },
+    {
+      "t": 855,
+      "lead": "No clear way to pass env vars.",
+      "text": "Worktrees don't carry environment variables, so he suggests copying Cursor's worktree configs",
+      "detail": "There's also MCP support and a skills browser with recommended skills like Cloudflare deploy, Atlas, Linear, image gen and yeet ([15:23](https://youtu.be/qKf9sgKFQLU?t=923))."
+    },
+    {
+      "t": 992,
+      "lead": "Codex for anything he'll commit.",
+      "text": "Claude Code is for shell config, scripts, scraping and UI passes",
+      "detail": "He went from VS Code for eight years to Cursor for 1.5 years to Claude Code for two months to this."
+    },
+    {
+      "t": 1106,
+      "lead": "Automations are scheduled prompts.",
+      "text": "Set one to scan T3 Chat commits from the last 72 hours for bugs at 9am daily",
+      "detail": "Each run spawns a thread with a worktree. The test run found no actionable bugs."
+    },
+    {
+      "t": 1221,
+      "lead": "He built a native clone.",
+      "text": "Swift and AppKit, after early memory and battery problems, which OpenAI then fixed",
+      "detail": "He repeats his prediction that agent coding TUIs are a phase and most devs will be back in GUIs within months ([21:26](https://youtu.be/qKf9sgKFQLU?t=1286))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-18",
+  "reviewed": false
+}
