@@ -1,0 +1,65 @@
+{
+  "id": "3A4y_Iw_gpU",
+  "tldr": "Copilot's switch to token-based credits closes a loophole that let one message cost $60+.",
+  "watch": "<b>Skim 11:18–21:35</b> for the cost math, then <b>34:56–38:26</b> for the argument",
+  "summary": "From June 1, Copilot moves from counting messages to monthly GitHub AI credits based on input, output and cache tokens at API rates, and users are calling it a rug pull. Theo argues per-message billing broke once agents could make unlimited tool calls per message. T3 Chat hit the same problem and cut premium models to 100 messages after Sonnet costs exploded. A single GPT-5.4 extra-high run on one of his cryptography puzzles ran 16 hours and cost about $62 with caching, so 1,500 such messages would be worth $93,600 on a $40 plan. He is now running 50 Copilot sessions on an unsolvable puzzle to burn Microsoft's money, averaging about $10 a message. His view is that GitHub left a loophole open too long, still gives at least $40 of inference for $40, and is short on compute.",
+  "points": [
+    {
+      "t": 115,
+      "lead": "5% usage cost Microsoft $550.",
+      "text": "His comped $40 Copilot Pro Plus plan at 4.7% of 1,500 messages, aiming for $40k",
+      "detail": "He calls it revenge for the Azure credit he burned benchmarking Azure inference, which had a P90 21 times worse than OpenAI until Azure fixed it."
+    },
+    {
+      "t": 277,
+      "lead": "Four ways to bill inference.",
+      "text": "Rate-limited subscriptions, spend limits, per-token API billing, and dedicated compute",
+      "detail": "- Claude Code and Codex sell opaque 5-hour and weekly limits, like 20x Pro for $200\n- Open Code Zen and Cursor show a dollar amount you can go over\n- Labs and big businesses rent dedicated GPUs"
+    },
+    {
+      "t": 702,
+      "lead": "T3 Chat had to drop message billing.",
+      "text": "Sonnet got a third of traffic but cost 10x everything else, $2,000 in five days",
+      "detail": "Premium models were capped at 100 messages, yet 1% of users still cost $200+ a month. He blames Repo Mix for probably half a million dollars in costs ([15:10](https://youtu.be/3A4y_Iw_gpU?t=910))."
+    },
+    {
+      "t": 1004,
+      "lead": "Each tool call is another API request.",
+      "text": "T3 Chat does one to a few per message, Copilot and Codex have no hard limit",
+      "detail": "On T3 Chat the gap between cheapest and priciest message is about 1 cent to $1 or $2. On Copilot one message could be a cent or $30, maybe more."
+    },
+    {
+      "t": 1159,
+      "lead": "One message, 16 hours, about $62.",
+      "text": "GPT-5.4 extra high used 111M input and 1.6M output tokens on a crypto puzzle",
+      "detail": "Uncached it would be about $163. Cached input is 10x cheaper. At 1,500 messages a month that is $93,600 of inference on a $40 plan."
+    },
+    {
+      "t": 1361,
+      "lead": "His puzzles kept models busy for hours.",
+      "text": "Puzzle one took GPT-5.4 Pro 81 minutes, puzzle two used an inverted base64 alphabet",
+      "detail": "The community solved puzzle one in 9 minutes and puzzle two in 10 hours with many hints. Agent runs lasted 157 to over 180 minutes ([28:30](https://youtu.be/3A4y_Iw_gpU?t=1710))."
+    },
+    {
+      "t": 1779,
+      "lead": "Copilot ignores reasoning level.",
+      "text": "GPT-5.4 costs 1x per message at any reasoning level, Opus 4.7 15x, GPT-5.5 7.5x",
+      "detail": "He changed one letter to make the puzzle unsolvable and launched 50 staggered sessions. 60 runs cost $545, about $10 per message ([31:35](https://youtu.be/3A4y_Iw_gpU?t=1895))."
+    },
+    {
+      "t": 2034,
+      "lead": "Credits start June 1.",
+      "text": "Annual Pro and Pro Plus plans keep request pricing, but multipliers rise",
+      "detail": "Opus goes from 15x to 27x and GPT-5.4 from 1x to 6x."
+    },
+    {
+      "t": 2101,
+      "lead": "A loophole closing, he says.",
+      "text": "Copilot went from one API request per message to potentially thousands",
+      "detail": "GitHub's only mistake was waiting too long. You still get at least $40 of inference for $40, and they lack the compute, even disabling sign-ups. \"This isn't a rug pull, you're just stupid.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,376 @@
+{
+  "video": {
+    "id": "3A4y_Iw_gpU",
+    "title": "Why Copilot's Billing Had To Change",
+    "url": "https://youtu.be/3A4y_Iw_gpU",
+    "date": "2026-05-19",
+    "duration": 2345,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of Copilot billing"
+      },
+      {
+        "start": 182,
+        "title": "Clerk sponsorship break"
+      },
+      {
+        "start": 280,
+        "title": "Breaking down inference billing"
+      },
+      {
+        "start": 668,
+        "title": "Why message-based billing fails"
+      },
+      {
+        "start": 1171,
+        "title": "Cryptography challenge experiment"
+      },
+      {
+        "start": 1773,
+        "title": "Automating financial abuse"
+      },
+      {
+        "start": 2042,
+        "title": "The reality of usage-based pricing"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 115,
+      "title": "Copilot pricing change and Azure backstory",
+      "summary": "Copilot is moving from a fixed number of messages per month to token-based limits, and users are outraged. Theo recounts getting over $1M in Azure credit and benchmarking Azure inference hourly, finding a P90 21x worse than OpenAI until Azure execs fixed it.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub Copilot",
+        "Azure",
+        "OpenAI",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "People claiming Microsoft can't afford the subsidy wars haven't looked at the numbers.",
+          "kind": "claim"
+        },
+        {
+          "t": 68,
+          "text": "Azure's P90 inference latency was 21 times worse than OpenAI's before they fixed it, and now it is consistently faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 115,
+      "end": 183,
+      "title": "Theo's comped Copilot Pro Plus usage",
+      "summary": "Theo has a comped $40/month Copilot Pro Plus plan with 1,500 messages. At 4.7% usage he has already cost Microsoft at least $550 in inference and aims to reach $40,000.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GitHub Copilot",
+        "Codex",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 161,
+          "text": "Using under 5% of a $40 Copilot plan cost Microsoft at least $550 in inference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 183,
+      "end": 277,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk handles auth and billing together, with a show component for plan checks and a pricing table component. The $20 plan now covers unlimited projects, and the free tier allows unlimited apps and 50,000 monthly users per seat.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 277,
+      "end": 475,
+      "title": "Subscriptions with rate limits and message limits",
+      "summary": "Claude Code and Codex sell opaque 5-hour and weekly rate limits with multipliers like 20x Pro for $200, and Anthropic has changed them, including peak-hour burn. Message-limit subscriptions are how T3 Chat used to work, with 1,500 cheap and 100 premium messages.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 363,
+          "text": "Rate-limited subscriptions give no transparent information about how much usage you actually get.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 475,
+      "end": 678,
+      "title": "Spend limits, per-token API, dedicated compute",
+      "summary": "Spend-limit subscriptions like Open Code Zen and Cursor show dollar usage. API billing charges per input and output token, so pasting a large PDF costs far more than a simple question. Labs and big businesses rent dedicated GPUs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Open Code",
+        "Cursor",
+        "AWS",
+        "Azure",
+        "Google Cloud",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 542,
+          "text": "Input tokens are misleadingly expensive, so long-context messages cost much more than short ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 678,
+      "end": 956,
+      "title": "Why T3 Chat abandoned message billing",
+      "summary": "T3 Chat launched at $8 for 1,500 messages on cheap models; adding Sonnet made it 10x more expensive than everything else, and within five days it had spent $2,000. They capped premium models at 100, but 1% of users still cost $200+ a month, and Theo blames Repo Mix for roughly half a million in costs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat",
+        "Sonnet",
+        "DeepSeek V3",
+        "Opus",
+        "Repo Mix",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 818,
+          "text": "Selling messages is a suicide mission because a message does not equate to a specific amount of money.",
+          "kind": "claim"
+        },
+        {
+          "t": 910,
+          "text": "Repo Mix has probably cost T3 Chat half a million dollars.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 956,
+      "end": 1159,
+      "title": "Agentic steps multiply cost per message",
+      "summary": "T3 Chat ate a revenue hit changing billing, while Microsoft delayed. Each tool call triggers a new API request, so T3 Chat messages run one to a few calls, while Copilot, Claude Code and Codex have no hard limit on steps per message.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft",
+        "T3 Chat",
+        "GitHub Copilot",
+        "Claude Code",
+        "Codex",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1115,
+          "text": "Agentic tools can keep making tool calls after one message, generating far more tokens per message.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1159,
+      "end": 1295,
+      "title": "Cost of a 16-hour single message",
+      "summary": "A GPT-5.4 extra-high run solving a cryptography challenge used 111 million input and 1.6 million output tokens over 16 hours from one message, about $163 uncached. Caching makes cached input 10x cheaper, bringing it to about $62, so 1,500 such messages would be worth $93,600 on a $40 plan.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5.4",
+        "GitHub Copilot"
+      ],
+      "claims": [
+        {
+          "t": 1272,
+          "text": "With caching, the 16-hour run still cost about $62 for one message.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1295,
+      "end": 1572,
+      "title": "First cryptography bounty puzzle",
+      "summary": "Theo made a $1,000 crypto puzzle that the community solved in 9 minutes; GPT-5.4 Pro took 81 minutes, finding a planted Git commit hash in his Dogecoin simulator repo. Theo used a made-up base 23 encoding as a T3 hint, and the gist link made it too easy.",
+      "kind": "tangent",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.4 Pro",
+        "GPT-5.5",
+        "ChatGPT",
+        "Codex",
+        "DEF CON",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1572,
+      "end": 1756,
+      "title": "Second puzzle with inverted base64",
+      "summary": "Puzzle two took the community 10 hours and many hints; the hint was the YouTube ID of his first video, and the trick was an inverted base64 alphabet. Agents could not solve it without more hints, with runs lasting 157 to over 180 minutes.",
+      "kind": "tangent",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1710,
+          "text": "A simple prompt got a model to run on the puzzle for 157 minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1756,
+      "end": 2034,
+      "title": "Automating Copilot money burning",
+      "summary": "On a Mac mini, Theo runs Copilot where GPT-5.5 costs 7.5x, Opus 4.7 15x and GPT-5.4 1x regardless of reasoning level. He makes the puzzle unsolvable by changing one letter and launches 50 staggered sessions, averaging about $10 per message with $545 across 60 runs.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GitHub Copilot",
+        "GPT-5.5",
+        "GPT-5.4",
+        "Opus 4.7",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1986,
+          "text": "Theo's 60 runs averaged about $10 per message, totalling $545.",
+          "kind": "claim"
+        },
+        {
+          "t": 2010,
+          "text": "Theo expects his experiment to cost Microsoft upwards of $15,000 and aims for $40,000.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2034,
+      "end": 2101,
+      "title": "Copilot's new credit system details",
+      "summary": "From June 1, Copilot plans include monthly GitHub AI credits calculated from input, output and cache tokens at API rates. Annual Pro and Pro Plus users keep request pricing, but multipliers rise, with Opus going from 15x to 27x and GPT-5.4 from 1x to 6x.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GitHub Copilot",
+        "Opus",
+        "GPT-5.4"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2101,
+      "end": 2306,
+      "title": "This is a loophole closing, not a rug pull",
+      "summary": "Any product that moved to agents should have changed billing; Copilot went from one API request to potentially thousands per message. GitHub still gives at least $40 of inference for $40 and lacks compute, even disabling sign-ups.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft",
+        "GitHub Copilot",
+        "T3 Chat",
+        "Anthropic",
+        "Elon Musk"
+      ],
+      "claims": [
+        {
+          "t": 2170,
+          "text": "GitHub's only mistake was taking too long to change Copilot's billing.",
+          "kind": "claim"
+        },
+        {
+          "t": 2216,
+          "text": "Excess inference on cheap plans is compute Microsoft can't sell to enterprises.",
+          "kind": "claim"
+        },
+        {
+          "t": 2284,
+          "text": "Copilot sign-ups were disabled because GitHub lacked compute.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2306,
+      "end": 2345,
+      "title": "Closing thoughts on subscription economics",
+      "summary": "Theo says subscription plans have made developers forget how inference costs work and promises updates on how much Copilot money he burns.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GitHub"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 183,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Clerk provides auth plus billing components and a pricing table; $20/month now covers unlimited projects and the free tier allows 50,000 monthly users."
+    }
+  ]
+}
