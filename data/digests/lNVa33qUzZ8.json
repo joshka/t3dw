@@ -1,0 +1,77 @@
+{
+  "id": "lNVa33qUzZ8",
+  "tldr": "Theo agrees with Lars Fey that agentic coding erodes skills, but says AI used well makes you smarter.",
+  "watch": "<b>Skim 14:23–32:00</b> for the skill loss and debugging parts",
+  "summary": "Lars Fey's article \"Agentic coding is a trap\" argues that relying on coding agents builds cognitive debt and wears down the skills needed to supervise them. Theo agrees with most of it. He says AI pays off tech debt well, and that falling cost per intelligence undercuts the article's cost argument. He says he lived with cognitive debt for years by shipping fast, but he knew the building blocks, and AI lets people skip the pain of learning them. He thinks weak engineers are getting worse, worries about where future seniors will come from, and calls the vendor lock-in argument a competence failure. His conclusion is that code which runs constantly should get better with AI, one-off code should become far more common, and if AI isn't making you smarter you're using it wrong.",
+  "points": [
+    {
+      "t": 224,
+      "lead": "AI fixes tech debt well.",
+      "text": "Repo-wide lint rules and package updates that once took teams of engineers",
+      "detail": "At Twitch a GraphQL migration broke about 8,000 TypeScript files, which got split between engineers in a Google Sheet."
+    },
+    {
+      "t": 432,
+      "lead": "Cost per intelligence is falling.",
+      "text": "GPT-5.5 costs 2x per token but needs far less spend at the same score",
+      "detail": "On Artificial Analysis, 5.5 medium matches 5.4 xhigh for under $1,200 against $2,800. 5.5 low matches Sonnet 4.6 max for $500 against $4,200. Companies still pay more because they use more AI."
+    },
+    {
+      "t": 685,
+      "lead": "He has always had cognitive debt.",
+      "text": "Shipped five-plus projects a year and forgot how each one worked",
+      "detail": "At Twitch teams traded him around to unblock work. He says AI now gives everyone that ability, and most people aren't built for it."
+    },
+    {
+      "t": 863,
+      "lead": "AI lets people skip feeling dumb.",
+      "text": "Knowing the building blocks made him fast, and AI removes the incentive to learn them",
+      "detail": "He compares it to skaters quitting before they land an ollie. He uses AI to go deeper on cryptography and asks friends better questions as a result."
+    },
+    {
+      "t": 1267,
+      "lead": "Weak engineers are getting worse.",
+      "text": "He writes under 5% of the code but solves over half the outages",
+      "detail": "He thinks managing a team prepared him. He says the gap between great and bad engineers has grown, and some have become net negative."
+    },
+    {
+      "t": 1469,
+      "lead": "Use AI when debugging.",
+      "text": "He fixed a Ping outage with three agent runs, which only worked because he knew the system",
+      "detail": "Prisma got a null ID in the user-to-room join. One agent found the likely table and another wrote the cleanup SQL while he read logs."
+    },
+    {
+      "t": 1857,
+      "lead": "Agents may hide the lessons.",
+      "text": "Someone fetching in useEffect might never learn React Query because the agent handles it",
+      "detail": "He says Claude lets month-old coders maintain codebases bigger than a five-year engineer would take on ([33:08](https://youtu.be/lNVa33qUzZ8?t=1988)). Open source maintainers do better because of constant review."
+    },
+    {
+      "t": 2366,
+      "lead": "Speed has to be earned.",
+      "text": "Most devs shouldn't code fast, and Julius has earned it",
+      "detail": ""
+    },
+    {
+      "t": 2409,
+      "lead": "AI education doesn't sell.",
+      "text": "He expects 99% of people to pick the slot machine over the lesson",
+      "detail": "Founders pitched him AI learning startups at the GPT-5.5 event. He has been burned on education investments before."
+    },
+    {
+      "t": 2725,
+      "lead": "Vendor lock-in is your fault.",
+      "text": "Switch between Claude, Codex, Cursor and Open Code, or run Claude on Bedrock",
+      "detail": "Leaving Vercel or Claude Code just means writing the code you skipped ([48:47](https://youtu.be/lNVa33qUzZ8?t=2927))."
+    },
+    {
+      "t": 3081,
+      "lead": "Judge code by how often it runs.",
+      "text": "One-off scripts are worth writing now, and agents help explain hot paths",
+      "detail": "He wrote a 2,000-line JS file to manage assets on his NAS. \"The code that matters should be better quality because of AI, and the code that doesn't should be 10 times more prolific\"."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

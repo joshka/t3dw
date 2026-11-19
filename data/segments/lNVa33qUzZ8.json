@@ -1,0 +1,561 @@
+{
+  "video": {
+    "id": "lNVa33qUzZ8",
+    "title": "We all fell for it…",
+    "url": "https://youtu.be/lNVa33qUzZ8",
+    "date": "2026-05-11",
+    "duration": 3403,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The trap of agentic coding"
+      },
+      {
+        "start": 108,
+        "title": "Browserbase sponsor break"
+      },
+      {
+        "start": 216,
+        "title": "Cognitive debt and trade-offs"
+      },
+      {
+        "start": 444,
+        "title": "Intelligence, cost, and efficiency"
+      },
+      {
+        "start": 652,
+        "title": "Learning through friction"
+      },
+      {
+        "start": 1065,
+        "title": "Abstraction and skill decline"
+      },
+      {
+        "start": 1273,
+        "title": "Real-world developer struggles"
+      },
+      {
+        "start": 1497,
+        "title": "Practical AI debugging strategies"
+      },
+      {
+        "start": 2201,
+        "title": "Accelerating the wrong parts"
+      },
+      {
+        "start": 2496,
+        "title": "Coding as planning"
+      },
+      {
+        "start": 2719,
+        "title": "Vendor lock-in and economics"
+      },
+      {
+        "start": 2966,
+        "title": "Demoting AI's role"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Cold open on AI coding as a slot machine",
+      "summary": "Theo mocks the hype of CEOs shipping 37,000 lines a day and introduces the article \"Agentic coding is a trap.\" He says his editor now shows prompt files and CSVs of agent runs instead of code, and he is using git and SSH more than ever.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 67,
+          "text": "Theo says he barely looks at code anymore and spends his editor time on prompts and run data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 224,
+      "title": "Browserbase sponsor read",
+      "summary": "Theo admits feeling some skill atrophy and rerolling agents, then reads the Browserbase ad. Agents often curl pages that return empty JS shells or captchas, and the new fetch endpoint returns real content as HTML, JSON or markdown, alongside cloud browsers and search.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Browserbase"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 315,
+      "title": "Cognitive debt versus tech debt",
+      "summary": "Theo says AI is great at fixing tech debt like repo-wide lint rules or package updates. He recalls a Twitch GraphQL migration that broke about 8,000 TypeScript files, split across engineers via a Google Sheet, and finds the article's cognitive debt framing more interesting.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "Lars Fey"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "AI solves much of the same tech debt it can cause.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 432,
+      "title": "Spec-driven orchestration and its tradeoffs",
+      "summary": "The article describes the orchestrator workflow of planning and repeatedly pulling the agent lever. It lists tradeoffs: more system complexity, skill atrophy, vendor lock-in and rising token costs. Theo doubts people write meticulous plans.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Lars Fey"
+      ],
+      "claims": [
+        {
+          "t": 338,
+          "text": "Theo doubts most developers put real effort into plans if they aren't watching the agent run.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 432,
+      "end": 659,
+      "title": "Cost per intelligence is falling",
+      "summary": "Theo uses Artificial Analysis data to argue costs per intelligence level are dropping. GPT-5.5 is 2x the per-token price and scores 60 versus 57 for prior models, yet 5.5 medium matches 5.4 xhigh for under $1,200 versus $2,800, and 5.5 low matches Sonnet 4.6 max for $500 versus $4,200.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "subscriptions-and-limits",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.4",
+        "Opus 4.7",
+        "Sonnet 4.6",
+        "Gemini 3.1 Pro",
+        "Artificial Analysis",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 503,
+          "text": "Opus 4.7 was the most expensive to run the Artificial Analysis suite at about $5,000 despite scoring below GPT-5.5.",
+          "kind": "claim"
+        },
+        {
+          "t": 572,
+          "text": "Cost per intelligence point dropped about 8x in a few months.",
+          "kind": "claim"
+        },
+        {
+          "t": 432,
+          "text": "The cost of a given level of intelligence will keep falling even as token usage grows.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 659,
+      "end": 863,
+      "title": "Theo has always lived with cognitive debt",
+      "summary": "Simon Willison and Martin Fowler describe getting lost in their own projects. Theo says he shipped five-plus projects a year pre-AI, built the T3 stack for rapid building, and was traded between Twitch teams to unblock work, a skill AI now gives everyone.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Simon Willison",
+        "Martin Fowler",
+        "T3 Stack",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 681,
+          "text": "If you weren't experiencing some cognitive debt, you weren't shipping fast enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 863,
+      "end": 1066,
+      "title": "AI lets people avoid the pain of learning",
+      "summary": "Theo says his speed came from deeply knowing the building blocks, and AI disincentivizes learning them because feeling dumb hurts. He compares it to quitting skateboarding before learning an ollie and says he now uses AI to dig into cryptography and ask friends better questions.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1000,
+          "text": "Willingness to feel stupid and not let AI bail you out is a developer superpower now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1066,
+      "end": 1201,
+      "title": "Is natural language another abstraction layer",
+      "summary": "The article says high ambiguity is not higher abstraction. Theo walks from punch cards to JavaScript, notes great devs know a layer above and below, and now thinks markdown is probably not to JavaScript what JavaScript is to C++.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "V8",
+        "Fortran"
+      ],
+      "claims": [
+        {
+          "t": 1157,
+          "text": "Natural language prompting is probably not a true new abstraction layer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1201,
+      "end": 1469,
+      "title": "Developers reporting skill loss",
+      "summary": "Reddit posts and a tweet from 22-year-old Austin Kennedy describe brain fog from relying on AI. Theo says managing a team prepared him, he writes under 5% of code but solves over half the outages, and AI is making weak engineers net negative.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Chris Titus Tech",
+        "Austin Kennedy",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1289,
+          "text": "Theo writes less than 5% of his products' code but solves over half the outages.",
+          "kind": "claim"
+        },
+        {
+          "t": 1445,
+          "text": "The gap between great and weak engineers has grown and AI accelerated it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1469,
+      "end": 1672,
+      "title": "Debugging a Ping outage with agents",
+      "summary": "Theo says you should use AI when debugging. During a Ping outage he ran three Codex and T3 Code requests while reading logs, traced a Prisma null ID in a user-to-room join, and had the agent write the cleanup SQL, which only worked because he knew the system.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "engineering-careers"
+      ],
+      "things": [
+        "Ping",
+        "Codex",
+        "T3 Code",
+        "Prisma",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 1627,
+          "text": "Refusing AI in debugging is stupid or bad faith; the problem is people who don't understand the system.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1672,
+      "end": 1966,
+      "title": "Where the next senior engineers come from",
+      "summary": "The article notes past transitions did not cause brain fog and asks who becomes senior if friction disappears. Theo credits early outage exposure for his debugging, says fundamentals matter when needed, and worries agents will hide lessons like using React Query instead of useEffect fetching.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "React Query",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1765,
+          "text": "Theo says he identifies outage causes in barely touched codebases about 70% of the time on first guess.",
+          "kind": "claim"
+        },
+        {
+          "t": 1900,
+          "text": "AI will make bad developers atrocious while curious ones learn faster.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1966,
+      "end": 2120,
+      "title": "Big codebases without the experience",
+      "summary": "Theo says Claude now lets month-old coders maintain codebases larger than five-year engineers handle. He argues open source maintainers like Chris Titus Tech outperform because of constant review, and notes Simon Willison reports losing his mental model of his apps.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [
+        "Claude",
+        "Chris Titus Tech",
+        "WinUtil",
+        "Simon Willison",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 2010,
+          "text": "Open source maintainers are outperforming average developers in the AI era.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2120,
+      "end": 2209,
+      "title": "The paradox of supervision",
+      "summary": "An Anthropic study notes supervising Claude requires the coding skills that overuse erodes. A LinkedIn director with 50 reports told his team not to use AI for critical-thinking tasks, and Theo admits he doesn't know how skills get built now.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude",
+        "LinkedIn"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2209,
+      "end": 2409,
+      "title": "Speed must be earned",
+      "summary": "Theo disputes the article's ranked good-dev priorities, citing Mark's code golfing and his own turnaround time. He agrees most devs shouldn't code fast, says forced speed lowers accuracy, and names Julius as someone who earned it.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [
+        "Mark",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 2345,
+          "text": "AI has everyone trying to keep pace with fast coders and things are falling apart.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2409,
+      "end": 2478,
+      "title": "AI education products don't sell",
+      "summary": "Theo says founders pitched him AI learning startups at the OpenAI GPT-5.5 event. He compares casinos to books about casinos, says he's been burned on education investments, and expects 99% of users to pick the slot over the lesson.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2431,
+          "text": "There is no viable business in AI tools that teach rather than do the work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2478,
+      "end": 2680,
+      "title": "Planning by writing code",
+      "summary": "Theo explains the Twitch-coined Theo method of building a minimal version first, then writing the spec. He says plan mode isn't that, corrects that Dax is DevRel at Open Code, and adds that AI makes reverting wrong structures cheap.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "harnesses"
+      ],
+      "things": [
+        "Dax",
+        "Open Code",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 2566,
+          "text": "Plan mode is not the same as planning by prototyping in code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2635,
+          "text": "Fixing wrong architecture decisions has never been cheaper with agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2680,
+      "end": 2836,
+      "title": "Vendor lock-in is the developer's fault",
+      "summary": "After the article's point on nondeterminism, Theo rejects outage-induced lock-in. He plugs T3 Code for switching between Claude, Codex, Cursor and Open Code subscriptions, uses GPT-5.5 to fix Opus code and vice versa, and suggests Amazon Bedrock for Claude uptime.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude",
+        "Codex",
+        "Cursor",
+        "Open Code",
+        "GPT-5.5",
+        "Opus",
+        "Amazon Bedrock",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2768,
+          "text": "Anthropic is less reliable than AWS us-east-1.",
+          "kind": "claim"
+        },
+        {
+          "t": 2725,
+          "text": "Use multi-provider tools so one vendor outage doesn't stop your work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2836,
+      "end": 2959,
+      "title": "Token cost unpredictability and Vercel analogy",
+      "summary": "Theo calls the nerfed-model complaint a Claude Code problem and objects to citing a ThePrimeagen video. He says fixed-cost businesses fail and that leaving a vendor like Vercel or Claude Code just means writing the code you skipped.",
+      "kind": "reaction",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "ThePrimeagen",
+        "Vercel",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2905,
+          "text": "Vendor lock-in arguments are usually competence failures.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2959,
+      "end": 3081,
+      "title": "Lars's workflow with AI secondary",
+      "summary": "Lars uses LLMs for specs, research and pseudo code while hand-writing 20% to 100% of code and never generating more than he can review. Theo shares that he iterates on pseudo code with models.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [
+        "Emmet",
+        "jQuery",
+        "COBOL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3081,
+      "end": 3263,
+      "title": "Judge code by how often it runs",
+      "summary": "Theo argues most code wasn't worth writing unless run thousands of times. AI now makes one-off code worthwhile, like a 2,000-line script for NAS assets, while agents help explain hot paths in code that runs constantly.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 3195,
+          "text": "Most people using agents can't say which of their code runs often and which runs once.",
+          "kind": "claim"
+        },
+        {
+          "t": 3240,
+          "text": "Use AI differently for production code than for one-off tasks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3263,
+      "end": 3410,
+      "title": "Faster and better, wrap-up",
+      "summary": "Theo says important code should get better and throwaway code 10x more prolific. He reads Lars's conclusion and Jeremy Howard's quote, recommends Lars's blog, and says if AI isn't making you smarter you're using it wrong.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Lars Fey",
+        "Jeremy Howard"
+      ],
+      "claims": [
+        {
+          "t": 3377,
+          "text": "If AI isn't making you smarter, you are using it wrong.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 101,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "New fetch endpoint returns real page content as HTML, JSON or markdown where curl fails, plus cloud browsers and search for agents."
+    }
+  ]
+}
