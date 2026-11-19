@@ -1,0 +1,459 @@
+{
+  "video": {
+    "id": "CL0vkl8Sxvs",
+    "title": "I was wrong",
+    "url": "https://youtu.be/CL0vkl8Sxvs",
+    "date": "2026-01-27",
+    "duration": 2404,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Impact of AI on opinions"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor: Railway"
+      },
+      {
+        "start": 208,
+        "title": "Full stack type safety"
+      },
+      {
+        "start": 420,
+        "title": "Tailwind vs CSS-in-JS"
+      },
+      {
+        "start": 481,
+        "title": "React server components"
+      },
+      {
+        "start": 612,
+        "title": "Company YouTube channels"
+      },
+      {
+        "start": 726,
+        "title": "Browser and Electron apps"
+      },
+      {
+        "start": 1157,
+        "title": "Testing and code coverage"
+      },
+      {
+        "start": 1557,
+        "title": "Mocks and manual testing"
+      },
+      {
+        "start": 1676,
+        "title": "Unit tests and TDD"
+      },
+      {
+        "start": 1850,
+        "title": "TypeScript return types"
+      },
+      {
+        "start": 2017,
+        "title": "Pre-commit hooks"
+      },
+      {
+        "start": 2163,
+        "title": "Learning new codebases"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Revisiting old hot takes in the AI era",
+      "summary": "Theo says AI is changing how software is built, so he is re-rating his strongest past opinions, from React and full stack type safety to testing.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "React",
+        "TRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 70,
+      "end": 206,
+      "title": "Railway sponsor read",
+      "summary": "He one-click deploys an Umami template with Redis and Postgres on Railway in under 20 seconds. He says he almost worked there in 2021, and that Railway charges only for active CPU because it runs its own servers.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "Umami",
+        "Nix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 206,
+      "end": 408,
+      "title": "Full stack type safety matters more with AI",
+      "summary": "He defines full stack type safety via TRPC, server functions, Convex or OpenAPI codegen and rates the take 10 out of 10, because agents need a command that shows front end and back end disagree. He also says TypeScript is usually good enough on the back end and people reach for Rust too early.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TRPC",
+        "Convex",
+        "TanStack Start",
+        "GraphQL",
+        "openapi-ts",
+        "TypeScript",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "Without full stack type safety, AI agents build worse because they get no feedback when front end and back end disagree.",
+          "kind": "claim"
+        },
+        {
+          "t": 318,
+          "text": "Cross-language type safety via codegen will never be as reliable as one language where the LSP sees both sides.",
+          "kind": "claim"
+        },
+        {
+          "t": 364,
+          "text": "Use TypeScript on the back end if you can; it's rare to actually need a different language.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 408,
+      "end": 475,
+      "title": "Tailwind over CSS-in-JS is now default",
+      "summary": "His Tailwind take is no longer hot since nearly every AI tool defaults to it. Colocating styles, logic and UI in one component is why people who switch don't go back.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 469,
+          "text": "Everybody who moves to Tailwind never moves off it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 475,
+      "end": 606,
+      "title": "Server components confidence drops to 3-4",
+      "summary": "He hasn't built with server components in a while and now builds SPAs with React, Vite, TanStack Router and Convex. Server components demand too much knowledge of React, servers and browsers, so tools and agents struggle with them; he rates them 3 or 4 out of 10.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "React Server Components",
+        "Vite",
+        "TanStack Router",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 584,
+          "text": "Weak knowledge of server components leads to footguns, unlike React itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 606,
+      "end": 716,
+      "title": "Delete your company YouTube channel",
+      "summary": "He argues companies shouldn't run YouTube channels since people watch creators, not companies, and AI-era companies are wasting more marketing money than ever. Paying a creator a tenth as much would get more reach.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "YouTube"
+      ],
+      "claims": [
+        {
+          "t": 671,
+          "text": "A company YouTube channel won't get you new users.",
+          "kind": "claim"
+        },
+        {
+          "t": 694,
+          "text": "Engineers should stop making company YouTube videos and leave YouTube to creators.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 716,
+      "end": 1006,
+      "title": "Still defending Electron, Tauri is bad",
+      "summary": "Despite AI making native rewrites cheap, he still backs Electron for cross-platform code sharing and Chromium's rendering. Tauri apps break across OS browser engines and require Rust bindings, and Open Code devs are unhappy with it; native rewrites multiply bugs and tokens across three platforms.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electron",
+        "Chromium",
+        "Tauri",
+        "Open Code",
+        "Claude Code",
+        "SwiftUI",
+        "Zen",
+        "Notion",
+        "Ghostty",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 829,
+          "text": "He has yet to find a useful app built in Tauri.",
+          "kind": "claim"
+        },
+        {
+          "t": 939,
+          "text": "Rewrites from Electron to SwiftUI have often ended with worse text rendering performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1006,
+      "end": 1162,
+      "title": "Activity Monitor shows Electron isn't the hog",
+      "summary": "He shows Zen (Firefox-based) using the most memory with a 1.6 GB GPU helper, Cursor around 600 MB, and Codex Bar draining his CPU so he kills it. Notion uses less power than Discord, and he praises LosslessCut as a good Electron app.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zen",
+        "Cursor",
+        "Codex Bar",
+        "Notion",
+        "Discord",
+        "Ghostty",
+        "Wispr Flow",
+        "LosslessCut",
+        "FFmpeg"
+      ],
+      "claims": [
+        {
+          "t": 1096,
+          "text": "If someone talks heavy trash on Electron, there's a 95%+ chance they've never built anything useful.",
+          "kind": "claim"
+        },
+        {
+          "t": 1140,
+          "text": "Teams that make bad web apps won't make better apps in Rust.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1162,
+      "end": 1250,
+      "title": "Type safety is free testing for agents",
+      "summary": "Many old tests only checked wrong input types, which TypeScript now handles. Type errors let agents catch their own mistakes, like passing a number to a string function, and fix them without bothering you.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1205,
+          "text": "Type checking lets agents catch and fix mistakes from missing context on their own.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1250,
+      "end": 1547,
+      "title": "Code coverage and the Twitch rewrite story",
+      "summary": "At Twitch an 85% coverage bar blocked deleting a broken 100k-line feature at 90% coverage after he rewrote it in 2,000 fully tested lines. He now rates coverage-skepticism 6 out of 10 since AI puts consistent effort into tests, and TDD makes more sense when agents loop on tests.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1432,
+          "text": "The deprecated Twitch feature probably still sits in the codebase because deleting it lowered the coverage number.",
+          "kind": "claim"
+        },
+        {
+          "t": 1501,
+          "text": "Test-driven development makes more sense than ever because agents can run tests in a loop until they pass.",
+          "kind": "claim"
+        },
+        {
+          "t": 1525,
+          "text": "Write tests as part of the plan with the agent and read them, rather than asking an agent to blanket-test an untested codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1547,
+      "end": 1725,
+      "title": "Mocks, snapshots and manual testing",
+      "summary": "Mocks are less painful when agents generate them from type definitions and Effect eases dependency injection, though more code still means more bugs. Snapshot views are unchanged, and manual testing stays 10 out of 10; he'd pay for a tool that spins up an agent's branch in the right state.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 1615,
+          "text": "Codebase size correlates linearly with bug count while test coverage does not.",
+          "kind": "claim"
+        },
+        {
+          "t": 1682,
+          "text": "Manually test more, especially when AI writes your tests.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1703,
+          "text": "A tool that makes manually testing parallel agent branches easy would make good money.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1725,
+      "end": 1850,
+      "title": "Unit tests overrated take softened to 3",
+      "summary": "His unit-test take, which led to a debate with ThePrimeagen, drops to 3 out of 10 because AI handles the tedium and agents don't write useless tests the way testing-obsessed devs do. He adds a few more unit tests now, helped by Vitest.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "ThePrimeagen",
+        "Vitest",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1772,
+          "text": "AI agents are less inclined to write useless unit tests than developers are.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1850,
+      "end": 2021,
+      "title": "Return types in TypeScript now a 7",
+      "summary": "He once rated avoiding TypeScript return types 12 out of 10 and made a scripted video on it. Agents can't hover for inferred types, so explicit return types give them context; he drops it to about 7 but still dislikes ones that break inference.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TypeScript",
+        "ThePrimeagen",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1953,
+          "text": "Return types can help agents because they only see tokens and can't hover to get inferred types.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2021,
+      "end": 2158,
+      "title": "Pre-commit hooks good for agents only",
+      "summary": "Mandatory pre-commit hooks signal distrust of human devs, but as he lets agents touch git, type-check and test hooks keep agent commits in good states. He rates hooks 10 out of 10 for agents and 0 for humans, and links Husky to /dev/null himself.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Husky",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 2112,
+          "text": "If you don't trust agents to write good code, give them a pre-commit hook.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2158,
+      "end": 2362,
+      "title": "Learning a codebase through PRs and agents",
+      "summary": "He still says learn a codebase from merged pull requests and their comments, not the code tab. Asking agents where things are implemented now also works, and his channel manager Ben built Better Context (BTCA) to have agents browse downloaded repos; he rates the old take 7.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-skills"
+      ],
+      "things": [
+        "GitHub",
+        "Better Context",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 2225,
+          "text": "Combine reading merged PRs with asking an agent questions about the codebase to onboard faster.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2362,
+      "end": 2420,
+      "title": "Wrap-up on changing opinions",
+      "summary": "He reflects that his opinions shift as technology changes and asks viewers whether his takes were dumb or whether it's good to see them evolve.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Railway",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He has used Railway for years and deployed Umami with Postgres and Redis in under 20 seconds; billing covers only active CPU."
+    }
+  ]
+}

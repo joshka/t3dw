@@ -1,0 +1,77 @@
+{
+  "id": "CL0vkl8Sxvs",
+  "tldr": "Theo re-rated his old hot takes for AI coding; most testing takes softened, type safety and Electron held.",
+  "watch": "<b>Skim 20:50–35:58</b> for the testing, return type and pre-commit changes",
+  "summary": "Theo went through his best-known opinions and re-rated each one for building with AI agents. Full stack type safety went up to 10 out of 10, because agents need a command that tells them front end and back end disagree. He still defends Electron and says Tauri is bad, even though AI makes native rewrites cheap. Most of his anti-testing takes softened, because agents put the same effort into every test and can loop on them. Unit tests being overrated drops to 3, avoiding return types to about 7, and pre-commit hooks are now fine for agents. He still says manual testing and learning a codebase through merged PRs matter.",
+  "points": [
+    {
+      "t": 206,
+      "lead": "Full stack type safety is 10/10.",
+      "text": "Agents get no feedback if nothing checks that back end and front end agree",
+      "detail": "TRPC, server functions, Convex or OpenAPI codegen all work, though codegen across languages is never as good as one LSP seeing both sides. He also says TypeScript is usually good enough on the back end and people reach for Rust too early."
+    },
+    {
+      "t": 408,
+      "lead": "Tailwind is no longer a hot take.",
+      "text": "Almost every AI tool defaults to it, and colocated styles are why nobody switches back",
+      "detail": ""
+    },
+    {
+      "t": 483,
+      "lead": "Server components drop to 3 or 4.",
+      "text": "He now builds SPAs with React, Vite, TanStack Router and Convex",
+      "detail": "You need to understand React, servers and browsers deeply to use them, so people, tools and agents have struggled to adopt them."
+    },
+    {
+      "t": 724,
+      "lead": "Still backing Electron over Tauri.",
+      "text": "Native rewrites triple the bugs and tokens, Tauri needs Rust bindings and per-OS browser engines",
+      "detail": "The Open Code devs haven't been happy with Tauri. In Activity Monitor, Zen (Firefox-based) used the most memory with a 1.6 GB GPU helper, Cursor about 600 MB, and Notion less power than Discord ([16:46](https://youtu.be/CL0vkl8Sxvs?t=1006))."
+    },
+    {
+      "t": 1162,
+      "lead": "Type errors are free tests for agents.",
+      "text": "An agent that passes a number to a string function sees the error and fixes it itself",
+      "detail": ""
+    },
+    {
+      "t": 1250,
+      "lead": "Coverage skepticism drops to 6.",
+      "text": "AI writes tests with consistent effort, and TDD gives agents something to loop on",
+      "detail": "At Twitch an 85% coverage bar stopped him deleting a broken ~100k-line feature at 90% coverage after he rewrote it in 2,000 fully tested lines ([22:20](https://youtu.be/CL0vkl8Sxvs?t=1340))."
+    },
+    {
+      "t": 1547,
+      "lead": "Mocks are less painful now.",
+      "text": "Agents generate them from type definitions, Effect eases dependency injection",
+      "detail": "He still thinks they're overrated because more code means more bugs. Snapshot takes are unchanged, and manual testing stays 10 out of 10 ([27:40](https://youtu.be/CL0vkl8Sxvs?t=1660)). He'd pay for a tool that spins up an agent's branch in the right state."
+    },
+    {
+      "t": 1725,
+      "lead": "Unit tests overrated drops to 3.",
+      "text": "AI handles the tedium and doesn't write useless tests like testing-obsessed devs",
+      "detail": "This was the take that got him into a debate with ThePrimeagen. He now adds a few more unit tests, helped by Vitest."
+    },
+    {
+      "t": 1850,
+      "lead": "Avoiding return types drops to about 7.",
+      "text": "Agents can't hover for inferred types, so explicit return types give them context",
+      "detail": "He used to rate it 12 out of 10 and made one of his first scripted videos on it. He still dislikes return types that break inference."
+    },
+    {
+      "t": 2021,
+      "lead": "Pre-commit hooks are fine for agents.",
+      "text": "Type-check and test hooks keep agent commits in good states, still bad for humans",
+      "detail": "He still links Husky to /dev/null himself, and says not to tell agents the trick."
+    },
+    {
+      "t": 2158,
+      "lead": "Learn a codebase from merged PRs.",
+      "text": "Now combine that with asking agents where things are implemented, rated 7",
+      "detail": "His channel manager Ben built Better Context (BTCA), which downloads a repo and lets agents browse it to answer questions."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
