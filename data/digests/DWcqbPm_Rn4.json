@@ -1,0 +1,65 @@
+{
+  "id": "DWcqbPm_Rn4",
+  "tldr": "Theo, a lifelong Markdown fan, agrees with Brock's article that Markdown is a badly designed language.",
+  "watch": "<b>Skim 5:39–15:05</b> for the parsing and security problems",
+  "summary": "Theo used to submit his resume as a Markdown file on GitHub, and he reads Brock's article (about CommonMark) on why Markdown is still used now that agents talk in it. The article shows two Markdown documents with almost no syntax in common that render to the same output, and nested bold and italic that even Theo can't parse. Markdown has to ship an HTML parser for inline HTML, which leads to XSS bugs, and footnotes and reference links make its grammar context-sensitive. Brock wants a legible markup with no inline HTML, defined shortcodes and compile-time hooks inside a build system. Theo says the article made him realise how much he hates Markdown, and he admits a little temptation to make his own markup language.",
+  "points": [
+    {
+      "t": 294,
+      "lead": "Two syntaxes, same output.",
+      "text": "Two documents with almost no shared syntax besides a block quote render identically",
+      "detail": "Bold alone can be double stars, double underscores or B tags, and non-CommonMark parsers accept more."
+    },
+    {
+      "t": 382,
+      "lead": "T3 Chat fought these edge cases.",
+      "text": "Theo says Markdown rendering edge cases were absurdly hard, LaTeX's even worse",
+      "detail": ""
+    },
+    {
+      "t": 428,
+      "lead": "Stars can DoS a parser.",
+      "text": "A 6.9 severity ReDoS CVE in markdown-it, where one string takes 65,553 steps",
+      "detail": ""
+    },
+    {
+      "t": 521,
+      "lead": "Inline HTML drags in an HTML parser.",
+      "text": "Shipping Markdown means shipping HTML parsing too, widening the XSS attack surface",
+      "detail": "Theo found an iframe and an image tag wrapped in link brackets in his own blog posts ([10:28](https://youtu.be/DWcqbPm_Rn4?t=628)). He expects more exploits from the new parsers built because agents output Markdown."
+    },
+    {
+      "t": 724,
+      "lead": "Email legacy doubled the syntax.",
+      "text": "Two ways each to write headings, bold, horizontal rules and unordered lists",
+      "detail": "The article calls Markdown \"the C++ of markup languages\", which Theo says is entirely correct."
+    },
+    {
+      "t": 837,
+      "lead": "Footnotes make it context-sensitive.",
+      "text": "A definition later in the document changes how earlier text parses",
+      "detail": ""
+    },
+    {
+      "t": 905,
+      "lead": "Features turn it into a compiler.",
+      "text": "Footnotes, callouts, math and custom CSS add a dependency graph and execution engines",
+      "detail": "Theo likes Notion using Markdown syntax as hotkeys, though its Markdown export is broken."
+    },
+    {
+      "t": 1085,
+      "lead": "The proposed fix is a new markup.",
+      "text": "No inline HTML, defined shortcodes, compile-time hooks, all inside a build system",
+      "detail": "The author rejects plain text, MDX and reStructuredText."
+    },
+    {
+      "t": 1219,
+      "lead": "markdown.pl let XSS into Reddit.",
+      "text": "Gruber's script swapped MD5 hashes for tokens as escaping, which slipped past Reddit's filters",
+      "detail": "Jeff Atwood asked Gruber in 2012 to bless a better standard."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

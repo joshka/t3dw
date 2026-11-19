@@ -1,0 +1,258 @@
+{
+  "video": {
+    "id": "DWcqbPm_Rn4",
+    "title": "Markdown is a terrible language",
+    "url": "https://youtu.be/DWcqbPm_Rn4",
+    "date": "2026-04-27",
+    "duration": 1326,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with Markdown"
+      },
+      {
+        "start": 112,
+        "title": "CI workflow sponsor segment"
+      },
+      {
+        "start": 194,
+        "title": "Markdown's syntax issues"
+      },
+      {
+        "start": 458,
+        "title": "The dangers of inline HTML"
+      },
+      {
+        "start": 703,
+        "title": "Legacy and C++ comparisons"
+      },
+      {
+        "start": 830,
+        "title": "Parsing vs. using Markdown"
+      },
+      {
+        "start": 1058,
+        "title": "Proposed solutions"
+      },
+      {
+        "start": 1152,
+        "title": "Formal theory and history"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Theo's history as a Markdown advocate",
+      "summary": "Theo only applied to jobs where he could submit his Markdown resume from GitHub, credits John Gruber and Aaron Swartz, and introduces an article asking why we still use Markdown now that LLMs and agents communicate in it.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "Markdown",
+        "John Gruber",
+        "Aaron Swartz",
+        "LaTeX"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Markdown has gone too far once new file extensions were invented to embed other content in it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 190,
+      "title": "RWX sponsor read",
+      "summary": "RWX CI lets you trigger a cloud CI run from a local CLI command without committing, using its caching infra, and pairs with an agent skill so agents can run CI until it passes before pushing.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "agent-skills"
+      ],
+      "things": [
+        "RWX"
+      ],
+      "claims": []
+    },
+    {
+      "start": 190,
+      "end": 339,
+      "title": "Markdown's good parts and duplicate syntaxes",
+      "summary": "The article (focused on CommonMark) praises Markdown's legibility and near-zero learning curve, then shows two completely different syntaxes producing identical output. Theo explains which style he would write.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "CommonMark",
+        "Markdown",
+        "HTML"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "Feature creep exists because of unclear specifications.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 453,
+      "title": "Bold and italic ambiguity and ReDoS bugs",
+      "summary": "Bold can be written with double stars, double underscores or B tags, and nested emphasis is nearly unparseable. Theo says T3 Chat struggled with Markdown rendering edge cases, and the article cites a 6.9 severity ReDoS CVE in markdown-it where one string takes 65,553 steps.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "T3 Chat",
+        "markdown-it",
+        "CommonMark",
+        "LaTeX"
+      ],
+      "claims": [
+        {
+          "t": 360,
+          "text": "Handling Markdown rendering edge cases for T3 Chat was absurdly difficult, and LaTeX edge cases are even worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 453,
+      "end": 701,
+      "title": "Inline HTML and cross-site scripting risk",
+      "summary": "The article compares inline HTML in Markdown to inline assembly, arguing a Markdown parser must ship an HTML parser and expands XSS surface. Theo recalls Jacob Evans trying to serve one file as both GitHub profile and homepage, and finds cursed inline HTML (iframes, linked images) in his own blog posts.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "Jacob Evans",
+        "FFmpeg",
+        "Obsidian",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 678,
+          "text": "New vibe-coded Markdown parsers built because agents output Markdown are full of exploits and edge cases.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 701,
+      "end": 837,
+      "title": "Legacy email syntax and Markdown as C++",
+      "summary": "Markdown came from email and Usenet conventions, leaving two ways to write headings, bold, horizontal rules and unordered lists. The article calls it the C++ of markup languages, and Theo recommends a 2-hour OOP critique video he watched start to finish.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "Markdown",
+        "C++"
+      ],
+      "claims": [
+        {
+          "t": 767,
+          "text": "Markdown is effectively the C++ of markup languages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 905,
+      "title": "Footnotes make Markdown context-sensitive",
+      "summary": "A footnote or reference link defined later in the document changes how earlier text parses, which requires global resolution and moves Markdown from a context-free to a context-sensitive grammar.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "CommonMark"
+      ],
+      "claims": [
+        {
+          "t": 883,
+          "text": "Reference links and footnotes make Markdown a context-sensitive grammar.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 905,
+      "end": 1062,
+      "title": "Rendering complexity, Obsidian and Notion",
+      "summary": "Vanilla Markdown needs only a transliterator, but footnotes, callouts, math and custom CSS turn it into a compiler with a dependency graph. Theo likes Notion using Markdown syntax as hotkeys though its export is broken, and recoils at async Markdown and DataView JS.",
+      "kind": "reaction",
+      "topics": [
+        "obsidian"
+      ],
+      "things": [
+        "Obsidian",
+        "Notion",
+        "DataView JS"
+      ],
+      "claims": [
+        {
+          "t": 972,
+          "text": "Notion's use of Markdown syntax as a hotkey layer while typing is good, but its Markdown export is broken.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1062,
+      "end": 1195,
+      "title": "Proposed fix and formal language detour",
+      "summary": "The author rejects plain text, MDX and reStructuredText, proposing a legible markup with no inline HTML, defined shortcodes and compile-time hooks inside a build system. He defines programming languages as Turing complete, which Theo jokes makes Markdown one.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "MDX",
+        "reStructuredText",
+        "OpenClaw"
+      ],
+      "claims": [
+        {
+          "t": 1130,
+          "text": "A proper build system around a saner markup language with compile-time hooks could fix most Markdown problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1195,
+      "end": 1270,
+      "title": "Jeff Atwood's 2012 plea and markdown.pl bugs",
+      "summary": "Jeff Atwood asked Gruber in 2012 to bless a better standard. Gruber's markdown.pl replaced MD5 hashes with tokens as an escaping mechanism, which let an XSS attack through Reddit's filters.",
+      "kind": "reaction",
+      "topics": [],
+      "things": [
+        "Jeff Atwood",
+        "John Gruber",
+        "Reddit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1270,
+      "end": 1330,
+      "title": "Wrap-up and temptation to invent a markup",
+      "summary": "Theo thanks author Brock, recommends the blog, and admits slight temptation to rewrite his stuff in HTML or invent his own markup language.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Brock"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "RWX",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Its CLI runs CI in the cloud from local code without committing, and an agent skill lets agents loop until CI passes."
+    }
+  ]
+}
