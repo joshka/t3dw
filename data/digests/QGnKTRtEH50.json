@@ -1,0 +1,71 @@
+{
+  "id": "QGnKTRtEH50",
+  "tldr": "Cursor's Composer 2 is a heavily post-trained Kimi K2.5, and Theo says Cursor should have said so.",
+  "watch": "<b>Skim 12:51–26:42</b> for the license, compute split and Fireworks loophole",
+  "summary": "Someone found that Cursor's new Composer 2 model was named Kimi K2.5 RL 0317 S515 fast in its API, which revealed an undisclosed base from Moonshot. Lee Rob confirmed the open-source base and said Cursor complies with Kimi's modified MIT license through its inference partner Fireworks, and Moonshot congratulated Cursor. Cursor says the base was a quarter of the compute, with 3x more spent on post-training, and the result beats Opus 4.5 and 4.6 on Terminal Bench 2 at a tenth of Opus 4.6's price. Theo, a Cursor investor, ties the move to Anthropic subsidizing its $200 plan so heavily that Cursor needs cheaper inference. He blames unclear license terms, weak disclosure from Fireworks and Cursor's own poor disclosure, and expects other companies to do the same.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "The API name gave it away.",
+      "text": "Composer 2's identifier read Kimi K2.5 RL 0317 S515 fast",
+      "detail": "Theo discloses at [1:09](https://youtu.be/QGnKTRtEH50?t=69) that he is an investor in Cursor and isn't paid to cover this."
+    },
+    {
+      "t": 403,
+      "lead": "Claude subsidies squeeze Cursor.",
+      "text": "Cursor estimates the $200 Claude Code plan now buys about $5,000 of compute, up from $2,000",
+      "detail": "Cursor sells enterprise subscriptions and needs good relations with the labs, so it can't match that at API prices ([8:39](https://youtu.be/QGnKTRtEH50?t=519))."
+    },
+    {
+      "t": 610,
+      "lead": "Chat histories are Cursor's leverage.",
+      "text": "He guesses about half of Anthropic prompts through Cursor are usable for training",
+      "detail": "Anthropic claimed 150,000 exchanges let DeepSeek distill Claude. Theo says Cursor has hundreds of thousands of times more data. Privacy mode does block this."
+    },
+    {
+      "t": 795,
+      "lead": "Kimi's license requires attribution.",
+      "text": "Products over 100 million monthly users or $20 million monthly revenue must display Kimi K2.5",
+      "detail": "A Moonshot employee seemed unaware of Cursor's use. Theo notes the clause is untested in court and a middleman company could sidestep it."
+    },
+    {
+      "t": 977,
+      "lead": "Composer 2 is good and cheap.",
+      "text": "Beats Opus 4.5 and 4.6 on Terminal Bench 2, 80 to 100 TPS, $0.50 in and $2.50 out",
+      "detail": "That's 10x cheaper than Opus 4.6. Its designs on Dara's comparison site are slightly better than Kimi K2.5's, though Opus 4.6 with the design skill is still most reliable."
+    },
+    {
+      "t": 1089,
+      "lead": "Most of the compute was post-training.",
+      "text": "The Kimi K2.5 base was a quarter of the total, with 3x more added on top",
+      "detail": "Labs often reuse a pre-training base (GPT-5 to 5.1, Gemini 3 to 3.1), but frontier-level results from post-training someone else's model is new."
+    },
+    {
+      "t": 1266,
+      "lead": "Fireworks is the middleman.",
+      "text": "Cursor follows the license through Fireworks' terms, and Moonshot called it authorized",
+      "detail": "This is the workaround Theo predicted, legal but outside the spirit of the license."
+    },
+    {
+      "t": 1356,
+      "lead": "Cursor should have disclosed it.",
+      "text": "He wanted them to explain Composer 2 as a heavily post-trained Kimi K2.5",
+      "detail": "Open models run about 20% dumber for 20x cheaper, which is why companies escaping subsidy wars will keep doing this ([24:30](https://youtu.be/QGnKTRtEH50?t=1470))."
+    },
+    {
+      "t": 1536,
+      "lead": "Open-weight labs may pull back.",
+      "text": "Agrees with Dax that labs may rethink releases if Cursor earns more from Kimi than Moonshot",
+      "detail": "He credits open-weight models for the cost improvements across flagship models."
+    },
+    {
+      "t": 1602,
+      "lead": "Everyone screwed up.",
+      "text": "Unclear license, weak enforcement by Fireworks, poor disclosure by Cursor",
+      "detail": "He expects Cursor and many other companies to do something like this again."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
