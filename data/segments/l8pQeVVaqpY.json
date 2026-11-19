@@ -1,0 +1,533 @@
+{
+  "video": {
+    "id": "l8pQeVVaqpY",
+    "title": "Open source is dying",
+    "url": "https://youtu.be/l8pQeVVaqpY",
+    "date": "2026-03-14",
+    "duration": 2426,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "AI threatens open source"
+      },
+      {
+        "start": 81,
+        "title": "Blacksmith CI sponsorship"
+      },
+      {
+        "start": 193,
+        "title": "Pull request spam analysis"
+      },
+      {
+        "start": 441,
+        "title": "Changing user demographics"
+      },
+      {
+        "start": 733,
+        "title": "Maintainer burnout risk"
+      },
+      {
+        "start": 989,
+        "title": "GitHub platform limitations"
+      },
+      {
+        "start": 1171,
+        "title": "Vouching as a solution"
+      },
+      {
+        "start": 1470,
+        "title": "Maintaining new contributor access"
+      },
+      {
+        "start": 1617,
+        "title": "Declining funding for projects"
+      },
+      {
+        "start": 1799,
+        "title": "The Open Source Pledge"
+      },
+      {
+        "start": 2082,
+        "title": "Treating maintainers with respect"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "AI is hurting open source",
+      "summary": "Theo says he owes his career to open source and that AI's impact on it is bad. He cites Tailscale auto-closing external PRs, Node.js tightening bug report requirements due to AI spam, and Tailwind's funding drama.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "Tailscale",
+        "Node.js",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "If the current trend continues it could destroy open source and software as a whole, no matter how good AI gets.",
+          "kind": "prediction"
+        },
+        {
+          "t": 67,
+          "text": "Experienced developers should push back to stop this spiral from killing open source.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 180,
+      "title": "Blacksmith sponsor read",
+      "summary": "T3 Code gets so many PRs that CI cost and wait times are a problem. Blacksmith's onboarding filed a one-line PR switching runners, cutting CI from about 2.5 minutes to under a minute, and its dashboard helped find flaky tests.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub Actions"
+      ],
+      "claims": [
+        {
+          "t": 111,
+          "text": "Blacksmith makes GitHub Actions twice as fast at half the cost, about 75% savings.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 180,
+      "end": 266,
+      "title": "PR spam on the T3 Code repo",
+      "summary": "Theo outlines four problems: PR spam, angrier non-technical users, install versus prompt, and funding. T3 Code, public for 5 days, has 150 open PRs and got 100 PRs a day for the first 2 days despite saying it wasn't accepting contributions, echoing tldraw closing external contributions.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "tldraw"
+      ],
+      "claims": [
+        {
+          "t": 223,
+          "text": "T3 Code received about 100 PRs a day for its first two days despite stating it was not accepting contributions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 266,
+      "end": 357,
+      "title": "AI PRs erode understanding of the codebase",
+      "summary": "Each merged change you only partly understand lowers your grasp of the whole system, and coding with agents plus merging others' agent-written PRs makes this compound. Two reviewers cannot properly review 150 PRs, though 33 contributors in 5 days is a real upside.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "agent-friendly-codebases",
+        "t3-code"
+      ],
+      "things": [
+        "Julius",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "Repeatedly merging changes you don't fully understand quickly leaves you understanding little of your own codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 357,
+      "end": 447,
+      "title": "Weekend triage and fork-to-star ratio",
+      "summary": "Theo spent most of a weekend triaging PRs and issues, was wiped out Monday, and brought on two people to help. T3 Code has over a 10% fork-to-star ratio, which he thought was unusual until checking React and TypeScript showed similar ratios.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "React",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 401,
+          "text": "React and TypeScript have roughly the same 10% fork-to-star ratio as T3 Code, contrary to Theo's intuition.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 624,
+      "title": "Non-devs now asking garbled tech questions",
+      "summary": "Starting from the viral Reddit post demanding an EXE instead of code, Theo polls chat on whether they get more or fewer tech questions since AI. He gets fewer, but they now come from vibe coders building apps and are full of misused jargon that is hard to parse.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Reddit",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 557,
+          "text": "Theo gets significantly fewer tech questions from friends and family since AI, but the remaining ones are harder to parse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 624,
+      "end": 737,
+      "title": "Confused and entitled new users burden maintainers",
+      "summary": "Users are confused that a T3 Chat sub doesn't work in T3 Code or that a ChatGPT sub doesn't give API access, and question quality in create-t3-app and tRPC channels has dropped. He reads a Reddit comment hallucinating that he said Next.js replaced React, calling these new coders entitled and toxic.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Code",
+        "ChatGPT",
+        "create-t3-app",
+        "tRPC",
+        "Next.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 668,
+          "text": "The quality of questions in create-t3-app and tRPC communities has dropped meaningfully.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 737,
+      "end": 849,
+      "title": "Bad-etiquette PR and the aftermath",
+      "summary": "Someone filed a PR fixing a stale to-do.md that broke other things, then tagged Theo and two recent contributors. Theo replied harshly, the contributor claimed decades of experience and insulted him, then made an alt account after being blocked.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 782,
+          "text": "Tagging maintainers to chase a PR makes them less likely to merge it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 849,
+      "end": 985,
+      "title": "Maintainer burnout and the XZ backdoor",
+      "summary": "Using the XKCD dependency comic, Theo says the lone maintainer's job just got harder. He retells the XZ backdoor, where fake accounts pressured the maintainer until Jia Tan took over, and says AI PR spam makes such social engineering far easier.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "XKCD",
+        "XZ",
+        "Jia Tan"
+      ],
+      "claims": [
+        {
+          "t": 939,
+          "text": "AI makes it much easier to run sock-puppet pressure campaigns that drive maintainers to give up projects.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 985,
+      "end": 1168,
+      "title": "GitHub's moderation tools versus Twitch",
+      "summary": "GitHub only added spam detection and contributor bans after Theo's video on porn-link spam in ShadcnUI's PRs. He contrasts this with Twitch's Mod View and automod queue, which his team of four built in 7 months, and calls YouTube's tools weak and GitHub's non-existent.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "GitHub",
+        "ShadcnUI",
+        "Twitch",
+        "YouTube"
+      ],
+      "claims": [
+        {
+          "t": 985,
+          "text": "GitHub is doing nothing meaningful to solve the open source spam problem.",
+          "kind": "claim"
+        },
+        {
+          "t": 1123,
+          "text": "A team of four built better moderation tools for Twitch in 7 months than GitHub built in 10 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1168,
+      "end": 1235,
+      "title": "PR stats as contributor reputation",
+      "summary": "Reese, now at Open Code and creator of AnswerOverflow, built PR stats showing a contributor's merge rate and history. Theo likes it but says karma is fakeable and can lock out newcomers.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "PR stats",
+        "Reese",
+        "Open Code",
+        "AnswerOverflow",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1212,
+          "text": "Contribution karma is easy to fake and can block new contributors, so it can't be the whole solution.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1235,
+      "end": 1436,
+      "title": "Vouch filters T3 Code PRs",
+      "summary": "Mitchell Hashimoto's Vouch runs as a workflow and labels PRs from vouched users; filtering to trusted cut T3 Code's open PRs from 150 to 43. Theo shows small, well-described PRs from Ben Bandit and Maria as ideal and adds Maria to the vouched file.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Vouch",
+        "Mitchell Hashimoto",
+        "Ghostty",
+        "Terraform",
+        "Ben Bandit",
+        "Maria",
+        "T3 Code",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 1280,
+          "text": "Filtering to vouched contributors reduced T3 Code's open PRs from 150 to 43.",
+          "kind": "claim"
+        },
+        {
+          "t": 1348,
+          "text": "One-to-five-line PRs that clearly state what and why are the best kind.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1436,
+      "end": 1528,
+      "title": "Anti-slop and keeping room for newcomers",
+      "summary": "Anti-slop scans PRs to flag AI slop but likely needs AI itself, so costs could escalate. Theo wants solutions that still let new contributors break in, and notes good contributors stand out quickly.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "anti-slop"
+      ],
+      "claims": [
+        {
+          "t": 1458,
+          "text": "Solutions that block newcomers risk open source evaporating when current maintainers leave.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1528,
+      "end": 1614,
+      "title": "Hacktoberfest forever and GitHub's duty",
+      "summary": "Theo says AI PR spam feels like permanent Hacktoberfest, recalling his \"don't contribute to open source\" video that maintainers thanked him for. He wants GitHub to build these tools into the platform instead of burdening maintainers.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Hacktoberfest",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1571,
+          "text": "GitHub needs to build anti-spam tools into the platform.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1614,
+      "end": 1792,
+      "title": "AI shrinks open source funding",
+      "summary": "Maintainer income from courses has dried up, and Theo admits he paid Tailwind about $150 once for its UI kit and would now just have Claude rebuild components. He built T3 Code inspired by Conductor and Codex Monitor rather than contributing, showing how AI cuts the funnel to maintainers.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Tailwind",
+        "Tailwind Plus",
+        "Claude",
+        "Conductor",
+        "Codex Monitor",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1680,
+          "text": "Theo would almost certainly not buy Tailwind Plus today because he can have Claude build the UI instead.",
+          "kind": "claim"
+        },
+        {
+          "t": 1769,
+          "text": "Open source upsides have dropped while maintenance burden has risen sharply.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1792,
+      "end": 1902,
+      "title": "The Open Source Pledge",
+      "summary": "Companies in the Open Source Pledge pay at least $2,000 per developer per year to maintainers and self-report it. Convex gives $7,692 per dev and Frontend Masters $10,000; Theo urges readers to push their bosses to join.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Open Source Pledge",
+        "Sentry",
+        "Convex",
+        "Frontend Masters",
+        "CodeRabbit",
+        "Railway",
+        "Astral",
+        "Void Zero",
+        "Bolt"
+      ],
+      "claims": [
+        {
+          "t": 1858,
+          "text": "Developers at companies with money should get their companies to sign the Open Source Pledge.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1902,
+      "end": 2080,
+      "title": "Help maintainers by triaging, not PRs",
+      "summary": "The bottleneck is validating PRs, and GitHub doesn't even show line counts in the list view. Theo shows Ben Bandit reproducing an issue, linking duplicate PRs, and giving UX feedback, and says such contributors quickly earn trust.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Ben Bandit",
+        "Maria",
+        "Julius",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2012,
+          "text": "Commenting on stale issues to confirm they're fixed is very helpful to maintainers.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2080,
+      "end": 2304,
+      "title": "Be nice to maintainers, Theo's origin story",
+      "summary": "Theo got known by DMing Fred Schott and Ryan Carniato with writing feedback when he had about 500 followers. He says fan thank-you messages keep him going and asks viewers to genuinely thank maintainers.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Fred Schott",
+        "Astro",
+        "Ryan Carniato",
+        "Solid",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 2261,
+          "text": "Thank maintainers genuinely, not with AI-written praise.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2304,
+      "end": 2414,
+      "title": "Why reaching out matters",
+      "summary": "Theo's DM reply rate stayed flat from 1,000 to 300,000 followers until Twitter's encrypted DM update hurt it. Short thank-you notes keep maintainers from burning out.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 2347,
+          "text": "Theo's reply rate to cold DMs stayed roughly the same from 1,000 to 300,000 followers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2414,
+      "end": 2430,
+      "title": "Pay and thank maintainers, sign-off",
+      "summary": "Be nice to people who build your software, pay them if you can, and thank them either way.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Onboarding auto-filed a one-line runner change for T3 Code, cutting CI from about 2.5 minutes to under a minute and helping identify flaky tests."
+    }
+  ]
+}
