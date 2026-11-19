@@ -1,0 +1,77 @@
+{
+  "id": "Noo0NWD0gHU",
+  "tldr": "GPT-5.6 Sol works better in Claude Code than in Codex, and Theo blames Codex's system prompt.",
+  "watch": "<b>Skim 6:06–23:47</b> for the design comparison and the Codex prompt readings",
+  "summary": "Theo has been running GPT-5.6 Sol inside Claude Code instead of Codex. He started for Claude Code's workflows, which used about a fourth of the tokens of Codex's Ultra mode on the same task. The same model also designed noticeably better pages there, even though Claude Code's system prompt has no design guidance. Codex's prompt had a long front-end section dictating card radius, icons and page layout, plus a line that causes its 30-second timers. OpenAI removed the front-end section after he complained, and he plans to hand-write a replacement Codex prompt. He calls Claude Code's workflows the best sub-agent orchestration he has seen, and says this was a fun experiment, not advice to stop using Codex directly.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Workflows beat Codex sub-agents.",
+      "text": "Claude Code workflows used about a fourth of the tokens of Ultra for the same task",
+      "detail": "In a workflow the model writes one JavaScript file defining stages, prompts and sub-agents, so it actually ends. Codex's V2 sub-agents copy the whole context and nest named sub-agents with message passing, and Ultra \"can just go forever\" ([5:20](https://youtu.be/Noo0NWD0gHU?t=320))."
+    },
+    {
+      "t": 366,
+      "lead": "Sol designs better in Claude Code.",
+      "text": "A page that looked Claude-made was GPT-5.6 Sol in Claude Code; its Codex page was worse",
+      "detail": "He calls both pages slop, but the Codex one hurts more."
+    },
+    {
+      "t": 430,
+      "lead": "Claude Code has no design guidance.",
+      "text": "\"Front-end\" appears three times, once for testing UI in a browser, twice as memory examples",
+      "detail": ""
+    },
+    {
+      "t": 564,
+      "lead": "Codex's front-end rules got removed.",
+      "text": "OpenAI deleted the section after he complained to a friend on the Codex team",
+      "detail": "The rules told the model to make SaaS and CRM tools quiet and utilitarian, keep cards at 8px radius or less, use Lucide icons, skip in-app explanatory text and landing pages, and build hero pages with full-bleed images. He says this is why Codex pages all look the same, and it was sent with every prompt until the day before."
+    },
+    {
+      "t": 840,
+      "lead": "He's hand-writing a Codex prompt.",
+      "text": "No AI-generated text, done by the end of the week, shared if it works",
+      "detail": ""
+    },
+    {
+      "t": 886,
+      "lead": "The prompt causes 30-second timers.",
+      "text": "A line says to give user updates every 30 seconds",
+      "detail": "Claude Code's scheduled wake-up instead tells the model how to pick a delay ([23:02](https://youtu.be/Noo0NWD0gHU?t=1382))."
+    },
+    {
+      "t": 1000,
+      "lead": "Models rate the Codex prompt poorly.",
+      "text": "Sol in Claude Code gave it 7/10 for Codex, 4/10 as a general prompt, 3/10 as portable",
+      "detail": "It said the front-end section takes about a quarter of the prompt and the ban on instructional text kills empty states and onboarding. Theo blames its autonomy section for Codex building during planning ([18:33](https://youtu.be/Noo0NWD0gHU?t=1113)). OpenAI said the 5.5 prompt won't change because it was used in training."
+    },
+    {
+      "t": 1205,
+      "lead": "Claude Code's prompt is decent.",
+      "text": "Short answers to exploratory questions, minimal comments, check before irreversible actions",
+      "detail": "He mentions Matt Schumer's user folder being deleted by Sol running Ultra in Codex."
+    },
+    {
+      "t": 1450,
+      "lead": "Few gotchas with Sol in Claude Code.",
+      "text": "It loses track slightly more and mishandles markdown, like repeated list numbers",
+      "detail": "It also doesn't report token usage until done, unlike Fable ([27:34](https://youtu.be/Noo0NWD0gHU?t=1654))."
+    },
+    {
+      "t": 1586,
+      "lead": "Ask explicitly for workflows.",
+      "text": "Sol runs them well but needs to be told, including which models to use",
+      "detail": "He plans to add model names like Sol and Terra to his global agents file."
+    },
+    {
+      "t": 1677,
+      "lead": "Other harnesses lack orchestration.",
+      "text": "Pi makes you build it yourself, Open Code's sub-agents are hard-coded and weak",
+      "detail": "Oh My Pi froze his terminal for 2 minutes printing a 150-page changelog."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

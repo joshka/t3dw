@@ -1,0 +1,440 @@
+{
+  "video": {
+    "id": "Noo0NWD0gHU",
+    "title": "I need you to hear me out (it’s REALLY good)",
+    "url": "https://youtu.be/Noo0NWD0gHU",
+    "date": "2026-07-16",
+    "duration": 1848,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why Claude Code over Codex"
+      },
+      {
+        "start": 100,
+        "title": "Sponsor: CodeRabbit"
+      },
+      {
+        "start": 182,
+        "title": "Codex subagent limitations"
+      },
+      {
+        "start": 378,
+        "title": "Design quality and the prompt"
+      },
+      {
+        "start": 516,
+        "title": "The Codex system prompt disaster"
+      },
+      {
+        "start": 887,
+        "title": "Prompt failures and consequences"
+      },
+      {
+        "start": 1201,
+        "title": "Comparing Claude Code's prompt"
+      },
+      {
+        "start": 1438,
+        "title": "Gotchas and real-world usage"
+      },
+      {
+        "start": 1667,
+        "title": "Conclusion and future setups"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Using GPT-5.6 Sol inside Claude Code",
+      "summary": "Theo has been running GPT-5.6 Sol in Claude Code instead of Codex and says the results broke him. He credits Claude Code's sub-agents, system prompt and integrations, and promises setup plus reasons he's frustrated with Codex.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-5.6 Sol",
+        "Pi"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Claude Code's advantage over Codex comes from how it handles sub-agents, its system prompt and integrations, beyond a nicer UI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 180,
+      "title": "CodeRabbit review platform sponsor read",
+      "summary": "CodeRabbit now has a full review website that splits a PR into layers of related changes with summaries, priorities and side guides, meant for huge PRs that GitHub's alphabetical file list handles badly.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 180,
+      "end": 366,
+      "title": "Codex sub-agents versus Claude Code workflows",
+      "summary": "Theo still recommends the Codex desktop app as a starting point, but dislikes Codex sub-agents: V1 is simple, V2 copies full context and nests named sub-agents with message passing. Claude Code workflows have the model write a JavaScript file defining stages and sub-agents, which ends cleanly and used about a fourth of the tokens of Ultra for the same task.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "T3 Code",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 203,
+          "text": "The Codex desktop app on a Codex subscription is the best starting point for most people getting into agentic engineering.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 320,
+          "text": "Workflows in Claude Code produce the same or better output than Codex Ultra at roughly a quarter of the token usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 366,
+      "end": 430,
+      "title": "GPT-5.6 Sol designs better in Claude Code",
+      "summary": "Theo shows a page that looks Claude-made and a worse page from GPT-5.6 Sol in Codex, then reveals the first was also GPT-5.6 Sol, running inside Claude Code.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Claude Code",
+        "Codex",
+        "Fable 5",
+        "Opus 5.5",
+        "GLM 5.3"
+      ],
+      "claims": [
+        {
+          "t": 409,
+          "text": "The same model produced noticeably better design in Claude Code than in Codex.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 430,
+      "end": 520,
+      "title": "Claude Code prompt has no design guidance",
+      "summary": "Searching the Claude Code system prompt, 'front-end' appears three times: once telling the model to start the dev server and test UI changes in a browser, twice as memory examples. There's no design guidance at all.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 453,
+          "text": "Claude Code's system prompt contains no front-end design guidance, only an instruction to verify UI changes in a browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 520,
+      "end": 677,
+      "title": "Codex prompt's front-end guidance gets removed",
+      "summary": "Theo reads the Codex system prompt and a cached copy of its front-end section, which OpenAI removed after he complained to a friend there. It tells the model to build with empathy and make SaaS and CRM tools quiet and utilitarian, which GPT models then always do.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 564,
+          "text": "OpenAI removed the front-end guidance from the Codex system prompt after Theo complained about it.",
+          "kind": "claim"
+        },
+        {
+          "t": 654,
+          "text": "Telling the model SaaS apps must look quiet and utilitarian makes every Codex SaaS design look that way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 677,
+      "end": 793,
+      "title": "Codex prompt's prescriptive UI rules",
+      "summary": "The removed guidance dictated specific controls, card border radius of 8 pixels or less, Lucide icons, no in-app explanatory text, no landing pages, and hero pages with a full-bleed image and the brand name in the H1. Theo says this is why Codex pages all look the same.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Lucide"
+      ],
+      "claims": [
+        {
+          "t": 768,
+          "text": "Codex-designed pages look alike because the system prompt dictated exactly how to structure them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 793,
+      "end": 886,
+      "title": "Writing a Codex system prompt by hand",
+      "summary": "This text shipped with every Codex prompt until the day before, burning huge numbers of tokens. Theo is hand-writing a replacement Codex system prompt within the week, plans to share it, and finds 'cards' six times and 'card' 12 times in the old one.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 840,
+          "text": "System prompts, global prompts and skills should be written by hand, not generated by AI.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 840,
+          "text": "Theo will finish a hand-written Codex system prompt within a week and share it if it works.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 886,
+      "end": 1000,
+      "title": "Codex 30-second timers come from prompt",
+      "summary": "Codex's habit of setting 30-second timers traces to a prompt line saying to give user updates every 30 seconds. Theo apologizes to the Pi team and notes the prompt mentions goblins more often than Claude Code's mentions front-end.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Pi",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 909,
+          "text": "Codex's fixation on 30-second timers comes from a system prompt instruction to update the user every 30 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1000,
+      "end": 1205,
+      "title": "Models rate the Codex system prompt",
+      "summary": "GPT-5.6 Sol in Claude Code rated it 7/10 for the Codex runtime, 4/10 as a general coding agent prompt and 3/10 as portable, noting the front-end section takes about a quarter of the prompt and bans helpful instructional text. Theo blames its autonomy section for Codex building during planning, and OpenAI said the 5.5 prompt won't change because it was used in training.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Fable 5",
+        "Claude Code",
+        "Codex",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1044,
+          "text": "The front-end section consumed about a quarter of the Codex prompt even on CLI or backend tasks.",
+          "kind": "claim"
+        },
+        {
+          "t": 1091,
+          "text": "Codex produces poor empty states because the prompt bans visible instructional text.",
+          "kind": "claim"
+        },
+        {
+          "t": 1113,
+          "text": "The prompt's autonomy and persistence rules make Codex start implementing during early planning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1205,
+      "end": 1427,
+      "title": "Claude Code's system prompt walkthrough",
+      "summary": "Theo reads Claude Code's prompt: short answers to exploratory questions, prefer editing files, no comments unless the why is non-obvious, check before irreversible actions, and a scheduled wake-up with no fixed delay. He finds it decent, and mentions Matt Schumer's user folder deleted by GPT-5.6 Sol running Ultra in Codex.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Matt Schumer",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1404,
+          "text": "The Codex system prompt should be deleted and rewritten from scratch with intense benchmarks and history audits.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1427,
+      "end": 1586,
+      "title": "Gotchas running GPT-5.6 Sol in Claude Code",
+      "summary": "Problems are fewer than expected. GPT-5.6 Sol sometimes loses track a bit more and mishandles Claude Code's markdown, rendering links oddly and repeating list numbers, but it did correctly use his HTML plan skill and post plan host.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-skills",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Claude Code",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1563,
+          "text": "GPT-5.6 Sol does not handle markdown formatting correctly in Claude Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1586,
+      "end": 1677,
+      "title": "Prompting GPT-5.6 Sol to use workflows",
+      "summary": "GPT-5.6 Sol runs workflows well but needs explicit instruction, so Theo asks it to analyze the Codex codebase with GPT-5.6 Sol, Terra and Fable 5 on high reasoning and plans to add model names to his global agents file. GPT models also don't report token usage until done, unlike Fable.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Terra",
+        "Fable 5",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1630,
+          "text": "Tell Claude Code what you mean by model names like Sol and Terra in your system prompt or agents file so it orchestrates properly.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1677,
+      "end": 1773,
+      "title": "Why not Open Code or Pi",
+      "summary": "Other harnesses don't solve sub-agent orchestration. Oh My Pi froze his terminal for 2 minutes dumping a 150-page changelog, Pi requires building orchestration yourself, and Open Code has weak hard-coded sub-agents. Claude Code's workflows are the best orchestration he has seen.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "Pi",
+        "Oh My Pi",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1725,
+          "text": "Claude Code workflows are the best implementation of sub-agent orchestration for real work that Theo has seen.",
+          "kind": "claim"
+        },
+        {
+          "t": 1749,
+          "text": "Workflows are not hard to build and others could implement them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1773,
+      "end": 1860,
+      "title": "CLI proxy API, Grok Build, sign-off",
+      "summary": "CLI proxy API also supports other subscriptions, such as Grok Build via the $20 a month Twitter Premium plan, which Theo calls a good value. He says this was an experiment rather than advice to use Codex only through Claude Code, and asks viewers if they'll try it.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "CLI proxy API",
+        "Grok",
+        "Claude Code",
+        "Codex",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1795,
+          "text": "The $20 a month Twitter Premium plan gives a large amount of usage with Grok Build.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "CodeRabbit's review website splits PRs into prioritized layers with summaries and guides, making large PRs easier to review than GitHub."
+    }
+  ]
+}
