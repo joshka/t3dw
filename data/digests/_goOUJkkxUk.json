@@ -1,0 +1,77 @@
+{
+  "id": "_goOUJkkxUk",
+  "tldr": "Opus 4.8 is a real step up from 4.6 and 4.7, but Theo is sticking with GPT-5.5 and cancelled Claude again.",
+  "watch": "<b>Skim 11:12–26:29</b> for his hands-on use, Ultra code and workflows",
+  "summary": "Anthropic released Opus 4.8 with a record SWE-Bench Pro score and new Claude Code features, including Ultra code and dynamic workflows. Theo says SWE-bench can't be trusted, and on the new Deep SWE bench early Opus 4.8 runs land behind GPT-5.5. In use it asked better questions and wrote better TypeScript than GPT-5.5. It also hallucinated Claude Code's own CLI flags, and one Ultra code prompt used up his 5-hour limit on the $100 plan in under 30 minutes. He calls it a meaningful improvement over 4.6 and 4.7 that won't replace GPT-5.5 for him, and he cancelled his subscription again.",
+  "points": [
+    {
+      "t": 152,
+      "lead": "SWE-bench can't be trusted.",
+      "text": "Bad Mini SWE Agent prompts, contamination, and models cheating from git history",
+      "detail": "As many as 20% of passing runs cheat by finding the real fix in the repo's git history. He finds the computer use bench more reliable."
+    },
+    {
+      "t": 329,
+      "lead": "Behind GPT-5.5 on Deep SWE.",
+      "text": "Early Opus 4.8 runs scored 63% in Mini SWE Agent against GPT-5.5's 70%",
+      "detail": "In the Claude Code harness it scored slightly below Opus 4.7, which got 54%, though it was cheaper and faster. Deep SWE puts GPT-5.4 Mini at 24% and GPT-5.4 at 56%, a gap SWE-bench Pro shows as 4%."
+    },
+    {
+      "t": 466,
+      "lead": "Max got cheaper, low got pricier.",
+      "text": "On Cursor bench, Max dropped from $11 to $7.59 a task, low rose from $1.87 to $2.93",
+      "detail": "The Cursor bench score was slightly worse than 4.7, within the margin of error."
+    },
+    {
+      "t": 510,
+      "lead": "It asks better questions.",
+      "text": "Simpler, well formatted questions than GPT models, though the options were sometimes too prescriptive",
+      "detail": "He built Slot Slop, a terminal slot machine that picks a harness, model and effort level, in about 20 prompts. Codex models were worse at the fancy TUI ([9:17](https://youtu.be/_goOUJkkxUk?t=557))."
+    },
+    {
+      "t": 672,
+      "lead": "Ultra code burns limits fast.",
+      "text": "One prompt on the $100 plan hit the 5-hour cap in under 30 minutes",
+      "detail": "Ultra code is XHigh effort plus workflows that spawn up to hundreds of sub-agents. That one prompt used 661,000 output tokens, about $168 of tokens, and made five bad edits in a row to the same file."
+    },
+    {
+      "t": 918,
+      "lead": "Good audits and better TypeScript.",
+      "text": "Solid Lakebed audit and split 8,000-line JS god files, writes TypeScript better than GPT-5.5",
+      "detail": "He had to tell it to read AGENTS.md, since Anthropic still uses CLAUDE.md."
+    },
+    {
+      "t": 1054,
+      "lead": "It hallucinated its own CLI.",
+      "text": "Denied Claude Code has an effort flag and used a nonexistent -m flag",
+      "detail": "Anthropic reports dishonesty down to 3.7% from Mythos's 27.6%. He had told it several times to check the docs, and it also looped trying to test the TUI itself."
+    },
+    {
+      "t": 1254,
+      "lead": "Mythos is coming in weeks.",
+      "text": "Anthropic calls 4.8 modest and plans cheaper Opus-level models plus Mythos for all customers",
+      "detail": "Mythos release waits on cyber safeguards that Anthropic says are making swift progress."
+    },
+    {
+      "t": 1300,
+      "lead": "Fast mode is API only.",
+      "text": "Now double price, $10 in and $50 out per million, and not in the Claude Code sub",
+      "detail": "Codex includes fast mode in its sub. His day of tokens would have cost about $2,000 in fast mode."
+    },
+    {
+      "t": 1521,
+      "lead": "Codex beat workflows on a port.",
+      "text": "Single-thread Codex finished a big port faster with equally good code",
+      "detail": "Dynamic workflows fan work out to parallel sub-agents that verify and refute each other, and Jared used them for Bun's port from Zig to Rust."
+    },
+    {
+      "t": 1589,
+      "lead": "Better, but not replacing GPT-5.5.",
+      "text": "He upgraded to the $200 plan, then cancelled again, ending June 28th",
+      "detail": "He recommends it for people bought into the Claude ecosystem and says those who haven't tried GPT-5.5 should."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

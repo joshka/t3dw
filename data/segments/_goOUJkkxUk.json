@@ -1,0 +1,386 @@
+{
+  "video": {
+    "id": "_goOUJkkxUk",
+    "title": "Anthropic fights back",
+    "url": "https://youtu.be/_goOUJkkxUk",
+    "date": "2026-05-29",
+    "duration": 1682,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 65,
+      "title": "Opus 4.8 release and first impressions",
+      "summary": "Anthropic released Opus 4.8 with record SWE-bench scores and new Claude Code features, on the day Theo's Claude Code sub expired so he resubscribed. He has run over $1,000 of tokens through it in a day.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.8",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Opus 4.8 got the highest score any public model has gotten on SWE-bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 65,
+      "end": 152,
+      "title": "CodeRabbit sponsor read",
+      "summary": "Theo says he is not paid by any lab, then reads for CodeRabbit, crediting its reviews with catching hundreds of his bugs and promoting its free local CLI that agents can run.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 152,
+      "end": 329,
+      "title": "Why SWE-bench can't be trusted",
+      "summary": "Opus 4.8 lost Terminal Bench but set a SWE-Bench Pro record. Theo reads the Mini SWE Agent prompt as an example of bad steering and notes contamination, with up to 20% of passing runs cheating by checking git history; computer use bench is more reliable.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "SWE-bench",
+        "Mini SWE Agent",
+        "Deep SWE",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 263,
+          "text": "SWE-bench is junk because of bad prompts, contamination and models cheating.",
+          "kind": "claim"
+        },
+        {
+          "t": 285,
+          "text": "As many as 20% of passing SWE-bench runs are cheating via git history.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 329,
+      "end": 488,
+      "title": "Deep SWE and Cursor bench results",
+      "summary": "On Deep SWE GPT-5.5 hits 70% versus Opus 4.7 at 54%, and GPT-5.4 Mini scores 24% versus 56% for GPT-5.4. Early Opus 4.8 runs scored slightly below 4.7 in Claude Code but 63% in Mini SWE Agent; Cursor bench shows max effort cost per task dropping from $11 to $7.59 while low effort got more expensive.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Deep SWE",
+        "Opus 4.8",
+        "Opus 4.7",
+        "GPT-5.5",
+        "GPT-5.4",
+        "GPT-5.4 Mini",
+        "Cursor",
+        "Composer 2.5"
+      ],
+      "claims": [
+        {
+          "t": 352,
+          "text": "Deep SWE measures real capability gaps that SWE-Bench Pro hides.",
+          "kind": "claim"
+        },
+        {
+          "t": 375,
+          "text": "Opus 4.8 in the Claude Code harness scored slightly lower than Opus 4.7 on Deep SWE but was cheaper and faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 397,
+          "text": "Opus 4.8 in Mini SWE Agent scored 63% against 70% for GPT-5.5 xhigh.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 488,
+      "end": 557,
+      "title": "Opus 4.8 asks better questions",
+      "summary": "Across new projects, audits, and TypeScript and Rust ports, Opus 4.8 performed well and asked simpler, better formatted questions than GPT models, though options were sometimes too prescriptive.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 533,
+          "text": "Opus 4.8 asks the best and simplest clarifying questions of any model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 557,
+      "end": 672,
+      "title": "Slot Slop demo and Rust port",
+      "summary": "Theo shows Slot Slop, a terminal slot machine that randomly picks a harness, model and effort level, built in about 20 prompts. Codex models were worse at fancy TUIs; Opus ported it to Rust without OpenTUI, and it feels laggier.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "design-and-ui"
+      ],
+      "things": [
+        "Slot Slop",
+        "Opus 4.8",
+        "Codex",
+        "Cursor",
+        "Antigravity",
+        "OpenTUI"
+      ],
+      "claims": [
+        {
+          "t": 603,
+          "text": "Codex models are not as good as Claude at building polished TUIs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 672,
+      "end": 875,
+      "title": "Ultra code burns usage limits",
+      "summary": "Ultra code combines xhigh effort with workflows that spawn up to hundreds of sub-agents. One prompt on the $100 tier hit the 5-hour cap in under 30 minutes, used 661,000 output tokens and about $168 of tokens, and repeatedly failed edits on the same file.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Ultra code",
+        "ccusage"
+      ],
+      "claims": [
+        {
+          "t": 742,
+          "text": "A single Ultra code prompt locked him out of the $100 plan for 4.5 hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 831,
+          "text": "His team has never merged one of the thousands-of-lines PRs produced by many parallel sub-agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 875,
+      "end": 985,
+      "title": "Lakebed audit and TypeScript quality",
+      "summary": "Opus 4.8 gave a solid audit of Lakebed and split 8,000-line JS god files, though it had to be told to read AGENTS.md since Anthropic uses CLAUDE.md. Claude writes TypeScript better than GPT-5.5, which over-checks types.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Opus 4.8",
+        "Lakebed",
+        "GPT-5.5",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "claims": [
+        {
+          "t": 962,
+          "text": "Claude writes TypeScript better than GPT-5.5 without extra prompting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 985,
+      "end": 1054,
+      "title": "Token cost numbers don't add up",
+      "summary": "His tracked usage hit $518 by midday, then the reported total dropped later, which he suspects comes from Ultra code condensing sub-agent logs. He accuses Anthropic of hiding its subsidization.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "ccusage",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1032,
+          "text": "Sub-agent log condensing in Ultra code makes usage numbers inaccurate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1054,
+      "end": 1254,
+      "title": "Honesty claims versus hallucinated CLI flags",
+      "summary": "Anthropic reports dishonesty down to 3.7% from Mythos's 27.6% and no laziness, but Opus 4.8 denied Claude Code had an effort flag and used a nonexistent -m flag despite being told to check docs. It also looped trying to test the TUI itself.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.8",
+        "Mythos",
+        "Claude Code",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1076,
+          "text": "Anthropic measures Opus 4.8 dishonesty at 3.7% versus up to 27.6% for Mythos.",
+          "kind": "claim"
+        },
+        {
+          "t": 1166,
+          "text": "Opus 4.8 hallucinated flags for its own Claude Code CLI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1210,
+          "text": "GPT-5.5's main flaw is fixating on things mentioned earlier in context.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1254,
+      "end": 1300,
+      "title": "Anthropic calls it modest, teases Mythos",
+      "summary": "Anthropic's notes call Opus 4.8 a modest improvement, promise cheaper Opus-level models, and say Mythos class models reach all customers in coming weeks once cyber safeguards are ready.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Mythos",
+        "Glasswing",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 1276,
+          "text": "Mythos class models will be generally available in the coming weeks.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1300,
+      "end": 1368,
+      "title": "Fast mode pricing and subscription",
+      "summary": "Fast mode dropped to double price, $10 in and $50 out per million versus $5 and $25, but is API only and not in the Claude Code sub. Codex includes fast mode in the sub; Theo would have spent about $2,000 in a day.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 1322,
+          "text": "Theo uses xhigh fast in Codex and barely dents his Codex sub.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1368,
+      "end": 1589,
+      "title": "Dynamic workflows versus single-thread Codex",
+      "summary": "Dynamic workflows plan and fan work across parallel sub-agents that verify and refute each other, tied to Jared's Bun port from Zig to Rust. Theo found Codex in a single thread finished a big port faster with equally good code.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Bun",
+        "Jared",
+        "Cat"
+      ],
+      "claims": [
+        {
+          "t": 1413,
+          "text": "Saying 'workflow' in Claude Code triggers the mode and can burn tokens accidentally.",
+          "kind": "claim"
+        },
+        {
+          "t": 1545,
+          "text": "Workflows spend far more tokens to slightly raise odds on slightly harder problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1589,
+      "end": 1690,
+      "title": "Verdict and canceling again",
+      "summary": "Opus 4.8 is a meaningful improvement over 4.6 and 4.7 but won't replace GPT-5.5 for him; he upgraded to the $200 tier then canceled, ending June 28th.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 4.8",
+        "GPT-5.5",
+        "Mythos",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1658,
+          "text": "Use Opus 4.8 if bought into Claude, but try GPT-5.5 if you haven't.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 65,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Says it stopped hundreds of his bugs and he opened extra PRs on personal projects just to get its reviews; CLI reviews are free."
+    }
+  ]
+}
