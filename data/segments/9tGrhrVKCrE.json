@@ -1,0 +1,544 @@
+{
+  "video": {
+    "id": "9tGrhrVKCrE",
+    "title": "Why I’m moving to Linux (for real)",
+    "url": "https://youtu.be/9tGrhrVKCrE",
+    "date": "2026-07-03",
+    "duration": 2285,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why I moved to Linux"
+      },
+      {
+        "start": 33,
+        "title": "Railway cloud infrastructure"
+      },
+      {
+        "start": 121,
+        "title": "Mac limitations for agents"
+      },
+      {
+        "start": 326,
+        "title": "Building a custom Linux fleet"
+      },
+      {
+        "start": 500,
+        "title": "System policy and CPU strain"
+      },
+      {
+        "start": 812,
+        "title": "File system performance"
+      },
+      {
+        "start": 1007,
+        "title": "Computer use and automation"
+      },
+      {
+        "start": 1121,
+        "title": "Remote hardware KVM control"
+      },
+      {
+        "start": 1346,
+        "title": "Autonomous repair with AI"
+      },
+      {
+        "start": 1507,
+        "title": "Productionizing the workflow"
+      },
+      {
+        "start": 1966,
+        "title": "Recommendations for hardware"
+      },
+      {
+        "start": 2124,
+        "title": "Closing thoughts on local dev"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "MacBook is no longer his main work machine",
+      "summary": "Theo says he did most dev work on his MacBook, but that has changed, and he shows the separate computers he now does actual work on.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 113,
+      "title": "Railway sponsor read",
+      "summary": "Railway hosts his Lakebed cloud project, with a CLI, MCP and agent skills, one-click staging environments, and usage-based billing where his service spikes to 12 vCPUs but idles at 0.1 to 0.2.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "Lakebed",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 113,
+      "end": 227,
+      "title": "Codex overloading Macs and laptops held open",
+      "summary": "Codex hammers his Macs, even a remote Mac Mini, to the point of being unusable, and long end-to-end agent runs (PR, review, addressing feedback) forced him to keep his MacBook open while out at events and in Ubers on bad 5G.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "long-running-agents"
+      ],
+      "things": [
+        "Codex",
+        "MacBook",
+        "Mac Mini"
+      ],
+      "claims": [
+        {
+          "t": 135,
+          "text": "The biggest reason for switching was Codex hammering his Macs to the point of being unusable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 227,
+      "end": 315,
+      "title": "Cloud IDEs lose to subsidized subscriptions",
+      "summary": "Devin and Cursor cloud agents are usable, but SemiAnalysis research shows subscriptions massively subsidize tokens, with Claude's $20 plan worth about $400 a month of inference, $100 about $2,000 and $200 about $8,000. Enterprises without subs should use the cloud options.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Devin",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "SemiAnalysis",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 272,
+          "text": "Claude's $200 plan gets roughly $8,000 a month of inference according to SemiAnalysis.",
+          "kind": "claim"
+        },
+        {
+          "t": 293,
+          "text": "Enterprises that can't use subscription plans should just use cloud IDEs like Devin or Cursor.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 497,
+      "title": "SSH fleet over Tailscale with cmux and tmux",
+      "summary": "His machines are networked with Tailscale and pinned in cmux (a Ghostty wrapper), including a desk Mac mini, a Framework called BB1 and an HP ZBook with 32 threads; SSH opens tmux automatically so sessions persist. He uses Codex CLI in the terminal for machine-specific work and harness feature testing.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Tailscale",
+        "cmux",
+        "Ghostty",
+        "tmux",
+        "Framework",
+        "HP ZBook",
+        "Codex CLI",
+        "Claude Code",
+        "btop"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Auto-opening tmux on SSH so sessions survive disconnects made the setup much nicer.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 452,
+          "text": "Codex CLI gives almost no visibility into goals and sub-agents beyond run time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 497,
+      "end": 588,
+      "title": "SSH catches and a fleet skill on the brain machine",
+      "summary": "Images can't be pasted over SSH and remote addresses differ off the home network. He makes the MacBook the brain with passwordless SSH keys and a fleet skill plus computers MD file, then has Codex fix the Linux boxes' prompt to match the Macs' pure style.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Codex",
+        "MacBook"
+      ],
+      "claims": [
+        {
+          "t": 518,
+          "text": "Pick one machine as the brain with SSH access to all others and a skill describing the fleet.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 588,
+      "end": 815,
+      "title": "Codex app CPU load and syspolicyd on macOS",
+      "summary": "A screenshot shows a Mac mini at 100% CPU over 100°C. On his 18-core M5 Max, one Codex computer-use task pushes half the cores into the 20s; syspolicyd tracks every process, and each Codex sub-agent spawns 30+ processes for MCPs like computer use.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "M5 Max",
+        "MacBook Pro",
+        "syspolicyd",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 702,
+          "text": "Even a maxed out $10,000 M5 Mac can only handle about three Codex tasks at a time.",
+          "kind": "claim"
+        },
+        {
+          "t": 746,
+          "text": "Every Codex sub-agent spawns 30 plus processes because each needs its own MCP servers like computer use.",
+          "kind": "claim"
+        },
+        {
+          "t": 793,
+          "text": "OpenAI is working on Codex resource usage and it has already improved since its worst point.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 815,
+      "end": 1006,
+      "title": "APFS vs EXT4 small file benchmark",
+      "summary": "A small-file benchmark from a March post runs git clean in 2.5 seconds on a Framework Linux box versus 35 seconds on the M5 Max MacBook Pro, and an install test in 7.3 seconds versus 35. Worktrees for sub-agents make this matter dozens of times a day.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "APFS",
+        "EXT4",
+        "Framework",
+        "MacBook Pro",
+        "pnpm",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 958,
+          "text": "Despite a 2 to 3x faster SSD, the Mac is over 10x slower than Linux for cloning worktrees and pnpm installs.",
+          "kind": "claim"
+        },
+        {
+          "t": 983,
+          "text": "Most Linux file systems finish these tasks under 10 seconds while APFS takes 30 plus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1006,
+      "end": 1119,
+      "title": "Giving up unified memory and Mac computer use",
+      "summary": "He no longer cares about 128GB unified memory for local models since hosted open weight models are cheap. Mac computer use in Codex is very good, so he sends specific computer-use tasks to Mac minis via SSH from Linux boxes.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Mac Mini"
+      ],
+      "claims": [
+        {
+          "t": 1029,
+          "text": "Open weight models are cheap enough from external hosts that running them locally isn't worth it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1074,
+          "text": "Computer use on Linux works but is nowhere near as stable as Codex on macOS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1119,
+      "end": 1303,
+      "title": "GL.iNet Comet Pro network KVM",
+      "summary": "The GL.iNet Comet Pro takes HDMI in and USB-C keyboard/mouse to give full remote control of a machine, including bootloader access and mounting ISOs to reinstall the OS. He says it performs better than JetKVM and he is not sponsored by GL.iNet.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "GL.iNet",
+        "Comet Pro",
+        "JetKVM",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1141,
+          "text": "JetKVM felt laggy while the GL.iNet KVM did not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1303,
+      "end": 1503,
+      "title": "Codex controlling machines through the KVM",
+      "summary": "Codex uses computer use in Helium through the KVM to set an Ubuntu wallpaper to black. He also had Codex recover an unbootable machine via GRUB and repair partitions in 20 minutes unattended, and uses GL.iNet's battery-powered finger bot for remote hard reboots.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Helium",
+        "Ubuntu",
+        "GL.iNet",
+        "GRUB",
+        "finger bot"
+      ],
+      "claims": [
+        {
+          "t": 1482,
+          "text": "A network KVM is an emergency interface and a way to give agents full computer control, not for daily browsing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1503,
+      "end": 1617,
+      "title": "Serving T3 Code remotely over Tailscale",
+      "summary": "Running npx t3@nightly serve lets him control a remote machine's agents through the T3 Code GUI over Tailscale, including the terminal, worktrees and pasting screenshots, which fixes the SSH image problem. His laptop's local T3 Code history is mostly 23 days old.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Tailscale",
+        "Julius",
+        "Orchestrator V2"
+      ],
+      "claims": [
+        {
+          "t": 1550,
+          "text": "Worktrees are basically free on Linux.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1617,
+      "end": 1803,
+      "title": "T3 Connect and remote environments in T3 Code",
+      "summary": "T3 Connect is coming to replace Tailscale, with Julius working on Cloudflare changes and pricing undecided. He adds remote environments with pair codes, sees which machine and directory each project is on, and clones the ping.gg round repo onto the ZBook after GitHub auth failed on BB1.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Connect",
+        "T3 Code",
+        "Tailscale",
+        "Cloudflare",
+        "Julius",
+        "ping.gg",
+        "GitHub CLI",
+        "HP ZBook"
+      ],
+      "claims": [
+        {
+          "t": 1617,
+          "text": "T3 Connect will let users connect remote machines without Tailscale.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1803,
+      "end": 1914,
+      "title": "Longer agent jobs and HTML plans",
+      "summary": "With work offloaded he gives agents end-to-end tasks: investigate, change, open the PR, wait for bot reviews, respond, consult Claude. He kicks off a sub-agent audit to modernize an old project and return a link to an HTML plan hosted by his own microservice.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review"
+      ],
+      "things": [
+        "Codex",
+        "Claude",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1891,
+          "text": "Build a small microservice to host agent-written HTML plans.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1914,
+      "end": 2051,
+      "title": "Hardware needs and the GMK K8 Plus",
+      "summary": "The 32-thread box running the sub-agent audit with npm sits at 8 to 20% CPU. He uses the GMK K8 Plus, $400 barebones or $740 with 32GB RAM and 1TB SSD, unaffiliated, and warns that running a Claude Code sub on cloud boxes risks a ban.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GMK K8 Plus",
+        "GMKtec",
+        "Claude Code",
+        "Codex",
+        "Anthropic",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 1914,
+          "text": "Linux is a much better OS than macOS for parallel agent work, even on modest hardware.",
+          "kind": "claim"
+        },
+        {
+          "t": 2005,
+          "text": "Running a personal Claude Code subscription in a cloud box risks a ban since Anthropic wants it on personal hardware.",
+          "kind": "claim"
+        },
+        {
+          "t": 2027,
+          "text": "Use an old laptop, desktop or small NUC on your network instead of cloud boxes.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2051,
+      "end": 2142,
+      "title": "Orchestration as the job and agent-configured Linux",
+      "summary": "His color-coded synchronized tmux setup and agent-driven machine setup make him the happiest he's been with dev tooling. He calls orchestrating where agents run more and more the engineer's job, credits the setup for nearly hitting Codex and Claude limits, and says Linux setup is easy with Codex.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "tmux",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2074,
+          "text": "Orchestrating where and how agents run is increasingly the engineer's job.",
+          "kind": "claim"
+        },
+        {
+          "t": 2119,
+          "text": "Configuring Linux is low effort when you have Codex or Claude Code do it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2142,
+      "end": 2233,
+      "title": "Codex Cloud and Claude Code cloud fall short",
+      "summary": "Codex Cloud is hard to set up, gives little access to code, and can't call another model like claude -p, so OpenAI has hidden it in the mobile app in favor of remote control. Cursor and Devin do better but lack subsidized tokens.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Devin",
+        "Mark"
+      ],
+      "claims": [
+        {
+          "t": 2142,
+          "text": "Codex's cloud product doesn't work well and is missing too much to be viable.",
+          "kind": "claim"
+        },
+        {
+          "t": 2188,
+          "text": "Cursor and Devin are much closer to a working generic cloud agent host than Codex.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2233,
+      "end": 2290,
+      "title": "T3 Code mobile app teaser and outro",
+      "summary": "A T3 Code mobile app for controlling remote computers and agents is coming soon and the project is open source. He recommends trying the Linux box workflow and rejects keeping laptops awake as the fix.",
+      "kind": "outro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2233,
+          "text": "The T3 Code mobile app for fully remote control of agents is coming very soon.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "Railway",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Hosts his Lakebed cloud; agents set it up via CLI and skills, staging took two clicks, and billing follows usage from 0.1 idle to 12 vCPU spikes."
+    }
+  ]
+}

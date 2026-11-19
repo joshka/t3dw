@@ -1,0 +1,71 @@
+{
+  "id": "9tGrhrVKCrE",
+  "tldr": "Theo moved his agent work off his MacBook onto Linux boxes he controls remotely over Tailscale.",
+  "watch": "<b>Skim 9:48–30:03</b> for the Mac problems, the KVM and the remote T3 Code setup",
+  "summary": "Theo now runs most of his coding agents on Linux machines on his home network and drives them from his MacBook. The Codex app overloads his Macs, and macOS's APFS is far slower than Linux EXT4 at creating the small files that worktrees and installs need. Long end-to-end agent runs also meant keeping his laptop open at events and in Ubers. He reaches the boxes over SSH with tmux, over a GL.iNet network KVM that Codex can drive, and through T3 Code served over Tailscale. He says this setup has him close to his Codex and Claude limits and he's never been happier with his dev tooling.",
+  "points": [
+    {
+      "t": 135,
+      "lead": "Codex was hammering his Macs.",
+      "text": "Even a remote Mac Mini became nearly unusable, and long agent runs kept his laptop open",
+      "detail": "He'd been giving agents whole tasks (make the change, wait for review, address feedback), which meant carrying a half-open MacBook to meetings and running work over bad 5G in Ubers."
+    },
+    {
+      "t": 227,
+      "lead": "Subscriptions beat cloud agents.",
+      "text": "Devin and Cursor cloud agents work, but subscription tokens are heavily subsidized",
+      "detail": "Per SemiAnalysis, Claude's $20 plan gets about $400 a month of inference, $100 about $2,000 and $200 about $8,000. Enterprises that can't use subscriptions should use the cloud options."
+    },
+    {
+      "t": 315,
+      "lead": "A fleet over SSH and tmux.",
+      "text": "Machines on Tailscale, pinned in cmux, with SSH opening tmux so sessions persist",
+      "detail": "The MacBook is the brain, with passwordless SSH keys, a fleet skill and a computers MD file, so Codex on it can configure the other boxes ([8:17](https://youtu.be/9tGrhrVKCrE?t=497)). Pasting images over SSH doesn't work."
+    },
+    {
+      "t": 588,
+      "lead": "The Codex app eats CPU on macOS.",
+      "text": "One computer-use task pushed half his M5 Max cores into the 20s",
+      "detail": "macOS's syspolicyd tracks every new process, and each Codex sub-agent spawns 30+ processes for MCPs like computer use. One Mac mini hit 100% CPU and over 100°C."
+    },
+    {
+      "t": 815,
+      "lead": "Linux handles small files far faster.",
+      "text": "git clean took 2.5s on a Framework Linux box and 35s on his M5 Max MacBook Pro",
+      "detail": "An install test took 7.3s on Linux and 35s on the Mac. With worktrees for sub-agents, he does this dozens of times a day."
+    },
+    {
+      "t": 1006,
+      "lead": "Mac minis kept for computer use.",
+      "text": "He no longer needs unified memory for local models and sends computer-use tasks to Mac minis",
+      "detail": "Hosted open weight models are cheap enough. His Linux boxes SSH into the Mac minis and start Codex there."
+    },
+    {
+      "t": 1119,
+      "lead": "A network KVM lets agents control anything.",
+      "text": "The GL.iNet Comet Pro gives full remote control, down to the bootloader and mounting ISOs",
+      "detail": "Codex used it to recover an unbootable machine through GRUB and repair its partitions in 20 minutes while he was away ([22:28](https://youtu.be/9tGrhrVKCrE?t=1348)). A battery-powered finger bot handles hard reboots. He isn't sponsored by GL.iNet."
+    },
+    {
+      "t": 1503,
+      "lead": "T3 Code served remotely fixes SSH.",
+      "text": "npx t3@nightly serve gives a GUI over Tailscale, with terminal, worktrees and pasted screenshots",
+      "detail": "T3 Connect will replace Tailscale for this, pricing undecided. He now gives agents long jobs like auditing an old project with sub-agents and returning a link to an HTML plan ([30:03](https://youtu.be/9tGrhrVKCrE?t=1803))."
+    },
+    {
+      "t": 1914,
+      "lead": "Cheap hardware is enough.",
+      "text": "His 32-thread GMK K8 Plus sits at 8 to 20% CPU running sub-agents",
+      "detail": "It's $400 barebones or $740 with 32GB RAM and 1TB SSD, unaffiliated. Running a personal Claude Code sub on cloud boxes risks a ban, so he keeps machines on his home network."
+    },
+    {
+      "t": 2142,
+      "lead": "Codex Cloud doesn't work well.",
+      "text": "Hard to set up, poor access to code, can't call another model like claude -p",
+      "detail": "OpenAI has made it harder to reach in the mobile app in favor of remote control. Cursor and Devin do better but lack subsidized tokens."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
