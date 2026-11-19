@@ -1,0 +1,65 @@
+{
+  "id": "KFisvc-AMII",
+  "tldr": "Theo says Claude feels dumber because of Claude Code, API changes and redacted thinking, not dumber weights.",
+  "watch": "<b>Skim 14:57–23:00</b> for the harness evidence, and <b>34:12–42:10</b> for AMD's report",
+  "summary": "Reports that Opus 4.7, Opus 4.6 and Sonnet 4.6 have regressed are piling up, and Margin Labs' SWE-bench runs through Claude Code fell from 57% to 55% since March. Theo, who used to doubt these claims, now sees regressions himself. He blames several layers, mainly Claude Code's harness, which scores far lower than other harnesses with the same Opus model. He also points to Opus 4.7's new tokenizer, the 1M context default, and an AMD report tying the drop to redacted thinking. He says OpenAI models don't show this pattern, recommends switching labs, and says $200 a month Claude subscribers are getting less.",
+  "points": [
+    {
+      "t": 157,
+      "lead": "Claude Code refused a Dropbox fix.",
+      "text": "It said the problem was outside software engineering, Codex fixed it in minutes",
+      "detail": ""
+    },
+    {
+      "t": 243,
+      "lead": "Three kinds of regression.",
+      "text": "Refusals, dumber solutions, and getting lost on intent",
+      "detail": "Each can come from the harness, the API, or the inference hosting. Every tool call is a new API request that can land on Trainium, Google TPUs or Nvidia GPUs ([10:47](https://youtu.be/KFisvc-AMII?t=647))."
+    },
+    {
+      "t": 717,
+      "lead": "Expectations went up.",
+      "text": "Tasks that impressed him in December now feel like failures when they break",
+      "detail": ""
+    },
+    {
+      "t": 897,
+      "lead": "Claude Code's harness makes Opus worse.",
+      "text": "Opus does 15% worse in Claude Code than in Cursor on Matt Mower's benchmark",
+      "detail": "A read-before-edit rule turned one package.json update into five API calls. On Terminal Bench Claude Code scores 58% with Opus while Forge Code and Cappy get 75 to 82% ([19:29](https://youtu.be/KFisvc-AMII?t=1169)). He guesses at least half the regressions come from the harness."
+    },
+    {
+      "t": 1078,
+      "lead": "Malware reminders pollute context.",
+      "text": "Opus flagged three injected malware system reminders while editing t3.gg",
+      "detail": ""
+    },
+    {
+      "t": 1446,
+      "lead": "Opus 4.7's tokenizer inflates context.",
+      "text": "Anthropic says 1.0 to 1.35x more tokens, Abhishek measured 1.47x on tech docs",
+      "detail": "More tokens means hitting limits faster and more context rot. He calls changing tokenizers in a minor version unusual."
+    },
+    {
+      "t": 1732,
+      "lead": "The 1M context model is worse.",
+      "text": "Anthropic's September postmortem blamed misrouting to 1M context servers, up to 16% of Sonnet 4 requests",
+      "detail": "Claude Code now defaults to 1M context with no picker option. He speculates this moves traffic to Trainium and TPUs, and shows turning it off with the CLAUDE_CODE_DISABLE_1M_CONTEXT environment variable ([33:49](https://youtu.be/KFisvc-AMII?t=2029))."
+    },
+    {
+      "t": 2052,
+      "lead": "AMD tied the drop to redacted thinking.",
+      "text": "Stella analysed 17,000 thinking blocks across 6,800 sessions, 100% redacted by March 12th",
+      "detail": "- Complaints started March 8th, when redaction crossed 50%; thinking depth fell 73%\n- Read to edit ratio went from 6.6 to 2\n- API requests rose 80x with flat prompt counts; Boris pointed to the medium effort default and /effort high"
+    },
+    {
+      "t": 2529,
+      "lead": "Switch to another lab.",
+      "text": "His Twitter poll found almost no OpenAI regressions, and Tibo says OpenAI doesn't change models after release",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
