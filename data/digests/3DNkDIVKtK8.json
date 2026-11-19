@@ -1,0 +1,71 @@
+{
+  "id": "3DNkDIVKtK8",
+  "tldr": "Theo and Ben say Anthropic's subscription subsidies, poor comms and sloppy releases caused a week of self-inflicted disasters.",
+  "watch": "<b>Skim 10:34–1:01:30</b> for the Anthropic timeline, leak cause and DMCA story",
+  "summary": "Theo and Ben go through Anthropic's week, from cutting peak-hour subscription limits without warning to the Claude Code source map leak and banning subscriptions outside Claude Code with under 24 hours' notice. Theo says every Claude Code release was published from a team member's laptop, and a stale dist folder full of source maps went out with one of them. He traces the later optics problems back to the heavily subsidized $100 and $200 plans, which he speculates were created to win Boris and Kat back from Cursor. Anthropic's leak takedown struck 8.1 thousand repos wrongly, including Theo's one-line fork of the public repo. Ben then makes the case for Pi, a minimal harness with four tools that edits its own source. Their conclusion is that OpenAI keeps winning developer sentiment by being easy to work with while Anthropic hurts itself.",
+  "points": [
+    {
+      "t": 366,
+      "lead": "Anthropic's comms assume goodwill.",
+      "text": "Theo says staff still think criticism is paid propaganda, while sentiment swung to OpenAI around January",
+      "detail": "Ben dates the catch-up to GPT 5.2 Codex. An OpenAI friend's reaction to praise was to ask how to prevent disastrous comms ([8:43](https://youtu.be/3DNkDIVKtK8?t=523))."
+    },
+    {
+      "t": 656,
+      "lead": "Peak-hour limits cut quietly.",
+      "text": "Subscription usage reduced 7 to 11am Pacific, announced at 12:46, after the window ended",
+      "detail": "Negative news only comes from employees like Thariq, never the official Claude account. Ben plans to cancel his $200 sub, which he used at about 10% of its allowance ([13:56](https://youtu.be/3DNkDIVKtK8?t=836))."
+    },
+    {
+      "t": 970,
+      "lead": "Anthropic charges for cache writes.",
+      "text": "Opus costs $5 in, $25 out, 50¢ cache reads and $6.25 cache writes per million",
+      "detail": "They believe Anthropic is the only lab charging for cache writes. Changing something like a timestamp in the system prompt invalidates the whole cache."
+    },
+    {
+      "t": 1218,
+      "lead": "Subsidies began as a lure.",
+      "text": "Theo speculates the subscriptions were created to bring Boris and Kat back from Cursor",
+      "detail": "Claude Code was API-only for about four months. Subsidies started around 5 to 10x and are now 20x plus. Theo says every optics disaster since stems from that decision."
+    },
+    {
+      "t": 1710,
+      "lead": "Claude Code shipped from laptops.",
+      "text": "No CI publish step, so leftover source maps in a dist folder that was never wiped got published",
+      "detail": "Theo's three-person team publishes 20-plus surfaces through CI and says the 80-person team could have found someone to spend 3 hours on it. Leak mechanics at [31:49](https://youtu.be/3DNkDIVKtK8?t=1909)."
+    },
+    {
+      "t": 2314,
+      "lead": "Subsidies only inside Claude Code.",
+      "text": "$200 buys up to $5,000 of inference there, yet Opus in Claude Code ranks 12th among harnesses",
+      "detail": "The ban came Friday night with under 24 hours' notice. Boris confirmed wrappers like T3 Code were fine, then Thariq said it wasn't guidance on the Agent SDK ([41:31](https://youtu.be/3DNkDIVKtK8?t=2491)). Matt Pocock waited weeks for an answer on his Claude Code course."
+    },
+    {
+      "t": 3134,
+      "lead": "Codex reset limits twice.",
+      "text": "In Anthropic's worst week, OpenAI reset rate limits twice and keeps the Codex app server open source",
+      "detail": "Theo calls the 5x and 20x Max plans marketing spend and says OpenAI wins by doing nothing."
+    },
+    {
+      "t": 3404,
+      "lead": "Theo got DMCA'd for one line.",
+      "text": "His fork of the public Claude Code repo was struck along with 8.1 thousand invalid repos",
+      "detail": "About 150 takedowns were valid. At about 70% confidence he thinks the report linked the official repo's PRs and GitHub banned all its forks. Anthropic reversed the strikes."
+    },
+    {
+      "t": 4096,
+      "lead": "Ben prefers Pi's minimal harness.",
+      "text": "Four tools, a roughly 20-line system prompt, and it customizes its own source",
+      "detail": "Ben's Codex-powered build of the leaked Claude Code did worse on real work because of tens of thousands of tokens of prompts and tools ([1:06:44](https://youtu.be/3DNkDIVKtK8?t=4004)). He rebuilt BTCA on Pi's SDK because it auto-loads nothing."
+    },
+    {
+      "t": 4765,
+      "lead": "Skip LSP errors mid-loop.",
+      "text": "Type errors pollute context, so run lint or check commands at the end",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

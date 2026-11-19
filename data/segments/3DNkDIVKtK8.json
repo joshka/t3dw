@@ -1,0 +1,800 @@
+{
+  "video": {
+    "id": "3DNkDIVKtK8",
+    "title": "Crashing out at Anthropic and getting Pi pilled",
+    "url": "https://youtu.be/3DNkDIVKtK8",
+    "date": "2026-04-09",
+    "duration": 4907,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Starting a new podcast"
+      },
+      {
+        "start": 280,
+        "title": "Critiquing Anthropic"
+      },
+      {
+        "start": 641,
+        "title": "Rate limit analysis"
+      },
+      {
+        "start": 1043,
+        "title": "Source code leak"
+      },
+      {
+        "start": 1441,
+        "title": "Code review tooling"
+      },
+      {
+        "start": 1550,
+        "title": "Technical failure of the leak"
+      },
+      {
+        "start": 2041,
+        "title": "Policy and sub drama"
+      },
+      {
+        "start": 2486,
+        "title": "Clarification attempts"
+      },
+      {
+        "start": 2618,
+        "title": "Authentication management"
+      },
+      {
+        "start": 2714,
+        "title": "Evolving industry landscape"
+      },
+      {
+        "start": 3132,
+        "title": "The DMCA controversy"
+      },
+      {
+        "start": 3560,
+        "title": "Legal and GitHub failures"
+      },
+      {
+        "start": 4004,
+        "title": "Minimalist agent architecture"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 276,
+      "title": "Podcast intro and setup",
+      "summary": "Theo and Ben open the first episode of their podcast at a folding table with handheld SM7B mics, joke about the TBPN name being taken by OpenAI, and say the show is for weekly news and nerd-sniping each other.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "Theo",
+        "Ben",
+        "TBPN",
+        "OpenAI",
+        "Whisper Flow"
+      ],
+      "claims": []
+    },
+    {
+      "start": 276,
+      "end": 456,
+      "title": "Anthropic's week of mistakes and comms",
+      "summary": "They list the week's Anthropic problems: the Claude Code leak, the subscription changes, retconned terms of service clarifications and bad comms. Theo argues Anthropic's comms assume everyone likes them, while developer sentiment swung to OpenAI around January after GPT 5.2 Codex.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Claude Code",
+        "GPT 5.2 Codex"
+      ],
+      "claims": [
+        {
+          "t": 366,
+          "text": "Anthropic's comms strategy was built for a time when everybody liked them and will burn them now that sentiment has turned.",
+          "kind": "prediction"
+        },
+        {
+          "t": 412,
+          "text": "OpenAI caught up for developers around GPT 5.2 Codex, but sentiment only swung around January.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 456,
+      "end": 634,
+      "title": "OpenAI's defensive comms and pleasant Chinese labs",
+      "summary": "Theo shares that an OpenAI friend responded to praise by asking how to prevent comms disasters, showing OpenAI's fear of bad optics. He says Moonshot, Z.ai and MiniMax are pleasant to work with but their open models trail the frontier, and he is nice to OpenAI because they are nice to work with.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "OpenAI",
+        "Moonshot",
+        "Z.ai",
+        "MiniMax",
+        "Opus",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 569,
+          "text": "Open weight models matter little to Theo because they are not as useful as frontier models like GPT 5.4 and Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 881,
+      "title": "Peak-hour rate limit cut and OpenClaw cutoff",
+      "summary": "Anthropic reduced subscription limits during 7 to 11am Pacific and only announced it after the window ended, leaving users to learn from Thariq and Reddit. Then users of third-party harnesses got an email giving about 18 hours notice before being cut off, prompting one host to plan cancelling his $200 a month sub that he used at about 10% of allowance.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Thariq",
+        "Lydia",
+        "OpenClaw",
+        "Reddit"
+      ],
+      "claims": [
+        {
+          "t": 699,
+          "text": "Anthropic never posts negative changes on official accounts, so users must follow individual employees to stay informed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 881,
+      "end": 1038,
+      "title": "Prompt caching and Anthropic cache pricing",
+      "summary": "Theo explains prompt caching and how changing a timestamp in a system prompt invalidates the cache. Opus costs $5 in and $25 out per million tokens, with cache reads at 50 cents and cache writes at $6.25; they say Anthropic is the only lab charging for cache writes, while OpenAI and Gemini cache automatically.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus",
+        "Anthropic",
+        "OpenAI",
+        "Gemini",
+        "Logan Kilpatrick"
+      ],
+      "claims": [
+        {
+          "t": 970,
+          "text": "The worse usage limits came from real rate limit changes because Anthropic did not buy enough GPUs, not mainly a cache bug.",
+          "kind": "claim"
+        },
+        {
+          "t": 993,
+          "text": "Anthropic is the only lab that charges for cache writes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1038,
+      "end": 1218,
+      "title": "Claude Code leak and the secret sauce quote",
+      "summary": "The leaked source contains comments referencing Open Code and copied snippets. Theo cites Boris saying Claude Code was secret sauce they feared giving competitors, and argues they should have open sourced it like Google did with Kubernetes.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "security"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code",
+        "Boris",
+        "Kubernetes",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 1151,
+          "text": "Anthropic should have open sourced Claude Code the way Google did Kubernetes to set the standard.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1218,
+      "end": 1419,
+      "title": "How subsidized Claude subscriptions began",
+      "summary": "Claude Code started API-only for about four months; Theo speculates that after Boris and Kat briefly left for Cursor, Anthropic introduced $100 and $200 subscriptions subsidized 5 to 10x, now 20x plus, to lure them back. He argues this subsidy is the root of every later optics disaster and forced other tools to offer their own subs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Boris",
+        "Kat",
+        "Cursor",
+        "Anthropic",
+        "Open Code",
+        "Aider"
+      ],
+      "claims": [
+        {
+          "t": 1305,
+          "text": "Claude subscriptions subsidized inference by 5 to 10x at launch and over 20x now.",
+          "kind": "claim"
+        },
+        {
+          "t": 1351,
+          "text": "Anthropic never should have subsidized subscriptions; it caused every later optics disaster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1419,
+      "end": 1551,
+      "title": "CodeRabbit sponsor read",
+      "summary": "Ben reads the CodeRabbit ad: Expo asked it to explain Metro tree shaking and became a customer, a CR CLI reviews local changes, and Claude Code, Cursor, Codex and Gemini integrations let agents trigger reviews; 14-day free trial.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "Expo",
+        "Clerk",
+        "Bun",
+        "Indeed",
+        "Claude Code",
+        "Cursor",
+        "Codex",
+        "Gemini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1551,
+      "end": 1710,
+      "title": "How JavaScript bundles and source maps work",
+      "summary": "Claude Code ships as a bundled, minified JavaScript package on npm. Theo explains that source maps link minified code back to source for error tracing, and shipping them in a package effectively hands out the source.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Claude Code",
+        "npm",
+        "Bun",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1551,
+          "text": "The Claude Code team was over 80 people last Theo heard.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1710,
+      "end": 1887,
+      "title": "Claude Code published from laptops without CI",
+      "summary": "Theo reveals every Claude Code release was published from a team member's machine rather than CI. His three-person team publishes 20-plus surfaces through CI with Julius's help, and he says the 80-person team could have spent three hours setting it up.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "security"
+      ],
+      "things": [
+        "Claude Code",
+        "GitHub Actions",
+        "npm",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1710,
+          "text": "Every Claude Code npm release was published from a developer's own machine rather than CI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1842,
+          "text": "Setting up CI publishing costs half a day to a day once and should not be skipped.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1887,
+      "end": 2046,
+      "title": "Stale dist folder caused the leak",
+      "summary": "Theo explains the likely cause: an earlier build left source maps in a dist folder that was never wiped, so the release build overwrote only the shipped files and published the maps. An ephemeral CI machine would have prevented it; Ben blames agent-driven laziness with git-ignored dirty directories.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "security"
+      ],
+      "things": [
+        "Sentry",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1954,
+          "text": "Running releases on fresh CI machines trivially prevents stale source maps from shipping.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2046,
+      "end": 2269,
+      "title": "Third-party harness ban and Anthropic roleplay",
+      "summary": "Anthropic announced on a Friday night, under 24 hours after the leak and before enforcement, that subscriptions only work in Claude Code. The hosts roleplay a GPU-starved researcher and comms person, and Theo says Anthropic believed $20 to $200 of credits would cover the backlash.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenClaw",
+        "Claude Code",
+        "Opus",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 2203,
+          "text": "Anthropic employees respond to criticism by insisting Anthropic is right instead of acknowledging the optics.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2269,
+      "end": 2491,
+      "title": "Subsidies only inside Claude Code",
+      "summary": "Boris had to announce the change on Twitter. A $200 sub can buy up to $5,000 of inference only inside Claude Code; Theo steelmans that Anthropic can optimize caching there, but notes Opus in Claude Code ranks 12th among harnesses, and T3 Code had to wrap Claude Code to support subscriptions.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Boris",
+        "Claude Code",
+        "Opus",
+        "Open Code",
+        "Pi",
+        "OpenClaw",
+        "T3 Code",
+        "Maria"
+      ],
+      "claims": [
+        {
+          "t": 2314,
+          "text": "A $200 Claude subscription can yield up to $5,000 a month of inference, but only in Claude Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2377,
+          "text": "Opus performs better in almost any other harness; Claude Code ranks 12th for Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2491,
+      "end": 2601,
+      "title": "Boris confirms wrappers, Thariq walks it back",
+      "summary": "Boris replied yes when asked if subs can be used for local tools wrapping Claude Code and the Agent SDK, and Theo posted that T3 Code was confirmed safe. Thariq then said it was not guidance on the Agent SDK, leaving the line between personal, commercial and open source use unclear.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Boris",
+        "Thariq",
+        "Eric",
+        "T3 Code",
+        "Claude Agent SDK",
+        "Matt Pocock"
+      ],
+      "claims": [
+        {
+          "t": 2579,
+          "text": "Light personal use of subs in wrappers will likely go unnoticed, but real agent loops generating code will probably get cut off.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2601,
+      "end": 2712,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk ad: easy setup across Next.js, React and Svelte, drop-in sign-in components, organization support for B2B, and Clerk Billing with a pricing table component that attaches subscriptions to the auth object.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "Next.js",
+        "React",
+        "Svelte"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2712,
+      "end": 2913,
+      "title": "Matt Pocock's frustration over Claude terms",
+      "summary": "Theo describes Matt Pocock as one of the kindest people in dev, so his post about the worst lack of clarity he has seen from a dev tool is notable. Matt asked Thariq whether his Claude Code course could wrap it, waited weeks with no answer, and Theo thinks Anthropic regrets the Agent SDK.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Matt Pocock",
+        "Kent C. Dodds",
+        "Thariq",
+        "Claude Code",
+        "Claude Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 2869,
+          "text": "Anthropic probably regrets releasing the Claude Agent SDK because people can build competing agents on it.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2913,
+      "end": 3134,
+      "title": "Compute shortage and OpenAI's free wins",
+      "summary": "An Anthropic employee texted Theo that critics don't appreciate the problem's complexity; Ben says the problem is not enough compute. Theo calls the 5x and 20x Max plans marketing spend, and says OpenAI wins by doing nothing while Grok, Llama and Google stumble and Chinese labs stay 6 to 12 months behind.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra",
+        "other-models"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Grok",
+        "Llama",
+        "Google",
+        "Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 2980,
+          "text": "The Claude Max 5x and 20x plans are effectively marketing spend.",
+          "kind": "claim"
+        },
+        {
+          "t": 3045,
+          "text": "Chinese labs are perpetually 6 to 12 months behind the frontier.",
+          "kind": "claim"
+        },
+        {
+          "t": 3109,
+          "text": "Losing Anthropic as a competitor would leave OpenAI unchecked, which Theo fears.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3134,
+      "end": 3291,
+      "title": "Codex resets limits and open sources pieces",
+      "summary": "Codex reset rate limits twice in the week Anthropic had the most issues. GPT models are cheaper to run, Codex CLI and app server are open source, and T3 Code builds on the app server; Ben recalls Dario saying each model costs 10x more to train, while OpenAI asks for all the compute.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI",
+        "Anthropic",
+        "T3 Code",
+        "Dario Amodei",
+        "Dwarkesh Patel"
+      ],
+      "claims": [
+        {
+          "t": 3134,
+          "text": "Codex reset rate limits twice in the same week Anthropic had its worst issues.",
+          "kind": "claim"
+        },
+        {
+          "t": 3246,
+          "text": "Anthropic declined to buy enough compute while OpenAI asked for all of it and was right.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3291,
+      "end": 3492,
+      "title": "Anthropic DMCAs Theo's one-line fork",
+      "summary": "npm only allows unpublishing via copyright claims, so Anthropic struck npm and people who mirrored the leak. Theo got his first GitHub DMCA for a fork of the public Claude Code repo where he changed one line in the front-end skill, as GitHub took down 8.1 thousand repositories.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "security",
+        "design-and-ui"
+      ],
+      "things": [
+        "Anthropic",
+        "GitHub",
+        "npm",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 3359,
+          "text": "Knowingly sending DMCA strikes for content that does not infringe is illegal.",
+          "kind": "claim"
+        },
+        {
+          "t": 3471,
+          "text": "Anthropic is the most prolific DMCA sender in GitHub's history.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3492,
+      "end": 3715,
+      "title": "Theory of how the wrong forks got struck",
+      "summary": "Theo, at about 70% confidence, thinks Anthropic's report linked the official repo's pull requests with an instruction to ban forks, and GitHub banned all forks of the wrong repo. He says GitHub's DMCA handling is likely one person reading emails, and Anthropic reversed the strikes.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Anthropic",
+        "GitHub",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 3629,
+          "text": "Affected users should have been forwarded the DMCA communications, which may not have happened.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3715,
+      "end": 4004,
+      "title": "Why false copyright strikes hurt creators",
+      "summary": "About 150 takedowns were valid versus 8.1 thousand invalid. Theo explains that a YouTube strike stretches his processing time from 5 to 15 minutes to 2 to 4 hours for about a month, as happened after airing an Anthropic ad with copyrighted music, and asks Anthropic to show the email sent to GitHub.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Anthropic",
+        "GitHub",
+        "YouTube",
+        "Google Drive"
+      ],
+      "claims": [
+        {
+          "t": 3827,
+          "text": "Roughly 150 of the takedowns were valid while 8.1 thousand were invalid.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4004,
+      "end": 4096,
+      "title": "Ben's Codex-powered Claude Code fork",
+      "summary": "Ben had GPT 5.4 extra high in T3 Code make the leaked source runnable in a few hours, ran Doom in it and got Codex running inside. It performed worse for real work because Claude Code sends tens of thousands of tokens of tools and prompts per request.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "t3-code"
+      ],
+      "things": [
+        "Ben",
+        "GPT 5.4",
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Doom"
+      ],
+      "claims": [
+        {
+          "t": 4071,
+          "text": "A single test prompt in Claude Code can use 5 to 10% of the $20 plan's window because of harness bloat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4096,
+      "end": 4295,
+      "title": "Pi's minimal self-modifying harness",
+      "summary": "Pi ships four tools and a roughly 20-line system prompt that points to its own source, so you ask it to customize itself and run /reload. Ben made a custom theme this way; they note OpenAI gives open source maintainers free $200 Codex plans, which Theo says he pushed Anthropic to start.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Pi",
+        "Claude Code",
+        "OpenClaw",
+        "Codex",
+        "OpenAI",
+        "Anthropic",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 4272,
+          "text": "Anthropic started giving free inference to open source maintainers because Theo pushed for it, and OpenAI copied it better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4295,
+      "end": 4474,
+      "title": "Fewer tools and Pi's bare SDK",
+      "summary": "Ben argues fewer tools work better and dumping thousands of MCP tools is stupid. Codex remains his main because T3 Code lacks Pi support, but Pi's SDK loads no agents.md, skills or auth automatically, unlike Open Code's SDK, which makes custom agents cleaner.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Pi",
+        "Codex",
+        "T3 Code",
+        "Open Code",
+        "Claude Agent SDK",
+        "MCP",
+        "Vercel AI SDK"
+      ],
+      "claims": [
+        {
+          "t": 4318,
+          "text": "Agents perform better with fewer tools and plain shell access.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4474,
+      "end": 4655,
+      "title": "BTCA on Pi extensions and G stack jokes",
+      "summary": "Ben rebuilt BTCA, which loads repos, packages or sites as grounding context, on Pi's SDK after Open Code's auto-loaded context degraded results. A Pi extension hooks onAgentStart to replace tools and system prompt, turning the Pi TUI into BTCA; they joke that Pi supports skills so it can run G stack.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Pi",
+        "BTCA",
+        "Open Code",
+        "Open TUI",
+        "G stack",
+        "Y Combinator",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 4495,
+          "text": "Giving models grounding in real source material is one of the best things you can do for them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4655,
+      "end": 4765,
+      "title": "Offer to bring Pi's creator to SF",
+      "summary": "Ben offers to fund Mario's trip to San Francisco and organize a free event for YC batches, who are told to use G stack for hours, to explain why building on something minimal ships more.",
+      "kind": "tangent",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Mario",
+        "Pi",
+        "Y Combinator",
+        "G stack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4765,
+      "end": 4890,
+      "title": "Why Pi skips the LSP tool",
+      "summary": "Ben once preferred Open Code for feeding LSP errors to the agent, but now agrees with Pi omitting it because mid-loop type errors pollute context. Checks belong in a lint or check command at the end, and they mock the idea that Opus's 1 million context beats GPT 5.4's 250k.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Pi",
+        "Open Code",
+        "Claude Code",
+        "Opus",
+        "GPT 5.4"
+      ],
+      "claims": [
+        {
+          "t": 4808,
+          "text": "Claude Code's weak performance comes from tens of thousands of tokens of overhead, not the simple agent loop.",
+          "kind": "claim"
+        },
+        {
+          "t": 4852,
+          "text": "Run type checks with a lint or check command at the end of a generation instead of feeding LSP errors mid-loop.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4890,
+      "end": 4910,
+      "title": "Sign-off",
+      "summary": "They thank viewers for the first episode and fumble the ending.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Theo",
+        "Ben"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 1419,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims it understands codebases, answered Expo's Metro tree shaking question, offers a local CR CLI and agent integrations, with a 14-day trial."
+    },
+    {
+      "t": 2601,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims easy setup across frameworks, drop-in components, strong organization support and Clerk Billing tied to the auth object."
+    }
+  ]
+}
