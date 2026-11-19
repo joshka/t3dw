@@ -1,0 +1,528 @@
+{
+  "video": {
+    "id": "zd6tBbCwkks",
+    "title": "This model is kind of a disaster.",
+    "url": "https://youtu.be/zd6tBbCwkks",
+    "date": "2026-04-17",
+    "duration": 2279,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Initial impressions"
+      },
+      {
+        "start": 72,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 152,
+        "title": "Opus 4.7 overview"
+      },
+      {
+        "start": 391,
+        "title": "Key features and updates"
+      },
+      {
+        "start": 630,
+        "title": "Security filter issues"
+      },
+      {
+        "start": 838,
+        "title": "Coding performance evaluation"
+      },
+      {
+        "start": 1185,
+        "title": "Automated script testing"
+      },
+      {
+        "start": 1424,
+        "title": "Harness and tool regression"
+      },
+      {
+        "start": 1823,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 1893,
+        "title": "Developer community sentiment"
+      },
+      {
+        "start": 2174,
+        "title": "Final thoughts and wrap up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 65,
+      "title": "Opener on Opus 4.7 with beer",
+      "summary": "Theo spent a full day testing Opus 4.7, Anthropic's newest public model, which is still weaker than the unreleased Mythos. He was excited at first but watched it regress over the day and calls it one of the weirdest models ever released.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Anthropic",
+        "Claude Mythos"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "Opus 4.7 is one of the weirdest models ever released.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 65,
+      "end": 153,
+      "title": "Depot CI sponsor read",
+      "summary": "The read says Depot makes GitHub CI up to 10x faster and Docker builds up to 40x faster. It also pitches Depot CI, which agents can run without pushing code and which migrates with one command.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 153,
+      "end": 264,
+      "title": "Opus 4.7 announcement and benchmarks",
+      "summary": "Anthropic's post claims gains on hard coding tasks, verification and vision, but Opus 4.7 scores worse than Opus 4.6 on some benchmarks, including agentic search. With tools on Humanity's Last Exam, GPT-5.4 scores 58.7% against Mythos at 64%. SWE-bench numbers are increasingly contaminated.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Opus 4.6",
+        "Claude Mythos",
+        "GPT-5.4",
+        "SWE-bench Pro",
+        "MCP Atlas"
+      ],
+      "claims": [
+        {
+          "t": 198,
+          "text": "Opus 4.7 performs worse than Opus 4.6 on several benchmarks, including agentic search.",
+          "kind": "claim"
+        },
+        {
+          "t": 242,
+          "text": "SWE-bench scores matter less now because the benchmark data has leaked into newer models' training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 264,
+      "end": 424,
+      "title": "Cyber safeguards leak into normal use",
+      "summary": "Anthropic deliberately reduced Opus 4.7's cyber capabilities and added safeguards as a test before a broad Mythos release. In Claude Code desktop, a request for design ideas for t3.gg triggered malware system reminders that the model flagged as prompt injection. Pricing stays at $5 per million input and $25 per million output tokens.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Claude Mythos",
+        "Project Glasswing",
+        "Claude Code",
+        "t3.gg"
+      ],
+      "claims": [
+        {
+          "t": 355,
+          "text": "Anthropic's anti-malware system prompt changes have inadvertently lobotomized the model.",
+          "kind": "claim"
+        },
+        {
+          "t": 401,
+          "text": "Requiring a cyber verification form before the model will discuss code in certain ways is silly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 424,
+      "end": 580,
+      "title": "Instruction following, vision, memory claims",
+      "summary": "Anthropic says Opus 4.7 follows instructions literally, so prompts written for older models need retuning. Vision now accepts up to 2,576 pixels on the long edge, about 4 megapixels and 3x previous Claude models. The post also claims better finance work, a top GDPval score, better file-based memory and slightly less misalignment than Opus 4.6.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Cursor",
+        "Claude Code",
+        "Google",
+        "GDPval",
+        "Sonnet 4.6"
+      ],
+      "claims": [
+        {
+          "t": 491,
+          "text": "Google still leads by far on image recognition.",
+          "kind": "claim"
+        },
+        {
+          "t": 468,
+          "text": "Cursor has already adapted to Opus 4.7's literal instruction following, while Claude Code has not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 580,
+      "end": 670,
+      "title": "xhigh effort, ultrareview, buggy rollout",
+      "summary": "Anthropic added an xhigh effort level, made it the Claude Code default, and gave Pro and Max users three free ultrareview sessions. Max effort burns absurd numbers of tokens. When Theo reported the malware reminder bug, Anthropic staff blamed an outdated Claude Code even though he was on the latest version while the update was still rolling out.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "code-review"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.7",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 626,
+          "text": "Don't use Opus 4.7 on max effort because it burns tokens.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 670,
+      "end": 831,
+      "title": "Gold Bug puzzle blocked by safety filter",
+      "summary": "The DEF CON Gold Bug Sea Shanty puzzle took Theo's team days and GPT-5.4 Pro solved it in under 15 minutes. Opus 4.7 was making progress until its safety filter paused the chat and offered only Sonnet 4, even on his $200/month plan. He argues these changes make the model dumber without making it safer.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "GPT-5.4 Pro",
+        "Sonnet 4",
+        "Gold Bug",
+        "DEF CON"
+      ],
+      "claims": [
+        {
+          "t": 809,
+          "text": "The system prompt safety changes make the model dumber rather than safer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 831,
+      "end": 1011,
+      "title": "Ping modernization picks Next.js 15",
+      "summary": "Theo asked Opus 4.7 to upgrade Ping from Next.js 12 and React 17 to the latest versions. It wrote a concise plan but never searched the web and targeted Next.js 15 even though Next.js 16 has been out almost a year. After an hour plus another 30 minutes, the build was broken.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Ping",
+        "Next.js",
+        "React",
+        "Tailwind",
+        "LogRocket",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 942,
+          "text": "Opus 4.7 follows instructions literally but does not realize its training data is out of date, so it skips the research it needs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1011,
+      "end": 1194,
+      "title": "Hot take: Claude Code harness causes regressions",
+      "summary": "Theo doesn't think Anthropic's API models get dumber; trackers show only a few points of drift. He blames Claude Code, which keeps adding system prompt, useless tools and rules like read-before-edit. Anthropic staff also use internal tools the public never gets, unlike Google and OpenAI employees.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "OpenAI",
+        "Codex",
+        "Google",
+        "GPT-5.4"
+      ],
+      "claims": [
+        {
+          "t": 1034,
+          "text": "Anthropic's models are not actually getting dumber over time on the API.",
+          "kind": "claim"
+        },
+        {
+          "t": 1057,
+          "text": "Claude Code is poorly maintained and degrades the models running inside it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1124,
+          "text": "Anthropic employees use a different internal stack than customers, so they don't see the degraded experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1194,
+      "end": 1442,
+      "title": "Clone script failures with Opus 4.7",
+      "summary": "The second Ping run, told to target the true latest, partly worked but the 15 to 16 bump broke other things. Theo then had Opus 4.7 write a zsh clone command that copies env files and switches to main. It copied uncommitted files, forgot to switch branches and dropped .env, then invented a wrong explanation about .gitignore.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "GPT-4.1",
+        "zsh",
+        "rsync"
+      ],
+      "claims": [
+        {
+          "t": 1396,
+          "text": "GPT-4.1 could have written this script, but Opus 4.7 could not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1442,
+      "end": 1575,
+      "title": "Rerun modernization and test in Cursor",
+      "summary": "The same prompt produced different behavior. Opus 4.7 started work without waiting for approval but still chose Next.js 15. In Cursor's harness it also stuck with Next.js 15. T3 Code would behave the same because it uses the official Claude Code and Codex harnesses and only provides a UI.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Cursor",
+        "T3 Code",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1530,
+          "text": "T3 Code is a UI over the official harnesses, not a harness itself.",
+          "kind": "claim"
+        },
+        {
+          "t": 1553,
+          "text": "Cursor tests its own harness against Claude Code by routing some users to each.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1575,
+      "end": 1688,
+      "title": "GPT-5.4 finds Next.js 16",
+      "summary": "On the same task GPT-5.4 spun up researchers, asked which targets to optimize for, said current versions may postdate its training data, and fetched pages to land on Next.js 16. Theo says going back to OpenAI models feels like relief.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.4",
+        "Next.js",
+        "OpenAI",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1641,
+          "text": "GPT-5.4 checks for current versions instead of assuming it already knows them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1688,
+      "end": 1808,
+      "title": "Claude Code fullscreen, auto mode, broken bypass",
+      "summary": "The new fullscreen alt-screen Claude Code view copies text properly and lags less because it streams lines. Auto mode sends permission prompts to a classifier but didn't appear for Theo. Bypass permissions also stopped working, and he had to approve edits repeatedly.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1709,
+          "text": "The fullscreen alt-screen version of Claude Code is less problematic than the traditional one.",
+          "kind": "claim"
+        },
+        {
+          "t": 1781,
+          "text": "Shipping auto mode broke the existing dangerously-skip-permissions mode.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1808,
+      "end": 1897,
+      "title": "WorkOS sponsor read",
+      "summary": "Small startups are getting enterprise interest, and onboarding them requires SSO with providers like SAML, Okta and ADFS. Theo's team moved T3 Chat to WorkOS for this, and the first million users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "OpenAI",
+        "Cursor",
+        "Amp"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1897,
+      "end": 2030,
+      "title": "Others report regressions, rant on Anthropic engineering",
+      "summary": "Other users say Opus 4.7 did one impressive task and then failed the next several that GPT-5.4 handled. Gergely says Claude stopped using web search and denied Opus 4.7 exists. Theo says Anthropic's engineering culture is rotting and its software makes the models perform worse.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "GPT-5.4",
+        "Claude",
+        "Gergely",
+        "Anthropic",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1985,
+          "text": "Anthropic's engineering culture is rotting, and buggy software is degrading how its models perform for users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2030,
+      "end": 2119,
+      "title": "Do OpenAI models regress too",
+      "summary": "Theo asked whether anyone has seen Codex or OpenAI models regress. A heavy user on three Codex Pro plans said no. Tibo said OpenAI's one issue was in the Codex machines, which they investigated publicly, and that they never change models or thinking budgets after release.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI",
+        "Tibo",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 2096,
+          "text": "OpenAI is transparent about harness regressions and does not change models after release.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2119,
+      "end": 2165,
+      "title": "Higher ceiling, less consistency",
+      "summary": "Theo quotes Jake: Opus 4.7 fixed a bug touching 30 files and then got a boolean backwards. He thinks Anthropic traded consistency for a higher ceiling, and misses how consistent Opus 4.5 was.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 2142,
+          "text": "Opus 4.7 has a higher ceiling but much wider variance in output quality than Opus 4.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2165,
+      "end": 2280,
+      "title": "Cable mishap and final verdict",
+      "summary": "Theo knocked out his XLR cable and lost the original ending, so he records a wrap-up. The only thing unique about Opus 4.7 for him is its regressions. Subscribers can still switch from 4.6 to 4.7 and try it, and this is one person's 12 hours of testing.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.7",
+        "Opus 4.6"
+      ],
+      "claims": [
+        {
+          "t": 2237,
+          "text": "People already subscribed should try switching from Opus 4.6 to 4.7.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 65,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims GitHub CI up to 10x faster and Docker builds up to 40x faster, plus a new Depot CI agents can run without pushing code."
+    },
+    {
+      "t": 1808,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team moved T3 Chat to WorkOS to handle enterprise SSO onboarding by sending companies a link; first million users free."
+    }
+  ]
+}

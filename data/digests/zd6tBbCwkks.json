@@ -1,0 +1,77 @@
+{
+  "id": "zd6tBbCwkks",
+  "tldr": "Theo spent 12 hours on Opus 4.7 and found it inconsistent, often worse than GPT-5.4.",
+  "watch": "<b>Skim 14:13–28:08</b> for the Ping upgrade and clone script tests",
+  "summary": "Anthropic released Opus 4.7, its best public model but weaker than the unreleased Mythos Preview, with new cyber safeguards meant as a test before a wider Mythos release. In Theo's testing those safeguards leaked into normal work, flagging a t3.gg design request as malware and pausing a DEF CON puzzle chat. Asked to upgrade his Ping codebase to the latest versions, it never searched the web and targeted Next.js 15, ending in a broken build, while GPT-5.4 looked things up and found Next.js 16. It also failed repeatedly at writing a simple zsh clone script. He blames Claude Code's harness and Anthropic's engineering more than the model, and says the only new thing he saw from 4.7 was regressions, though trying it costs subscribers nothing.",
+  "points": [
+    {
+      "t": 198,
+      "lead": "Worse than 4.6 on some benchmarks.",
+      "text": "Including agentic search, which matched his experience of odd search decisions",
+      "detail": "With tools on Humanity's Last Exam, GPT-5.4 scores 58.7% against Mythos at 64%. He says SWE-bench numbers are increasingly contaminated."
+    },
+    {
+      "t": 264,
+      "lead": "Cyber safeguards leak into normal use.",
+      "text": "Asking for t3.gg design ideas triggered malware system reminders in Claude Code desktop",
+      "detail": "The model called the reminders a prompt injection and ignored them. Anthropic staff blamed an outdated Claude Code, but he was on the latest version while the update was still rolling out ([10:48](https://youtu.be/zd6tBbCwkks?t=648))."
+    },
+    {
+      "t": 424,
+      "lead": "Follows instructions literally.",
+      "text": "Anthropic says old prompts need retuning, and vision now takes about 4 megapixels, 3x before",
+      "detail": "Pricing stays at $5 per million input and $25 per million output tokens. Claude Code now defaults to the new xhigh effort level, and he says Max effort burns absurd amounts of tokens ([9:40](https://youtu.be/zd6tBbCwkks?t=580))."
+    },
+    {
+      "t": 670,
+      "lead": "Safety filter blocked a puzzle.",
+      "text": "A DEF CON Gold Bug cipher chat got paused, offering only Sonnet 4 on his $200 plan",
+      "detail": "GPT-5.4 Pro had solved the same puzzle in under 15 minutes. He argues the system prompt changes \"don't make the model much safer, they just end up making it much dumber.\""
+    },
+    {
+      "t": 853,
+      "lead": "Picked Next.js 15 without checking.",
+      "text": "Upgrading Ping from Next 12, it never searched the web and ran almost an hour, then 30 more minutes, and broke the build",
+      "detail": "Next.js 16 has been out almost a year. A rerun with the same prompt behaved differently but still chose 15, and so did Cursor's harness ([24:02](https://youtu.be/zd6tBbCwkks?t=1442))."
+    },
+    {
+      "t": 1011,
+      "lead": "He blames Claude Code.",
+      "text": "API trackers show only a few points of drift, while the harness keeps adding prompts and rules",
+      "detail": "He says Anthropic staff use internal tools the public never gets, unlike Google and OpenAI employees, so the model looks better to them."
+    },
+    {
+      "t": 1217,
+      "lead": "Couldn't write a clone script.",
+      "text": "It copied uncommitted files, skipped switching to main, dropped .env, then made up a .gitignore excuse",
+      "detail": "He says GPT-4.1 could have done it, and this is where he went to \"I literally can't use this model.\""
+    },
+    {
+      "t": 1575,
+      "lead": "GPT-5.4 found Next.js 16.",
+      "text": "It spun up researchers, said versions may postdate its training data, and fetched pages",
+      "detail": ""
+    },
+    {
+      "t": 1756,
+      "lead": "Bypass permissions broke.",
+      "text": "Auto mode never appeared, and he had to approve edits repeatedly",
+      "detail": "The new fullscreen Claude Code view does copy text properly and lags less."
+    },
+    {
+      "t": 2030,
+      "lead": "OpenAI users don't report regressions.",
+      "text": "Tibo said OpenAI never changes models or thinking budgets after release",
+      "detail": "OpenAI's one issue was in the Codex machines, which it investigated publicly."
+    },
+    {
+      "t": 2119,
+      "lead": "Higher ceiling, less consistency.",
+      "text": "It fixed a 30-file bug, then got a boolean backwards; he misses Opus 4.5",
+      "detail": "His verdict is that its only unique behavior is regressions, but subscribers lose nothing trying 4.7 ([37:17](https://youtu.be/zd6tBbCwkks?t=2237))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
