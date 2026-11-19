@@ -1,0 +1,83 @@
+{
+  "id": "U3uX115I9sY",
+  "tldr": "Grok 4.5 benchmarks just below Fable 5 and GPT-5.5 at a fraction of the price, and Theo found it good.",
+  "watch": "<b>Skim 15:39–24:00</b> for his own use on Lakebed and the 3D game",
+  "summary": "SpaceX AI released Grok 4.5, a new 1.5 trillion parameter model trained jointly with Cursor. It places third on DeepSWE behind Fable 5 and GPT-5.5 and costs $2 in and $6 out per million tokens, against $10 and $50 for Fable. It is also very token efficient, using 2M tokens on Artificial Analysis coding tasks where Fable used 7.2M. Theo used it for a day to harden Lakebed and found it pleasant and fast on messy multi-part requests, though less thorough than Fable or GPT-5.6. It can't orchestrate sub-agents the way the newest models do, so he calls it the best of the previous generation and says xAI is the first real threat to Anthropic and OpenAI in a while.",
+  "points": [
+    {
+      "t": 21,
+      "lead": "He tested it unknowingly.",
+      "text": "Cursor gave him early access to what he thought was a new Composer",
+      "detail": "On the Artificial Analysis code index it sits neck and neck with GPT-5.5, just below Fable and above Opus 4.8. He thinks those numbers are a little bold but not far off."
+    },
+    {
+      "t": 227,
+      "lead": "Third on DeepSWE.",
+      "text": "Behind Fable and GPT-5.5, ahead of Opus 4.8 and every Google model",
+      "detail": "It's a new 1.5 trillion parameter base (previous Grok models were 500 billion), trained on tens of thousands of GB300s, running at about 80 tokens per second. Terminal Bench 2.1 scores were 83.3 for Grok, 83.4 for GPT-5.5 and 84.3 for Fable ([5:39](https://youtu.be/U3uX115I9sY?t=339))."
+    },
+    {
+      "t": 360,
+      "lead": "Cursor finally has a cheap model.",
+      "text": "Cursor plans get double usage for the first week",
+      "detail": "Cursor struggles against labs where $200 buys up to $14,000 of inference. Training included trillions of tokens of Cursor interaction data."
+    },
+    {
+      "t": 502,
+      "lead": "Cursor Bench is contaminated.",
+      "text": "An earlier snapshot of Cursor's codebase was accidentally in the training data",
+      "detail": "On that bench Grok 4.5 High scored slightly above Fable 5 High at $1.51 per task versus $8.77. Theo credits them for disclosing it and not advertising the score."
+    },
+    {
+      "t": 552,
+      "lead": "Priced far below Fable.",
+      "text": "$2 in, $6 out per million tokens, doubling above 200k context, capped at 500k",
+      "detail": "He thinks doubling the price for 200k to 500k is a reach, and guesses pricing is constrained by the money SpaceX makes reselling the same GPUs to Anthropic and Google."
+    },
+    {
+      "t": 662,
+      "lead": "Very token efficient.",
+      "text": "2M tokens on coding tasks versus 7.2M for Fable and 9.2M for Opus",
+      "detail": "It scored 54, fourth on the Artificial Analysis intelligence index, behind GPT-5.5 and ahead of Sonnet 5. Cost per task was 31 cents, versus about 35 for Kimi K2.6, 37 for GLM 5.2 and $2.75 for Fable 5."
+    },
+    {
+      "t": 871,
+      "lead": "Weak on Skate Bench.",
+      "text": "76%, the lowest of any frontier lab model at max reasoning, at 1.3 cents a run",
+      "detail": "It averaged 2,100 tokens per response. Sonnet 5 cost 15 cents a run for a lower score."
+    },
+    {
+      "t": 939,
+      "lead": "Handled messy Lakebed work well.",
+      "text": "Audited it, answered questions on two lists, opened two PRs in one run",
+      "detail": "It found most of what Fable and GPT-5.6 found, addressed review comments, kept PRs green with Cursor's babysit skill, and applied fixes from a pasted screenshot ([18:41](https://youtu.be/U3uX115I9sY?t=1121))."
+    },
+    {
+      "t": 1167,
+      "lead": "Never stumbled on sloppy prompts.",
+      "text": "GPT-5.5 would get fixated on older messages, Grok didn't",
+      "detail": "It was less thorough than Fable or GPT-5.6. He sees it as an alternative to Opus 4.8 and says it beats GLM 5.2."
+    },
+    {
+      "t": 1212,
+      "lead": "Best 3D modeling he's seen.",
+      "text": "Ported his fish game to 3D, modeling creatures and aliens itself",
+      "detail": "It beat Fable and GPT-5.6 even when they had 3D tools. The layout was broken, A and D were reversed, and a follow-up only fixed pointer clicking."
+    },
+    {
+      "t": 1347,
+      "lead": "It can't orchestrate sub-agents well.",
+      "text": "Broke up work poorly and got stuck on hung processes",
+      "detail": "\"they just put out the best PS2 game ever, but the PS3 has been out for two months.\""
+    },
+    {
+      "t": 1440,
+      "lead": "xAI came back faster than he predicted.",
+      "text": "He guessed 6 to 12 months in April, it took two and a half",
+      "detail": "He calls SpaceX AI the first real player Anthropic and OpenAI have had to fear in a while."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
