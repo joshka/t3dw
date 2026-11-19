@@ -1,0 +1,569 @@
+{
+  "video": {
+    "id": "yfxDdQo2cyI",
+    "title": "Where Should You Deploy In 2026?",
+    "url": "https://youtu.be/yfxDdQo2cyI",
+    "date": "2026-02-16",
+    "duration": 2233,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 96,
+        "title": "CI sponsor"
+      },
+      {
+        "start": 170,
+        "title": "Deployment options overview"
+      },
+      {
+        "start": 268,
+        "title": "AWS Lambda analysis"
+      },
+      {
+        "start": 341,
+        "title": "Cloudflare Workers"
+      },
+      {
+        "start": 504,
+        "title": "Netlify"
+      },
+      {
+        "start": 722,
+        "title": "Vercel"
+      },
+      {
+        "start": 946,
+        "title": "Hetzner and OVH"
+      },
+      {
+        "start": 1074,
+        "title": "Digital Ocean"
+      },
+      {
+        "start": 1348,
+        "title": "Fly.io"
+      },
+      {
+        "start": 1618,
+        "title": "Render"
+      },
+      {
+        "start": 1708,
+        "title": "Railway"
+      },
+      {
+        "start": 1928,
+        "title": "AWS EC2 and EKS"
+      },
+      {
+        "start": 2104,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Why a deployment platform breakdown",
+      "summary": "The video grew out of a tangent in his Heroku shutdown video about alternatives like AWS, Vercel, Railway, Netlify, Render, Cloudflare, DigitalOcean, Hetzner and Fly. He states none of these companies sponsor this video and aims to give a mental model for choosing a host.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Heroku",
+        "AWS",
+        "Vercel",
+        "Railway",
+        "Netlify",
+        "Render",
+        "Cloudflare",
+        "DigitalOcean",
+        "Hetzner",
+        "Fly.io"
+      ],
+      "claims": []
+    },
+    {
+      "start": 92,
+      "end": 159,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "He says he stopped using GitHub Actions runners and moved all repos to Blacksmith for reliability, observability and log search. Blacksmith uses gaming CPUs and NVMe layer caching; his Rust project builds went from 5 minutes to under 30 seconds.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "Ashby"
+      ],
+      "claims": [
+        {
+          "t": 136,
+          "text": "Moving a Rust project to Blacksmith cut CI from 5 minutes to under 30 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 159,
+      "end": 253,
+      "title": "Serverless versus VPS options list",
+      "summary": "He splits the options into serverless (Vercel, Netlify, Cloudflare, AWS Lambda) and VPS (AWS EC2/EKS, Railway, Render, Fly.io, DigitalOcean, Hetzner, OVH), dismissing GCP and Azure as choices people already know they need. He recommends starting with serverless since 98%+ of apps run fine on it.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "Cloudflare",
+        "AWS Lambda",
+        "AWS EC2",
+        "AWS EKS",
+        "Railway",
+        "Render",
+        "Fly.io",
+        "DigitalOcean",
+        "Hetzner",
+        "OVH",
+        "GCP",
+        "Azure"
+      ],
+      "claims": [
+        {
+          "t": 253,
+          "text": "98 percent or more of applications can be served fine on a serverless platform.",
+          "kind": "claim"
+        },
+        {
+          "t": 230,
+          "text": "If unsure, start with serverless and move to servers only if you hit a real need.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 253,
+      "end": 347,
+      "title": "AWS Lambda drawbacks",
+      "summary": "Lambda is hard to set up even with SST, Pulumi or Terraform, lacks usable concurrency, and Amplify is a joke. Rewriting in Rust won't fix cold starts dominated by database connections, and HTTP streaming for Next.js was long broken.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "AWS Lambda",
+        "SST",
+        "Pulumi",
+        "Terraform",
+        "Amplify",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 304,
+          "text": "Lambda is hard to recommend to most people because concurrency is poor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 347,
+      "end": 504,
+      "title": "Cloudflare Workers isolates and Node gaps",
+      "summary": "Cloudflare runs JS files in V8 isolates on workerd, giving near-zero cold starts and CPU-time-only billing, which makes it much cheaper. It is not Node, so file I/O, many database drivers and native packages like sharp and ffmpeg fail, and he has always given up on WASM workarounds.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Cloudflare Workers",
+        "workerd",
+        "V8",
+        "Vercel",
+        "sharp",
+        "ffmpeg"
+      ],
+      "claims": [
+        {
+          "t": 392,
+          "text": "Cloudflare charges only for CPU time while other platforms charge wall clock time.",
+          "kind": "claim"
+        },
+        {
+          "t": 483,
+          "text": "You cannot realistically run non-JavaScript code like sharp or ffmpeg on Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 504,
+      "end": 571,
+      "title": "Netlify strengths and concurrency gap",
+      "summary": "Netlify wraps Lambda with CDN, strong GitHub integrations and open source support, and he has never regretted using it. Its main gap is per-request instances without concurrency, offset by background jobs and queues that beat Vercel early.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Netlify",
+        "AWS Lambda",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 571,
+      "end": 730,
+      "title": "Cloudflare dashboard, docs, pricing and Dylan",
+      "summary": "He calls the Cloudflare dashboard unrecoverable garbage tied to global outages, notes Pages is being merged into Workers with poor docs, and describes an exec taking seven pages of his notes. Free egress may not stay free in enterprise tiers; hiring Dylan Mulroy may help, but Cloudflare's DX is second worst after AWS.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Cloudflare Pages",
+        "Cloudflare Workers",
+        "Wrangler",
+        "Dylan Mulroy",
+        "Effect",
+        "Vercel",
+        "Addy"
+      ],
+      "claims": [
+        {
+          "t": 661,
+          "text": "Things free on Cloudflare's base tiers are not guaranteed to stay free on enterprise plans.",
+          "kind": "claim"
+        },
+        {
+          "t": 684,
+          "text": "Dylan Mulroy filed around 20 PRs to Wrangler in his first week at Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 730,
+      "end": 798,
+      "title": "Vercel as the default serverless host",
+      "summary": "Nearly everything he has shipped to the web recently runs on Vercel for its GitHub integration, free tier, billing and Next.js support. Fluid Compute mimics Cloudflare's CPU-time pricing and workflow primitives add reliability.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js",
+        "Fluid Compute",
+        "Vercel Workflows"
+      ],
+      "claims": []
+    },
+    {
+      "start": 798,
+      "end": 955,
+      "title": "Vercel costs and bandwidth bills",
+      "summary": "Compute is often cheaper than Lambda thanks to concurrency, but the $20 per seat pricing grows with team size and nearly all viral Vercel bills came from bandwidth on large static assets. He advises keeping assets over about 400 KB off the CDN and using Blob or UploadThing instead.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "AWS Lambda",
+        "Vercel Blob",
+        "Cloudflare R2",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 821,
+          "text": "All but one viral expensive Vercel bills he has seen were caused by bandwidth.",
+          "kind": "claim"
+        },
+        {
+          "t": 866,
+          "text": "Don't serve static assets larger than about 400 KB from Vercel's CDN.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 934,
+          "text": "If something doesn't work on Vercel it's usually a bad workload for serverless in general.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 955,
+      "end": 1066,
+      "title": "Hetzner and OVH criticism",
+      "summary": "Hetzner and OVH are cheap but Hetzner flagged his Gmail signup and is known for bans that take down production. They offer no integrations, and EU locations aren't near services like PlanetScale, adding latency to save a dollar a month.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Hetzner",
+        "OVH",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 1043,
+          "text": "He knows no serious companies building on Hetzner, only hobbyists.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1066,
+      "end": 1272,
+      "title": "DigitalOcean docs and pricing comparison",
+      "summary": "DigitalOcean's docs taught him to host Minecraft servers and still rank in searches, and it is used by companies like Character AI. Base droplets are $4 for 512 MB, while Hetzner's headline $4 box with 4 GB RAM only applies to cost-optimized EU servers, with regular US-equivalent tiers costing more.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "DigitalOcean",
+        "Hetzner",
+        "Character AI",
+        "Bright Data"
+      ],
+      "claims": [
+        {
+          "t": 1179,
+          "text": "DigitalOcean's base droplet with 512 MB RAM costs $4 a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1272,
+      "end": 1340,
+      "title": "DigitalOcean losing focus",
+      "summary": "A few dollars a month is irrelevant next to the $200 a month he pays each for Claude and Codex. DigitalOcean now markets itself as an inference cloud, which he reads as a sign it may be circling the drain and risk a Heroku-style shutdown.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "DigitalOcean",
+        "Claude",
+        "Codex",
+        "Heroku"
+      ],
+      "claims": [
+        {
+          "t": 1318,
+          "text": "DigitalOcean is among the most likely on the list to face a Heroku-style decline.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1340,
+      "end": 1497,
+      "title": "Fly.io developer experience and Flame",
+      "summary": "He dropped Fly as a sponsor after its layoffs but praises its Elixir-native, world-class DX, preview environments, OSS sponsorship and Sprites sandboxes for agents. Flame lets one function, like FFmpeg thumbnailing, run on a spun-up GPU box as if called locally.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Fly.io",
+        "Elixir",
+        "Gleam",
+        "Rails",
+        "Sprites",
+        "Flame",
+        "FFmpeg"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1497,
+      "end": 1605,
+      "title": "Fly.io reliability and survival risk",
+      "summary": "His Fly databases failed multiple times and many customers move databases to PlanetScale, though Fly now offers managed DBs. He watched Fly staff get laid off at ElixirConf 2024 and rates Fly the highest risk of shutting down, above DigitalOcean.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Fly.io",
+        "PlanetScale",
+        "Supabase",
+        "ElixirConf"
+      ],
+      "claims": [
+        {
+          "t": 1562,
+          "text": "Fly.io is the most likely of these providers to run out of money and die.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1605,
+      "end": 1719,
+      "title": "Render as a stable Heroku replacement",
+      "summary": "Render targets Heroku migrations, has solid revenue and funding, a decent free tier, good GitHub integration and preview environments. Downsides are subscription pricing, a separate cron fee, and egress at $15 per extra 100 GB beyond 500 GB on the $20 tier.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Render",
+        "Heroku",
+        "HashiCorp",
+        "Mitchell Hashimoto"
+      ],
+      "claims": [
+        {
+          "t": 1696,
+          "text": "Render is one of the most reliable options and the least flight risk after AWS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1719,
+      "end": 1919,
+      "title": "Railway benefits and flaws",
+      "summary": "He was nearly engineer four at Railway in 2021 and has used it for five years, praising its CLI, docs, service dashboard, DB setup and performance. Flaws include private-only object storage, free egress he doubts will last, and SSL/DNS dashboard confusion; service egress is 5 cents per GB and storage 1.5 cents per GB per month.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "Jake",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1808,
+          "text": "No provider offering free egress can maintain it forever.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1898,
+          "text": "Some customers cut costs by 90% moving from AWS to Railway.",
+          "kind": "claim"
+        },
+        {
+          "t": 1898,
+          "text": "Railway is his top pick among server hosts.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1919,
+      "end": 2100,
+      "title": "Railway funding and AWS EC2 tradeoffs",
+      "summary": "Railway just raised $100 million and was near profitable. AWS is reliable and integrated with everything, but a 2 GB 1 vCPU EC2 box costs $22 a month, setup and IAM are painful, and he tells viewers seeking advice not to deploy to AWS.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "AWS",
+        "AWS EC2",
+        "AWS EKS",
+        "Fargate",
+        "Terraform",
+        "Pulumi",
+        "Kubernetes",
+        "IAM"
+      ],
+      "claims": [
+        {
+          "t": 1986,
+          "text": "A 2 GB 1 vCPU EC2 box with EBS storage costs about $22 a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 2033,
+          "text": "In many cases Vercel is cheaper than AWS.",
+          "kind": "claim"
+        },
+        {
+          "t": 2077,
+          "text": "If you're seeking advice on where to deploy, don't deploy to AWS.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2100,
+      "end": 2195,
+      "title": "Tier list of deployment platforms",
+      "summary": "Top recommendations are Railway, Vercel and Render. Specific-need tier holds Netlify, Cloudflare, Hetzner and Fly.io, and AWS Lambda, EC2, GCP, Azure and IBM Cloud go in a tier for employer-chosen setups.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Railway",
+        "Vercel",
+        "Render",
+        "Netlify",
+        "Cloudflare",
+        "Hetzner",
+        "Fly.io",
+        "AWS Lambda",
+        "AWS EC2",
+        "GCP",
+        "Azure",
+        "IBM Cloud"
+      ],
+      "claims": [
+        {
+          "t": 2100,
+          "text": "Railway, Vercel and Render are the platforms everyone should consider first.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2195,
+      "end": 2240,
+      "title": "Wrap-up on Vercel and Railway",
+      "summary": "Almost everything he deploys is on Vercel and Railway, possibly Render in future. He notes CDNs went uncovered and asks viewers to stop flaming him about Hetzner.",
+      "kind": "outro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Railway",
+        "Render",
+        "Hetzner"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He moved all repos off GitHub Actions runners; a Rust project's CI dropped from 5 minutes to under 30 seconds, with useful log search."
+    }
+  ]
+}

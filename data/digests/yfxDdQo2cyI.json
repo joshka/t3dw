@@ -1,0 +1,89 @@
+{
+  "id": "yfxDdQo2cyI",
+  "tldr": "Theo recommends Railway, Vercel and Render, and tells most people not to deploy to AWS.",
+  "watch": "<b>Skim 33:42–36:35</b> for the tier list",
+  "summary": "Theo splits hosting into serverless (Vercel, Netlify, Cloudflare, AWS Lambda) and VPS (EC2, Railway, Render, Fly.io, DigitalOcean, Hetzner, OVH) and says 98%+ of apps run fine serverless. Vercel is his default, and he says its viral bills nearly all came from bandwidth on big static assets. Cloudflare is cheapest but isn't Node, and he rates its developer experience second worst after AWS. He has only had bad experiences with Hetzner, and he rates Fly.io and DigitalOcean the most likely to shut down. His top tier is Railway, Vercel and Render, and almost everything he deploys runs on Vercel and Railway.",
+  "points": [
+    {
+      "t": 230,
+      "lead": "Start with serverless.",
+      "text": "98 plus percent of applications run fine on it, and you'll notice fast if you need a server",
+      "detail": "He leaves out GCP and Azure because people who need them already know it."
+    },
+    {
+      "t": 253,
+      "lead": "Lambda is hard to recommend.",
+      "text": "Painful setup even with SST, Pulumi or Terraform, no usable concurrency, Amplify is a joke",
+      "detail": "A Rust rewrite won't fix cold starts when the wait is on the database connection, and HTTP streaming for Next.js was long broken."
+    },
+    {
+      "t": 347,
+      "lead": "Cloudflare is cheap but isn't Node.",
+      "text": "Isolates on workerd give near-zero cold starts and CPU-time billing, but native code fails",
+      "detail": "File I/O, many database drivers, sharp and ffmpeg don't work, and he gave up every time he tried WASM workarounds. He says Cloudflare has the second worst DX after AWS, and free egress may not stay free on enterprise plans ([10:38](https://youtu.be/yfxDdQo2cyI?t=638))."
+    },
+    {
+      "t": 504,
+      "lead": "Netlify is solid but lacks concurrency.",
+      "text": "Good integrations and OSS support, and its queues and background jobs beat Vercel early",
+      "detail": ""
+    },
+    {
+      "t": 730,
+      "lead": "Vercel is his default.",
+      "text": "Best GitHub integration, a good free tier, real Node, and Fluid Compute for CPU-time pricing",
+      "detail": "Compute often comes out cheaper than Lambda because of concurrency. The $20 per seat pricing grows with every developer he adds."
+    },
+    {
+      "t": 821,
+      "lead": "Vercel bills come from bandwidth.",
+      "text": "All but one viral bill was bandwidth, so keep assets over about 400 KB off the CDN",
+      "detail": "He suggests Vercel Blob or UploadThing, which doesn't charge for egress."
+    },
+    {
+      "t": 955,
+      "lead": "He has only had bad Hetzner experiences.",
+      "text": "Flagged for signing up with Gmail, known for bans, no integrations, EU servers far from services",
+      "detail": "The $4 box with 4 GB RAM is the cost-optimized EU tier. Regular-performance boxes cost more than DigitalOcean ([20:26](https://youtu.be/yfxDdQo2cyI?t=1226))."
+    },
+    {
+      "t": 1272,
+      "lead": "DigitalOcean feels lost.",
+      "text": "Great docs, but it now pitches itself as an inference cloud, a sign it may be circling the drain",
+      "detail": ""
+    },
+    {
+      "t": 1340,
+      "lead": "Fly.io has great DX and high risk.",
+      "text": "Flame and Sprites are unique, but its databases failed on him and it may run out of money",
+      "detail": "He watched Fly staff get laid off at ElixirConf 2024 and rates it slightly higher risk than DigitalOcean ([26:02](https://youtu.be/yfxDdQo2cyI?t=1562))."
+    },
+    {
+      "t": 1605,
+      "lead": "Render is a stable Heroku replacement.",
+      "text": "Solid revenue, preview environments, but cron costs extra and egress is $15 per extra 100 GB",
+      "detail": "The $20 tier includes 500 GB of bandwidth, and inbound bandwidth is free."
+    },
+    {
+      "t": 1697,
+      "lead": "Railway is probably his top pick.",
+      "text": "Great CLI, dashboard and DB setup, and it just raised $100 million",
+      "detail": "He nearly joined as engineer four in 2021. Object storage is private only and he doubts free egress will last. Service egress is 5 cents per GB and storage 1.5 cents per GB per month."
+    },
+    {
+      "t": 1941,
+      "lead": "Don't deploy to AWS.",
+      "text": "Very reliable, but a 2 GB 1 vCPU EC2 box costs $22 a month and IAM is painful",
+      "detail": ""
+    },
+    {
+      "t": 2100,
+      "lead": "Railway, Vercel and Render top the list.",
+      "text": "Netlify, Cloudflare, Hetzner and Fly for specific needs, AWS, GCP, Azure if your employer chose",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
