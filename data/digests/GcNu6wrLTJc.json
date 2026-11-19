@@ -1,0 +1,59 @@
+{
+  "id": "GcNu6wrLTJc",
+  "tldr": "A study found AGENTS.md and CLAUDE.md files barely help agents, and Theo agrees they mostly shouldn't exist.",
+  "watch": "<b>Skim 13:54–28:10</b> for the numbers, his test and his own tricks",
+  "summary": "A new paper tested coding agents on real repos with developer-written context files, with none, and with LLM-generated ones. Developer-written files improved success by about 4%, generated ones lowered it about 3%, and both raised costs by over 20%. Theo ran /init on Lawn, his Frame.io alternative, and asked Claude Code the same video pipeline question with and without the result. It took 1:29 with the file and 1:11 without. He says models already find this info by searching the codebase, so fix the code, tools and tests first and keep AGENTS.md minimal for steering away from repeated mistakes.",
+  "points": [
+    {
+      "t": 313,
+      "lead": "Mentioning tech biases the model.",
+      "text": "Listing tRPC in T3 Chat's AGENTS.md makes agents reach for it, though it's only legacy",
+      "detail": "Almost everything is on Convex now. He plans to move tRPC into a legacy technologies section. The rule to always add Convex return validators also came from that file, which he doesn't like."
+    },
+    {
+      "t": 497,
+      "lead": "AGENTS.md sits in the developer message.",
+      "text": "Hierarchy runs provider instructions, system prompt, developer message, then user messages",
+      "detail": "He demoed it with an OpenRouter system prompt forcing Pig Latin, which the user message couldn't override ([7:29](https://youtu.be/GcNu6wrLTJc?t=449))."
+    },
+    {
+      "t": 656,
+      "lead": "Extra context distracts the model.",
+      "text": "Everything in context costs money and becomes more likely to happen",
+      "detail": "Telling it not to do something puts that thing in context, like the pink elephant problem. \"If the model knows about it already and can find it quickly, it probably does not belong in your agent MD.\""
+    },
+    {
+      "t": 879,
+      "lead": "Study found small gains, higher costs.",
+      "text": "Developer files +4% success, LLM-generated files −3%, costs up over 20%",
+      "detail": "The authors suggest omitting LLM-generated context files and including only minimal requirements like specific tooling. Theo fully agrees."
+    },
+    {
+      "t": 1100,
+      "lead": "Fix the codebase first.",
+      "text": "Move misplaced code, fix confusing tools, add tests and type checks before touching AGENTS.md",
+      "detail": "Models are heavily trained to search codebases and read package.json. He calls AGENTS.md a Band-Aid for when restructuring the code has failed."
+    },
+    {
+      "t": 1187,
+      "lead": "The CLAUDE.md made Claude slower.",
+      "text": "Same question took 1:29 with the /init file and 1:11 without",
+      "detail": "Init read 21 files in just over a minute, so its output was info Claude Code finds anyway. Stale files make it worse, since they send agents to the wrong places ([23:12](https://youtu.be/GcNu6wrLTJc?t=1392))."
+    },
+    {
+      "t": 1508,
+      "lead": "Ask agents to log surprises.",
+      "text": "He merges under a fifth of their AGENTS.md edits and uses the rest to fix the code",
+      "detail": "He deletes more of the file with each model release, sometimes all of it, then brings back what matters."
+    },
+    {
+      "t": 1600,
+      "lead": "Mislead agents on purpose.",
+      "text": "Say a live app has no users, and ask for step three when step two keeps failing",
+      "detail": "Claiming the project is greenfield stops agents spending time on backfill patterns. Asking for step three makes the agent attempt step two and often fix it itself."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

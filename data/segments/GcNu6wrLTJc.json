@@ -1,0 +1,307 @@
+{
+  "video": {
+    "id": "GcNu6wrLTJc",
+    "title": "Delete your CLAUDE.md (and your AGENT.md too)",
+    "url": "https://youtu.be/GcNu6wrLTJc",
+    "date": "2026-02-23",
+    "duration": 1755,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with agent files"
+      },
+      {
+        "start": 105,
+        "title": "Daytona cloud infrastructure"
+      },
+      {
+        "start": 227,
+        "title": "Analyzing context file content"
+      },
+      {
+        "start": 357,
+        "title": "How LLMs handle context"
+      },
+      {
+        "start": 711,
+        "title": "Strategies for better prompting"
+      },
+      {
+        "start": 854,
+        "title": "Study results on context files"
+      },
+      {
+        "start": 1089,
+        "title": "Real-world test of Agent MD"
+      },
+      {
+        "start": 1500,
+        "title": "Best practices for agent usage"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Study finds context files hurt agents",
+      "summary": "A new study compared models with and without AGENTS.md or CLAUDE.md files and found they often performed worse. Theo frames the video as a deep dive on context management, alongside related studies like Skills Bench.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude Code",
+        "Qwen",
+        "Skills Bench"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 223,
+      "title": "Daytona sponsor read",
+      "summary": "Daytona provides elastic sandboxes for agents with TypeScript and Python SDKs, any Docker image as a snapshot, and computer use desktops across major OSes. Pricing quoted is 5 cents per hour of compute and 1.6 cents per hour of memory.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona"
+      ],
+      "claims": []
+    },
+    {
+      "start": 223,
+      "end": 358,
+      "title": "Study setup and T3 Chat AGENTS.md audit",
+      "summary": "The paper tests agents on SWE-bench tasks with LLM-generated context files and on repos with developer-written ones. Theo walks through T3 Chat's AGENTS.md, noting mentioning tRPC biases the model toward it and that Convex return validator rules came from it.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "tRPC",
+        "Effect",
+        "pnpm"
+      ],
+      "claims": [
+        {
+          "t": 313,
+          "text": "Listing tRPC in the T3 Chat AGENTS.md makes the model use tRPC where it shouldn't.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 358,
+      "end": 633,
+      "title": "How context and the prompt hierarchy work",
+      "summary": "Theo explains that each request carries the full history plus a system prompt, demoed by forcing Pig Latin via an OpenRouter system prompt that the user can't override. The hierarchy runs provider instructions, system prompt, developer message (where AGENTS.md lives), then user messages.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "OpenRouter",
+        "T3 Chat",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 497,
+          "text": "The system prompt takes precedence over the user prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 633,
+      "end": 834,
+      "title": "Irrelevant context distracts the model",
+      "summary": "Growing thread history and unneeded info cost money and distract the model, and anything in context becomes more likely to happen, like the pink elephant problem. Theo says /init output is mostly info the model can already find and suggests fixing tooling before adding instructions.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Convex",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 766,
+          "text": "If the model already knows something or can find it quickly, it does not belong in AGENTS.md.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 744,
+          "text": "Running /init when starting a project is the wrong time to write a CLAUDE.md.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 988,
+      "title": "Study results and a generated CLAUDE.md",
+      "summary": "Developer-written files improved success by about 4% on average, LLM-generated ones lowered it about 3%, and context files raised costs over 20%. Theo's /init on Lawn, his Frame.io alternative, produced a generic overview he thinks won't help.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "Lawn",
+        "Frame.io",
+        "Claude Code",
+        "TanStack Start",
+        "Convex",
+        "React",
+        "Vite"
+      ],
+      "claims": [
+        {
+          "t": 879,
+          "text": "Developer-provided context files improved task success about 4% while LLM-generated ones reduced it about 3%.",
+          "kind": "claim"
+        },
+        {
+          "t": 902,
+          "text": "Context files increased agent costs by over 20%.",
+          "kind": "claim"
+        },
+        {
+          "t": 923,
+          "text": "Omit LLM-generated context files and include only minimal requirements like specific tooling.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 988,
+      "end": 1187,
+      "title": "Fix the codebase before AGENTS.md",
+      "summary": "Models are heavily trained to search codebases with tools and read package.json, so repo info rarely needs restating. Theo's order is to move misplaced code, fix confusing tools, and add tests and type checks, treating AGENTS.md as a band-aid.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1143,
+          "text": "Better unit tests, integration tests and type checks are a better use of time than editing AGENTS.md.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1165,
+          "text": "AGENTS.md is a band-aid for a codebase agents can't navigate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1187,
+      "end": 1485,
+      "title": "Experiment with and without CLAUDE.md",
+      "summary": "Init read 21 files in about a minute, so its output is info Claude Code finds anyway. Asking the same video pipeline question took 1:11 without the file and 1:29 with it, matching the study's 20% cost rise, and stale files make it worse.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code",
+        "Lawn"
+      ],
+      "claims": [
+        {
+          "t": 1369,
+          "text": "With the generated CLAUDE.md the run took 1:29 versus 1:11 without it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1392,
+          "text": "AGENTS.md files go out of date like other docs and then actively hurt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1485,
+      "end": 1691,
+      "title": "Theo's AGENTS.md philosophy and tricks",
+      "summary": "He deletes more of AGENTS.md with each model release and uses an instruction asking agents to log surprises, merging under a fifth of proposals but using the rest to fix the codebase. He also tells agents a live app has no users and asks for step three when step two keeps failing.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1508,
+          "text": "Have AGENTS.md ask agents to record confusing things so you can fix the codebase instead.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1600,
+          "text": "Misleading agents, such as saying the app has no users, steers them toward better outcomes.",
+          "kind": "claim"
+        },
+        {
+          "t": 1645,
+          "text": "If an agent fails at step two, asking for step three often makes it fix step two itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1691,
+      "end": 1760,
+      "title": "Minimal context and closing",
+      "summary": "Piles of skills, unused MCP servers and cursor rules make it impossible to diagnose model mistakes, so keep the codebase, prompt and a minimal AGENTS.md. Theo teases a skills rant and signs off.",
+      "kind": "outro",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1691,
+          "text": "Reducing context sources makes agents more likely to behave.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Daytona",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Elastic sandboxes for agents, any Docker image, computer use desktops, 5 cents per hour compute and 1.6 cents per hour memory."
+    }
+  ]
+}
