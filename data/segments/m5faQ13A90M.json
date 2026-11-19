@@ -1,0 +1,359 @@
+{
+  "video": {
+    "id": "m5faQ13A90M",
+    "title": "I hope you already own a Macbook...",
+    "url": "https://youtu.be/m5faQ13A90M",
+    "date": "2026-06-29",
+    "duration": 1363,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The rising cost of Macs"
+      },
+      {
+        "start": 96,
+        "title": "Sponsor: Clerk billing"
+      },
+      {
+        "start": 193,
+        "title": "Why Macs are valuable for AI"
+      },
+      {
+        "start": 458,
+        "title": "Alternative hardware options"
+      },
+      {
+        "start": 576,
+        "title": "SSD performance advantages"
+      },
+      {
+        "start": 696,
+        "title": "The global memory price crisis"
+      },
+      {
+        "start": 813,
+        "title": "Apple's supply chain struggle"
+      },
+      {
+        "start": 984,
+        "title": "Finding Mac deals today"
+      },
+      {
+        "start": 1116,
+        "title": "Hardware recommendations"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Apple raises Mac prices over RAM costs",
+      "summary": "Apple Silicon and the RAM crisis had made Macs a good value, but Apple has now hiked prices on Macs, HomePod and Apple TV while leaving the iPhone alone. His maxed-out M5 MacBook cost about $7,000 and the same spec is now about $10,000.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Apple",
+        "MacBook Air M1",
+        "Mac Mini M5",
+        "HomePod",
+        "Apple TV",
+        "iPhone"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "A maxed-out M5 MacBook that cost about $7,000 at launch now costs about $10,000.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 194,
+      "title": "Clerk billing sponsor read",
+      "summary": "His Stripe complaint repo still tops Google results, and he describes having to mirror Stripe data and link it to users by hand. Clerk billing ties subscriptions to the user, is configured in the dashboard, and costs the same as using Stripe directly.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "Stripe"
+      ],
+      "claims": []
+    },
+    {
+      "start": 194,
+      "end": 458,
+      "title": "Unified memory makes Macs good for local models",
+      "summary": "Apple's chips share RAM between CPU and GPU, so a Mac with 128GB can load models too large for a 32GB RTX 5090. He loads the 60GB GPT-OSS-120B in LM Studio and it generates at nearly 100 tokens per second, and he notes antirez's C runtime for DeepSeek-4 Flash.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "LM Studio",
+        "GPT-OSS-120B",
+        "Qwen 3.5 122B",
+        "DeepSeek-4 Flash",
+        "antirez",
+        "RTX 5090",
+        "RTX 4090",
+        "Mac Studio"
+      ],
+      "claims": [
+        {
+          "t": 298,
+          "text": "Even a 5090 has only 32GB of VRAM, so larger models must offload and run much slower.",
+          "kind": "claim"
+        },
+        {
+          "t": 368,
+          "text": "His MacBook runs GPT-OSS-120B at almost 100 tokens per second because the whole model fits in RAM.",
+          "kind": "claim"
+        },
+        {
+          "t": 389,
+          "text": "A high-RAM MacBook is one of the best values for running local models over 30GB, even after the price hikes.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 434,
+          "text": "Local models are not as capable as frontier models or GLM 5.2.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 458,
+      "end": 569,
+      "title": "Framework Desktop and DGX Spark alternatives",
+      "summary": "The Framework Desktop uses AMD's Strix chip with shared LPDDR5 memory. The 128GB version costs $3,500, the 64GB version $2,000, and a refurbished 64GB unit about $1,700, with no SSD included. He calls Nvidia's DGX Spark garbage unless you need CUDA with a lot of RAM.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Framework Desktop",
+        "AMD Strix",
+        "Nvidia DGX Spark",
+        "CUDA"
+      ],
+      "claims": [
+        {
+          "t": 481,
+          "text": "The 128GB Framework Desktop is probably the cheapest way to run models of that size right now.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 523,
+          "text": "The DGX Spark is not worth buying unless you need CUDA with a lot of RAM.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 569,
+      "end": 686,
+      "title": "Mac SSD speeds approach DDR4 RAM",
+      "summary": "In the Blackmagic disk speed test his MacBook writes over 12,000 MB/s and sometimes 15,000. A typical PCIe 4 NVMe drive reads at 7,000 to 7,500 MB/s, and DDR4 runs at 21,000 to 36,000 MB/s. He argues this explains Apple's past premium for storage and memory.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blackmagic Disk Speed Test",
+        "MacBook Pro"
+      ],
+      "claims": [
+        {
+          "t": 620,
+          "text": "His MacBook SSD writes over 12,000 MB/s, close to DDR4 RAM speeds.",
+          "kind": "claim"
+        },
+        {
+          "t": 686,
+          "text": "Almost nobody is actually using PCIe Gen 5 drives.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 686,
+      "end": 799,
+      "title": "AI GPU demand drives the RAM crisis",
+      "summary": "PC Part Picker data shows 32GB DDR5 kits rising from about $100 to $500 to $600. Memory makers are prioritizing chips for Nvidia GPUs, which also pushes up SSD prices, and a drive he paid about $700 for is now worth almost $2,000.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "PC Part Picker",
+        "Nvidia",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 709,
+          "text": "32GB DDR5 kits went from about $100 last year to $500 to $600 now.",
+          "kind": "claim"
+        },
+        {
+          "t": 753,
+          "text": "Memory manufacturers are choosing to supply GPU makers because it pays more.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 799,
+      "end": 980,
+      "title": "Why Apple's price hike came late",
+      "summary": "Apple kept prices flat thanks to long-term supply deals and holding little inventory, and those deals are now expiring. A rumor says Apple accepted a 100% markup from Samsung that was meant as an opening offer, and Apple is lobbying the US to buy memory from blacklisted Chinese supplier CXMT.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Apple",
+        "Tim Cook",
+        "Samsung",
+        "Micron",
+        "CXMT",
+        "Google",
+        "Meta",
+        "SpaceX",
+        "MacBook Neo"
+      ],
+      "claims": [
+        {
+          "t": 868,
+          "text": "Rumor: Samsung opened with a 100% price hike expecting to settle at 60%, and Apple accepted 100% immediately.",
+          "kind": "claim"
+        },
+        {
+          "t": 936,
+          "text": "Apple is petitioning the US government to let it buy memory from blacklisted Chinese supplier CXMT.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 980,
+      "end": 1095,
+      "title": "MacBook Neo and Air after the hike",
+      "summary": "The MacBook Neo went from $600 to $700, so a discounted M3 MacBook Air at $800 with 16GB and 512GB is a better buy. He advises against paying full price for an Air and finds a 24GB, 1TB configuration at $2,000.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook Neo",
+        "MacBook Air M3",
+        "Amazon",
+        "Best Buy",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1001,
+          "text": "The MacBook Neo went from $600 to $700.",
+          "kind": "claim"
+        },
+        {
+          "t": 1049,
+          "text": "Don't pay full price for a MacBook Air; buy refurbished or on sale.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1095,
+      "end": 1232,
+      "title": "Apple refurbished store MacBook Pro deals",
+      "summary": "Apple's refurbished store has restocked an M5 Max with 128GB and 2TB at $5,800, with the same warranty as new. Refurbs can't use Apple Card payment plans, aren't available in many countries, and don't stack with the student discount. He bought a third MacBook as a backup for his main machine.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Apple Refurbished Store",
+        "M5 Max",
+        "Apple Card"
+      ],
+      "claims": [
+        {
+          "t": 1141,
+          "text": "A refurbished M5 Max with 128GB RAM and 2TB for $5,800 is a decent deal.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1118,
+          "text": "Some refurb prices are now higher than new prices were a week earlier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1232,
+      "end": 1344,
+      "title": "Which Mac to buy right now",
+      "summary": "He recommends a 14-inch MacBook Pro with nano-texture for the 120Hz screen and the fan. The 64GB refurbished model is about $3,000, or $3,700 with 2TB and nano-texture versus $4,349 new. He suggests an external monitor over the 16-inch, says Mac mini and Studio deals are gone, and his base Mac mini runs at 100°C for agent work.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook Pro",
+        "Mac mini",
+        "Mac Studio"
+      ],
+      "claims": [
+        {
+          "t": 1232,
+          "text": "Get the nano-texture display and a Pro with a fan if you do real work.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1277,
+          "text": "A refurbished 64GB 2TB nano-texture MacBook Pro at $3,700 beats $4,349 new.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1322,
+          "text": "His base Mac mini spends most of its time at 100°C and 100% CPU running agent work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1344,
+      "end": 1380,
+      "title": "Prices will get worse, outro",
+      "summary": "He expects Mac pricing to get worse before it gets better and asks viewers whether they want more videos about AI's impact beyond coding.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 1344,
+          "text": "Mac pricing will get worse before it gets better.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Clerk billing links subscriptions to users, is set up from the dashboard, has agent-friendly docs, and costs the same as using Stripe directly."
+    }
+  ]
+}
