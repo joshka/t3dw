@@ -1,0 +1,65 @@
+{
+  "id": "WnBx1Vi7M6w",
+  "tldr": "Theo agrees with Shawn Gottesdiener that prompt files are technical debt that decays silently.",
+  "watch": "<b>Skim 10:11–20:06</b> for prompt decay and his own setup",
+  "summary": "Shawn Gottesdiener argues that prompts, agent MD files, skills and MCPs are technical debt, and Theo agrees with nearly all of it. Prompt tuning is model specific, so a prompt that worked on one model can quietly make the next one worse without throwing any errors. Theo points to T3 Code's own agent MD, untouched for 2 months while the codebase was rewritten several times. It still calls the repo an early WIP and says T3 Code is Codex first. He uses harnesses close to stock, keeps only a three-line global agent MD, and tells viewers to write prompts themselves, delete them often and audit the files they have.",
+  "points": [
+    {
+      "t": 193,
+      "lead": "Nobody holds a whole codebase.",
+      "text": "Neither humans nor AI can track a million-line codebase, so less code is better",
+      "detail": "Cursor CEO Michael Truell expected bigger context windows to load whole codebases. Then Claude Code just grepped and did a better job. Theo thinks he deleted more code than he added at Twitch."
+    },
+    {
+      "t": 403,
+      "lead": "Prompts change model performance.",
+      "text": "Some benchmarks show Opus doing 10 to 30% better in Cursor than in Claude Code",
+      "detail": "Cursor A/B tests system prompts per model. One Cursor engineer stayed up the night before the Gemini 3 Pro launch adding a blurb to stop it overusing tools. T3 Chat builds its system prompt per tool and model, with extra steering for Gemini ([6:00](https://youtu.be/WnBx1Vi7M6w?t=360))."
+    },
+    {
+      "t": 518,
+      "lead": "Plugins and skills are prompt changes.",
+      "text": "Every installed plugin, skill or MCP goes into the system prompt",
+      "detail": "He asks Codex what it has access to, and it lists all his plugins and skills, including a front-end design skill that keeps coming back after he deletes it. People who install every MCP start each agent with half the context already used."
+    },
+    {
+      "t": 611,
+      "lead": "Prompts break between model versions.",
+      "text": "Labs retune prompts every release, and he had to rethink prompting from 5.4 to 5.5",
+      "detail": "In early testing Codex on 5.4 searched far too much until the tool descriptions were fixed. A model that did great in the lab's tools \"bombed\" in his older customized setup."
+    },
+    {
+      "t": 726,
+      "lead": "He runs Pi uncustomized.",
+      "text": "Starting minimal shows how a model behaves, then he adds things for specific problems",
+      "detail": "Pi, by Mario (Bad Logic), starts with under 1,000 tokens of context. He says Claude Code starts with around 10,000."
+    },
+    {
+      "t": 819,
+      "lead": "T3 Code's agent MD is stale.",
+      "text": "Untouched for 2 months, it still calls the repo an early WIP and says it's Codex first",
+      "detail": "The line encouraging sweeping changes was a deliberate nudge to get models to push back and suggest overhauls. He thinks it is now quite possibly damaging. Unlike code debt, prompts decay silently."
+    },
+    {
+      "t": 910,
+      "lead": "Lakebed's agent MD is a letter.",
+      "text": "It tells the model how to behave and think about the project, separate from the README",
+      "detail": "He agrees with a viewer that soul.md is the best thing to come out of OpenClaw, because it describes the why and how."
+    },
+    {
+      "t": 1000,
+      "lead": "Use stock third-party tools.",
+      "text": "Claude Code, Codex, Cursor, Copilot or T3 Code with as little config as possible",
+      "detail": "T3 Code wraps existing harnesses with a better UI for this reason. MCPs and skills should stay off by default."
+    },
+    {
+      "t": 1067,
+      "lead": "Write prompts yourself and delete them.",
+      "text": "Agent MD files should hold concrete project facts, written by you",
+      "detail": "AI-generated prompt files and Claude Code's /init make models dumber and hold back the next generation. His only global agent MD is about three lines listing the tech he prefers, and most of his projects have none."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

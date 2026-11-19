@@ -1,0 +1,362 @@
+{
+  "video": {
+    "id": "WnBx1Vi7M6w",
+    "title": "More Prompts = Worse Code?",
+    "url": "https://youtu.be/WnBx1Vi7M6w",
+    "date": "2026-06-03",
+    "duration": 1229,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem of prompt debt"
+      },
+      {
+        "start": 83,
+        "title": "Sponsor: Arcjet security"
+      },
+      {
+        "start": 192,
+        "title": "Why prompts are code"
+      },
+      {
+        "start": 406,
+        "title": "Model-specific prompt challenges"
+      },
+      {
+        "start": 617,
+        "title": "Minimalist building strategies"
+      },
+      {
+        "start": 814,
+        "title": "Managing agent documentation"
+      },
+      {
+        "start": 1096,
+        "title": "Final thoughts on prompt debt"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 77,
+      "title": "Prompts as a new kind of technical debt",
+      "summary": "AI adds technical debt when non-developers throw prompts at codebases, but Theo has also used it to trim debt. He introduces Shawn Gottesdiener's article arguing prompts are technical debt and admits the T3 Code agent MD is out of date.",
+      "kind": "intro",
+      "topics": [
+        "agent-friendly-codebases",
+        "t3-code"
+      ],
+      "things": [
+        "Shawn Gottesdiener",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 67,
+          "text": "The agent MD in the T3 Code repo is out of date and possibly causing problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 77,
+      "end": 193,
+      "title": "Arcjet sponsor read",
+      "summary": "Arcjet provides in-code security primitives like bot detection rules and token bucket rate limiting, called via aj.protect in a Next.js route, returning a decision with a reason. Theo says he invested in the company.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Arcjet",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 193,
+      "end": 358,
+      "title": "No person or AI holds a whole codebase",
+      "summary": "All code is debt and sensible engineers write as little as possible; Theo deleted more code than he added at Twitch. Cursor CEO Michael Truell expected bigger context windows to load whole codebases, but Claude Code's grep approach won, and neither humans nor AI can track a million-line codebase.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Michael Truell",
+        "Cursor",
+        "Claude Code",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "Claude Code's grep-based search did a better job than loading the whole codebase into context.",
+          "kind": "claim"
+        },
+        {
+          "t": 312,
+          "text": "Neither humans nor AI can confidently keep track of a million-line codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 358,
+      "end": 496,
+      "title": "System prompts and harness performance",
+      "summary": "T3 Chat builds its system prompt dynamically per tool and model, with extra steering for Gemini. Cursor A/B tests prompts and some benchmarks show Opus performing 10 to 30% better in Cursor than Claude Code; one Cursor engineer stayed up before launch to tame Gemini 3 Pro's tool overuse.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "other-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "Cursor",
+        "Claude Code",
+        "Gemini 3 Pro",
+        "Codex",
+        "Open Code",
+        "Copilot"
+      ],
+      "claims": [
+        {
+          "t": 427,
+          "text": "Some benchmarks measure Opus performing 10 to 30% better in Cursor than in Claude Code, largely due to the system prompt.",
+          "kind": "claim"
+        },
+        {
+          "t": 473,
+          "text": "System prompts are not worth protecting; users who extract T3 Chat's prompt should give feedback instead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 611,
+      "title": "Plugins, skills and MCPs fill the prompt",
+      "summary": "Switching tools or adding skills, MCPs or plugins changes the prompt. Theo shows Codex listing installed plugins and skills from its system prompt, including a front-end design skill that keeps reappearing, and warns that installing every MCP fills half the context.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 564,
+          "text": "Models often use tools just because they are available, and MCP servers are especially guilty.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 611,
+      "end": 726,
+      "title": "Prompts break across model versions",
+      "summary": "Prompt tuning is model specific, so labs redo it each release. Theo saw Codex over-search in early testing until tool descriptions were fixed, and says moving from 5.4 to 5.5 forced him to rethink prompting while prompts can silently degrade results.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 657,
+          "text": "A prompt that worked well for 5.4 will not necessarily work as well for 5.5.",
+          "kind": "claim"
+        },
+        {
+          "t": 680,
+          "text": "Carefully crafted prompts can become outdated or harmful within a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 726,
+      "end": 819,
+      "title": "Using Pi as a minimal harness",
+      "summary": "Theo uses Pi uncustomized to see how models behave with nothing added, then adds things only for specific problems. Pi by Mario (Bad Logic) starts under 1,000 tokens of context, far less than Claude Code.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Pi",
+        "Mario",
+        "Claude Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 748,
+          "text": "Start a new model on the smallest possible tool and add things as needed.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 772,
+          "text": "Pi starts with under 1,000 tokens of context.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 819,
+      "end": 910,
+      "title": "T3 Code's stale agent MD",
+      "summary": "Prompts decay silently unlike code debt. The T3 Code agent MD is 2 months old, still calls the repo an early WIP encouraging sweeping changes and says it is Codex first; the sweeping-changes line was a deliberate nudge for pushback that may now hurt.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 819,
+          "text": "Prompts are a worse form of technical debt than code because they decay silently.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 910,
+      "end": 978,
+      "title": "Lakebed's essay-style agent MD",
+      "summary": "Lakebed's agent MD is a letter to the model about how to behave and think about the project, separate from the user-facing README. Theo praises soul.md from OpenClaw for describing why and how.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Lakebed",
+        "OpenClaw"
+      ],
+      "claims": [
+        {
+          "t": 955,
+          "text": "Describing the why and how to the model, not just the what and where, is a good idea.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 978,
+      "end": 1067,
+      "title": "Use stock third-party tools",
+      "summary": "Freezing models is impractical while improvement is fast. Theo agrees most people should use Claude Code, Codex, Cursor, Copilot or T3 Code unconfigured, which is why T3 Code wraps existing harnesses with a better UI, and MCPs and skills should be off by default.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Copilot",
+        "T3 Code",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1000,
+          "text": "Not upgrading models is not a good strategy today.",
+          "kind": "claim"
+        },
+        {
+          "t": 1022,
+          "text": "Leave AI coding tools as unconfigured as possible to piggyback on vendor prompt tuning.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1044,
+          "text": "Avoid unnecessary MCPs and skills and keep them off by default.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1067,
+      "end": 1206,
+      "title": "Write prompts yourself and delete them",
+      "summary": "Agent.md files should hold concrete project facts, not steering like 'think step-by-step'. AI-generated prompts and Claude Code's /init make models dumber; Theo keeps only a three-line global agent MD of preferred tech and usually just prompts directly.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1067,
+          "text": "Keep agent.md files limited to concrete facts and avoid behavior steering.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1089,
+          "text": "Write your prompts yourself and delete them whenever you can.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1111,
+          "text": "Using Claude Code /init or AI-generated markdown prompts makes models dumber.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1206,
+      "end": 1230,
+      "title": "Audit your prompt files",
+      "summary": "Theo tells viewers to audit agent MD files and system prompts, since T3 Code's went untouched for 2 months while the codebase was rewritten multiple times.",
+      "kind": "outro",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1182,
+          "text": "Audit the markdown and system prompts used by agents in your codebases.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 77,
+      "name": "Arcjet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Arcjet adds bot detection and token bucket rate limiting in route code via aj.protect, returning a decision with reason."
+    },
+    {
+      "t": 111,
+      "name": "Arcjet",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He says he invested in Arcjet because he was excited about what they are doing."
+    }
+  ]
+}
