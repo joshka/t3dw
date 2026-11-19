@@ -1,0 +1,59 @@
+{
+  "id": "TKlOCjLMNtw",
+  "tldr": "An infinite Tailwind pulse animation pegged T3 Code's GPU, and neither Sol nor Fable could find it.",
+  "watch": "<b>Skim 11:56–21:22</b> for the console tool and the culprit",
+  "summary": "T3 Code's browser GPU process was using 13 to 15% CPU at 720p and up to 50% on Theo's 5K display. Codex blamed WebSocket stalls and wrote a 10,000+ line PR that changed nothing, and both GPT-6.1 Sol and Fable fixated on the Ultra Think composer gradient, which wasn't active. He had the agent build a console tool that toggles CSS features, and turning off animations dropped GPU use to near zero. The main cause was the infinite pulse on the green terminal icon in the sidebar, made worse by a noise layer and backdrop blur. He says the agents were useful for searching code and building test tools, but the actual insight came from his own experience.",
+  "points": [
+    {
+      "t": 398,
+      "lead": "Browser perf tools miss CSS problems.",
+      "text": "They focus on JavaScript and load times, so he isolated T3 Code alone in Chrome",
+      "detail": "With only T3 Code open the GPU process ran at 18% or more, and about 3% on google.com."
+    },
+    {
+      "t": 488,
+      "lead": "Codex's 10,000-line fix did nothing.",
+      "text": "It blamed WebSocket-driven main-thread stalls and rewrote the network and React update layers",
+      "detail": "Task manager showed the tab at 1 to 4% while the browser GPU process hit 20%."
+    },
+    {
+      "t": 646,
+      "lead": "Both models blamed Ultra Think.",
+      "text": "Sol and Fable fixated on a gradient that only shows in Claude Code mode",
+      "detail": "Chrome's Gemini trace summary was also useless. He had hit the bug while using only Codex."
+    },
+    {
+      "t": 716,
+      "lead": "He had the agent build a debug tool.",
+      "text": "A window.__t3gpu console binding injects CSS to switch off animations, blur, noise and more",
+      "detail": "applyAll dropped the GPU process to 3% or less and reset spiked it back. Noise or blur alone didn't fix it, disabling animations did ([13:52](https://youtu.be/TKlOCjLMNtw?t=832))."
+    },
+    {
+      "t": 944,
+      "lead": "The pulsing terminal icon was the culprit.",
+      "text": "An infinite opacity pulse forces frames at 120 FPS on a high-DPI display",
+      "detail": "Sol suggested a finite 2.5 second pulse, which he hated, and its PR only fixed that one icon while other status animations also mattered."
+    },
+    {
+      "t": 1126,
+      "lead": "Fable explained the layering cost.",
+      "text": "Each infinite animation gets its own GPU layer and keeps the compositor committing",
+      "detail": "It also flagged backdrop blur that Opus added early on. Combined with a low-opacity noise overlay and constant animation, performance collapsed. Removing the noise left mismatched grays that Fable kept getting wrong ([21:22](https://youtu.be/TKlOCjLMNtw?t=1282))."
+    },
+    {
+      "t": 1394,
+      "lead": "Idle Claude.ai tabs eat GPU too.",
+      "text": "Each idle tab used about 10% of his $8,000 laptop's GPU",
+      "detail": "He says Anthropic needs to hire real engineers, and that the Codex desktop app had similar regressions."
+    },
+    {
+      "t": 1505,
+      "lead": "Experience still mattered.",
+      "text": "He stayed up until 5 a.m. two nights fixing it himself",
+      "detail": "Agents found code and built test tools faster than him, but \"I was still the one who brought the real information.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

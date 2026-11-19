@@ -1,0 +1,395 @@
+{
+  "video": {
+    "id": "TKlOCjLMNtw",
+    "title": "Fable Broke My App and Couldn't Fix It",
+    "url": "https://youtu.be/TKlOCjLMNtw",
+    "date": "2026-08-04",
+    "duration": 1652,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Identifying the GPU issue"
+      },
+      {
+        "start": 145,
+        "title": "Sponsor: Blacksmith"
+      },
+      {
+        "start": 215,
+        "title": "Initial debugging frustration"
+      },
+      {
+        "start": 488,
+        "title": "AI tool failures"
+      },
+      {
+        "start": 712,
+        "title": "Building a custom diagnostic tool"
+      },
+      {
+        "start": 962,
+        "title": "Finding the root cause"
+      },
+      {
+        "start": 1122,
+        "title": "Fixing and tuning"
+      },
+      {
+        "start": 1388,
+        "title": "Final conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 140,
+      "title": "T3 Code GPU usage problem setup",
+      "summary": "T3 Code's GPU process used 13 to 15% CPU at 720p and up to 50% on his 5K Studio Display, and no model could find or fix it. The cause turned out to be a single built-in Tailwind class, and the agents themselves had introduced the problem.",
+      "kind": "intro",
+      "topics": [
+        "t3-code",
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Code",
+        "Fable",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 64,
+          "text": "T3 Code's GPU process used 13 to 15% CPU at 720p and up to 50% on a 5K display.",
+          "kind": "claim"
+        },
+        {
+          "t": 131,
+          "text": "The performance problem came down to a single built-in Tailwind class.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 140,
+      "end": 217,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith runs GitHub Actions 2x faster, cache downloads 4x faster and Docker builds up to 40x faster, with a one-line switch, SSH access, sticky disk git caching and CI observability.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 217,
+      "end": 352,
+      "title": "Heavy T3 Code use and an overheating laptop",
+      "summary": "He landed dozens of PRs across T3 Code and Lakebed during a 5-day break from conferences. While streaming games with Moonlight at 120 FPS over a 10-gig network, his laptop ran hot and stayed hot the next day, so he had Fable and Codex trace the cause.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Lakebed",
+        "Moonlight",
+        "Sunshine",
+        "Steam Link",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 308,
+          "text": "Moonlight is harder to set up than Steam Link but runs much better.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 352,
+      "end": 488,
+      "title": "Isolating the GPU load to T3 Code",
+      "summary": "The harnesses ran on other machines, so the load had to come from the browser. Built-in browser performance tools are useless once work moves to CSS. Testing in a Chrome window with only T3 Code open, the GPU process ran at 18% or more, and dropped to about 3% on google.com.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Chrome",
+        "Helium",
+        "Zen",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 398,
+          "text": "Browser performance tools are of little help once rendering cost moves into CSS.",
+          "kind": "claim"
+        },
+        {
+          "t": 352,
+          "text": "T3 Code's resource usage usually comes from the harnesses it runs, like Claude Code and Codex, not from T3 Code itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 488,
+      "end": 601,
+      "title": "Codex's wrong diagnosis and 10,000-line PR",
+      "summary": "Given a vague prompt, Codex blamed WebSocket-driven main-thread stalls and wrote a 10,000+ line PR reworking the network and React update layers, which changed nothing. Task manager showed the tab at 1 to 4% while the browser GPU process hit 20%.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Codex",
+        "T3 Code",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 533,
+          "text": "Codex's 10,000+ line performance PR did not meaningfully improve the problem.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 601,
+      "end": 716,
+      "title": "Models fixate on the Ultra Think composer",
+      "summary": "He asked for an inventory of everything that could cause GPU demand at 120 FPS. Chrome's Gemini trace summary was useless, and both GPT-6.1 Sol and Fable blamed the Ultra Think gradient, which only appears in Claude Code mode and was not active when the problem occurred.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "other-models"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Fable",
+        "Gemini",
+        "Chrome",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 693,
+          "text": "Neither GPT-6.1 Sol nor Fable could find the problem, so he switched to using the model to test his own theories.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 716,
+      "end": 832,
+      "title": "Agent-built console tool for toggling CSS",
+      "summary": "The agent wrote a window.__t3gpu binding that injects CSS to disable animations, filters, shadows, blur, media layers and the noise layer. applyAll dropped the GPU process to 3% or less and reset spiked it back. Disabling noise or blur alone did not fix it.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 716,
+          "text": "Have the agent build tools that let you test theories quickly in production, like console commands.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 832,
+      "end": 1057,
+      "title": "Pulsing terminal icon found as culprit",
+      "summary": "Disabling animations cut GPU to near zero. After the agent wasted 30 minutes on Chrome debugging and he noted DevTools skews performance, separating animations from transitions pinned it on the infinite pulse of the green terminal icon in the sidebar. GPT-6.1 Sol suggested a finite 2.5 second pulse and opened a PR fixing only that icon.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "design-and-ui",
+        "t3-code"
+      ],
+      "things": [
+        "GPT-6.1 Sol",
+        "Codex",
+        "Chrome DevTools"
+      ],
+      "claims": [
+        {
+          "t": 900,
+          "text": "Having DevTools open changes a site's performance, so task manager is a more accurate readout.",
+          "kind": "claim"
+        },
+        {
+          "t": 989,
+          "text": "An infinite opacity animation forces compositor frames at the display refresh rate, 120 FPS on his display.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1057,
+      "end": 1126,
+      "title": "Moving work to Fable on another machine",
+      "summary": "He moved the Fable thread to his Framework Desktop running Linux so it would not interfere with the GPT-6.1 Sol thread on his other MacBook, switching machines from T3 Code in the browser. He credits Julius for making the multi-machine workflow stable.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Fable",
+        "GPT-6.1 Sol",
+        "Framework Desktop",
+        "T3 Code",
+        "Julius",
+        "Mac mini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1126,
+      "end": 1282,
+      "title": "Fable's animation inventory and noise layer",
+      "summary": "Fable's inventory again led with irrelevant items, but it explained that each infinite animation gets its own GPU layer and keeps the compositor committing at 120 FPS. It also flagged the backdrop blur Opus originally added; combined with a low-opacity noise overlay and constant animation, performance collapsed.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Fable",
+        "Opus",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1171,
+          "text": "Infinite animations promote elements to GPU layers and stop the page from ever going idle.",
+          "kind": "claim"
+        },
+        {
+          "t": 1258,
+          "text": "The noise layer, backdrop blur and constant animation together caused the bad performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1282,
+      "end": 1394,
+      "title": "Fixing mismatched grays after removing noise",
+      "summary": "Removing the noise layer left visibly different grays in the sidebar, body and composer strip on HDR displays. Fable kept getting the colors wrong until he tuned them himself across several threads.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1394,
+      "end": 1483,
+      "title": "Idle Claude.ai tabs eat GPU",
+      "summary": "After shipping the fix, GPU usage in Helium was still 18 to 20%. The cause was two idle Claude.ai windows: each idle tab uses about 10% of his $8,000 laptop's GPU. He says Anthropic needs real engineers.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude",
+        "Helium",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1439,
+          "text": "An idle Claude.ai page uses about 10% of his laptop's GPU per open tab.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1483,
+      "end": 1574,
+      "title": "Why engineering experience still matters",
+      "summary": "Codex desktop app performance regressions were why he built T3 Code, now used by 120,000 people, yet he stayed up until 5 a.m. two nights fixing this. Agents searched code and built test tools fast, but the real insight came from him.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1505,
+          "text": "T3 Code has 120,000 users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1529,
+          "text": "Agents find code and build diagnostic tools faster than him, but his experience supplied the actual answer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1574,
+      "end": 1660,
+      "title": "T3 Code performance fixed, wrap-up",
+      "summary": "T3 Code's performance is fixed and he recommends trying it again. T3 Connect is coming so remote machines work without Tailscale. Agents are tools that must be steered.",
+      "kind": "outro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Connect",
+        "Tailscale",
+        "Fable",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1574,
+          "text": "Try T3 Code again if performance kept you away.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1595,
+          "text": "T3 Connect will let you connect to remote machines without Tailscale.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 140,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He saw his own build times drop from over 20 minutes to under 10; the read claims 2x faster actions, 4x cache, 40x Docker."
+    }
+  ]
+}
