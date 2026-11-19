@@ -1,0 +1,65 @@
+{
+  "id": "ND9CSuzvrIY",
+  "tldr": "Theo thinks AI has made finding exploits cheap enough that vulnerability research and open source are in trouble.",
+  "watch": "<b>Skim 6:43–12:00</b> for the DEF CON stories, the rest is Thomas's article read aloud",
+  "summary": "Theo says AI is now finding real exploits at scale, from a remote kernel RCE built with Claude in about 35 prompts to the React and Next.js bugs. At DEF CON 33 the CTF hosts said AI helped own their servers for the first time, and this year GPT-5.4 Pro solved a Goldbug puzzle only about 10 people ever had. OpenAI now reroutes suspected security requests from 5.3 and 5.4 down to 5.2, and a leaked Anthropic post says Mythos needs extra caution on cybersecurity. Most of the video is Thomas's article arguing software was protected by a scarcity of elite attention, which agents remove. Theo agrees and expects bad regulation to push the work to China, and he signs off scared.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "AI exploits are already here.",
+      "text": "A remote kernel RCE took about 35 Claude prompts, and React and Next.js bugs were AI-found",
+      "detail": "He says there is no secure code, only code where we don't know the security issues yet."
+    },
+    {
+      "t": 403,
+      "lead": "GPT-5.4 Pro solved Sea Shanty.",
+      "text": "A Goldbug puzzle about 10 people ever solved, done with Python and no search",
+      "detail": "It had the answer in about five minutes, then spent the rest of 16 minutes checking it. Luke from Linus Tech Tips assumed Theo had given it extra info."
+    },
+    {
+      "t": 535,
+      "lead": "AI helped own the DEF CON CTF.",
+      "text": "At DEF CON 33 the hosts said models helped meaningfully for the first time",
+      "detail": "Several CTF people Theo knows have since gone to work at AI labs."
+    },
+    {
+      "t": 605,
+      "lead": "GPT-5 scared a top hacker.",
+      "text": "It theorized where an obscure Windows bug maybe five people understood would be",
+      "detail": "Later that week the same friend couldn't reproduce it and was less impressed. Theo won't share the prompt or who it was."
+    },
+    {
+      "t": 716,
+      "lead": "OpenAI reroutes security requests.",
+      "text": "5.3 and 5.4 requests go to 5.2, like 4o's mental health rerouting",
+      "detail": "Claude Opus 4.6 found 22 Firefox vulnerabilities before its release ([12:43](https://youtu.be/ND9CSuzvrIY?t=763)). A leaked Anthropic post says Mythos needs extra caution on near-term cybersecurity risk ([13:05](https://youtu.be/ND9CSuzvrIY?t=785))."
+    },
+    {
+      "t": 1102,
+      "lead": "Scarce hackers kept us safe.",
+      "text": "Thomas argues elite attention was the real defense, and LLMs make it cheap",
+      "detail": "With search off, Kimi K2.5, which runs locally, mapped Linux KVM attack surfaces from its weights alone ([19:07](https://youtu.be/ND9CSuzvrIY?t=1147)). Exploits are verifiable and agents never get bored."
+    },
+    {
+      "t": 1279,
+      "lead": "A bash loop found 500 vulns.",
+      "text": "Carlini ran a CTF prompt over every file, then had Claude Code verify each report",
+      "detail": "Verification succeeded almost 100% of the time with Claude Opus 4.6. Aimed at Ghost, it found a broadly exploitable SQL injection."
+    },
+    {
+      "t": 1500,
+      "lead": "Update your devices fast.",
+      "text": "Attackers will aim at everything, including routers, printers, banks and hospitals",
+      "detail": "Once a patch hints at a bug, anyone with a model can point it at the CVE. Closed source helps little since agents reason from assembly ([28:23](https://youtu.be/ND9CSuzvrIY?t=1703))."
+    },
+    {
+      "t": 1770,
+      "lead": "Bad regulation is the next risk.",
+      "text": "Ransomware stories may bring rules that burden defenders and push work to China",
+      "detail": "Chinese open weight models will have the same capabilities about 9 months later."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
