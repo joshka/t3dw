@@ -1,0 +1,65 @@
+{
+  "id": "n2YtM-MecZk",
+  "tldr": "Cloudflare bought Void Zero, the Vite company, and Theo now sees Cloudflare as Lakebed's main threat.",
+  "watch": "<b>Skim 9:04–18:08</b> for the Cloudflare DX critique, and <b>23:26–26:30</b> for the Lakebed demo",
+  "summary": "Cloudflare acquired Void Zero, Evan You's company behind Vite, Vitest, Rolldown, Oxc and Vite Plus. All staff join Cloudflare, and the tools stay open source and vendor agnostic. Void Zero was building Void, a platform that provisions databases, KV, storage, queues and AI from code and deploys to Cloudflare Workers. Theo argues Cloudflare has great infrastructure and bad developer tooling, worse than Vercel's, so buying good DX makes sense. He demoed his own agent-first cloud, Lakebed. He says Cloudflare, more than Vercel, is now the company he's scared of, and if it buys Convex he might give up.",
+  "points": [
+    {
+      "t": 269,
+      "lead": "Deploying hasn't gotten faster.",
+      "text": "AI builds an app in about 30 minutes, wiring up services still takes 3+ hours",
+      "detail": "His marker tool took 30 to 40 hours to build and 2 or 3 to deploy five years ago. He clarifies the 3 hours is setting up services like Convex and Vercel, not the deploy command itself ([6:44](https://youtu.be/n2YtM-MecZk?t=404))."
+    },
+    {
+      "t": 337,
+      "lead": "Void provisions from code.",
+      "text": "A Vite plugin and void deploy, with DB, KV, storage, queues and AI imported in code",
+      "detail": "Database tables come from a Drizzle schema, and everything deploys to Cloudflare Workers ([7:29](https://youtu.be/n2YtM-MecZk?t=449))."
+    },
+    {
+      "t": 496,
+      "lead": "The whole company joins Cloudflare.",
+      "text": "Vite, Vitest, Rolldown, Oxc and Vite Plus stay open source and vendor agnostic",
+      "detail": ""
+    },
+    {
+      "t": 544,
+      "lead": "Cloudflare apps are more locked in.",
+      "text": "Every Cloudflare app is more tied to Cloudflare than Next.js apps are to Vercel",
+      "detail": "Cloudflare needs Wrangler and config files. Porting T3 Chat took about 15 layers of hacks, and UploadThing couldn't get the features it needed because Stainless's Terraform provider was missing core pieces ([12:08](https://youtu.be/n2YtM-MecZk?t=728))."
+    },
+    {
+      "t": 866,
+      "lead": "Vercel and Cloudflare cover different ranges.",
+      "text": "Vercel runs framework through compute, Cloudflare runs CDN, compute and some database",
+      "detail": "Vercel deprecated Vercel Postgres (white-labelled Neon) and leans on marketplace integrations. Cloudflare has D1 but no framework, and Cloudflare Pages is dead."
+    },
+    {
+      "t": 1202,
+      "lead": "Agents justify huge projects now.",
+      "text": "Agents write code better than they click dashboards, so rebuilding the cloud as an SDK makes sense",
+      "detail": "Lakebed currently uses the Tailwind CDN, a light Preact fork, esbuild, and shims over existing CDN, compute and database."
+    },
+    {
+      "t": 1406,
+      "lead": "Lakebed deploys a live app in one command.",
+      "text": "npx lakebed deploy gives a real database, auth and sync; Cursor's Composer built a realtime kanban",
+      "detail": "The agent built the kanban with live chat and redeployed it automatically after a 404 hiccup."
+    },
+    {
+      "t": 1590,
+      "lead": "Cloudflare is now the threat.",
+      "text": "Vercel hasn't solved databases; Cloudflare buying Convex would be the last piece",
+      "detail": "\"if they end up buying Convex I might just give up and shut down\""
+    },
+    {
+      "t": 1655,
+      "lead": "$1 million Vite fund and a new CLI.",
+      "text": "cf dev, cf build and cf deploy built on Vite will replace Wrangler",
+      "detail": "The fund is run by the Vite core team. Cloudflare Vite plugin adoption drove the deal. The docs still say npx wrangler deploy, which he says needs fixing."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

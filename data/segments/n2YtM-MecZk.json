@@ -1,0 +1,366 @@
+{
+  "video": {
+    "id": "n2YtM-MecZk",
+    "title": "Cloudflare bought Vite to destroy Vercel",
+    "url": "https://youtu.be/n2YtM-MecZk",
+    "date": "2026-06-06",
+    "duration": 1811,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The VoidZero acquisition"
+      },
+      {
+        "start": 87,
+        "title": "Browser automation for AI"
+      },
+      {
+        "start": 209,
+        "title": "The goals of the Void platform"
+      },
+      {
+        "start": 487,
+        "title": "Cloudflare's developer experience"
+      },
+      {
+        "start": 814,
+        "title": "Platform development spectrum"
+      },
+      {
+        "start": 1105,
+        "title": "Building mobile apps with AI"
+      },
+      {
+        "start": 1201,
+        "title": "The Lakebed experiment"
+      },
+      {
+        "start": 1655,
+        "title": "The future of Vite and Cloudflare"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "Cloudflare acquires Void Zero, the Vite company",
+      "summary": "Vite and its ecosystem (Vitest, Rolldown, Oxc, Vite Plus) are now owned by Cloudflare through its purchase of Void Zero, Evan You's company. Theo frames it as a play for an agent-era cloud that competes with his own project.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Void Zero",
+        "Cloudflare",
+        "Evan You",
+        "Vitest",
+        "Rolldown",
+        "Oxc",
+        "Vite Plus"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Cloudflare's plan with Void Zero is likely to build a new cloud.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 207,
+      "title": "Browserbase sponsor read",
+      "summary": "Browser-use agents often fail at simple forms; he saw one miss a Google email field because placeholder text was too light. Browserbase's browse CLI adds site skills, browser automation, network log access and cloud Chromium sessions.",
+      "kind": "sponsor",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "Browserbase",
+        "Claude"
+      ],
+      "claims": []
+    },
+    {
+      "start": 207,
+      "end": 449,
+      "title": "Void platform and the deployment bottleneck",
+      "summary": "Void Zero's Void platform deploys Vite apps with a plugin and void deploy, provisioning DB, KV, storage, queues and AI from code. Theo's marker tool took 30-40 hours to build and 2-3 to deploy; now AI builds in about 30 minutes but setup of services still takes 3 hours.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Void",
+        "Vite",
+        "Vercel",
+        "Clerk",
+        "Convex",
+        "Terraform",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "The code should be enough to tell infrastructure what it needs to provision.",
+          "kind": "claim"
+        },
+        {
+          "t": 404,
+          "text": "AI made building apps much faster but has not made wiring up deployment services faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 544,
+      "title": "Void deploys to Cloudflare Workers; acquisition terms",
+      "summary": "Void uses Drizzle schemas and deploys to Cloudflare Workers. All Void Zero staff join Cloudflare, and Vite, Vitest, Rolldown, Oxc and Vite Plus stay open source and vendor agnostic.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Void",
+        "Drizzle",
+        "Cloudflare Workers",
+        "Evan You",
+        "Vite"
+      ],
+      "claims": [
+        {
+          "t": 472,
+          "text": "Building Void on Cloudflare Workers was the right decision, especially given the acquisition.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 544,
+      "end": 820,
+      "title": "Cloudflare's poor developer experience",
+      "summary": "Theo argues Cloudflare apps are more platform-tied than Next.js apps are to Vercel, needing Wrangler and config files. Porting T3 Chat took about 15 layers of hacks, and UploadThing hit Terraform provider gaps built by Stainless.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Next.js",
+        "Wrangler",
+        "T3 Chat",
+        "UploadThing",
+        "Stainless",
+        "Hono",
+        "Terraform",
+        "Astro",
+        "Railway",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 544,
+          "text": "Every Cloudflare app is more tailored to Cloudflare than Next.js apps are tailored to Vercel.",
+          "kind": "claim"
+        },
+        {
+          "t": 776,
+          "text": "Cloudflare is too bad at dev tooling to catch up alone, so it acquires companies like Astro and Void Zero.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 820,
+      "end": 1088,
+      "title": "Platform spectrum: Vercel versus Cloudflare",
+      "summary": "Theo maps a spectrum from CSS to database. Vercel covers framework through compute and relies on marketplace integrations after deprecating Vercel Postgres; Cloudflare is strong at CDN and compute, has D1, but lacks a framework, and Cloudflare Pages died.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Next.js",
+        "shadcn/ui",
+        "Neon",
+        "D1",
+        "Hono",
+        "Cloudflare Pages",
+        "Clerk",
+        "WorkOS",
+        "Convex",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 1064,
+          "text": "Because Cloudflare skews toward infrastructure, every tool must be customized to work on it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1088,
+      "end": 1202,
+      "title": "Infinite Red sponsor read",
+      "summary": "GPT-5.5 produced broken mobile apps for him, including letterboxed UI and bad Swift, until used in a well architected codebase. Infinite Red offers React Native expertise, modernization and making codebases agent ready.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "GPT-5.5",
+        "Zoom",
+        "Amazon",
+        "Starbucks"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1202,
+      "end": 1406,
+      "title": "Why Lakebed: boiling the ocean with agents",
+      "summary": "Agents write code better than they navigate dashboards, and agents make huge projects worth doing. Lakebed currently uses Tailwind CDN, a light Preact fork, esbuild and shims over existing CDN, compute and database.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "long-running-agents"
+      ],
+      "things": [
+        "Lakebed",
+        "Tailwind",
+        "Preact",
+        "esbuild",
+        "Void Zero"
+      ],
+      "claims": [
+        {
+          "t": 1202,
+          "text": "Agents are better at writing code than navigating bad dashboards.",
+          "kind": "claim"
+        },
+        {
+          "t": 1270,
+          "text": "Projects too big to justify before AI now make sense because agents handle the tedious work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1406,
+      "end": 1590,
+      "title": "Lakebed live demo with Cursor agent",
+      "summary": "npx lakebed new and npx lakebed deploy create a live app with database, auth and sync on a stock machine. Cursor agent with Composer builds a realtime kanban with live chat and auto-deploys it.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lakebed",
+        "Convex",
+        "Cursor",
+        "Composer"
+      ],
+      "claims": [
+        {
+          "t": 1545,
+          "text": "Most software will move to platforms that give agents every primitive to build and deploy without dashboards.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1590,
+      "end": 1655,
+      "title": "Cloudflare is now Lakebed's real threat",
+      "summary": "Vercel hasn't solved databases, so Theo now fears Cloudflare more. He says buying Convex would be the last piece, since client-database sync is the hard part Void Zero hasn't solved.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Void Zero",
+        "Convex",
+        "Lakebed"
+      ],
+      "claims": [
+        {
+          "t": 1611,
+          "text": "If Cloudflare also buys Convex it would complete the stack.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1655,
+      "end": 1790,
+      "title": "Vite fund, Cloudflare Vite plugin, new CLI",
+      "summary": "Cloudflare commits $1 million to a Vite ecosystem fund run by the Vite core team. Cloudflare Vite plugin adoption drove the deal, and a new cf CLI (cf dev, cf build, cf deploy) built on Vite will replace Wrangler, though docs still show wrangler deploy.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vite",
+        "Wrangler",
+        "Void Zero",
+        "Nuxt",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1700,
+          "text": "Void Zero built entirely on Cloudflare partly positioning for this acquisition.",
+          "kind": "claim"
+        },
+        {
+          "t": 1768,
+          "text": "The Vue ecosystem is splitting with Nuxt at Vercel and Void Zero at Cloudflare, and competition will ramp up.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1790,
+      "end": 1810,
+      "title": "Outro",
+      "summary": "Theo asks viewers to subscribe and guess where TanStack ends up, promising more on Lakebed.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "TanStack",
+        "Lakebed"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Browse CLI adds site skills, clicking, typing, screenshots and network log access for agents, plus cloud Chromium sessions."
+    },
+    {
+      "t": 1088,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React Native consultancy that modernizes apps, onboards teams and makes mobile codebases agent ready."
+    }
+  ]
+}
