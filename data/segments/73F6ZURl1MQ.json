@@ -1,0 +1,481 @@
+{
+  "video": {
+    "id": "73F6ZURl1MQ",
+    "title": "Cursor, Claude Code and Codex all have a BIG problem",
+    "url": "https://youtu.be/73F6ZURl1MQ",
+    "date": "2026-03-01",
+    "duration": 2648,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with AI tools"
+      },
+      {
+        "start": 140,
+        "title": "Codebase indexing sponsor"
+      },
+      {
+        "start": 260,
+        "title": "Cursor issues and history"
+      },
+      {
+        "start": 460,
+        "title": "Claude Code UX frustration"
+      },
+      {
+        "start": 680,
+        "title": "The dangers of vibe coding"
+      },
+      {
+        "start": 780,
+        "title": "Codebase inertia explained"
+      },
+      {
+        "start": 1025,
+        "title": "AI acceleration of tech debt"
+      },
+      {
+        "start": 1270,
+        "title": "How to fix the AI tools"
+      },
+      {
+        "start": 1402,
+        "title": "Adopt strict code standards"
+      },
+      {
+        "start": 1543,
+        "title": "Sledgehammer style development"
+      },
+      {
+        "start": 1729,
+        "title": "Diligence in AI workflows"
+      },
+      {
+        "start": 1819,
+        "title": "Managing codebase isolation"
+      },
+      {
+        "start": 2045,
+        "title": "Resetting codebases from scratch"
+      },
+      {
+        "start": 2247,
+        "title": "Dual codebase strategy"
+      },
+      {
+        "start": 2406,
+        "title": "The future of engineering"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "AI dev tools are built with themselves",
+      "summary": "Theo says Cursor, Claude Code and Codex all feel bad and inconsistent, and argues that building these tools with the same AI models is a disadvantage despite the usual benefits of dogfooding.",
+      "kind": "intro",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Sublime Text"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Building Cursor, Claude Code and Codex with their own AI tools has hurt them rather than helped.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 135,
+      "title": "Investment disclosures in Cursor and Anthropic",
+      "summary": "Theo discloses he is an early investor in Cursor and has a scout check in Bun, now part of Anthropic, and has no financial tie to OpenAI.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Cursor",
+        "Anthropic",
+        "Bun",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 135,
+      "end": 256,
+      "title": "Augment context engine sponsor read",
+      "summary": "Theo indexes the T3 Chat codebase with Augment's CLI, then uses its codebase retrieval MCP tool from Codex to trace subscription logic in under 20 seconds versus 5 to 10 minutes before.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Augment",
+        "Codex",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 256,
+      "end": 458,
+      "title": "Cursor removed the agent/editor toggle",
+      "summary": "Cursor 2.0's agent/editor toggle was replaced with layout templates despite Theo telling them in person it was a bad idea; now sidebars jump sides and a button keeps leaking his email. He uses Cursor in the browser more than the IDE.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Cursor",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "Removing Cursor's agent/editor toggle had no good reason and made the editor worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 458,
+      "end": 696,
+      "title": "Claude Code image paste bug kills thread",
+      "summary": "Pasting an image in Claude Code doesn't block input, so messages send without it, the image silently attaches to the next message, and duplicate images pushed the thread past its context limit and compaction failed, losing the work.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 674,
+          "text": "Claude Code's worst problem is that it never fails the same way twice.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 696,
+      "end": 786,
+      "title": "Anthropic vibe coded Claude Code on Sonnet 3.7",
+      "summary": "Anthropic said in February 2025 that engineers used Claude Code for most work when Sonnet 3.7 was the best model, which Theo says could not build a serious application.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "Sonnet 3.7"
+      ],
+      "claims": [
+        {
+          "t": 741,
+          "text": "You cannot build a serious application with Sonnet 3.7.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 786,
+      "end": 989,
+      "title": "Codebase quality peaks at six months",
+      "summary": "Theo argues codebase quality plateaus after 3 to 6 months of focused effort and only declines afterward; Claude Code improved until around August and now gets buggier and slower, with input lag on startup that he also reproduces in Open Code.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 855,
+          "text": "The quality of a codebase six months in is the best it will ever be.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 989,
+      "end": 1127,
+      "title": "Cursor's VS Code fork and Bun acquisition",
+      "summary": "Cursor inherited a huge VS Code fork it has diverged from and might be better restarting; Claude Code started from scratch but Anthropic bought Bun to fix performance like 2 GB of RAM use instead of cleaning its code.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Cursor",
+        "VS Code",
+        "Claude Code",
+        "Bun",
+        "Opus 4.6",
+        "Codex 5.3"
+      ],
+      "claims": [
+        {
+          "t": 1012,
+          "text": "Cursor might be better off starting over from scratch rather than maintaining its VS Code fork.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1104,
+          "text": "Modern models like Opus 4.6 and Codex 5.3 are much worse at cleaning up bad patterns than making new ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1127,
+      "end": 1308,
+      "title": "Bad patterns spread exponentially",
+      "summary": "Good code grows linearly while bad patterns get copied exponentially because they are easiest to find, and agents like Codex copy codebase patterns 10 times faster; a Twitch PR review taught him to fix docs and remove bad examples, and he moved T3 Chat to Convex around the six-month mark.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Codex",
+        "Twitch",
+        "T3 Chat",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1263,
+          "text": "No model can be better than the code it is starting with.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1308,
+      "end": 1514,
+      "title": "Optimize for ease and tolerate nothing",
+      "summary": "Theo recommends patterns where small changes touch few files, citing Tailwind as good and GraphQL as bad, refusing any bad pattern, deleting smelly code immediately, and testing whether an agent can explain a feature in under 3 minutes.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Tailwind",
+        "GraphQL"
+      ],
+      "claims": [
+        {
+          "t": 1399,
+          "text": "Never let a bad pattern into the codebase because it will multiply.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1467,
+          "text": "If an agent takes over 5 minutes to explain how a feature works, throw that code out.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1514,
+      "end": 1782,
+      "title": "Sledgehammer rewrites are cheap now",
+      "summary": "Rewriting 5,000 lines used to take about 50 days, but agents make rewrites cheap; Theo recommends long planning sessions, reading the plan, using latest models like Opus 4.5 and throwing away more code, and says few engineers he hired beat Codex 5.3.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex 5.3",
+        "Sonnet 4",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1714,
+          "text": "The average human is a worse engineer than the average model now.",
+          "kind": "claim"
+        },
+        {
+          "t": 1736,
+          "text": "Spend more time in plan mode and actually read the plan.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1760,
+          "text": "Use the latest models; push your company to approve Opus 4.5 instead of Sonnet 4.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1782,
+      "end": 2030,
+      "title": "Twitch Artifact incident and the ban button",
+      "summary": "During the Artifact spam incident at Twitch, safety proposed an admin permaban button on the public site; Theo rebuilt the category browser in the internal tool instead, mainly because the public site only deployed once a day.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2030,
+      "end": 2189,
+      "title": "Keep unrelated features out, make new repos",
+      "summary": "Theo says every reason to stuff features into an existing codebase is gone; he went from 2 to 3 codebases to about 40, guesses over 50% of Claude Code is dead or internal code, and wants teams able to deploy 10 new codebases a day.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "GitHub Enterprise"
+      ],
+      "claims": [
+        {
+          "t": 2077,
+          "text": "The number of codebases each developer works with should 10x over the next year.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2145,
+          "text": "Make it trivial for anyone at your company to spin up and deploy a new internal service.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2189,
+      "end": 2256,
+      "title": "Ask agents where their ideas came from",
+      "summary": "When an agent does something wrong, trace whether it came from the codebase or the Claude MD and fix the source; Theo says he pushed Cursor into a month of no new features to clean up.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2189,
+          "text": "Ask the agent why it chose an approach and eliminate the source of bad ideas.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2256,
+      "end": 2459,
+      "title": "Vampire Survivors two-codebase model",
+      "summary": "Vampire Survivors' creator prototypes in a messy Phaser JS browser version while a team ports features to a C++ version for Switch; Theo suggests companies like Cursor keep a slop prototype and rebuild a clean product.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Vampire Survivors",
+        "Phaser JS",
+        "Nintendo Switch",
+        "Cursor",
+        "Framer"
+      ],
+      "claims": [
+        {
+          "t": 2370,
+          "text": "Teams will increasingly maintain a prototype codebase and a polished codebase in parallel.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2459,
+      "end": 2593,
+      "title": "T3 Code and file twice merge once",
+      "summary": "T3 Code may test the idea with a vibe-coded version Julius makes reliable; Theo notes half or more of his T3 Chat PRs never got merged because the team rebuilt them properly.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Chat",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2593,
+      "end": 2660,
+      "title": "Engineering skills still matter, outro",
+      "summary": "Theo says his skills are pushed harder than ever and predicts the Cursor and Claude Code codebases will not get better, only replacements built from scratch.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2616,
+          "text": "The Claude Code codebase will not get better; a new codebase would be needed.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo is an early investor in Cursor and says to account for bias."
+    },
+    {
+      "t": 91,
+      "name": "Anthropic",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo has a scout check in Bun, which is now part of Anthropic."
+    },
+    {
+      "t": 135,
+      "name": "Augment",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Indexed T3 Chat codebase; Codex using Augment's retrieval tool traced subscription logic in under 20 seconds versus 5 to 10 minutes."
+    }
+  ]
+}

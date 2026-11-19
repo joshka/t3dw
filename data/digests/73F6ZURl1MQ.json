@@ -1,0 +1,77 @@
+{
+  "id": "73F6ZURl1MQ",
+  "tldr": "Theo says Cursor and Claude Code are buggy because they were vibe coded too early and need rebuilding from scratch.",
+  "watch": "<b>Skim 13:06–37:36</b> for the codebase advice, the start is Cursor and Claude Code bug rants",
+  "summary": "Theo argues that Cursor, Claude Code and Codex all feel bad to use because they were built with early, weaker models. Anthropic said in February 2025 that its engineers used Claude Code for most of their work when Sonnet 3.7 was the best model. He says a codebase is at its best about six months in, and bad patterns then spread faster than good ones, with agents speeding that up. His advice is to tolerate no bad patterns, rewrite broken parts with agents after careful planning, and put unrelated features in new repos. He doesn't think the Cursor or Claude Code codebases will get better, and expects improvements to come from new codebases built from scratch.",
+  "points": [
+    {
+      "t": 256,
+      "lead": "Cursor removed the agent/editor toggle.",
+      "text": "Replaced with layout templates despite Theo telling them in person it was a bad idea",
+      "detail": "Sidebars now jump sides when switching, and a button keeps leaking his email. He uses Cursor in the browser more than in the IDE."
+    },
+    {
+      "t": 493,
+      "lead": "A Claude Code image bug killed a thread.",
+      "text": "Pasting doesn't block input, images attach to later messages, then compaction failed",
+      "detail": "Duplicate images pushed the thread past its context limit and the work was lost. \"It never fails the same way twice.\""
+    },
+    {
+      "t": 696,
+      "lead": "Claude Code was built on Sonnet 3.7.",
+      "text": "Anthropic used it for most work by February 2025, which he says was too early",
+      "detail": "He says you cannot build a serious application with Sonnet 3.7."
+    },
+    {
+      "t": 786,
+      "lead": "Codebases peak around six months.",
+      "text": "After 3 to 6 months of focused work, quality only goes down",
+      "detail": "Claude Code improved until about August and is now buggier and slower, with startup input lag he also reproduces in Open Code ([15:23](https://youtu.be/73F6ZURl1MQ?t=923))."
+    },
+    {
+      "t": 1034,
+      "lead": "Anthropic bought Bun to fix performance.",
+      "text": "Easier than cleaning up a CLI that uses 2 GB of RAM",
+      "detail": "He thinks Cursor might be better off dropping its diverged VS Code fork and starting over ([16:29](https://youtu.be/73F6ZURl1MQ?t=989))."
+    },
+    {
+      "t": 1127,
+      "lead": "Bad patterns spread exponentially.",
+      "text": "They're easiest to find and copy, and agents like Codex copy them 10 times faster",
+      "detail": "At Twitch, reviewers fixed the docs and removed similar examples after his first PR copied a bad pattern. He moved T3 Chat to Convex near its six-month mark."
+    },
+    {
+      "t": 1399,
+      "lead": "Tolerate no bad code.",
+      "text": "Delete anything that smells, whatever the deadline",
+      "detail": "Small changes should touch few files; Tailwind helps, GraphQL hurts. If an agent can't explain a feature in under 3 minutes, something is wrong."
+    },
+    {
+      "t": 1514,
+      "lead": "Rewrites are cheap now.",
+      "text": "Plan at length with the model, read the plan, use the latest models, throw away code",
+      "detail": "Replacing 5,000 lines used to take about 50 days. He says he has hired few engineers better than Codex 5.3."
+    },
+    {
+      "t": 2030,
+      "lead": "Put unrelated features in new repos.",
+      "text": "He went from 2 or 3 codebases to about 40",
+      "detail": "He guesses over 50% of Claude Code is dead features or internal code. Anyone at a company should be able to deploy 10 new codebases a day. His Twitch Artifact ban-button story is the example ([29:42](https://youtu.be/73F6ZURl1MQ?t=1782))."
+    },
+    {
+      "t": 2189,
+      "lead": "Ask agents where ideas came from.",
+      "text": "Fix the source in the codebase or Claude MD when an agent does something wrong",
+      "detail": "He says he pushed Cursor into a month of no new features to clean up."
+    },
+    {
+      "t": 2256,
+      "lead": "Keep a slop prototype and a clean build.",
+      "text": "Like Vampire Survivors, prototyped in Phaser JS and ported to C++",
+      "detail": "He suggests Cursor do this, and T3 Code may try it with Julius making a vibe coded version reliable. Half or more of his T3 Chat PRs never got merged."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
