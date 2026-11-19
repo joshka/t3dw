@@ -1,0 +1,71 @@
+{
+  "id": "wEAb0x3wTRc",
+  "tldr": "Theo gives away his list of projects he wants built, from a better NPM to a new mobile OS.",
+  "watch": "<b>Skim 3:27–19:59</b> for the NPM and Git ideas",
+  "summary": "Theo lists projects he wants to exist but has no time to build, saying agents now make big rebuilds cheap enough to try. He wants an NPM that allows revoking bad releases, paid AI audits, risk info in the NPX prompt and an end to name squatting. He wants source control with per-file, per-branch and per-PR permissions, so .env files and security fixes can stay private. He also wants a synced code folder across machines, an open mobile OS that runs Android apps, a Slack replacement built on Facebook Workplace style posts, and more odd benchmarks. He probably won't try submissions unless they get real traction.",
+  "points": [
+    {
+      "t": 269,
+      "lead": "NPM can't undo mistakes.",
+      "text": "Allow revoking releases installed under 100 times or up for under 5 hours",
+      "detail": "TanStack Query mistyped a version and can't revoke it. He also wants to pay for AI audits of every release diff and see risk metadata like obfuscation, open source status and who published."
+    },
+    {
+      "t": 426,
+      "lead": "Kill name squatting.",
+      "text": "The TanStack name on NPM is owned by a squatter who sold it to another company",
+      "detail": ""
+    },
+    {
+      "t": 539,
+      "lead": "NPX's prompt tells you nothing.",
+      "text": "Show size, latest author, a safety score and permissions before install",
+      "detail": "Agents running NPX commands from a skill.md could read this and warn the user. He suggests paying about 50 cents for a verified third-party audit, plus private registries. Socket already spots NPM exploits before NPM does ([12:24](https://youtu.be/wEAb0x3wTRc?t=744))."
+    },
+    {
+      "t": 790,
+      "lead": "Git needs granular permissions.",
+      "text": "Private files, branches and PRs, so .env files and security fixes can be committed",
+      "detail": "Agents read every Linux patch and find zero days before they're announced. He says Claude Code would be more likely to be open source if in-flight work could be hidden ([16:57](https://youtu.be/wEAb0x3wTRc?t=1017))."
+    },
+    {
+      "t": 1062,
+      "lead": "Commits and work trees are bad.",
+      "text": "He likes JJ's snapshots and tags, and wants source control that runs in memory",
+      "detail": "A work tree with an agent took main hostage in his repo. He points to just bash, which emulates bash in TypeScript without a real file system."
+    },
+    {
+      "t": 1242,
+      "lead": "APFS is slow with small files.",
+      "text": "A cached pnpm install takes 6.8s on Ubuntu, 31s on an M4 Mac",
+      "detail": "An M1 Ultra can take up to 140 seconds. He blames fsync and uses this to argue for moving away from file systems."
+    },
+    {
+      "t": 1381,
+      "lead": "Dropbox for code folders.",
+      "text": "One synced code folder across machines that pulls files lazily when touched",
+      "detail": "Juggling Mac Minis and a GMK Tech box gives him stale bases, missing env vars and mismatched paths. He started FS2 but it didn't go far enough."
+    },
+    {
+      "t": 1925,
+      "lead": "A new mobile OS running Android apps.",
+      "text": "Open and experimental, with forkable apps, JIT and QR-code installs",
+      "detail": "BlackBerry 10 proved a different OS can run Android apps. He says now may be the last chance as Android closes up. Paranoid Android was made by Paul Henschel, creator of Zustand and React Three Fiber ([30:32](https://youtu.be/wEAb0x3wTRc?t=1832))."
+    },
+    {
+      "t": 2195,
+      "lead": "Replace Slack with posts.",
+      "text": "Facebook Workplace style posts with nested comments that bump when replied to",
+      "detail": "Workplace shut down two weeks ago. He wants an open standard that agents like Hermes Agent can work in too."
+    },
+    {
+      "t": 2489,
+      "lead": "Build weird benchmarks.",
+      "text": "Save tasks agents fail at as reproducible benchmarks so labs work on them",
+      "detail": "Labs asked about his SkateBench, which mixes grammar and 3D spatial reasoning. He mentions Git bench as a new example."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

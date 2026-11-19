@@ -1,0 +1,361 @@
+{
+  "video": {
+    "id": "wEAb0x3wTRc",
+    "title": "I don't have time to build these things, will you?",
+    "url": "https://youtu.be/wEAb0x3wTRc",
+    "date": "2026-06-22",
+    "duration": 2674,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to project ideas"
+      },
+      {
+        "start": 133,
+        "title": "Sponsor: CodeRabbit"
+      },
+      {
+        "start": 210,
+        "title": "Rethinking npm and npx"
+      },
+      {
+        "start": 765,
+        "title": "Source control and file systems"
+      },
+      {
+        "start": 1378,
+        "title": "Dropbox for developers"
+      },
+      {
+        "start": 1573,
+        "title": "New mobile platform vision"
+      },
+      {
+        "start": 2204,
+        "title": "Better communication platforms"
+      },
+      {
+        "start": 2492,
+        "title": "The importance of benchmarks"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 132,
+      "title": "Intro: a list of ideas to give away",
+      "summary": "Theo says what gets built matters more now that agents make building cheaper, and shares his long-kept list of project ideas he lacks time for, starting with a better NPM.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "NPM"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Solve problems you actually have and follow the rabbit hole to find useful projects.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "end": 207,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit's review change stack breaks large PRs like an 11,000 line one into prioritized layers, with viewed markers, a mini map and hover summaries.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 207,
+      "end": 491,
+      "title": "Problems with NPM and a better registry",
+      "summary": "NPM is a security target, publishing is hard, and wrong versions can't be revoked, as happened to TanStack Query. He wants revocation under thresholds like 100 installs or 5 hours, paid AI audits per release, risk metadata, and an end to name squatting like the stolen TanStack package name.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "NPM",
+        "TanStack Query",
+        "Tanner",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 313,
+          "text": "Packages should be revocable if installed under 100 times or up for under 5 hours.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 448,
+          "text": "The TanStack package on NPM is owned by a squatter, not Tanner, and was sold to another company.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 491,
+      "end": 767,
+      "title": "Rethinking NPX as a shared executable layer",
+      "summary": "NPX's install prompt gives only a version number; he wants size, author, safety score and permissions shown so humans and agents running skill commands can judge risk. He proposes paying around 50 cents for third-party audits, private registries, and notes Socket already detects exploits before NPM does.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "agent-skills",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "NPX",
+        "NPM",
+        "Socket"
+      ],
+      "claims": [
+        {
+          "t": 608,
+          "text": "Agents running NPX commands from skills can unknowingly execute malicious code if a package is taken over.",
+          "kind": "claim"
+        },
+        {
+          "t": 720,
+          "text": "Rebuilding NPM is now cheap enough with agents to be worth attempting.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 744,
+          "text": "Socket finds NPM exploits before NPM does.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 767,
+      "end": 1062,
+      "title": "Git lacks granular permissions",
+      "summary": "Git puts permissions at the repo level, so .env files can't be committed and private branches, PRs or files are impossible. He argues private-until-merge security fixes are needed as agents scan Linux patches for zero days, and reads his thread saying Claude Code would more likely be open source if in-flight work could be hidden.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Git",
+        "GitHub",
+        "Linux",
+        "Delta DB",
+        "Zed",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 903,
+          "text": "Agents reading every Linux patch let attackers get zero days before fixes are announced.",
+          "kind": "claim"
+        },
+        {
+          "t": 995,
+          "text": "GitHub is dying and Git is not the right primitive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1062,
+      "end": 1199,
+      "title": "Commits, branches, JJ and work trees",
+      "summary": "He calls commits a mediocre unit and branches worse, praises JJ's snapshots-and-tags model, complains a work tree held main hostage, and wants source control usable in memory via tools like just bash instead of real file systems.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "JJ",
+        "Git",
+        "just bash"
+      ],
+      "claims": [
+        {
+          "t": 1154,
+          "text": "Source control should not require a real operating system or file system.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1199,
+      "end": 1381,
+      "title": "APFS small-file performance benchmark",
+      "summary": "A benchmark shows a cached pnpm install takes 6.8 seconds on Ubuntu with an older AMD CPU but 31 seconds on an M4 Mac, and up to 140 seconds on an M1 Ultra, blamed on APFS and fsync. He uses this to argue for moving away from file systems.",
+      "kind": "tangent",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "APFS",
+        "pnpm",
+        "Ubuntu",
+        "macOS"
+      ],
+      "claims": [
+        {
+          "t": 1267,
+          "text": "An M1 Ultra can take 140 seconds for a cached install that Ubuntu on similar hardware does in 3 to 12 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1381,
+      "end": 1582,
+      "title": "Dropbox for developers' code folders",
+      "summary": "Managing code across his Mac Minis and a GMK Tech box causes stale bases, missing env vars and mismatched paths. He wants a synced code folder that lazily pulls content on access, like Dropbox with a gitignore equivalent, and mentions his abandoned FS2 project.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Dropbox",
+        "Mac Mini",
+        "GMK Tech",
+        "FS2",
+        "Google Drive"
+      ],
+      "claims": [
+        {
+          "t": 1559,
+          "text": "Building something like this depends more on token budget and patience than on skill.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1582,
+      "end": 1925,
+      "title": "Mobile dev pain and custom Android ROMs",
+      "summary": "He lists App Store restrictions, Apple's 30% cut, Info.plist hardcoding a developer, and opaque Play Store bans. He recalls CyanogenMod, where modifying Android was easier than building apps, and that Paranoid Android was made by Paul Henschel, creator of Zustand and React Three Fiber.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Apple",
+        "App Store",
+        "Google Play",
+        "CyanogenMod",
+        "Paranoid Android",
+        "Paul Henschel",
+        "Zustand",
+        "React Three Fiber"
+      ],
+      "claims": [
+        {
+          "t": 1879,
+          "text": "Paul Henschel would have become a mobile dev if mobile development didn't suck.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1925,
+      "end": 2195,
+      "title": "A new mobile OS running Android apps",
+      "summary": "BlackBerry 10 proved a different OS could run Android apps. He wants an open, experimental mobile OS with Android app support, forkable apps, JIT and QR-code installs, saying now may be the last chance as Android closes up.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "BlackBerry 10",
+        "Android",
+        "LineageOS",
+        "TCL"
+      ],
+      "claims": [
+        {
+          "t": 2085,
+          "text": "Now may be the last chance to build a new mobile OS as Android gets more closed.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2195,
+      "end": 2489,
+      "title": "Slack's flaws and Facebook Workplace posts",
+      "summary": "Slack lacks inline replies, buries active threads and fits agents poorly. He prefers Facebook Workplace's posts with nested comments that bump on reply, notes it shut down two weeks ago, and wants an open standard that also works with agents like Hermes Agent.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Slack",
+        "Facebook Workplace",
+        "Hermes Agent",
+        "Discord",
+        "Telegram",
+        "Microsoft Teams"
+      ],
+      "claims": [
+        {
+          "t": 2376,
+          "text": "Posts are a better primitive than Slack messages for team and agent work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2489,
+      "end": 2599,
+      "title": "Build more weird benchmarks",
+      "summary": "His SkateBench drew interest from labs as a mix of grammar and 3D spatial reasoning. He urges people to save failing tasks as reproducible benchmarks, citing Git bench, since measurable failures push labs to improve.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "SkateBench",
+        "Git bench",
+        "Crystal"
+      ],
+      "claims": [
+        {
+          "t": 2578,
+          "text": "Building a benchmark that shows all agents fail at something incentivizes labs to fix it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2599,
+      "end": 2685,
+      "title": "Outro: go build bigger",
+      "summary": "He says he probably won't try submissions unless they gain real traction, and encourages viewers to use agents to attempt these bigger projects.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 132,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Review change stack splits large PRs into prioritized layers with viewed markers, a mini map and hover summaries."
+    }
+  ]
+}
