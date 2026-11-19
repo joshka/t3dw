@@ -1,0 +1,71 @@
+{
+  "id": "eTZygkJLmqs",
+  "tldr": "Kimi K3 rattled the US labs and government, and Theo calls the distillation accusations nonsense.",
+  "watch": "<b>Skim 14:56–34:49</b> for the evidence, Dean's take, K3's real cost and the Opus 5 theory",
+  "summary": "Moonshot's open-weight Kimi K3 is close enough to frontier models that the Treasury Secretary threatened sanctions over distillation. White House director Michael Kratsios accused Moonshot of distilling Fable, citing intel without evidence. Theo explains that every lab distills, and Cursor built Composer 2.5 on Kimi. He points to real evidence that DeepSeek routed requests to Fable, but says K3 launched too soon after Fable to have been trained on it. He mostly agrees with OpenAI's Dean that K3 is strong on its own merits, though he says it costs about the same per task as OpenAI's model. His guess is that Anthropic keeps delaying Opus 5 because it benched behind K3, and he stays in favour of open weights.",
+  "points": [
+    {
+      "t": 174,
+      "lead": "Treasury threatens sanctions.",
+      "text": "Scott Bessent says industrial-scale distillation could bring sanctions and entity list designations",
+      "detail": "Theo points out that a judge approved Anthropic's $1.5 billion copyright settlement two days earlier."
+    },
+    {
+      "t": 242,
+      "lead": "Kratsios says Moonshot distilled Fable.",
+      "text": "He also claims Moonshot got export-banned GB300 servers in Thailand, with no evidence given",
+      "detail": "Theo notes Moonshot raised over $2 billion and is building a data center on Chinese chips, so the US loses a customer either way."
+    },
+    {
+      "t": 378,
+      "lead": "All the labs distill.",
+      "text": "Ask the smart model hard questions, then train the cheaper model on its answers",
+      "detail": "He explains it with a senior and a junior developer. Sonnet was retrained on Mythos outputs and now beats the current Opus at orchestration, picking up more behavior than knowledge ([9:19](https://youtu.be/eTZygkJLmqs?t=559))."
+    },
+    {
+      "t": 604,
+      "lead": "Cursor's Composer 2.5 is Kimi.",
+      "text": "Kimi K2.5 post-trained on Cursor's code data and RL environments",
+      "detail": "15% of the total compute was Moonshot's pretraining and 85% was Cursor's post-training. Cursor was once over 60% of Anthropic's revenue and has a lot of Fable usage to learn from."
+    },
+    {
+      "t": 896,
+      "lead": "DeepSeek appears to route to Fable.",
+      "text": "DeepSeek V4 via its API gave near-identical outputs to Fable 5 on complex code prompts",
+      "detail": "Quality dropped when prompts hit Fable's cyber classifiers, which is hard to explain unless requests went to Fable and fell back."
+    },
+    {
+      "t": 1054,
+      "lead": "The K3 timeline doesn't fit.",
+      "text": "Fable went public July 1 and K3 launched July 15",
+      "detail": "A public, deduplicated Hugging Face dataset of over 2 million Fable traces already exists under an MIT license."
+    },
+    {
+      "t": 1144,
+      "lead": "Dean says K3 is good on its own.",
+      "text": "Its quality isn't explained by distillation and matches the best models of Q1 2026",
+      "detail": "Theo disagrees that it's token hungry. K3 found a Redis zero-day in 27 minutes with 32 sub-agents, and Hugging Face used GLM for forensics because big models refused security questions."
+    },
+    {
+      "t": 1463,
+      "lead": "Dean predicted regulatory FUD.",
+      "text": "Soft-law risk instead of bans to scare enterprises off Chinese models, which Theo says came true",
+      "detail": "Theo thinks Dean is mostly describing reality and doesn't deserve the hate, despite calling open weights decelerationist. Dean later clarified he meant only capex at the margin ([28:05](https://youtu.be/eTZygkJLmqs?t=1685))."
+    },
+    {
+      "t": 1820,
+      "lead": "K3 isn't cheaper in practice.",
+      "text": "About 2x the tokens of OpenAI's model at half the speed, so tasks take 4x longer",
+      "detail": "Its reasoning shows OpenAI-style \"need final concise\" speak. Theo bet the Hugging Face CEO that cost won't improve more than 20%. His coding picks are Fable, then OpenAI, then K3 or Grok 4.5 ([32:59](https://youtu.be/eTZygkJLmqs?t=1979))."
+    },
+    {
+      "t": 2000,
+      "lead": "Opus 5 may have lost to K3.",
+      "text": "Theo guesses Anthropic delays Opus 5 and keeps Fable in Max because Opus 5 benched behind K3",
+      "detail": "He says he has no inside info. Fable stays in the $100 and $200 Max tiers."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
