@@ -1,0 +1,59 @@
+{
+  "id": "mVKxygo5Sdo",
+  "tldr": "Cloudflare's fork of Vercel's just bash was Sunil Pai's vibe-coded experiment, and Theo says Vercel should have DMed first.",
+  "watch": "<b>Skim 9:59–25:12</b> for the runtime explanation and what actually happened",
+  "summary": "Vercel CTO Malte posted that Cloudflare had forked just bash, his TypeScript bash emulator for agents, and published it as @cloudflare/shell with the beta disclaimer and several security layers removed. Guillermo Rauch followed with a post saying Cloudflare wants to fork the developer ecosystem, then deleted it during recording. Theo explains that Vercel built just bash to keep agents away from the real shell under Node, while Cloudflare's workerd can't run bash at all, so the Node-specific defenses were useless there. Sunil Pai confirmed the fork was fully vibe-coded while he was in Spain and meant as an experiment. Malte later apologised to Sunil, and Theo asks both companies to assume good faith and send a DM before posting.",
+  "points": [
+    {
+      "t": 21,
+      "lead": "Just bash emulates bash in TypeScript.",
+      "text": "Malte's in-memory bash for agents, cheaper than giving each agent a real VM",
+      "detail": "Sunil Pai at Cloudflare tweeted earlier in the month that Malte \"cooked\" with it."
+    },
+    {
+      "t": 215,
+      "lead": "Malte says forks should be a last resort.",
+      "text": "Legal under Apache 2.0, but just bash is young and Cloudflare never tried contributing",
+      "detail": "The fork removed the beta disclaimer and documented Pyodide, which gives Python full access to the JS host ([5:09](https://youtu.be/mVKxygo5Sdo?t=309))."
+    },
+    {
+      "t": 378,
+      "lead": "Pyodide is all that works on workers.",
+      "text": "The removed eval and prototype pollution defenses matter in Node and Deno, not workerd",
+      "detail": "Theo notes the fork still advertises Node.js and Deno support, where those defenses are needed ([8:08](https://youtu.be/mVKxygo5Sdo?t=488))."
+    },
+    {
+      "t": 533,
+      "lead": "Guillermo accuses Cloudflare of forking everything.",
+      "text": "Says Vinext shipped 10 vulnerabilities to a .gov site, later deletes the post",
+      "detail": "Theo points out Cloudflare's runtime is open source. The post disappears mid-recording and Cloudflare CTO Dane texts him ([19:23](https://youtu.be/mVKxygo5Sdo?t=1163))."
+    },
+    {
+      "t": 691,
+      "lead": "On Vercel, agent bash is dangerous.",
+      "text": "Each deploy is a real Docker image with Node, so real bash can reach env vars and databases",
+      "detail": "Just bash moves the bash layer above the Node runtime so agent code stops there."
+    },
+    {
+      "t": 987,
+      "lead": "Workerd can't run bash at all.",
+      "text": "No processes or file reads, and each request gets its own V8 isolate",
+      "detail": "So Vercel wanted just bash for safety and performance, while Cloudflare wanted it because bash wasn't possible there before."
+    },
+    {
+      "t": 1340,
+      "lead": "The mistake was publishing on Cloudflare's GitHub.",
+      "text": "Put in the agents monorepo as @cloudflare/shell, it looks like a trusted package",
+      "detail": "Sunil confirmed \"it was fully vibed while I was chilling in Spain\" and said he planned to talk to Malte about adding hooks."
+    },
+    {
+      "t": 1612,
+      "lead": "Send the DM first.",
+      "text": "Malte should have checked the commits, seen it was Sunil, and messaged him",
+      "detail": "Theo blames bad faith built up from poaching, Vinext and subtweets. Malte later apologised, and Sunil asked for donations to the British Heart Foundation ([29:29](https://youtu.be/mVKxygo5Sdo?t=1769))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
