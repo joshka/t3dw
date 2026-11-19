@@ -1,0 +1,77 @@
+{
+  "id": "HD5TWE8xD7o",
+  "tldr": "Theo calls GPT-5.4 the best model for developers, though it is still weak at front-end UI.",
+  "watch": "<b>Skim 13:30–19:20</b> for the SkateBench V2 scores and the price increase",
+  "summary": "OpenAI released GPT-5.4 Thinking and 5.4 Pro with no 5.4 Codex model, and Theo expects Codex to now mean only the product. It supports 1M tokens of context, handles mid-task steering well and uses fewer reasoning tokens, but the price rose to $2.50 in and $15 out per million. On his private SkateBench V2 it scored 82 on high, behind Gemini 3.1 Pro Preview at 97. 5.4 Pro solved a DEF CON Gold Bug puzzle in under 17 minutes, a puzzle that took his team about 3 days. It still failed his chart redesign where Opus succeeded. He uses 5.4 every day and keeps Opus and Gemini mostly for UI tidy-up.",
+  "points": [
+    {
+      "t": 222,
+      "lead": "Codex models are probably gone.",
+      "text": "5.3 Codex, 5.3 Instant, then 5.4 Thinking and Pro, with no 5.4 Codex",
+      "detail": "Codex behaviors were folded into the base model. He expects Codex to mean the CLI, desktop app and web app from now on."
+    },
+    {
+      "t": 311,
+      "lead": "Better steering and 1M context.",
+      "text": "Handles new mid-task messages without dropping earlier tasks",
+      "detail": "Above 272k input tokens it bills 2x input and 1.5x output. On SkateBench it used about 500 tokens on medium, 1,100 on high and 5,400 on xhigh, and xhigh scored slightly worse than high."
+    },
+    {
+      "t": 443,
+      "lead": "Official benchmarks improved.",
+      "text": "SWE-bench Pro at 57.7 versus 45.89 before, tied with Gemini 3.1 Pro Preview on Artificial Analysis",
+      "detail": "It was trained to run JavaScript on pages for browser use, and vision and computer use need fewer tool calls. The knowledge cutoff is still August 31 2025, same as 5.2 ([9:16](https://youtu.be/HD5TWE8xD7o?t=556))."
+    },
+    {
+      "t": 735,
+      "lead": "SkateBench V2 is private now.",
+      "text": "Some models aced the public version but got zero of the new questions",
+      "detail": "Gemini 3.1 Pro Preview leads at 97%. GPT-5.4 high gets 82, xhigh 81 and Pro 79 ([12:55](https://youtu.be/HD5TWE8xD7o?t=775))."
+    },
+    {
+      "t": 787,
+      "lead": "The price went up.",
+      "text": "$2.50 in and $15 out per million, up from $1.75 and $14",
+      "detail": "5.4 Pro costs $30 in and $180 out. Artificial Analysis cost $2,951 to run versus $2,304 for 5.2, still almost half of Opus 4.6. He recommends High."
+    },
+    {
+      "t": 1053,
+      "lead": "It misread the Stockfish challenge.",
+      "text": "5.3 and 5.4 kept pitting Stockfish 18 against 17 instead of writing an engine",
+      "detail": "One successful run won most games by hardcoding two openings."
+    },
+    {
+      "t": 1186,
+      "lead": "Long runs from one prompt.",
+      "text": "Upgraded the 2020-era ping.gg codebase with no steering, running 6:05 to 6:55 pm",
+      "detail": "The first attempt failed on Tailwind v4 setup. Compaction recalls old context much better."
+    },
+    {
+      "t": 1409,
+      "lead": "Prompt injection regressed.",
+      "text": "Falls for injections in function call results about 2% of the time",
+      "detail": "5.2 was about 0.4% and 5.1 never fell for them. Tool search halves token use, and web search rose to 89.3% from 65.8%."
+    },
+    {
+      "t": 1656,
+      "lead": "5.4 Pro solved Sea Shanty.",
+      "text": "A Gold Bug puzzle that took his team about 3 days, solved from a link in under 17 minutes",
+      "detail": "It found the answer in about 2 minutes and spent the rest double-checking it."
+    },
+    {
+      "t": 1841,
+      "lead": "Still bad at front end.",
+      "text": "It cluttered his SkateBench chart redesign, Gemini changed nothing, Opus fixed it",
+      "detail": "Opus proposed dropping Recharts for custom Tailwind and React. He agrees with Matt that OpenAI hasn't improved front-end meaningfully since GPT-5 ([26:50](https://youtu.be/HD5TWE8xD7o?t=1610))."
+    },
+    {
+      "t": 2065,
+      "lead": "The most steerable model he's used.",
+      "text": "ZYXC Dev's uncodexify skill and OpenAI's prompting guide change its output a lot",
+      "detail": "Gemini overthinks T3 Chat's LaTeX instruction even for weather questions, and GPT doesn't. He plans to revisit his system prompts and agent MD files."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
