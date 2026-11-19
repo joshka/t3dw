@@ -1,0 +1,65 @@
+{
+  "id": "JKbVk6bIXvA",
+  "tldr": "Vite Plus is now open source under MIT; Theo likes the speed but won't adopt it yet.",
+  "watch": "<b>Skim 5:39–20:40</b> for the agents.md and migration problems",
+  "summary": "Void Zero released Vite Plus in alpha as an MIT-licensed toolchain that handles Node versions, installs, linting, formatting, testing and builds. Theo tried it live for the first time. vp check linted and formatted a 15,000-line codebase in about a third of a second, and vp env pin writes a per-project .node-version, which he liked. The generated agents.md files were bloated, vp migrate refused to run on a Bun project, and the migration broke his app and hijacked his custom dev script. Codex in T3 Code fixed the breakage after Claude Code stalled, and his TanStack Start build went from about 28 seconds to 22 with a warm cache. He sees the potential but won't use Vite Plus for most projects yet.",
+  "points": [
+    {
+      "t": 222,
+      "lead": "Vite Plus can manage Node versions.",
+      "text": "Setup offers NVM/FNM-style Node management and scaffolds with PNPM, no Bun option",
+      "detail": "vp env needs manual shell profile edits, but vp env pin creates a .node-version in the project, which he calls one of the better things he's seen ([7:10](https://youtu.be/JKbVk6bIXvA?t=430))."
+    },
+    {
+      "t": 339,
+      "lead": "vp check is very fast.",
+      "text": "Formatting and linting across 15,000 lines in 332 ms",
+      "detail": "A later run took 341 ms to format and 247 ms to lint. Codex with GPT-5.4 fixed the lint errors it found."
+    },
+    {
+      "t": 501,
+      "lead": "Teammates without Vite Plus still work.",
+      "text": "Vite Plus is a dev dependency, so plain PNPM scripts still run",
+      "detail": "The default scaffold is vanilla TypeScript with no framework prompt and no runtime dependencies."
+    },
+    {
+      "t": 596,
+      "lead": "Don't generate the agents.md files.",
+      "text": "They read like a readme for the Vite Plus team and make models perform worse",
+      "detail": "They list create, migrate and task cache commands an agent doesn't need. He thinks it should be two or three lines pointing to docs or a skill. Void Zero said it's still being tweaked."
+    },
+    {
+      "t": 827,
+      "lead": "vp migrate rejects Bun projects.",
+      "text": "Failed with \"unsupported package manager Bun\" even when asked to switch to PNPM",
+      "detail": "He argues early Vite Plus adopters are the same people using Bun. Bun support is reportedly planned."
+    },
+    {
+      "t": 1009,
+      "lead": "Scripts in package.json must win.",
+      "text": "Migration broke a store function and vp dev ignored his custom dev script",
+      "detail": "He had to make the dev script call vp dev and run it with vp run dev. The same Bun behavior nearly pushed T3 Code off Bun. \"This needs to be fixed before you're out of alpha.\""
+    },
+    {
+      "t": 1309,
+      "lead": "Codex fixed it, Claude Code didn't.",
+      "text": "Mixed TanStack versions from the Bun to PNPM switch caused the errors",
+      "detail": "Claude Code ran over 15 minutes on a UI task without changing code ([25:12](https://youtu.be/JKbVk6bIXvA?t=1512))."
+    },
+    {
+      "t": 1487,
+      "lead": "Builds got faster with a warm cache.",
+      "text": "About 28 seconds before, one second faster at first, 22 seconds with PNPM cache",
+      "detail": "Vite Task, the runner behind vp run, fingerprints inputs and skips unchanged tasks, which he sees as a Turbo competitor ([25:32](https://youtu.be/JKbVk6bIXvA?t=1532))."
+    },
+    {
+      "t": 1666,
+      "lead": "Promising, but not for him yet.",
+      "text": "Likes one tool replacing version managers, package managers and lint configs",
+      "detail": "He expects the team to fix the edge cases he hit, but won't use it for most of his projects for now."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

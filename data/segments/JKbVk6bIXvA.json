@@ -1,0 +1,468 @@
+{
+  "video": {
+    "id": "JKbVk6bIXvA",
+    "title": "I did not expect this...",
+    "url": "https://youtu.be/JKbVk6bIXvA",
+    "date": "2026-03-17",
+    "duration": 1804,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Vite+"
+      },
+      {
+        "start": 96,
+        "title": "Sponsor: Localization"
+      },
+      {
+        "start": 222,
+        "title": "Setting up Vite+"
+      },
+      {
+        "start": 371,
+        "title": "Configuring tools and agents"
+      },
+      {
+        "start": 511,
+        "title": "Exploring the project"
+      },
+      {
+        "start": 633,
+        "title": "Critique of agent files"
+      },
+      {
+        "start": 737,
+        "title": "Building the game"
+      },
+      {
+        "start": 828,
+        "title": "Migrating a project"
+      },
+      {
+        "start": 952,
+        "title": "Fixing migration errors"
+      },
+      {
+        "start": 1034,
+        "title": "UX and command issues"
+      },
+      {
+        "start": 1135,
+        "title": "Rethinking the UI"
+      },
+      {
+        "start": 1227,
+        "title": "Fixing runtime errors"
+      },
+      {
+        "start": 1333,
+        "title": "Build time performance"
+      },
+      {
+        "start": 1386,
+        "title": "Vite Task runner"
+      },
+      {
+        "start": 1502,
+        "title": "Project deployment"
+      },
+      {
+        "start": 1717,
+        "title": "Future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Vite Plus goes open source under MIT",
+      "summary": "Void Zero, Evan You's company, has released Vite Plus in alpha as an MIT-licensed unified toolchain covering packages, Node versions, testing, linting, formatting and bundling. Theo had been skeptical when it was announced as closed source and paid, and will try it live for the first time.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite Plus",
+        "Vite",
+        "Void Zero",
+        "Evan You",
+        "Astro",
+        "TanStack Start",
+        "SvelteKit"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Vite Plus is now open source under the MIT license instead of a closed paid product.",
+          "kind": "claim"
+        },
+        {
+          "t": 90,
+          "text": "Theo is not paid to cover Vite Plus and did not invest in Void Zero.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 222,
+      "title": "Sponsor read for General Translation",
+      "summary": "General Translation handles localization in React with a GT provider, a T component, a Var component for dynamic values and a GT hook for props. Theo says he became an investor and advisor after the sponsorship deep dive, and the product includes an agent and auto-merge setup that adds missing translations.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation"
+      ],
+      "claims": [
+        {
+          "t": 90,
+          "text": "About 90% of the world does not speak English, so English-only sites miss most of the market.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 222,
+      "end": 339,
+      "title": "Running Vite Plus setup and agent file options",
+      "summary": "The setup offers to manage Node versions like NVM or FNM, which Theo enables, then scaffolds an app with PNPM recommended and no Bun option. It asks which agents you use to generate agents.md files; Theo notes only Claude ignores agents.md and suggests skills.sh for installing skills.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "agent-skills"
+      ],
+      "things": [
+        "Vite Plus",
+        "PNPM",
+        "Bun",
+        "skills.sh",
+        "Claude Code",
+        "Open Code",
+        "Amp",
+        "Copilot",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 315,
+          "text": "agents.md is becoming a standard that only Claude ignores.",
+          "kind": "claim"
+        },
+        {
+          "t": 292,
+          "text": "Vite Plus should offer skills.sh for installing skills across agent folder paths.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 501,
+      "title": "vp check speed and vp env Node pinning",
+      "summary": "vp check ran formatting and linting across a 15,000-line codebase in 332 ms, with formatting at 341 ms and linting at 247 ms on a later run, and Codex with GPT-5.4 fixed the lint errors. vp env needs manual shell profile edits, but vp env pin writes a .node-version per project, which Theo likes.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vite Plus",
+        "Codex",
+        "GPT-5.4",
+        "ESLint",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 339,
+          "text": "vp check ran over a 15,000-line codebase in 332 milliseconds.",
+          "kind": "claim"
+        },
+        {
+          "t": 478,
+          "text": "His previous bun run lint with ESLint took 0.19 seconds of user time, so the speedup is not dramatic.",
+          "kind": "claim"
+        },
+        {
+          "t": 386,
+          "text": "vp env setup should offer to edit the shell profile automatically.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 501,
+      "end": 596,
+      "title": "Inspecting the scaffolded project",
+      "summary": "The package.json uses VP commands with Vite Plus as a dev dependency so teammates without it can still run PNPM scripts. The scaffold is vanilla TypeScript with no framework prompt and no runtime dependencies.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite Plus",
+        "PNPM"
+      ],
+      "claims": []
+    },
+    {
+      "start": 596,
+      "end": 782,
+      "title": "Generated agents.md files are bloated",
+      "summary": "The generated agents.md reads like a readme for the Vite Plus team, listing create, migrate and task cache commands an agent doesn't need. Theo deletes it, says it should be two or three lines pointing to docs or a skill, and Void Zero confirms it is still being tweaked; he also finds hidden templates for TanStack Start, Next.js, Nuxt and others.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "web-dev"
+      ],
+      "things": [
+        "Vite Plus",
+        "Void Zero",
+        "TanStack Start",
+        "Next.js",
+        "Nuxt",
+        "React Router",
+        "Vue"
+      ],
+      "claims": [
+        {
+          "t": 689,
+          "text": "Do not answer the which-agents question in Vite Plus setup because the generated files make models perform worse.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 713,
+          "text": "Tool-specific agent context should be a skill or a docs file the agents.md points to.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 782,
+      "end": 943,
+      "title": "Game planning and vp migrate rejecting Bun",
+      "summary": "Theo plans a package-maintainer idle game in T3 Code, then runs vp migrate on his Lawn project, which fails with unsupported package manager Bun. He argues early Vite Plus adopters are the same people using Bun; Bun support is reportedly planned.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "t3-code"
+      ],
+      "things": [
+        "Vite Plus",
+        "T3 Code",
+        "Bun",
+        "PNPM",
+        "Claude Code",
+        "Lawn"
+      ],
+      "claims": [
+        {
+          "t": 852,
+          "text": "Vite Plus migrate should at least let Bun users migrate off Bun.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 919,
+          "text": "Bun support in Vite Plus is planned but not available yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 943,
+      "end": 1009,
+      "title": "VPI is awkward to type one-handed",
+      "summary": "On QWERTY, npm i, pnpm i and bun can be typed with the right hand, but the V in vpi forces a two-handed reach. Theo calls it a petty ergonomics complaint.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite Plus"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1009,
+      "end": 1240,
+      "title": "Migration breaks the app and dev scripts",
+      "summary": "The migration broke a store function and replaced his custom concurrently-based dev script with the built-in vp dev, requiring vp run dev and a script that calls vp dev. Theo says package.json scripts must always take precedence, citing the same Bun behavior that nearly pushed T3 Code off Bun.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "t3-code"
+      ],
+      "things": [
+        "Vite Plus",
+        "Bun",
+        "Convex",
+        "concurrently",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1078,
+          "text": "Bun's built-in commands overriding package.json scripts nearly made the T3 Code team move off Bun.",
+          "kind": "claim"
+        },
+        {
+          "t": 1101,
+          "text": "Vite Plus must make user-defined scripts take precedence over built-in commands before leaving alpha.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1240,
+      "end": 1465,
+      "title": "Codex fixes the TanStack breakage, Claude Code stalls",
+      "summary": "The generated game works but looks bad, so he sends it to Claude Code for UI fixes. Claude Code fails to fix the migration errors, while Codex in T3 Code finds mixed TanStack versions from the Bun to PNPM switch and gets vp run dev working; he praises GUIs over CLIs.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "T3 Code",
+        "TanStack Start",
+        "TanStack Router",
+        "Vite Plus"
+      ],
+      "claims": [
+        {
+          "t": 1355,
+          "text": "Half the breakage was Vite Plus differences and half was Claude Code failing to update dependencies.",
+          "kind": "claim"
+        },
+        {
+          "t": 1379,
+          "text": "Using a real UI for coding agents beats CLIs for viewing images and copying text.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1465,
+      "end": 1532,
+      "title": "Build time after moving to Vite 8",
+      "summary": "The migration moved from Vite 7 to Vite 8 with OXC-based linting, type checking and formatting. The TanStack Start app's build went from about 28 seconds to one second faster on the first try, with PNPM installs a bit slower than Bun.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Vite Plus",
+        "TanStack Start",
+        "PNPM",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1487,
+          "text": "The app built in about 28 seconds on Vite 7 and one second faster after migrating.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1532,
+      "end": 1644,
+      "title": "Vite Task caching and 22 second builds",
+      "summary": "Vite Task is the task runner behind vp run, with dependency-aware ordering, split subtasks and input fingerprinting so unchanged tasks are skipped, positioning it against Turbo. With the PNPM cache warm the build dropped to 22 seconds, which Theo credits as a real improvement over Next.js builds.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vite Task",
+        "Vite Plus",
+        "Turbopack",
+        "Next.js",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1598,
+          "text": "With caching the build dropped to 22 seconds from roughly 30.",
+          "kind": "claim"
+        },
+        {
+          "t": 1620,
+          "text": "Next.js builds are still slow even with Turbopack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1644,
+      "end": 1759,
+      "title": "Sloppy game UI and the unified toolchain promise",
+      "summary": "Claude Code's game redesign looks sloppy. Theo likes the goal of one tool replacing Node version managers, package managers and lint configs, combined with Void's full-stack deployment built on Cloudflare.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "Claude Code",
+        "Vite Plus",
+        "Void Zero",
+        "Evan You",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1713,
+          "text": "Centralized, streamlined tooling reduces decision fatigue for developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1759,
+      "end": 1800,
+      "title": "Verdict on Vite Plus for now",
+      "summary": "Theo, an early Vite with React user featured in the Vite documentary, sees the potential but won't use Vite Plus for most projects yet. He expects the team to fix the edge cases he hit.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite Plus",
+        "Vite"
+      ],
+      "claims": [
+        {
+          "t": 1782,
+          "text": "Theo does not plan to move his projects to Vite Plus yet.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React components and a hook wrap text for translation, and an agent plus auto-merge adds missing translations; he says it would have saved time at Twitch."
+    },
+    {
+      "t": 111,
+      "name": "General Translation",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "After researching the sponsorship he became an investor and advisor in General Translation."
+    }
+  ]
+}
