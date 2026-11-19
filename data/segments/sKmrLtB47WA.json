@@ -1,0 +1,491 @@
+{
+  "video": {
+    "id": "sKmrLtB47WA",
+    "title": "This is absolute chaos...",
+    "url": "https://youtu.be/sKmrLtB47WA",
+    "date": "2026-07-13",
+    "duration": 1809,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "GPT 5.6 usage challenges"
+      },
+      {
+        "start": 117,
+        "title": "WorkOS sponsor integration"
+      },
+      {
+        "start": 209,
+        "title": "Avoiding usage limit traps"
+      },
+      {
+        "start": 332,
+        "title": "Recent platform updates"
+      },
+      {
+        "start": 473,
+        "title": "Optimizing agent behavior"
+      },
+      {
+        "start": 767,
+        "title": "Reasoning level benchmarks"
+      },
+      {
+        "start": 1023,
+        "title": "Managing sub-agents"
+      },
+      {
+        "start": 1229,
+        "title": "G2I hiring sponsor break"
+      },
+      {
+        "start": 1319,
+        "title": "Advanced prompt strategies"
+      },
+      {
+        "start": 1586,
+        "title": "Best practices and summary"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 111,
+      "title": "Users burning GPT-5.6 Sol rate limits",
+      "summary": "Theo reads user complaints that GPT-5.6 Sol drains 5-hour and weekly Codex limits far faster than GPT-5.5, even on medium reasoning. He says much of this is OpenAI's fault, and that his own changes raised output quality while using a fourth to a fifth of the tokens.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.5",
+        "Codex",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "His configuration changes cut token use to a fourth or fifth of before while improving output quality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 111,
+      "end": 205,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS auth with up to a million free users and enterprise features. The read covers Auth MD, an open standard WorkOS co-authored with Cloudflare and Firecrawl so agents can auth and create accounts.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Auth MD",
+        "Cloudflare",
+        "Firecrawl"
+      ],
+      "claims": []
+    },
+    {
+      "start": 205,
+      "end": 339,
+      "title": "Plan value and avoiding Ultra",
+      "summary": "The $100 and $200 plans are still good if you avoid certain mistakes, and chat reports the $20 plan is mixed. Theo's testing usage didn't count against limits, he hit a limit 20 minutes after access returned because of Ultra, and he says to avoid Ultra until his follow-up video.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5.6 Sol",
+        "Ultra"
+      ],
+      "claims": [
+        {
+          "t": 294,
+          "text": "Ultra is not worth using for now.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 226,
+          "text": "Codex currently has features that push users to overuse their limits, which is OpenAI's fault.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 475,
+      "title": "OpenAI removes 5-hour limits temporarily",
+      "summary": "Tibo announced that 5-hour limits are temporarily removed for Plus, Business and Pro, efficiency changes are coming, and a usage reset landed for 6 million active users. Theo explains the 5-hour window and his cron job that keeps one running, and warns that the weekly limit (about four or five 5-hour windows) can now be blown by a single prompt.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Tibo",
+        "Codex",
+        "ChatGPT",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "Without the 5-hour cap, one heavy prompt can consume an entire weekly limit.",
+          "kind": "claim"
+        },
+        {
+          "t": 385,
+          "text": "Theo runs a cron job every 5 hours with a tiny model so a 5-hour window is always running.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 475,
+      "end": 655,
+      "title": "Why GPT-5.6 Sol uses more per message",
+      "summary": "GPT-5.5 lost context and stopped constantly to ask permission, so each message used only 0.1% to 2% of the 5-hour limit. GPT-5.6 Sol keeps going and can use up to 15% per message on xhigh or max, and fast mode's 2.5x burn for 1.5x speed pushes that near half a 5-hour window.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.6 Sol",
+        "GPT-5.4"
+      ],
+      "claims": [
+        {
+          "t": 565,
+          "text": "GPT-5.5 raised output pricing from $15 to $30 per million tokens over GPT-5.4.",
+          "kind": "claim"
+        },
+        {
+          "t": 611,
+          "text": "Fast mode is 1.5x faster but burns limits 2.5x faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 655,
+      "end": 768,
+      "title": "Turn off fast mode for GPT-5.6",
+      "summary": "Fast mode mattered with GPT-5.5 because Theo had to sit and respond, but GPT-5.6 runs long on its own and tool calls dominate time. Maria reports threads lasting over 8 hours, and /goal is no longer needed.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "subscriptions-and-limits",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.5",
+        "Maria",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 655,
+          "text": "If you are hitting limits with fast mode on, turn it off.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 723,
+          "text": "Maria says almost every GPT-5.6 thread she runs lasts over 8 hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 768,
+      "end": 1020,
+      "title": "Reasoning levels and Deep SWE costs",
+      "summary": "On Deep SWE, GPT-5.6 Sol scores 45% at $1 on low, 61% at $1.86 on medium, 69% at $3.47 on high (Fable 70% at $13), 71% at $4.70 on xhigh and 73% at $8.39 on max. Cursor Bench shows a bigger high-to-max gain (63.5 to 67.2), and Artificial Analysis puts Sol high alone in the good cost-to-intelligence quadrant.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "Fable 5",
+        "Deep SWE",
+        "Cursor Bench",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 813,
+          "text": "Default to high reasoning; it uses few tokens on simple tasks.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 834,
+          "text": "The difference between low and high on simple tasks was only 50 to 100 tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 929,
+          "text": "Max more than doubles cost over high for about 4 points on Deep SWE, which is not worth it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1020,
+      "end": 1181,
+      "title": "Sub-agent overuse and agents.md fix",
+      "summary": "Codex's V1 and V2 sub-agent implementations are both weak, and GPT-5.6 spawns sub-agents too eagerly. Adding 'Only use subagents if the user explicitly requests them' to global agents.md stops it, and Theo runs his Codex sub inside Claude Code, which Tibo blessed.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Pi",
+        "Tibo",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1089,
+          "text": "If sub-agents drive limit burn, add a line to agents.md allowing them only when explicitly requested.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1136,
+          "text": "Claude Code and Cursor implement sub-agents meaningfully better than Codex.",
+          "kind": "claim"
+        },
+        {
+          "t": 1160,
+          "text": "Codex will fix its sub-agent issues in the not too distant future.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1181,
+      "end": 1224,
+      "title": "Model selection among Sol, Terra, Luna",
+      "summary": "Luna is for programmatic API work like filtering data, not coding. Theo uses Sol high as default and drops to lower Sol levels rather than Terra.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Luna",
+        "Terra",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1181,
+          "text": "Don't use Luna for coding.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1202,
+          "text": "Use Sol high as the default and lower the reasoning level if it runs too long.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1224,
+      "end": 1316,
+      "title": "G2i sponsor read",
+      "summary": "G2i hiring case study of Batter Around, which found G2i through Theo and contracted nine engineers with a 90% success rate through G2i's vetted network.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i",
+        "Batter Around"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1316,
+      "end": 1361,
+      "title": "Artificial Analysis finds Terra weak",
+      "summary": "Artificial Analysis says Sol and Luna beat Terra at every point on intelligence versus cost per task. Luna on max scores slightly above Sol on low at slightly higher cost.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Terra",
+        "Luna",
+        "GPT-5.6 Sol",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1316,
+          "text": "Terra is below Sol and Luna at every point on the intelligence versus cost chart.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1361,
+      "end": 1474,
+      "title": "Tell the model where to stop",
+      "summary": "GPT-5.6 keeps going unless given a stop point, so Theo writes prompts with explicit stops, from 'stop after the plan' to 'test with computer use, open a PR, address the first round of review comments, then stop'. He challenges viewers to push the stop sign as far as quality allows.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-5.6 Sol",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1361,
+          "text": "Define an explicit stopping point in the prompt when using GPT-5.6 Sol.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1450,
+          "text": "Defining the end in the prompt lets the model go much further without tooling changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1474,
+      "end": 1609,
+      "title": "Experiment with your own agents.md",
+      "summary": "Theo lets Claude Code call Codex and runs Sol as the model in Claude Code. He urges viewers to edit their own .codex and .claude config and agents.md instead of copying others' setups, and says he is rewriting his agents.md entirely by hand.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-5.6 Sol",
+        "Dan Abramov"
+      ],
+      "claims": [
+        {
+          "t": 1496,
+          "text": "Don't copy other people's skills and agents.md; experiment and read your agent traces.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1586,
+          "text": "Theo's new agents.md is written entirely by hand with no LLM-generated lines.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1609,
+      "end": 1677,
+      "title": "Don't manually limit context window",
+      "summary": "Theo calls lowering the context window and auto-compaction threshold in config the worst advice circulating. Tibo confirmed it is wrong, saying OpenAI doesn't charge extra above 270k context and the threshold is tuned for Sol.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Tibo",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1632,
+          "text": "Manually lowering the compaction threshold makes the model dumber and increases costly compaction.",
+          "kind": "claim"
+        },
+        {
+          "t": 1632,
+          "text": "Leave the context window and compaction settings at Codex defaults.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1677,
+      "end": 1743,
+      "title": "Tibo's mid-stream fixes update",
+      "summary": "Tibo announced optimizations saving 10%, a temporary revert of the context limit from 372k to 272k after it overcharged usage, reverted juice value changes, and fixes for excess multi-agent use on high and xhigh. Theo says his advice still stands.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models"
+      ],
+      "things": [
+        "Tibo",
+        "Codex",
+        "GPT-5.6 Sol"
+      ],
+      "claims": [
+        {
+          "t": 1677,
+          "text": "Raising the context limit to 372k caused more usage to be charged than intended, so it was reverted to 272k.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1743,
+      "end": 1810,
+      "title": "Open Code team ran medium unknowingly",
+      "summary": "The Open Code team found they had GPT-5.6 misconfigured to medium reasoning for a month because of a changed JSON key, yet still called it their favorite model. Theo signs off recommending medium or high.",
+      "kind": "outro",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "GPT-5.6 Sol",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 1788,
+          "text": "Medium and high are both strong default reasoning levels.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 111,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Enterprise auth with up to a million free users, plus Auth MD, an open standard it co-authored so agents can authenticate and create accounts."
+    },
+    {
+      "t": 1224,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Engineer hiring network; customer Batter Around contracted nine engineers with a 90% success rate and less leadership screening time."
+    }
+  ]
+}

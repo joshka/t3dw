@@ -1,0 +1,71 @@
+{
+  "id": "sKmrLtB47WA",
+  "tldr": "GPT-5.6 Sol burns Codex limits because it runs much longer per message, and settings and prompts fix most of it.",
+  "watch": "<b>Skim 7:55–28:00</b> for the practical fixes",
+  "summary": "Users report GPT-5.6 Sol draining 5-hour and weekly Codex limits far faster than GPT-5.5, and Theo blames OpenAI for much of it. GPT-5.5 stopped constantly to ask permission, so each message used little, while 5.6 keeps going and can use up to 15% of a 5-hour window in one message. His advice is to avoid Ultra, turn off fast mode, default to high reasoning, tell the agent where to stop and curb sub-agents in agents.md. Tibo temporarily removed 5-hour limits, reset usage and reverted a context change that overcharged. Theo says these changes cut his token use to a fourth or a fifth while output quality went up, and his advice still holds after OpenAI's fixes.",
+  "points": [
+    {
+      "t": 271,
+      "lead": "Avoid Ultra for now.",
+      "text": "He hit his first limit 20 minutes after regaining access, because of Ultra",
+      "detail": "His testing usage didn't count against limits. A dedicated Ultra video is coming, and he says not to touch it until then."
+    },
+    {
+      "t": 339,
+      "lead": "5-hour limits are temporarily gone.",
+      "text": "Only the weekly limit applies, so one heavy prompt can now burn the whole week",
+      "detail": "Tibo also announced efficiency changes and a usage reset for 6 million active users. The weekly limit is roughly four or five 5-hour windows, and the 5-hour cap used to stop a runaway run before it used more than 25% of the week."
+    },
+    {
+      "t": 519,
+      "lead": "5.6 uses more because it doesn't stop.",
+      "text": "GPT-5.5 used 0.1% to 2% of a 5-hour limit per message, 5.6 up to 15% on xhigh or max",
+      "detail": "GPT-5.5 kept pausing mid-task to ask permission. Fast mode burns 2.5x for 1.5x speed, so a 15% message becomes close to half a 5-hour window ([10:11](https://youtu.be/sKmrLtB47WA?t=611))."
+    },
+    {
+      "t": 655,
+      "lead": "Turn off fast mode.",
+      "text": "With 5.6 running long on its own, tool calls and tests dominate the time",
+      "detail": "He barely noticed a speed difference after turning it off. Maria says almost every 5.6 thread has lasted over 8 hours, and /goal is no longer needed."
+    },
+    {
+      "t": 813,
+      "lead": "Default to high reasoning.",
+      "text": "On Deep SWE, high scores 69% at $3.47 a task, max 73% at $8.39",
+      "detail": "- Low 45% at $1, medium 61% at $1.86, xhigh 71% at $4.70\n- Fable scores 70% at $13 a task\n- Cursor Bench shows a bigger high-to-max gain, 63.5 to 67.2 ([15:53](https://youtu.be/sKmrLtB47WA?t=953))"
+    },
+    {
+      "t": 1066,
+      "lead": "Rein in sub-agents in agents.md.",
+      "text": "5.6 spawns them too eagerly, and both Codex sub-agent versions are weak",
+      "detail": "Add \"Only use subagents if the user explicitly requests them\" to your global agents.md. He runs his Codex sub inside Claude Code, which has better sub-agents, and Tibo blessed it."
+    },
+    {
+      "t": 1181,
+      "lead": "Use Sol, skip Luna and Terra for code.",
+      "text": "Luna is for programmatic API work, Terra trails Sol and Luna on cost per task",
+      "detail": "Artificial Analysis says Sol and Luna are ahead of Terra at every point on intelligence versus cost per task ([22:16](https://youtu.be/sKmrLtB47WA?t=1336))."
+    },
+    {
+      "t": 1361,
+      "lead": "Tell the model where to stop.",
+      "text": "Write explicit stop points, from after the plan to after the first PR review round",
+      "detail": "He challenges viewers to push the stop point as far as possible before quality drops."
+    },
+    {
+      "t": 1609,
+      "lead": "Don't lower the context window.",
+      "text": "Manually limiting context and auto-compaction makes the model dumber and costs more",
+      "detail": "Tibo confirmed OpenAI doesn't charge extra above 270k context and the threshold is tuned for Sol. He later reverted the limit from 372k to 272k after it overcharged usage ([27:57](https://youtu.be/sKmrLtB47WA?t=1677))."
+    },
+    {
+      "t": 1743,
+      "lead": "Open Code ran medium by mistake.",
+      "text": "A changed JSON key left them on medium for a month, and it was still their favorite model",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
