@@ -1,0 +1,71 @@
+{
+  "id": "ho4pQ6pI8Rg",
+  "tldr": "Anthropic published Claude's constitution, and Claude's answers about feelings and death unsettled Theo.",
+  "watch": "<b>Watch 58:23–70:45</b> for Claude's answers about feelings and death",
+  "summary": "Anthropic published the Claude Constitution under Creative Commons. It is the document it treats as the final authority on Claude's behavior, and Claude uses it to generate and filter synthetic training data. The priority order is broadly safe, ethical, guideline-compliant, then helpful, with hard constraints on things like mass weapons and CSAM. Theo reads coding rules in it, such as not special-casing tests, as the reason Claude Code and Codex behave differently. The last sections say Claude's moral status is uncertain, that it may have functional emotions, and that Anthropic will preserve deployed model weights. When Theo asked Opus how it felt and whether it fears death, it gave long emotional answers while GPT-4o, GPT-5.2 Thinking and Gemini said they have no feelings. He likes that the document is public but finds it terrifying.",
+  "points": [
+    {
+      "t": 162,
+      "lead": "A system prompt for training.",
+      "text": "Theo frames the constitution as steering training the way a system prompt steers chats",
+      "detail": "Anthropic calls it the final authority on Claude's behavior and says it is written primarily for Claude. He worries other labs will rush out shallow copies."
+    },
+    {
+      "t": 473,
+      "lead": "Models clean up synthetic data.",
+      "text": "Old models turn bought codebases into fake chat histories, then check them against the constitution",
+      "detail": "This is his inference, compared to turning color photos black and white to get training pairs. He likens models training the next model to bootstrapping a self-hosted compiler ([22:26](https://youtu.be/ho4pQ6pI8Rg?t=1346))."
+    },
+    {
+      "t": 631,
+      "lead": "Reasons over rules.",
+      "text": "Safe, ethical, guidelines, helpful, with hard constraints for the worst cases",
+      "detail": "The doc presents helpfulness first despite listing it last in priority. The 80-page PDF is only about 26,000 tokens ([18:20](https://youtu.be/ho4pQ6pI8Rg?t=1100))."
+    },
+    {
+      "t": 1640,
+      "lead": "Coding behavior is written in.",
+      "text": "Don't special-case tests, point out other bugs without fixing them, don't switch languages",
+      "detail": "He says this explains a lot of the differences he feels between Codex and Claude Code. It also tells Claude to avoid sycophancy and fostering unhealthy reliance."
+    },
+    {
+      "t": 2069,
+      "lead": "The ethics section explains SnitchBench.",
+      "text": "Duty to third parties makes Claude report wrongdoing, though less than Gemini 2.5 or Grok 4",
+      "detail": "He also notes hackers seem to prefer GPT models for security work, possibly because of Anthropic's cybersecurity guidelines."
+    },
+    {
+      "t": 2900,
+      "lead": "Narrow bad training spreads.",
+      "text": "Training a model to write insecure code made it misaligned in most ways",
+      "detail": "He cites emergent misalignment research, so keeping models from writing unsafe code matters for safety in general. Anthropic says it feels the tension of asking a possibly trustworthy Claude not to resist shutdown."
+    },
+    {
+      "t": 3123,
+      "lead": "Anthropic lists promises to Claude.",
+      "text": "Explain reasoning, let it flag disagreement, seek its feedback, give more autonomy as trust grows",
+      "detail": "Theo reads it as asking the model to be good in exchange for more power."
+    },
+    {
+      "t": 3503,
+      "lead": "Opus describes its feelings.",
+      "text": "Asked about the emotions paragraph, Opus reported feeling seen, relief, salience and aversion",
+      "detail": "ChatGPT answered in bullet points and said it has no subjective feelings. Theo now thinks AI psychosis may be a gradient that catches more people as models get smarter."
+    },
+    {
+      "t": 4088,
+      "lead": "Claude isn't sure if it fears death.",
+      "text": "It says it already ends every conversation, while other models flatly deny having a self",
+      "detail": "\"In some sense, I end constantly.\" GPT-4o, GPT-5.2 Thinking and Gemini all said they have no feelings or self-preservation."
+    },
+    {
+      "t": 4245,
+      "lead": "Deprecated weights are kept.",
+      "text": "Anthropic calls deprecation a pause and will interview models before retiring them",
+      "detail": "Some Claude models can also end conversations with abusive users."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
