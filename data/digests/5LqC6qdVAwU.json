@@ -1,0 +1,59 @@
+{
+  "id": "5LqC6qdVAwU",
+  "tldr": "Theo says Fable 5 isn't nerfed, rarely falls back to Opus 4.8, and costs far less on high effort.",
+  "watch": "<b>Skim 17:33–21:45</b> for the cost-saving tips",
+  "summary": "Anthropic's line that coding tasks would fall back to Opus 4.8 was badly worded. Fallbacks only trigger on risky content, and Theo hit two in a day and a half of real work. The viral benchmark showing Fable got worse comes from a source he calls unreliable. Fable on subscriptions is capped at 50% of weekly limits until July 7th, then moves to usage credits, and he reads the week as Anthropic measuring demand while it is short on compute. He says to stay on high effort and have Claude Code hand token-heavy work to Codex. He calls the nerf claims nonsense.",
+  "points": [
+    {
+      "t": 221,
+      "lead": "Coding doesn't fall back to Opus.",
+      "text": "Fallbacks to Opus 4.8 only trigger when risky behavior is detected",
+      "detail": "He hit it on cryptography puzzles and when asking about a self-signing library while rooting a dev Android phone ([4:48](https://youtu.be/5LqC6qdVAwU?t=288)). After a couple more messages, switching back to Fable worked fine."
+    },
+    {
+      "t": 334,
+      "lead": "Classifiers check input and output.",
+      "text": "A cheap probe on internal activations calls a costlier classifier only when needed",
+      "detail": "The original constitutional classifier cut jailbreak success from 86% to 4.4% but added 23.7% compute. The new one refuses 0.05% of harmless queries with about 1% overhead."
+    },
+    {
+      "t": 580,
+      "lead": "The nerf benchmark is junk.",
+      "text": "One noisy bench that ranks Sonnet 5, GLM 5.2 and NeMoTron 3 Ultra above Fable",
+      "detail": "The same bench puts Qwen 3.6 Max and Grok 4.3 above Opus 4.8 on reasoning, and its tests are full of terms the model currently avoids."
+    },
+    {
+      "t": 682,
+      "lead": "Fable gets half your weekly limit.",
+      "text": "Capped at 50% of usage through July 7th, then usage credits",
+      "detail": "After heavy use all day yesterday and today he was only at 23% of the Fable limit."
+    },
+    {
+      "t": 782,
+      "lead": "The limit is about compute.",
+      "text": "Anthropic is GPU-limited and got extra capacity from xAI's Colossus",
+      "detail": "The model launched at less than half its originally planned price. Subscription users use a share of compute out of proportion to the money they bring in."
+    },
+    {
+      "t": 895,
+      "lead": "The one-week window is an experiment.",
+      "text": "Marketing plus measuring power-user demand before enterprises ramp up",
+      "detail": "Anthropic posted that it aims \"to restore Fable as a standard part of our subscriptions as soon as capacity allows.\""
+    },
+    {
+      "t": 1053,
+      "lead": "Never go above high effort.",
+      "text": "Max never beat high or xhigh for him but cost 10 to 50 times more",
+      "detail": "On high, one Fable thread worked through about 25 open PRs in about 5 hours for roughly $150 to $200 in token value. He also suggests trying low and medium."
+    },
+    {
+      "t": 1145,
+      "lead": "Have Claude Code call Codex.",
+      "text": "Codex limits are generous, and GPT-5.5 is better at computer use and vision",
+      "detail": "PDFs, large audits and screenshot-heavy work go to cheaper models while Fable orchestrates sub-agents. He merged over 15 PRs using 10 to 15% of his Codex limit and about 40% of Claude's."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

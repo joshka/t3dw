@@ -1,0 +1,315 @@
+{
+  "video": {
+    "id": "5LqC6qdVAwU",
+    "title": "You were lied to about Fable",
+    "url": "https://youtu.be/5LqC6qdVAwU",
+    "date": "2026-07-04",
+    "duration": 1404,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Addressing the FUD"
+      },
+      {
+        "start": 118,
+        "title": "Browserbase integration"
+      },
+      {
+        "start": 225,
+        "title": "Performance and guardrails"
+      },
+      {
+        "start": 680,
+        "title": "Subscription and compute"
+      },
+      {
+        "start": 1012,
+        "title": "Optimizing workflows"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 110,
+      "title": "Fable 5 misconceptions overview",
+      "summary": "Theo pushes back on Twitter claims that Fable 5 is nerfed, refuses to code and costs too much. He lists the three topics: cost, subscription availability ending July 7th, and nerfed performance, and notes Anthropic's wording about coding falling back to Opus 4.8.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Opus 4.8",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 88,
+          "text": "Benchmarks claiming Fable got much dumber are not true.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 110,
+      "end": 221,
+      "title": "Browserbase sponsor read",
+      "summary": "Theo admits he was wrong to doubt computer use and that founder Paul was right that agents need browsers. The read claims under 15% of APIs are programmatically accessible and Browserbase lets cloud agents fill forms, handle CAPTCHAs and navigate the web.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Browserbase",
+        "Codex",
+        "Puppeteer"
+      ],
+      "claims": [
+        {
+          "t": 174,
+          "text": "Less than 15% of APIs are exposed in a way you can hit programmatically.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 221,
+      "end": 334,
+      "title": "Fallbacks to Opus 4.8 in practice",
+      "summary": "Anthropic's statement that coding tasks fall back to Opus 4.8 was poorly worded; fallbacks happen on detected risky behavior. In a day and a half of real work Theo hit no fallback except cryptography puzzles and a rooting/self-signing request while configuring a dev Android phone.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Opus 4.8",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 243,
+          "text": "Anthropic's wording about coding falling back to Opus 4.8 was misleading; fallbacks only trigger on potentially risky behavior.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 334,
+      "end": 580,
+      "title": "How Anthropic's safety classifiers work",
+      "summary": "Classifiers run on both input and output, adding cost. Anthropic's two-stage system uses a cheap probe on internal activations then a costlier classifier; the original constitutional classifier cut jailbreak success from 86% to 4.4% at 23.7% more compute, while the new one has 0.05% harmless refusals and about 1% overhead. Theo says this is a reasonable response to the reported jailbreak and he saw only two refusals.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Opus 4.0",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 444,
+          "text": "The original constitutional classifier dropped jailbreak success from 86% to 4.4% but raised compute by 23.7%.",
+          "kind": "claim"
+        },
+        {
+          "t": 466,
+          "text": "The two-stage classifier cuts harmless-query refusals to 0.05% with about 1% compute overhead.",
+          "kind": "claim"
+        },
+        {
+          "t": 513,
+          "text": "Just use the model and see whether it refuses your daily work instead of reacting to Anthropic's wording.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 580,
+      "end": 682,
+      "title": "Debunking the viral nerf benchmark",
+      "summary": "The benchmark showing Fable got worse comes from an unreliable source with noisy tests full of trigger terms. Its reasoning bench ranks Claude Sonnet 5, GLM 5.2 and NeMoTron 3 Ultra above Fable and puts many models above Opus 4.8.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Claude Sonnet 5",
+        "GLM 5.2",
+        "NeMoTron 3 Ultra",
+        "Qwen 3.6 Max",
+        "Grok 4.3",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 649,
+          "text": "If one benchmark number looks suspicious, check its other numbers because they are probably wrong too.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 682,
+      "end": 895,
+      "title": "Fable weekly limits and compute economics",
+      "summary": "Fable now has a dedicated weekly limit capped at 50% of total usage until July 7th, after which it moves to usage credits; Theo used only 23% after heavy use. Anthropic is compute-limited, got extra GPUs from xAI's Colossus, launched below its originally planned price, and subscription users consume a disproportionate share of compute.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic",
+        "xAI",
+        "Colossus",
+        "AWS",
+        "GCP",
+        "Azure"
+      ],
+      "claims": [
+        {
+          "t": 805,
+          "text": "Fable would not have been in subscription tiers without Anthropic's deal for access to xAI's Colossus.",
+          "kind": "claim"
+        },
+        {
+          "t": 851,
+          "text": "Running models is cheap for labs; the high per-token price covers the cost of training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 895,
+      "end": 1031,
+      "title": "Why the one-week subscription window exists",
+      "summary": "Theo says the week of subscription access is marketing plus user research to measure power-user demand across weekdays and weekends before enterprises ramp up. Anthropic posted that it aims to restore Fable to subscriptions as soon as capacity allows.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 964,
+          "text": "Anthropic intends to bring Fable back to subscriptions once capacity allows.",
+          "kind": "claim"
+        },
+        {
+          "t": 986,
+          "text": "Anthropic's GPU availability will drop sharply once enterprises adopt Fable heavily.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1031,
+      "end": 1121,
+      "title": "Avoid effort levels above high",
+      "summary": "Theo recommends ignoring xhigh, max and ultra effort since max never beat high or xhigh but cost 10 to 50 times more. On high he worked through about 25 open PRs in one thread in about 5 hours for roughly $150 to $200 in token value.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1075,
+          "text": "Never use effort settings above high on Fable; they cost far more without better output.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1099,
+          "text": "Fable on high triaged about 25 PRs in one thread in around 5 hours for about $150 to $200.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1121,
+      "end": 1305,
+      "title": "Having Claude Code delegate to Codex",
+      "summary": "Theo taught Claude Code to call Codex because Codex limits are generous, GPT-5.5 is better at computer use and vision, and token-heavy work like PDFs and screenshots should not run on Fable. Fable orchestrates sub-agents well; he merged over 15 PRs using 10 to 15% of Codex and about 40% of Claude limits.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Fable 5",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1168,
+          "text": "GPT-5.5 inside Codex is better than Claude at computer use.",
+          "kind": "claim"
+        },
+        {
+          "t": 1214,
+          "text": "Fable is better than other models at managing a fleet of sub-agents.",
+          "kind": "claim"
+        },
+        {
+          "t": 1191,
+          "text": "Route input-token-heavy tasks like PDFs, code audits and computer use to cheaper models instead of Fable.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1305,
+      "end": 1407,
+      "title": "Recap and next video teaser",
+      "summary": "Theo recaps: use sub-agents on cheaper models, stick to high or try low and medium, the subscription window is an experiment, and the nerf claims are nonsense. He teases a follow-up showing his Codex instructions and a proxy that reroutes across multiple Claude accounts.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5",
+        "Claude Code",
+        "Codex",
+        "Sonnet",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 1326,
+          "text": "Try low and medium effort; they may be better than expected.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 110,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses Browserbase to run agent computer use in the cloud since it cannot run on his laptop; read claims under 15% of APIs are reachable."
+    }
+  ]
+}
