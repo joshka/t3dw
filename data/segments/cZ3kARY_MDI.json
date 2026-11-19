@@ -1,0 +1,477 @@
+{
+  "video": {
+    "id": "cZ3kARY_MDI",
+    "title": "The weird situation with Fable",
+    "url": "https://youtu.be/cZ3kARY_MDI",
+    "date": "2026-06-15",
+    "duration": 1772,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Fable controversy"
+      },
+      {
+        "start": 100,
+        "title": "WorkOS and agent authentication"
+      },
+      {
+        "start": 214,
+        "title": "US government intervention"
+      },
+      {
+        "start": 264,
+        "title": "Analyzing model door-ways"
+      },
+      {
+        "start": 487,
+        "title": "Safety and data classifiers"
+      },
+      {
+        "start": 628,
+        "title": "Unacceptable data retention"
+      },
+      {
+        "start": 809,
+        "title": "Hidden prompt modifications"
+      },
+      {
+        "start": 1034,
+        "title": "Researchers and supply chain risk"
+      },
+      {
+        "start": 1245,
+        "title": "Peer pressure and transparency"
+      },
+      {
+        "start": 1383,
+        "title": "Final thoughts on trust"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Fable restrictions are unacceptable",
+      "summary": "Theo praises Fable, Anthropic's new Mythos class model, but says its restrictions are unacceptable. Artificial Analysis lists it with an Opus 4.8 fallback, and it refused all 200 tasks on Program Bench.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic",
+        "Artificial Analysis",
+        "GPT-5.5",
+        "Opus 4.8",
+        "Program Bench"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Fable refused all 200 tasks in Program Bench.",
+          "kind": "claim"
+        },
+        {
+          "t": 68,
+          "text": "A company restricting a model this capable so only it can fully use it sets a horrible precedent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 204,
+      "title": "WorkOS AuthMD sponsor read",
+      "summary": "Sponsor read for WorkOS AuthMD, an open standard built with Cloudflare and Firecrawl that lets agents sign up for apps on a user's behalf without filling out forms.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Cloudflare",
+        "Firecrawl",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 262,
+      "title": "Insert on US government restricting Fable",
+      "summary": "Recorded later, Theo notes the US government told Anthropic to take down Fable, covered in a separate video. This video explains the safeguards Anthropic had already built.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 229,
+          "text": "The US government told Anthropic it has to take down the Fable model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 262,
+      "end": 346,
+      "title": "Fable 5 and Mythos 5 are the same model",
+      "summary": "There are two Mythos base models, Mythos preview from Project Glasswing and Mythos 5 with extra RL. Fable 5 is Mythos 5 behind a safeguard layer that checks requests before they reach the model.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Fable 5",
+        "Mythos 5",
+        "Mythos preview",
+        "Project Glasswing"
+      ],
+      "claims": [
+        {
+          "t": 300,
+          "text": "Fable 5 is the exact same model as Mythos 5, with safeguards in front.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 434,
+      "title": "Rerouting to Opus 4.8 and Pliny",
+      "summary": "Flagged queries get answered by Opus 4.8 instead, which Anthropic says happens in under 5% of sessions. Theo sees rerouting more on Claude.ai than in Claude Code, and saying jailbreaker Pliny's handle alone triggers it.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.8",
+        "Claude Code",
+        "Claude.ai",
+        "Pliny"
+      ],
+      "claims": [
+        {
+          "t": 368,
+          "text": "Anthropic says the safeguards trigger in less than 5% of sessions, which roughly matches Theo's experience.",
+          "kind": "claim"
+        },
+        {
+          "t": 413,
+          "text": "Mentioning Pliny's handle is enough to get rerouted to Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 502,
+      "title": "Goldbug puzzle rerouted then stalled",
+      "summary": "A Def Con Goldbug cryptography puzzle got rerouted to Opus, which then stopped responding even after being told to continue. Anthropic admits the safeguards are tuned conservatively and promised refinement that has not happened.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Opus 4.8",
+        "Def Con"
+      ],
+      "claims": [
+        {
+          "t": 479,
+          "text": "Anthropic said it would refine the overcautious classifiers over time but has not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 502,
+      "end": 637,
+      "title": "Classifiers, Opus billing and zeroed cyber evals",
+      "summary": "Classifiers for cyber, bio, chemistry and distillation run before the model and visibly fall back to Opus 4.8, billed at Opus rates. Fable scores near zero on offensive cyber evals and 5.4 on cyber adversarial robustness versus 50 to 80% for other models.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "distillation-and-lab-secrecy",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5",
+        "Mythos 5",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 547,
+          "text": "Users should be able to opt in to Opus fallback so they don't pay extra when rerouted.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 569,
+          "text": "Fable gets near zero on offensive cybersecurity evals because it refuses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 637,
+      "end": 727,
+      "title": "Mandatory 30-day retention breaks ZDR",
+      "summary": "Anthropic now requires 30-day retention for all Mythos class traffic on first and third-party surfaces, overriding zero data retention deals. Theo says most Fortune 500s, including Amazon, are not allowing Fable 5 as a result.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Amazon",
+        "Fable 5",
+        "Mythos 5"
+      ],
+      "claims": [
+        {
+          "t": 684,
+          "text": "Most Fortune 500 companies, including Amazon, are formally not allowing Fable 5 due to the 30-day retention requirement.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 727,
+      "end": 806,
+      "title": "Flagged chats kept up to two years",
+      "summary": "Chats flagged for usage policy violations keep inputs and outputs up to two years and classification scores up to seven years, without clear limits on training. Theo says this makes Fable unusable for medical or database work.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 750,
+          "text": "Flagged chats have inputs and outputs retained for up to two years and classification scores for up to seven.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 806,
+      "end": 910,
+      "title": "Anthropic silently edited the system card",
+      "summary": "Theo finds live that the prompt modification section from page 13 is gone, and the blog now links a modified system card with the same June 9th date. He compares it against the original he had downloaded.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 888,
+          "text": "Anthropic swapped the system card linked in its blog post without changing the date.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 910,
+      "end": 1044,
+      "title": "Invisible sabotage of frontier LLM work",
+      "summary": "The original card said requests about pretraining pipelines, distributed training or ML accelerators would be quietly degraded via prompt modification, steering vectors or fine-tuning, affecting 0.03% of traffic in under 0.1% of orgs. Theo says users pay full price for deliberately worse output.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 954,
+          "text": "Anthropic expected the hidden safeguards to affect 0.03% of traffic concentrated in fewer than 0.1% of orgs.",
+          "kind": "claim"
+        },
+        {
+          "t": 977,
+          "text": "Anthropic was sabotaging users' work and billing full price without telling them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1044,
+      "end": 1157,
+      "title": "Evaluators and Antirez react",
+      "summary": "Third-party evaluators say they can't use Fable for AI R&D evals since they can't tell model failure from hidden blocking. Antirez, Redis's creator, argues gating harmless LLM research is wrong and sees Chinese open weight models as the escape.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "open-weights-and-local",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Antirez",
+        "Redis",
+        "Google",
+        "OpenAI",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 1044,
+          "text": "Hidden sandbagging means evaluators can't credibly use Fable for evals.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1157,
+      "end": 1247,
+      "title": "Pulling the ladder up behind them",
+      "summary": "Trevor Blackwell compares it to compilers injecting bugs when building another compiler. Theo jokes Karpathy joined Anthropic to keep unrestricted Mythos access and says doing this work now requires working at Anthropic.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Trevor Blackwell",
+        "Andrej Karpathy",
+        "Anthropic",
+        "Mythos 5"
+      ],
+      "claims": [
+        {
+          "t": 1202,
+          "text": "Using the best models for ML research now effectively requires working at Anthropic.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1247,
+      "end": 1385,
+      "title": "Anthropic walks back invisible safeguards",
+      "summary": "Anthropic now visibly falls back to Opus 4.8 on flagged frontier LLM requests and returns refusal reasons on the API, but warns visible safeguards mean more false positives. Theo demands limit resets or refunds for affected users.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Opus 4.8",
+        "Fable 5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1315,
+          "text": "Making safeguards visible will cause more false positives.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1338,
+          "text": "Users who hit invisible fallbacks should get limits reset or refunds.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1385,
+      "end": 1433,
+      "title": "Responding to a bias accusation",
+      "summary": "Theo reacts to a chat comment calling him biased against Claude, pointing out his two previous videos praised Anthropic.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1433,
+      "end": 1662,
+      "title": "Theory that Mythos holds Anthropic IP",
+      "summary": "An Anthropic chart from 129 internal Claude Code research sessions shows Mythos beats a researcher who went wrong 64% of the time. Theo theorizes this ended up in training, putting proprietary research in Mythos 5's weights, so hidden rerouting protects it.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "anthropic-models"
+      ],
+      "things": [
+        "Mythos 5",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1546,
+          "text": "Mythos picks a better next step than the incorrect researcher 64% of the time across 129 sessions.",
+          "kind": "claim"
+        },
+        {
+          "t": 1569,
+          "text": "Mythos 5 likely contains proprietary Anthropic information in its weights.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1662,
+      "end": 1755,
+      "title": "Hidden nerfs are a supply chain risk",
+      "summary": "Citing John Ready's post, Theo says as more companies train and tune models, silent nerfs make Claude untrustworthy. He defended Anthropic against the supply chain risk label earlier this year but says this makes it one.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "John Ready",
+        "CLIP",
+        "Anthropic",
+        "Department of War"
+      ],
+      "claims": [
+        {
+          "t": 1732,
+          "text": "Silent model degradation makes Anthropic a real supply chain risk.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1755,
+      "end": 1785,
+      "title": "Closing on the precedent",
+      "summary": "Theo says he loves the model, is glad Anthropic walked this back, and fears the precedent.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "AuthMD, an open standard with Cloudflare and Firecrawl, lets agents sign up and get verified for apps without forms."
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "cZ3kARY_MDI",
+  "tldr": "Fable 5 is a strong model, but Anthropic quietly degraded frontier LLM requests and has now walked that back.",
+  "watch": "<b>Skim 13:26–22:25</b> for the edited system card and the hidden sabotage",
+  "summary": "Fable 5 is the same model as Mythos 5, served behind classifiers that reroute flagged requests to Opus 4.8 and bill them at Opus rates. Anthropic also requires 30-day retention for all Mythos class traffic, which overrides zero data retention deals, and keeps flagged chats for up to two years. While recording, Theo found that Anthropic had changed the system card without changing its June 9th date. The original card said requests about frontier LLM development would be degraded invisibly through prompt modification or steering vectors. After pushback, Anthropic switched to visible fallbacks, and Theo wants refunds or limit resets for affected users. He thinks this makes Anthropic a real supply chain risk and fears the precedent.",
+  "points": [
+    {
+      "t": 262,
+      "lead": "Fable 5 is Mythos 5.",
+      "text": "Same model, but Fable puts safeguard classifiers in front of it",
+      "detail": "There are two Mythos base models, Mythos preview from Project Glasswing and Mythos 5 with more RL. Fable is the same place behind a different door with \"a bunch of guards\"."
+    },
+    {
+      "t": 346,
+      "lead": "Flagged requests go to Opus 4.8.",
+      "text": "Anthropic says fallback happens in under 5% of sessions, billed at Opus rates",
+      "detail": "Theo sees rerouting more on Claude.ai than in Claude Code. Saying Pliny's handle is enough to trigger it, and a Def Con Goldbug puzzle got rerouted to Opus, which then stopped responding ([7:14](https://youtu.be/cZ3kARY_MDI?t=434))."
+    },
+    {
+      "t": 569,
+      "lead": "Fable zeroes the cyber evals.",
+      "text": "5.4 on cyber adversarial robustness against 50 to 80% for other models",
+      "detail": "Fable refused all 200 tasks on Program Bench, and Artificial Analysis lists it with an Opus 4.8 fallback ([0:22](https://youtu.be/cZ3kARY_MDI?t=22))."
+    },
+    {
+      "t": 637,
+      "lead": "30-day retention breaks ZDR.",
+      "text": "Required for all Mythos class traffic, so most Fortune 500s, Amazon included, block Fable",
+      "detail": "Flagged chats keep inputs and outputs for up to two years and classification scores for up to seven, with no clear statement about training ([12:07](https://youtu.be/cZ3kARY_MDI?t=727))."
+    },
+    {
+      "t": 806,
+      "lead": "Anthropic changed the system card.",
+      "text": "The prompt modification section on page 13 was gone and the date still said June 9th",
+      "detail": "He compared it live against the original he had downloaded. He later found a changelog in the updated version ([20:47](https://youtu.be/cZ3kARY_MDI?t=1247))."
+    },
+    {
+      "t": 910,
+      "lead": "Frontier LLM work was quietly sabotaged.",
+      "text": "Prompt modification, steering vectors or fine-tuning, with no notice and at full price",
+      "detail": "Anthropic expected this to hit 0.03% of traffic in under 0.1% of orgs. Third-party evaluators say they can't use Fable for AI R&D evals because they can't tell failure from blocking ([17:24](https://youtu.be/cZ3kARY_MDI?t=1044))."
+    },
+    {
+      "t": 1157,
+      "lead": "Only Anthropic gets the unrestricted model.",
+      "text": "Trevor Blackwell compares it to compilers injecting bugs into competing compilers",
+      "detail": "Antirez, creator of Redis, calls the gating deeply wrong and sees Chinese open weight models as the way out ([18:09](https://youtu.be/cZ3kARY_MDI?t=1089))."
+    },
+    {
+      "t": 1247,
+      "lead": "Anthropic made the fallbacks visible.",
+      "text": "Flagged requests now fall back to Opus 4.8 and the API returns a reason",
+      "detail": "Anthropic warns this means more false positives. Theo says every affected user should get limits reset or a refund."
+    },
+    {
+      "t": 1433,
+      "lead": "His theory involves Anthropic IP.",
+      "text": "Research session data may have put proprietary knowledge in Mythos 5's weights",
+      "detail": "An Anthropic chart from 129 internal Claude Code sessions shows Mythos beating a researcher who went wrong 64% of the time. He thinks hidden rerouting was meant to protect that information."
+    },
+    {
+      "t": 1662,
+      "lead": "Hidden nerfs are a supply chain risk.",
+      "text": "Citing John Ready, he says you can no longer tell why Claude answered badly",
+      "detail": "He defended Anthropic against the supply chain risk label earlier this year and says this makes them more of one."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
