@@ -1,0 +1,447 @@
+{
+  "video": {
+    "id": "3pkz-Ie_k_c",
+    "title": "Anthropic just…wait what",
+    "url": "https://youtu.be/3pkz-Ie_k_c",
+    "date": "2026-05-07",
+    "duration": 2113,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The compute partnership"
+      },
+      {
+        "start": 144,
+        "title": "Sponsor: CodeRabbit"
+      },
+      {
+        "start": 239,
+        "title": "Analyzing the alliance"
+      },
+      {
+        "start": 300,
+        "title": "Anthropic's compute crisis"
+      },
+      {
+        "start": 470,
+        "title": "Infrastructure challenges"
+      },
+      {
+        "start": 560,
+        "title": "User impact and limits"
+      },
+      {
+        "start": 642,
+        "title": "API rate limit improvements"
+      },
+      {
+        "start": 784,
+        "title": "Deployment benchmarking"
+      },
+      {
+        "start": 950,
+        "title": "XAI, data, and Cursor"
+      },
+      {
+        "start": 1236,
+        "title": "The data generation loop"
+      },
+      {
+        "start": 1416,
+        "title": "The competitive landscape"
+      },
+      {
+        "start": 1737,
+        "title": "Colossus compute analysis"
+      },
+      {
+        "start": 1903,
+        "title": "Final synthesis"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 140,
+      "title": "Anthropic and SpaceX compute deal intro",
+      "summary": "Viewers say Theo was right that compute was Anthropic's bottleneck. Anthropic announced higher Claude usage limits and a compute deal with SpaceX/xAI, despite banning xAI from its models in January and Elon repeatedly calling Anthropic misanthropic; Elon now says he met Anthropic staff and agreed to lease Colossus 1.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Anthropic",
+        "SpaceX",
+        "xAI",
+        "Elon Musk",
+        "Colossus 1",
+        "Colossus 2"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "The deal between historical enemies Anthropic and xAI shows how bad the compute crisis is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 140,
+      "end": 238,
+      "title": "CodeRabbit CLI sponsor read",
+      "summary": "CodeRabbit reviews PRs on GitHub and now has a CLI that agents can run before reporting done, using context across an organization's repos. It also works in Slack, can open PRs, and is free for open source.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "GitHub",
+        "Slack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 238,
+      "end": 298,
+      "title": "Three questions the deal raises",
+      "summary": "Theo lays out three questions: how this affects Claude Code users, what Anthropic's compute problem is, and what is going on at xAI, which recently bid for Cursor. He has said xAI could catch up because of its compute.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "xAI",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 298,
+      "end": 458,
+      "title": "Anthropic grew 80x and underbought compute",
+      "summary": "Recent changes like trying to remove Claude Code from the Pro plan were about freeing compute, not upselling. At Code with Claude, Dario said they planned for 10x yearly growth but Q1 annualized to 80x in revenue and usage; OpenAI bought as much compute as possible while Dario was conservative.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Dario Amodei",
+        "OpenAI",
+        "Code with Claude"
+      ],
+      "claims": [
+        {
+          "t": 320,
+          "text": "Anthropic's plan changes were meant to free up compute, not push users to the $100 tier.",
+          "kind": "claim"
+        },
+        {
+          "t": 414,
+          "text": "OpenAI planned ahead by buying as much compute as it could, while Anthropic was conservative.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 458,
+      "end": 550,
+      "title": "Anthropic's split hardware across Trainium, TPUs, Nvidia",
+      "summary": "Anthropic runs on Amazon Trainium (5 GW deal), Google/Broadcom TPUs, and Nvidia via a $30 billion Azure deal. Theo's hypothesis is that inference is pushed to Trainium and TPUs so researchers, who all prefer CUDA, can keep the Nvidia allocation.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Amazon",
+        "Trainium",
+        "Google",
+        "Broadcom",
+        "Microsoft",
+        "Nvidia",
+        "Azure",
+        "Fluidstack",
+        "CUDA"
+      ],
+      "claims": [
+        {
+          "t": 527,
+          "text": "Anthropic is moving inference to Trainium and TPUs to free Nvidia GPUs for researchers who prefer CUDA.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 550,
+      "end": 708,
+      "title": "Idle compute economics and new Claude Code limits",
+      "summary": "Unused compute is lost money, but demand beyond capacity breaks service, which is why peak-hour reductions existed. Now the peak-hour reduction is gone and Claude Code 5-hour limits doubled, but weekly limits are unchanged, so heavy daily or parallel-agent users gain little.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 661,
+          "text": "Doubling the 5-hour limit helps bursty users but not those already hitting the weekly limit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 708,
+      "end": 781,
+      "title": "API rate limits raised for enterprise",
+      "summary": "Low API limits hurt T3 Chat when new Opus models launched; tier 3 output was 160,000 tokens per minute and tier 1 had 30,000 input and 8,000 output. Input limits rose: tier 2 from 450k to 2M, tier 3 from 800k to 5M, tier 4 from 2M to 10M.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat",
+        "Anthropic",
+        "Opus"
+      ],
+      "claims": []
+    },
+    {
+      "start": 781,
+      "end": 950,
+      "title": "Is Azure piping Claude through Anthropic's API",
+      "summary": "Anthropic won enterprise by being on every cloud. Artificial Analysis-style speed charts show Amazon at 80 to 100 TPS, Google 50 to 70, while Azure nearly exactly mirrors Anthropic's own API in the 50s, so Theo suspects Azure proxies to Anthropic; Amazon and Google clearly do not.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Azure",
+        "Amazon",
+        "Google",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 874,
+          "text": "Azure is likely routing Claude requests to Anthropic's official API rather than hosting the models itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 950,
+      "end": 1124,
+      "title": "SpaceX Cursor deal and data quality",
+      "summary": "Theo, an early Cursor investor, covers SpaceX's right to acquire Cursor for $60 billion or pay $10 billion. AI labs need research, data and compute; Twitter data is poor, and anecdotes like GPT-3 loss spikes from a microwave-noise subreddit show bad data causes problems, including Gemini looping.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cursor",
+        "SpaceX",
+        "xAI",
+        "OpenAI",
+        "Gemini",
+        "GPT-3",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 1051,
+          "text": "Twitter data is not useful for training models on complex problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1124,
+      "end": 1355,
+      "title": "How chat histories become RL training data",
+      "summary": "Labs now create and buy data rather than scrape. Multi-turn coding chats can be turned into one-shot training by shifting user follow-ups into the model's own steps, which is why models now self-correct. Cursor holds the largest corpus of such histories across all models.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1263,
+          "text": "Labs train on user follow-up messages folded into the model's turn, producing self-correcting agent behavior.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1355,
+      "end": 1517,
+      "title": "Cursor's data is what SpaceX is buying",
+      "summary": "Composer 2 beats Kimi at coding despite being based on it because of Cursor's loop data. xAI has compute but no coding data; Cursor has data from every model but no compute. The $10 billion fee is effectively for data, $60 billion for the whole company; Google subsidized Opus in Antigravity for the same reason.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Cursor",
+        "Composer 2",
+        "Kimi",
+        "xAI",
+        "SpaceX",
+        "Antigravity",
+        "Gemini",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 1448,
+          "text": "The $10 billion fee in the SpaceX Cursor deal is effectively payment for Cursor's data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1517,
+      "end": 1701,
+      "title": "Anthropic's data protection and the three-ingredient chart",
+      "summary": "Anthropic had Cursor ban xAI from using Claude so xAI couldn't collect run data, which Theo sees as the trigger for the SpaceX Cursor deal, alongside past moves like banning Windsurf and the distillation article. His chart: xAI has compute, Anthropic research and data, Cursor data, and only OpenAI has all three.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "xAI",
+        "Cursor",
+        "Windsurf",
+        "OpenAI",
+        "Opus",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 1653,
+          "text": "Opus 4.6 and 4.7 improvements likely came from RL on modified Opus 4.5 runs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1539,
+          "text": "Anthropic forcing Cursor to ban xAI led to the SpaceX Cursor announcement.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1701,
+      "end": 1766,
+      "title": "Why OpenAI scares Anthropic now",
+      "summary": "Codex is getting much better for code, and OpenAI is coming to AWS, ending Anthropic's Bedrock advantage. Anthropic is betting the optics of partnering with xAI are worth temporary compute relief.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex",
+        "AWS",
+        "Bedrock",
+        "Anthropic",
+        "xAI"
+      ],
+      "claims": [
+        {
+          "t": 1744,
+          "text": "OpenAI on AWS kills Anthropic's biggest enterprise wedge.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1766,
+      "end": 1975,
+      "title": "Colossus 1 shows almost nobody uses Grok",
+      "summary": "Colossus 1 is about 442 MW and 280,000 H100s; Colossus 2 is 1.5 GW and 1.4 million H100 equivalents and cost $44 billion. Anthropic gets over 300 MW and 220,000 Nvidia GPUs, nearly all of Colossus 1, implying Grok inference needs only about 100 MW.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "other-models"
+      ],
+      "things": [
+        "Colossus 1",
+        "Colossus 2",
+        "SpaceX",
+        "xAI",
+        "Grok",
+        "Anthropic",
+        "Epoch"
+      ],
+      "claims": [
+        {
+          "t": 1907,
+          "text": "xAI needs only about 100 MW for Grok inference because few people use Grok.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1975,
+      "end": 2112,
+      "title": "Summary and outro",
+      "summary": "xAI buys Cursor for data, Anthropic partners with xAI for compute, OpenAI planned ahead, and Google can't ship. Compute needs two-year lead times, so Elon's surplus matched Anthropic's shortage, with shared hatred of OpenAI outweighing their feud.",
+      "kind": "outro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "xAI",
+        "Anthropic",
+        "OpenAI",
+        "Google",
+        "Cursor",
+        "Elon Musk"
+      ],
+      "claims": [
+        {
+          "t": 2022,
+          "text": "Anthropic will finally get ahead on compute as Trainium, TPU and Azure capacity comes online.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 140,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "CLI lets agents run code review before finishing, using cross-repo organization context; also works in Slack and is free for open source."
+    },
+    {
+      "t": 963,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses being an early investor in Cursor while analyzing the SpaceX acquisition option."
+    }
+  ]
+}

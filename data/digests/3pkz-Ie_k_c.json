@@ -1,0 +1,59 @@
+{
+  "id": "3pkz-Ie_k_c",
+  "tldr": "Anthropic is leasing nearly all of xAI's Colossus 1 because it bought too little compute.",
+  "watch": "<b>Watch 15:50–32:55</b>, the xAI, Cursor and Colossus part",
+  "summary": "Anthropic announced higher Claude usage limits and a deal for over 300 MW at SpaceX's Colossus 1. In January it had banned xAI from its models. Dario said Anthropic planned for 10x yearly growth but saw 80x annualized in Q1, and Theo says recent cuts like pulling Claude Code from Pro were about freeing compute. Theo reads SpaceX's option to buy Cursor for $60 billion or pay $10 billion as xAI buying coding chat data that Anthropic tried to keep from it. He concludes Elon had spare compute because few people use Grok, Anthropic had too little, and their shared dislike of OpenAI outweighed the feud.",
+  "points": [
+    {
+      "t": 298,
+      "lead": "Anthropic underbought compute.",
+      "text": "Planned for 10x growth a year, Q1 annualized to 80x in revenue and usage",
+      "detail": "Dario was conservative while OpenAI bought as much compute as it could. Theo thinks Anthropic pushes inference onto Trainium and TPUs so researchers, who prefer CUDA, keep the Nvidia allocation ([7:38](https://youtu.be/3pkz-Ie_k_c?t=458))."
+    },
+    {
+      "t": 639,
+      "lead": "5-hour limits doubled, weekly didn't.",
+      "text": "Peak-hour reduction is gone, but daily heavy users and parallel agents gain little",
+      "detail": "Bursty users who keep hitting the 5-hour window benefit most."
+    },
+    {
+      "t": 708,
+      "lead": "API input limits up 4-5x.",
+      "text": "Tier 2 from 450k to 2M, tier 3 from 800k to 5M, tier 4 from 2M to 10M",
+      "detail": "Tier 1 had been 30,000 input and 8,000 output tokens per minute. T3 Chat hit these limits whenever a new Opus launched."
+    },
+    {
+      "t": 827,
+      "lead": "Azure may proxy Anthropic's API.",
+      "text": "Azure's speed nearly mirrors Anthropic's own API in the 50s TPS",
+      "detail": "Amazon runs at 80 to 100 TPS and Google at 50 to 70, so those two clearly host their own. He says he could be wrong about Azure."
+    },
+    {
+      "t": 963,
+      "lead": "SpaceX wants Cursor's data.",
+      "text": "$10 billion fee buys the data, $60 billion buys the whole company",
+      "detail": "Cursor has multi-turn coding chats from every model, which labs train on by moving user follow-ups into the model's own steps ([20:17](https://youtu.be/3pkz-Ie_k_c?t=1217)). Theo is an early Cursor investor."
+    },
+    {
+      "t": 1493,
+      "lead": "Anthropic's Cursor ban started it.",
+      "text": "Anthropic had Cursor block xAI from Claude so xAI couldn't gather run data",
+      "detail": "In his chart xAI has compute, Anthropic has research and data, Cursor has data, and only OpenAI has all three."
+    },
+    {
+      "t": 1723,
+      "lead": "OpenAI is the real threat.",
+      "text": "Codex is improving fast and OpenAI is coming to AWS, ending Anthropic's Bedrock edge",
+      "detail": ""
+    },
+    {
+      "t": 1766,
+      "lead": "Almost nobody uses Grok.",
+      "text": "Anthropic gets 300+ MW and 220,000 GPUs, leaving about 100 MW for Grok",
+      "detail": "Colossus 1 is about 442 MW and 280,000 H100s. Colossus 2 is 1.5 GW, 1.4 million H100 equivalents and cost $44 billion."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
