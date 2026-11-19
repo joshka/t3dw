@@ -1,0 +1,522 @@
+{
+  "video": {
+    "id": "w62xTVuyu3s",
+    "title": "AI has a subsidization problem",
+    "url": "https://youtu.be/w62xTVuyu3s",
+    "date": "2026-03-25",
+    "duration": 2259,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Gemini CLI changes"
+      },
+      {
+        "start": 12,
+        "title": "GitHub Copilot updates"
+      },
+      {
+        "start": 39,
+        "title": "Quota issues and reaction"
+      },
+      {
+        "start": 85,
+        "title": "Context and future of AI"
+      },
+      {
+        "start": 115,
+        "title": "Depot sponsor segment"
+      },
+      {
+        "start": 205,
+        "title": "The cost of AI inference"
+      },
+      {
+        "start": 352,
+        "title": "Subsidization wars"
+      },
+      {
+        "start": 500,
+        "title": "Infrastructure constraints"
+      },
+      {
+        "start": 643,
+        "title": "Impact on free users"
+      },
+      {
+        "start": 724,
+        "title": "Economics of ad revenue"
+      },
+      {
+        "start": 941,
+        "title": "Roor Max sponsor segment"
+      },
+      {
+        "start": 1107,
+        "title": "Value of user data"
+      },
+      {
+        "start": 1234,
+        "title": "Strategies for acquiring users"
+      },
+      {
+        "start": 1500,
+        "title": "High-value vs. free users"
+      },
+      {
+        "start": 1604,
+        "title": "Sustainable AI economics"
+      },
+      {
+        "start": 1845,
+        "title": "Anthropic vs. OpenAI strategy"
+      },
+      {
+        "start": 2030,
+        "title": "Conclusion and call to action"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 110,
+      "title": "Subsidized AI access starts getting cut",
+      "summary": "Opens with announcements: Gemini CLI restricting Pro models for free users and prioritizing certain accounts, GitHub Copilot student plan dropping GPT-5.4 and Claude Opus and Sonnet, Open Code 1.3.0 removing the Claude Max plugin after Anthropic lawyers, and Antigravity users seeing longer cooldowns. Theo is surprised Google is the first to cut free access.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "other-models"
+      ],
+      "things": [
+        "Gemini CLI",
+        "GitHub Copilot",
+        "Open Code",
+        "Antigravity",
+        "Google",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 65,
+          "text": "Google cutting free and subsidized access is the start of the end of the AI subsidization era.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 110,
+      "end": 205,
+      "title": "Sponsor read for Depot CI",
+      "summary": "Depot, which already sped up GitHub Actions and Docker builds, now ships Depot CI to replace GitHub Actions, with a CLI agents can use, SSH into runners, dashboards, agent skills, and a two-command migration.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 205,
+      "end": 345,
+      "title": "No free compute and rising token usage",
+      "summary": "Running local models on his own GPUs costs hundreds of dollars a month in electricity. Per-token prices fell (4o and 4o mini about 10x cheaper than GPT-4 32K), but tool calls and reasoning pushed tokens per request up at least 10x, from around 200 to up to 200,000, eating more GPU time.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-4",
+        "GPT-4o",
+        "GPT-4o mini"
+      ],
+      "claims": [
+        {
+          "t": 205,
+          "text": "There is no such thing as free compute; free inference always needs ads, a trial motive, data collection, or a mix.",
+          "kind": "claim"
+        },
+        {
+          "t": 290,
+          "text": "Tokens generated per request have gone up at least 10x since 2023, outpacing per-token price drops.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 345,
+      "end": 451,
+      "title": "Per-message billing and token variance on T3 Chat",
+      "summary": "Products like T3 Chat bill per message because users don't understand tokens. A 2+2 question took 11 tokens while five poems about React took 434, and in real usage the gap between the bottom and top 10% of messages is about 400x, so one message on the $8 plan can cost a dollar.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 405,
+          "text": "On T3 Chat the gap between the cheapest 10% and most expensive 10% of messages is roughly 400x in tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 430,
+          "text": "A single T3 Chat message can cost a dollar in API fees, an eighth of the $8 monthly subscription.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 451,
+      "end": 563,
+      "title": "Labs fighting for users and GPUs",
+      "summary": "OpenAI has won consumers with the $20 ChatGPT plan, about 70% of its revenue. Google bets cheap or free intelligence will pull users away, but all labs compete for the same GPUs, and Google over-subsidized Antigravity users that commenters defend as the option for people who can't pay.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "other-models"
+      ],
+      "things": [
+        "OpenAI",
+        "ChatGPT",
+        "Google",
+        "Gemini",
+        "Antigravity",
+        "Anthropic",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 451,
+          "text": "The $20 a month ChatGPT subscription makes up about 70% of OpenAI's revenue.",
+          "kind": "claim"
+        },
+        {
+          "t": 540,
+          "text": "Users who can't afford a subscription are not valuable enough to keep getting free inference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 563,
+      "end": 696,
+      "title": "Google capacity problems and free tier cuts",
+      "summary": "Free users ate Google's GPUs, so Gemini 3.1 often failed to respond for paid T3 Chat API calls and Theo couldn't use Gemini 3.1 Pro in Gemini CLI on his $250 plan. Google now kicks free users off Pro models, leaving Gemini 3 Flash, and tells paid subscribers to use API keys for more usage.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Gemini 3.1 Pro",
+        "Gemini 3 Flash",
+        "Gemini CLI",
+        "Antigravity",
+        "AI Studio",
+        "Vertex AI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 628,
+          "text": "There is now no reason to use Antigravity or Gemini CLI since they no longer subsidize heavily.",
+          "kind": "claim"
+        },
+        {
+          "t": 652,
+          "text": "Gemini 3 Flash on the free tier is not good enough for real coding.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 696,
+      "end": 946,
+      "title": "Ads cannot pay for inference",
+      "summary": "Using his own channel as an example, 465,500 hours watched in 28 days (693 hours per hour) earns about $9,000 a month from YouTube ads, roughly 0.28 cents per view, maybe $18,000 total for Google. That can't cover prompts that cost a dollar or more, and Twitch plus ad revenue barely pays one team member.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "YouTube",
+        "Twitch",
+        "Cursor",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 812,
+          "text": "Theo's channel makes about $5,000 to $9,000 a month from YouTube ads despite 465,500 hours watched in 28 days.",
+          "kind": "claim"
+        },
+        {
+          "t": 880,
+          "text": "Ad revenue of about 0.28 cents per view cannot cover prompts costing a dollar or more.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 946,
+      "end": 1100,
+      "title": "Sponsor read for Work iOS app builder",
+      "summary": "Work ships a Mac app linking phone and computer while Claude Code builds native Swift apps in the cloud. Theo built an AR app that puts a hat on his head, asked it to fix the hat being in front of his head, and it worked; the read also claims two clicks to the App Store.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Work",
+        "Claude Code",
+        "Swift"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1100,
+      "end": 1237,
+      "title": "Training data as a reason to subsidize",
+      "summary": "Chat histories with verified good outcomes are valuable for training cheaper models, which is why Anthropic fears Chinese labs. He heard of Chinese services reselling Claude Code access for about $10 a month to capture inputs and outputs. Cursor can justify some subsidy for data from real company codebases, but data isn't worth giving inference away free.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1126,
+          "text": "You can't train a model smarter than the one that generated its data, but you can get close much more cheaply.",
+          "kind": "claim"
+        },
+        {
+          "t": 1190,
+          "text": "Data from users who won't pay $20 a month is not useful enough to justify subsidizing them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1237,
+      "end": 1420,
+      "title": "Free tiers to steal customers",
+      "summary": "People switch for something better or something good enough and cheaper. Theo went from two $20 subs to three $200+ subs, so free is how competitors get a look. He maps a spectrum from 12-year-olds to billionaires where the range between \"I'll try it if free\" and \"I'll pay if it's better\" is the goldmine, as GitHub showed.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1306,
+          "text": "If you can't convince people you're better, cheaper pricing is the easiest way to win them over.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1420,
+      "end": 1532,
+      "title": "Users who only use it because free",
+      "summary": "Users who can only use a product because it's free are a death sentence: they cost GPUs and support and never convert. Google's poor product plus free access filtered Antigravity down to beginners and experienced devs who won't pay, like Linus Torvalds vibe coding in it.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Antigravity",
+        "Google",
+        "Linus Torvalds"
+      ],
+      "claims": [
+        {
+          "t": 1487,
+          "text": "Cheap and free users often cost more in support than paying users and almost never convert.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1532,
+      "end": 1807,
+      "title": "Why Claude's $200 plan math works",
+      "summary": "Cursor's research found the Claude $200 plan allows up to $5,000 of compute a month. A 12-year-old free user costs $15 and never pays, while a 42-year-old dev might cost $4,800 but bring $1M lifetime; if inference gets 10x or 100x cheaper and most users underuse, the plan becomes profitable, and unused company seats subsidize heavy users.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Anthropic",
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1600,
+          "text": "The $200 a month Claude plan can be used for up to $5,000 of compute per month.",
+          "kind": "claim"
+        },
+        {
+          "t": 1718,
+          "text": "If inference gets 100x cheaper, a top-tier $200 user would cost about $50 and yield a 4x profit.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1785,
+          "text": "Kids on free tiers don't become loyal paying customers later; they move to better products.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1807,
+      "end": 1942,
+      "title": "Anthropic subsidies and locking out harnesses",
+      "summary": "Google-style subsidies must die, but Anthropic's are growing: from $2,000 of usage on the $200 plan last year (10x) to 25x now, to pull users from Cursor onto Claude Code. That's why Anthropic pushes back on Open Code and other harnesses, and the only risk to T3 Code's Claude support despite it being within the terms.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses",
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Cursor",
+        "Open Code",
+        "T3 Code",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1852,
+          "text": "Anthropic's subsidy on the $200 plan went from about 10x last year to 25x now.",
+          "kind": "claim"
+        },
+        {
+          "t": 1897,
+          "text": "Anthropic's subsidies only make sense if they lock you in as a lifetime customer, so it fights tools that offer model choice.",
+          "kind": "claim"
+        },
+        {
+          "t": 1807,
+          "text": "Google-style free inference subsidization will die.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1942,
+      "end": 2099,
+      "title": "OpenAI's land grab with Codex limits",
+      "summary": "OpenAI offers 2x Codex rate limits until April 2nd across Codex surfaces because Codex trails Claude Code; Theo never passed 30% usage and Julius reached about 90%. Many idle $20 subscribers pay for it, and OpenAI works with Open Code and T3 Code to be the best option while holding at most 30% of the market.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models",
+        "t3-code"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex",
+        "Claude Code",
+        "Open Code",
+        "T3 Code",
+        "Julius",
+        "Tibo"
+      ],
+      "claims": [
+        {
+          "t": 2032,
+          "text": "Free and subsidized inference only steals customers from competitors; it doesn't grow the market.",
+          "kind": "claim"
+        },
+        {
+          "t": 2099,
+          "text": "If OpenAI passes 50% market share its openness to other tools will likely change, as Anthropic's did.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2099,
+      "end": 2188,
+      "title": "Google has no coherent strategy",
+      "summary": "Google runs dozens of disconnected teams fighting over GPUs; internal dev tools teams couldn't get Gemini 3.1 Pro because it was reserved for free Antigravity users. Theo says Google is incompetent rather than strategic and may skip his planned Gemini video.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Google",
+        "Gemini 3.1 Pro",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 2121,
+          "text": "Google teams couldn't get Gemini 3.1 Pro because it was reserved for free Antigravity users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2188,
+      "end": 2260,
+      "title": "Max out subscriptions while they last",
+      "summary": "Subsidized subs are great for users and bad for competitors like T3 Chat that pay full API price. He recommends getting a $200 sub while it lasts, expects the deals to disappear, and plugs T3 Code as an open source wrapper.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2209,
+          "text": "If you can afford a $200 a month AI subscription, get one and max it out before subsidies disappear.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 110,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Depot CI replaces GitHub Actions with faster runners, an agent-usable CLI, SSH access, dashboards, skills, and two-command migration."
+    },
+    {
+      "t": 946,
+      "name": "Work",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built a cloud-compiled Swift AR app putting a hat on his head, fixed placement by prompting, and found setup smoother than Apple's tools."
+    }
+  ]
+}
