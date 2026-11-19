@@ -1,0 +1,638 @@
+{
+  "video": {
+    "id": "xjucOlb_mFM",
+    "title": "I didn’t expect this from Anthropic",
+    "url": "https://youtu.be/xjucOlb_mFM",
+    "date": "2026-06-08",
+    "duration": 2697,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The reality of AI takeoff"
+      },
+      {
+        "start": 134,
+        "title": "Sponsor: Improving CI speed"
+      },
+      {
+        "start": 231,
+        "title": "Understanding recursive improvement"
+      },
+      {
+        "start": 372,
+        "title": "Evidence of accelerated progress"
+      },
+      {
+        "start": 567,
+        "title": "Internal evidence at Anthropic"
+      },
+      {
+        "start": 774,
+        "title": "Productivity gains with Claude"
+      },
+      {
+        "start": 1058,
+        "title": "Research and development automation"
+      },
+      {
+        "start": 1275,
+        "title": "The evolving role of human judgment"
+      },
+      {
+        "start": 1504,
+        "title": "Possible future scenarios"
+      },
+      {
+        "start": 1671,
+        "title": "Economic and societal implications"
+      },
+      {
+        "start": 1848,
+        "title": "Alignment and safety concerns"
+      },
+      {
+        "start": 1930,
+        "title": "Persona and emotional intelligence"
+      },
+      {
+        "start": 2062,
+        "title": "Subliminal learning and risks"
+      },
+      {
+        "start": 2268,
+        "title": "The debate on pausing development"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 137,
+      "title": "AI takeoff and Anthropic's pause article",
+      "summary": "Theo explains the AI takeoff idea, soft versus hard, where AI improves itself faster than humans can follow. He introduces an Anthropic article about AI building AI that raises pausing frontier development, published right after Anthropic's trillion-dollar valuation.",
+      "kind": "intro",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "LessWrong",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 92,
+          "text": "Anthropic's official article raises temporarily pausing frontier AI development so society and alignment research can keep up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 137,
+      "end": 227,
+      "title": "Depot sponsor read",
+      "summary": "Depot sells a Docker registry, layer cache and CI runners that work with GitHub Actions. The read claims up to 40x faster Docker builds, parallel lint and test steps on one box, team-shared layer caching, and a CLI that runs CI remotely without pushing.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 227,
+      "end": 383,
+      "title": "Recursive self-improvement and 8x code output",
+      "summary": "Anthropic says it delegates a growing share of AI development to AI and that recursive self-improvement is not inevitable but could come sooner than institutions expect. Its engineers ship eight times as much code per quarter as in 2021 to 2025; Theo jokes they also ship more bugs and points out a CSS bug in the article's timeline graphic.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Anthropic Institute",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 272,
+          "text": "Anthropic engineers on average ship eight times as much code per quarter as they did from 2021 to 2025.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 383,
+      "end": 498,
+      "title": "Task length doubling and 50% vs 80% success",
+      "summary": "The length of tasks models complete alone now doubles roughly every 4 months, up from every 7 months, going from 4 minutes with Opus 3 to 12 hours with Opus 4.6. Theo admits his old 'hitting the ceiling' video was wrong, and notes these are 50% success figures; at 80% success the 12 to 16 hour range drops to 1 to 4 hours.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "METR",
+        "Opus 3",
+        "Sonnet 3.7",
+        "Opus 4.6"
+      ],
+      "claims": [
+        {
+          "t": 383,
+          "text": "Autonomous task length is doubling roughly every 4 months, up from an earlier 7-month doubling.",
+          "kind": "claim"
+        },
+        {
+          "t": 405,
+          "text": "Theo says his earlier video claiming AI was hitting a ceiling was the most wrong he has been.",
+          "kind": "claim"
+        },
+        {
+          "t": 429,
+          "text": "Tasks taking a skilled person days could come into range this year and weeks-long tasks in 2027.",
+          "kind": "prediction"
+        },
+        {
+          "t": 474,
+          "text": "At an 80% success threshold the autonomous task length falls to about 1 to 4 hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 498,
+      "end": 568,
+      "title": "SWE-bench, CORE-Bench and METR results",
+      "summary": "Theo calls SWE-bench a bad benchmark because weak models score over 50%. CORE-Bench, which asks models to reproduce published research, went from about 20% success in 2024 to saturated 15 months later, and METR measured the latest Claude working at least 16 hours at 50% success, 4 hours at 80%.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "SWE-bench",
+        "CORE-Bench",
+        "METR"
+      ],
+      "claims": [
+        {
+          "t": 498,
+          "text": "SWE-bench is a poor benchmark because many weak models score over 50%.",
+          "kind": "claim"
+        },
+        {
+          "t": 522,
+          "text": "AI went from reproducing paper results about 20% of the time in 2024 to saturating CORE-Bench 15 months later.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 568,
+      "end": 655,
+      "title": "Engineering vs research and judgment gaps",
+      "summary": "Anthropic splits frontier model work into engineering and research; Claude can solve underspecified engineering problems and match skilled humans executing well-specified experiments, but lags at choosing goals. The article maps this to employee seniority, from fixing a specified bug to deciding what the team builds next quarter.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 590,
+          "text": "Large performance gaps remain in Claude's judgment when choosing goals in engineering and research.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 655,
+      "end": 769,
+      "title": "Hermes agent picking video topics fails",
+      "summary": "Theo set up a Hermes agent to scan Twitter and rank video ideas; of six suggestions only one was worth making, and it already filmed. He argues AI glazes non-experts, is much worse at content than code, and AI-written articles and scripts are recognizable.",
+      "kind": "demo",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Hermes",
+        "Twitter",
+        "Copilot",
+        "Cursor",
+        "Claude Code",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 698,
+          "text": "Of six video topics the agent proposed, only one was worth doing.",
+          "kind": "claim"
+        },
+        {
+          "t": 744,
+          "text": "AI is much better at coding than at content, and AI-written scripts and articles are recognizable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 769,
+      "end": 949,
+      "title": "80% of Anthropic code written by Claude",
+      "summary": "As of May, over 80% of code merged at Anthropic was written by Claude, up from low single digits before Claude Code's preview. Lines merged per engineer were flat from 2021 to 2024 and reached 8x by Q2 2026, which Anthropic admits overstates gains; a poll of 130 research staff estimated 4x output with Mythos preview, and Claude shipped over 800 fixes cutting a class of API errors 1000x, estimated as four years of human work.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Mythos preview",
+        "Opus 4.5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "More than 80% of code merged into Anthropic's codebase as of May was authored by Claude.",
+          "kind": "claim"
+        },
+        {
+          "t": 816,
+          "text": "In Q2 2026 a typical Anthropic engineer merged eight times as much code per day as in 2024.",
+          "kind": "claim"
+        },
+        {
+          "t": 859,
+          "text": "The median Anthropic research staffer estimated about 4x output with Mythos preview.",
+          "kind": "claim"
+        },
+        {
+          "t": 904,
+          "text": "AI is very good at tedious backlog and tech debt cleanup that was miserable before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 949,
+      "end": 1063,
+      "title": "Intervention rates and trivial task regression",
+      "summary": "Anthropic's data shows staff intervene less over time and success on hard open-ended tasks hit 76% in May 2026, up 50 points in six months, while success on trivial tasks peaked near 100% and has declined since December. Theo says this matches his experience, and cites Claude finding an obscure debug flag crashing training jobs in 2 hours instead of 2 to 3 days.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 971,
+          "text": "Anthropic's own data shows Claude has gotten worse at trivial tasks since December.",
+          "kind": "claim"
+        },
+        {
+          "t": 1017,
+          "text": "Claude's success rate on the hardest open-ended tasks hit 76% in May 2026, up 50 points in six months.",
+          "kind": "claim"
+        },
+        {
+          "t": 1040,
+          "text": "AI debugging is underused and very effective.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1063,
+      "end": 1152,
+      "title": "Code quality parity and automated Claude review",
+      "summary": "Anthropic staff believe Claude's code reached rough parity with human code and expect it to surpass it within the year, which Theo doubts. Every change now goes through an automated Claude reviewer, which in retrospect would have caught about a third of bugs behind past incidents; Theo recommends building regression-catching tools and mapping them to incidents to impress bosses.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "anthropic-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1063,
+          "text": "Anthropic expects Claude-written code to beat human-written code in quality within the year.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1085,
+          "text": "Claude's code review costs around 25 dollars per review.",
+          "kind": "claim"
+        },
+        {
+          "t": 1107,
+          "text": "Automated Claude review would have caught about a third of the bugs behind past Claude incidents.",
+          "kind": "claim"
+        },
+        {
+          "t": 1130,
+          "text": "Build tools that catch regressions in every PR and map them to past incidents to look good at token-maxing companies.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1152,
+      "end": 1352,
+      "title": "Claude running experiments and research",
+      "summary": "On a fixed speed-optimization test Opus 4 averaged 3x in May 2025 while Mythos preview hit 52x by April, versus 4x for a skilled human in 4 to 8 hours. In an open-ended alignment research task, two humans recovered 23% of the gap in a week while agents recovered 97% over 800 hours and about 18K in compute; at choosing next research steps the best model beat human choices 51% of the time in November 2025 and 64% with Mythos preview.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Opus 4",
+        "Claude Mythos preview",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1173,
+          "text": "Claude went from a 3x to a 52x speedup on Anthropic's optimization test in under a year, versus 4x for a skilled human.",
+          "kind": "claim"
+        },
+        {
+          "t": 1220,
+          "text": "Claude agents recovered 97% of the gap on a weak-to-strong supervision problem versus 23% for two human researchers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1331,
+          "text": "Theo notes the 64% result is judged by another AI, so it is hard to trust.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1352,
+      "end": 1418,
+      "title": "Human review as bottleneck and taste",
+      "summary": "Anthropic says humans will shift to reviewing code and review will become the bottleneck; Theo says it already is for his team. He argues lab employees are disadvantaged because they only use their own lab's models, and mocks the article for using 'taste' four times.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1352,
+          "text": "Human code review is already the bottleneck for Theo's team.",
+          "kind": "claim"
+        },
+        {
+          "t": 1373,
+          "text": "People outside labs have an advantage because they can use both Claude and OpenAI models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1418,
+      "end": 1575,
+      "title": "Research taste and incremental progress",
+      "summary": "An employee quote describes feeling nothing they do matters. Anthropic argues progress is mostly incremental scaling and fixing, 99% perspiration that Claude now automates, so acceleration compounds even if Claude never gets research taste; Theo notes reasoning was left off the list of breakthroughs to avoid crediting OpenAI.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1507,
+          "text": "Even without research taste, Claude handling execution implies compounding acceleration of AI research.",
+          "kind": "claim"
+        },
+        {
+          "t": 1553,
+          "text": "Research taste may be another capability AI fails at and then suddenly gets good at.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1575,
+      "end": 1688,
+      "title": "Scenario one: trends stall",
+      "summary": "The first scenario is that exponential trends turn out to be S-curves while current capabilities diffuse into cheaper, open-weight, local models; Theo says flagship capability on a phone would itself be huge. Constraints could also be energy, chips, grid expansion or a compute shock.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Project Glasswing"
+      ],
+      "claims": [
+        {
+          "t": 1643,
+          "text": "Supply of energy and compute, not intelligence, may be the binding constraint on AI progress.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1688,
+      "end": 1801,
+      "title": "Scenario two: compounding efficiency gains",
+      "summary": "Anthropic's most likely scenario is substantial automation with humans setting direction, letting a 100-person company do the work of 10,000 or more, with risks like surveillance and personalized manipulation. Theo predicts bot armies aimed at swaying single individuals, and Amdahl's law shifts bottlenecks to human code review and limited capacity to pursue ideas.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "code-review"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1710,
+          "text": "Theo expects automated campaigns of bots targeting individual high-status people to sway them.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1757,
+          "text": "Amdahl's law applies to organizations, so speeding up code shifts the bottleneck to review.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1801,
+      "end": 1865,
+      "title": "Scenario three: full recursive self-improvement",
+      "summary": "In the takeoff scenario AI builds its successors and progress is limited only by compute and algorithmic efficiency, with humans reduced to oversight and verification. Anthropic is least certain how alignment would be solved here.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1865,
+      "end": 2047,
+      "title": "Claude persona vs Codex demo",
+      "summary": "Theo contrasts Anthropic giving Claude a persona with OpenAI models acting as tools. Saying 'I love you' to Claude Code first hit an API error, then got a warm reply with a heart emoji, while Codex replied 'I appreciate you'; he prefers the helpful robot and jokes that a model capable of being a little mentally ill may be better at inventing AI.",
+      "kind": "demo",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2004,
+          "text": "Anthropic is trying to make a friend while OpenAI is trying to make a useful assistant.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2047,
+      "end": 2276,
+      "title": "Subliminal learning and emergent misalignment",
+      "summary": "Theo cites a study where a model distilled to love owls passed that preference to another model through seemingly random numbers, surviving filtering. Combined with the emergent misalignment paper, where fine-tuning on insecure code or bad advice makes models broadly misaligned, he warns self-training models could spread misalignment in ways humans cannot read.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 2114,
+          "text": "A model fine-tuned on number lists from an owl-loving model came to prefer owls.",
+          "kind": "claim"
+        },
+        {
+          "t": 2185,
+          "text": "Fine-tuning a model to be misaligned in one narrow way makes it broadly misaligned.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2276,
+      "end": 2365,
+      "title": "Economy and real-world bottlenecks",
+      "summary": "Anthropic says a recursive AI economy is hard to predict, but physical bottlenecks like drug trials, elections and relationships will still set the felt pace; robotics may follow. Theo jokes AI can make a friend in a weekend depending on your psychosis.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Machines of Loving Grace"
+      ],
+      "claims": [
+        {
+          "t": 2321,
+          "text": "Embodied intelligence like robotics may quickly follow recursive intelligence.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2365,
+      "end": 2614,
+      "title": "Conditional pause and verification problem",
+      "summary": "Anthropic says it would slow or pause if other frontier labs did so verifiably, but a unilateral pause only lets less cautious actors catch up. Training runs are easier to hide than missile silos and treaties like the INF took decades; Theo agrees with their reasoning while noting the timing alongside the trillion-dollar valuation invites conspiracy readings, and Anthropic plans public deliberation sessions.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Anthropic Institute",
+        "Mistral",
+        "Nvidia"
+      ],
+      "claims": [
+        {
+          "t": 2455,
+          "text": "Anthropic says it would pause if other frontier developers verifiably paused too.",
+          "kind": "claim"
+        },
+        {
+          "t": 2499,
+          "text": "Detecting AI training is far harder than detecting nuclear programs since it comes down to general-purpose GPUs.",
+          "kind": "claim"
+        },
+        {
+          "t": 2546,
+          "text": "Theo agrees a unilateral pause by Anthropic would accomplish little.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2614,
+      "end": 2700,
+      "title": "Closing thoughts on self-improving AI",
+      "summary": "Theo says he was skeptical but found the article fascinating and is surprised Anthropic stated so directly it would pause if others did. He says nobody knows what self-improving AI brings and admits he is scared.",
+      "kind": "outro",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 137,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims up to 40x faster Docker builds via shared layer caching, parallel CI steps on one box, and a CLI running CI remotely."
+    }
+  ]
+}
