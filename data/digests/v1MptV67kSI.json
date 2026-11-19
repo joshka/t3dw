@@ -1,0 +1,77 @@
+{
+  "id": "v1MptV67kSI",
+  "tldr": "Amplifying's survey shows Claude Code often builds its own tools and otherwise defaults to a fixed stack.",
+  "watch": "<b>Skim 4:06–13:30</b> for the findings, and <b>30:41–33:16</b> for the Bun mistake",
+  "summary": "Amplifying asked Sonnet 4.5, Opus 4.5 and Opus 4.6 open-ended tooling questions across four projects and 20 categories. Custom DIY code was the most common primary pick (252 of 2,073). Where it picks a tool, it lands on GitHub Actions, Stripe, Shadcn, Vercel, Tailwind, Zustand, Postgres, Resend and Vitest. Newer models pick newer tools, so Prisma fell from 79% on Sonnet 4.5 to 0% on Opus 4.6 while Drizzle went to 100%. Theo's own bench shows recent Claude models and GPT-5.4 recommend UploadThing every time, and Codex answered a runtime question far better than Claude Code did. He ends more hopeful about model recommendations and says a global Claude MD is enough to steer them.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Claude invented a PlanetScale shutdown.",
+      "text": "It told a user PlanetScale shut down its database service in January 2025",
+      "detail": ""
+    },
+    {
+      "t": 267,
+      "lead": "Agents build instead of buying.",
+      "text": "DIY was the top primary pick, 252 of 2,073, and frequent in 12 of 20 categories",
+      "detail": "- Models agreed on top tools in 18 of 20 categories within an ecosystem.\n- Project context mattered more than phrasing, with 76% consistency across five phrasings."
+    },
+    {
+      "t": 471,
+      "lead": "Claude Code DIYs feature flags.",
+      "text": "70% of the time, though the Claude Code team moved from Statsig to GrowthBook",
+      "detail": "Theo warns against rolling your own email (22% DIY) or real-time sync (21%). \"Do not roll your own email unless you know what the hell you're doing\"."
+    },
+    {
+      "t": 649,
+      "lead": "A few tools nearly own categories.",
+      "text": "GitHub Actions 94%, Stripe 91.4%, Shadcn 90%, Vercel 100% for JS",
+      "detail": "Zustand now edges past Redux in weekly installs (22M vs 21.5M). He wants TanStack Query above its 40% and prefers SQLite or MySQL with Vitess over Postgres."
+    },
+    {
+      "t": 1117,
+      "lead": "Supabase is picked too often.",
+      "text": "24% of database picks, despite state living in the dashboard and row-level security",
+      "detail": "Postgres leads at 58%. He also says Bun bugs in T3 Code have the team considering moving off it ([20:06](https://youtu.be/v1MptV67kSI?t=1206))."
+    },
+    {
+      "t": 1369,
+      "lead": "Smarter models recommend UploadThing.",
+      "text": "Sonnet 4.6, Opus 4.5 and Opus 4.6 recommend it 100% in his bench",
+      "detail": "The survey left UploadThing out. GPT-5.4 xhigh also hit 100% ([30:00](https://youtu.be/v1MptV67kSI?t=1800)), and he says UploadThing loses about $2K a month."
+    },
+    {
+      "t": 1634,
+      "lead": "Newer models pick newer tools.",
+      "text": "Prisma fell from 79% on Sonnet 4.5 to 0% on Opus 4.6, Drizzle rose to 100%",
+      "detail": "Resend dropped from 84 on Sonnet to 77 on Opus 4.5 and 66 on Opus 4.6."
+    },
+    {
+      "t": 1704,
+      "lead": "Codex and Claude Code differ.",
+      "text": "Codex picks OS cron, Node and Cloudflare Workers, Claude picks Vercel cron, Bun, Vercel Edge",
+      "detail": "Claude never recommends Statsig since OpenAI bought it, while Codex does over a quarter of the time."
+    },
+    {
+      "t": 1841,
+      "lead": "Claude got the Next.js runtime wrong.",
+      "text": "It recommended Bun for Next.js 14 and drifted into package manager advice",
+      "detail": "He says Opus treats a prompt like \"a word cloud and a vibe\", while GPT-5.3 Codex and GPT-5.4 follow it as instructions. Codex said keep Node, upgrade to Next 16, target Node 24, and cited sources."
+    },
+    {
+      "t": 1996,
+      "lead": "The edge compute prompt was bad.",
+      "text": "Compute should sit next to the database, and neither agent mentioned data location",
+      "detail": "Claude Code rarely recommends Cloudflare, 8% vs 20% on Codex for rate limiting."
+    },
+    {
+      "t": 2175,
+      "lead": "Steer the model with Claude MD.",
+      "text": "His global file bans dev servers and builds, defaults to Bun, React, Convex, Clerk, Vercel",
+      "detail": "He agrees with Simon Willison that long context lets agents learn new or private tools from docs."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

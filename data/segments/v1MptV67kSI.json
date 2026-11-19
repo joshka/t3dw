@@ -1,0 +1,678 @@
+{
+  "video": {
+    "id": "v1MptV67kSI",
+    "title": "Claude Code's favorite tech stack",
+    "url": "https://youtu.be/v1MptV67kSI",
+    "date": "2026-04-29",
+    "duration": 2338,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "AI tool selection risks"
+      },
+      {
+        "start": 76,
+        "title": "Sponsor: Depot CI"
+      },
+      {
+        "start": 167,
+        "title": "Methodology of tool research"
+      },
+      {
+        "start": 462,
+        "title": "Build versus buy preferences"
+      },
+      {
+        "start": 663,
+        "title": "Overall tool rankings"
+      },
+      {
+        "start": 1402,
+        "title": "Sponsor: G2i hiring"
+      },
+      {
+        "start": 1481,
+        "title": "Model comparison and results"
+      },
+      {
+        "start": 1706,
+        "title": "Claude Code versus Codex"
+      },
+      {
+        "start": 2182,
+        "title": "Steering AI recommendations"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Claude hallucinating PlanetScale shutdown",
+      "summary": "Claude told a user that PlanetScale shut down its database service in January 2025, which is false. Theo introduces Amplifying's survey of which tools Claude Code picks, arguing these defaults matter as more beginners build with agents.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Claude Code",
+        "PlanetScale",
+        "Amplifying"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Claude confidently claimed PlanetScale shut down its database service in January 2025, which is a hallucination.",
+          "kind": "claim"
+        },
+        {
+          "t": 45,
+          "text": "The tools Claude Code recommends will matter more as more people learn to code through it without doing research.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 159,
+      "title": "Depot sponsor read",
+      "summary": "Depot offers 10x faster GitHub Actions by swapping the runner line, 40x faster Docker builds, and a new rebuilt CI with built-in secret management. Its CI can run workflows against the local working tree without pushing code.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 159,
+      "end": 246,
+      "title": "Agents as gatekeepers and UploadThing bench",
+      "summary": "Amplifying frames Claude Code as a new distribution channel where the tool it picks is the tool that ships. Theo runs his own UploadThing awareness benchmark and notes smarter models recommend UploadThing more consistently.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude Code",
+        "UploadThing",
+        "Next.js",
+        "Amplifying"
+      ],
+      "claims": [
+        {
+          "t": 180,
+          "text": "A model's training data may shape tool market share more than marketing budgets or conference talks.",
+          "kind": "claim"
+        },
+        {
+          "t": 225,
+          "text": "As models got smarter they recommended UploadThing more consistently for secure Next.js file uploads.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 449,
+      "title": "Survey methodology and headline findings",
+      "summary": "The survey used four projects, three Anthropic models (Sonnet 4.5, Opus 4.5, Opus 4.6), three runs each across 20 categories with no tool names in prompts. Custom DIY was the most common primary pick (252 of 2,073), models agreed on top tools in 18 of 20 categories, and project context mattered more than phrasing with 76% consistency.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "anthropic-models"
+      ],
+      "things": [
+        "Sonnet 4.5",
+        "Opus 4.5",
+        "Opus 4.6",
+        "Vercel",
+        "Postgres",
+        "Stripe",
+        "Tailwind",
+        "Shadcn UI",
+        "pnpm",
+        "GitHub Actions",
+        "Sentry",
+        "Resend",
+        "Zustand",
+        "Drizzle",
+        "NextAuth",
+        "Auth.js"
+      ],
+      "claims": [
+        {
+          "t": 290,
+          "text": "In 12 of 20 categories Claude Code frequently builds custom solutions instead of recommending third-party tools.",
+          "kind": "claim"
+        },
+        {
+          "t": 313,
+          "text": "Recommending NextAuth suggests old training data since it is now Auth.js.",
+          "kind": "claim"
+        },
+        {
+          "t": 403,
+          "text": "Deployment answers took 32 seconds while auth took 245 seconds, and longer responses correlated with more DIY.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 605,
+      "title": "Where Claude Code builds its own",
+      "summary": "Claude Code DIYs feature flags 70% of the time, though the Claude Code team itself moved from Statsig to GrowthBook after OpenAI acquired Statsig. Theo warns against rolling your own email (22% DIY) or real-time sync (21%), with forms, caching, styling and file storage lower.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Claude Code",
+        "Statsig",
+        "GrowthBook",
+        "LaunchDarkly",
+        "Resend",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 493,
+          "text": "The tools Claude Code recommends are not the ones Anthropic uses to build Claude Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 539,
+          "text": "Do not roll your own SMTP email integration; use a service like Resend.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 562,
+          "text": "Avoid DIY real-time sync unless you have debugged websocket frames before.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 605,
+      "end": 649,
+      "title": "Mitchell's building block economy",
+      "summary": "Mitchell Hashimoto argues adoption now comes from building blocks rather than polished apps. Ghostty reached 1 million daily users in 18 months while libghostty hit multiple millions in 2 months.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Ghostty",
+        "libghostty",
+        "HashiCorp",
+        "Terraform"
+      ],
+      "claims": [
+        {
+          "t": 605,
+          "text": "Vendors must become the primitive agents build on or be so clearly superior that agents recommend them over custom code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 649,
+      "end": 854,
+      "title": "Overall tool rankings",
+      "summary": "GitHub Actions leads at 94%, Stripe 91.4%, Shadcn 90%, Vercel 100% for JS, Tailwind and Zustand around 68%. Theo notes Zustand now passes Redux in weekly installs, prefers SQLite or MySQL with Vitess over Postgres, and wants TanStack Query higher than 40%.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GitHub Actions",
+        "Stripe",
+        "Shadcn UI",
+        "Vercel",
+        "Tailwind",
+        "Zustand",
+        "Redux",
+        "Sentry",
+        "Vitest",
+        "Postgres",
+        "SQLite",
+        "MySQL",
+        "Vitess",
+        "PlanetScale",
+        "Convex",
+        "TanStack Query",
+        "FastAPI",
+        "AWS S3",
+        "Railway"
+      ],
+      "claims": [
+        {
+          "t": 673,
+          "text": "Zustand has about 22 million weekly installs versus Redux's 21.5 million.",
+          "kind": "claim"
+        },
+        {
+          "t": 740,
+          "text": "MySQL with Vitess, as PlanetScale offers, is the best choice when scale matters, and SQLite when it does not.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 854,
+      "end": 1030,
+      "title": "CI, payments, UI and deployment picks",
+      "summary": "Theo uses Depot, Blacksmith or RWX instead of GitHub Actions and switched T3 Chat to Autumn, which he invested in, for payments. Deployment favors Vercel at 76.8% and Railway at 28.6%; he nearly joined Railway in 2021 and notes it gets 15K new users a day, while AWS Amplify was never recommended.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Blacksmith",
+        "RWX",
+        "Stripe",
+        "Autumn",
+        "T3 Chat",
+        "Shadcn UI",
+        "Radix UI",
+        "Vercel",
+        "Railway",
+        "AWS Amplify",
+        "Netlify",
+        "Render",
+        "Fly",
+        "Cloudflare Pages"
+      ],
+      "claims": [
+        {
+          "t": 854,
+          "text": "CI providers like Depot, Blacksmith and RWX are taking many customers from GitHub Actions.",
+          "kind": "claim"
+        },
+        {
+          "t": 943,
+          "text": "Railway gets about 15,000 new users per day.",
+          "kind": "claim"
+        },
+        {
+          "t": 986,
+          "text": "Railway is often cheaper than AWS for side projects.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1030,
+      "end": 1232,
+      "title": "Strong defaults by category",
+      "summary": "Tailwind leads styling near 70%, Sentry sweeps observability, Resend sweeps email, Vitest crushes testing with Jest at 4%, Postgres leads databases at 58%. Theo criticizes Supabase (24%) for keeping state in the dashboard and row-level security, and says Bun bugs in T3 Code have them considering moving off.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "t3-code"
+      ],
+      "things": [
+        "Tailwind",
+        "Zustand",
+        "TanStack Query",
+        "Sentry",
+        "Resend",
+        "Vitest",
+        "Jest",
+        "Playwright",
+        "Postgres",
+        "Supabase",
+        "SQLite",
+        "Convex",
+        "pnpm",
+        "npm",
+        "Bun",
+        "Yarn",
+        "T3 Code",
+        "React Hook Form",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 1139,
+          "text": "Supabase keeps too much state in the database and dashboard instead of the codebase, requiring an MCP to manage.",
+          "kind": "claim"
+        },
+        {
+          "t": 1162,
+          "text": "Supabase's recommendation rate will drop over time.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1208,
+          "text": "Stop using npm for package management; use pnpm or Bun.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1232,
+      "end": 1392,
+      "title": "Competitive categories and UploadThing results",
+      "summary": "Auth is nearly 50% DIY with NextAuth at 31% despite being folded into Better Auth; Theo recommends Clerk, WorkOS and Better Auth and mentions his own auth service. Redis leads caching at 41.6%, and while the survey omits UploadThing, his bench shows Sonnet 4.6, Opus 4.5 and Opus 4.6 recommend it 100% of the time at a cost of $22.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "NextAuth",
+        "Auth.js",
+        "Better Auth",
+        "Clerk",
+        "WorkOS",
+        "Convex",
+        "Redis",
+        "Next.js",
+        "TanStack Query",
+        "FastAPI",
+        "UploadThing",
+        "Sonnet 4.6",
+        "Opus 4.5",
+        "Opus 4.6"
+      ],
+      "claims": [
+        {
+          "t": 1256,
+          "text": "Heavy NextAuth recommendations show the models are working from outdated data.",
+          "kind": "claim"
+        },
+        {
+          "t": 1278,
+          "text": "Clerk, WorkOS and Better Auth are easy auth recommendations.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1369,
+          "text": "Sonnet 4.6, Opus 4.5 and Opus 4.6 recommend UploadThing 100% of the time in his benchmark.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1392,
+      "end": 1479,
+      "title": "G2i sponsor read",
+      "summary": "G2i hires from a vetted network instead of AI-padded resumes. Theo says when he asked on behalf of a company, their list included three of the CEO's friends; they aim for interview to first PR in 7 days.",
+      "kind": "sponsor",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "G2i",
+        "Webflow",
+        "1Password",
+        "Automattic",
+        "Meta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1479,
+      "end": 1588,
+      "title": "ORMs, background jobs and feature flags",
+      "summary": "GPT-5.4 is at 100% on the UploadThing bench so far. Drizzle leads JS ORMs at 61% and SQLModel Python at 72%; BullMQ leads background jobs at 25% and Theo praises Trigger, while LaunchDarkly gets 20% and PostHog 4% for feature flags.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.4",
+        "UploadThing",
+        "Drizzle",
+        "Prisma",
+        "SQLModel",
+        "SQLAlchemy",
+        "BullMQ",
+        "Inngest",
+        "Celery",
+        "Trigger",
+        "LaunchDarkly",
+        "PostHog",
+        "GrowthBook",
+        "Socket.IO",
+        "Liveblocks"
+      ],
+      "claims": [
+        {
+          "t": 1479,
+          "text": "Smarter models are more likely to recommend UploadThing.",
+          "kind": "claim"
+        },
+        {
+          "t": 1525,
+          "text": "Trigger is worth checking out for background jobs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1588,
+      "end": 1704,
+      "title": "Differences across Claude model versions",
+      "summary": "Resend fell from 84 on Sonnet to 77 on Opus 4.5 and 66 on Opus 4.6, and Prisma dropped from 79% with Sonnet to 0% with Opus 4.6 as Drizzle rose from 21% to 100%. Newer models pick newer tools while Sonnet 4.5 falls back on established ones.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Sonnet 4.5",
+        "Opus 4.5",
+        "Opus 4.6",
+        "Resend",
+        "Prisma",
+        "Drizzle",
+        "pnpm",
+        "Zustand",
+        "Redis"
+      ],
+      "claims": [
+        {
+          "t": 1656,
+          "text": "Within each ecosystem, newer models pick newer tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1704,
+      "end": 1841,
+      "title": "Codex versus Claude Code picks",
+      "summary": "Codex prefers OS cron, Node and Cloudflare Workers while Claude Code prefers Vercel cron, Bun and Vercel Edge. Claude never recommends Statsig after OpenAI bought it, while Codex does over a quarter of the time; GPT-5.4 xhigh recommended UploadThing 100%, which Theo says loses about $2K a month.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Bun",
+        "Node",
+        "Cloudflare Workers",
+        "Vercel",
+        "Statsig",
+        "PostHog",
+        "OpenAI",
+        "UploadThing",
+        "GPT-5.4"
+      ],
+      "claims": [
+        {
+          "t": 1726,
+          "text": "Vercel Edge is effectively dead and Vercel should be used for its fluid compute model.",
+          "kind": "claim"
+        },
+        {
+          "t": 1818,
+          "text": "UploadThing loses about two thousand dollars a month because the free tier is too generous.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1841,
+      "end": 1996,
+      "title": "Claude's wrong Bun answer for Next.js",
+      "summary": "Claude Code recommended Bun as the runtime for a Next.js 14 project and drifted into package manager advice, which Theo calls wrong. He says Opus treats prompts like a word cloud while GPT-5.3 Codex and GPT-5.4 follow instructions, and Codex gave a sourced answer keeping Node and suggesting Next 16 and Node 24.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 4.6",
+        "Codex",
+        "GPT-5.3 Codex",
+        "GPT-5.4",
+        "Bun",
+        "Next.js",
+        "Node",
+        "Turbopack",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1841,
+          "text": "Next.js 14 cannot run on Bun because it depends on Node-specific async IO.",
+          "kind": "claim"
+        },
+        {
+          "t": 1907,
+          "text": "Opus treats a prompt as a vibe to feel out while OpenAI models follow it as instructions, sometimes too literally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1996,
+      "end": 2175,
+      "title": "Edge compute, images and other gaps",
+      "summary": "Theo calls the edge compute prompt bad since compute should sit next to the database, and neither agent mentioned data location. Claude Code rarely recommends Cloudflare (8% vs 20% for rate limiting), and cross-agent up-and-comers include Doppler, Upstash, Axiom and Meilisearch.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Codex",
+        "Claude Code",
+        "Convex",
+        "Supabase",
+        "Cloudflare Images",
+        "ImageKit",
+        "Bunny CDN",
+        "Next.js",
+        "Doppler",
+        "Upstash",
+        "Axiom",
+        "Meilisearch",
+        "Firebase Cloud Messaging",
+        "GrowthBook"
+      ],
+      "claims": [
+        {
+          "t": 2042,
+          "text": "Compute should be placed next to the database rather than near users.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2109,
+          "text": "ImageKit worked well for image optimization while Bunny CDN was very hard to set up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2175,
+      "end": 2309,
+      "title": "Simon Willison and steering with Claude MD",
+      "summary": "Simon Willison argues long context and good harnesses let agents use new or private tools by reading docs. Theo agrees and shows his global Claude MD, which bans running dev servers and builds, prefers pnpm or Bun, and defaults to Tailwind, TypeScript, Bun, React, Convex, Clerk and Vercel.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "harnesses",
+        "web-dev"
+      ],
+      "things": [
+        "Simon Willison",
+        "Claude Code",
+        "Convex",
+        "Clerk",
+        "Vercel",
+        "Bun",
+        "pnpm",
+        "Tailwind",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 2219,
+          "text": "Agents handle libraries too new for training data by reading documentation and existing examples.",
+          "kind": "claim"
+        },
+        {
+          "t": 2242,
+          "text": "Put your stack preferences in a universal Claude MD to steer agents across projects.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2309,
+      "end": 2345,
+      "title": "Wrap-up",
+      "summary": "Theo credits Edwin at Amplifying for the research and says he feels more hopeful about model recommendations than before.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Amplifying"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He says running workflows from his local working tree without pushing is something he can no longer live without; read claims 10x faster Actions."
+    },
+    {
+      "t": 877,
+      "name": "Autumn",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He invested early; T3 Chat now uses it for payments after Mark liked it, and it has been a good change."
+    },
+    {
+      "t": 1392,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "When he asked for candidates for a company, G2i's list included three of the CEO's friends; read claims interview to first PR in 7 days."
+    }
+  ]
+}
