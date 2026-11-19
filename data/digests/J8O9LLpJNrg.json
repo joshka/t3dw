@@ -1,0 +1,71 @@
+{
+  "id": "J8O9LLpJNrg",
+  "tldr": "A Hermes.md mention in a commit message got a Claude Code Max user billed $200, and Theo reproduced it.",
+  "watch": "<b>Watch 15:48–25:04</b> for the reproduction and Anthropic's response",
+  "summary": "A user on the $200 Max plan was billed $200 in extra usage with none of his subscription used, because a commit message mentioned Hermes.md. Claude Code puts recent git history in its system prompt, and Anthropic scans that prompt for strings like Open Claw or Hermes to bill third-party harnesses differently. Theo reproduced it with an empty repo whose only commit message was the Open Claw meta string. He also says Anthropic's caching argument against third-party tools doesn't hold, since stopping caching on T3 Chat didn't raise his bill. Thor apologized and promised refunds plus a month of credits, but Theo says this class of bug means the detection itself is wrong, and he now calls Anthropic an enemy.",
+  "points": [
+    {
+      "t": 184,
+      "lead": "Max 20x is a 10x discount.",
+      "text": "$200 a month buys about $500 of API-priced inference a week, roughly $2,000 a month",
+      "detail": "Priced at Opus API rates of $5 in and $25 out per million tokens. Theo uses maybe $50 a month, so Anthropic profits on him."
+    },
+    {
+      "t": 346,
+      "lead": "Caching is the steelman.",
+      "text": "Claude Code should cache better than generic tools, so other harnesses cost Anthropic more",
+      "detail": "He compares a cache to hibernating a computer's RAM. Any change earlier in the history invalidates it."
+    },
+    {
+      "t": 634,
+      "lead": "Anthropic undercuts its own argument.",
+      "text": "It quietly cut cache time from an hour to 5 minutes and broke caching in a regression",
+      "detail": "His theory is that they can't charge more for bad caching because Claude Code caches just as badly."
+    },
+    {
+      "t": 789,
+      "lead": "Caching didn't save T3 Chat money.",
+      "text": "Cache writes were about half a $40,000 April bill, and dropping caching changed nothing",
+      "detail": "T3 Chat used 11 billion tokens in and 650 million out with Anthropic. OpenAI gets 2 to 4x more use for a bit over half the cost. They stopped caching on April 20th and the bill stayed the same or went slightly lower."
+    },
+    {
+      "t": 1129,
+      "lead": "Flagged prompts bill extra usage.",
+      "text": "Appending the Open Claw meta string to claude -p errors, or bills you if extra usage is on",
+      "detail": "With extra usage switched on, it charges even when the subscription limits are untouched."
+    },
+    {
+      "t": 1228,
+      "lead": "A commit message alone triggers it.",
+      "text": "Empty repo, Open Claw string as the first commit, and claude -p hi got the same billing",
+      "detail": "Claude Code puts recent git history in its system prompt and also scans that prompt for Open Claw and Hermes. Hermes.md is the spec file for Hermes Agent ([22:30](https://youtu.be/J8O9LLpJNrg?t=1350))."
+    },
+    {
+      "t": 1504,
+      "lead": "Refunds don't fix the cause.",
+      "text": "Thor blamed harness detection mixed with git status and offered refunds plus a month of credits",
+      "detail": "\"There's a certain class of bugs that suggests the thing you're trying to do is a bad idea.\""
+    },
+    {
+      "t": 1726,
+      "lead": "He blames Dario's view of engineers.",
+      "text": "Claims Dario never talks about Claude Code and left OpenAI over working under engineers",
+      "detail": "He says Claude Code staff either know it's bad and are staying to vest, or are part of the problem."
+    },
+    {
+      "t": 1859,
+      "lead": "Anthropic's billing locked out T3 Chat.",
+      "text": "Its own automatic rebill failed, then it emailed saying T3 hadn't paid",
+      "detail": ""
+    },
+    {
+      "t": 1970,
+      "lead": "OpenAI listens, so he prefers it.",
+      "text": "Costs him a bit over half as much and connects him with researchers about 5.5 issues",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

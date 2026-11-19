@@ -1,0 +1,392 @@
+{
+  "video": {
+    "id": "J8O9LLpJNrg",
+    "title": "Seriously, Anthropic??",
+    "url": "https://youtu.be/J8O9LLpJNrg",
+    "date": "2026-05-01",
+    "duration": 2079,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Anthropic billing issue"
+      },
+      {
+        "start": 125,
+        "title": "Sponsor: Kilo Code"
+      },
+      {
+        "start": 182,
+        "title": "Claude subscription mechanics"
+      },
+      {
+        "start": 355,
+        "title": "The technical failures of caching"
+      },
+      {
+        "start": 770,
+        "title": "Comparing Anthropic to OpenAI"
+      },
+      {
+        "start": 949,
+        "title": "The Hermes MD demonstration"
+      },
+      {
+        "start": 1330,
+        "title": "Reflecting on poor engineering"
+      },
+      {
+        "start": 1505,
+        "title": "The cultural rot at Anthropic"
+      },
+      {
+        "start": 1737,
+        "title": "Final thoughts on leadership"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 118,
+      "title": "Anthropic billing users over a commit message",
+      "summary": "Claude Code already bills differently based on system prompt to block tools like Open Claw. A user on the $200 Max plan was billed $200 with full usage remaining because a commit message mentioned Hermes.md.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Open Claw",
+        "Hermes Agent",
+        "Opus 4.7"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Theo's Open Claw pings alone cost about $5 a day of Opus 4.7 inference through a separate service.",
+          "kind": "claim"
+        },
+        {
+          "t": 71,
+          "text": "A Max subscriber was billed $200 because a commit message contained Hermes.md.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 118,
+      "end": 184,
+      "title": "Kilocode sponsor read",
+      "summary": "Kilocode offers one subscription covering inference across its VS Code and JetBrains extensions, CLI, and a hosted OpenClaw assistant that spins up infrastructure for you.",
+      "kind": "sponsor",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Kilocode",
+        "OpenClaw"
+      ],
+      "claims": []
+    },
+    {
+      "start": 184,
+      "end": 346,
+      "title": "Max 20x plan value and usage limits",
+      "summary": "The $200 Max 20x plan gives about $500 of API-priced inference per week, roughly $2,000 a month, at Opus API prices of $5 in and $25 out per million tokens. Theo finds the separate session, weekly, Sonnet-only and Claude Design limits confusing and says he uses about $50 a month, so Anthropic profits on him.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Design",
+        "Opus 4.7",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 299,
+          "text": "Hitting the weekly limit every week on the $200 plan amounts to roughly a 10x discount versus API pricing.",
+          "kind": "claim"
+        },
+        {
+          "t": 322,
+          "text": "Anthropic restricts third-party tools because automated use pushes subscribers closer to their limits.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 612,
+      "title": "How prompt caching works",
+      "summary": "Theo explains caching as snapshotting computed state from input tokens, like hibernating RAM, which saves compute and speeds responses but breaks if earlier history changes. He steelmans that Claude Code should cache better than generic tools like Open Code, making third-party use costlier for Anthropic.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code",
+        "Open Claw"
+      ],
+      "claims": [
+        {
+          "t": 568,
+          "text": "In principle Claude Code should cache better than Open Code because it is built for Anthropic's servers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 612,
+      "end": 768,
+      "title": "Anthropic undermines its own caching argument",
+      "summary": "Anthropic quietly cut cache duration from an hour to 5 minutes and broke caching in a regression that drained usage. Theo argues they should meter usage and recommend Claude Code, and theorizes they can't because Claude Code caches as badly as other tools.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Open Code",
+        "Pi"
+      ],
+      "claims": [
+        {
+          "t": 657,
+          "text": "Anthropic reduced cache time from one hour to five minutes without announcement.",
+          "kind": "claim"
+        },
+        {
+          "t": 745,
+          "text": "Theo theorizes Claude Code caches as badly or worse than third-party tools, so Anthropic can't penalize poor caching.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 768,
+      "end": 948,
+      "title": "T3 Chat's Anthropic bill and cache writes",
+      "summary": "T3 Chat used 11 billion tokens in and 650 million out with Anthropic in April, costing $40,000, while OpenAI usage is 2 to 4x higher at a bit over half the cost. Prompt cache writes were about half the Anthropic bill, so on April 20th they stopped caching and costs stayed the same or dropped slightly.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "Anthropic",
+        "OpenAI",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 856,
+          "text": "Anthropic charges for cache writes while Google and OpenAI cache automatically.",
+          "kind": "claim"
+        },
+        {
+          "t": 881,
+          "text": "One day's T3 Chat costs were $300 input, $500 output and $970 cache writes.",
+          "kind": "claim"
+        },
+        {
+          "t": 881,
+          "text": "Turning off Anthropic caching did not meaningfully change T3 Chat's bill.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 948,
+      "end": 1129,
+      "title": "Claude -p and appended system prompts",
+      "summary": "Theo calls Claude Code the worst harness for Opus, then demos claude -p for programmatic prompts and --append-system-prompt, which tools like Open Claw use to wrap Claude Code.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Claw",
+        "Cursor",
+        "Pi"
+      ],
+      "claims": [
+        {
+          "t": 971,
+          "text": "Every other harness performs better at coding than Claude Code when running Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1129,
+      "end": 1318,
+      "title": "Demo: commit message triggers extra usage billing",
+      "summary": "Appending the Open Claw inbound meta string errors or bills extra usage even with limits available. In an empty repo with only that string as a commit message, claude -p hi hit the same billing, which Theo calls incompetence.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Claw",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1196,
+          "text": "With extra usage enabled, disliked system prompt content bills you money before subscription limits are hit.",
+          "kind": "claim"
+        },
+        {
+          "t": 1251,
+          "text": "A commit message containing the Open Claw string alone is enough to trigger extra billing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1318,
+      "end": 1504,
+      "title": "Git status in prompt meets harness detection",
+      "summary": "Claude Code injects recent git history into its system prompt while also scanning it for phrases like Open Claw or Hermes. Hermes Agent, an open source Open Claw alternative, uses a Hermes.md spec file, so a commit mentioning it cost the user $200.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Hermes Agent",
+        "Open Claw",
+        "CC history",
+        "Pi"
+      ],
+      "claims": [
+        {
+          "t": 1409,
+          "text": "Anthropic's API reads system prompt text and routes requests to different billing if it finds disliked content.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1504,
+      "end": 1660,
+      "title": "Anthropic's response and why the bug matters",
+      "summary": "Thor apologized, blamed third-party harness detection combined with git status, and promised refunds plus a month of credits. Theo says the bug class shows the detection approach itself is wrong and the product is rotting from hostility to third-party harnesses.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1548,
+          "text": "Some bugs indicate the feature itself is a bad idea and should be removed rather than fixed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1660,
+      "end": 1859,
+      "title": "Anthropic employees and Dario's disdain for engineers",
+      "summary": "Theo says Claude Code staff either stay to collect vesting or are part of the problem. He claims Dario never talks about Claude Code, unlike Sam Altman with Codex, left OpenAI because he disliked working under engineers, and that disdain flows down to users.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Dario Amodei",
+        "Sam Altman",
+        "Greg Brockman",
+        "Codex",
+        "Claude Code",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1749,
+          "text": "The only public mention of Claude Code by Dario that Theo found is a single Reddit comment.",
+          "kind": "claim"
+        },
+        {
+          "t": 1770,
+          "text": "Dario left OpenAI because he disliked working under engineers, not for safety reasons.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1859,
+      "end": 1970,
+      "title": "Anthropic billing failure locked out T3 Chat",
+      "summary": "T3 Chat users lost Anthropic models after Anthropic's own automatic rebill failed and then sent emails saying T3 hadn't paid. Theo tells Anthropic engineers they should feel bad and says he is done holding back.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Chat",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1882,
+          "text": "Anthropic's automatic rebill failed, blocking T3 Chat from Anthropic models and triggering nonpayment emails.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1970,
+      "end": 2080,
+      "title": "Why Theo prefers OpenAI",
+      "summary": "Theo pays OpenAI a bit over half what he pays Anthropic and says OpenAI listens, connects him with researchers about 5.5 issues, and fixes problems. He ends declaring Anthropic an enemy despite spending $40,000 a month there.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1992,
+          "text": "Theo expects GPT-5.6 to fix issues he raised with 5.5 because OpenAI researchers engaged with his feedback.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 118,
+      "name": "Kilocode",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One subscription covers inference across its VS Code and JetBrains extensions, CLI, and a managed hosted OpenClaw assistant."
+    }
+  ]
+}
