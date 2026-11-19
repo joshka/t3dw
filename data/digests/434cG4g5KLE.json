@@ -1,0 +1,65 @@
+{
+  "id": "434cG4g5KLE",
+  "tldr": "Theo says engineers should keep reading critical code but generate far more throwaway code to verify it.",
+  "watch": "<b>Skim 5:35–14:05</b> for the core argument and examples",
+  "summary": "Theo says most engineers read too large a share of their code and don't generate enough of it. He concedes that if one wrong line could kill people, every shipped line should be read. Even then, he argues, each critical line should have 100 to 10,000 lines of throwaway code checking it, such as custom debuggers, runtimes, logging and stress tests. At Twitch he read about 1,000 lines a day and wrote 200. Now he reads about the same but generates 2,000+, mostly to test ideas that never get merged. He sorts code into tiers from slop nobody should read down to death-critical code, and says everyone should now write in all of them.",
+  "points": [
+    {
+      "t": 134,
+      "lead": "Everyone overrates their own code.",
+      "text": "Code sits on a spectrum from a one-viewer slop site to pacemaker firmware",
+      "detail": "People assume anyone they disagree with sits below them on the spectrum, which he says makes the AI-code debate nearly impossible. He puts his own code low on it."
+    },
+    {
+      "t": 288,
+      "lead": "Critical code should be read.",
+      "text": "If one wrong line could kill people, read every shipped line",
+      "detail": "He adds that code is useful for things other than shipping, and less important code can verify the important code."
+    },
+    {
+      "t": 335,
+      "lead": "He reads the same, generates far more.",
+      "text": "Twitch: read 1,000, wrote 200, merged 100. Now: read 1,000, generate 2,000+, merge 500",
+      "detail": "Most of the generated code is never put up for review and only exists to test ideas."
+    },
+    {
+      "t": 522,
+      "lead": "Critical code needs verification slop.",
+      "text": "Each line should have 100 to 10,000 lines of throwaway code checking it",
+      "detail": "He answers a financial ERP developer with custom debuggers, runtimes, logging and tools that introspect test runs. If the verification layer is also too important for AI, abstract one layer higher."
+    },
+    {
+      "t": 685,
+      "lead": "Keep hand verification, add exploration.",
+      "text": "Hand-verify 80 to 100 lines, review 400, generate 800 slop lines in a separate repo",
+      "detail": "He wrote 10,000 lines of JavaScript to organize about 100 files ([13:41](https://youtu.be/434cG4g5KLE?t=821)). \"I'm telling you to make more cheap code\" ([16:24](https://youtu.be/434cG4g5KLE?t=984))."
+    },
+    {
+      "t": 893,
+      "lead": "Cheap code he now writes.",
+      "text": "Custom lint rules, one-off debuggers, React compiler hooks, Codex stress tests on AWS",
+      "detail": ""
+    },
+    {
+      "t": 1007,
+      "lead": "Code falls into tiers A to D.",
+      "text": "From slop nobody should read down to death-critical code, most people live in between",
+      "detail": "Hand-writing made anything outside tier D feel not worth the effort. Now he says everyone should write code in all four tiers."
+    },
+    {
+      "t": 1190,
+      "lead": "He tests Lakebed APIs with dumb agents.",
+      "text": "Reads every signature, then has 10 agents on Grok models build on new APIs",
+      "detail": "If the dumb models can't use the API, he fixes it. Dax asks agents for per-file summaries instead of reading diffs. Pacemaker teams could have agents slop-port Go to Rust and run the tests ([22:05](https://youtu.be/434cG4g5KLE?t=1325))."
+    },
+    {
+      "t": 1394,
+      "lead": "Use AI to review code.",
+      "text": "Multiple agents verify his code deeply before his team sees it",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

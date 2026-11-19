@@ -1,0 +1,314 @@
+{
+  "video": {
+    "id": "434cG4g5KLE",
+    "title": "Write Code You Will Never Read Again",
+    "url": "https://youtu.be/434cG4g5KLE",
+    "date": "2026-07-22",
+    "duration": 1451,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The debate on code reading"
+      },
+      {
+        "start": 74,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 136,
+        "title": "The importance spectrum"
+      },
+      {
+        "start": 269,
+        "title": "The shift in code generation"
+      },
+      {
+        "start": 480,
+        "title": "Using slop for verification"
+      },
+      {
+        "start": 660,
+        "title": "Rethinking verification"
+      },
+      {
+        "start": 836,
+        "title": "Infinite code generation"
+      },
+      {
+        "start": 1018,
+        "title": "Defining the tiers of code"
+      },
+      {
+        "start": 1180,
+        "title": "Practical application"
+      },
+      {
+        "start": 1403,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Thesis on reading less, generating more code",
+      "summary": "Theo argues most engineers read too high a percentage of their code and, more importantly, aren't generating enough code yet. The video grew from his tweet asking how much better models must get before people stop reading code.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Most engineers, including those on critical systems, read too high a percentage of the code involved in their work.",
+          "kind": "claim"
+        },
+        {
+          "t": 45,
+          "text": "Engineers are not generating enough code yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 134,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS offers AuthKit for framework auth UI, an admin portal for onboarding enterprise IT teams, and the Auth MD standard for agent signups, adopted by Cloudflare, Resend and Monday.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Cloudflare",
+        "Resend",
+        "Monday"
+      ],
+      "claims": []
+    },
+    {
+      "start": 134,
+      "end": 266,
+      "title": "The importance-of-code spectrum",
+      "summary": "Software sits on a spectrum from a one-viewer slop website to pacemaker firmware. Theo places his own code low on it and says people overrate where their code sits and look down on everyone below, which stalls the AI-code debate.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 199,
+          "text": "Many developers think their code is further along the importance spectrum than it is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 266,
+      "end": 335,
+      "title": "Granting that every line matters",
+      "summary": "Theo concedes that if one wrong line could kill people, every shipped line should be read. He adds that code is useful beyond shipping, and less important code can verify the important code.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 288,
+          "text": "If one wrong line could kill people, you should read every line of code that ships.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 311,
+          "text": "Nobody's code is 100% mission critical, and less important code can be written to verify critical code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 522,
+      "title": "Reading versus writing ratios, Twitch then and now",
+      "summary": "At Twitch he read about 1,000 lines a day, wrote 200 and merged 100. Now he still reads about 1,000 but generates 2,000+ and merges around 500, with most generated code used to test ideas rather than merged.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "If writing code hasn't changed for you yet, you're not very good at your job right now.",
+          "kind": "claim"
+        },
+        {
+          "t": 498,
+          "text": "Code is much cheaper now, so you should generate more of it than before.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 522,
+      "end": 662,
+      "title": "Critical code needs huge amounts of verification slop",
+      "summary": "Responding to a financial ERP developer, Theo says critical code should have 100 to 10,000 lines of throwaway code verifying each line: custom debuggers, runtimes, logging and tools that introspect test runs, abstracting a layer higher if needed.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 547,
+          "text": "Every line of critical code should have 100 to 10,000 lines of throwaway code verifying it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 594,
+          "text": "Code too important for AI to touch is important enough to warrant AI-built verification systems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 662,
+      "end": 845,
+      "title": "Keep hand verification, add generated exploration",
+      "summary": "A viewer says 80% of his generated code goes into test harnesses. Theo's example: write and verify 80 to 100 critical lines by hand, review 400, and generate 800 slop lines in a separate repo to test assumptions. He wrote 10,000 lines of JavaScript to organize about 100 files.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 775,
+          "text": "He is not telling anyone to merge slop or change how they verify production code.",
+          "kind": "claim"
+        },
+        {
+          "t": 821,
+          "text": "10,000 lines to organize 100 files only makes sense once code is free to generate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 845,
+      "end": 1007,
+      "title": "Examples of cheap code for verification",
+      "summary": "He now generates custom lint rules, one-off debuggers and React compiler hooks, and has Codex spin up AWS resources to stress test his systems. He says the era of every line being precious is over and people should make more cheap code.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Codex",
+        "AWS",
+        "Claude Code",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 845,
+          "text": "Engineers who can't use cheap code generation to verify existing systems are not creative.",
+          "kind": "claim"
+        },
+        {
+          "t": 984,
+          "text": "If you're still reading all of the code, you're not generating enough of it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1007,
+      "end": 1190,
+      "title": "Funnel of code importance tiers",
+      "summary": "Theo draws a funnel from tier A slop nobody should read down to tier D death-critical code, with most viewers living in the middle tiers. Hand-writing made non-D code not worth producing; now everyone should write in all tiers.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "code-review"
+      ],
+      "things": [
+        "Lovable"
+      ],
+      "claims": [
+        {
+          "t": 1121,
+          "text": "Engineers should write code across all importance tiers, not just one.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1190,
+      "end": 1394,
+      "title": "How he applies tiers to Lakebed and T3 Code",
+      "summary": "Dax asks agents for per-file summaries instead of reading diffs. Theo reads every Lakebed function signature and API definition, then spins up 10 agents on dumber Grok models to build on new APIs; if they fail, he fixes the API. Pacemaker teams could slop-test theories or slop-port Go to Rust.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "t3-code",
+        "other-models"
+      ],
+      "things": [
+        "Lakebed",
+        "T3 Code",
+        "Grok",
+        "Dax"
+      ],
+      "claims": [
+        {
+          "t": 1235,
+          "text": "He reads every function signature and API definition in Lakebed.",
+          "kind": "claim"
+        },
+        {
+          "t": 1257,
+          "text": "Having dumb models build on a new API tests whether the API is usable.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1394,
+      "end": 1458,
+      "title": "AI review and closing call to be creative",
+      "summary": "He has multiple agents verify code deeply before his team sees it and recommends AI code review. He closes by urging people to treat code as disposable for testing theories.",
+      "kind": "outro",
+      "topics": [
+        "code-review"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1394,
+          "text": "Use AI to review your code before bothering human reviewers.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims AuthKit handles framework auth UI, the admin portal lets IT teams self-onboard, and Auth MD lets agents sign up."
+    }
+  ]
+}
