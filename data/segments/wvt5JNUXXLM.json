@@ -1,0 +1,335 @@
+{
+  "video": {
+    "id": "wvt5JNUXXLM",
+    "title": "The Future of TypeScript",
+    "url": "https://youtu.be/wvt5JNUXXLM",
+    "date": "2026-02-20",
+    "duration": 1800,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why TypeScript matters"
+      },
+      {
+        "start": 33,
+        "title": "The history of adoption"
+      },
+      {
+        "start": 74,
+        "title": "Current state and issues"
+      },
+      {
+        "start": 133,
+        "title": "Sponsor: Clerk"
+      },
+      {
+        "start": 230,
+        "title": "Expanding JavaScript"
+      },
+      {
+        "start": 376,
+        "title": "Scaling and type safety"
+      },
+      {
+        "start": 462,
+        "title": "Performance challenges"
+      },
+      {
+        "start": 529,
+        "title": "Compiler speed issues"
+      },
+      {
+        "start": 637,
+        "title": "Future TypeScript goals"
+      },
+      {
+        "start": 746,
+        "title": "TypeScript 6 vs 7"
+      },
+      {
+        "start": 846,
+        "title": "The Go port benefits"
+      },
+      {
+        "start": 887,
+        "title": "Inference edge cases"
+      },
+      {
+        "start": 1169,
+        "title": "New JS features"
+      },
+      {
+        "start": 1216,
+        "title": "Declarations and strictness"
+      },
+      {
+        "start": 1339,
+        "title": "Ecosystem shifts"
+      },
+      {
+        "start": 1424,
+        "title": "Breaking changes"
+      },
+      {
+        "start": 1555,
+        "title": "Deprecations and agents"
+      },
+      {
+        "start": 1645,
+        "title": "Next steps for typescript"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 132,
+      "title": "Why TypeScript exists and its remaining problems",
+      "summary": "TypeScript was built by Microsoft to use JavaScript at scale, took off after Google's Angular adopted it, and now dominates web code. It still has issues like non-strict defaults, slow compilation on large codebases and odd inference, which TypeScript 6 and 7 aim to fix.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "TypeScript",
+        "Microsoft",
+        "Angular",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Google adopted TypeScript through Angular before Microsoft meaningfully did.",
+          "kind": "claim"
+        },
+        {
+          "t": 110,
+          "text": "The 5 to 6 to 7 roadmap will deliver a much faster and more reliable TypeScript.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 132,
+      "end": 224,
+      "title": "Clerk sponsor read",
+      "summary": "Theo says Opus 4.5 added Clerk auth in one shot across Convex, a web app and a mobile app in a monorepo. The read covers built-in subscriptions and multi-tenant API key management with a drop-in UI component.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "Opus 4.5",
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 511,
+      "title": "TypeScript widened what JavaScript can be used for",
+      "summary": "Using a spectrum of apps, Theo argues V8, Node, Electron and TypeScript pushed the line where JavaScript is viable far to the right, so most apps can and should use TypeScript. Solving the small-app problem grew TypeScript into huge codebases, even Doom rendered in the type system.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "V8",
+        "Node",
+        "Electron",
+        "Bun",
+        "Doom"
+      ],
+      "claims": [
+        {
+          "t": 378,
+          "text": "Most apps not only could but probably should be written in TypeScript.",
+          "kind": "claim"
+        },
+        {
+          "t": 400,
+          "text": "Fewer and fewer projects need native languages like Go, Rust or C++.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 511,
+      "end": 649,
+      "title": "TypeScript type checking is too slow",
+      "summary": "The type checker is mostly a single 55,000 line, 3 MB file that breaks GitHub's viewer, and JavaScript is poorly suited to compiler workloads. At Twitch, two years into a TypeScript and React rewrite, dev startup took 5 minutes; Microsoft's goals are better defaults, faster checking and better errors for humans and agents.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Twitch",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 582,
+          "text": "JavaScript is a terrible language for writing compilers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 649,
+      "end": 740,
+      "title": "Why the Go port makes sense",
+      "summary": "TypeScript is being ported to Go. Theo argues Go's garbage collection pauses don't matter for compilers, and Go is flexible enough to model JavaScript's quirks.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Go",
+        "Rust",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 671,
+          "text": "Go is the right choice for porting TypeScript because compilers don't care about garbage collection spikes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 740,
+      "end": 873,
+      "title": "TypeScript 6 as the bridge to TypeScript 7",
+      "summary": "TypeScript 6 cleans up tech debt and is the last JavaScript-based release; TypeScript 7 is the Go version. Theo's team already uses TypeScript Go, which is over 10x faster but crashes and leaks memory sometimes, and Go's shared memory multi-threading is easier than in Rust.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "TypeScript 6",
+        "TypeScript 7",
+        "TypeScript Go"
+      ],
+      "claims": [
+        {
+          "t": 784,
+          "text": "TypeScript Go is more than 10 times faster than the current compiler.",
+          "kind": "claim"
+        },
+        {
+          "t": 807,
+          "text": "The JavaScript-based TypeScript could be deprecated by end of year in favor of the Go version.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 873,
+      "end": 1166,
+      "title": "UploadThing inference bug tangent",
+      "summary": "Theo revisits a 2023 UploadThing inference problem where omitting an annotation in an object's method broke generic inference between sibling functions, forcing a builder pattern. Testing the nightly, the fix only goes one layer deep and relates to arrow versus method syntax, so it doesn't solve his case.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "UploadThing",
+        "Trash",
+        "Matt Pocock",
+        "TS Playground"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1166,
+      "end": 1347,
+      "title": "Subpath imports and stable type ordering",
+      "summary": "TypeScript 6 supports Node subpath imports starting with #/ and simplifies module resolution. A stable type ordering flag makes union ordering deterministic to match TypeScript 7's parallel checking, at up to 25% slowdown; also ES2025 options, Temporal types, map upsert and RegExp.escape.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "TypeScript 6",
+        "Node",
+        "Temporal"
+      ],
+      "claims": [
+        {
+          "t": 1190,
+          "text": "Specs and standards matter more than ever because that is what LLMs will use.",
+          "kind": "claim"
+        },
+        {
+          "t": 1302,
+          "text": "The stable type ordering flag can slow type checking by up to 25%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1347,
+      "end": 1642,
+      "title": "TypeScript 6 breaking changes and new defaults",
+      "summary": "Strict now defaults to true, module to ESNext, target to the current ES year, types to an empty array and rootDir to the current directory. ES5, downlevelIteration, AMD/UMD/SystemJS, baseUrl, outFile and module-keyword namespaces are deprecated, and running tsc on a file now warns that tsconfig is ignored, which helps agents.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "TypeScript 6",
+        "TypeScript 7",
+        "Matt Pocock"
+      ],
+      "claims": [
+        {
+          "t": 1416,
+          "text": "Anything deprecated in TypeScript 6 will not work in TypeScript 7.",
+          "kind": "claim"
+        },
+        {
+          "t": 1619,
+          "text": "The TypeScript team prioritizes clearer errors and steering agents over new features.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1642,
+      "end": 1797,
+      "title": "What's next for TypeScript 7",
+      "summary": "TypeScript 6 is feature stable with no planned 6.1, and native preview nightlies plus a VS Code extension are available. Official TypeScript has 120M+ weekly downloads versus over 2M for TypeScript Go, editor features already work, and Theo calls TypeScript the best language for AI.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "TypeScript Go",
+        "VS Code",
+        "TypeScript 7"
+      ],
+      "claims": [
+        {
+          "t": 1686,
+          "text": "The default TypeScript will soon be the Go-based version 7.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1753,
+          "text": "Open source projects should follow TypeScript's model of focusing on giving agents better context over new APIs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1775,
+          "text": "TypeScript is the best possible language for AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1797,
+      "end": 1800,
+      "title": "Sign-off",
+      "summary": "Theo asks for viewer opinions and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 132,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Opus 4.5 added Clerk auth in one shot across Convex, web and mobile apps in his monorepo; read also claims built-in subscriptions and API keys."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "wvt5JNUXXLM",
+  "tldr": "TypeScript 6 cleans up defaults and old options so TypeScript 7, the much faster Go port, can take over.",
+  "watch": "<b>Skim 8:31–27:20</b> for the TS 6/7 changes, 14:33–19:26 is an optional UploadThing tangent",
+  "summary": "TypeScript is being ported to Go, and that port becomes TypeScript 7. TypeScript 6, now in beta, is the last release on the JavaScript codebase. Its job is to cut tech debt and close the drift with the Go version. It turns on strict by default, modernises other defaults and deprecates ES5, AMD/UMD, baseUrl and outFile, none of which will work in 7. Theo's team already uses TypeScript Go, which he says is over 10x faster but sometimes crashes and leaks memory. He thinks the TypeScript team's focus on clearer errors and steering agents is a model for other projects, and calls TypeScript the best language for AI.",
+  "points": [
+    {
+      "t": 511,
+      "lead": "Type checking is too slow.",
+      "text": "Most of the checker is one 55,000 line, 3 MB file, and JS is bad for compilers",
+      "detail": "At Twitch, two years into a TypeScript and React rewrite, it took 5 minutes from npm run dev to a working dev environment."
+    },
+    {
+      "t": 649,
+      "lead": "Go suits the compiler port.",
+      "text": "Garbage collection pauses don't matter to compilers, and Go tolerates JavaScript's quirks",
+      "detail": "Go also allows shared memory multi-threading that Rust would fight hard against ([13:49](https://youtu.be/wvt5JNUXXLM?t=829))."
+    },
+    {
+      "t": 740,
+      "lead": "TS 6 is the bridge to TS 7.",
+      "text": "TS 6 is the last JavaScript-based release, TS 7 is the Go version",
+      "detail": "Theo's team already uses TypeScript Go. \"It randomly crashes and has memory leaks here and there\" but it is 10+ times faster. He hopes the JS version is deprecated by the end of the year."
+    },
+    {
+      "t": 873,
+      "lead": "His UploadThing inference bug isn't fixed.",
+      "text": "The nightly fix only goes one layer deep, so UploadThing still needs its builder pattern",
+      "detail": "The bug from 2023 broke generic inference between sibling functions in an object when an annotation was omitted. The change he found concerns arrow functions versus method syntax."
+    },
+    {
+      "t": 1169,
+      "lead": "Subpath imports and stable type ordering.",
+      "text": "#/ imports now work, and a flag makes union ordering match TS 7's parallel checker",
+      "detail": "The stable type ordering flag can slow type checking by up to 25%. Also new are ES2025 options, Temporal types, map upsert methods and RegExp.escape."
+    },
+    {
+      "t": 1416,
+      "lead": "Strict is finally on by default.",
+      "text": "Module defaults to ESNext, target to the current ES year, types to an empty array",
+      "detail": "rootDir now defaults to the current directory and noUncheckedSideEffectImports is on. Anything deprecated in 6 will not work in 7."
+    },
+    {
+      "t": 1532,
+      "lead": "Old options are deprecated.",
+      "text": "ES5, downlevelIteration, AMD/UMD/SystemJS, baseUrl, outFile and module-keyword namespaces",
+      "detail": "Running tsc on a single file now warns that tsconfig is being ignored, which helps agents notice ([26:38](https://youtu.be/wvt5JNUXXLM?t=1598))."
+    },
+    {
+      "t": 1642,
+      "lead": "No TypeScript 6.1 is planned.",
+      "text": "TS 6 is feature stable, and TS 7 native preview nightlies and a VS Code extension are out",
+      "detail": "Official TypeScript gets 120M+ weekly downloads and TypeScript Go over 2M. Editor features like go to definition, find all references and rename already work in the Go version."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
