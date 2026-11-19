@@ -1,0 +1,419 @@
+{
+  "video": {
+    "id": "TilDSWeiAlw",
+    "title": "The language holding our agents back.",
+    "url": "https://youtu.be/TilDSWeiAlw",
+    "date": "2026-04-07",
+    "duration": 1942,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The limitations of bash"
+      },
+      {
+        "start": 102,
+        "title": "Browser automation demo"
+      },
+      {
+        "start": 187,
+        "title": "Context and tokenization"
+      },
+      {
+        "start": 376,
+        "title": "The danger of over-context"
+      },
+      {
+        "start": 525,
+        "title": "Determinism vs randomness"
+      },
+      {
+        "start": 724,
+        "title": "Retrieval vs inference"
+      },
+      {
+        "start": 853,
+        "title": "Beyond bash for execution"
+      },
+      {
+        "start": 934,
+        "title": "Modern CI/CD alternatives"
+      },
+      {
+        "start": 1026,
+        "title": "The execution layer challenge"
+      },
+      {
+        "start": 1262,
+        "title": "TypeScript as an alternative"
+      },
+      {
+        "start": 1529,
+        "title": "Virtualization and safety"
+      },
+      {
+        "start": 1835,
+        "title": "Building the future of agents"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "From copy-pasting to agents running Bash",
+      "summary": "Early AI coding meant copying commands from ChatGPT and dumping code bases into prompts; today tools like Cursor, Claude Code and T3 Code let models run Bash on your machine. Theo's take is that Bash is a stepping stone and not enough.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "ChatGPT",
+        "Cursor",
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Bash is not enough as the way agents operate on systems; it is a stepping stone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 182,
+      "title": "Browserbase sponsor read with Wordle demo",
+      "summary": "Theo demos a Browserbase app where GPT-5.4 writes JavaScript executed in the browser instead of clicking, playing Wordle and solving it on the last guess despite repeating one guess.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "GPT-5.4",
+        "Wordle",
+        "Google Flights"
+      ],
+      "claims": []
+    },
+    {
+      "start": 182,
+      "end": 404,
+      "title": "How tokens and context windows work",
+      "summary": "LLMs are autocomplete over a context window of tokens. Using the OpenAI tokenizer, a code snippet takes 306 tokens with the new tokenizer versus far more with GPT-3's, which split each leading space; chat history steers what tokens come next.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "OpenAI",
+        "GPT-3"
+      ],
+      "claims": [
+        {
+          "t": 357,
+          "text": "Newer tokenizers group code into fewer, more meaningful tokens than GPT-3's tokenizer did.",
+          "kind": "claim"
+        },
+        {
+          "t": 381,
+          "text": "The tokens in chat history determine what the model is likely to generate next.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 404,
+      "end": 519,
+      "title": "Why dumping the whole code base fails",
+      "summary": "An eight-token prompt versus 1,200 tokens for one 155-line file shows how full-repo dumps hit 100k to 250k context limits and degrade output. Theo says Repomix-style dumps cost T3 Chat at least $100,000 when it priced per message.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Repomix",
+        "T3 Chat",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 428,
+          "text": "Models get much dumber as context approaches the limit.",
+          "kind": "claim"
+        },
+        {
+          "t": 451,
+          "text": "Repomix usage cost T3 Chat at least $100,000 when users pasted whole code bases under per-message pricing.",
+          "kind": "claim"
+        },
+        {
+          "t": 498,
+          "text": "Don't paste entire code bases into a model; it is expensive, slow and hurts quality.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 519,
+      "end": 855,
+      "title": "Bash lets models fetch only needed context",
+      "summary": "Humans find code via search rather than memory, and models have no memory between chats, so tools like Claude Code let them write grep commands. A deterministic grep of about seven tokens returning 30 tokens beats 100,000 tokens of context; more tokens means more randomness. Theo says Google optimized for long-context retrieval while OpenAI, Anthropic and Chinese labs optimized tool calling.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Claude Code",
+        "ThePrimeagen",
+        "Ripgrep",
+        "Gemini",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 720,
+          "text": "More tokens of context effectively means more randomness in model output.",
+          "kind": "claim"
+        },
+        {
+          "t": 812,
+          "text": "Teaching models to find context with tools is a huge reason they got better at coding.",
+          "kind": "claim"
+        },
+        {
+          "t": 833,
+          "text": "Google models remain bad because Google focused on long-context retrieval instead of tool calling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 855,
+      "end": 930,
+      "title": "What Bash can't do for agents",
+      "summary": "Problems include UI interaction, safe execution, needing a dedicated machine per agent, and Bash being a weak language. GPT-5.3 Codex often wrote Perl scripts to edit files instead of using the edit tool.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.3 Codex",
+        "Perl"
+      ],
+      "claims": [
+        {
+          "t": 900,
+          "text": "GPT-5.3 Codex liked to write Perl scripts to edit files rather than use the edit tool.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 930,
+      "end": 1023,
+      "title": "Depot sponsor read",
+      "summary": "Depot's CI explains why builds failed, offers an agent-ready CLI, SSH into running jobs, running actions with uncommitted local files, and pricing of .01 cents per second.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1023,
+      "end": 1165,
+      "title": "Bash as the first execution layer",
+      "summary": "Direct tool calls flooded context, so agents shifted to a single Bash tool. Theo cites a T3 Chat user whose 'engineer' customization made Gemini 3 Flash mention development in a cooking answer, showing Gemini uses everything in context including 1,000 tools.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "other-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1121,
+          "text": "Gemini models use any information in context even when irrelevant.",
+          "kind": "claim"
+        },
+        {
+          "t": 1144,
+          "text": "Giving a model one Bash tool beats giving it many specialized tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1165,
+      "end": 1341,
+      "title": "No standards for permissions in Bash",
+      "summary": "Quoting Reese, Bash lacks ways to share signed-in state and approvals across agents, mark actions destructive, or scope tools by team. Approval prompts numb users into running dangerously-skip-permissions, and vendor CLIs like Datadog, Google Workspace and Polymarket bloat context.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Reese",
+        "Cursor",
+        "Open Code",
+        "OpenClaw",
+        "Datadog",
+        "Google Workspace",
+        "Polymarket",
+        "Salesforce"
+      ],
+      "claims": [
+        {
+          "t": 1209,
+          "text": "Constant approval prompts increase danger because users learn to click yes reflexively.",
+          "kind": "claim"
+        },
+        {
+          "t": 1276,
+          "text": "There is no standard to know whether a Bash command is destructive or permitted.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1341,
+      "end": 1521,
+      "title": "MCP bloat and Cloudflare Code Mode",
+      "summary": "Theo dislikes MCP; Anthropic's example had 72,000 tokens, almost 40% of context, used by MCP definitions. Cloudflare's Code Mode turns MCP into TypeScript SDKs so models filter data in code, cutting average tokens from 43,500 to 27,000 and raising benchmark scores from 25.6 to 28.5.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "MCP",
+        "Anthropic",
+        "Cloudflare",
+        "Code Mode"
+      ],
+      "claims": [
+        {
+          "t": 1363,
+          "text": "Most MCP servers make the AI experience worse.",
+          "kind": "claim"
+        },
+        {
+          "t": 1499,
+          "text": "Code Mode cut average tokens from 43,500 to 27,000 and raised accuracy from 25.6 to 28.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1521,
+      "end": 1723,
+      "title": "TypeScript isolates, just-bash and just-js",
+      "summary": "TypeScript runs in isolates in V8, Node, Workers or browsers, so one kernel can safely serve hundreds of users without Docker. Vercel's just-bash fakes Bash in TypeScript, sparked Cloudflare drama, and Malte added just-js for sandboxed JS file system access in RAM.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "TypeScript",
+        "V8",
+        "Node",
+        "Cloudflare Workers",
+        "Vercel",
+        "just-bash",
+        "just-js",
+        "Malte"
+      ],
+      "claims": [
+        {
+          "t": 1543,
+          "text": "JavaScript isolates let one Linux kernel run hundreds of users' agent requests without Docker.",
+          "kind": "claim"
+        },
+        {
+          "t": 1701,
+          "text": "More tools will let agents believe they use a real computer while running in virtual sandboxes.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1723,
+      "end": 1836,
+      "title": "Portable TypeScript agent environments",
+      "summary": "Reese's vision of typed, shareable, lightweight environments configured by a TypeScript file; he built Executor, Dax is testing removing the Bash tool from Open Code, and sandboxes like Rivet and Daytona are emerging. Just-bash remains Theo's favorite.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Reese",
+        "Executor",
+        "Dax",
+        "Open Code",
+        "Rivet",
+        "Daytona",
+        "AI SDK",
+        "just-bash"
+      ],
+      "claims": [
+        {
+          "t": 1745,
+          "text": "A TypeScript file that configures an agent's environment is more appealing than shared Docker images.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1836,
+      "end": 1945,
+      "title": "Agent environments are still unsolved",
+      "summary": "Where agents run and what they may do remain open questions, like coding UIs. Theo urges viewers to build, fork T3 Code, and share their idea of the future sandbox.",
+      "kind": "outro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Steve Jobs"
+      ],
+      "claims": [
+        {
+          "t": 1904,
+          "text": "Fork T3 Code and experiment with these tools to find better solutions.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 101,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Demo shows GPT-5.4 writing JavaScript in a Browserbase session to play Wordle, with live session viewing and replays."
+    },
+    {
+      "t": 944,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Depot's CI explains failures, has an agent CLI, SSH access, local-file runs, and costs .01 cents per second."
+    }
+  ]
+}
