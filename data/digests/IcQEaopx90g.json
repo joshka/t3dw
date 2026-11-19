@@ -1,0 +1,65 @@
+{
+  "id": "IcQEaopx90g",
+  "tldr": "Cowork brings Claude Code to non-developers, but Theo found it buggy and prefers Clawdbot.",
+  "watch": "<b>Skim 13:34–21:47</b> for his hands-on tests",
+  "summary": "Anthropic released Cowork, a tab in the Claude desktop app that runs Claude Code in a sandboxed Ubuntu VM against folders you choose. Signing in and opening it was full of bugs, and Boris said Claude Code wrote all of Cowork. In Theo's tests it couldn't count his iMessages, which Claude Code did in seconds. Through Chrome it insisted his own X profile belonged to someone else. It did summarize his 28 GB downloads folder well. He thinks it will help non-technical people who work with lots of files, but prompt injection is still a real risk. He'll keep using Clawdbot and recommend Cowork to non-technical friends.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Claude Code isn't only for code.",
+      "text": "He uses it daily for iMessage queries, file hunting and other personal computer tasks",
+      "detail": "Most code his Claude Code writes is run once to do one thing and then thrown away ([11:16](https://youtu.be/IcQEaopx90g?t=676))."
+    },
+    {
+      "t": 222,
+      "lead": "Signing in was broken.",
+      "text": "An embedded Safari web view froze, blocked 1Password and passkeys, then showed three modals",
+      "detail": "Opening Cowork reloads the whole page. Boris said Claude Code wrote all of Cowork. Theo offers to fix Anthropic's UX, but only if they open source Claude Code."
+    },
+    {
+      "t": 519,
+      "lead": "It runs in an Ubuntu VM.",
+      "text": "Apple's virtualization framework, Ubuntu 22.04, separate network and PID namespaces",
+      "detail": "It is still vulnerable to file exfiltration through indirect prompt injection. Each thread appears to get its own virtual Linux session with your folders mounted ([21:47](https://youtu.be/IcQEaopx90g?t=1307))."
+    },
+    {
+      "t": 743,
+      "lead": "Labs is Anthropic's consumer push.",
+      "text": "OpenAI shipped many consumer products and earns far more from subscriptions",
+      "detail": "Cowork launched for $100 and $200 Max plans and was extended to Pro after the announcement got 47 million views."
+    },
+    {
+      "t": 814,
+      "lead": "It failed the iMessage test.",
+      "text": "Claude Code counted 4,546 messages in 30 days, Cowork couldn't, even with root folder access",
+      "detail": "Cowork only sees folders you select. He says many young people raised on Chromebooks and iPads don't understand file systems, so they won't know why it can't find things."
+    },
+    {
+      "t": 1038,
+      "lead": "Chrome control misread his profile.",
+      "text": "It said his own X profile, with 268K followers, belonged to someone else",
+      "detail": "It made him sign in again and approve permissions several times before it would read the page."
+    },
+    {
+      "t": 1152,
+      "lead": "The downloads summary worked.",
+      "text": "290 images, 32 PDFs, 38 videos, 21 zips in a 28 GB folder",
+      "detail": "He realized it could sort his Y Combinator demo day investment PDFs into his Notion tracker. He sees the most value for Zapier-style power users and executive assistants."
+    },
+    {
+      "t": 1439,
+      "lead": "Prompt injection is still a risk.",
+      "text": "A malicious file could make it send its context to an outside endpoint",
+      "detail": "He says Anthropic's warning skirts ownership. Simon Willison says it's unfair to ask non-programmers to watch for suspicious actions. Boris says web content is first summarized by a separate model with no tools."
+    },
+    {
+      "t": 1755,
+      "lead": "Clawdbot felt more like AGI.",
+      "text": "Pete's open source wrapper for Claude Code or Codex, controlled via Telegram, WhatsApp or iMessage",
+      "detail": "He runs it on a studio Mac Mini to clone repos and investigate bugs, though it burns through tokens. He thinks Cowork, built in about 2 weeks, was inspired by it."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

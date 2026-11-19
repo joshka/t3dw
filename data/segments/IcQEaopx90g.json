@@ -1,0 +1,445 @@
+{
+  "video": {
+    "id": "IcQEaopx90g",
+    "title": "Claude Cowork: a small taste of AGI",
+    "url": "https://youtu.be/IcQEaopx90g",
+    "date": "2026-01-17",
+    "duration": 1973,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Claude Cowork"
+      },
+      {
+        "start": 80,
+        "title": "Cowork features and demo"
+      },
+      {
+        "start": 155,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 217,
+        "title": "Installation and setup woes"
+      },
+      {
+        "start": 370,
+        "title": "Critique of user experience"
+      },
+      {
+        "start": 456,
+        "title": "File organization capabilities"
+      },
+      {
+        "start": 523,
+        "title": "Security architecture analysis"
+      },
+      {
+        "start": 586,
+        "title": "Pricing and market positioning"
+      },
+      {
+        "start": 634,
+        "title": "General agent functionality"
+      },
+      {
+        "start": 745,
+        "title": "Anthropic product strategy"
+      },
+      {
+        "start": 820,
+        "title": "Troubleshooting local access"
+      },
+      {
+        "start": 877,
+        "title": "The file system paradigm"
+      },
+      {
+        "start": 926,
+        "title": "Real world use cases"
+      },
+      {
+        "start": 1039,
+        "title": "Integrating browser control"
+      },
+      {
+        "start": 1064,
+        "title": "Advanced file analysis"
+      },
+      {
+        "start": 1306,
+        "title": "Using Claude artifacts"
+      },
+      {
+        "start": 1378,
+        "title": "Open source alternatives"
+      },
+      {
+        "start": 1420,
+        "title": "Security risks of prompt injection"
+      },
+      {
+        "start": 1629,
+        "title": "Connectors and skills"
+      },
+      {
+        "start": 1765,
+        "title": "Comparison with ClaudeBot"
+      },
+      {
+        "start": 1891,
+        "title": "Future of AI computing"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 154,
+      "title": "Using Claude Code for non-coding tasks",
+      "summary": "Theo uses Claude Code daily for personal computer tasks like querying his iMessage SQLite database and finding files in his downloads folder. Anthropic's new Cowork aims to bring this to non-terminal users; the preview shows question UI, to-do lists, Chrome control and deck generation despite Anthropic having no image model.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Cowork",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 110,
+          "text": "Anthropic is the only major lab that hasn't shipped an image model, so Cowork generates decks through code.",
+          "kind": "claim"
+        },
+        {
+          "t": 131,
+          "text": "Cowork feels like a first real taste of AGI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 154,
+      "end": 215,
+      "title": "G2I sponsor read",
+      "summary": "G2I offers a network of 8,000 experienced engineers who already use AI tools, aiming to go from signup to a filed PR within 7 days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 215,
+      "end": 452,
+      "title": "Broken sign-in flow in Claude desktop app",
+      "summary": "Installing the app forces sign-in through an embedded Safari web view that froze, blocks 1Password and passkeys, then shows three modals, a clipping icon and a full page reload when opening Cowork. Boris said Claude Code wrote all of Cowork; Theo offers to fix Anthropic's UX only if they open source Claude Code.",
+      "kind": "tangent",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude desktop app",
+        "Claude Code",
+        "Boris",
+        "Safari",
+        "1Password",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "claude.ai is probably the worst chat experience from a major lab.",
+          "kind": "claim"
+        },
+        {
+          "t": 429,
+          "text": "Theo will not help Anthropic fix their apps until they open source Claude Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 452,
+      "end": 608,
+      "title": "Desktop organizing demo and VM sandbox",
+      "summary": "Anthropic's demo organizes a messy desktop via terminal commands. Reverse engineering shows Cowork runs an Ubuntu 22.04 VM through Apple's virtualization framework with separate network and PID namespaces, though it remains vulnerable to file exfiltration via prompt injection.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude Cowork",
+        "Ubuntu",
+        "Apple Virtualization framework",
+        "Simon Willison",
+        "Josh Miller"
+      ],
+      "claims": [
+        {
+          "t": 563,
+          "text": "Cowork isolates network and processes, which Claude Code should also do or users should set up themselves in unsafe mode.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 585,
+          "text": "Claude's code execution environment is vulnerable to file exfiltration via indirect prompt injection.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 608,
+      "end": 743,
+      "title": "Simon Willison on Claude Code as general agent",
+      "summary": "Cowork launched for Max subscribers at $100 and $200 per month, then expanded to Pro after a post with 47 million views. Simon calls Claude Code a general agent disguised as a developer tool; Theo says most code his Claude Code writes is run once and thrown away. Simon used Cowork to find unpublished blog drafts.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Simon Willison",
+        "Claude Cowork",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 654,
+          "text": "Claude Code can do almost any computer task achievable by running code or terminal commands.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 743,
+      "end": 814,
+      "title": "Anthropic's weak consumer product history and Labs",
+      "summary": "OpenAI shipped many consumer products last year including a TikTok-style video app, a browser and an apps platform, giving it far higher subscription revenue. Anthropic introduced Labs to incubate products like Claude Code and Cowork.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "Anthropic Labs",
+        "ChatGPT",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 767,
+          "text": "OpenAI's subscription revenue is far higher than Anthropic's because it constantly ships consumer products.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 814,
+      "end": 1038,
+      "title": "iMessage test fails and normies lack files",
+      "summary": "Claude Code counted 4,546 iMessages in 30 days while Cowork could not, because it only sees folders you explicitly select. Theo argues many young users raised on Chromebooks and iPads don't understand file systems, invoking the XKCD tasks comic about invisible difficulty.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Cowork",
+        "Claude Code",
+        "iMessage",
+        "XKCD"
+      ],
+      "claims": [
+        {
+          "t": 995,
+          "text": "Non-technical users will expect Cowork to find docs in Notion or Google Drive and it won't, because those aren't local files.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1017,
+          "text": "Cowork only works on Mac and likely won't change soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1038,
+      "end": 1152,
+      "title": "Chrome connector misreads his Twitter profile",
+      "summary": "Using Claude in Chrome, Cowork needed re-sign-in and repeated permission prompts, then claimed Theo's own X profile with 268K followers belonged to someone else despite the edit profile button.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude in Chrome",
+        "Claude Cowork",
+        "X"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1152,
+      "end": 1307,
+      "title": "Downloads folder summary and real use cases",
+      "summary": "Cowork summarized his 28 GB downloads folder: 290 images, 32 PDFs, 38 videos, 21 zips and more. Theo realizes it could organize his Y Combinator demo day investment PDFs into his Notion tracker, and sees value for Zapier-style power users and executive assistants.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Cowork",
+        "Y Combinator",
+        "Notion",
+        "Zapier",
+        "IFTTT"
+      ],
+      "claims": [
+        {
+          "t": 1218,
+          "text": "AI coding tools are most useful for automating one-off computer tasks, not only codebase changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1307,
+      "end": 1439,
+      "title": "Per-session VMs, artifacts and open clones",
+      "summary": "Each Cowork thread appears to get its own virtual Linux session with mounted folders. Artifacts act as a normie version of Theo's scratch sandbox folder. Two separate open source clones both named Open Work launched the same day from LangChain and Accomplish.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Cowork",
+        "Claude Artifacts",
+        "Open Work",
+        "LangChain",
+        "Accomplish",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 1397,
+          "text": "Cowork is effectively Claude Code with a sandbox and extra UI tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1439,
+      "end": 1619,
+      "title": "Prompt injection risk in Cowork",
+      "summary": "A malicious file in downloads could hijack the agent to exfiltrate context. Theo criticizes Anthropic's wording that skirts ownership, Simon says telling non-programmers to watch for suspicious actions is unfair, and Boris describes summarizing web content with a tool-less model first.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Simon Willison",
+        "Boris",
+        "Claude in Chrome"
+      ],
+      "claims": [
+        {
+          "t": 1596,
+          "text": "People won't take prompt injection seriously until a high-profile incident happens.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1619,
+      "end": 1755,
+      "title": "Normies doing real work, connector confusion",
+      "summary": "Cowork lets non-technical people have AI act, not just write. A second iMessage attempt with root folder access still failed on macOS permissions, and Theo lists the confusing mix of skills, connectors, MCPs, plugins, desktop extensions and hooks.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Cowork",
+        "T3 Chat",
+        "ChatGPT",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 1710,
+          "text": "Cowork's strength will come mainly through connectors.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1755,
+      "end": 1935,
+      "title": "Clawdbot as the better taste of AGI",
+      "summary": "Clawdbot by Pete wraps Claude Code or Codex so you can message it via Telegram, WhatsApp or iMessage; Theo runs it on a studio Mac Mini with KVM to clone repos and investigate bugs. It is open source but burns tokens, and Theo thinks Cowork, built in about 2 weeks, was inspired by it.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Clawdbot",
+        "Pete",
+        "Claude Code",
+        "Codex",
+        "Open Code",
+        "Mac Mini",
+        "Claude Cowork"
+      ],
+      "claims": [
+        {
+          "t": 1868,
+          "text": "Theo highly recommends Clawdbot.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1889,
+          "text": "Cowork likely wouldn't exist if Clawdbot hadn't gone viral over the holidays.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1935,
+      "end": 1980,
+      "title": "Final thoughts and open source request",
+      "summary": "Theo will keep using Clawdbot but recommend Cowork to non-technical people, asks Anthropic to open source Claude Code, and predicts operating systems will change fundamentally.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Claude Cowork",
+        "Clawdbot",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1957,
+          "text": "The way people use operating systems will change fundamentally with AI.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 154,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hiring network of 8,000 experienced engineers using AI tools, aiming to get candidates filing PRs within 7 days of signup."
+    }
+  ]
+}
