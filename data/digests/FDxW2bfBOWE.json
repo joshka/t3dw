@@ -1,0 +1,71 @@
+{
+  "id": "FDxW2bfBOWE",
+  "tldr": "Theo lists Claude Code features he wants every other harness to copy, led by workflows.",
+  "watch": "<b>Skim 13:52–23:54</b> for workflows and the code Fable wrote",
+  "summary": "Theo has been running Fable through Claude Code heavily and has spent $1,400 on seven subscriptions for himself and his team. He found several things Claude Code does better than other harnesses. These include skills that run scripts on load, @ imports in CLAUDE.md, claude.local.md overrides, claude-cli:// deep links, /btw, --worktree and the fullscreen renderer. Most of the time goes to workflows, where Fable wrote 240 lines of throwaway code to audit 15 open PRs with staged subagents and burned usage fast. Mid-recording, news broke that Anthropic suspended Fable and Mythos access for foreign actors at the US government's direction. He says Claude Code isn't better overall and wants other harnesses to copy these features so he doesn't miss it.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Skills can run scripts on load.",
+      "text": "Script output lands in context, so his Repo Explorer skill lists ~/.explore/repos up front",
+      "detail": "If every harness supported this, the skill would be half the length and more reliable. Codex and Pi lack it. Joel Hooks made a Pi extension for it, which Mario disliked as insecure. Theo says it's no worse than NPM and belongs in the skills standard ([6:20](https://youtu.be/FDxW2bfBOWE?t=380))."
+    },
+    {
+      "t": 491,
+      "lead": "CLAUDE.md can import files.",
+      "text": "@agents.md makes CLAUDE.md a superset with Claude-only additions, no symlinks",
+      "detail": "Imports can recurse up to four hops, and relative paths resolve from the importing file. He says to handwrite CLAUDE.md and skip /init ([7:50](https://youtu.be/FDxW2bfBOWE?t=470))."
+    },
+    {
+      "t": 600,
+      "lead": "claude.local.md for personal rules.",
+      "text": "Add it to your global gitignore so your preferences don't affect the team",
+      "detail": ""
+    },
+    {
+      "t": 630,
+      "lead": "Deep links open sessions.",
+      "text": "claude-cli:// links can set a working directory or repo, and Codex has deep links too",
+      "detail": "He may add them to his HTML planning skill. They only work when the agent runs on the same machine you click from."
+    },
+    {
+      "t": 743,
+      "lead": "/btw asks side questions.",
+      "text": "A separate chat runs without interrupting the main task, and Codex now has /side",
+      "detail": "He also likes navigating between subagents and the --worktree flag for throwaway work in .claude/worktrees ([13:09](https://youtu.be/FDxW2bfBOWE?t=789))."
+    },
+    {
+      "t": 832,
+      "lead": "Workflows are the best feature.",
+      "text": "The agent writes code to run staged subagents, up to eight in parallel by default",
+      "detail": "His PR audit spawned 15 agents, one per open PR, with audit, rule and verify phases. With Fable one workflow cost about $100 per 10 minutes. Telling Fable to orchestrate Sonnet and Opus is cheaper ([18:13](https://youtu.be/FDxW2bfBOWE?t=1093))."
+    },
+    {
+      "t": 905,
+      "lead": "Use the fullscreen renderer.",
+      "text": "/tui fullscreen or CLAUDE_CODE_NO_FLICKER=1, at the cost of normal scrollback",
+      "detail": "Scrolling in tmux over SSH was broken, so he had an agent fix it."
+    },
+    {
+      "t": 1096,
+      "lead": "Fable wrote 240 lines of throwaway code.",
+      "text": "It prefetched GitHub data, clustered PRs and generated per-PR prompts as template functions",
+      "detail": "Fable is great at prompting Anthropic models and warns them about their usual mistakes. Usage hit 24% of his $200 plan's 5-hour window while he read the code. Opus praised GPT-written code and Fable hates it ([20:33](https://youtu.be/FDxW2bfBOWE?t=1233))."
+    },
+    {
+      "t": 1434,
+      "lead": "Switch accounts mid-run.",
+      "text": "Each new API request after a tool call uses the new login, so runs survive limits",
+      "detail": ""
+    },
+    {
+      "t": 1546,
+      "lead": "Rewind, /branch and remote control.",
+      "text": "Rewind can't really fast-forward; /remote-control drives the session from claude.ai or the phone app",
+      "detail": "He thinks Codex's remote control of the whole instance is better."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

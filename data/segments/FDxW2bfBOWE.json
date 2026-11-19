@@ -1,0 +1,428 @@
+{
+  "video": {
+    "id": "FDxW2bfBOWE",
+    "title": "I hated making this video...",
+    "url": "https://youtu.be/FDxW2bfBOWE",
+    "date": "2026-06-17",
+    "duration": 1667,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Claude Code"
+      },
+      {
+        "start": 74,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 157,
+        "title": "The power of custom skills"
+      },
+      {
+        "start": 461,
+        "title": "Mastering CLAUDE.md and imports"
+      },
+      {
+        "start": 637,
+        "title": "Deep linking sessions"
+      },
+      {
+        "start": 721,
+        "title": "Side-chat features"
+      },
+      {
+        "start": 780,
+        "title": "Advanced workflow orchestration"
+      },
+      {
+        "start": 913,
+        "title": "TUI and screen rendering"
+      },
+      {
+        "start": 1000,
+        "title": "Dynamic agent-led PR audits"
+      },
+      {
+        "start": 1445,
+        "title": "Managing account usage"
+      },
+      {
+        "start": 1541,
+        "title": "Conclusion and final features"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Why a video on Claude Code's good parts",
+      "summary": "Theo has been using Fable through Claude Code heavily, as much as when he got hooked on Opus 4.5, and found features it does better than other harnesses. Anthropic is not a sponsor; he has spent $1,400 on seven subscriptions for himself and his team.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5.2",
+        "Anthropic",
+        "Opus 4.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 67,
+      "end": 157,
+      "title": "Depot sponsor read",
+      "summary": "Depot builds Docker containers remotely with shared layer caching on its CDN, claiming up to 40x faster builds and CI up to 10x faster than GitHub Actions, with API and CLI access so agents can run CI in a loop.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Docker",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 202,
+      "title": "Goal: other harnesses should copy these",
+      "summary": "He wants other harnesses to steal Claude Code's good features so he doesn't miss it when using other tools.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "Other harnesses should copy Claude Code's best features.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 202,
+      "end": 359,
+      "title": "Skills that execute scripts on load",
+      "summary": "Claude Code skills can run scripts when loaded, injecting output into context. His Repo Explorer skill clones dependency repos into ~/.explore/repos and lists the cache contents up front, which would halve the skill and make it more reliable if other harnesses supported it.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Repo Explorer",
+        "Effect",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Script injection in skills would make his Repo Explorer skill half the length and more reliable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 459,
+      "title": "Skill script execution safety debate",
+      "summary": "Codex and Pi lack this; Joel Hooks made a Pi extension for skill interpolation, which Mario disliked as insecure. Theo argues arbitrary execution is no worse than NPM and the skills standard should adopt it.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "harnesses",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Codex",
+        "Pi",
+        "Open Code",
+        "Cursor",
+        "Joel Hooks",
+        "Mario",
+        "NPM"
+      ],
+      "claims": [
+        {
+          "t": 380,
+          "text": "Skills executing scripts is no less safe than what developers already accept with NPM.",
+          "kind": "claim"
+        },
+        {
+          "t": 403,
+          "text": "Script execution should become part of the skills standard.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 459,
+      "end": 630,
+      "title": "CLAUDE.md imports and local overrides",
+      "summary": "CLAUDE.md supports @path imports with up to four recursive hops, so importing agents.md makes it a superset with Claude-specific additions. claude.local.md, added to global gitignore, holds personal instructions; he says to handwrite CLAUDE.md rather than use /init.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "AGENTS.md",
+        "CLAUDE.md"
+      ],
+      "claims": [
+        {
+          "t": 470,
+          "text": "Don't use Claude Code's /init command; write CLAUDE.md by hand.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 538,
+          "text": "Importing @agents.md in CLAUDE.md avoids symlinks while allowing Claude-only additions.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 607,
+          "text": "Add claude.local.md to your global gitignore for personal preferences.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 630,
+      "end": 722,
+      "title": "Launching sessions from deep links",
+      "summary": "claude-cli:// links can open Claude Code sessions with a working directory or repo; Codex also has deep links that open in its app. He may add them to his HTML planning skill, though it only works when agents run on the same machine.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 722,
+      "end": 832,
+      "title": "/btw side questions, subagents, worktrees",
+      "summary": "/btw asks a side question without interrupting the main run; Codex now has /side. He also likes subagent navigation and the --worktree flag for throwaway work in .claude/worktrees.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 832,
+      "end": 987,
+      "title": "Starting a workflow and fullscreen mode",
+      "summary": "He asks for a workflow auditing open PRs and to print its code first; workflows use code mode so agents filter data programmatically. He also recommends the flickerless fullscreen renderer via /tui fullscreen or CLAUDE_CODE_NO_FLICKER=1, and had an agent fix tmux scrolling over SSH.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Claude Code",
+        "Ultracode",
+        "MCP",
+        "tmux"
+      ],
+      "claims": [
+        {
+          "t": 944,
+          "text": "Switch to Claude Code's fullscreen renderer if you can live without traditional scrollback.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 987,
+      "end": 1096,
+      "title": "How workflows run and their cost",
+      "summary": "Workflows run staged subagents, up to eight in parallel by default; this one spawned 15 agents, one per PR. With Fable a workflow cost about $100 per 10 minutes and usage climbed from 9% to 12% quickly; orchestrating Sonnet and Opus is cheaper.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5.2",
+        "Sonnet 5.5",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1074,
+          "text": "One Fable workflow with eight parallel threads cost about $100 every 10 minutes.",
+          "kind": "claim"
+        },
+        {
+          "t": 1074,
+          "text": "Have Fable orchestrate Sonnet and Opus subagents to cut workflow usage.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1096,
+      "end": 1254,
+      "title": "Reading the generated workflow code",
+      "summary": "The workflow defines audit, rule and verify phases over 15 PRs, with prefetched GitHub data and priors from memory. Fable trashed a PR written by GPT; he says Opus praised OpenAI code while Fable hates it.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "code-review"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Opus",
+        "GitHub CLI"
+      ],
+      "claims": [
+        {
+          "t": 1096,
+          "text": "Letting agents write code makes workflows more dynamic than any fixed feature.",
+          "kind": "claim"
+        },
+        {
+          "t": 1233,
+          "text": "Fable dislikes GPT-written code whereas Opus praised it, its biggest difference from Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1254,
+      "end": 1434,
+      "title": "Dynamic prompts and pipeline in workflow",
+      "summary": "The code groups PRs into clusters, defines schemas, and generates per-PR prompts as template functions, including an adversarial verifier prompt for the Lakebed repo. It is 240 lines of throwaway code; usage rose to 24% of his $200 plan's 5-hour window, and he says Fable prompts Anthropic models well.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5.2",
+        "Lakebed",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1320,
+          "text": "Fable is great at prompting Anthropic models and preempts their mistakes.",
+          "kind": "claim"
+        },
+        {
+          "t": 1411,
+          "text": "Code as a step between model runs is where models gain real power.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1434,
+      "end": 1523,
+      "title": "Switching accounts mid-run",
+      "summary": "Hitting a usage limit can kill a run, so he logs into another account during a running workflow; each new API request after a tool call uses the new auth.",
+      "kind": "demo",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1479,
+          "text": "Switching Claude Code accounts mid-run routes subsequent requests to the new account without breaking the run.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1523,
+      "end": 1546,
+      "title": "Fable access suspended news",
+      "summary": "Mid-recording, news broke that Anthropic suspended Fable and Mythos access for foreign actors at the US government's direction.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Fable 5.2",
+        "Mythos 5.2"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1546,
+      "end": 1638,
+      "title": "Rewind, branch and remote control",
+      "summary": "Rewind is useful but fast-forwarding is nearly impossible; /branch forks history. /remote-control lets him drive the session from claude.ai or the phone app, though Codex's whole-instance remote control is better.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1569,
+          "text": "Use /branch to take current history in a new direction.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1638,
+      "end": 1680,
+      "title": "Wrap-up",
+      "summary": "He avoided the bad parts and offers a teardown video if viewers want it, then leaves to crash out over losing Fable.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5.2"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims remote Docker builds up to 40x faster with shared layer caching and CI up to 10x faster than GitHub Actions, runnable by agents via CLI."
+    }
+  ]
+}
