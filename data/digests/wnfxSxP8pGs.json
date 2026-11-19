@@ -1,0 +1,71 @@
+{
+  "id": "wnfxSxP8pGs",
+  "tldr": "Theo loves open weight models like GLM 5.2 but says running frontier-class ones at home isn't realistic.",
+  "watch": "<b>Skim 20:05–26:09</b> for where open weights help and the per-run cost math",
+  "summary": "GLM 5.2 is close to frontier models, but it needs about 400 GB of VRAM, and even quantized versions are around 200 GB. Consumer options top out near 96 to 128 GB of unified memory, and bigger GPU setups cost $13,000 to $75,000. Theo runs between 1 and 40 agents at once, which no home setup can serve, and one 5090 costs about $2,000 a year in San Francisco electricity. He says the real benefit of open weights is competition between cloud hosts, which fixes most of these problems. Even there, open models burn more tokens, so GLM 5.2 is only about 2x cheaper per run than Opus 4.8. He wants local model fans to stop claiming frontier open models run on home hardware.",
+  "points": [
+    {
+      "t": 45,
+      "lead": "GLM 5.2 won't run at home.",
+      "text": "Conservatively 400 GB, 1.5 TB at full BF16, about 200 GB quantized",
+      "detail": "Real local models are things like a quantized Gemma 4 that \"barely functions.\""
+    },
+    {
+      "t": 294,
+      "lead": "System RAM doesn't help inference.",
+      "text": "Only VRAM counts, and a 5080 has 16 GB, a 5090 has 32 GB",
+      "detail": "Antirez's DS4 engine for DeepSeek V4 Flash needs at least 96 GB. Macs work because their unified memory is also VRAM."
+    },
+    {
+      "t": 341,
+      "lead": "Unified memory trades speed for size.",
+      "text": "High-RAM Mac, DGX Spark or Strix Halo, all slower than a 5090",
+      "detail": "128 GB now adds about $3,000 on most Macs. His DGX Spark runs at about 12 TPS and sits unused. Models that fit on a 5090 run 3x faster there."
+    },
+    {
+      "t": 500,
+      "lead": "Bigger GPUs get absurdly expensive.",
+      "text": "RTX Pro 6000 with 96 GB is $13,000, a four-GPU tinybox is $75,000",
+      "detail": "The Pro 6000 has nearly the same chip as the 5090. The tinybox can almost run GLM 5.2, and the $12,000 AMD red version has 128 GB."
+    },
+    {
+      "t": 638,
+      "lead": "Ornith hype rests on a saturated benchmark.",
+      "text": "On Deep SWE, Kimi scored 30% against 52 for GPT",
+      "detail": "Opus on low scored 41 and was cheaper to run because open models burn tokens."
+    },
+    {
+      "t": 730,
+      "lead": "Parallel agents break local setups.",
+      "text": "He runs 1 to 40 agents at once; local hardware idles or blocks",
+      "detail": "Mixing a big orchestrator with smaller sub agents would need 10 times more VRAM. He says caching, vLLM and batching don't solve this."
+    },
+    {
+      "t": 867,
+      "lead": "No vision, huge models, power bills.",
+      "text": "GLM 5.2 can't see screenshots, and one 5090 costs about $5 a day",
+      "detail": "That's roughly $2,000 a year in San Francisco electricity. Fable is somewhere between 2 and 10 trillion parameters."
+    },
+    {
+      "t": 980,
+      "lead": "Token growth goes to frontier models.",
+      "text": "Small-model tasks were solved long ago; he can send one 10 million token prompt",
+      "detail": "Budget Android CPUs haven't meaningfully improved since 2022, so phones won't grow into this ([18:56](https://youtu.be/wnfxSxP8pGs?t=1136))."
+    },
+    {
+      "t": 1205,
+      "lead": "Open weights enable host competition.",
+      "text": "GLM 5.2 has many OpenRouter hosts at different speeds and prices",
+      "detail": "GPT 5.5 has a few hosts priced about the same. Cloud hosting solves the cost, parallelism and electricity problems, and he suggests moving workloads to GLM 5.2 when failure rates match."
+    },
+    {
+      "t": 1406,
+      "lead": "Per-token price overstates the savings.",
+      "text": "$3 vs $25 per million output, but $4 vs $8 per Deep SWE run",
+      "detail": "GLM 5.2 Max uses more tokens than Opus 4.8 X High. On Artificial Analysis, GPT 5.5 medium is neck and neck with GLM 5.2 Max and cheaper ([25:45](https://youtu.be/wnfxSxP8pGs?t=1545))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

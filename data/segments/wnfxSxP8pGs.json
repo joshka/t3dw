@@ -1,0 +1,429 @@
+{
+  "video": {
+    "id": "wnfxSxP8pGs",
+    "title": "I need to rant about local models",
+    "url": "https://youtu.be/wnfxSxP8pGs",
+    "date": "2026-07-07",
+    "duration": 1691,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The myth of local AI"
+      },
+      {
+        "start": 146,
+        "title": "Sponsor: General Translation"
+      },
+      {
+        "start": 254,
+        "title": "Technical hurdles for local AI"
+      },
+      {
+        "start": 732,
+        "title": "Operational challenges"
+      },
+      {
+        "start": 965,
+        "title": "The role of frontier models"
+      },
+      {
+        "start": 1229,
+        "title": "The future of open-weight models"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Scope: pro open weight, anti local hype",
+      "summary": "Theo warns he is about to crash out and says he got about 50 death threats last time he raised this. He states open weight models are essential to the AI ecosystem, especially as the government starts taking away certain models.",
+      "kind": "intro",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Open weight models are essential for the AI ecosystem to keep evolving.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 136,
+      "title": "GLM 5.2 is too big to run at home",
+      "summary": "GLM 5.2 is close to frontier models but is conservatively 400 GB, 1.5 TB at full BF16 precision, and even quantized versions are around 200 GB. Real local models are things like a quantized Gemma 4 that barely functions.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GLM 5.2",
+        "Gemma 4",
+        "Codex",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "GLM 5.2 needs roughly 400 GB of memory, and 1.5 TB at BF16 full precision.",
+          "kind": "claim"
+        },
+        {
+          "t": 136,
+          "text": "People claiming local GPUs can replace Codex and Claude Code are lying.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 249,
+      "title": "Sponsor: General Translation",
+      "summary": "General Translation localizes apps by wrapping sections in a T component, extracting copy and generating translations in CI. Theo says only 19% of the world speaks English and he built a miserable translation system at Twitch.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "General Translation",
+        "Twitch",
+        "Cursor",
+        "Ramp",
+        "ClickHouse",
+        "Partiful"
+      ],
+      "claims": []
+    },
+    {
+      "start": 249,
+      "end": 341,
+      "title": "DS4 runtime and why system RAM doesn't help",
+      "summary": "Antirez, Redis creator, built DS4, a C inference engine for DeepSeek V4 Flash that needs at least 96 GB of RAM. A 5080 has 16 GB and a 5090 32 GB of VRAM, so gaming PC system RAM does not help, while Macs use unified memory.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "DS4",
+        "antirez",
+        "Redis",
+        "DeepSeek V4 Flash",
+        "RTX 5080",
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "System RAM in a gaming PC does not help inference once GPU VRAM is saturated.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 341,
+      "end": 479,
+      "title": "Consumer unified memory options and tradeoffs",
+      "summary": "The options are a high-RAM Mac (128 GB now about $3,000 extra), a DGX Spark at about 12 TPS that Theo owns and finds useless, or Strix Halo machines like the Framework desktop. Models that fit in VRAM run 3x faster on a 5090, but larger ones like DeepSeek V4 Flash run badly there.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook",
+        "DGX Spark",
+        "Strix Halo",
+        "Framework desktop",
+        "RTX 5090",
+        "Gemma 4",
+        "DeepSeek V4 Flash",
+        "A100"
+      ],
+      "claims": [
+        {
+          "t": 365,
+          "text": "The DGX Spark runs these models at about 12 TPS at best and is not useful.",
+          "kind": "claim"
+        },
+        {
+          "t": 456,
+          "text": "The 5090 matches an A100 in everything but VRAM, which Nvidia limits intentionally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 479,
+      "end": 615,
+      "title": "GPU prices: 5090, RTX Pro 6000, tinybox",
+      "summary": "A 5090 resells around $4,000, an RTX Pro 6000 with 96 GB costs about $13,000 with the same chip, a $75,000 tinybox with four Pro 6000s can almost run GLM 5.2, and the $12,000 AMD red version has 128 GB. Even his $10,000 MacBook barely runs many of these.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "RTX 5090",
+        "RTX Pro 6000",
+        "tinybox",
+        "GLM 5.2",
+        "DeepSeek V4 Flash"
+      ],
+      "claims": [
+        {
+          "t": 548,
+          "text": "A $75,000 tinybox can run one instance of GLM 5.2 at a decent speed.",
+          "kind": "claim"
+        },
+        {
+          "t": 615,
+          "text": "These GPUs are better purchases to resell than to actually use.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 615,
+      "end": 707,
+      "title": "Ornith hype and benchmark reality",
+      "summary": "Theo dismisses Ornith, a model plugged for matching Opus on saturated SWE-bench Verified. On Deep SWE, Kimi scored 30% against 52 for a GPT model, and Opus on low scored 41 while costing less because open models burn tokens.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Ornith",
+        "SWE-bench Verified",
+        "Deep SWE",
+        "Kimi",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 638,
+          "text": "SWE-bench Verified is saturated and compromised as a benchmark.",
+          "kind": "claim"
+        },
+        {
+          "t": 684,
+          "text": "Open weight models burn many more tokens, making them slow even when inference is fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 707,
+      "end": 867,
+      "title": "Parallel agents break local setups",
+      "summary": "Even if a 30B local model matched frontier models, Theo runs between 1 and 40 agents at a time across T3 Code, Codex and sub agents. Local hardware sits idle when unused, blocks when demand exceeds it, and mixing big and small models needs far more VRAM.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "long-running-agents",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Claude Code",
+        "vLLM"
+      ],
+      "claims": [
+        {
+          "t": 822,
+          "text": "Caching, vLLM and batching do not meaningfully solve the parallelism problem for local hardware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 867,
+      "end": 957,
+      "title": "No vision, bigger models, electricity costs",
+      "summary": "GLM 5.2 has no vision so it cannot check UI or do computer use. Fable is between 2 and 10 trillion parameters, and running one 5090 24/7 in San Francisco costs about $5 a day, roughly $2,000 a year.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "anthropic-models"
+      ],
+      "things": [
+        "GLM 5.2",
+        "Fable 5.2",
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 889,
+          "text": "Fable is somewhere between 2 and 10 trillion parameters and will never run on consumer hardware.",
+          "kind": "claim"
+        },
+        {
+          "t": 935,
+          "text": "Running a 5090 24/7 in San Francisco costs about $2,000 a year in electricity.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 957,
+      "end": 1071,
+      "title": "Token growth goes to frontier models",
+      "summary": "Tasks small models can solve were solved long ago, and token growth comes from frontier models expanding what work is possible. Theo can send one prompt that uses 10 million tokens, and GLM 5.2 is the first open model that can run long.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "long-running-agents"
+      ],
+      "things": [
+        "GLM 5.2",
+        "ChatGPT",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 980,
+          "text": "Most growth in token usage goes to frontier models doing long jobs, not small cheap models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1071,
+      "end": 1205,
+      "title": "On-device models and stagnant phone hardware",
+      "summary": "Small on-device models for message summaries and Apple's local and secure compute are valuable for privacy, but they drain batteries. Budget Android CPUs have not meaningfully improved since 2022, so devices won't grow into this.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Apple",
+        "Gemini",
+        "Xiaomi"
+      ],
+      "claims": [
+        {
+          "t": 1181,
+          "text": "Budget device CPUs have not meaningfully improved since 2022 and RAM price hikes will make 2026 worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1205,
+      "end": 1360,
+      "title": "Open weights enable hosting competition",
+      "summary": "Open weights' real benefit is provider competition. On OpenRouter GPT 5.5 has a few similarly priced hosts, while GLM 5.2 has many with varying speed and price, which fixes the cost, parallelism and electricity problems of local inference.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenRouter",
+        "GPT 5.5",
+        "Azure",
+        "Bedrock",
+        "GLM 5.2",
+        "Fireworks",
+        "Deep Infra"
+      ],
+      "claims": [
+        {
+          "t": 1250,
+          "text": "Hosting of OpenAI models on Bedrock is broken, as Theo predicted for Trainium.",
+          "kind": "claim"
+        },
+        {
+          "t": 1338,
+          "text": "Almost all problems with local models are solved by running open weight models on cloud hosts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1360,
+      "end": 1500,
+      "title": "Per-token price vs real cost per run",
+      "summary": "Theo recommends moving workloads to GLM 5.2 when failure rates match. Deep Infra charges $3 per million output vs $25 for Opus 4.8, but on Deep SWE Opus X High costs about $8 per run and GLM 5.2 Max about $4 because GLM uses more tokens.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GLM 5.2",
+        "Opus 4.8",
+        "GPT 5.5",
+        "Deep Infra",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 1382,
+          "text": "If GLM 5.2 handles a workload as well as Opus or Sonnet, move that workload to GLM 5.2.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1430,
+          "text": "Despite a roughly 10x per-token gap, GLM 5.2 is only about 2x cheaper per Deep SWE run than Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1500,
+      "end": 1569,
+      "title": "Artificial Analysis cost vs intelligence chart",
+      "summary": "On Artificial Analysis, GLM 5.2 Max is slightly cheaper and smarter than Gemini 3.5, but GPT 5.5 medium is neck and neck and cheaper overall. Theo says GLM 5.2 is even better at UI than GPT 5.5.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GLM 5.2",
+        "Gemini 3.5",
+        "GPT 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1545,
+          "text": "GPT 5.5 medium matches GLM 5.2 and is cheaper overall despite higher per-token price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1569,
+      "end": 1700,
+      "title": "Closing: stop pretending local is the path",
+      "summary": "Theo repeats that open weight drops like DeepSeek R1 moved the industry and he built T3 Chat because of DeepSeek, but asks local model fans to stop claiming frontier open models run on home hardware. Running GPU clusters for fun is fine.",
+      "kind": "outro",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "T3 Chat"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 136,
+      "name": "General Translation",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Wrapping sections in a T component lets it extract copy, generate translations in CI, and handle numbers, dates and currency formatting."
+    }
+  ]
+}
