@@ -1,0 +1,62 @@
+---
+import Base from "../layouts/Base.astro";
+import { fmt, phrases, shortDate, videoById, yt } from "../lib/data";
+
+// each hit links to YouTube a couple of seconds early, so the phrase isn't clipped
+const PAD = 2;
+const total = phrases.videos;
+const rows = phrases.phrases
+  .filter((p) => p.hits.length)
+  .map((p) => {
+    const vids = new Set(p.hits.map((h) => h.id));
+    const versus = p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined;
+    // first hit in a video is labelled with its date, repeats in the same video with their time
+    const chips = p.hits.map((h, i) => {
+      const v = videoById.get(h.id)!;
+      const repeat = i > 0 && p.hits[i - 1].id === h.id;
+      return { href: yt(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
+    });
+    return { ...p, vids: vids.size, versus, chips };
+  });
+const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] : [])));
+---
+
+<Base title="Phrases" description="Things Theo says in video after video, each linked to the second he says it.">
+  <h1>Phrases</h1>
+  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date jumps to the second he says it on YouTube.</p>
+  {
+    rows.filter((r) => !shownElsewhere.has(r.slug)).map((r) => (
+      <section class="phrase" data-nav>
+        <h2>
+          {r.label}
+          <span class="phrase-count">
+            {r.vids} of {total} videos{r.hits.length > r.vids && ` · ${r.hits.length} times`}
+          </span>
+        </h2>
+        <p class="hint">{r.about}</p>
+        {r.versus && (
+          <p class="scoreboard">
+            <span>{r.label}: <b>{r.hits.length}</b></span>
+            <span>{r.versus.label}: <b>{r.versus.hits.length}</b></span>
+          </p>
+        )}
+        <p class="chips">
+          {r.chips.map((c) => (
+            <a href={c.href} title={c.title} class={c.repeat ? "chip repeat" : "chip"}>{c.label}</a>
+          ))}
+        </p>
+        {r.versus && (
+          <>
+            <h3>{r.versus.label}</h3>
+            <p class="chips">
+              {r.versus.hits.map((h) => {
+                const v = videoById.get(h.id)!;
+                return <a href={yt(h.id, Math.max(0, h.t - PAD))} title={`${v.title} at ${fmt(h.t)}`} class="chip">{shortDate(v.date)}</a>;
+              })}
+            </p>
+          </>
+        )}
+      </section>
+    ))
+  }
+</Base>

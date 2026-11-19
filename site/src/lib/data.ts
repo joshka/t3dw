@@ -97,3 +97,8 @@ export const sponsorUrl = (v: Video, name: string) => {
 export type Arc = { text: string; through: { id: string; date: string } };
 export const arcFor = (slug: string): (Arc & { style?: string }) | undefined => (existsSync(join(DATA, "arcs", `${slug}.json`)) ? json("arcs", `${slug}.json`) : undefined);
 export const arcLinks = (text: string) => text.replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);
+
+/** Catchphrases from `pnpm phrases`: where each is said (video and second), oldest first. */
+export type Phrase = { slug: string; label: string; about: string; versus?: string; hits: { id: string; t: number }[] };
+export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DATA, "phrases.json")) ? json("phrases.json") : { videos: 0, phrases: [] };
+export const videoById = new Map(videos.map((v) => [v.id, v]));

@@ -333,10 +333,13 @@ if (opts.dry) {
 if (!opts.dry) {
   const r = node("embed.ts");
   if (!r.ok) failures.push(`embed: ${reason(r.out)}`);
-  const paths = [ARCS, join(DATA, "related.json")];
+  // catchphrases: captions only, no model calls
+  const ph = node("phrases.ts", [], { quiet: true });
+  if (!ph.ok) failures.push(`phrases: ${reason(ph.out)}`);
+  const paths = [ARCS, join(DATA, "related.json"), join(DATA, "phrases.json")];
   git("add", "--", ...paths);
   if (git("diff", "--cached", "--name-only", "--", ...paths)) {
-    git("commit", "-q", "-m", "Update arcs and related moments", "-m", "Published by pnpm sync.", "--", ...paths);
+    git("commit", "-q", "-m", "Update arcs, related moments and phrases", "-m", "Published by pnpm sync.", "--", ...paths);
     commits++;
   }
 }
