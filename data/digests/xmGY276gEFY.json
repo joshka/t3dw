@@ -1,0 +1,59 @@
+{
+  "id": "xmGY276gEFY",
+  "tldr": "Boris says engineers who loved automating their setup matter more now, and Theo agrees.",
+  "watch": "<b>Skim 3:15–18:47</b>, Boris's post with Theo's commentary",
+  "summary": "Boris, co-creator of Claude Code, posted that the automations good engineers always built (editor scripts, lint rules, end-to-end tests) are higher leverage with agents. Faster infra speeds up every agent in a fleet, a lint rule or CI step fixes a class of issue forever, and domain knowledge written into Claude.md, skills and comments lets new people contribute on day one. Theo agrees, though he thinks Boris goes too far on non-engineers contributing. He adds his own examples, like a Cloudflare file upload service so agents can attach videos to PRs. He tells people to hand-write their agent files and start with default tools, adding rules only after seeing what goes wrong. He thinks building environments where code lands easily is the path to senior and staff, as it always was.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Automation was always top leverage.",
+      "text": "Boris cites editor scripts, lint rules and end-to-end tests as what the best engineers did",
+      "detail": "Theo's Twitch example was two Playwright bots in a channel, one sending a chat message and one checking it rendered. It caught failures before anything else did."
+    },
+    {
+      "t": 292,
+      "lead": "Faster infra speeds up every agent.",
+      "text": "Preview environments he was once told nobody needed matter now that agents build elsewhere",
+      "detail": "His agents couldn't attach videos to PRs from the CLI, so he built an upload service on Cloudflare at files.tslop.org plus a skill, with a key on every machine in his fleet ([5:59](https://youtu.be/xmGY276gEFY?t=359))."
+    },
+    {
+      "t": 426,
+      "lead": "Teams now accept tooling time.",
+      "text": "Ryan Carniato, creator of Solid JS, says AI finally makes automations worth building",
+      "detail": "Spending 3 days on a Vim config used to worry your boss. Theo encourages his team to do more of this work."
+    },
+    {
+      "t": 487,
+      "lead": "Move fixes into code.",
+      "text": "A lint rule, CI step or routine fixes a class of issue forever, without spending tokens",
+      "detail": "A 400-line custom lint rule for niche checks was never worth writing by hand, and now it is."
+    },
+    {
+      "t": 563,
+      "lead": "Encode domain knowledge as infrastructure.",
+      "text": "Boris calls rejected PRs failures of automation, Theo thinks that goes a bit far",
+      "detail": "Theo's dumb questions rule has new hires ask at least one dumb question a day, which shows him where the codebase confuses newcomers. \"You only get to be a beginner in a code base once.\""
+    },
+    {
+      "t": 746,
+      "lead": "Hand-write your Claude.md.",
+      "text": "Don't let agents write Claude.md or agents.md, adjust them after watching what agents do",
+      "detail": "You can tell the model to refuse a feature people keep asking for. He plans an overhaul of these files in T3 Code."
+    },
+    {
+      "t": 958,
+      "lead": "Start with defaults.",
+      "text": "Don't touch config until the first prompts show what goes wrong",
+      "detail": "Send prompts with as little context as possible. Files that only list where things live in the codebase are poor guides, they should steer the model toward success."
+    },
+    {
+      "t": 1017,
+      "lead": "These skills lead to senior.",
+      "text": "Building systems that help others land code was always the path to staff",
+      "detail": "You can now practice it solo. His own solo projects are beyond his comprehension, so he builds these systems for his own agents too."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

@@ -1,0 +1,302 @@
+{
+  "video": {
+    "id": "xmGY276gEFY",
+    "title": "Claude Code's creator has some really good advice",
+    "url": "https://youtu.be/xmGY276gEFY",
+    "date": "2026-07-21",
+    "duration": 1152,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The changing face of coding"
+      },
+      {
+        "start": 73,
+        "title": "Defining the core audience"
+      },
+      {
+        "start": 113,
+        "title": "Sponsor: Efficient CI"
+      },
+      {
+        "start": 195,
+        "title": "The power of automation"
+      },
+      {
+        "start": 353,
+        "title": "Building custom tooling"
+      },
+      {
+        "start": 481,
+        "title": "Efficiency through infrastructure"
+      },
+      {
+        "start": 567,
+        "title": "Encoding domain knowledge"
+      },
+      {
+        "start": 1019,
+        "title": "Leveling up as an engineer"
+      },
+      {
+        "start": 1126,
+        "title": "Embracing the shift"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Intro: engineers missing environment customization",
+      "summary": "Theo recalls customizing VS Code, Atom and Sublime Text and building the T3 stack, and says people who loved that work feel left behind. He introduces a post by Boris, co-creator of Claude Code, aimed at engineers who love building their own tools, and says he has more fun now than ever.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris",
+        "Claude Code",
+        "Anthropic",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "Theo says he has felt more clever and had more fun as a developer now than at any point in his career.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 195,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith's CLI lets agents trigger CI and read logs directly, and it is faster and cheaper than GitHub Actions. Theo's company runs all its CI there, ran almost 3,000 jobs in 7 days, and failure rates are dropping thanks to the analytics.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 195,
+      "end": 292,
+      "title": "Boris on automation as highest leverage work",
+      "summary": "Boris writes that the best engineers automated their work with editor scripts, lint rules and end-to-end tests. Theo describes a Twitch test where two Playwright bots sent and received a chat message, which caught failures before anything else.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Boris",
+        "Twitch",
+        "Playwright",
+        "Vim",
+        "Emacs"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "A simple two-bot Playwright chat test at Twitch caught more failures earlier than anything else.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 292,
+      "end": 426,
+      "title": "Infra automation multiplies agent output",
+      "summary": "Faster infra and dev experience speeds up every agent in a fleet. Theo says preview environments he was once told nobody needed now matter because agents build code elsewhere, and he built a Cloudflare file upload service at files.tslop.org plus a skill so agents can attach videos to PRs.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "agent-skills"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "More automation means more output per unit of time when running many agents.",
+          "kind": "claim"
+        },
+        {
+          "t": 359,
+          "text": "GitHub's CLI and programmatic tools cannot attach video files to PRs the way drag and drop in the UI can.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 426,
+      "end": 487,
+      "title": "Ryan Carniato and teams now value tooling",
+      "summary": "Ryan, creator of Solid JS, says AI finally makes building automations worthwhile for him. Theo says teams now accept time spent on such experiments and he encourages his team to do more of it.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Ryan Carniato",
+        "Solid JS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 487,
+      "end": 563,
+      "title": "Moving fixes into code instead of tokens",
+      "summary": "Boris argues a lint rule, CI step or routine automates a class of issue forever instead of the agent fixing it each time. Theo says niche automations like a 400-line custom lint rule were never worth writing by hand but are now.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude",
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 517,
+          "text": "Custom per-project automations that were not worth hand-writing now make sense because agents hit those problems far more often.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 563,
+      "end": 746,
+      "title": "Encoding domain knowledge as infrastructure",
+      "summary": "Boris says engineers and non-engineers can contribute on day one if domain knowledge lives in comments, skills and Claude.md rather than heads, and rejected PRs are automation failures. Theo agrees with the idea though it goes further than he would, and describes his dumb questions rule for new hires.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "code-review"
+      ],
+      "things": [
+        "Boris",
+        "Claude",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 631,
+          "text": "Experienced engineers should set up guards so other people's agents get steered correctly in the codebase.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 679,
+          "text": "Requiring new teammates to ask at least one dumb question a day reveals what confuses newcomers in a codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 746,
+      "end": 881,
+      "title": "Hand-write agent files and steer with them",
+      "summary": "Theo says not to let agents write your Claude.md or agents.md, plans a T3 Code overhaul of these files, and notes they can tell the model to refuse unwanted features. He compares the fun of chaining these pieces to building the T3 stack with Prisma and tRPC.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Stack",
+        "Prisma",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "Do not let agents write your Claude.md or agents.md files.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 793,
+          "text": "Steering files can instruct the model to refuse requests for features that do not belong in the project.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 881,
+      "end": 1017,
+      "title": "Boris's wrap-up and when to add config",
+      "summary": "Boris says every team should write Claude.md, review.md, skills and docs so agents work with zero extra context. Theo jokes his preferences are public, mentions Ben feeding book excerpts into agent files, and advises starting with default tools and only adding rules after seeing what goes wrong.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "agent-skills"
+      ],
+      "things": [
+        "Boris",
+        "Claude",
+        "Matt Pocock",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 970,
+          "text": "Use tools preconfigured and only edit steering files after the first prompts show what fails.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 993,
+          "text": "Agent files that list where things are in the codebase are poor guides; they should steer toward success.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1017,
+      "end": 1127,
+      "title": "These skills are the path to senior",
+      "summary": "Theo argues building environments where code lands easily is how to become senior or staff, as it always was, and now can be practiced solo. His own solo projects now exceed his comprehension, so he builds systems for his agents too.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "agent-friendly-codebases"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1062,
+          "text": "Making environments where code lands effectively will become a bigger skill than landing code yourself.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1127,
+      "end": 1155,
+      "title": "Outro",
+      "summary": "Theo asks viewers to share the video with coworkers struggling with the shift and says he enjoys building more than ever.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His company runs all CI on Blacksmith, nearly 3,000 jobs in 7 days, with better monitoring and falling failure rates."
+    }
+  ]
+}
