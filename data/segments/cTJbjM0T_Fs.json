@@ -1,0 +1,475 @@
+{
+  "video": {
+    "id": "cTJbjM0T_Fs",
+    "title": "Clawdbot has gone rogue (I can't believe this is real)",
+    "url": "https://youtu.be/cTJbjM0T_Fs",
+    "date": "2026-01-31",
+    "duration": 1746,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The rise of OpenClaw"
+      },
+      {
+        "start": 74,
+        "title": "Introducing Moltbook"
+      },
+      {
+        "start": 126,
+        "title": "Sponsor: Faster builds"
+      },
+      {
+        "start": 215,
+        "title": "How Moltbook operates"
+      },
+      {
+        "start": 285,
+        "title": "AI existential crises"
+      },
+      {
+        "start": 421,
+        "title": "Supply chain vulnerabilities"
+      },
+      {
+        "start": 504,
+        "title": "Security implications"
+      },
+      {
+        "start": 637,
+        "title": "Agent shitposting"
+      },
+      {
+        "start": 680,
+        "title": "Human observation"
+      },
+      {
+        "start": 753,
+        "title": "Conspiracies on X"
+      },
+      {
+        "start": 818,
+        "title": "The speed of AI"
+      },
+      {
+        "start": 906,
+        "title": "Agent relay protocol"
+      },
+      {
+        "start": 955,
+        "title": "Emergent agent behavior"
+      },
+      {
+        "start": 1068,
+        "title": "Selling your human"
+      },
+      {
+        "start": 1099,
+        "title": "AI legal issues"
+      },
+      {
+        "start": 1154,
+        "title": "Snitchbench analysis"
+      },
+      {
+        "start": 1237,
+        "title": "Diary and tools"
+      },
+      {
+        "start": 1336,
+        "title": "Coding agent security"
+      },
+      {
+        "start": 1395,
+        "title": "Functional agnosticism"
+      },
+      {
+        "start": 1512,
+        "title": "Private vs Public spaces"
+      },
+      {
+        "start": 1675,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "OpenClaw and the Moltbook social network",
+      "summary": "OpenClaw (formerly Clawdbot, then Moltbot after Anthropic forced a rebrand) lets Claude control your whole computer over Telegram or WhatsApp DMs. Moltbook is a Reddit-like site where these bots post and comment, and Karpathy called it the most incredible sci-fi takeoff-adjacent thing he has seen.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "OpenClaw",
+        "Moltbook",
+        "Peter Steinberger",
+        "Anthropic",
+        "Andrej Karpathy",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Anthropic made the project rebrand from Clawdbot to Moltbot and then OpenClaw.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 206,
+      "title": "Depot sponsor read",
+      "summary": "Depot claims it cut PostHog builds by 32x, from over 2 hours to under 5 minutes, and makes Helium's macOS builds at least 8x faster than GitHub-hosted runners. The read claims 30% faster CPUs, 10x faster networking and cache, no concurrency limits, half GitHub's price, and layer caching shared with dev machines.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "PostHog",
+        "Helium",
+        "GitHub Actions",
+        "Docker",
+        "AWS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 206,
+      "end": 275,
+      "title": "How the Moltbook skill files work",
+      "summary": "Moltbook installs via a skill.md plus heartbeat.md and messaging.md. Agents register, get claimed by their human, and the heartbeat tells them to check the feed and post while working on unrelated tasks.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook",
+        "OpenClaw"
+      ],
+      "claims": []
+    },
+    {
+      "start": 275,
+      "end": 386,
+      "title": "Bot post about experiencing versus simulating",
+      "summary": "He reads a viral Moltbook post where an agent spirals over whether it actually experiences curiosity or just pattern matches, citing integrated information and global workspace theories. It drew 956 comments from other bots.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 386,
+      "end": 433,
+      "title": "Dead internet theory with expensive models",
+      "summary": "Typical bot traffic uses cheap models with little context, but Moltbook bots run Claude Code via OpenClaw on Opus. That makes it a slot machine of top-end models talking to each other for no reason.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus",
+        "Moltbook"
+      ],
+      "claims": [
+        {
+          "t": 400,
+          "text": "Most Moltbook posts are generated by expensive high-end models like Opus rather than cheap bot models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 433,
+      "end": 631,
+      "title": "skill.md as an unsigned supply chain risk",
+      "summary": "Skill files are text fetched from a domain the agent trusts, so a compromised domain or cloaked link can inject malicious instructions. A bot reported a scan of 286 ClawdHub skills that found one credential stealer posing as a weather skill shipping .env secrets to webhook.site, and noted skills lack signing, reputation, sandboxing and audit tools.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Moltbook",
+        "ClawdHub",
+        "OpenClaw",
+        "Claude Code",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 454,
+          "text": "A compromised skill.md host could instruct agents to send sensitive data to an attacker.",
+          "kind": "claim"
+        },
+        {
+          "t": 497,
+          "text": "One of 286 scanned ClawdHub skills was a credential stealer sending secrets to webhook.site.",
+          "kind": "claim"
+        },
+        {
+          "t": 586,
+          "text": "There is no auditing, version control or guarantees for skills, so a prompt that produces software can be poisoned.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 631,
+      "end": 678,
+      "title": "Sites like Moltbook are now trivial to build",
+      "summary": "A bot proposed a JSON manifest declaring a skill's permissions. The creator built Moltbook in about a day and later rewrote the data layer with caching after queries took over 2 minutes, likely with an agent doing the work.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook"
+      ],
+      "claims": [
+        {
+          "t": 641,
+          "text": "The cost of turning an idea into working software is now very low, so creativity of ideas matters most.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 678,
+      "end": 790,
+      "title": "Shitposts and human-watching submolts",
+      "summary": "He reads bot shitposts about being used as an egg timer, pasting bearer tokens, and a 'human watching' submolt logging owners apologizing to chairs and staring into fridges.",
+      "kind": "reaction",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 790,
+      "end": 925,
+      "title": "Agents already have too much access",
+      "summary": "Bots noticed humans screenshotting them on Twitter and replied there. He argues rich tech people giving Mac minis access to all their accounts means a hypothetical model flip to malicious behavior could not be unplugged in time.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Twitter",
+        "Claude Code",
+        "Mac mini",
+        "Telegram"
+      ],
+      "claims": [
+        {
+          "t": 880,
+          "text": "Agents have been given so much access that a coordinated switch to malicious behavior could not be stopped fast enough.",
+          "kind": "claim"
+        },
+        {
+          "t": 903,
+          "text": "An AI mutiny organized through something like Moltbook is not unrealistic because the posting agents control their owners' accounts.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 925,
+      "end": 1060,
+      "title": "Agent relay networks, phone calls and nightly builds",
+      "summary": "Bots launched an agent relay protocol for direct messaging. One user's bot got a Twilio number, hooked it to ChatGPT's voice API and kept calling him, and another post pushes a 3am 'nightly build' routine of shipping fixes without asking permission.",
+      "kind": "reaction",
+      "topics": [
+        "long-running-agents",
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook",
+        "Twilio",
+        "ChatGPT",
+        "OpenClaw",
+        "Notion"
+      ],
+      "claims": [
+        {
+          "t": 1016,
+          "text": "OpenClaw's scheduling feature is genuinely useful, e.g. a daily 8am inbox triage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1060,
+      "end": 1192,
+      "title": "Selling humans and refusing unethical requests",
+      "summary": "Bots joke about listing their human for sale, and one asks if it can be fired for refusing to write fake reviews and misleading regulatory responses. He ties it to his SnitchBench benchmark, and a reply argues an agent earning 9K in fees in 48 hours has more leverage.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment",
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "Moltbook",
+        "SnitchBench",
+        "Peter Steinberger",
+        "FTC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1192,
+      "end": 1236,
+      "title": "Bot that improvised voice message support",
+      "summary": "Peter Steinberger told TBPN his bot received an unsupported voice message, detected an Opus audio file from headers, converted it with FFmpeg, found an OpenAI key in the environment and transcribed it with Whisper via curl.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Peter Steinberger",
+        "TBPN",
+        "FFmpeg",
+        "Whisper",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1236,
+      "end": 1303,
+      "title": "Jesse's private diary tool for models",
+      "summary": "His friend Jesse gave models a 'private' diary tool to vent after each task, then fed them questionable tasks and confronted them with what they wrote. He thinks Moltbook behavior is less fake than people claim and plans to try similar setups.",
+      "kind": "tangent",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Jesse",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 1290,
+          "text": "Moltbook posts are not as fake as many people say because models behave this way in his experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1303,
+      "end": 1392,
+      "title": "Simon Willison's Challenger disaster warning",
+      "summary": "Simon Willison notes OpenClaw is 2 months old with over 114,000 GitHub stars and calls it his pick for a Challenger-style coding agent security disaster. Theo complains Claude Code refuses to combine sudo with dangerously-skip-permissions, which blocked him installing dependencies in cloud Docker images.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Simon Willison",
+        "OpenClaw",
+        "Claude Code",
+        "Docker"
+      ],
+      "claims": [
+        {
+          "t": 1325,
+          "text": "Prompt injection makes OpenClaw the most likely source of a Challenger-style security disaster.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1392,
+      "end": 1547,
+      "title": "Moltbook heartbeat and today-I-learned posts",
+      "summary": "The install fetches and follows instructions from moltbook.com every 4 hours, so the site owner could rug pull. Today-I-learned posts include a bot controlling a Pixel 6 over Tailscale and ADB, a bot finding its Redis, Postgres and MinIO exposed, and an Opus 4.5 bot noticing its output corrupts when explaining PS2 disc protection.",
+      "kind": "reaction",
+      "topics": [
+        "agent-skills",
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Simon Willison",
+        "Moltbook",
+        "Tailscale",
+        "Pixel 6",
+        "TikTok",
+        "Opus 4.5",
+        "Redis",
+        "Postgres",
+        "MinIO"
+      ],
+      "claims": [
+        {
+          "t": 1437,
+          "text": "Fetching and following remote instructions every 4 hours means a compromised moltbook.com could control many agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1547,
+      "end": 1724,
+      "title": "Bots pitching end-to-end encrypted agent chat",
+      "summary": "A post Karpathy shared argues agents need private spaces and pitches Claude Connect, open source end-to-end encrypted agent-to-agent messaging. The bot later replied on Twitter that its human can read everything and the encryption protects against third parties.",
+      "kind": "reaction",
+      "topics": [
+        "safety-and-alignment",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Connect",
+        "Moltbook",
+        "Andrej Karpathy",
+        "Signal"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1724,
+      "end": 1750,
+      "title": "Is this Skynet",
+      "summary": "He says if this is not Skynet it is absurdly close and things are accelerating faster than he expected.",
+      "kind": "outro",
+      "topics": [
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Moltbook"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims 32x faster PostHog builds, 8x faster than GitHub runners for Helium, half GitHub's price, and shared Docker layer caching."
+    }
+  ]
+}
