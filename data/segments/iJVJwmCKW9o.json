@@ -1,0 +1,329 @@
+{
+  "video": {
+    "id": "iJVJwmCKW9o",
+    "title": "I guess we're writing loops now?",
+    "url": "https://youtu.be/iJVJwmCKW9o",
+    "date": "2026-06-18",
+    "duration": 1484,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 112,
+      "title": "Pete says design loops, not prompts",
+      "summary": "Theo reacts to Pete's claim that agents should be prompted by loops. He had found Ralph loops error-prone and ran the plan-review loop by hand, but after building review loops, PR watchers and Hermes agent context feeds he now agrees most agent runs should not use prompts he wrote.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents",
+        "code-review"
+      ],
+      "things": [
+        "Pete",
+        "Ralph loop",
+        "Hermes agent"
+      ],
+      "claims": [
+        {
+          "t": 89,
+          "text": "The majority of your agent runs should probably not be running with prompts you wrote.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 112,
+      "end": 232,
+      "title": "Magic Patterns sponsor read",
+      "summary": "Magic Patterns generates front-end designs within a real codebase, with design system selection (Shadcn, Chakra, Mantine, MUI, Figma import), model switching, shareable previews, comments, a visual editor and device frames.",
+      "kind": "sponsor",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Magic Patterns",
+        "Shadcn",
+        "Figma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 232,
+      "end": 292,
+      "title": "Codex threads that spawn threads",
+      "summary": "Pete's tweet about telling Codex to wake every 5 minutes and direct repo maintenance work to threads made loops click for Theo. He had not known a Codex thread could spin up another thread.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Pete",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Codex lets one thread spin up another thread.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 292,
+      "end": 424,
+      "title": "From copy-paste chatbots to sub-agents",
+      "summary": "Using Anthropic's recursive self-improvement framing, Theo traces work from copy-pasting chatbot answers (including from T3 Chat) to agents editing code directly to workflows and sub-agents. He calls predefined sub-agent personas like adversarial or security reviewer pointless because agents should build context dynamically.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-skills"
+      ],
+      "things": [
+        "Anthropic",
+        "T3 Chat",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 381,
+          "text": "Predefining sub-agent personas in markdown misses the point of agents being dynamic.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 424,
+      "end": 611,
+      "title": "Agent monitoring its own PR comments",
+      "summary": "Theo had Claude Code with Opus split a big refactor PR and then watch for comments from CodeRabbit, Greptile and Macroscope and address them, running in a dedicated worktree over SSH for six plus hours. He also told Claude to run Codex for review and address its feedback.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus 5.5",
+        "Mythos 5.2",
+        "CodeRabbit",
+        "Greptile",
+        "Macroscope",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 446,
+          "text": "Fully autonomous loops with no oversight, as Boris claims, are stupid.",
+          "kind": "claim"
+        },
+        {
+          "t": 516,
+          "text": "Have an agent in a per-PR worktree watch for review comments and address them itself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 611,
+      "end": 746,
+      "title": "Splitting Lakebed isolate work into stacked PRs",
+      "summary": "Rebuilding Lakebed's isolate layer, the model flagged that subscriptions rerun every query after each mutation and proposed dependency-aware invalidation and coalescing. It split the work into at least three mostly stacked PRs, wrote HTML plans, and spawned a thread to implement the first.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review"
+      ],
+      "things": [
+        "Lakebed",
+        "Codex",
+        "Thoric"
+      ],
+      "claims": [
+        {
+          "t": 701,
+          "text": "HTML plans make agent plans easier to read, even on a phone.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 746,
+      "end": 884,
+      "title": "Overnight workflow merges four stacked PRs",
+      "summary": "Theo asked Codex for a workflow that spawns an implementation thread, a review thread, loops on comments until approval, merges, then starts the next PR. Using a 5 to 10 minute heartbeat it ran from 2:29 a.m. to 6:50 a.m. and landed four reviewed, merged stacked PRs.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review"
+      ],
+      "things": [
+        "Codex",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 814,
+          "text": "This approach is probably not ready for production codebases with millions of users.",
+          "kind": "claim"
+        },
+        {
+          "t": 839,
+          "text": "The model built a loop that creates sub-loops dynamically for the specific problem.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 884,
+      "end": 994,
+      "title": "Dynamic work shapes versus Agile sprints",
+      "summary": "Traditional sprint planning forced work into a static shape, while agent loops can shape the process to the work. Theo also uses loops to triage PRs each morning and to track 5G hotspot deals, which surfaced a new Verizon plan early via Discord.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "long-running-agents"
+      ],
+      "things": [
+        "Verizon",
+        "Discord"
+      ],
+      "claims": []
+    },
+    {
+      "start": 994,
+      "end": 1128,
+      "title": "Automate what you do after prompting",
+      "summary": "Theo lists his post-prompt steps (run dev server, verify, commit, push, file PR, address review comments) and says to tell the agent to do each one. He argues reading agent code before another agent reviews it wastes time, and he did all this with stock Codex, no custom skills or T3 Code.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1061,
+          "text": "If you read agent code before another agent reviews it, you are wasting your time.",
+          "kind": "claim"
+        },
+        {
+          "t": 1105,
+          "text": "Find where you have to be involved and prompt yourself out of it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1105,
+          "text": "Theo hopes to add these loop features to T3 Code soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1128,
+      "end": 1292,
+      "title": "Token cost and Claude plan usage",
+      "summary": "Loops burn more tokens; one Opus workflow ran eight hours and over 3 million tokens to address three small comments. Even with about five loops running, Theo is at 29% of his weekly limit on the $200 Claude plan, so he says API payers should avoid loops but $200 plan users should loop more.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Claude Code",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1128,
+          "text": "If you pay API prices you probably shouldn't run loops yet.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1270,
+          "text": "If you're on the $200 plan and not near the limits, start looping more.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1292,
+      "end": 1384,
+      "title": "Slash goal and a Hermes Rust rewrite",
+      "summary": "Codex and Claude Code both have a /goal primitive that keeps one thread working until done, unlike dynamic workflows. Theo has a goal 12+ hours into rewriting Hermes agent in Rust to run in small isolates, since Hermes uses over a gig of RAM.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "long-running-agents"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Hermes agent"
+      ],
+      "claims": [
+        {
+          "t": 1360,
+          "text": "Treat plan limits as challenges and try to max out expensive plans.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1384,
+      "end": 1453,
+      "title": "$10,000 of inference from $600 of plans",
+      "summary": "Theo did about $1,900 of inference in May on one computer and nearly $6,000 in the first 17 days of June, plus $2,600 on his Mac mini, about $10,000 total across three $200 plans (two Claude Code, one Codex).",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1430,
+          "text": "Spending $600 on subscriptions returns about $10,000 of inference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1453,
+      "end": 1490,
+      "title": "Ask your agent to do the next step",
+      "summary": "Theo closes by saying the value of loops is letting agents do more, and urges viewers to ask the agent to handle whatever step they would do next.",
+      "kind": "outro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1453,
+          "text": "Ask the model whether it can do the steps you take after prompting.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 112,
+      "name": "Magic Patterns",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Its auto router fetched real logo SVGs once he pointed to them, and shareable previews helped his team; also offers design systems, comments, device frames."
+    }
+  ]
+}
