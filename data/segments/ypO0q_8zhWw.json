@@ -1,0 +1,446 @@
+{
+  "video": {
+    "id": "ypO0q_8zhWw",
+    "title": "Why is OpenAI so much more efficient?",
+    "url": "https://youtu.be/ypO0q_8zhWw",
+    "date": "2026-06-30",
+    "duration": 1890,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The efficiency debate"
+      },
+      {
+        "start": 80,
+        "title": "Browserbase integration"
+      },
+      {
+        "start": 180,
+        "title": "Analyzing model performance"
+      },
+      {
+        "start": 227,
+        "title": "Token architecture explained"
+      },
+      {
+        "start": 536,
+        "title": "The role of reasoning tokens"
+      },
+      {
+        "start": 984,
+        "title": "How OpenAI achieves efficiency"
+      },
+      {
+        "start": 1124,
+        "title": "The Grug Brain strategy"
+      },
+      {
+        "start": 1444,
+        "title": "Implications and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "OpenAI models use far fewer tokens",
+      "summary": "On the Deep SWE chart, GPT-5.5 medium scores higher with about 20K tokens than Opus 4.8 does at 50K, and even GPT-5.5 xhigh uses only 46K tokens. Theo sets out to explain what these tokens are used for and how OpenAI keeps them low.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.5",
+        "Opus 4.8",
+        "Fable",
+        "Gemini",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "GPT-5.5 medium beat Opus 4.8 on Deep SWE while using 20K tokens versus Opus's 50K.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 179,
+      "title": "Browserbase sponsor read",
+      "summary": "Agents can now drive complex web UIs such as the Google Cloud dashboard, and Browserbase provides hosted browsers, an SDK, and search and fetch APIs that return HTML, JSON or markdown.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Browserbase",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 135,
+          "text": "The read claims 85% of the web is not exposed through traditional APIs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 179,
+      "end": 226,
+      "title": "Gemini needs 12-14x more tokens",
+      "summary": "OpenAI scores meaningfully higher on Deep SWE with 20K tokens than the best Gemini models do with 270K, at almost half the score. Theo says people fixate on token price and ignore efficiency.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Gemini",
+        "Deep SWE"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "Gemini uses 12 to 14 times as many tokens as OpenAI models on Deep SWE for a much lower score.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 226,
+      "end": 407,
+      "title": "Input and output tokens in a chat history",
+      "summary": "Tokens split into input and output, with input further split into cached and uncached and output into reasoning and answer tokens. Using a dark mode prompt that reads package.json, he shows that every prior message, tool result and output becomes input on the next step.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 385,
+          "text": "All output tokens and tool call results become input tokens on every following step.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 407,
+      "end": 519,
+      "title": "Compaction and caching reduce history cost",
+      "summary": "Compaction summarizes the history into fewer tokens, which is why details get lost. Caching stores the model state up to a point so only new tokens need computing.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 453,
+          "text": "Compaction loses details because the specific history is replaced by a smaller summary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 519,
+      "end": 564,
+      "title": "Cached pricing and two kinds of output",
+      "summary": "GPT-5.5 charges $5 per million input tokens and $0.50 when cached, while output stays expensive. Output tokens split into reasoning tokens and the visible answer.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 519,
+          "text": "GPT-5.5 input costs $5 per million tokens, or 50 cents when cached.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 564,
+      "end": 774,
+      "title": "Reasoning tokens shown with a skate trick demo",
+      "summary": "OpenAI's o1 introduced letting models talk to themselves before answering, which raised quality but multiplied token counts. On a Skatebench-style prompt, GLM 5.2 names a switch varial kickflip correctly, Qwen gets it wrong at 1,307 tokens versus 745 without reasoning, and GPT-5.5 answers correctly in 342 tokens.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GLM 5.2",
+        "Qwen",
+        "GPT-5.5",
+        "o1",
+        "Skatebench"
+      ],
+      "claims": [
+        {
+          "t": 586,
+          "text": "Reasoning massively increased model capability for coding, science and engineering at the cost of many more tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 774,
+      "end": 952,
+      "title": "Labs hide raw reasoning behind summaries",
+      "summary": "Frontier labs return summaries of reasoning so competitors cannot copy it; Anthropic showed full traces in the Sonnet 3.5 and 3.6 days, and Google never did. The raw reasoning is still useful in later steps, so OpenAI stores it server side to rebuild the history.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Gemini 2.5 Pro",
+        "Sonnet 3.5"
+      ],
+      "claims": [
+        {
+          "t": 817,
+          "text": "Google has never provided raw reasoning traces, and only added summaries after Gemini 2.5 Pro.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 952,
+      "end": 1109,
+      "title": "Less reasoning cuts total cost despite higher prices",
+      "summary": "Reducing reasoning tokens shrinks both output and every later re-ingest. GPT-5.5 doubled prices from GPT-5.4's $2.50 in and $15 out to $5 in and $30 out, yet 5.5 medium beat 5.4 xhigh at about half the cost; xhigh to xhigh cost rose from 565 to 723.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "GPT-5.5",
+        "GPT-5.4",
+        "Fable"
+      ],
+      "claims": [
+        {
+          "t": 974,
+          "text": "Reducing reasoning tokens has an outsized effect on total tokens used because they are re-ingested every step.",
+          "kind": "claim"
+        },
+        {
+          "t": 996,
+          "text": "Fable medium competes with GPT-5.5 on efficiency, but its xhigh and max settings exceed 100K tokens per task.",
+          "kind": "claim"
+        },
+        {
+          "t": 1018,
+          "text": "OpenAI's models are more efficient mainly because OpenAI has focused on efficiency from the early days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1109,
+      "end": 1224,
+      "title": "Grug brain style as a reasoning trick",
+      "summary": "He reads from Carson's Grug Brained Developer essay to illustrate saying things with few words. Since users never see reasoning, OpenAI could train terse reasoning and normal prose for the final answer.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Grug Brained Developer",
+        "Carson",
+        "HTMX"
+      ],
+      "claims": [
+        {
+          "t": 1201,
+          "text": "A model could reason in compressed language and still produce normal answers if training separates the two.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1224,
+      "end": 1434,
+      "title": "Leaked GPT reasoning traces read like grug speak",
+      "summary": "Leaked chains of thought such as \"Need add VAE encode for images. Try.\" show OpenAI models reasoning in clipped fragments, likely from heavy RL. Qwen reasons in plain English and GLM in lists by comparison.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "GPT-5.5",
+        "Qwen",
+        "GLM 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1319,
+          "text": "The trailing period after \"Try\" may be trained in deliberately to stop the model reasoning further.",
+          "kind": "claim"
+        },
+        {
+          "t": 1390,
+          "text": "Most heavy users have seen raw OpenAI reasoning leak at least once.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1434,
+      "end": 1613,
+      "title": "Effects on Claude and on context windows",
+      "summary": "Theo argues Claude is nicer to talk to because it reasons in plain English, Anthropic profits from extra tokens, and its long reasoning is why Claude defaults to 1M context and clears reasoning after 10 to 20 minutes. He thinks grug speak makes OpenAI models degrade over long contexts, which is why Codex does not enable 1M windows by default.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude",
+        "Codex",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1456,
+          "text": "Claude is nicer to talk to partly because it reasons in plain English.",
+          "kind": "claim"
+        },
+        {
+          "t": 1479,
+          "text": "Claude defaults to 1M token context because its reasoning is long, not to fit bigger codebases.",
+          "kind": "claim"
+        },
+        {
+          "t": 1547,
+          "text": "OpenAI models go off the rails sooner in terms of context length because compressed reasoning is harder to track over long histories.",
+          "kind": "claim"
+        },
+        {
+          "t": 1592,
+          "text": "Turning on 1M context in Codex with your own API key probably behaves poorly.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1613,
+      "end": 1705,
+      "title": "Hidden reasoning as secret sauce",
+      "summary": "Fast mode is included in the Codex subscription but costs API prices in Claude Code, showing OpenAI's compute surplus. Hidden reasoning means users must trust token counts, and labs like GLM distill from Opus, Fable and GPT-5.5 outputs while inventing their own reasoning.",
+      "kind": "point",
+      "topics": [
+        "distillation-and-lab-secrecy",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "GLM 5.2",
+        "Opus",
+        "Fable",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1613,
+          "text": "Fast mode is in the Codex subscription but requires API pricing in Claude Code, reflecting OpenAI's greater compute availability.",
+          "kind": "claim"
+        },
+        {
+          "t": 1682,
+          "text": "GLM 5.2 is trained on outputs from Opus, Fable and GPT-5.5 without access to their reasoning traces.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1705,
+      "end": 1839,
+      "title": "GLM 5 versus GLM 5.2 reasoning style",
+      "summary": "GLM 5 reasons with repeated \"wait, actually\" and initially calls the trick a varial heelflip, using 1,516 reasoning tokens. GLM 5.2 gets the same right answer in 600 tokens with a new compact format.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "GLM 5",
+        "GLM 5.2"
+      ],
+      "claims": [
+        {
+          "t": 1815,
+          "text": "Many new model improvements come from RL inventing and testing new reasoning methods.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1839,
+      "end": 1882,
+      "title": "GLM 5.2 still far less efficient",
+      "summary": "GLM 5.2 averaged 42,790 tokens per Artificial Analysis task while GPT-5.5 medium used about 5K, a tenth as many for similar intelligence.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GLM 5.2",
+        "GPT-5.5",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1839,
+          "text": "GLM 5.2 averaged 42,790 tokens per Artificial Analysis task versus about 5K for GPT-5.5 medium.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1882,
+      "end": 1900,
+      "title": "Wrap-up",
+      "summary": "Theo calls this a technical deep dive he enjoyed and asks for feedback.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosted browsers and SDK for agents, plus search and fetch APIs returning HTML, JSON or markdown, opening the 85% of the web without APIs."
+    }
+  ]
+}

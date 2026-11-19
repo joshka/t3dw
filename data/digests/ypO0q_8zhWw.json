@@ -1,0 +1,65 @@
+{
+  "id": "ypO0q_8zhWw",
+  "tldr": "Theo thinks OpenAI models use far fewer tokens mostly because they reason in clipped grug speak.",
+  "watch": "<b>Skim 18:29–26:53</b> for the leaked reasoning traces and his takes on Claude",
+  "summary": "On Deep SWE, GPT-5.5 medium beats Opus 4.8 with 20K tokens against 50K, and Gemini needs 12 to 14x more tokens for about half the score. Every earlier message, tool result and reasoning step gets re-ingested as input on the next step, so cutting reasoning tokens cuts total cost the most. GPT-5.5 doubled GPT-5.4's prices, but 5.5 medium beat 5.4 xhigh at about half the cost. Leaked OpenAI reasoning traces read like clipped grug speak, which Theo thinks OpenAI trained on purpose because users only see summaries. He thinks this is also why OpenAI models degrade over long contexts and why Claude, reasoning in plain English, defaults to 1M context and is nicer to talk to.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "OpenAI uses far fewer tokens.",
+      "text": "GPT-5.5 medium scores higher on Deep SWE with 20K tokens than Opus 4.8 with 50K",
+      "detail": "Even GPT-5.5 on xhigh used only 46K tokens."
+    },
+    {
+      "t": 179,
+      "lead": "Gemini needs 12 to 14x more.",
+      "text": "Best Gemini models use 270K tokens for almost half GPT-5.5's score",
+      "detail": "He says people fixate on token price and ignore efficiency."
+    },
+    {
+      "t": 226,
+      "lead": "All history becomes input.",
+      "text": "Prior messages, tool results and outputs are re-ingested on every step",
+      "detail": "Compaction summarizes history, which is why details get lost. Caching saves model state so only new tokens are computed; GPT-5.5 input is $5 per million, or $0.50 cached ([8:39](https://youtu.be/ypO0q_8zhWw?t=519))."
+    },
+    {
+      "t": 610,
+      "lead": "Reasoning multiplies token counts.",
+      "text": "On a skate trick prompt GPT-5.5 answered correctly in 342 tokens",
+      "detail": "Qwen got it wrong using 1,307 tokens with reasoning, 745 without. GLM 5.2 named the switch varial kickflip correctly."
+    },
+    {
+      "t": 774,
+      "lead": "Labs only show reasoning summaries.",
+      "text": "Raw traces are hidden so competitors can't copy them, and OpenAI stores them server side",
+      "detail": "Anthropic showed full traces in the Sonnet 3.5 and 3.6 days. Google never did."
+    },
+    {
+      "t": 952,
+      "lead": "Less reasoning cuts total cost.",
+      "text": "GPT-5.5 doubled prices to $5 in, $30 out, yet costs less per level of intelligence",
+      "detail": "5.5 medium used under half the tokens of 5.4 xhigh, scored higher, and cost about half as much. Xhigh to xhigh cost went from 565 to 723."
+    },
+    {
+      "t": 1224,
+      "lead": "Leaked traces read like grug speak.",
+      "text": "Clipped fragments like \"Need add VAE encode for images. Try.\"",
+      "detail": "He refers to Carson's Grug Brained Developer essay and thinks heavy RL taught the model to reason tersely while answering in normal prose. Qwen reasons in plain English and GLM in lists."
+    },
+    {
+      "t": 1434,
+      "lead": "Claude's long reasoning shapes its context.",
+      "text": "He thinks that's why Claude defaults to 1M context and clears reasoning after 10 to 20 minutes",
+      "detail": "He also thinks Anthropic earns more from extra tokens, and that grug speak makes OpenAI models degrade over long contexts, which is why Codex doesn't enable 1M windows by default. He hasn't tested it."
+    },
+    {
+      "t": 1726,
+      "lead": "GLM 5.2 reasons more compactly.",
+      "text": "Same correct answer in 600 tokens, GLM 5 took 1,516 with repeated \"wait, actually\"",
+      "detail": "GLM 5.2 still averaged 42,790 tokens per Artificial Analysis task, against about 5K for GPT-5.5 medium ([30:39](https://youtu.be/ypO0q_8zhWw?t=1839))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
