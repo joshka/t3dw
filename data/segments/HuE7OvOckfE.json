@@ -1,0 +1,537 @@
+{
+  "video": {
+    "id": "HuE7OvOckfE",
+    "title": "Get In, We're Leaving GitHub",
+    "url": "https://youtu.be/HuE7OvOckfE",
+    "date": "2026-05-06",
+    "duration": 3046,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The case for leaving GitHub"
+      },
+      {
+        "start": 57,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 133,
+        "title": "Defining the requirements"
+      },
+      {
+        "start": 230,
+        "title": "Critique of GitLab"
+      },
+      {
+        "start": 669,
+        "title": "Generational software shifts"
+      },
+      {
+        "start": 973,
+        "title": "Critique of Bitbucket"
+      },
+      {
+        "start": 1225,
+        "title": "The case for Forgejo"
+      },
+      {
+        "start": 1941,
+        "title": "Emerging tech and Pierre"
+      },
+      {
+        "start": 2137,
+        "title": "CLI usability comparison"
+      },
+      {
+        "start": 2420,
+        "title": "The future of dev tools"
+      },
+      {
+        "start": 2640,
+        "title": "The loss of community"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 47,
+      "title": "Why people are leaving GitHub",
+      "summary": "GitHub is reverting merges and having multi-day downtime, and people like Mitchell (creator of Ghostty) are leaving. Theo lists alternatives like GitLab, Bitbucket, Gitea, Forgejo and Codeberg and doubts any is a full replacement.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Gitea",
+        "Forgejo",
+        "Codeberg",
+        "Ghostty"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "GitHub is randomly reverting merges and has downtime measured in days rather than minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 47,
+      "end": 135,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles auth for agents, MCP permissions and users, free for the first million users, and an admin portal for enterprise SAML onboarding. It is used by OpenAI, Anthropic, Cursor and T3 Chat.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "OpenAI",
+        "Anthropic",
+        "Cursor",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 135,
+      "end": 229,
+      "title": "Criteria for a GitHub alternative",
+      "summary": "The baseline is Git hosting, a PR workflow, community features like profiles, feeds and stars, and CI/CD like GitHub Actions. Nice-to-haves are a stable platform, open source self-hosting, and being AI native.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 229,
+      "end": 340,
+      "title": "GitLab as the bicycle option",
+      "summary": "GitLab is the alternative everyone cites but few use, and its users complain most. Josh says its UX is atrocious and shows a page where navigating back makes repos stop loading.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "design-and-ui"
+      ],
+      "things": [
+        "GitLab",
+        "Bitbucket"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "GitLab loses content on back navigation because it does not refire its API requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 564,
+      "title": "GitLab project, history and release pages",
+      "summary": "Jason Cox's walkthrough shows the readme buried 75% down the page, equal-weight sidebar stats, slow infinite-scroll commit history with no date filter, releases showing confusing percent-complete labels with the date at the bottom, and no next-commit button.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "design-and-ui"
+      ],
+      "things": [
+        "GitLab"
+      ],
+      "claims": [
+        {
+          "t": 428,
+          "text": "Finding a year-old commit in GitLab's web UI is so hard that cloning the repo is the better option.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 564,
+      "end": 700,
+      "title": "GitLab codebase size and Azure comparison",
+      "summary": "Cloning GitLab took almost 5 minutes to start enumerating 7.5 million Git objects; it is about 12.2 million lines including 3.8 million of Ruby, lots of JavaScript and Vue 2. Theo calls GitLab a worse GitHub the way Azure is a worse AWS, better only on uptime.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitLab",
+        "Vue",
+        "Ruby",
+        "Azure",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 631,
+          "text": "GitLab's issues cannot be vibe coded away given the size and age of the codebase.",
+          "kind": "claim"
+        },
+        {
+          "t": 654,
+          "text": "GitLab is worse than GitHub in every way except uptime.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 700,
+      "end": 977,
+      "title": "Generations of developer products",
+      "summary": "Sublime, Atom, VS Code and Cursor are one generation of editors after Eclipse and JetBrains, and T3 Code, Codex app and Composer start the next. GitHub started gen 2 of source control after SVN and Phabricator, GitLab and Bitbucket are gen 2 peers, and GitHub is still the best of its generation.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "t3-code"
+      ],
+      "things": [
+        "Sublime Text",
+        "Atom",
+        "VS Code",
+        "Cursor",
+        "T3 Code",
+        "Codex",
+        "Antigravity",
+        "GitHub",
+        "GitLab",
+        "Bitbucket",
+        "Railway",
+        "Vercel",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 931,
+          "text": "VS Code won by being the best option in its generation, not by adding radical new features.",
+          "kind": "claim"
+        },
+        {
+          "t": 955,
+          "text": "Despite its unreliability, GitHub is in most ways the best option of its generation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 977,
+      "end": 1223,
+      "title": "GitLab revenue and Bitbucket's pitch",
+      "summary": "GitLab did almost a billion dollars in revenue last year, 26% growth, by licensing to enterprises. Bitbucket markets itself as up to 10x cheaper than GitHub by counting add-ons, offers 3,500 build minutes per org, and its main value is Jira integration.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitLab",
+        "Bitbucket",
+        "Atlassian",
+        "Jira",
+        "GitHub Enterprise Cloud",
+        "Blacksmith",
+        "Depot"
+      ],
+      "claims": [
+        {
+          "t": 1067,
+          "text": "A company excited to save $15 per engineer per month on source control is not one he wants to work at.",
+          "kind": "claim"
+        },
+        {
+          "t": 1133,
+          "text": "Depot and Blacksmith are cheaper and faster than running CI on GitHub or Bitbucket.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1223,
+      "end": 1354,
+      "title": "Gitea and its rug pull",
+      "summary": "Gitea markets itself as private, fast and reliable rather than open, with testimonials from apparently fake accounts and a $9.50 enterprise plan. Its owners moved toward a for-profit model and the community forked it as Forgejo.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Gitea",
+        "Forgejo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1354,
+      "end": 1560,
+      "title": "First look at Forgejo and Codeberg",
+      "summary": "Forgejo is maintained by the nonprofit Codeberg e.V. and Codeberg hosts it. The Forgejo repo has about 25K commits and 4.3K stars, roughly 400K lines of Go, current Node, and a release page showing date and commit lists.",
+      "kind": "demo",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Forgejo",
+        "Codeberg"
+      ],
+      "claims": [
+        {
+          "t": 1376,
+          "text": "If you want a good enough GitHub alternative to just use, use Forgejo.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1490,
+          "text": "GitLab and GitHub are both built on Ruby, a big part of why they are hard to scale.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1560,
+      "end": 1738,
+      "title": "Forgejo issues, code review and Gitea comparison",
+      "summary": "Issues load fast and embed images, code review resembles GitHub's new reviewer and split view still reloads the page. Forgejo's FAQ says it was forked in October 2022, is fully free software, uses Forgejo Actions and Weblate, and patches security faster than Gitea.",
+      "kind": "demo",
+      "topics": [
+        "open-source",
+        "code-review"
+      ],
+      "things": [
+        "Forgejo",
+        "Codeberg",
+        "Gitea",
+        "Weblate",
+        "Crowdin"
+      ],
+      "claims": [
+        {
+          "t": 1674,
+          "text": "He would pick Forgejo over GitLab easily.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1738,
+      "end": 1946,
+      "title": "Donating to Codeberg, actions and uptime",
+      "summary": "Codeberg makes under 300 euros a week, so Theo donates $1,200 plus $400 a month and plans to move projects over. Forgejo Actions reuse GitHub Actions YAML, you can bring your own runners, and the site has better uptime than GitHub with transparent Mastodon status posts.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Forgejo",
+        "Codeberg",
+        "Blacksmith",
+        "Depot",
+        "Mastodon",
+        "SourceHut"
+      ],
+      "claims": [
+        {
+          "t": 1784,
+          "text": "Forgejo Actions can mostly use the same YAML files as GitHub Actions.",
+          "kind": "claim"
+        },
+        {
+          "t": 1923,
+          "text": "Forgejo and Codeberg are what he now recommends.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1946,
+      "end": 2174,
+      "title": "Pierre and code.storage as gen 3 foundation",
+      "summary": "CodeCommit, Google Code and Phabricator are dead and Pierre paused its GitHub clone to build code.storage, a low-latency Git cloud for agent workloads. Pierre stored 9 million repos in 30 days with a peak of 15,000 per minute for 3 hours, while GitHub struggles with 20 million new repos per month.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Pierre",
+        "code.storage",
+        "CodeCommit",
+        "Google Code",
+        "SourceForge",
+        "Phabricator",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2034,
+          "text": "GitHub's outages come from a Ruby system built for orders of magnitude less traffic than agents now generate.",
+          "kind": "claim"
+        },
+        {
+          "t": 2082,
+          "text": "Nobody has built a proper gen 3 source control product yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2174,
+      "end": 2381,
+      "title": "Creating a repo with the gh CLI",
+      "summary": "Theo runs gh repo create and option-delete crashes the CLI twice due to a 6-year-old escape sequence bug. It takes nine questions and four loading pauses to make a repo, versus one line with code.storage.",
+      "kind": "demo",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub CLI",
+        "code.storage"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2381,
+      "end": 2517,
+      "title": "Push-to-create and Pierre's open libraries",
+      "summary": "Forgejo supports push-to-create, letting agents create repos by pushing. Pierre's diff.com powers T3 Code's diff viewer and is being ported to React Native, and trees.software renders file trees.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "t3-code",
+        "react-native"
+      ],
+      "things": [
+        "Forgejo",
+        "Pierre",
+        "code.storage",
+        "diff.com",
+        "trees.software",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2472,
+          "text": "Pierre's primitives give future GitHub alternatives the pieces they need.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2517,
+      "end": 2654,
+      "title": "Graphite and its Cursor acquisition",
+      "summary": "Graphite made code review about 10 times better than GitHub but fought the GitHub API and began mirroring repos on its own infra for speed. Cursor acquired it, and Theo suspects they could build a different kind of GitHub replacement.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "Cursor",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2584,
+          "text": "Cursor with Graphite could replace GitHub with an entirely different way to manage code.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2654,
+      "end": 2765,
+      "title": "Entire, Zed Delta DB and post-Git history",
+      "summary": "Entire, led by former GitHub CEO Thomas Dohmke, raised a $60 million seed and Theo is an investor. Its CLI records agent context alongside Git, and Zed's Delta DB uses CRDTs to record operations; gen 3 may or may not stay on Git.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Entire",
+        "Zed",
+        "Delta DB",
+        "ACP",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2676,
+          "text": "Git preserves what changed but not why, which hurts agent collaboration.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2765,
+      "end": 2971,
+      "title": "Losing GitHub's shared community",
+      "summary": "GitHub was the one home where profiles, packages, issues and contributions lived together. Projects are now scattering to Forgejo, GitLab, federated tools and self-hosted instances, and no aggregator tool can fix it, like a high school graduation.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Bluesky"
+      ],
+      "claims": [
+        {
+          "t": 2926,
+          "text": "Tooling cannot restore the shared community once projects spread across platforms.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2971,
+      "end": 3060,
+      "title": "Supporting Forgejo and closing thoughts",
+      "summary": "Theo will fund Forgejo and Codeberg and build foundations for new homes, and says he will miss GitHub more than typing code. He recommends trying Forgejo, Codeberg, Pierre, Entire and Graphite.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Forgejo",
+        "Codeberg",
+        "Pierre",
+        "Entire",
+        "Graphite"
+      ],
+      "claims": [
+        {
+          "t": 3015,
+          "text": "Try Forgejo and Codeberg.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 47,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles auth for users, agents and MCP permissions, free for the first million users, with an admin portal for enterprise SAML onboarding."
+    },
+    {
+      "t": 2654,
+      "name": "Entire",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He is an investor in Entire, which builds a CLI to store agent context alongside Git history."
+    }
+  ]
+}
