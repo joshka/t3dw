@@ -1,0 +1,298 @@
+{
+  "video": {
+    "id": "RIkSlHgQYog",
+    "title": "I need you guys to trust me on this (sorry Anthropic)",
+    "url": "https://youtu.be/RIkSlHgQYog",
+    "date": "2026-03-24",
+    "duration": 1030,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "T3 Code update and legal issues"
+      },
+      {
+        "start": 88,
+        "title": "Blacksmith sponsorship break"
+      },
+      {
+        "start": 193,
+        "title": "Why T3 Code is safe to use"
+      },
+      {
+        "start": 404,
+        "title": "The reality of subscription costs"
+      },
+      {
+        "start": 511,
+        "title": "Anthropic's silence and drama"
+      },
+      {
+        "start": 629,
+        "title": "The struggle for clarity"
+      },
+      {
+        "start": 751,
+        "title": "Technical implementation details"
+      },
+      {
+        "start": 871,
+        "title": "Future concerns and multi-model use"
+      },
+      {
+        "start": 965,
+        "title": "Conclusion and call to action"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "T3 Code adds Claude Code subscription support",
+      "summary": "T3 Code now works with an existing Claude Code subscription via npx or the desktop app. OpenCode 1.3.0 dropped its Claude Max plugin after Anthropic sent lawyers, which raises the question of whether T3 Code users risk bans.",
+      "kind": "intro",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Open Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "T3 Code now supports using an existing Claude Code subscription for free in an open-source app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 190,
+      "title": "Blacksmith sponsor read",
+      "summary": "T3 Code makes no money, so a sponsor break. Blacksmith cut T3 Code builds from 2.5 minutes to under one and T3 Chat builds from about 7 to about 3, and its dashboard helped track a CI regression.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "T3 Chat",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 190,
+      "end": 360,
+      "title": "Why T3 Code fits Anthropic's terms",
+      "summary": "Disclaims legal advice, then reads Anthropic's rule against third parties offering Claude.ai logins or rate limits. T3 Code offers neither and uses the official Agent SDK, while Anthropic blocks subscription requests from other harnesses like OpenCode's.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Agent SDK",
+        "Open Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 223,
+          "text": "Using T3 Code as the interface for Claude Code should not get users banned.",
+          "kind": "claim"
+        },
+        {
+          "t": 336,
+          "text": "Anthropic's stated reason for blocking other harnesses is poor quality and inference abuse, but Theo thinks their interests go beyond that.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 360,
+      "end": 406,
+      "title": "How OpenCode and T3 Code integrations differ",
+      "summary": "OpenCode faked headers and ran its own auth flow to use subscription tokens. T3 Code has no auth or API key setup and just calls the locally installed Claude Code CLI through the Agent SDK; other labs like GitHub Copilot and Codex support OpenCode.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Open Code",
+        "T3 Code",
+        "Claude Agent SDK",
+        "GitHub Copilot",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 383,
+          "text": "Other labs are helping OpenCode while Anthropic seems to be trying to destroy it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 406,
+      "end": 474,
+      "title": "Subsidized subscriptions are hard to compete with",
+      "summary": "The $200 Claude Code sub allows up to $5,000 of compute a month, so users moving to a cheaper sub get 1/10 to 1/25 the inference and leave. That is why T3 Code reuses lab subscriptions instead of charging, and it makes T3 Chat risky to invest in.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Code",
+        "T3 Chat",
+        "Open Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 406,
+          "text": "Anthropic's $200 Claude Code subscription allows up to $5,000 of compute per month.",
+          "kind": "claim"
+        },
+        {
+          "t": 452,
+          "text": "Labs can make third-party hosting nearly impossible by making subs more generous and APIs more expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 474,
+      "end": 717,
+      "title": "Anthropic won't answer Agent SDK questions",
+      "summary": "Lists unanswered questions about bans, closed source, and cloud hosting. Matt Pocock asked Anthropic about OAuth tokens with the Agent SDK; Thariq's earlier statements conflicted with the docs, Anthropic promised clarity, and over a week later Matt bumped with \"ETA?\".",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Matt Pocock",
+        "Thariq",
+        "Anthropic",
+        "Claude Agent SDK"
+      ],
+      "claims": [
+        {
+          "t": 607,
+          "text": "Anthropic has had ample time to clarify and its lack of good faith action is unacceptable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 717,
+      "end": 829,
+      "title": "Building on CLIs and Theo's ban pledge",
+      "summary": "Creators need answers to cover and ship things. T3 Code abstracted its event layer to wrap each provider's CLI instead of building a harness, which took extra work; if Anthropic bans someone for using T3 Code, Theo will cover their sub.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 807,
+          "text": "Theo would be very surprised if Anthropic banned accounts for using T3 Code.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 829,
+      "end": 918,
+      "title": "OpenCode workaround and future policy risk",
+      "summary": "A maintained fork of the OpenCode Claude auth plugin still works, but Anthropic already denies subscription requests with OpenCode in headers, so it is riskier. Anthropic keeps policy vague and Claude Code support might need deprecating; threads can't switch harness because compaction and thinking data are encrypted in the cloud.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "distillation-and-lab-secrecy",
+        "t3-code"
+      ],
+      "things": [
+        "Open Code",
+        "Anthropic",
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 852,
+          "text": "Using the OpenCode Claude auth fork could get accounts banned.",
+          "kind": "prediction"
+        },
+        {
+          "t": 874,
+          "text": "Anthropic keeps policies vague so they can change them, possibly for the worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 918,
+      "end": 1027,
+      "title": "Multi-model workflow and closing ask",
+      "summary": "Theo uses 5.4 for most coding and switches to Claude for UI passes and small tidy-ups, paying $200 a month for both Codex and Claude. He credits Julius for the new event system and Effect code, notes T3 Code uses fewer resources than the Claude Code CLI, and asks Anthropic for a clear answer.",
+      "kind": "outro",
+      "topics": [
+        "t3-code",
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Claude Code",
+        "Julius",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 918,
+          "text": "5.4 is the best model for coding most of the time, with Claude better for UI passes and small changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1027,
+      "end": 1030,
+      "title": "Sign-off",
+      "summary": "Says goodbye.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code builds went from 2.5 minutes to under one, T3 Chat from about 7 to 3, and the dashboard helped catch a CI regression."
+    }
+  ]
+}
