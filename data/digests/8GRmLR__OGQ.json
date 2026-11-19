@@ -1,0 +1,71 @@
+{
+  "id": "8GRmLR__OGQ",
+  "tldr": "Theo says Fable 5 pays off when you let it orchestrate long runs and route cheap work to GPT-5.5.",
+  "watch": "<b>Skim 6:43–20:10</b> for the Claude.md setup, then <b>24:38–35:00</b> for the Lakebed run",
+  "summary": "With Fable 5 back in the Claude subscriptions, Theo cleared a backlog of 20 to 30 stalled Lakebed PRs in two to three days. He keeps Fable on high reasoning effort and taught Claude Code to hand token-heavy work and computer use to GPT-5.5 through Codex, so 5.5 hours of looped work came to about $150 of usage. His global Claude.md scores each model on cost, intelligence and taste and lets Fable escalate to smarter models without asking. A workflow of 48 agents triaged 16 stale PRs, then a 5 hour goal run merged about a month of roadmap to staging, and later verification found almost nothing to fix. He says prompts written for Opus won't show the gains, because Fable's advantage is how far it can carry end-to-end work through sub-agents.",
+  "points": [
+    {
+      "t": 400,
+      "lead": "Keep Fable on high effort.",
+      "text": "XHigh, max and ultra code overthink each step and produce overdone, expensive code",
+      "detail": "Reasoning effort applies per step and doesn't set how long the agent can run. Ultra code uses High under the hood and just spins up more agents. Everyone he talked to who complained about burning usage was on XHigh, max or ultra code."
+    },
+    {
+      "t": 603,
+      "lead": "Hand heavy work to Codex.",
+      "text": "Log digging, big PDFs and computer use go to GPT-5.5, which cost about an hour to set up",
+      "detail": "All the Lakebed work came to about $150 and fit in his two subs. His Codex sub sat around 15% of the weekly limit and Claude reached 40%."
+    },
+    {
+      "t": 939,
+      "lead": "Score models in Claude.md.",
+      "text": "Cost, intelligence and taste per model, with GPT-5.5 at a cost score of 9 but low taste",
+      "detail": "\"5.5 writes TypeScript like a Python dev and it writes Rust like a super paranoid C++ dev.\" He also recommends a glossary defining terms like intelligence and taste ([16:48](https://youtu.be/8GRmLR__OGQ?t=1008))."
+    },
+    {
+      "t": 1076,
+      "lead": "Fable may escalate without asking.",
+      "text": "Rerun with a smarter model if output falls short, never use Haiku",
+      "detail": "Workflows can't call GPT-5.5 directly, so Sonnet on low spawns it and reports back, with a visible prefix so he can see which agents use it ([19:26](https://youtu.be/8GRmLR__OGQ?t=1166))."
+    },
+    {
+      "t": 1235,
+      "lead": "Three Codex skills.",
+      "text": "Independent review, bounded implementation in a worktree, and computer use verification",
+      "detail": "He adds the exact commands, tells Claude to prompt Codex more simply, and handles empty reviews. He edits the computer use description live so any request to test a flow routes there. He asks viewers to build their own rather than copy his."
+    },
+    {
+      "t": 1478,
+      "lead": "48 agents triaged 16 PRs.",
+      "text": "One investigator per PR, checked by a Fable and Opus judge panel, 14 of 16 unanimous",
+      "detail": "It sorted PRs into ready, needs touch-ups, superseded and rewrite, closed dead ones and wrote HTML plans he read on his phone. Fable advised orchestrating from the session with worktrees, using workflows only for review passes ([28:03](https://youtu.be/8GRmLR__OGQ?t=1683))."
+    },
+    {
+      "t": 1928,
+      "lead": "A 5 hour goal run shipped a month of work.",
+      "text": "Merged only after BugBot, Microscope and CodeRabbit approved, and only to staging",
+      "detail": "Production deploys stay human-gated. He burned more tokens verifying the work with other agents than Fable used doing it, and there was basically nothing to change."
+    },
+    {
+      "t": 2108,
+      "lead": "T3 Code for remote machines.",
+      "text": "Claude over SSH lacks image pasting and scroll, so he connects via Tailscale and the mobile app",
+      "detail": "He has spent over $250k in tokens and salaries on T3 Code and is building T3 Connect to remove the Tailscale step."
+    },
+    {
+      "t": 2402,
+      "lead": "Time to fix shows codebase health.",
+      "text": "Under 3 minutes is simple, an hour or more points to architecture problems",
+      "detail": "A mobile scroll jumping fix took over an hour and a half, so he won't merge it blindly. The swipe-back fix took 2 minutes 20 seconds. Fable also merged five phone-spawned worktrees into one branch in 5 minutes."
+    },
+    {
+      "t": 2536,
+      "lead": "Vibe Proxy splits usage.",
+      "text": "Spreads traffic across several accounts but uses API key mode, losing remote control",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}

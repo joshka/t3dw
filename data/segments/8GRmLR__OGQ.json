@@ -1,0 +1,544 @@
+{
+  "video": {
+    "id": "8GRmLR__OGQ",
+    "title": "A proper guide to Fable 5",
+    "url": "https://youtu.be/8GRmLR__OGQ",
+    "date": "2026-07-06",
+    "duration": 2595,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The power of Fable 5"
+      },
+      {
+        "start": 170,
+        "title": "Clerk billing integration"
+      },
+      {
+        "start": 286,
+        "title": "Triage and workflow strategies"
+      },
+      {
+        "start": 456,
+        "title": "Optimizing reasoning efforts"
+      },
+      {
+        "start": 594,
+        "title": "Model routing and efficiency"
+      },
+      {
+        "start": 903,
+        "title": "Customizing agent preferences"
+      },
+      {
+        "start": 1228,
+        "title": "Codex skill implementation"
+      },
+      {
+        "start": 1477,
+        "title": "Triage and project planning"
+      },
+      {
+        "start": 1667,
+        "title": "Project execution and scale"
+      },
+      {
+        "start": 1846,
+        "title": "Mobile development support"
+      },
+      {
+        "start": 1928,
+        "title": "Autonomous PR processing"
+      },
+      {
+        "start": 2087,
+        "title": "Connecting tools and devices"
+      },
+      {
+        "start": 2249,
+        "title": "Testing and final workflow"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 154,
+      "title": "Fable 5 returns and changes how he works",
+      "summary": "After losing Fable 5 and struggling with Opus 4.8 and GPT-5.5, he got more done on the first day of having it back than in the month prior. Prompts written for Opus won't show the gains; the difference is how far it can go on end-to-end work with sub-agents.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Opus 4.8",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "On the first day of having Fable 5 back he got more work done than in the prior month.",
+          "kind": "claim"
+        },
+        {
+          "t": 67,
+          "text": "Fable is not a better Opus, and Opus-style prompts won't get much better results from it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 154,
+      "end": 288,
+      "title": "Clerk sponsor read for auth and billing",
+      "summary": "Agents keep getting auth and billing wrong. Clerk's billing ties subscription state to the user, is configured in its dashboard instead of mirrored Stripe products, and costs the same as Stripe directly.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "Stripe",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 288,
+      "end": 400,
+      "title": "Lakebed PR backlog cleared in days",
+      "summary": "Working partly from the T3 Code mobile app at a conference, he closed and merged a large pile of Lakebed PRs in two to three days, 11 or 12 merged from one thread. Without Fable, 20 to 30 half-finished PRs from Opus had sat untouched.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Lakebed",
+        "T3 Code",
+        "Fable 5",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 310,
+          "text": "11 or 12 Lakebed PRs merged from a single Fable thread.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 400,
+      "end": 603,
+      "title": "Keep Fable at high reasoning effort",
+      "summary": "5.5 hours of looped Fable work plus the models it called cost about $150 in equivalent usage. He says xhigh, max and ultra code overthink each step and produce overdone code at much higher cost, while reasoning effort does not set how long the agent can run.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5",
+        "Sonnet 5",
+        "Opus 4.8",
+        "GPT-5.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 445,
+          "text": "All the Lakebed work cost only around $150 including the other models Fable called.",
+          "kind": "claim"
+        },
+        {
+          "t": 467,
+          "text": "Do not use Fable above high reasoning effort; xhigh, max and ultra code are wasteful.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 512,
+          "text": "Reasoning effort applies per step and does not determine how long a model can work.",
+          "kind": "claim"
+        },
+        {
+          "t": 579,
+          "text": "Ultra code uses high under the hood and just spawns more agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 603,
+      "end": 734,
+      "title": "Routing token-heavy work to Codex",
+      "summary": "The Codex subscription is generous and Codex computer use far exceeds Anthropic's, so he taught Claude Code to hand off log digging, big PDFs and computer use to GPT-5.5. The setup took about an hour; his Codex sub sat around 15% weekly and Claude around 40%.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "GPT-5.5",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 603,
+          "text": "OpenAI is far ahead of Anthropic on computer use right now.",
+          "kind": "claim"
+        },
+        {
+          "t": 669,
+          "text": "Pushing hard all week he used about 15% of his Codex weekly limit and about 40% of Claude's.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 734,
+      "end": 1008,
+      "title": "Claude.md rules for picking models",
+      "summary": "His global Claude.md tells Fable to shell out to GPT-5.5 via Codex for computer use, explains sub-agents versus scripted workflows, and scores models on cost, intelligence and taste. He gives GPT-5.5 a cost score of 9 but low taste, since it writes TypeScript like a Python dev and Rust like a paranoid C++ dev.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "GPT-5.5",
+        "Fable 5",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 827,
+          "text": "Predefined reviewer sub-agent archetypes never made sense, and Fable can invent the right ones per task.",
+          "kind": "claim"
+        },
+        {
+          "t": 916,
+          "text": "The Codex sub provides roughly $14,000 a month of inference.",
+          "kind": "claim"
+        },
+        {
+          "t": 962,
+          "text": "GPT-5.5 writes TypeScript like a Python dev and Rust like a paranoid C++ dev.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1008,
+      "end": 1212,
+      "title": "Glossary, model rankings and escalation rules",
+      "summary": "He recommends a glossary in Claude.md defining terms like intelligence and taste, then ranks GPT-5.5, Sonnet 5, Opus 4.8 and Fable. Rules let Fable escalate to smarter models without asking, never use Haiku, and spawn GPT-5.5 from workflows through Sonnet on low with a visible prefix.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Opus 4.8",
+        "Sonnet 5",
+        "GPT-5.5",
+        "Haiku",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1008,
+          "text": "The most useful thing to put in a Claude.md or Agents.md is a glossary of your own terms.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1055,
+          "text": "Sonnet 5 is so token hungry that Opus 4.8 is often cheaper.",
+          "kind": "claim"
+        },
+        {
+          "t": 1143,
+          "text": "Never use Haiku since it is not useful for anything real.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1212,
+          "text": "Fix the Claude.md by asking the model how to prevent each problem as it comes up.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1212,
+      "end": 1478,
+      "title": "Codex review, implementation and computer use skills",
+      "summary": "Three skills let Claude call Codex for an independent review, bounded implementation in a worktree, and computer use verification. He adds exact commands, simpler prompts for Codex, and handling for empty reviews, and edits the computer use skill description live so plain test requests route to it.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "GPT-5.5"
+      ],
+      "claims": [
+        {
+          "t": 1303,
+          "text": "Claude prompts Codex as if it were Claude, but Codex needs much simpler prompts.",
+          "kind": "claim"
+        },
+        {
+          "t": 1345,
+          "text": "Build your own setup and edit it freely instead of copy-pasting his files.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1478,
+      "end": 1661,
+      "title": "Triaging 16 stale Lakebed PRs with a workflow",
+      "summary": "His prompt asked Fable to sort 16 open PRs into ready, needs touch-ups, superseded, and rewrite. It ran 48 agents, one investigator per PR checked by a Fable and Opus judge panel, with 14 of 16 verdicts unanimous, then closed dead PRs and wrote HTML plans.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "anthropic-models"
+      ],
+      "things": [
+        "Lakebed",
+        "Fable 5",
+        "Opus 4.8",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1546,
+          "text": "The triage workflow ran 48 agents and 14 of 16 verdicts were unanimous.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1661,
+      "end": 1839,
+      "title": "Planning work streams and setting a goal",
+      "summary": "After reading the plans on his phone, he asked whether to use one workflow or manual worktrees. Fable said neither: orchestrate from the session, spawn worktrees itself, and use workflows only for review passes, since each PR needs CI and merge checkpoints.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "harnesses"
+      ],
+      "things": [
+        "Fable 5",
+        "Lakebed",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1705,
+          "text": "Ask models questions when unsure to align on the plan.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1751,
+          "text": "Workflows suit fan-out and verify, not checkpoint-driven programs needing CI and review between steps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1839,
+      "end": 1928,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red modernizes or builds mobile apps with Expo, React Native, Swift and Kotlin and trains teams. He says GPT-5.5 is bad at mobile UI layout in Xcode without guidance.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "Expo",
+        "React Native",
+        "GPT-5.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1928,
+      "end": 2108,
+      "title": "Five hour goal run merges a month of work",
+      "summary": "The goal had Fable work through todo.md, merging only after BugBot, Microscope and CodeRabbit approved, and it ran 5 hours. Merges only reach staging, production stays human-gated, and extra verification agents found almost nothing to fix.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5",
+        "Lakebed",
+        "BugBot",
+        "Microscope",
+        "CodeRabbit"
+      ],
+      "claims": [
+        {
+          "t": 1950,
+          "text": "Agents should not merge until automated code reviewers approve.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2063,
+          "text": "He spent more tokens verifying Fable's work than Fable spent doing it, and nothing needed changes.",
+          "kind": "claim"
+        },
+        {
+          "t": 2063,
+          "text": "Lakebed went from a month behind to a month ahead of schedule.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2108,
+      "end": 2243,
+      "title": "T3 Code for remote machines and mobile",
+      "summary": "Claude over SSH lacks image pasting and good scrolling, so he uses T3 Code connected over Tailscale to his Mac mini and Linux boxes, including the open source mobile app Julius built. He has spent over $250k on T3 Code and is building T3 Connect to skip Tailscale.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Connect",
+        "Tailscale",
+        "Julius",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2153,
+          "text": "He has spent over $250,000 in tokens and salaries on free, open source T3 Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2175,
+          "text": "T3 Connect will ship in the near future to remove the Tailscale setup.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2243,
+      "end": 2356,
+      "title": "Live fix of a flaky T3 Code test",
+      "summary": "A favicon PR failed CI on a flaky cursor adapter test, so he screenshots it and has Fable investigate in a worktree on a chosen machine via T3 Code. He complains that GitHub load times are the slowest part and he'd pay $100 a month for a faster GitHub.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Fable 5",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2311,
+          "text": "He would pay $100 a month for a faster GitHub alternative.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2356,
+      "end": 2536,
+      "title": "Merging worktrees and fix time as a signal",
+      "summary": "Fable merged five phone-spawned worktrees into one branch with conflicts resolved in 5 minutes. He uses time to fix as a codebase health signal: under 3 minutes is easy, an hour or more signals architecture problems, as with a 90 minute mobile scroll fix versus a 2 minute 20 second swipe fix.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "Fable 5",
+        "T3 Code",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 2424,
+          "text": "How long an agent takes on a fix indicates whether that area of the codebase is healthy.",
+          "kind": "claim"
+        },
+        {
+          "t": 2514,
+          "text": "Ask the models questions when unsure of their changes.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2536,
+      "end": 2580,
+      "title": "Vibe Proxy for splitting usage across accounts",
+      "summary": "Vibe Proxy splits traffic across multiple accounts to avoid limits. It uses the API key mode of Claude Code, losing remote control, and he has 4 days left before Fable leaves the subs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Vibe Proxy",
+        "Claude Code",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 2536,
+          "text": "Vibe Proxy is worth setting up if you fear hitting limits.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2580,
+      "end": 2600,
+      "title": "Outro",
+      "summary": "He asks viewers whether the workflow is insane or helpful and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 154,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Clerk attaches subscription state to users, configures billing in its dashboard, and costs the same as Stripe; his team uses it for T3 Code desktop auth."
+    },
+    {
+      "t": 1839,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Infinite Red modernizes or builds Expo, React Native, Swift and Kotlin apps and trains teams, with clients like Microsoft and Starbucks."
+    }
+  ]
+}
