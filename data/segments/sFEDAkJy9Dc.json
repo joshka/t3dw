@@ -1,0 +1,247 @@
+{
+  "video": {
+    "id": "sFEDAkJy9Dc",
+    "title": "I can't believe nobody's done this before...",
+    "url": "https://youtu.be/sFEDAkJy9Dc",
+    "date": "2026-03-04",
+    "duration": 1135,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and context"
+      },
+      {
+        "start": 91,
+        "title": "CI performance improvements"
+      },
+      {
+        "start": 180,
+        "title": "Context management limitations"
+      },
+      {
+        "start": 404,
+        "title": "Tool call overhead"
+      },
+      {
+        "start": 545,
+        "title": "Orchestration layer challenges"
+      },
+      {
+        "start": 770,
+        "title": "Websockets as a solution"
+      },
+      {
+        "start": 910,
+        "title": "Future of AI agent standards"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "OpenAI moves its API to WebSockets",
+      "summary": "OpenAI's Responses API now supports WebSockets instead of only REST/SSE calls, which Theo says cuts bandwidth by 90+ percent and speeds runs 20 to 30 percent. He expects the nerdy video to bomb but cares about the topic.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Responses API"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Moving from SSE to WebSockets reduces bandwidth by over 90 percent and improves speed by 20 to 30 percent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 185,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "Blacksmith runners cut his TypeScript build times from over 3 minutes to under a minute, with Docker layers cached on NVMe for 40x faster Docker builds. Ping uses it for all CI with builds around 50 seconds.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "Ping"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 329,
+      "title": "How agent context builds up",
+      "summary": "Using an SEO-improvement prompt as an example, he lays out system prompt, user message, agent messages and tool calls accumulating in context. A follow-up message sends the entire history, not just the new text.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 185,
+          "text": "WebSockets are not used in T3 Chat and make little sense for the chat use case.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 329,
+      "end": 441,
+      "title": "Every tool call resends full history",
+      "summary": "The model stops generating when it emits a tool call, so after each tool result the whole history is sent back to the API. The model is stateless, like Groundhog Day, so all state ships on every call.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 372,
+          "text": "A tool call means generation finished; the model is not paused but stopped until results are sent back.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 441,
+      "end": 575,
+      "title": "Caching and compaction don't cut traffic",
+      "summary": "Prompt caching is keyed on a hash of the history, so it reduces compute and time to first token but you still send everything. Compaction summarizes history and breaks the cache. Resending growing payloads wastes bandwidth and makes parallel agents costly.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "compute-and-infra"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 486,
+          "text": "The cache only reduces processing compute and does not change how much data is sent.",
+          "kind": "claim"
+        },
+        {
+          "t": 508,
+          "text": "Compaction breaks the cache rather than helping it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 575,
+      "end": 760,
+      "title": "Why OpenAI's API layer is stateless",
+      "summary": "Requests hit many API boxes that check cache, auth and GPU availability, and each request can land on a different box and GPU. Keeping session state in a shared external store would be unviable, while an agent may ingest 100,000 tokens (2 MB) and reply with eight words.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 738,
+          "text": "An agent may be sent 2 MB of text and respond with eight words, which happens daily.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 760,
+      "end": 916,
+      "title": "WebSockets guarantee the same server",
+      "summary": "A persistent WebSocket keeps the session on one API box, so it remembers auth, cache and context and you only send the new tool result. The value is the same-box guarantee, not the protocol itself.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "harnesses"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 828,
+          "text": "WebSockets' benefit here is guaranteeing every request in a session hits the same server, not raw protocol speed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 916,
+      "end": 1037,
+      "title": "Open Responses standard and results",
+      "summary": "OpenAI open-sourced Open Responses, a standard usable for Anthropic and Gemini, though it lacks the WebSocket piece yet. Gains matter per tool call, not per chat message; OpenAI reports 20 to 40 percent faster runs with 20+ tool calls, and Theo's early testing saw even more.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "openai-models"
+      ],
+      "things": [
+        "Open Responses",
+        "Responses API",
+        "OpenAI",
+        "Anthropic",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 939,
+          "text": "WebSocket support will be added to the Open Responses standard very soon.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1010,
+          "text": "OpenAI says WebSockets speed agentic runs with 20+ tool calls by 20 to 40 percent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1037,
+      "end": 1145,
+      "title": "Early days and rethinking the stack",
+      "summary": "Sending full context each time shows how early the field is, since tool calling was stapled onto existing APIs. Everything from networking to Git is up for change, and he is more excited about this than Codex Spark or Sonnet 4.6.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Codex Spark",
+        "Sonnet 4.6",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 1082,
+          "text": "Deep technical planning matters more than ever because AI lets the whole stack be rethought from first principles.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Ping uses it for all CI; builds dropped from over 3 minutes to under a minute, bigger projects consistently about 50 seconds."
+    }
+  ]
+}
