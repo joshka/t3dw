@@ -1,0 +1,336 @@
+{
+  "video": {
+    "id": "23BtT8P7rCA",
+    "title": "Dear Google, we need to talk.",
+    "url": "https://youtu.be/23BtT8P7rCA",
+    "date": "2026-06-26",
+    "duration": 1164,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Google brain drain"
+      },
+      {
+        "start": 88,
+        "title": "Depot CI sponsorship"
+      },
+      {
+        "start": 171,
+        "title": "DeepMind and internal struggle"
+      },
+      {
+        "start": 311,
+        "title": "Performance and capabilities"
+      },
+      {
+        "start": 556,
+        "title": "Agent-native framework demo"
+      },
+      {
+        "start": 749,
+        "title": "The cost of innovation"
+      },
+      {
+        "start": 1116,
+        "title": "Final thoughts on Google"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Top researchers leaving Google for Anthropic",
+      "summary": "Four prominent Google and DeepMind figures, including Jonas Adler and Alexander Pritzel, left back to back, three of them for Anthropic. Theo wants to focus on Google's internal culture and on Justin, creator of the Google Workspace CLI, who says it got him fired.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "engineering-careers"
+      ],
+      "things": [
+        "Google",
+        "Google DeepMind",
+        "Anthropic",
+        "Jonas Adler",
+        "Alexander Pritzel",
+        "Google Workspace CLI"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Google owns Anthropic stock, but the departures suggest things are burning internally at Google.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 163,
+      "title": "Depot sponsor read",
+      "summary": "After noting Google previously demonetized his videos for criticizing Gemini, Theo reads a Depot ad covering faster CI, remote Docker builds with layer caching on their CDN, and programmatic CI for agents.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "Docker",
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 163,
+      "end": 297,
+      "title": "Google strike team and admitting it is behind",
+      "summary": "An April leak said DeepMind formed a strike team with Sergey Brin to improve coding models despite Google's 2 billion line codebase. Theo says his previous Google video circulated internally, started meetings, and drew positive responses from Logan and others on the Gemini teams, who also got it remonetized.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Google DeepMind",
+        "Sergey Brin",
+        "Gemini",
+        "Logan"
+      ],
+      "claims": [
+        {
+          "t": 206,
+          "text": "Google long believed topping benchmarks meant it was ahead of Anthropic and OpenAI, which was not the case.",
+          "kind": "claim"
+        },
+        {
+          "t": 273,
+          "text": "Google is realizing how chaotic its environment is but is not yet addressing it the right way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 297,
+      "end": 410,
+      "title": "Gemini 3.5 Pro delay and knowledge versus behavior",
+      "summary": "Leaks and Business Insider report Gemini 3.5 Pro slipped from June to July with a focus on long horizon agent tasks. Theo says Gemini 3.1 Pro scores 96% on his skate bench where few labs reach 80%, but the models behave badly, looping in reasoning and losing coherence on long tasks.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals",
+        "long-running-agents"
+      ],
+      "things": [
+        "Gemini 3.5 Pro",
+        "Gemini 3.1 Pro",
+        "Business Insider",
+        "Skate bench"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "Gemini 3.1 Pro consistently scores 96% on Theo's skate bench while few labs reach 80%.",
+          "kind": "claim"
+        },
+        {
+          "t": 365,
+          "text": "Gemini's problem is behavior, not intelligence.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 410,
+      "end": 544,
+      "title": "Code histories matter more than codebase size",
+      "summary": "Theo argues coding models improve from histories of human and agent changes, which is how Cursor caught up training on Kimi K2.5. DeepMind is a research group focused on knowledge, never built RL data pipelines for agent behavior, and gave generous Opus 4.5 usage in Antigravity to collect behavior data.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "open-weights-and-local",
+        "harnesses",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Cursor",
+        "Kimi K2.5",
+        "Antigravity",
+        "Opus 4.5",
+        "Jules",
+        "Gemini CLI",
+        "Google DeepMind"
+      ],
+      "claims": [
+        {
+          "t": 410,
+          "text": "Having a lot of code does not make a lab good at coding models; having code change histories does.",
+          "kind": "claim"
+        },
+        {
+          "t": 500,
+          "text": "Google offered generous Opus 4.5 usage in Antigravity to gather data on how it behaves for training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 544,
+      "end": 703,
+      "title": "Demo of Gemini reasoning on Lakebed",
+      "summary": "Theo says Gemini models barely form coherent tool calls and Cursor had to shape prompts around them. He runs Gemini on the Lakebed codebase in Cursor, which hides reasoning and breaks, then in Open Code, where traces are more coherent than before but still drift into filler about routing and hooks.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "harnesses"
+      ],
+      "things": [
+        "Gemini",
+        "Cursor",
+        "Open Code",
+        "Lakebed",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 681,
+          "text": "Gemini models have next generation intelligence but last generation capability because they cannot drive tools to task completion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 703,
+      "end": 862,
+      "title": "Google should build agent infrastructure like the Workspace CLI",
+      "summary": "Theo says Google could win by making tools that work with existing models, as Cloudflare does, such as a Workspace CLI. He reads Justin's post about being fired after his Workspace CLI hit number one on Hacker News, with official CLI plans announced at Cloud Next two days before; Addy Osmani credited him publicly.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Cloudflare",
+        "Google Workspace CLI",
+        "Google Cloud",
+        "Hacker News",
+        "Ryan Carson",
+        "Swyx",
+        "Addy Osmani"
+      ],
+      "claims": [
+        {
+          "t": 703,
+          "text": "Many companies should make infrastructure for models instead of making their own models.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 771,
+          "text": "Justin believes Workspace leaders fired him out of fear of being disrupted by agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 862,
+      "end": 974,
+      "title": "Claude Code and Codex began as internal experiments",
+      "summary": "Claude Code started as an Anthropic research experiment, and Theo leaks that Codex was a side project by an OpenAI security engineer who wanted o3-mini in his terminal and got it open sourced. He contrasts Anthropic's experimentation and OpenAI's founder mentality with Google firing people for the same thing.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Anthropic",
+        "OpenAI",
+        "Cursor",
+        "o3-mini"
+      ],
+      "claims": [
+        {
+          "t": 883,
+          "text": "Codex was built by one OpenAI security engineer before Claude Code was announced, not as a strategic plan.",
+          "kind": "claim"
+        },
+        {
+          "t": 952,
+          "text": "Google's culture prevents people from having incentives to advance its software and models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 974,
+      "end": 1042,
+      "title": "Theo's Twitch hackathon parallel",
+      "summary": "At Twitch, Theo and 10 people rebuilt a better mobile app in 4 days at a hackathon and got a trophy plus an HR warning, so he left. He believes Justin is right that he was fired for his CLI.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers",
+        "react-native"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1042,
+      "end": 1131,
+      "title": "Google squandered every lead it had",
+      "summary": "Theo lists Google's lost advantages: unused Antigravity, a codebase without useful traces, TPUs while renting capacity from Elon, data, talent and capital. He adds that Noam, whom Google paid $2.7 billion to bring back from Character AI, is leaving for OpenAI.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Antigravity",
+        "TPU",
+        "Noam Shazeer",
+        "Character AI",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1108,
+          "text": "More departures from Google will follow until it changes internally.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1131,
+      "end": 1170,
+      "title": "Mistral has better odds and outro",
+      "summary": "Theo says Mistral may have a better chance than Google, says he has mostly given up on Gemini, and asks viewers whether they use it.",
+      "kind": "outro",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Mistral",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 1131,
+          "text": "Mistral has a better chance of success than Google right now.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 81,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims CI up to 10x faster than GitHub Actions, 40x faster cached Docker builds, 16x wins for PostHog, and CI callable by agents via API."
+    }
+  ]
+}
