@@ -52,7 +52,7 @@ const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replac
 const ranges = (s: string) => s.replace(/\b(\w+) (to|or) (\w+) (grand|thousand|k|million|billion|percent)\b/g, "$1 $4 $2 $3 $4");
 /** Text with the parts a number check would misread removed: m:ss timestamps and model versions ("GPT-6.1" is "61" in captions). */
 const forNumbers = (s: string) =>
-  s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Gemini|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
+  s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Astra|Terra|Luna|Muse(?: Spark)?|Grok|Gemini(?: \d)?(?: Argon| Carbon)?|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
 const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
 /** Ways auto-captions write a figure: "3.75" as "375", "$0.25" as "25 cents", "$3,000" as "3 grand", "$1.38" as "a dollar and 38 cents", "3.5" as "three and a half". */
 function spellings(bare: string): string[] {
