@@ -1,0 +1,246 @@
+{
+  "video": {
+    "id": "iN_9aH3VuzU",
+    "title": "I miss when programmers were lazy.",
+    "url": "https://youtu.be/iN_9aH3VuzU",
+    "date": "2026-06-04",
+    "duration": 1136,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The three programmer virtues"
+      },
+      {
+        "start": 99,
+        "title": "Sponsor: Depot CI"
+      },
+      {
+        "start": 193,
+        "title": "Defining the core virtues"
+      },
+      {
+        "start": 305,
+        "title": "The importance of laziness"
+      },
+      {
+        "start": 364,
+        "title": "Reflections on T3 stack"
+      },
+      {
+        "start": 522,
+        "title": "The impact of LLMs on code"
+      },
+      {
+        "start": 779,
+        "title": "Maintaining human agency"
+      },
+      {
+        "start": 921,
+        "title": "Evolution of programming"
+      },
+      {
+        "start": 1033,
+        "title": "Final thoughts and closing"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "Three programmer virtues and Cantrill's article",
+      "summary": "Laziness, impatience and hubris make great programmers because they push you to automate things once and correctly. Theo introduces Bryan Cantrill's article The Peril of Laziness Lost and argues these traits are shifting as AI changes how code gets written.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Bryan Cantrill"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "Laziness can now be rewarded by just throwing prompts at the machine, which changes what the virtue means.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 188,
+      "title": "Depot sponsor read",
+      "summary": "Depot offers GitHub Actions compatible CI with an API and CLI agents can use, parallel jobs on one box, a Docker replacement, and a CDN-served pull-through layer cache shared across local machines, agents and CI.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "Docker"
+      ],
+      "claims": [
+        {
+          "t": 159,
+          "text": "Depot says actions can run up to 10 times faster, especially caching and downloads.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 188,
+      "end": 311,
+      "title": "The three virtues from Programming Perl",
+      "summary": "Theo reads the original definitions of laziness, impatience and hubris from the Programming Perl book, which he first heard in the late 2000s. He says you need arrogance to attempt it, impatience to do it right, and laziness to make it maintain itself.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Programming Perl"
+      ],
+      "claims": [
+        {
+          "t": 222,
+          "text": "Most programmers need to use more abstractions rather than fewer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 311,
+      "end": 533,
+      "title": "Laziness as abstraction and the T3 Stack story",
+      "summary": "Cantrill frames laziness as hard work building abstractions for future selves. Theo ties this to the T3 Stack, built for full-stack type safety with less setup than GraphQL, and create T3 app started by community member Nexile, which brought Julius from Sweden to his team.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "T3 Stack",
+        "create T3 app",
+        "GraphQL",
+        "Julius",
+        "Nexile",
+        "AI Code King"
+      ],
+      "claims": [
+        {
+          "t": 400,
+          "text": "GraphQL gave cross-boundary type safety but the setup cost on both sides outweighed the benefit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 533,
+      "end": 755,
+      "title": "Garry Tan's 37k lines per day as a vice",
+      "summary": "Cantrill criticizes Garry Tan bragging about 37,000 lines of code per day across five projects, compared with DTrace at about 60,000 lines total. Theo recalls rewriting a friend's 5-6,000 line Firebase app in under 500 lines with the T3 Stack, and Cantrill cites an analysis of Tan's blog loading test harnesses, a Rails app and eight logo variants.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Garry Tan",
+        "G Stack",
+        "DTrace",
+        "T3 Stack",
+        "Firebase",
+        "Go"
+      ],
+      "claims": [
+        {
+          "t": 668,
+          "text": "Measuring software by lines of code is a vice if laziness is a virtue.",
+          "kind": "claim"
+        },
+        {
+          "t": 689,
+          "text": "When writing lots of code costs nothing, anti-patterns stop getting fixed because AI will handle them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 755,
+      "end": 889,
+      "title": "LLMs lack laziness so slop codebases survive",
+      "summary": "Work costs an LLM nothing, so it grows systems instead of simplifying them. Theo argues bad codebases used to die because great engineers would fix them, quit or idle, but LLMs now keep slop alive past its natural life cycle.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 801,
+          "text": "A great engineer put on a bad codebase will fix it, leave, or idle until fired.",
+          "kind": "claim"
+        },
+        {
+          "t": 823,
+          "text": "Because LLMs will maintain bad code, the volume of slop software will go up exponentially.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 889,
+      "end": 1028,
+      "title": "LLMs as tools, Uncle Bob on losing syntax",
+      "summary": "Cantrill says LLMs should serve virtuous laziness by tackling tech debt and rigor, per Oxide's LLM guidance. Theo praises people in the middle between LLM haters and slop shippers, including Uncle Bob saying losing syntax is good, while noting Clean Code over-abstracted.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases",
+        "engineering-careers"
+      ],
+      "things": [
+        "Oxide",
+        "Uncle Bob",
+        "Clean Code"
+      ],
+      "claims": [
+        {
+          "t": 1005,
+          "text": "If we stop caring about syntax we still must care about unnecessary bloat and complexity.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1028,
+      "end": 1140,
+      "title": "Larry Ellison lawnmower clip and outro",
+      "summary": "Theo plays Cantrill's quote about not anthropomorphizing Larry Ellison, a lawnmower that can't care about OpenSolaris, and applies it to LLMs as token machines that can't care about software quality. Humans must do the caring and guide them.",
+      "kind": "outro",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Larry Ellison",
+        "Oracle",
+        "OpenSolaris",
+        "Bryan Cantrill"
+      ],
+      "claims": [
+        {
+          "t": 1096,
+          "text": "LLMs don't care about code quality, so engineers must guide them or they will do more work than needed and erode the codebase.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 94,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims GitHub Actions compatible CI up to 10x faster, agent-usable CLI, parallel jobs, and CDN-backed Docker layer caching."
+    }
+  ]
+}
