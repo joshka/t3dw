@@ -1,0 +1,639 @@
+{
+  "video": {
+    "id": "kAjNWanR3n8",
+    "title": "Zig's creator can't stop himself",
+    "url": "https://youtu.be/kAjNWanR3n8",
+    "date": "2026-07-15",
+    "duration": 3606,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Bun Rust port and Andrew Kelley's response",
+      "summary": "Jared ported Bun from Zig to Rust with Claude and wrote a kind blog post about it. Zig creator Andrew Kelley answered with a hostile post. The video has two halves: how the million-plus line port was done in about a week, then Theo reacting angrily to Kelley's post.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents",
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Zig",
+        "Rust",
+        "Claude",
+        "Jared Sumner",
+        "Andrew Kelley"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Andrew Kelley's own blog post, not Jared's, is what will damage Zig's standing in the community.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 172,
+      "title": "WorkOS sponsor read",
+      "summary": "Auth is easy to vibe code at a basic level but hard to get right for enterprise onboarding and for agents signing up on behalf of users. WorkOS offers SDKs plus an agent registration standard that Cloudflare and Firecrawl have partnered on.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Cloudflare",
+        "Firecrawl"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "Agents registering for services on behalf of their users will become a common pattern soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 172,
+      "end": 312,
+      "title": "Bun's origins in Zig and its stability bugs",
+      "summary": "Bun began as a port of esbuild's transpiler from Go to Zig in 2021, written by Jared in one year in an Oakland apartment. Theo tells how he got Jared to move closer to the office. Bun now has over 22 million monthly CLI downloads, powers Claude Code, and kept shipping crashes, memory leaks and out-of-bounds bugs.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Zig",
+        "esbuild",
+        "Claude Code",
+        "Open Code",
+        "Vercel",
+        "Railway",
+        "DigitalOcean",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 290,
+          "text": "Open Code is moving from Bun to Node.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 312,
+      "end": 469,
+      "title": "Bun's safety tooling and GC memory problems",
+      "summary": "Bun patched Zig for address sanitizer, ran ASan in CI on every commit, shipped ReleaseSafe builds on Windows, fuzzed runtime APIs 24/7 with Fuzzilli, and ran memory leak tests. Mixing JavaScriptCore's garbage collection with Zig's manual memory and explicit defer still caused leaks and crashes.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Zig",
+        "JavaScriptCore",
+        "V8",
+        "Fuzzilli"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Bun's safety testing goes further than most projects do.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 469,
+      "end": 558,
+      "title": "Style guides and C++ as alternatives",
+      "summary": "Bun considered enforcing a strict style guide with Rust-inspired smart pointers, but enforcement depends on code review and the result loses Zig's simplicity. About 20% of Bun is already C++ (JavaScriptCore, uWebSockets, BoringSSL, SQLite), and C++ would add destructors but would still leak and corrupt memory.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "web-dev"
+      ],
+      "things": [
+        "Tiger Beetle",
+        "Google",
+        "JavaScriptCore",
+        "uWebSockets",
+        "BoringSSL",
+        "SQLite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 558,
+      "end": 670,
+      "title": "Why Rust and why a port was feasible",
+      "summary": "Safe Rust turns use-after-free, double frees and missed frees into compiler errors, which Theo says is better feedback for agents than style guides. A human rewrite of Bun's 500,000 lines of Zig would take a small team a year, so Jared spent a week testing whether Anthropic's new model could port it and ended up merging it.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Bun",
+        "Claude",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 580,
+          "text": "Compiler errors give agents a better feedback loop than style guides.",
+          "kind": "claim"
+        },
+        {
+          "t": 558,
+          "text": "Rust is far from Jared's favorite language and he chose it as the right fit for Bun.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 670,
+      "end": 756,
+      "title": "All-at-once mechanical port plan",
+      "summary": "Jared chose an all-at-once rewrite over an incremental one because incremental ports leave temporary code that never gets deleted. The plan was a port that looks transpiled from Zig, refactored toward idiomatic Rust after the 1.4 release. He frames engineering as a loop of task, review and applying feedback.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "esbuild",
+        "Zig",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 691,
+          "text": "Incremental rewrites add temporary code that usually never gets deleted.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 756,
+      "end": 870,
+      "title": "Dynamic workflows and adversarial review",
+      "summary": "The port used about 50 dynamic workflows in Claude Code running for 11 days: a porting guide, file-by-file porting, fixing compile errors per crate, getting subcommands working, and passing the test suite. Each implementer had two or more adversarial reviewers in separate context windows. Theo adds that reviewers from different model labs give better reviews.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "code-review",
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Claude",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 802,
+          "text": "Confidence in a million-line LLM PR comes from a language-independent test suite, adversarial review, and fixing the generating process instead of hand-fixing code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 847,
+          "text": "Using reviewers from different labs, such as one on Codex and one on Claude, meaningfully improves review quality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 870,
+      "end": 984,
+      "title": "Porting guide and three-file trial run",
+      "summary": "Jared spent 3 hours talking with Claude to map Zig patterns to Rust, serialized into a porting guide covering crate layout, Bun's own event loop and allocators. Before porting all 1,448 Zig files he trialed three files with one implementer, two reviewers and one fixer. Agents stepped on each other and worktrees ran out of disk, so he banned git stash, reset and cargo.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "agent-skills"
+      ],
+      "things": [
+        "Claude",
+        "Bun",
+        "Zig",
+        "Rust",
+        "Hacker News"
+      ],
+      "claims": [
+        {
+          "t": 919,
+          "text": "Anyone who thinks the port was a blind prompt should read the porting guide to see the work Jared put in.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 984,
+      "end": 1050,
+      "title": "Agents colliding and 1300 lines per minute",
+      "summary": "Theo thinks agents stepping on each other is the next problem to solve, and expects tool calls to run on separate machines. At peak Claude wrote 1,300 lines per minute, over 11 days and 652 commits. Low default IOPS on the EC2 instance froze disk access for minutes.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Claude",
+        "AWS EC2",
+        "Garry Tan"
+      ],
+      "claims": [
+        {
+          "t": 984,
+          "text": "Agent tool calls will move to executing on other machines so parallel agents don't collide.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1006,
+          "text": "Different labs will solve the agents-stepping-on-each-other problem in entirely different ways.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1050,
+      "end": 1206,
+      "title": "Crate splitting, comment rule and resource limits",
+      "summary": "To speed Rust compiles the code was split into about 100 crates, with workflows to classify and fix cyclical dependencies. Jared added a rule that a paragraph-long comment justifying a workaround means the code is wrong, after Claude stubbed functions. Tests leaked memory, exhausted TCP sockets and spawned 10,000+ processes, so he used systemd-run with cgroups.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "compute-and-infra",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Rust",
+        "Claude",
+        "systemd"
+      ],
+      "claims": [
+        {
+          "t": 1118,
+          "text": "If you need a paragraph-long comment to justify a workaround, the code is wrong and should be fixed.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1095,
+          "text": "Jared's post will be referenced in five years as the start of a shift in engineering.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1206,
+      "end": 1274,
+      "title": "Getting CI green and merging",
+      "summary": "Two days after the first test run failing files dropped from 972 to 23, and Linux went green a day and a half later. Jared merged once 100% passed on all platforms and he verified tests weren't skipped. Theo argues main shouldn't auto-deploy and uses a manual action to promote main to a prod branch.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1251,
+          "text": "Main should not be production, so merging can happen freely and deploys are triggered separately.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1274,
+      "end": 1503,
+      "title": "The $165,000 token cost and falling prices",
+      "summary": "The port was over 6,500 commits and 1.78 million lines, using about 72 billion cached input reads, roughly $165,000 at API prices. Theo compares it to three engineers for a year, says it otherwise wouldn't have happened, and argues the cost at a fixed capability drops about 5x per year.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1367,
+          "text": "$165,000 is the most this kind of port will ever cost.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1367,
+          "text": "Rumors put Anthropic's margins between 50 and 80%.",
+          "kind": "claim"
+        },
+        {
+          "t": 1481,
+          "text": "The cost of a task at a fixed output quality falls about five times year over year.",
+          "kind": "claim"
+        },
+        {
+          "t": 1413,
+          "text": "Saying we hit a ceiling was the most wrong Theo has ever been.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1503,
+      "end": 1686,
+      "title": "Port results: security, unsafe code and gains",
+      "summary": "Jared used a pre-release Fable 5 and Claude Code dynamic workflows keeping 64 Claudes running. After merge there were 11 rounds of Claude Code Security review and 24/7 parser fuzzing; 4% of code is unsafe and 78% of unsafe blocks are one line. The port introduced 19 regressions, fixed 128 bugs, cut a build leak from about 7GB to 600MB, made binaries 20% smaller and ran 2-5% faster.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "long-running-agents",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5",
+        "Claude Code",
+        "Claude Code Security",
+        "Prisma",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 1663,
+          "text": "One engineer can do far more today than a year ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1686,
+      "end": 1803,
+      "title": "Kelley's post opens calling Jared a beginner",
+      "summary": "Theo introduces Andrew Kelley's post and notes Bun was Zig's biggest project and a major financial and code contributor. Kelley opens by describing Jared as having beginner energy and mediocre engineering outcomes, which Theo calls belittling.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Andrew Kelley",
+        "Jared Sumner",
+        "Zig",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1803,
+      "end": 1871,
+      "title": "Crowdfunding claim versus e18e's numbers",
+      "summary": "Kelley says Jared could have lived on crowdfunding. Theo counters with e18e, the JS ecosystem performance group, which raised about $20,000 total including $10,000 from the Chrome team and $5,000 from Theo.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "e18e",
+        "Chrome",
+        "Andrew Kelley"
+      ],
+      "claims": [
+        {
+          "t": 1849,
+          "text": "There is very little money in donation-funded open source.",
+          "kind": "claim"
+        },
+        {
+          "t": 1916,
+          "text": "People should donate to e18e.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1871,
+      "end": 2058,
+      "title": "VC funding, donations and Jared's speed",
+      "summary": "Kelley says Jared was groomed by the Thiel Fellowship and started racing once VC-backed. Theo notes Bun donated $60,000 a year to the Zig Software Foundation, three times e18e's total, and says Jared always worked at full speed long before funding.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Thiel Fellowship",
+        "Zig Software Foundation",
+        "Jared Sumner",
+        "Dax"
+      ],
+      "claims": [
+        {
+          "t": 1893,
+          "text": "Anyone betting on Zig should reconsider because its creator may lash out at users.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2058,
+      "end": 2289,
+      "title": "Jared as a manager and startup work culture",
+      "summary": "Theo agrees Jared isn't a great manager and says some of his own Bun videos were made to help the team persuade Jared. He defends Jared being upfront about a grind culture, cites far worse SF examples like someone living in an office for months, and says few people left Oven.",
+      "kind": "reaction",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Oven",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 2243,
+          "text": "Very few people left Oven before the acquisition, and those cut then got generous severance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2289,
+      "end": 2427,
+      "title": "Exit strategy, LSP requests and code quality",
+      "summary": "Kelley says Jared focused on an exit while nagging for an LSP and VS Code integration, and calls Bun's code hacks and assertion abuse. Theo says the LSP is basic language work, that asserts are a matter of taste, and notes no technical argument appeared until this point.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ThePrimeagen",
+        "VS Code",
+        "Andrew Kelley"
+      ],
+      "claims": [
+        {
+          "t": 2312,
+          "text": "Anyone building something meant for real business use probably shouldn't pick Zig.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2427,
+      "end": 2583,
+      "title": "Bun as liability and relief at acquisition",
+      "summary": "Kelley says the foundation saw Bun as a net liability, was relieved when the Anthropic acquisition ended donations, rooted for the Rust rewrite, and disliked AI enthusiasts joining Zig. Theo mentions Mitchell donating $400,000 and says Kelley hates having users.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Anthropic",
+        "Mitchell Hashimoto",
+        "Robobun",
+        "Zig Software Foundation"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2583,
+      "end": 2832,
+      "title": "Tests versus memory safety guarantees",
+      "summary": "Kelley argues bugs are eliminated by engineering time and asks why the test suite is enough for the port but not the Zig code. Theo answers that memory leaks in long-running servers are hard to unit test, and that Rust's ownership model and borrow checker catch what tests cannot.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Tiger Beetle",
+        "Codeberg",
+        "Andrew Kelley"
+      ],
+      "claims": [
+        {
+          "t": 2741,
+          "text": "Rust's ownership model catches memory and thread safety problems that unit tests can't find.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2832,
+      "end": 3042,
+      "title": "LTO, fuzzing, binary size and compile speed",
+      "summary": "Kelley attributes speed gains to LTO, disputes the fuzzing claims, and says binary size work should have been done in Zig. He cites the Zig compiler building 600,000 lines in 16 seconds. Theo says Jared openly accepted Rust's slower compiles and a 100-crate split, comparing it to a kid walking 20 miles rather than riding with a bad parent.",
+      "kind": "reaction",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "LLVM",
+        "Zig",
+        "Rust"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3042,
+      "end": 3179,
+      "title": "What Jared actually said about Zig",
+      "summary": "Kelley concludes the issue was the relationship breakdown. Theo says Jared loves Zig, tried to build a Zig community in SF, and in three years only brought up the foundation's hostility once or twice with disappointment.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Jared Sumner",
+        "Zig Software Foundation"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3179,
+      "end": 3339,
+      "title": "No personal criticism claim checked with models",
+      "summary": "Kelley claims he has no personal criticisms of Jared. Theo asks ChatGPT and Fable 5, and both list personal attacks in the post such as stinky manager, low empathy and writing slop. Theo mocks the opposite teams framing and the linked comedy skit.",
+      "kind": "reaction",
+      "topics": [
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "Fable 5",
+        "Andrew Kelley"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3339,
+      "end": 3517,
+      "title": "Kelley's edited post and apology",
+      "summary": "Recorded later, Theo covers edits: the conclusion now blames diverging values, adds the words partially and some to the slop accusation, admits unprocessed resentment, and apologizes to Zig users. Theo rejects the claim that a trillion-dollar company fired the first shot.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Andrew Kelley",
+        "Zig Software Foundation"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3517,
+      "end": 3585,
+      "title": "Kelley's I am not a JavaScript developer post",
+      "summary": "Theo shows a Kelley post written because GitHub labeled him JavaScript in 2013, as evidence this won't be a one-time outburst. He reads a joke tweet from Ellie about Slop Lang.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GitHub",
+        "Andrew Kelley"
+      ],
+      "claims": [
+        {
+          "t": 3563,
+          "text": "Kelley's promise this won't happen again isn't believable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3585,
+      "end": 3600,
+      "title": "Short angry sign-off",
+      "summary": "Theo says he is angry and skips the normal outro.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims WorkOS provides auth SDKs, enterprise onboarding, and a standard letting agents register for services on users' behalf, backed by Cloudflare and Firecrawl."
+    }
+  ]
+}
