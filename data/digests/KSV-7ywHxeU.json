@@ -1,0 +1,77 @@
+{
+  "id": "KSV-7ywHxeU",
+  "tldr": "Theo finds Sonnet 5 expensive and weak but likes its Fable 5-style sub-agent orchestration.",
+  "watch": "<b>Skim 10:14–18:31</b> for the fish game rebuild and the sub-agent behavior",
+  "summary": "Commerce withdrew the Fable 5 export controls, so services like T3 Chat can host it again. Anthropic released Sonnet 5 at a lower per-token price. Its high token use made it the most expensive model ever run on the full Artificial Analysis bench. In Theo's fish game rebuild, Sonnet 5 took over 2 hours and produced a buggy game, while Opus 4.8 made a playable one in about 27 minutes. It splits work into sub-agents the way Fable 5 does, but he says it isn't smart enough to do that well. He's sticking with GPT-5.5 and Opus until Fable access returns.",
+  "points": [
+    {
+      "t": 145,
+      "lead": "Fable 5 is unbanned.",
+      "text": "Commerce withdrew the June 12th export controls after Anthropic agreed to report malicious activity",
+      "detail": "Export and re-export no longer need a license, so hosted services like T3 Chat can offer it."
+    },
+    {
+      "t": 270,
+      "lead": "Every tier moved up a slot.",
+      "text": "Sonnet now does Haiku's old jobs, Opus does Sonnet's, Fable does Opus's",
+      "detail": "He calls SWE-bench Pro almost entirely contaminated. Terminal Bench went from the high 60s to the 80% range."
+    },
+    {
+      "t": 384,
+      "lead": "Opus and GPT-5.5 beat it on value.",
+      "text": "On computer use Opus scores higher for less, on Cursor Bench GPT-5.5 is cheaper and better",
+      "detail": "Sonnet 5 max costs more than Opus on high. GPT-5.5 medium scores almost as high as Sonnet 5 max ([7:12](https://youtu.be/KSV-7ywHxeU?t=432))."
+    },
+    {
+      "t": 477,
+      "lead": "Cheaper per token, pricier per task.",
+      "text": "$6,000 for the full Artificial Analysis bench, above Fable 5's $5,600",
+      "detail": "- GPT-5.5 xhigh is over 2x cheaper per task, and 5.5 medium used 5K tokens to Sonnet's 69k ([9:50](https://youtu.be/KSV-7ywHxeU?t=590)).\n- Intro price is $2/$10 per million tokens until August 31st, then $3/$15. The Sonnet-specific subscription limit is gone ([9:05](https://youtu.be/KSV-7ywHxeU?t=545))."
+    },
+    {
+      "t": 614,
+      "lead": "Opus 4.8 won the fish game rebuild.",
+      "text": "Playable game with a balanced economy in about 27 minutes",
+      "detail": "GLM 5.2 in Open Code cost $8.30, took 35 to 40 minutes, and shot in random directions. Sonnet 5 took at least 2 hours, dropped the buy hotkeys, and shoots when you click buy ([12:29](https://youtu.be/KSV-7ywHxeU?t=749))."
+    },
+    {
+      "t": 795,
+      "lead": "It orchestrates sub-agents like Fable 5.",
+      "text": "Unprompted, it spawned agents to research, plan, review and implement, and asked good scoping questions",
+      "detail": "Opus used no sub-agents and asked no questions. Theo says Sonnet isn't smart enough for this, so it runs in circles and splits work that shouldn't be split ([14:47](https://youtu.be/KSV-7ywHxeU?t=887))."
+    },
+    {
+      "t": 934,
+      "lead": "Worst score on Skate Bench.",
+      "text": "37% on xhigh, at 4 cents per run against Gemini 3.1 Pro's 2.2 cents",
+      "detail": "Max scored 59% at 15 cents per question, some costing a dollar. Average tokens went from 1,600 to 6,000."
+    },
+    {
+      "t": 1004,
+      "lead": "Cheap juniors can cost more.",
+      "text": "A $20/hour engineer taking 100 hours costs more than a $100/hour senior taking 10",
+      "detail": "Sonnet keeps going until it gets an answer even when the task is beyond it. Orchestrators need to send it small tasks and give harder ones to Opus or Fable."
+    },
+    {
+      "t": 1301,
+      "lead": "More refusals on benign requests.",
+      "text": "It passes under 92% of suspicious-but-benign requests, down from Sonnet 4.6's 97%",
+      "detail": "It refuses 92.3% of malicious requests. Mythos 5 refused 90% and passed 99.6% of dual-use ones."
+    },
+    {
+      "t": 1349,
+      "lead": "Claude.ai leaked its thinking traces.",
+      "text": "A viewer saw it talk to itself about tools and doubt GPT-5.4 exists",
+      "detail": "\"let me\" appeared 21 times on one page. It also deliberated at length over a MacBook color."
+    },
+    {
+      "t": 1621,
+      "lead": "No Opus replacement.",
+      "text": "Useful as a medium model that other agents call, he'll stay on GPT-5.5 and Opus",
+      "detail": "He'll move back to Fable as soon as he has access again."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
