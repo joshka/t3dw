@@ -1,0 +1,71 @@
+{
+  "id": "WkHdkwDQJ5o",
+  "tldr": "Theo finds the new Claude Code desktop app full of bugs and ranks it near the bottom of agent GUIs.",
+  "watch": "<b>Skip</b>, the points cover his bug list and the lock-in argument",
+  "summary": "Anthropic folded a new Claude Code desktop app into the Claude app next to chat and Cowork, and promoted it from the official Claude account. Theo agrees a GUI beats the CLI for pasting images and copying text, and the app uses less memory than the CLI. He hit about five bugs before making a single change, including a frozen thread, forgotten bypass permissions, hotkeys that target the wrong pane and images attached to the wrong message. An update fixed none of them. Unlike Codex, whose app server is open source under Apache 2, Anthropic gives nothing for others to build on. He predicts the app will still be the second or third most popular option because sign-in is easy, and he points people to T3 Code instead.",
+  "points": [
+    {
+      "t": 176,
+      "lead": "GUIs beat the CLI for agents.",
+      "text": "Pasted screenshots show up properly and copied text keeps its formatting",
+      "detail": "Copying from the Claude Code CLI inserts stray newlines and breaks word wrap. He says the desktop app is better only because the CLI is \"particularly atrocious.\""
+    },
+    {
+      "t": 289,
+      "lead": "Bugs before any change.",
+      "text": "A frozen thread, a still-spinning icon, forgotten bypass mode, no copy buttons, broken resizing",
+      "detail": "Open File attaches an empty file inside a thread. Split view has layout shift, and the terminal hotkey opens in the left pane even when the right is focused ([8:39](https://youtu.be/WkHdkwDQJ5o?t=519))."
+    },
+    {
+      "t": 408,
+      "lead": "Codex is open where Claude Code isn't.",
+      "text": "The Codex CLI and its app server are Apache 2, so any UI can plug into its harness",
+      "detail": "Codex desktop being closed source is what inspired T3 Code. Anthropic neither releases the pieces nor builds something good enough that he wouldn't want to."
+    },
+    {
+      "t": 704,
+      "lead": "Some ideas are good.",
+      "text": "Built-in worktrees, extra folders as context, and tiled chats",
+      "detail": "Command-W on the left pane drops you into the new chat view. He blames AI building the happy path while users have to find the edge cases."
+    },
+    {
+      "t": 820,
+      "lead": "It will still be popular.",
+      "text": "Near the bottom of the options, but likely second or third most used because sign-in is easy",
+      "detail": "\"It's two less clicks to sign in than other options, but then 15 more clicks to do anything.\" People pay for Claude for the models, he says."
+    },
+    {
+      "t": 910,
+      "lead": "Images and worktrees are mishandled.",
+      "text": "Pasted images attach to the previous message, and worktrees default to .claude/worktrees",
+      "detail": "The default forces .gitignore edits, while Cursor and others adopt AGENTS.md and the .agents directory. Preview also needs a .claude/launch file ([28:06](https://youtu.be/WkHdkwDQJ5o?t=1686))."
+    },
+    {
+      "t": 1094,
+      "lead": "Memory use is finally fine.",
+      "text": "The app uses less memory than the CLI, but the Claude VM service takes 2.5 GB",
+      "detail": ""
+    },
+    {
+      "t": 1233,
+      "lead": "Turning off Opus 1M is easier.",
+      "text": "He finds Opus 4.6 1M dumber than regular Opus 4.6 and uses Opus 4.5 locally",
+      "detail": "Voice input goes into both tabs at once. His T3 Code multi-tab with correct terminal targeting took two prompts."
+    },
+    {
+      "t": 1412,
+      "lead": "The update fixed nothing.",
+      "text": "Labs build apps for lock-in or as a model showcase, and this showcase fails",
+      "detail": "Two people on T3 Code built something better in a fifth of the time. He compares it to Antigravity, but \"it's not Google, so there's no excuse.\""
+    },
+    {
+      "t": 1553,
+      "lead": "Hotkeys are bound wrong.",
+      "text": "Most target the first pane, and Command 1 to 3 switch between chat, Cowork and code",
+      "detail": "Threads take over a second to load. Routines only run while the app is open, and the built-in browser is laggy and failed to revert a copy change ([29:16](https://youtu.be/WkHdkwDQJ5o?t=1756))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
