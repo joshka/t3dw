@@ -1,0 +1,260 @@
+{
+  "video": {
+    "id": "hDn8-fK3XaU",
+    "title": "It's finally here.",
+    "url": "https://youtu.be/hDn8-fK3XaU",
+    "date": "2026-03-07",
+    "duration": 757,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The frustration with tools"
+      },
+      {
+        "start": 26,
+        "title": "Introducing T3 Code"
+      },
+      {
+        "start": 643,
+        "title": "Platform support and release"
+      },
+      {
+        "start": 689,
+        "title": "Open source and future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Why the Codex app led to T3 Code",
+      "summary": "Theo recalls starting with Copilot in 2022 and says the Codex app changed how he codes with parallel threads per project. Performance problems, a weak worktree implementation and lock-in to Codex models pushed him to want an open source alternative.",
+      "kind": "intro",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "GitHub Copilot"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Theo started shipping much more code after getting access to the Codex app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 180,
+      "title": "T3 Code alpha launch and requirements",
+      "summary": "T3 Code alpha is free and open source, available as a desktop app and a web app. It currently requires a Codex subscription and the Codex CLI, with plans to support Open Code, Claude Code, Cursor and Gemini; Theo still drops to Claude Code for UI work because Codex models are weak at UI.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "Codex",
+        "Claude Code",
+        "Open Code",
+        "Cursor",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 136,
+          "text": "Codex models still are not good at web development and UI.",
+          "kind": "claim"
+        },
+        {
+          "t": 158,
+          "text": "T3 Code stays fast even with gigantic threads and many projects running in parallel.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 180,
+      "end": 246,
+      "title": "Worktree demo and running via npx t3",
+      "summary": "Theo prompts the agent to tone down the blue focus highlight on the input box. He shows that `npx t3` launches the package locally in a web view with most of the desktop experience, requiring an authenticated Codex CLI.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 246,
+      "end": 335,
+      "title": "Using official lab harnesses instead of a custom one",
+      "summary": "Unlike Open Code, T3 Code runs the official lab harnesses, such as the Codex CLI app server, and builds a UI on top. Planned support includes Claude Code via the Agent SDK, Cursor CLI, Open Code and Gemini, so existing subscriptions keep working.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Open Code",
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 268,
+          "text": "Models work best in the harness they were built around because labs do RL on those exact harnesses.",
+          "kind": "claim"
+        },
+        {
+          "t": 290,
+          "text": "A harness is the set of tools an agent gets to search the web, edit files and run commands.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 402,
+      "title": "One-click PR and parallel worktree threads",
+      "summary": "A GitHub button generates a commit message, commits, pushes a branch and opens a PR in one click. Cmd+Shift+O starts a new thread in its own isolated worktree and Cmd+J opens a terminal for that worktree.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 402,
+      "end": 492,
+      "title": "Leaving the terminal behind, roadmap",
+      "summary": "Plans include running agents on remote boxes like a Mac mini or in the cloud. Theo says the team won't build its own harness, and that CLIs break down for hopping threads, pasting images, scrolling and searching, so the terminal goes back to being a terminal.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 402,
+          "text": "Theo's team does not think it can build a better harness than the major labs.",
+          "kind": "claim"
+        },
+        {
+          "t": 449,
+          "text": "Theo uses the terminal more since adopting T3 Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 492,
+      "end": 580,
+      "title": "No external PRs yet, why not just Codex",
+      "summary": "External pull requests aren't accepted yet, but issues with a detailed suggested prompt and screenshots are welcome. The Codex CLI and app server are open source but the Codex desktop app isn't, so Theo wanted a community-owned tool not tied to one lab.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 492,
+          "text": "File issues with detailed feedback and a suggested prompt instead of pull requests.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 580,
+      "end": 648,
+      "title": "Electron choice and Julius's output",
+      "summary": "Theo tried a native build and found Electron performed best across platforms. Julius took over the project and Macroscope's dashboard estimates he did over 1,200 hours of coding time in a week, versus 819 and 923 in other weeks.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "engineering-careers"
+      ],
+      "things": [
+        "Electron",
+        "Julius",
+        "Macroscope"
+      ],
+      "claims": [
+        {
+          "t": 580,
+          "text": "Electron gave the best overall performance across platforms compared to a native solution.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 648,
+      "end": 716,
+      "title": "Platform support and public commit history",
+      "summary": "T3 Code supports all platforms, with Windows via WSL likely buggy and Linux shipped as an AppImage for now. The GitHub history was kept, showing all 877 commits of how the team ramped up agent use.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub",
+        "WSL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 716,
+      "end": 760,
+      "title": "Separate from T3 Chat, no monetization",
+      "summary": "T3 Code is not part of T3 Chat and costs nothing. A future subscription bundling models and harnesses is possible but not a priority.",
+      "kind": "outro",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 716,
+          "text": "The team could build a future subscription bundling multiple models and harnesses, but it is not a priority.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": []
+}

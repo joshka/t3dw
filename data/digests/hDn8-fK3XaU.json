@@ -1,0 +1,65 @@
+{
+  "id": "hDn8-fK3XaU",
+  "tldr": "T3 Code alpha is out, a free open source desktop and web app that runs Codex in parallel threads.",
+  "watch": "<b>Skim 1:32–7:20</b> for the launch details and the worktree demo",
+  "summary": "Theo and Julius released the alpha of T3 Code, a free and open source app for running coding agents in parallel threads. It exists because the Codex app changed how Theo codes, but it was slow, had a weak worktree implementation and only worked with Codex models. For now it needs a Codex subscription and the Codex CLI. Claude Code, Cursor, Open Code and Gemini are planned, all through the labs' own harnesses. External PRs aren't accepted yet, the full 877-commit history is public, and it has nothing to do with T3 Chat and costs nothing.",
+  "points": [
+    {
+      "t": 24,
+      "lead": "Codex app's flaws led to T3 Code.",
+      "text": "Performance issues, weak worktrees and lock-in to Codex models",
+      "detail": "Parallel threads per project in the Codex app made him ship far more code, until it started breaking down for him and his team."
+    },
+    {
+      "t": 92,
+      "lead": "Alpha is free and open source.",
+      "text": "Desktop app plus a web version via npx t3, needs an authenticated Codex CLI",
+      "detail": "Theo still drops to Claude Code in the terminal for UI work because Codex models aren't great at UI. He says the app stays fast even with huge threads."
+    },
+    {
+      "t": 246,
+      "lead": "Runs official lab harnesses.",
+      "text": "Uses the Codex CLI app server, with Claude Code, Cursor, Open Code and Gemini planned",
+      "detail": "Open Code builds its own harness. Theo says models work best in the harness they were trained around, and this way existing subscriptions keep working. Open Code is the fallback for labs without a harness."
+    },
+    {
+      "t": 335,
+      "lead": "One-click PRs and parallel worktrees.",
+      "text": "GitHub button commits, pushes and opens a PR; Cmd+Shift+O starts a new worktree thread",
+      "detail": "Cmd+J opens a terminal for that worktree."
+    },
+    {
+      "t": 402,
+      "lead": "Leaving the terminal behind.",
+      "text": "Thread hopping, pasting images, scrolling and searching fall apart in a CLI",
+      "detail": "Remote agents on a Mac mini or in the cloud are planned. He says he now uses the terminal more, since it went back to being a terminal."
+    },
+    {
+      "t": 492,
+      "lead": "No external PRs yet.",
+      "text": "Issues with a detailed suggested prompt and screenshots are welcome",
+      "detail": "The Codex desktop app isn't open source, so they couldn't fix its problems. He wanted a tool the community owns and that isn't tied to one lab."
+    },
+    {
+      "t": 580,
+      "lead": "Electron performed best.",
+      "text": "Theo tried a native build first, Electron was fastest across platforms",
+      "detail": "Julius took over the project. Macroscope's dashboard estimates he did over 1,200 hours of coding in a week, against 819 and 923 in other weeks."
+    },
+    {
+      "t": 648,
+      "lead": "All platforms, some bugs expected.",
+      "text": "Windows via WSL may be buggy, Linux ships as an AppImage for now",
+      "detail": "The GitHub history was kept, all 877 commits, showing how the team ramped up agent use ([11:15](https://youtu.be/hDn8-fK3XaU?t=675))."
+    },
+    {
+      "t": 716,
+      "lead": "Separate from T3 Chat, no charge.",
+      "text": "A bundled models-and-harnesses subscription is possible later but not a priority",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-19",
+  "reviewed": false
+}
