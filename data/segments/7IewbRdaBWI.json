@@ -1,0 +1,446 @@
+{
+  "video": {
+    "id": "7IewbRdaBWI",
+    "title": "Fable is Mythos, and it is really good.",
+    "url": "https://youtu.be/7IewbRdaBWI",
+    "date": "2026-06-11",
+    "duration": 1973,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Mythos 5"
+      },
+      {
+        "start": 82,
+        "title": "Sponsor break: Blacksmith"
+      },
+      {
+        "start": 189,
+        "title": "Model benchmarks and details"
+      },
+      {
+        "start": 532,
+        "title": "Hands-on experience and usage"
+      },
+      {
+        "start": 834,
+        "title": "Refusals and safety constraints"
+      },
+      {
+        "start": 1125,
+        "title": "Creative projects and output"
+      },
+      {
+        "start": 1331,
+        "title": "Deep dive into model behaviors"
+      },
+      {
+        "start": 1478,
+        "title": "Privacy and quality assessment"
+      },
+      {
+        "start": 1623,
+        "title": "Strategic impact on engineering"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Fable 5 launch and early heavy usage",
+      "summary": "Mythos 5 itself is not publicly available; Fable 5 is Mythos with safeguards in front. Theo spent about $2,000 of inference in 24 hours, maxed the 5-hour limits on two $200 accounts, and upgraded his team to the $200 plan, where they built a terminal 2.5D adventure and a multiplayer 3D racing game.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Fable 5",
+        "Mythos 5"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Theo did about $2,000 of inference on Fable 5 in its first 24 hours.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 185,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "Swapping the GitHub Actions runner to Blacksmith gives faster, cheaper builds. T3 Code's Mac builds dropped from 16-20 minutes to under 10, which led the team to ship nightlies, and the logs and monitors make CI debugging easier.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "T3 Code",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 361,
+      "title": "Benchmark scores and SkateBench results",
+      "summary": "Published scores are labeled Mythos 5/Fable 5 because Fable refusals drop scores, such as a 20-point loss on Terminal Bench. It scores 80% on SWE-Bench Pro, which Theo distrusts as memorizable, and 30% on Frontier Code's diamond tier, leads in vision and spatial reasoning, but gets only 79% on SkateBench versus Gemini 3.1 Pro's 98%.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "other-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Mythos 5",
+        "SWE-Bench Pro",
+        "Frontier Code Bench",
+        "Terminal Bench",
+        "SkateBench",
+        "Gemini 3.1 Pro",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 225,
+          "text": "Fable 5 lost about 20 points on Terminal Bench compared to Mythos because of refusals.",
+          "kind": "claim"
+        },
+        {
+          "t": 247,
+          "text": "SWE-Bench Pro is weak because Mythos likely has the original PRs in its training data.",
+          "kind": "claim"
+        },
+        {
+          "t": 316,
+          "text": "Fable 5 scored 79% on SkateBench, up to 83% on max, while Gemini 3.1 Pro hits 98%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 361,
+      "end": 477,
+      "title": "Frontier Code doubts and Deep SWE-bench",
+      "summary": "Frontier Code has 150, 100 and 50-problem tiers, and Opus 4.8's scores move randomly across reasoning levels, which makes Theo skeptical of it. Data Curve's early Deep SWE-bench numbers show Fable on X High roughly matching GPT 5.5 while beating all Opus scores at lower cost.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Frontier Code Bench",
+        "Deep SWE-bench",
+        "Data Curve",
+        "Opus 4.8",
+        "GPT 5.5",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 405,
+          "text": "Frontier Code results look like a random number generator because scores don't rise with reasoning effort.",
+          "kind": "claim"
+        },
+        {
+          "t": 452,
+          "text": "On Deep SWE-bench, Fable on X High performs comparably to GPT 5.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 477,
+      "end": 524,
+      "title": "Pricing and Claude Code access window",
+      "summary": "Fable uses fewer tokens, so it beats most Opus models on cost despite double the per-token price of $10 input and $50 output per million. Claude Code subscribers get Mythos/Fable until June 22, with Fable changing on June 23 unless capacity allows an extension, made possible by new GPUs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Fable 5",
+        "Mythos 5",
+        "Claude Code",
+        "Opus 4.8"
+      ],
+      "claims": [
+        {
+          "t": 500,
+          "text": "Fable and Mythos cost $10 per million input tokens and $50 per million output tokens, double Opus.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 524,
+      "end": 705,
+      "title": "How it feels and the ping.gg port",
+      "summary": "Theo calls it the best coding model ever released, like Opus turned up further: more thorough, harder working, more willing to cheat. It modernized his 2021 ping.gg codebase in a 15,000-line change that worked after four turns, but a further port to TanStack Start, Convex and Clerk broke most core functionality.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "long-running-agents"
+      ],
+      "things": [
+        "Fable 5",
+        "ping.gg",
+        "TanStack Start",
+        "Convex",
+        "Clerk",
+        "Next.js",
+        "Prisma",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "Fable is the best coding model ever released by quite a bit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 705,
+      "end": 822,
+      "title": "Usage limits and $100 in 8 minutes",
+      "summary": "After hitting limits, switching to usage-based billing burned $100 in about 8 minutes, so he bought another sub and maxed its 5-hour session in 2 hours. By his math one 5-hour session is about 25% of the weekly limit, and he expects a higher price tier.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Fable 5"
+      ],
+      "claims": [
+        {
+          "t": 776,
+          "text": "One 5-hour session on Fable is roughly 25% of the weekly limit.",
+          "kind": "claim"
+        },
+        {
+          "t": 800,
+          "text": "Anthropic will likely release a higher-priced plan with more subsidized usage.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 822,
+      "end": 932,
+      "title": "Lakebed audit misreading environments",
+      "summary": "Auditing Lakebed, the model insisted packages were broken because it compared the main branch, which maps to staging, against production packages. It kept insisting a fix was needed even after correction, though later big tasks went much better.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Lakebed",
+        "Fable 5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 932,
+      "end": 1112,
+      "title": "Refusals, silent nerfs and fallback rates",
+      "summary": "Theo got about one refusal in Claude Code but many on Claude.ai, where an SEO question routed him to Opus 4.8. For frontier LLM work Anthropic silently degrades the model via prompt modification and steering vectors while billing full price, and Artificial Analysis saw fallback in 8% of tasks plus a 33% refusal rate on another bench.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Fable 5",
+        "Opus 4.8",
+        "Claude Code",
+        "Claude.ai",
+        "Artificial Analysis",
+        "Humanity's Last Exam",
+        "GPQA"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "Anthropic silently makes the model less effective for frontier LLM development while charging full price.",
+          "kind": "claim"
+        },
+        {
+          "t": 1043,
+          "text": "Artificial Analysis recorded fallback routing in 8% of tasks, versus Anthropic's claim of under 5% of sessions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1112,
+      "end": 1320,
+      "title": "Better UI and team-built games",
+      "summary": "Fable's UI designs look less AI-generated and work as starting points. The team built a terminal 2.5D text adventure, a Rust terminal port of T3 Code, a Minecraft clone with self-made textures, and a multiplayer racing game with spectator mode in an hour or two.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "t3-code"
+      ],
+      "things": [
+        "Fable 5",
+        "Maria",
+        "T3 Code",
+        "Minecraft"
+      ],
+      "claims": [
+        {
+          "t": 1135,
+          "text": "Fable designs look better than Opus, which relied on stale built-in templates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1320,
+      "end": 1458,
+      "title": "Fable analyzing SkateBench data",
+      "summary": "Fable found SkateBench is effectively two benchmarks, since most models describe a fakie 360 too literally instead of calling it a full cab, which occurs over 163 times. GPT 5.5 given the same data found no comparable trends.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "SkateBench",
+        "Fable 5",
+        "GPT 5.5",
+        "Gemini 3.1 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1410,
+          "text": "Fable is better than GPT 5.5 at extracting insights from large datasets.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1458,
+      "end": 1524,
+      "title": "Distillation and 30-day data retention",
+      "summary": "Theo suspects the model is good partly from training on Claude Code histories. All Fable 5 usage requires 30-day retention even for zero-retention customers, which rules it out for many companies and legal contexts.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Fable 5",
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1482,
+          "text": "All Fable 5 traffic requires 30-day data retention, overriding ZDR arrangements.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1524,
+      "end": 1618,
+      "title": "Simon Willison and code quality",
+      "summary": "Simon Willison noted a big model smell; Fable produced a 14 MB full-Python WASM binding and new features for his dataset agent. Theo says Fable's code feels like code he'd merge, with more taste, while still having Claude quirks.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Simon Willison",
+        "Fable 5",
+        "MicroPython"
+      ],
+      "claims": [
+        {
+          "t": 1595,
+          "text": "Theo plans to keep using Fable to review and simplify his changes.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1618,
+      "end": 1869,
+      "title": "Trusting agents with bigger tasks",
+      "summary": "Using a Walden post as a start, Theo says Fable can take vague goals like improving performance, test ideas, and report back; it wrote fuzzers that found bugs in Lakebed and triaged all his stale PRs in worktrees. He urges aiming at problems five times harder and giving models tools like computer use.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "Fable 5",
+        "Lakebed",
+        "Claude Code",
+        "DataDog"
+      ],
+      "claims": [
+        {
+          "t": 1801,
+          "text": "Developers should push for problems five times harder to find the model's limits.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1823,
+          "text": "Give models computer use and fuzzers so they can verify their own code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1869,
+      "end": 1980,
+      "title": "Squeeze the subscriptions while subsidized",
+      "summary": "Despite earlier telling viewers to cancel Claude Code subs, Theo now recommends maxing the $200 plans during this window. He expects prices for this intelligence to fall with competition and Google to do nothing.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1891,
+          "text": "Use as much of the $200 Claude plans as possible right now to learn the model.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1913,
+          "text": "Pricing for models this smart will drop as competition ramps up.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code's Mac builds fell from 16-20 minutes to under 10, prompting nightlies; logs and monitors made CI debugging easier."
+    }
+  ]
+}
