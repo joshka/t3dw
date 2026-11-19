@@ -1,0 +1,429 @@
+{
+  "video": {
+    "id": "wFYdok_YWq8",
+    "title": "You're logging wrong",
+    "url": "https://youtu.be/wFYdok_YWq8",
+    "date": "2026-01-04",
+    "duration": 2089,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with logging"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor: Daytona"
+      },
+      {
+        "start": 187,
+        "title": "Why traditional logging fails"
+      },
+      {
+        "start": 332,
+        "title": "Real world logging challenges"
+      },
+      {
+        "start": 439,
+        "title": "Log chaos simulation"
+      },
+      {
+        "start": 514,
+        "title": "The necessity of context"
+      },
+      {
+        "start": 605,
+        "title": "Defining better logging terms"
+      },
+      {
+        "start": 722,
+        "title": "Cardinality and dimensionality"
+      },
+      {
+        "start": 830,
+        "title": "OpenTelemetry limitations"
+      },
+      {
+        "start": 962,
+        "title": "Implementing wide events"
+      },
+      {
+        "start": 1166,
+        "title": "Debugging as analytics"
+      },
+      {
+        "start": 1220,
+        "title": "Practical implementation patterns"
+      },
+      {
+        "start": 1428,
+        "title": "T3 Chat production example"
+      },
+      {
+        "start": 1587,
+        "title": "Implementing wide events in code"
+      },
+      {
+        "start": 1687,
+        "title": "Controlling logging costs"
+      },
+      {
+        "start": 1770,
+        "title": "Logging misconceptions"
+      },
+      {
+        "start": 1919,
+        "title": "The payoff and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 52,
+      "title": "Theo's habit of leaving too many logs",
+      "summary": "Coworkers say Theo leaves far too many console logs; over a thousand were cleaned out of the T3 Chat codebase. He still says logging sucks and introduces Boris's article on why.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 10,
+          "text": "Over a thousand log statements Theo left had to be cleaned up in the T3 Chat codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 52,
+      "end": 185,
+      "title": "Daytona sponsor read",
+      "summary": "Daytona provides sandboxes for running AI-generated code via an SDK with configurable permissions, billing on execution time while state persists. Theo's channel manager Ben runs Open Code on it for background agents; new signups get $200 credit.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona",
+        "Open Code",
+        "LangChain",
+        "Browser Use"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 250,
+      "title": "Logs were designed for monoliths",
+      "summary": "The article argues logs lie because they were built for single servers, while one request now touches many services, databases, caches and queues. Theo says he prefers console.log to OpenTelemetry for most things.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenTelemetry"
+      ],
+      "claims": [
+        {
+          "t": 214,
+          "text": "Adding OpenTelemetry to a codebase does not fix logging by itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 250,
+      "end": 322,
+      "title": "Tangent on file systems and old paradigms",
+      "summary": "Theo rants that hierarchical folders are wrong and file systems are really flat lists with folders as tags, comparing it to logs and decades-old UI conventions nobody challenges.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Macintosh"
+      ],
+      "claims": [
+        {
+          "t": 272,
+          "text": "Most file systems are a list of files with the folder stored as a tag, and a tagging system would be better than nested folders.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 322,
+      "end": 453,
+      "title": "Debugging T3 Chat Wrapped across services",
+      "summary": "The T3 Chat Wrapped feature spanned UI state, PostHog feature flags (blocked by ad blockers), several Convex layers, Vercel backend and PostHog data. Logs ended up scattered and concurrent users' prod logs interleaved.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "PostHog",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 453,
+      "end": 567,
+      "title": "Concurrent requests make logs unreadable",
+      "summary": "A log chaos simulator shows one checkout's steps clearly, but with 13 users the lines become impossible to attribute; at 10,000 users that is 130,000 lines per second. Theo says OpenTelemetry only helps trace within one box.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenTelemetry",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "OpenTelemetry does not solve grouping logs across different boxes, only tracing on one box.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 567,
+      "end": 703,
+      "title": "String search fails and logs are write-optimized",
+      "summary": "Searching a user ID only finds logs where someone remembered to include it, in inconsistent formats, missing decline codes, retries and cart value. Logs are optimized for writing, not querying.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zipkin",
+        "Sleuth"
+      ],
+      "claims": [
+        {
+          "t": 657,
+          "text": "Logs are optimized for writing, not for querying.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 703,
+      "end": 830,
+      "title": "Structured logging, cardinality, wide events defined",
+      "summary": "Defines structured logging, cardinality, dimensionality, wide events (one context-rich event per request per service) and Stripe's canonical log lines. High-cardinality fields like user ID and trace ID are the most useful, yet logging vendors charge for them.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 814,
+          "text": "Most logging systems charge by volume and choke on high-cardinality fields, which are exactly what debugging needs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 830,
+      "end": 971,
+      "title": "OpenTelemetry will not save you",
+      "summary": "OpenTelemetry is a protocol and SDK that standardizes export but adds no business context. An example span with user ID, subscription tier, lifetime value, cart and feature flags shows the payment-declined failure under the new checkout flag.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenTelemetry"
+      ],
+      "claims": [
+        {
+          "t": 948,
+          "text": "OpenTelemetry is plumbing; you decide what context flows through it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 971,
+      "end": 1223,
+      "title": "Wide events and canonical log lines",
+      "summary": "Log what happened to the request instead of each step, emitting one wide event per service hop with request, user, business, infrastructure, error and performance context. Theo wants query params always logged and plans to add lifetime value to T3 Chat events; SQL over these events enables analytics.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Julius",
+        "Effect",
+        "Axiom"
+      ],
+      "claims": [
+        {
+          "t": 1042,
+          "text": "You should always log query params.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1153,
+          "text": "No matter how good your logging is, you will miss a field during some outage and need to add it afterward.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1223,
+      "end": 1431,
+      "title": "Building events in T3 Chat with Effect",
+      "summary": "The article's pattern builds an event through the request and emits it in finally. T3 Chat's chat endpoint uses Effect to annotate the current span with thread ID, message IDs, attachment types and native-vs-custom PDF parsing, 42 times across 15 files, avoiding a god object passed down for logging.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Effect",
+        "OpenTelemetry"
+      ],
+      "claims": [
+        {
+          "t": 1384,
+          "text": "OpenTelemetry's developer experience is bad unless you use tools like Effect to attach data to spans.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1431,
+      "end": 1685,
+      "title": "T3 Chat traces in Axiom",
+      "summary": "T3 Chat's prod logs hold 5.8 billion records and 7.3 TB of raw text, with about 12,000 spans per minute; image generation averages 60 seconds. One trace follows a message from front end through auth, subscription check and stream, and client errors show a span ID users can report. Theo praises Axiom, his first sponsor, and compares Cloudflare's context object to Effect.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Axiom",
+        "T3 Chat",
+        "Julius",
+        "Mark",
+        "Effect",
+        "Cloudflare",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 1431,
+          "text": "T3 Chat's production log instance has 5.8 billion records and 7.3 TB of raw text, excluding message data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1685,
+      "end": 1844,
+      "title": "Cost, Axiom pricing and tail sampling",
+      "summary": "Axiom's free tier gives 500 GB monthly ingest with 30-day retention, and a year of retention at 1,000 GB costs $35 a month; T3 Chat uses 59 of 4,096 allowed fields while Stripe logging uses 791. The article recommends tail sampling keeping all errors, slow requests and VIPs; Theo would rather bill on retention and keep everything for 7 days.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Axiom",
+        "T3 Chat",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 1778,
+          "text": "Random 10% sampling gives a 90% chance of missing any specific error.",
+          "kind": "claim"
+        },
+        {
+          "t": 1800,
+          "text": "Platforms should bill on retention instead of raw ingest, and you should keep all requests for 7 days.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1844,
+      "end": 1979,
+      "title": "Misconceptions about wide events",
+      "summary": "Structured JSON logs are table stakes, not wide events; OTEL alone is not enough; wide events can power both debugging and dashboards. T3 Chat users can send a trace ID that the team pastes into search. Columnar databases like ClickHouse handle high cardinality, and T3 Chat uses ClickHouse via PostHog.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ClickHouse",
+        "BigQuery",
+        "PostHog",
+        "Axiom",
+        "Julius",
+        "Mark",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1936,
+          "text": "Modern columnar databases like ClickHouse are designed for high-cardinality, high-dimensionality data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1979,
+      "end": 2048,
+      "title": "Payoff and Boris's stack review offer",
+      "summary": "Wide events turn debugging into single queries like checkout failures for premium users by error code. Boris offers to review readers' stacks via a form asking about team, compute, databases, observability tools and spend; Theo notes it lacks a Convex option.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Boris",
+        "Convex",
+        "Axiom",
+        "PagerDuty",
+        "Datadog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2048,
+      "end": 2093,
+      "title": "Wrap-up",
+      "summary": "Theo recommends following Boris, credits his team for fixing his console.log habits in production, and asks viewers for opinions.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Boris"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 52,
+      "name": "Daytona",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His channel manager Ben runs Open Code on Daytona in the cloud for background agents; read claims stateful sandboxes billed only on execution time."
+    }
+  ]
+}
