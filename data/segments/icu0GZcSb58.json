@@ -1,0 +1,242 @@
+{
+  "video": {
+    "id": "icu0GZcSb58",
+    "title": "I got DMCA'd by Anthropic (not a joke)",
+    "url": "https://youtu.be/icu0GZcSb58",
+    "date": "2026-04-02",
+    "duration": 976,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The unexpected DMCA strike"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor: Simplifying auth"
+      },
+      {
+        "start": 178,
+        "title": "Understanding DMCA law"
+      },
+      {
+        "start": 285,
+        "title": "Analyzing the takedown"
+      },
+      {
+        "start": 435,
+        "title": "Retraction and resolution"
+      },
+      {
+        "start": 525,
+        "title": "Reflecting on the fallout"
+      },
+      {
+        "start": 672,
+        "title": "Positive crisis management"
+      },
+      {
+        "start": 858,
+        "title": "The case for open source"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Anthropic DMCA'd Theo's Claude Code fork",
+      "summary": "A day after his video on the Claude Code source leak, Anthropic filed a GitHub DMCA that hit his fork of the official Claude Code repo, which only had a one-word change to a skill file. It was his first ever GitHub DMCA strike and had nothing to do with his YouTube video.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "The DMCA targeted his fork of the official Claude Code repo where he changed one word in one file, not the leaked source fork.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 180,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk handles auth, organizations and billing with copy-paste prompts for integration. Theo had Opus 4.5 add Clerk auth to his T3 Canvas monorepo and it worked first try across web and mobile with synced accounts.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "T3 Canvas",
+        "T3 Chat",
+        "Opus 4.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 180,
+      "end": 290,
+      "title": "How the DMCA and safe harbor work",
+      "summary": "GitHub publishes every DMCA notice. The DMCA's safe harbor lets rights holders get content removed without platforms doing due diligence, and it gets abused, as with Nintendo using a roughly 15-character Wii decryption key to go after Dolphin builds.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "GitHub",
+        "Nintendo",
+        "Dolphin"
+      ],
+      "claims": [
+        {
+          "t": 245,
+          "text": "Reverse engineering is a protected right in the US, which is why emulators are legal.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 290,
+      "end": 425,
+      "title": "Notice hit 8.1 thousand repositories",
+      "summary": "Counter notices let accused users push back. Anthropic's notice covered a network of 8.1 thousand repos including the parent, far more than the leak forks, and GitHub lists only 100 of them; Theo argues filing a DMCA on non-infringing content is illegal.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Anthropic",
+        "GitHub",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "It is illegal to enforce a DMCA against content that never infringed the claimant's copyright.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 425,
+      "end": 583,
+      "title": "Retraction and Boris calling it a mistake",
+      "summary": "Anthropic retracted the notice for all repos except the one mirroring the leak and its 96 forks. A Rust rewrite of Claude Code hit 100k stars in under a day and was never targeted; Boris said it was a miscommunication and nobody at Anthropic DMCA'd those forks, and Theo speculates lawyers on both sides didn't question the 8.1 thousand number.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Anthropic",
+        "GitHub",
+        "Boris",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 448,
+          "text": "A Rust rewrite of Claude Code using the leaked source hit 100k stars in under a day, the fastest growing GitHub repo ever.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 583,
+      "end": 671,
+      "title": "Still illegal, but maybe not Anthropic's fault",
+      "summary": "A false DMCA strike is illegal in the US and Theo would join a class action, but GitHub may have misapplied the request. The fast retraction and employee engagement suggest it was not intentional, since a deliberate strike would have wrecked Anthropic's reputation.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Anthropic",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 650,
+          "text": "If GitHub misenforced a valid request that is unlikely illegal, but a request targeting non-infringing content is illegal.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 671,
+      "end": 851,
+      "title": "Anthropic's human response and blameless postmortem",
+      "summary": "Anthropic followed his advice to let builders talk about Claude Code, with Thorik and Boris joking about buddy mode and spinner verbs. Boris confirmed the leak was unrelated to Bun and blamed a manual deploy step rather than an individual, which Theo finds funny since his team automates NPM publishing on every project.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "Boris",
+        "Claude Code",
+        "Bun",
+        "NPM"
+      ],
+      "claims": [
+        {
+          "t": 783,
+          "text": "The leak came from a manual deploy step that should have been automated.",
+          "kind": "claim"
+        },
+        {
+          "t": 828,
+          "text": "Blameless culture works only if failures still get discussed and fixed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 851,
+      "end": 964,
+      "title": "Open source Claude Code to avoid this",
+      "summary": "Theo isn't mad about the accidental strike and praises the Twitter comms, but says the whole crisis comes from keeping Claude Code closed source. Anthropic has had more repos taken off GitHub than any company and should just release the source.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 898,
+          "text": "Anthropic should open source Claude Code since keeping it closed now costs more than releasing it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 920,
+          "text": "Anthropic has had the most repos taken off GitHub of any company in history.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 964,
+      "end": 980,
+      "title": "Outro and upcoming Anthropic videos",
+      "summary": "Two more pre-filmed Anthropic videos are coming, plus a rate limit video.",
+      "kind": "outro",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Opus 4.5 added Clerk auth to his T3 Canvas web and mobile monorepo first try, with synced accounts and user management."
+    }
+  ]
+}
