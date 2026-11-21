@@ -27,8 +27,9 @@ const DIGESTS = join(DATA, "digests");
 const ARCS = join(DATA, "arcs");
 // a video's files: what gets committed together, or held together
 const FILES = { video: VIDEOS, segments: SEGMENTS, digest: DIGESTS } as const;
-// check warnings that don't hold a video
-const BENIGN = [/no sponsor link found/, /^no digest$/, /^\d+ points \(guideline is/];
+// check warnings that don't hold a video. A figure said elsewhere in the video (often a recap, or a few minutes after
+// the point starts) is printed for review but published; a figure missing from the captions entirely still holds.
+const BENIGN = [/no sponsor link found/, /^no digest$/, /^\d+ points \(guideline is/, /is in the captions but not within 4 min/];
 
 const { values: opts } = parseArgs({
   options: {

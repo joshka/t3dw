@@ -50,8 +50,29 @@ const STYLE: [RegExp, string][] = [
 const unquoted = (s: string) => s.replace(/"[^"]*"|“[^”]*”/g, " ");
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replace(/[^a-z0-9$.% ]+/g, " ").replace(/\s+/g, " ");
-/** Captions with a shared unit spelled out on both ends of a range: "3 to five grand" becomes "3 grand to five grand". */
-const ranges = (s: string) => s.replace(/\b(\w+) (to|or) (\w+) (grand|thousand|k|million|billion|percent)\b/g, "$1 $4 $2 $3 $4");
+const UNITS: Record<string, number> = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+const SCALES: Record<string, number> = { hundred: 100, thousand: 1e3, million: 1e6, billion: 1e9 };
+/** Spoken numbers as digits: "three hundred fifty thousand" becomes "350000". A lone scale word ("thousand") is left alone so "5 thousand" still reads as before. */
+function wordsToDigits(s: string): string {
+  const word = Object.keys({ ...UNITS, ...SCALES }).join("|");
+  return s.replace(new RegExp(`\\b(?:(?:${word})(?: and)? )*(?:${word})\\b`, "g"), (m) => {
+    const ws = m.split(" ").filter((w) => w !== "and");
+    if (!ws.some((w) => w in UNITS)) return m;
+    let total = 0, cur = 0;
+    for (const w of ws) {
+      if (w in UNITS) cur += UNITS[w];
+      else if (w === "hundred") cur = (cur || 1) * 100;
+      else (total += (cur || 1) * SCALES[w]), (cur = 0);
+    }
+    return String(total + cur);
+  });
+}
+/** Ranges with a shared unit: "3 to five grand" becomes "3 grand to five grand", "80 and $100000" becomes "80000 and $100000". "3 plus thousand" drops the "plus". */
+const ranges = (s: string) =>
+  wordsToDigits(s)
+    .replace(/\b(\d+) plus (grand|thousand|million|billion)\b/g, "$1 $2")
+    .replace(/\b(\w+) (to|or|and) (\w+) (grand|thousand|k|million|billion|percent)\b/g, "$1 $4 $2 $3 $4")
+    .replace(/\b(\d{1,3}) (to|or|and) (\$?)(\d{1,3})(000+)\b/g, "$1$5 $2 $3$4$5");
 /** Text with the parts a number check would misread removed: m:ss timestamps and model versions ("GPT-6.1" is "61" in captions). */
 const forNumbers = (s: string) =>
   s.replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, " ").replace(/\b(Opus|Sonnet|Haiku|Fable|Mythos|GPT-?|Sol|Astra|Terra|Luna|Muse(?: Spark)?|Grok|Gemini(?: \d)?(?: Argon| Carbon)?|Kimi K|GLM|DeepSeek|MiMo|Claude)\s?[\d.]+/gi, " ");
@@ -77,6 +98,19 @@ function spellings(bare: string): string[] {
   if (bare === "100") out.add("hundred"), out.add("a hundred");
   return [...out];
 }
+/** Looser spellings that only count near the point, where the unit was said a moment earlier: "15,000" said "15", "$3,700" said "37" (prices in hundreds), "1.5" said "and a half", "12.2" (million) said "12178169". */
+function nearSpellings(bare: string, ctx: string): boolean {
+  const k = bare.match(/^(\d{1,3})000$/);
+  if (k && new RegExp(`\\b${k[1]}\\b`).test(ctx)) return true;
+  const h = bare.match(/^(\d\d)00$/);
+  if (h && new RegExp(`\\b${h[1]}\\b`).test(ctx)) return true;
+  if (/^\d+\.5$/.test(bare) && ctx.includes("and a half")) return true;
+  const dec = bare.match(/^\d+\.(\d+)$/);
+  if (dec) for (const [m] of ctx.matchAll(/\b\d{4,}\b/g)) for (let e = 3; e < m.length; e++) if ((Number(m) / 10 ** e).toFixed(dec[1].length) === bare) return true;
+  return false;
+}
+/** A year, which only has to appear somewhere in the video: digests put "in 2024" on the point the year explains, wherever it was said. */
+const isYear = (bare: string) => /^(19|20)\d\d$/.test(bare);
 /** For a figure the captions lack: what they say where it came from (the point's time, or segments that state it), so a hold shows the evidence. */
 function saidNear(lines: [number, string][], segs: { start: number; end: number; summary: string; claims?: { text: string }[] }[], n: string, ts: number[]): string {
   const ranges = ts.length ? ts.map((t) => [t - 60, t + 60]) : segs.filter((g) => [g.summary, ...(g.claims ?? []).map((c) => c.text)].some((x) => x.includes(n))).map((g) => [g.start - 20, g.end]);
@@ -123,7 +157,7 @@ for (const id of ids) {
     continue;
   }
   const d = dg.data;
-  if (d.tldr.length > 110) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100)`);
+  if (d.tldr.length > 130) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100; over 130 is a run-on)`);
   if (d.points.length < 5 || d.points.length > 10) warn(id, `${d.points.length} points (guideline is 5-8, up to 10 for a dense video)`);
   for (const p of d.points) if (p.t !== null && (p.t < 0 || p.t > video.duration)) err(id, `point "${plain(p.lead)}" timestamp ${p.t}s is outside the video`);
 
@@ -137,7 +171,8 @@ for (const id of ids) {
   // numbers and quotes against the captions
   if (!existsSync(join(SUBS, `${id}.en.json3`))) continue;
   const lines = transcriptLines(id);
-  const all = ranges(norm(lines.map((l) => l[1]).join(" ")));
+  const raw = norm(lines.map((l) => l[1]).join(" ")); // quotes are matched against the words as captioned
+  const all = ranges(raw);
   const near = (ts: number[]) => ranges(norm(lines.filter(([s]) => ts.some((t) => Math.abs(s - t) <= 240)).map((l) => l[1]).join(" ")));
   for (const { where, text, t, also = [] } of texts) {
     // figures with at least two digits or a decimal ($2.45, 52, 400, 1.8); single digits are too common to check
@@ -146,13 +181,16 @@ for (const id of ids) {
       const ctx = t === null ? "" : near([t, ...also]);
       if (bare.replace(".", "").length < 2) continue;
       const ways = spellings(bare);
+      // "$350k" is the figure 350000
+      if (text.includes(`${n}k`)) ways.push(...spellings(String(Number(bare) * 1000)));
+      if (t !== null && nearSpellings(bare, ctx)) continue;
       if (!ways.some((w) => all.includes(w))) warn(id, `${where}: "${n}" not found in captions${saidNear(lines, segments, n, t === null ? [] : [t, ...also])}`);
-      else if (t !== null && !ways.some((w) => ctx.includes(w))) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
+      else if (t !== null && !isYear(bare) && !ways.some((w) => ctx.includes(w))) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
     }
     for (const [, q] of text.matchAll(/[“"]([^”"]{12,})[”"]/g)) {
       const words = norm(q).replace(/\.(?!\d)/g, " ").split(" ").filter((w) => w.length > 2);
-      const hits = words.filter((w) => all.includes(w)).length;
-      if (!all.includes(norm(q).trim()) && hits / words.length < 0.85) warn(id, `${where}: quote not found in captions: "${q.slice(0, 60)}"`);
+      const hits = words.filter((w) => raw.includes(w)).length;
+      if (!raw.includes(norm(q).trim()) && hits / words.length < 0.85) warn(id, `${where}: quote not found in captions: "${q.slice(0, 60)}"`);
     }
   }
 }

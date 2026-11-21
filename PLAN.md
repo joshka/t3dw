@@ -60,14 +60,9 @@ The About page, the `noindex` flag and `wrangler.jsonc` are built (2026-11-20). 
 
 ### 2. Fewer false holds
 
-1. **Number matcher:** teach `check.ts` the spellings captions actually use:
-   - "three hundred fifty thousand" for $350k
-   - "37" for $3,700 (prices said in hundreds)
-   - "80 and $100,000" as a range
-   - "15" for 15,000 when the unit was said earlier
-   Each false hold costs a manual release.
-2. **One-liner length:** decide whether 110 characters is the right cap. 13 digests exceed it, and none read badly.
-3. **CI:** a GitHub Action runs `pnpm typecheck`, `pnpm check` and `pnpm build` on pull requests. It needs no secrets, so it works for forks.
+The number matcher and the one-liner cap are fixed (2026-11-20). Spoken numbers, ranges, prices in hundreds and rounded millions now match, a figure said elsewhere in the video no longer holds, and the one-liner warning starts at 130 characters. Of the published videos, only two would still be held, and both are real: a "2025" and a "1984 ad" that aren't in their captions.
+
+1. **CI:** a GitHub Action runs `pnpm typecheck`, `pnpm check` and `pnpm build` on pull requests. It needs no secrets, so it works for forks.
 
 ### 3. Browsing
 
