@@ -177,12 +177,21 @@ footer.site a{color:var(--mut);text-decoration:underline}
 .preds .ts{white-space:nowrap}
 
 /* topic chips under a feed one-liner: small and muted like the meta line, so the title and one-liner still lead */
-.chips{font-size:.78rem;color:var(--mut);margin:.1rem 0 .15rem}
-.chips a{color:var(--mut)}
-.chips a:hover{color:var(--acc)}
+.topic-chips{font-size:.78rem;color:var(--mut);margin:.1rem 0 .15rem}
+.topic-chips a{color:var(--mut)}
+.topic-chips a:hover{color:var(--acc)}
 /* outline link after a point's timestamp: same size and colour as the timestamp, a sibling of it */
 a.ol{font-size:.76em;color:var(--mut);white-space:nowrap;margin-left:.5em}
 a.ol:hover{color:var(--acc);text-decoration:none}
 /* shown on demand so point lines stay short: on hover, or once the point is opened (which also covers touch) */
 summary a.ol{opacity:0}
 summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
+
+/* mentions index: one compact row per name, like a point line; the dates only appear when opened */
+.mentions details{margin:0}
+.mentions summary{padding:.12rem 0}
+.mcount{font-size:.8rem;color:var(--mut);margin-left:.4rem}
+.mentions .chips{margin:.3rem 0 .7rem 1.5rem}
+/* point lines without detail keep their outline link on demand too */
+.leaf a.ol{opacity:0}
+.leaf:hover a.ol,.leaf a.ol:focus{opacity:1}

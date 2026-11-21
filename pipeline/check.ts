@@ -198,6 +198,24 @@ for (const id of ids) {
   }
 }
 
+// links.yaml: every entry has an https URL, and no name or alias is claimed twice
+{
+  const links = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, unknown>;
+  const owner = new Map<string, string>();
+  for (const [name, def] of Object.entries(links)) {
+    const names = name === "_skip" ? (def as string[]) : [name, ...(typeof def === "object" && def && "aliases" in def ? ((def as { aliases?: string[] }).aliases ?? []) : [])];
+    if (name !== "_skip") {
+      const url = typeof def === "string" ? def : (def as { url?: string })?.url;
+      if (!url || !/^https:\/\/[^\s]+$/.test(url)) err("links.yaml", `${name}: needs an https URL`);
+    }
+    for (const n of names) {
+      const k = n.toLowerCase();
+      if (owner.has(k)) err("links.yaml", `"${n}" is listed under both ${owner.get(k)} and ${name}`);
+      owner.set(k, name);
+    }
+  }
+}
+
 // arcs: links point at real moments of that topic with the right date, style, figures come from the moments
 const ARCS = join(DATA, "arcs");
 const Arc = z.object({ slug: z.string(), text: z.string().min(1), through: z.object({ id: z.string(), date: z.string() }), videos: z.record(z.string(), z.string()) });

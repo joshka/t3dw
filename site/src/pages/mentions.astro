@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import { href, mentionIndex, shortDate } from "../lib/data";
+
+// One row per linked thing (data/links.yaml), most-mentioned first. Opening a row lists every video it comes up in,
+// newest first; each date opens that moment in the video's outline.
+---
+
+<Base title="Mentions" description="Products, projects and people Theo mentions, with links and every video they come up in.">
+  <h1>Mentions</h1>
+  <p class="hint">
+    Products, projects and people that come up in Theo's videos, most-mentioned first. The name links to it; open a row for every video, and each date jumps to the moment in the outline.
+  </p>
+  <div class="mentions">
+    {
+      mentionIndex.map(({ m, hits }) => (
+        <details id={m.slug} data-nav>
+          <summary>
+            <span class="txt">
+              <a href={m.url}>{m.name}</a> <span class="mcount">{hits.length} {hits.length === 1 ? "video" : "videos"} · latest {shortDate(hits[0].v.date)}</span>
+            </span>
+          </summary>
+          <p class="chips">
+            {hits.map(({ v, start }) => (
+              <a class="chip" href={`${href(`/v/${v.id}/`)}#t-${start}`} title={v.title}>{shortDate(v.date)}</a>
+            ))}
+          </p>
+        </details>
+      ))
+    }
+  </div>
+</Base>

@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, shortDate, sponsorUrl, topics, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, mentionsIn, shortDate, sponsorUrl, topics, yt, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -27,7 +27,7 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
   {titleLink === "video" && topTopics.length > 0 && (
-    <p class="chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)}>{t.title}</a></Fragment>)}</p>
+    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)}>{t.title}</a></Fragment>)}</p>
   )}
   <p class="meta">
     {Math.round(v.duration / 60)}m · {shortDate(v.date)}
@@ -75,6 +75,12 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
   {
     titleLink === "youtube" && (
       <Fragment>
+      {mentionsIn(v).length > 0 && (
+        <p class="credits">
+          Mentioned: {mentionsIn(v).map(({ m }, i) => <Fragment>{i > 0 && " · "}<a href={m.url}>{m.name}</a></Fragment>)}
+          {" · "}<a href={href("/mentions/")}>all mentions</a>
+        </p>
+      )}
       <p class="credits">
         Video and words by <a href={CHANNEL_URL}>Theo (t3.gg)</a>
         {v.editor && <Fragment>, edited by <a href={`https://www.youtube.com/@${v.editor}`}>@{v.editor}</a></Fragment>}

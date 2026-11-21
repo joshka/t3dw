@@ -133,6 +133,7 @@ These files are where human judgement goes in:
 | `DIGEST-RULES.md` | Every prompt's rules, and the site's look | New feedback on style or structure |
 | `data/topics.yaml` | Which topic pages exist | A `new:` proposal holds a video |
 | `data/glossary.yaml` | Name corrections in every prompt | `sync --report` lists unknown names |
+| `data/links.yaml` | Links for products and people Theo mentions ("Mentioned" line, `/mentions/`) | `sync --report` lists names in 3+ videos with no link |
 | `data/phrases.yaml` | Catchphrase patterns | Adding a phrase (check its hits first) |
 | `data/digests/<id>.json` | A single digest | Fixing a mistake. Set `reviewed: true` so it's never regenerated |
 

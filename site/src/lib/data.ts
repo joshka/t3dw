@@ -122,3 +122,34 @@ export const issueUrl = (v: Video) => {
   ].join("\n");
   return `${REPO}/issues/new?${new URLSearchParams({ title: `Digest fix: ${v.title}`, body })}`;
 };
+
+// Links for things Theo mentions (data/links.yaml), matched against segments' `things` by name or alias.
+type LinkDef = string | { url: string; aliases?: string[] };
+const linkDefs = (existsSync(join(DATA, "links.yaml")) ? parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) : {}) as Record<string, LinkDef>;
+export type Mention = { name: string; url: string; slug: string };
+const linkByName = new Map<string, Mention>();
+for (const [name, def] of Object.entries(linkDefs)) {
+  if (name.startsWith("_")) continue; // _skip: names deliberately left unlinked
+  const m = { name, url: typeof def === "string" ? def : def.url, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") };
+  for (const n of [name, ...(typeof def === "string" ? [] : (def.aliases ?? []))]) linkByName.set(n.toLowerCase(), m);
+}
+/** Linked things in a video's content segments, in order of first mention, each with the segment it first comes up in. */
+export const mentionsIn = (v: Video) => {
+  const seen = new Map<string, { m: Mention; start: number }>();
+  for (const s of v.segments.filter(isContent))
+    for (const t of s.things) {
+      const m = linkByName.get(t.toLowerCase());
+      if (m && !seen.has(m.name)) seen.set(m.name, { m, start: s.start });
+    }
+  return [...seen.values()];
+};
+/** Every linked thing with the videos it comes up in, newest first; most-mentioned first. */
+export const mentionIndex = (() => {
+  const by = new Map<string, { m: Mention; hits: { v: Video; start: number }[] }>();
+  for (const v of videos) for (const { m, start } of mentionsIn(v)) {
+    const e = by.get(m.name) ?? { m, hits: [] };
+    e.hits.push({ v, start });
+    by.set(m.name, e);
+  }
+  return [...by.values()].sort((a, b) => b.hits.length - a.hits.length || a.m.name.localeCompare(b.m.name));
+})();

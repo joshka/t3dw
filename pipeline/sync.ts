@@ -157,6 +157,34 @@ if (opts.report) {
     [...unknown].sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0])).map(([t, ids]) => `- ${t} (${ids.size} video${ids.size > 1 ? "s" : ""})`),
   );
   console.log("\nMost names are fine as captioned. Add one to data/glossary.yaml only when captions garble it.");
+  // names in 3+ videos, mentioned again lately, with no data/links.yaml entry (and not in its _skip list)
+  const links = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, string | { url: string; aliases?: string[] } | string[]>;
+  const known = new Set<string>();
+  for (const [k, v] of Object.entries(links)) for (const n of k === "_skip" ? (v as string[]) : [k, ...(typeof v === "object" && !Array.isArray(v) ? (v.aliases ?? []) : [])]) known.add(n.toLowerCase());
+  // models aren't linked: the glossary's models section, and versioned model names it doesn't list
+  // (glossary.yaml is read as text everywhere, so take the "  Name:" keys under its models: block)
+  const modelsBlock = readFileSync(join(DATA, "glossary.yaml"), "utf8").match(/^models:\n((?:[ #].*\n|\n)*)/m)?.[1] ?? "";
+  for (const [, n] of modelsBlock.matchAll(/^  ([^:#\n]+):/gm)) known.add(n.trim().toLowerCase());
+  const isModel = (t: string) => /^(Opus|Sonnet|Haiku|Fable|Mythos|GPT|Gemini|Grok|Composer|Kimi|GLM|DeepSeek|Qwen|Llama|Codex|MiniMax|Mistral|Muse)\b.*\d/i.test(t);
+  const seen = new Map<string, { vids: Set<string>; recent: boolean }>();
+  for (const f of readdirSync(SEGMENTS)) {
+    const { video, segments } = readJson(join(SEGMENTS, f));
+    for (const s of segments) {
+      if (["sponsor", "intro", "outro"].includes(s.kind)) continue;
+      for (const t of s.things as string[]) {
+        if (known.has(t.toLowerCase()) || isModel(t)) continue;
+        const e = seen.get(t) ?? { vids: new Set(), recent: false };
+        e.vids.add(video.id);
+        e.recent ||= video.date >= since;
+        seen.set(t, e);
+      }
+    }
+  }
+  section(
+    `Names in 3+ videos with no link (mentioned since ${since})`,
+    [...seen].filter(([, e]) => e.recent && e.vids.size >= 3).sort((a, b) => b[1].vids.size - a[1].vids.size || a[0].localeCompare(b[0])).map(([t, e]) => `- ${t} (${e.vids.size} videos)`),
+  );
+  console.log("\nAdd a checked URL to data/links.yaml, or the name to its _skip list.");
   process.exit(0);
 }
 

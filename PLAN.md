@@ -64,11 +64,15 @@ Done (2026-11-20). Spoken numbers, ranges, prices in hundreds, rounded millions 
 
 ### 3. Browsing
 
-Done: previous and next links on video pages, the Atom feed (`/feed.xml`), the predictions page (`/predictions/`).
+Done (2026-11-20):
+- previous and next links on video pages
+- the Atom feed (`/feed.xml`) and the predictions page (`/predictions/`)
+- an "outline" link on each digest point, to its segment on the video page
+- topic chips on feed digests
+- links: `data/links.yaml` (143 checked URLs), a "Mentioned" line on video pages, and the `/mentions/` index
 
-1. **Digest point to outline:** each point also links to its segment on `/v/<id>/#t-…`, so you can read around it without leaving the site.
-2. **Topic chips** on feed digests: the topics a video covers, as small links under its one-liner, leading into the topic pages.
-3. **Supercuts:** finish and merge the `supercuts` branch. Clips must play through the YouTube player, never as rehosted video files.
+1. **Links upkeep:** fill in the names `sync --report` lists (T3 Code, Julius, Lakebed, Pi, Council, …), whose URLs need someone who knows them.
+2. **Supercuts:** finish and merge the `supercuts` branch. Clips must play through the YouTube player, never as rehosted video files.
 
 ### 4. Open source
 
