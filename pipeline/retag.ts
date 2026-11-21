@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, SEGMENTS, type TopicDef, withRetry, writeJson } from "./common.ts";
+import { DATA, SEGMENTS, type TopicDef, withRetry, writeJson, prompt as promptFile } from "./common.ts";
 
 const NON_CONTENT = ["sponsor", "intro", "outro"];
 const CONCURRENCY = 6;
@@ -39,10 +39,7 @@ const Tags = z.object({
   tags: z.array(z.object({ start: z.number().int().describe("the segment's start, as given"), topics: z.array(z.enum(slugs as [string, ...string[]])) })),
 });
 
-const INTRO = `These are the segments of one of Theo's (t3.gg) YouTube videos, with the topics each is already tagged with. New topics were added to the registry after the video was segmented. Tag a segment with a new topic only when that topic is the segment's main subject: someone reading the topic's page would expect this moment there. A product, company or tool that comes up along the way (GitHub in a demo, an app used as an example, a sponsor) is not enough, and neither is a segment that only touches the topic. Most segments get none, and many videos get none at all. List only segments that gain a topic.
-
-New topics:
-${slugs.map((s) => `- ${s}: ${topics[s].about}`).join("\n")}`;
+const INTRO = promptFile("retag", { topics: slugs.map((s) => `- ${s}: ${topics[s].about}`).join("\n") });
 
 const client = new Anthropic();
 const files = readdirSync(SEGMENTS).filter((f) => !onlyIds || onlyIds.includes(f.replace(/\.json$/, "")));

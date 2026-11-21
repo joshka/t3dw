@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson, prompt as promptFile } from "./common.ts";
 
 
 const Segmentation = z.object({
@@ -50,36 +50,17 @@ const Segmentation = z.object({
     .describe("every sponsor read and every financial disclosure in the video"),
 });
 
-const PROMPT = `You are indexing a transcript of a YouTube video by Theo (t3.gg) so it can be searched and crosslinked.
-
-Split the whole video into segments at real changes of subject. Aim for one segment per 2-3 minutes of video (a 45 minute video has roughly 15-20). Merge neighbouring lines on the same subject; don't split a single argument into several segments. Cover the video end to end with no gaps: each segment's end is the next segment's start. Mark sponsor reads, intros and outros with their kind so they can be skipped.
-
-Sponsors: list each one in "sponsors". Theo's reads often include real experience ("moving our CI to it made builds 4x faster"); capture that in "take" and set firsthand. When he only reads the product's features, say what the read claims and set firsthand false. Only Theo's paid read for this video gets kind "sponsor" and relation "paid". A product he says he invested in or pays for himself is a point segment, listed in "sponsors" with relation "invested". Sponsor reads inside a video he is reacting to are "reacted-video" and are not his sponsors.
-
-Writing rules for titles and summaries:
-- Say what he says or shows, with concrete facts and numbers. Don't describe the video ("he discusses", "he talks about").
-- No em dashes, no colon setups, no "not X but Y", no filler words.
-- Auto-captions garble names. Use the glossary's canonical spellings (e.g. "61 Soul" is GPT-6.1 Sol).
-- Numbers matter. Keep each figure attached to the thing it describes; if the transcript is ambiguous about which number goes with which model or plan, leave the numbers out rather than guess.
-
-Glossary of names in these videos:
-{glossary}
-
-Topic registry (use these slugs):
-{topics}
-
-Video: {title} ({date}, {minutes} minutes)
-Transcript, one line per ~20 seconds, [n] is seconds from the start:
-{transcript}`;
 
 async function segment(client: Anthropic, model: string, id: string, topics: Record<string, { about: string }>, glossary: string) {
   const info = videoInfo(id);
-  const prompt = PROMPT.replace("{topics}", Object.entries(topics).filter(([, t]) => !(t as { from?: string[] }).from).map(([s, t]) => `- ${s}: ${t.about}`).join("\n"))
-    .replace("{glossary}", glossary)
-    .replace("{title}", info.title)
-    .replace("{date}", info.date)
-    .replace("{minutes}", String(Math.round(info.duration / 60)))
-    .replace("{transcript}", transcriptText(id));
+  const prompt = promptFile("segment", {
+    topics: Object.entries(topics).filter(([, t]) => !(t as { from?: string[] }).from).map(([s, t]) => `- ${s}: ${t.about}`).join("\n"),
+    glossary,
+    title: info.title,
+    date: info.date,
+    minutes: String(Math.round(info.duration / 60)),
+    transcript: transcriptText(id),
+  });
   // The model sometimes returns only the opening segment and stops (TWoS5Nmyoc8 did it twice running). When the
   // segments end well short of the video, send its answer back once with where it stopped and ask for all of it.
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];

@@ -157,7 +157,7 @@ for (const id of ids) {
     continue;
   }
   const d = dg.data;
-  if (d.tldr.length > 130) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100; over 130 is a run-on)`);
+  if (d.tldr.length > 126) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100; the longest accepted is 126)`);
   if (d.points.length < 5 || d.points.length > 10) warn(id, `${d.points.length} points (guideline is 5-8, up to 10 for a dense video)`);
   for (const p of d.points) if (p.t !== null && (p.t < 0 || p.t > video.duration)) err(id, `point "${plain(p.lead)}" timestamp ${p.t}s is outside the video`);
 

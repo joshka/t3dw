@@ -3,6 +3,15 @@ import { readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const ROOT = join(import.meta.dirname, "..");
+
+/** A prompt from pipeline/prompts/<name>.md with each {key} filled in once (values aren't scanned again). Throws on a key with no value. */
+export function prompt(name: string, vars: Record<string, string> = {}): string {
+  const text = readFileSync(join(ROOT, "pipeline", "prompts", `${name}.md`), "utf8").replace(/\n$/, "");
+  return text.replace(/\{(\w+)\}/g, (_, k: string) => {
+    if (!(k in vars)) throw new Error(`prompts/${name}.md: no value for {${k}}`);
+    return vars[k];
+  });
+}
 export const SUBS = join(ROOT, "cache", "subs");
 export const DATA = join(ROOT, "data");
 export const SEGMENTS = join(DATA, "segments");
