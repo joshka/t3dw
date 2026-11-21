@@ -102,3 +102,23 @@ export const arcLinks = (text: string) => text.replace(/\]\(([\w-]{11})@(\d+)\)/
 export type Phrase = { slug: string; label: string; about: string; versus?: string; hits: { id: string; t: number }[] };
 export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DATA, "phrases.json")) ? json("phrases.json") : { videos: 0, phrases: [] };
 export const videoById = new Map(videos.map((v) => [v.id, v]));
+
+// "Something not quite right?" links open a prefilled GitHub issue. Off until the repo is public (REPO_PUBLIC=1),
+// since a private repo's issue page is a 404 for everyone else.
+export const REPO = "https://github.com/joshka/t3dw";
+export const ISSUES = process.env.REPO_PUBLIC === "1";
+export const issueUrl = (v: Video) => {
+  const body = [
+    `Video: ${v.title} (${v.date})`,
+    `YouTube: ${v.url}`,
+    `Digest file: data/digests/${v.id}.json`,
+    "",
+    "Timestamp (m:ss):",
+    "",
+    "What the digest says:",
+    "",
+    "What Theo actually says:",
+    "",
+  ].join("\n");
+  return `${REPO}/issues/new?${new URLSearchParams({ title: `Digest fix: ${v.title}`, body })}`;
+};

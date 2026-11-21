@@ -14,6 +14,7 @@ const nav = [
   ["/", "Videos"],
   ["/topics/", "Topics"],
   ["/phrases/", "Phrases"],
+  ["/predictions/", "Predictions"],
   ["/search/", "Search"],
 ];
 ---
@@ -25,6 +26,7 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="alternate" type="application/atom+xml" title="t3;dw" href={href("/feed.xml")} />
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
     <title>{title ? `${title} · t3;dw` : "t3;dw"}</title>
   </head>
@@ -54,7 +56,7 @@ const nav = [
     }
     <footer class="site">
       Unofficial. Not affiliated with Theo or t3.gg. Summaries are generated from auto-captions and can be wrong, so check
-      the linked moment before quoting. <a href={href("/about/")}>About, and how to report a mistake</a>.
+      the linked moment before quoting. <a href={href("/about/")}>About, and how to report a mistake</a> · <a href={href("/feed.xml")}>Atom feed</a>.
     </footer>
     <div id="keyhelp" hidden>
       <b>j</b>/<b>k</b> next/previous · <b>o</b> or <b>Enter</b> expand/collapse · <b>O</b> expand/collapse all · <b>/</b> search · <b>?</b> toggle this help

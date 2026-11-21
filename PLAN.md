@@ -36,7 +36,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
   - Pagefind search
   - keyboard navigation
 - **First reviewed digests:** 10, the style examples.
-- **Repo:** README, how-it-works primer, licences.
+- **Repo:** README, how-it-works primer, licences, CI, prompts in `pipeline/prompts/*.md`.
 
 ## Roadmap
 
@@ -60,18 +60,15 @@ The About page, the `noindex` flag and `wrangler.jsonc` are built (2026-11-20). 
 
 ### 2. Fewer false holds
 
-The number matcher and the one-liner cap are fixed (2026-11-20). Spoken numbers, ranges, prices in hundreds and rounded millions now match, a figure said elsewhere in the video no longer holds, and the one-liner warning starts at 130 characters. Of the published videos, only two would still be held, and both are real: a "2025" and a "1984 ad" that aren't in their captions.
-
-1. **CI:** a GitHub Action runs `pnpm typecheck`, `pnpm check` and `pnpm build` on pull requests. It needs no secrets, so it works for forks.
+Done (2026-11-20). Spoken numbers, ranges, prices in hundreds, rounded millions and "last year" dates now match, a figure said elsewhere in the video no longer holds, and the one-liner warning starts above 126 characters (the longest published). No published video would be held now. CI (`.github/workflows/ci.yml`) runs typecheck, check and build on pull requests and pushes.
 
 ### 3. Browsing
 
+Done: previous and next links on video pages, the Atom feed (`/feed.xml`), the predictions page (`/predictions/`).
+
 1. **Digest point to outline:** each point also links to its segment on `/v/<id>/#t-…`, so you can read around it without leaving the site.
-2. **Topic chips** on feed digests, leading into the topic pages.
-3. **Previous and next video** links (and keys) on `/v/<id>/`.
-4. **Atom feed** (`@astrojs/rss`): one entry per video with the one-liner and summary.
-5. **Predictions page:** segments already tag claims as `prediction`. List them by date with links.
-6. **Supercuts:** finish and merge the `supercuts` branch. Clips must play through the YouTube player, never as rehosted video files.
+2. **Topic chips** on feed digests: the topics a video covers, as small links under its one-liner, leading into the topic pages.
+3. **Supercuts:** finish and merge the `supercuts` branch. Clips must play through the YouTube player, never as rehosted video files.
 
 ### 4. Open source
 
@@ -80,9 +77,8 @@ The number matcher and the one-liner cap are fixed (2026-11-20). Spoken numbers,
    - fix a digest (and say which timestamp backs the change)
    - add a glossary name
    - propose a topic
-3. **"Fix this" link** on every video page, pointing at that digest's JSON on GitHub. Plus an issue form for "this is wrong" with fields for the video, the timestamp and what he said.
+3. **"Something not quite right?" link** on every video page, opening a GitHub issue prefilled with the video, its digest file and blanks for the timestamp and what he said. Built; it shows when the site is built with `REPO_PUBLIC=1`.
 4. **A merged correction sets `reviewed: true`**, which protects it from regeneration.
-5. **Prompts as files** in `pipeline/prompts/*.md`, so a prompt change reads as a normal diff. The rules part already comes from DIGEST-RULES.md.
 
 ### Later, or only if needed
 

@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, shortDate, sponsorUrl, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, ISSUES, issueUrl, shortDate, sponsorUrl, yt, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -61,12 +61,19 @@ const linkFor = (name: string) => sponsorUrl(v, name);
   }
   {
     titleLink === "youtube" && (
+      <Fragment>
       <p class="credits">
         Video and words by <a href={CHANNEL_URL}>Theo (t3.gg)</a>
         {v.editor && <Fragment>, edited by <a href={`https://www.youtube.com/@${v.editor}`}>@{v.editor}</a></Fragment>}
         {v.sources?.length ? <Fragment> · his sources: {v.sources.map((u, i) => <Fragment>{i > 0 && ", "}<a href={u}>{new URL(u).hostname.replace(/^www\./, "")}</a></Fragment>)}</Fragment> : null}
         {" · "}<a href={v.url}>watch the video</a>
       </p>
+      {ISSUES && (
+        <p class="credits">
+          Something not quite right? <a href={issueUrl(v)}>Open an issue</a> with the timestamp and what he actually said.
+        </p>
+      )}
+      </Fragment>
     )
   }
 </section>
