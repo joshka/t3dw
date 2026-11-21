@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import { fmt, href, shortDate, sponsorUrl, videos, yt, type Video } from "../lib/data";
+
+// Theo's sponsors from the segmenter's per-video sponsor list (sponsors inside videos he reacts to aren't his).
+// Paid reads and investment disclosures are separate groups; names are grouped case-insensitively.
+type Hit = { v: Video; t: number; take: string; firsthand: boolean; name: string };
+const group = (relation: "paid" | "invested") => {
+  const by = new Map<string, Hit[]>();
+  for (const v of videos)
+    for (const s of v.sponsors ?? [])
+      if (s.relation === relation) {
+        const k = s.name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        by.set(k, [...(by.get(k) ?? []), { v, t: s.t, take: s.take, firsthand: s.firsthand, name: s.name }]);
+      }
+  return [...by].map(([slug, hits]) => {
+    const names = new Map<string, number>();
+    for (const h of hits) names.set(h.name, (names.get(h.name) ?? 0) + 1);
+    const name = [...names].sort((a, b) => b[1] - a[1])[0][0];
+    // Theo's own link from the newest description that has one
+    const url = hits.map((h) => sponsorUrl(h.v, h.name)).find(Boolean) ?? null;
+    return { slug, name, url, hits, firsthand: hits.filter((h) => h.firsthand).length };
+  }).sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
+};
+const paid = group("paid");
+const invested = group("invested");
+const groups = [
+  { id: "sponsors", title: "Sponsors", rows: paid, unit: "read" },
+  { id: "disclosures", title: "Disclosures", rows: invested, unit: "mention" },
+];
+---
+
+<Base title="Sponsors" description="Who sponsors Theo's videos, what each read says, and the companies he says he has invested in.">
+  <h1>Sponsors</h1>
+  <p class="hint">
+    Who sponsored Theo's videos and the companies he says he has invested in. Each name links through his own sponsor link; open a row for every video, with his take on it, and ▶ jumps to the read on YouTube.
+  </p>
+  <p class="chips mention-toc">{groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title} <span class="mcount">{g.rows.length}</span></a>)}</p>
+  {
+    groups.map((g) => (
+      <section class="mentions sponsors" id={g.id}>
+        <p class="month">{g.title} <span class="month-count">{g.rows.length}</span></p>
+        {g.rows.map((r) => (
+          <details id={`s-${r.slug}`} data-nav>
+            <summary>
+              <span class="txt">
+                {r.url ? <a href={r.url} rel="sponsored noopener">{r.name}</a> : <b>{r.name}</b>}
+                <span class="mcount">
+                  {r.hits.length} {r.hits.length === 1 ? g.unit : `${g.unit}s`}
+                  {g.id === "sponsors" && r.firsthand > 0 && ` · ${r.firsthand} from his own use`} · latest {shortDate(r.hits[0].v.date)}
+                </span>
+              </span>
+            </summary>
+            <ul class="mhits shits">
+              {r.hits.map((h) => (
+                <li>
+                  <span class="pdate">{shortDate(h.v.date)}</span>
+                  <span>
+                    <a href={href(`/v/${h.v.id}/`)}>{h.v.title}</a>
+                    <span class="stake">{g.id === "sponsors" ? (h.firsthand ? "Theo uses it: " : "The read: ") : ""}{h.take}</span>
+                    <a class="ts" href={yt(h.v.id, h.t)}>{fmt(h.t)}</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        ))}
+      </section>
+    ))
+  }
+</Base>
