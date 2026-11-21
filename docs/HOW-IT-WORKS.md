@@ -22,8 +22,8 @@ This is what `pnpm sync` does for a new upload. Every step is also a script you 
 
 ```text
  YouTube ──yt-dlp──▶ pull ──▶ segment ──▶ digest ──▶ check ──┬─▶ commit "Add <date> <title>"
-                    (free)    (Opus)      (Opus)     (free)   └─▶ hold in cache/held/<id>/
-                                                                   (reasons in <id>.md)
+                    (free)    (Opus)      (Opus)     (free)  └─▶ hold in cache/held/<id>/
+                                                                 (reasons in <id>.md)
  after all new videos:  arcs (Opus) ──▶ check arcs ──▶ embed (OpenAI) ──▶ phrases (free)
                         ──▶ commit "Update arcs, related moments and phrases" ──▶ build ──▶ push
 ```
