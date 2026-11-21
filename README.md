@@ -24,6 +24,8 @@ export ANTHROPIC_API_KEY=... OPENAI_API_KEY=...   # needs yt-dlp on the PATH too
 pnpm sync --no-push     # pull new uploads, segment, digest, check, commit, arcs, embed, build
 ```
 
+Yes, two AI providers. OpenAI is only there for embeddings, because that was the key on hand. It's known over-complexity, sorry (lol).
+
 ## Docs
 
 - [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md): how the pipeline works, one video from start to finish. Start here.

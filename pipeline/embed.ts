@@ -1,6 +1,9 @@
 // Embed every segment with OpenAI and write the most similar segments from other videos to data/related.json.
 // Vectors are cached in cache/index.db (rebuildable, git-ignored), so only new or changed segments are embedded.
 //
+// Yes, this is a second AI provider (and a second API key) just for embeddings. Sorry. Anthropic has no embeddings API,
+// an OpenAI key was what was lying around, and nobody has bothered to simplify it since. Known over-complexity, lol.
+//
 //   pnpm embed
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";

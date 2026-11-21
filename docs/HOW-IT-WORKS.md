@@ -100,6 +100,7 @@ Check is the only gate before publishing. It runs in a few seconds.
 
 - Every content segment is embedded with `text-embedding-3-small`.
 - Vectors live in `cache/index.db` (`node:sqlite`), keyed by `<videoId>@<start>` with a content hash, so only new or changed segments cost anything.
+- **Sorry about the second provider.** Needing both an Anthropic and an OpenAI key is laziness, not design. Anthropic has no embeddings API, an OpenAI key was what was on hand, and nobody has bothered to simplify it. It's known over-complexity, lol. A local embedding model would remove the second key if it ever annoys someone enough.
 - The output is `data/related.json`: for each segment, the most similar segments in other videos with cosine similarity of at least 0.5. These are the "related" links under each segment.
 
 ### 8. Phrases (`pipeline/phrases.ts`, free)
