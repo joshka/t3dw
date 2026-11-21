@@ -4,7 +4,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 
 ## Where things stand
 
-- **Data:** 223 videos (2026-01-02 to now) with segments and digests, 43 topic arcs over 40 topics, related moments, catchphrases, and 180 checked links.
+- **Data:** 223 videos (2026-01-02 to now) with segments and digests, 43 topic arcs over 40 topics, related moments, catchphrases, and 172 checked links.
 - **Scheduled run:** `pnpm sync` runs twice a day as a T3 Code scheduled task on Josh's VM. It commits each passing video, holds failures in `cache/held/`, and pushes to GitHub.
   - The repo (`joshka/t3dw`) is private.
   - Nothing deploys from it yet. The site is served locally with `astro preview` on the VM.
