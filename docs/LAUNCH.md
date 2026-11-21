@@ -37,6 +37,6 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 
 Going public needs his explicit yes; no answer means it stays private. If he says no, leave it behind the login as a private tool, or take it down if he asks.
 
-1. Set `NOINDEX=0` in the Workers Builds environment and redeploy.
+1. Remove the Cloudflare Access app (the login), set `NOINDEX=0` in the Workers Builds environment, and redeploy.
 2. If not done already, make the GitHub repo public. Set `REPO_PUBLIC=1` in the Workers Builds environment (turns on the "Something not quite right?" issue link on video pages), and link the repo from the footer and the About page.
 3. Then the Phase 4 open-source items in PLAN.md.
