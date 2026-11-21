@@ -16,7 +16,7 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 2. Build command `pnpm install && pnpm build`, deploy command `npx wrangler deploy`. No environment variables: leaving `NOINDEX` unset keeps `noindex` on.
 3. The `routes` entry in `wrangler.jsonc` attaches `t3dw.joshka.net` on the first deploy (the joshka.net zone must be on the same Cloudflare account).
 4. Check the live site: `curl -s https://t3dw.joshka.net/ | grep robots` shows the noindex tag, `/about/` loads, search works.
-5. Every push from `pnpm sync` then redeploys, and pull requests get preview URLs.
+5. Every push from `pnpm sync` then redeploys. Preview builds are off, since previews would sit outside the Access login.
 
 ## Message to Theo (draft, not sent)
 
