@@ -75,7 +75,7 @@ Check is the only gate before publishing. It runs in a few seconds.
 - **Warnings** (also hold, except for the benign ones below):
   - style rules: em dashes, filler words, colon setups, "not X, but Y". Text inside quotation marks is skipped, since those are Theo's words.
   - a figure or quote that isn't in the captions near its timestamp
-  - a one-liner over 130 characters
+  - a one-liner over 126 characters (the longest of the published ones)
 - **Benign warnings** don't hold: a missing sponsor link, a point count outside 5 to 10, or a figure that is in the captions but more than 4 minutes from its point.
 - **Expect false positives from the number check.** Captions spell numbers in ways the matcher doesn't know: "three hundred fifty thousand" for $350k, "37" for $3,700, "80 and $100,000". A held video is usually one of these. Read `cache/held/<id>.md`, compare with the captions, then release it.
 

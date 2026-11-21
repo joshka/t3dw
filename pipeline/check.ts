@@ -173,6 +173,7 @@ for (const id of ids) {
   const lines = transcriptLines(id);
   const raw = norm(lines.map((l) => l[1]).join(" ")); // quotes are matched against the words as captioned
   const all = ranges(raw);
+  const year = Number(video.date.slice(0, 4));
   const near = (ts: number[]) => ranges(norm(lines.filter(([s]) => ts.some((t) => Math.abs(s - t) <= 240)).map((l) => l[1]).join(" ")));
   for (const { where, text, t, also = [] } of texts) {
     // figures with at least two digits or a decimal ($2.45, 52, 400, 1.8); single digits are too common to check
@@ -184,6 +185,8 @@ for (const id of ids) {
       // "$350k" is the figure 350000
       if (text.includes(`${n}k`)) ways.push(...spellings(String(Number(bare) * 1000)));
       if (t !== null && nearSpellings(bare, ctx)) continue;
+      // "last year" or "this year" said in a video from that year: the digest writes the year out
+      if (isYear(bare) && ((Number(bare) === year - 1 && all.includes("last year")) || (Number(bare) === year && all.includes("this year")))) continue;
       if (!ways.some((w) => all.includes(w))) warn(id, `${where}: "${n}" not found in captions${saidNear(lines, segments, n, t === null ? [] : [t, ...also])}`);
       else if (t !== null && !isYear(bare) && !ways.some((w) => ctx.includes(w))) warn(id, `${where}: "${n}" is in the captions but not within 4 min of the point`);
     }
