@@ -5,8 +5,8 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 ## Ready in the repo
 
 - [x] About page (`/about/`), linked from the footer on every page. Its contact is the repo's GitHub issues.
-- [ ] **Keep the repo private until Theo says yes.** It holds every digest, so making it public is publishing. Add Theo as a collaborator instead, so he can read the code and data and use the About page's issues link while it stays private to everyone else.
-- [ ] **Put the site behind a login** (Cloudflare Access, his email allowed), not just `noindex`.
+- [x] **Keep the repo private until Theo says yes.** It holds every digest, so making it public is publishing. Add Theo as a collaborator instead, so he can read the code and data and use the About page's issues link while it stays private to everyone else.
+- [x] **Put the site behind a login** (Cloudflare Access, his email allowed), not just `noindex`.
 - [x] `noindex, nofollow` on every page by default. Build with `NOINDEX=0` to lift it.
 - [x] `wrangler.jsonc`: Workers static assets from `site/dist`, custom domain `t3dw.joshka.net`.
 
