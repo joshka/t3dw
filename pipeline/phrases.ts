@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { parse as parseYaml } from "yaml";
 import { DATA, SEGMENTS, SUBS, writeJson } from "./common.ts";
 
-type Def = { label: string; about: string; pattern: string; versus?: string };
+type Def = { label: string; about: string; pattern: string; versus?: string; per?: "video" };
 const defs = parseYaml(readFileSync(join(DATA, "phrases.yaml"), "utf8")) as Record<string, Def>;
 const res = Object.fromEntries(Object.entries(defs).map(([slug, d]) => [slug, new RegExp(d.pattern, "gi")]));
 

@@ -22,7 +22,7 @@ const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).
 
 <Base title={topic.title} description={topic.about}>
   <p class="crumbs"><a href={href("/topics/")}>all topics</a></p>
-  <h1>{topic.title}</h1>
+  <h1>{topic.title} <span class="tag-name">#{topic.slug}</span></h1>
   <p class="hint">{topic.about}</p>
   {arc && !arc.style && <p class="arc-gist" set:html={marked.parseInline(arcLinks(arc.text))} />}
   {arc?.style && <div class={`arc-gist arc-list arc-${arc.style}`} set:html={marked.parse(arcLinks(arc.text))} />}

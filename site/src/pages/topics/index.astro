@@ -21,7 +21,7 @@ const serious = rows.filter((t) => !t.style);
     {
       serious.map((t) => (
         <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
-          <span class="tname">{t.title}</span>
+          <span class="tname">{t.title} <span class="tag-name">#{t.slug}</span></span>
           <span class="tabout">{t.about}</span>
           <span class="tcount">
             {t.segments} moments · {t.videos} videos{t.last && ` · latest ${shortDate(t.last)}`}
@@ -36,7 +36,7 @@ const serious = rows.filter((t) => !t.style);
     {
       jokes.map((t) => (
         <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
-          <span class="tname">{t.title}</span>
+          <span class="tname">{t.title} <span class="tag-name">#{t.slug}</span></span>
           <span class="tabout">{t.about}</span>
           <span class="tcount">{t.style === "joke" ? "running joke" : "mantra"}{t.last && ` · latest ${shortDate(t.last)}`}</span>
         </a>

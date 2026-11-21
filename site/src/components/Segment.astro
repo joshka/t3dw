@@ -50,7 +50,7 @@ const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
             </div>
           )}
           <p class="tags">
-            {s.topics.filter((t) => !t.startsWith("new:")).map((t) => <a class="chip" href={href(`/topics/${t}/`)}>{topicTitle(t)}</a>)}
+            {s.topics.filter((t) => !t.startsWith("new:")).map((t) => <a class="chip" href={href(`/topics/${t}/`)} title={topicTitle(t)}>#{t}</a>)}
             {s.things.length > 0 && <span class="things">{s.things.join(" · ")}</span>}
           </p>
         </div>

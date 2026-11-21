@@ -27,7 +27,7 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
   {titleLink === "video" && topTopics.length > 0 && (
-    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)}>{t.title}</a></Fragment>)}</p>
+    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)} title={t.title}>#{t.slug}</a></Fragment>)}</p>
   )}
   <p class="meta">
     {Math.round(v.duration / 60)}m · {shortDate(v.date)}

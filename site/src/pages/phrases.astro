@@ -10,12 +10,20 @@ const rows = phrases.phrases
   .map((p) => {
     const vids = new Set(p.hits.map((h) => h.id));
     const versus = p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined;
-    // first hit in a video is labelled with its date, repeats in the same video with their time
-    const chips = p.hits.map((h, i) => {
-      const v = videoById.get(h.id)!;
-      const repeat = i > 0 && p.hits[i - 1].id === h.id;
-      return { href: yt(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
-    });
+    // per: video (words said many times a video): one chip per video with its count, linking to the first time.
+    // Otherwise the first hit in a video is labelled with its date, repeats in the same video with their time.
+    const chips =
+      p.per === "video"
+        ? [...vids].map((id) => {
+            const v = videoById.get(id)!;
+            const hs = p.hits.filter((h) => h.id === id);
+            return { href: yt(id, Math.max(0, hs[0].t - PAD)), label: `${shortDate(v.date)}${hs.length > 1 ? ` ×${hs.length}` : ""}`, title: `${v.title}: ${hs.length} times`, repeat: false };
+          })
+        : p.hits.map((h, i) => {
+            const v = videoById.get(h.id)!;
+            const repeat = i > 0 && p.hits[i - 1].id === h.id;
+            return { href: yt(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
+          });
     return { ...p, vids: vids.size, versus, chips };
   });
 const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] : [])));
