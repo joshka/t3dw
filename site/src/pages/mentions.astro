@@ -5,6 +5,17 @@ import { href, mentionGroups, mentionIndex, shortDate } from "../lib/data";
 // Linked things (data/links.yaml) in the file's groups, alphabetical within each. Opening a row lists every video it
 // comes up in, newest first; each title opens that moment in the video's outline.
 const groups = mentionGroups.map((g) => ({ g, rows: mentionIndex.filter((r) => r.m.group === g) })).filter((x) => x.rows.length);
+// Three fixed columns, filled in file order and balanced by height (rows plus a heading), so opening a row only
+// lengthens its own column instead of reflowing groups between columns.
+const height = (rows: number) => rows + 3;
+const total = groups.reduce((n, x) => n + height(x.rows.length), 0);
+const cols: (typeof groups)[] = [[], [], []];
+let acc = 0;
+for (const x of groups) {
+  const col = Math.min(2, Math.floor((acc + height(x.rows.length) / 2) / (total / 3)));
+  cols[col].push(x);
+  acc += height(x.rows.length);
+}
 ---
 
 <Base title="Mentions" description="Products, projects and people Theo mentions, with links and every video they come up in.">
@@ -12,9 +23,12 @@ const groups = mentionGroups.map((g) => ({ g, rows: mentionIndex.filter((r) => r
   <p class="hint">
     Products, projects and people that come up in Theo's videos. The name links to it; open a row for every video it comes up in, linked to the moment in the outline.
   </p>
-  <p class="mention-toc">{groups.map(({ g }, i) => <>{i > 0 && " · "}<a href={`#${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{g}</a></>)}</p>
+  <p class="chips mention-toc">{groups.map(({ g, rows }) => <a class="chip" href={`#${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{g} <span class="mcount">{rows.length}</span></a>)}</p>
+  <div class="mention-cols">
+  {cols.map((col) => (
+  <div>
   {
-    groups.map(({ g, rows }) => (
+    col.map(({ g, rows }) => (
       <section class="mentions" id={g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
         <p class="month">{g} <span class="month-count">{rows.length}</span></p>
         {rows.map(({ m, hits }) => (
@@ -36,4 +50,7 @@ const groups = mentionGroups.map((g) => ({ g, rows: mentionIndex.filter((r) => r
       </section>
     ))
   }
+  </div>
+  ))}
+  </div>
 </Base>

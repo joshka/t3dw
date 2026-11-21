@@ -195,9 +195,13 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 /* point lines without detail keep their outline link on demand too */
 .leaf a.ol{opacity:0}
 .leaf:hover a.ol,.leaf a.ol:focus{opacity:1}
-.mention-toc{font-size:.82rem;color:var(--mut);margin:.4rem 0 0}
-.mention-toc a{color:var(--mut)}
+.mention-toc{margin:.8rem 0 0}
+.mention-toc .mcount{margin-left:.15rem}
+/* groups in three fixed columns (stacking when narrow), each group kept whole */
+.mention-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:0 3rem;align-items:start;margin-top:1.75rem}
+.mention-cols .mentions{padding-bottom:1.75rem}
+.mention-cols .mentions .month{margin:0 0 .4rem}
 .mentions .month{margin:2.25rem 0 .4rem}
 /* a mention's videos: date column then title, like the predictions list */
-.mhits{list-style:none;padding:0;margin:.2rem 0 .8rem 1.5rem;font-size:.88rem}
+.mhits{list-style:none;padding:0;margin:.2rem 0 .8rem 1.5rem;font-size:.84rem}
 .mhits li{display:grid;grid-template-columns:3.6rem 1fr;gap:.6rem;padding:.08rem 0}
