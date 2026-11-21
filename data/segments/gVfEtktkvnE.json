@@ -81,7 +81,7 @@
       "summary": "The fifth MCP spec release, dated 2026-07-28, moves from a bidirectional stateful protocol to request-response so servers can run on serverless and edge. Theo mocks the date-based name and explains the old model kept every configured server connected even when a task used none.",
       "kind": "point",
       "topics": [
-        "harnesses"
+        "mcp"
       ],
       "things": [
         "MCP",
@@ -103,8 +103,9 @@
       "summary": "Theo spins up Codex and finds the Xcode build MCP init no longer blocks the first message. Previously one prompt with five sub-agents could bind 30 stateful MCP processes on a Mac, which is why syspolicyd ate CPU; stateless endpoints remove this.",
       "kind": "demo",
       "topics": [
-        "harnesses",
-        "compute-and-infra"
+        "compute-and-infra",
+        "mcp",
+        "codex"
       ],
       "things": [
         "Codex",
@@ -130,8 +131,8 @@
       "summary": "The spec also standardizes extensions through apps and tasks and hardens auth. The official site shows how stateful MCP needed sticky load balancing and how stateless removes that, along with the old handshake.",
       "kind": "point",
       "topics": [
-        "harnesses",
-        "compute-and-infra"
+        "compute-and-infra",
+        "mcp"
       ],
       "things": [
         "MCP"
@@ -145,9 +146,9 @@
       "summary": "Simon Willison's post recounts MCP launching in November 2024, peaking in 2025, then being eclipsed by skills since terminals with curl did most of the same work. He argues MCP tools are easier to audit and small local models can drive them.",
       "kind": "point",
       "topics": [
-        "harnesses",
         "agent-skills",
-        "open-weights-and-local"
+        "open-weights-and-local",
+        "mcp"
       ],
       "things": [
         "Simon Willison",
@@ -169,8 +170,8 @@
       "summary": "Legacy MCP needed two HTTP requests with a session ID routed to the same backend; stateless uses one. Theo runs Simon's MCP Explorer CLI via uvx against the agentic mermaid.dev demo server to list its tools, and notes Simon's Datasette MCP plugin finally worked after four attempts.",
       "kind": "demo",
       "topics": [
-        "harnesses",
-        "web-dev"
+        "web-dev",
+        "mcp"
       ],
       "things": [
         "Simon Willison",
@@ -193,9 +194,9 @@
       "summary": "Stateless servers can run on Lambda or Cloudflare Workers and cost $0 when unused. Theo agrees with Simon that self-describing endpoints restrict agents more safely than a CLI, so he will use MCP for sensitive apps.",
       "kind": "point",
       "topics": [
-        "harnesses",
         "safety-and-alignment",
-        "compute-and-infra"
+        "compute-and-infra",
+        "mcp"
       ],
       "things": [
         "AWS Lambda",
@@ -217,7 +218,7 @@
       "summary": "Theo compares MCP support to his eight tiers of USB-C cables: servers and clients like Claude Code, Codex, Open Code, Pi, Cursor and Antigravity may support only the old spec. The new spec is not backwards compatible with clients expecting bound connections.",
       "kind": "point",
       "topics": [
-        "harnesses"
+        "mcp"
       ],
       "things": [
         "Claude Code",
@@ -248,8 +249,8 @@
       "summary": "Theo argues AI tool makers have no excuse not to adopt the new spec since an LLM can implement it in about an hour with Opus or Fable. Tools stuck on old MCP signal they are not shipping, and he assumes AI tools without weekly updates are abandoned.",
       "kind": "point",
       "topics": [
-        "harnesses",
-        "anthropic-models"
+        "anthropic-models",
+        "mcp"
       ],
       "things": [
         "Opus 5.5",

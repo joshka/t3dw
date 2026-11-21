@@ -129,7 +129,7 @@
       "summary": "The thread describes Claude Code as closer to a small game engine: React builds a scene graph, then layout, rasterize, diff and generate ANSI within a 16 ms budget. Some terminal setups triggered garbage collection too often, and the fix required porting the whole rendering engine.",
       "kind": "point",
       "topics": [
-        "harnesses"
+        "claude-code"
       ],
       "things": [
         "Claude Code",
@@ -185,7 +185,7 @@
       "summary": "Open Code uses alt mode, takes over the screen and reimplements selection and copy itself, while Claude Code uses the standard scrollback and must rewrite history with extra text, sometimes clearing it. Paste behaves differently per terminal, so Claude Code once patched terminals like Ghostty for keybinds.",
       "kind": "demo",
       "topics": [
-        "harnesses"
+        "claude-code"
       ],
       "things": [
         "Open Code",
@@ -207,7 +207,7 @@
       "summary": "ncurses dates to 1993, descending from a 1980s Berkeley curses library made for a text adventure game. Codex was rewritten from TypeScript to Rust using Ratatui, still on the standard buffer, which you can detect by selecting text.",
       "kind": "point",
       "topics": [
-        "harnesses"
+        "codex"
       ],
       "things": [
         "ncurses",
@@ -224,7 +224,8 @@
       "summary": "Ink is React for CLIs, but in an append-only terminal React's willingness to rerender produces large text payloads. Resizing breaks Codex's history while Claude Code rerenders correctly, since terminals have no resize event like window.onresize.",
       "kind": "demo",
       "topics": [
-        "harnesses"
+        "claude-code",
+        "codex"
       ],
       "things": [
         "Ink",
@@ -247,8 +248,9 @@
       "summary": "Chatter Bitplane theorizes Claude Code intercepts SIGWINCH, queries the pseudo terminal size, and rerenders. Codex won't rewrap old text on resize. Ink uses Yoga for flexbox layout in the CLI, and Twitch chat color contrast code is C++ shared across platforms.",
       "kind": "demo",
       "topics": [
-        "harnesses",
-        "react-native"
+        "react-native",
+        "claude-code",
+        "codex"
       ],
       "things": [
         "Codex",
@@ -295,7 +297,7 @@
       "summary": "Theo believes Boris picked React and Ink so people and agents could contribute without breaking each other, planning to rewrite slow parts later; they now use a forked Ink with native parts. Buying Bun is the same Meta playbook. The thread's framing reads like internal guidance for a team with strong engineers.",
       "kind": "point",
       "topics": [
-        "harnesses"
+        "claude-code"
       ],
       "things": [
         "Boris",
@@ -324,7 +326,7 @@
       "summary": "David's Claude Chill proxies Claude Code to avoid sync blocks of thousands of lines when only about 20 are visible, rendering only the last rows. In Theo's demo scrolling needs a lookback mode and resizing gets laggier with flicker.",
       "kind": "demo",
       "topics": [
-        "harnesses"
+        "claude-code"
       ],
       "things": [
         "Claude Chill",
