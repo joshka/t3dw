@@ -158,9 +158,10 @@ if (opts.report) {
   );
   console.log("\nMost names are fine as captioned. Add one to data/glossary.yaml only when captions garble it.");
   // names in 3+ videos, mentioned again lately, with no data/links.yaml entry (and not in its _skip list)
-  const links = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, string | { url: string; aliases?: string[] } | string[]>;
-  const known = new Set<string>();
-  for (const [k, v] of Object.entries(links)) for (const n of k === "_skip" ? (v as string[]) : [k, ...(typeof v === "object" && !Array.isArray(v) ? (v.aliases ?? []) : [])]) known.add(n.toLowerCase());
+  const linkGroups = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, Record<string, string | { url: string; aliases?: string[] }> | string[]>;
+  const known = new Set<string>(((linkGroups._skip as string[]) ?? []).map((n) => n.toLowerCase()));
+  for (const [g, entries] of Object.entries(linkGroups))
+    if (!g.startsWith("_")) for (const [k, v] of Object.entries(entries as Record<string, string | { aliases?: string[] }>)) for (const n of [k, ...(typeof v === "object" ? (v.aliases ?? []) : [])]) known.add(n.toLowerCase());
   // models aren't linked: the glossary's models section, and versioned model names it doesn't list
   // (glossary.yaml is read as text everywhere, so take the "  Name:" keys under its models: block)
   const modelsBlock = readFileSync(join(DATA, "glossary.yaml"), "utf8").match(/^models:\n((?:[ #].*\n|\n)*)/m)?.[1] ?? "";

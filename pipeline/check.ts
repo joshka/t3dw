@@ -200,9 +200,15 @@ for (const id of ids) {
 
 // links.yaml: every entry has an https URL, and no name or alias is claimed twice
 {
-  const links = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, unknown>;
+  const groups = parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) as Record<string, Record<string, unknown> | string[]>;
+  const links: [string, unknown][] = [["_skip", groups._skip ?? []]];
+  for (const [g, entries] of Object.entries(groups)) {
+    if (g.startsWith("_")) continue;
+    if (!entries || typeof entries !== "object" || Array.isArray(entries)) err("links.yaml", `group "${g}" should map names to URLs`);
+    else links.push(...Object.entries(entries));
+  }
   const owner = new Map<string, string>();
-  for (const [name, def] of Object.entries(links)) {
+  for (const [name, def] of links) {
     const names = name === "_skip" ? (def as string[]) : [name, ...(typeof def === "object" && def && "aliases" in def ? ((def as { aliases?: string[] }).aliases ?? []) : [])];
     if (name !== "_skip") {
       const url = typeof def === "string" ? def : (def as { url?: string })?.url;

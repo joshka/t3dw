@@ -125,12 +125,13 @@ export const issueUrl = (v: Video) => {
 
 // Links for things Theo mentions (data/links.yaml), matched against segments' `things` by name or alias.
 type LinkDef = string | { url: string; aliases?: string[] };
-const linkDefs = (existsSync(join(DATA, "links.yaml")) ? parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) : {}) as Record<string, LinkDef>;
-export type Mention = { name: string; url: string; slug: string };
+// links.yaml is grouped by kind (Group: { Name: def }); _skip lists names deliberately left unlinked.
+const linkGroups = (existsSync(join(DATA, "links.yaml")) ? parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) : {}) as Record<string, Record<string, LinkDef> | string[]>;
+export const mentionGroups = Object.keys(linkGroups).filter((g) => !g.startsWith("_"));
+export type Mention = { name: string; url: string; slug: string; group: string };
 const linkByName = new Map<string, Mention>();
-for (const [name, def] of Object.entries(linkDefs)) {
-  if (name.startsWith("_")) continue; // _skip: names deliberately left unlinked
-  const m = { name, url: typeof def === "string" ? def : def.url, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") };
+for (const group of mentionGroups) for (const [name, def] of Object.entries(linkGroups[group] as Record<string, LinkDef>)) {
+  const m = { name, group, url: typeof def === "string" ? def : def.url, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") };
   for (const n of [name, ...(typeof def === "string" ? [] : (def.aliases ?? []))]) linkByName.set(n.toLowerCase(), m);
 }
 /** Linked things in a video's content segments, in order of first mention, each with the segment it first comes up in. */
@@ -143,7 +144,7 @@ export const mentionsIn = (v: Video) => {
     }
   return [...seen.values()];
 };
-/** Every linked thing with the videos it comes up in, newest first; most-mentioned first. */
+/** Every linked thing with the videos it comes up in (newest first), alphabetical. */
 export const mentionIndex = (() => {
   const by = new Map<string, { m: Mention; hits: { v: Video; start: number }[] }>();
   for (const v of videos) for (const { m, start } of mentionsIn(v)) {
@@ -151,5 +152,5 @@ export const mentionIndex = (() => {
     e.hits.push({ v, start });
     by.set(m.name, e);
   }
-  return [...by.values()].sort((a, b) => b.hits.length - a.hits.length || a.m.name.localeCompare(b.m.name));
+  return [...by.values()].sort((a, b) => a.m.name.localeCompare(b.m.name, "en", { sensitivity: "base" }));
 })();
