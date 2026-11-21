@@ -106,11 +106,11 @@ Big gaps separate videos; small gaps group the parts within one video.
 - Edit files with read-then-write steps that can't empty the file. A script once opened the markdown for writing before reading it and erased it.
 - After any layout change, check the page in a real browser (light and dark, with a point opened) before saying it works.
 
-## Storage (planned site)
+## Storage
 
-- A local SQLite database (with sqlite-vec) holds transcripts, segments and vectors. It's a cache that can be rebuilt, and git ignores it.
+- `cache/` holds the raw captions and an embedding cache (`cache/index.db`, `node:sqlite`). It can be rebuilt, and git ignores it.
 - Commit: segment and label JSON, digests, related-moment links. Don't commit: raw transcripts or embeddings.
-- Embeddings use OpenAI `text-embedding-3-small` (Anthropic has no embeddings API), with a local Ollama model as the fallback.
+- Embeddings use OpenAI `text-embedding-3-small` (Anthropic has no embeddings API). There is no fallback; reruns are free from the cache.
 - Secrets come from the environment (`OPENAI_API_KEY`; Anthropic via `ant auth` or `ANTHROPIC_API_KEY`). Never write keys into the project.
 - Names: `data/glossary.yaml` lists canonical names and their caption misspellings (e.g. GPT-6.1 Sol, never "Soul"). Every prompt that reads a transcript includes it. Add names there when a new one shows up garbled.
 - Model choice: Opus 5.5 for every model step (segment, digest, arcs, verify). Tested against Haiku and Sonnet on 2026-11-10: Haiku dropped or lumped facts, Sonnet reversed one claim, Opus had no slips and extracted the most claims. No Fable; Josh doesn't want Fable time spent on this without a strong benefit.

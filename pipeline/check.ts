@@ -5,7 +5,7 @@
 //   - numbers and quotes in digests appear in the captions (when cache/subs has them)
 //
 //   pnpm check [<id>...]
-//   pnpm check --json [<id>...]   print {errors, warnings} as JSON (used by pnpm update)
+//   pnpm check --json [<id>...]   print {errors, warnings} as JSON (used by pnpm sync)
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -46,6 +46,8 @@ const STYLE: [RegExp, string][] = [
   [/\bnot [^.,;]{1,40}, but\b/i, '"not X, but Y"'],
 ];
 
+/** Style rules apply to our prose, not to Theo's words in quotation marks. */
+const unquoted = (s: string) => s.replace(/"[^"]*"|“[^”]*”/g, " ");
 const plain = (html: string) => html.replace(/<[^>]+>/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
 const norm = (s: string) => s.toLowerCase().replace(/(\d),(\d)/g, "$1$2").replace(/[^a-z0-9$.% ]+/g, " ").replace(/\s+/g, " ");
 /** Captions with a shared unit spelled out on both ends of a range: "3 to five grand" becomes "3 grand to five grand". */
@@ -122,7 +124,7 @@ for (const id of ids) {
   }
   const d = dg.data;
   if (d.tldr.length > 110) warn(id, `one-liner is ${d.tldr.length} chars (aim for about 100)`);
-  if (d.points.length < 5 || d.points.length > 8) warn(id, `${d.points.length} points (guideline is 5-8)`);
+  if (d.points.length < 5 || d.points.length > 10) warn(id, `${d.points.length} points (guideline is 5-8, up to 10 for a dense video)`);
   for (const p of d.points) if (p.t !== null && (p.t < 0 || p.t > video.duration)) err(id, `point "${plain(p.lead)}" timestamp ${p.t}s is outside the video`);
 
   const texts: { where: string; text: string; t: number | null; also?: number[] }[] = [
@@ -130,7 +132,7 @@ for (const id of ids) {
     { where: "summary", text: d.summary, t: null },
     ...d.points.map((p) => ({ where: `point "${plain(p.lead)}"`, text: plain(`${p.lead} ${p.text} ${p.detail}`), t: p.t, also: cited(p.detail) })),
   ];
-  for (const { where, text } of texts) for (const [re, name] of STYLE) if (re.test(text)) warn(id, `${where}: ${name}`);
+  for (const { where, text } of texts) for (const [re, name] of STYLE) if (re.test(unquoted(text))) warn(id, `${where}: ${name}`);
 
   // numbers and quotes against the captions
   if (!existsSync(join(SUBS, `${id}.en.json3`))) continue;
@@ -191,7 +193,7 @@ for (const f of existsSync(ARCS) ? readdirSync(ARCS) : []) {
     else if (label !== shortDate(m.date) && label !== mmss(Number(key.split("@")[1]))) warn(where, `link "${label}" should be ${shortDate(m.date)} or ${mmss(Number(key.split("@")[1]))}`);
   }
   const text = plain(a.text);
-  for (const [re, name] of STYLE) if (re.test(text)) warn(where, name);
+  for (const [re, name] of STYLE) if (re.test(unquoted(text))) warn(where, name);
   const source = norm([...moments.values()].map((m) => m.text).join(" "));
   for (const n of new Set(forNumbers(text.replace(/\b[A-Z][a-z]{2} \d{1,2}\b/g, " ")).match(/\$?\d[\d,]*\.?\d*(?=[k%×x\s.,;)]|$)/g) ?? [])) {
     const bare = n.replace(/[$,]/g, "").replace(/\.$/, "");
