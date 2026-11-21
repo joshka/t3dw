@@ -44,6 +44,8 @@ Ordered by what unblocks the most. Each item is small unless marked.
 
 ### 1. Make it shareable (next)
 
+The About page, the `noindex` flag and `wrangler.jsonc` are built (2026-11-20). What remains is in `docs/LAUNCH.md`: the Cloudflare setup and the message to Theo.
+
 1. **About page:**
    - unofficial, and made by Josh
    - how it's generated, with the models named

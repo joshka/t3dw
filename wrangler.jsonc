@@ -1,0 +1,12 @@
+// Cloudflare Workers static assets for t3;dw. Not deployed yet (PLAN.md, "Make it shareable").
+// Workers Builds: connect the GitHub repo, build command `pnpm install && pnpm build`, deploy command `npx wrangler deploy`.
+// The build reads only data/, so it needs no secrets. Leave NOINDEX unset until Theo has seen the site.
+{
+  "name": "t3dw",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./site/dist",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "t3dw.joshka.net", "custom_domain": true }]
+}
