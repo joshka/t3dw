@@ -5,7 +5,8 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 ## Ready in the repo
 
 - [x] About page (`/about/`), linked from the footer on every page. Its contact is the repo's GitHub issues.
-- [ ] **Make the repo public before messaging Theo.** The About page sends corrections and removal requests to `github.com/joshka/t3dw/issues`, which is a 404 for everyone else while the repo is private.
+- [ ] **Keep the repo private until Theo says yes.** It holds every digest, so making it public is publishing. Until then the About page's issues link only works for Josh, which is fine: the only other viewer is Theo, and he can reply directly.
+- [ ] **Put the site behind a login** (Cloudflare Access, his email allowed), not just `noindex`.
 - [x] `noindex, nofollow` on every page by default. Build with `NOINDEX=0` to lift it.
 - [x] `wrangler.jsonc`: Workers static assets from `site/dist`, custom domain `t3dw.joshka.net`.
 
@@ -32,7 +33,9 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 >
 > Josh
 
-## After Theo has seen it (or two weeks with no objection)
+## Only if Theo says yes
+
+Going public needs his explicit yes; no answer means it stays private. If he says no, leave it behind the login as a private tool, or take it down if he asks.
 
 1. Set `NOINDEX=0` in the Workers Builds environment and redeploy.
 2. If not done already, make the GitHub repo public. Set `REPO_PUBLIC=1` in the Workers Builds environment (turns on the "Something not quite right?" issue link on video pages), and link the repo from the footer and the About page.

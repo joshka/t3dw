@@ -16,7 +16,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 1. **Model:** Opus 5.5 for every model step: segment, digest, arcs, and verify if it's built. It was tested against Haiku and Sonnet on 2026-11-10. No Fable.
 2. **Publishing:** automatic when every check passes. Anything that fails is held, and the run exits 1 so the scheduler notifies.
 3. **Scheduling:** lives on the machine that runs it, never in the repo.
-4. **Theo:** deploy with `noindex`, send him the link, and lift `noindex` once he's seen it or two weeks pass with no objection. Don't post it anywhere before that. Ask him about the name in the same message.
+4. **Theo:** it stays private until he says yes. Deploy behind a login (Cloudflare Access) with `noindex`, send him the link and ask (Josh, 2026-11-21: this is a permission thing; silence is not a yes). The repo stays private too, since it holds the digests. If he says no, it stays a private tool. Ask about the name only if he's fine with it going public.
 5. **Sponsors:** every video links each sponsor with Theo's own `soydev.link` URL and gives his take (DIGEST-RULES.md).
 6. **Licence:** MIT for code (`LICENSE`), CC BY 4.0 for the generated data (`data/LICENSE`). The videos and words are Theo's, and no transcripts are published.
 7. **Domain:** `t3dw.joshka.net`, the default in `astro.config.mjs`.
