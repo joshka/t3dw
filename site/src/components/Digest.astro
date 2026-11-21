@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, ISSUES, issueUrl, shortDate, sponsorUrl, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, shortDate, sponsorUrl, topics, yt, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -12,11 +12,23 @@ const d = v.digest;
 // Theo's own sponsors and disclosures; sponsors of a video he is reacting to aren't his.
 const sponsors = (v.sponsors ?? []).filter((s) => s.relation !== "reacted-video");
 const linkFor = (name: string) => sponsorUrl(v, name);
+// A point's segment in the outline (the last one starting at or before it), so a reader can read around it on the site.
+const outline = (t: number) => {
+  const s = v.segments.findLast((s) => s.start <= t) ?? v.segments[0];
+  return `${titleLink === "youtube" ? "" : href(`/v/${v.id}/`)}#t-${s.start}`;
+};
+// Feed only: the topics this video spends the most time on, as links into the topic pages.
+const topicTime = new Map<string, number>();
+for (const s of v.segments.filter(isContent)) for (const t of s.topics) topicTime.set(t, (topicTime.get(t) ?? 0) + s.end - s.start);
+const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([slug]) => topics.find((t) => t.slug === slug)).filter((t) => t !== undefined);
 ---
 
 <section class="video" id={`v-${v.id}`} data-nav>
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
+  {titleLink === "video" && topTopics.length > 0 && (
+    <p class="chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)}>{t.title}</a></Fragment>)}</p>
+  )}
   <p class="meta">
     {Math.round(v.duration / 60)}m · {shortDate(v.date)}
     {d?.watch && <Fragment> · <Fragment set:html={d.watch} /></Fragment>}
@@ -47,6 +59,7 @@ const linkFor = (name: string) => sponsorUrl(v, name);
         <span class="txt">
           <b set:html={p.lead} /> <Fragment set:html={p.text} />
           {p.t !== null && <a class="ts" href={yt(v.id, p.t)}>{fmt(p.t)}</a>}
+          {p.t !== null && <a class="ol" href={outline(p.t)} title="Read around this in the outline">outline</a>}
         </span>
       );
       return p.detail ? (

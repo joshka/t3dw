@@ -175,3 +175,14 @@ footer.site a{color:var(--mut);text-decoration:underline}
 .preds li{display:grid;grid-template-columns:3.6rem 1fr auto;gap:.6rem;padding:.18rem 0;align-items:baseline}
 .pdate{color:var(--mut);font-size:.82rem;white-space:nowrap}
 .preds .ts{white-space:nowrap}
+
+/* topic chips under a feed one-liner: small and muted like the meta line, so the title and one-liner still lead */
+.chips{font-size:.78rem;color:var(--mut);margin:.1rem 0 .15rem}
+.chips a{color:var(--mut)}
+.chips a:hover{color:var(--acc)}
+/* outline link after a point's timestamp: same size and colour as the timestamp, a sibling of it */
+a.ol{font-size:.76em;color:var(--mut);white-space:nowrap;margin-left:.5em}
+a.ol:hover{color:var(--acc);text-decoration:none}
+/* shown on demand so point lines stay short: on hover, or once the point is opened (which also covers touch) */
+summary a.ol{opacity:0}
+summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
