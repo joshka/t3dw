@@ -4,7 +4,8 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 
 ## Ready in the repo
 
-- [x] About page (`/about/`), linked from the footer on every page.
+- [x] About page (`/about/`), linked from the footer on every page. Its contact is the repo's GitHub issues.
+- [ ] **Make the repo public before messaging Theo.** The About page sends corrections and removal requests to `github.com/joshka/t3dw/issues`, which is a 404 for everyone else while the repo is private.
 - [x] `noindex, nofollow` on every page by default. Build with `NOINDEX=0` to lift it.
 - [x] `wrangler.jsonc`: Workers static assets from `site/dist`, custom domain `t3dw.joshka.net`.
 
@@ -34,5 +35,5 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 ## After Theo has seen it (or two weeks with no objection)
 
 1. Set `NOINDEX=0` in the Workers Builds environment and redeploy.
-2. Make the GitHub repo public, set `REPO_PUBLIC=1` in the Workers Builds environment (turns on the "Something not quite right?" issue link on video pages), and link the repo from the footer and the About page.
+2. If not done already, make the GitHub repo public. Set `REPO_PUBLIC=1` in the Workers Builds environment (turns on the "Something not quite right?" issue link on video pages), and link the repo from the footer and the About page.
 3. Then the Phase 4 open-source items in PLAN.md.

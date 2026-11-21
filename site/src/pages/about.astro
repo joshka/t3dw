@@ -1,9 +1,10 @@
 ---
 import Base from "../layouts/Base.astro";
-import { CHANNEL_URL, href, shortDate, videos } from "../lib/data";
+import { CHANNEL_URL, href, REPO, shortDate, videos } from "../lib/data";
 
 const dates = videos.map((v) => v.date).sort();
-const CONTACT = "https://joshka.net";
+// contact: the GitHub repo's issues, where corrections and requests are tracked in the open
+const CONTACT = `${REPO}/issues`;
 ---
 
 <Base title="About" description="What t3;dw is, how the digests are made and checked, and how to report a mistake.">
@@ -15,7 +16,7 @@ const CONTACT = "https://joshka.net";
       each one. Topic pages follow how his position on something changed from video to video. It covers {`${videos.length} videos from ${shortDate(dates[0])}, ${dates[0].slice(0, 4)} to ${shortDate(dates.at(-1)!)}, ${dates.at(-1)!.slice(0, 4)}`}.
     </p>
     <p>
-      It's made by <a href={CONTACT}>Josh McKinney</a>. Theo and t3.gg have nothing to do with it. The videos, and
+      It's made by Josh McKinney (<a href={REPO}>source on GitHub</a>). Theo and t3.gg have nothing to do with it. The videos, and
       everything he says in them, are his. Watch them on <a href={CHANNEL_URL}>his channel</a>, where sponsor links
       count for him.
     </p>
@@ -50,7 +51,7 @@ const CONTACT = "https://joshka.net";
 
     <h2>Mistakes, changes and removal</h2>
     <p>
-      If a digest gets something wrong, <a href={CONTACT}>tell Josh</a> which video and timestamp, and what was actually
+      If a digest gets something wrong, <a href={CONTACT}>open an issue on GitHub</a> with the video and timestamp, and what was actually
       said. Theo, or a sponsor named on the site, can ask for anything to be changed or removed the same way, and it will be.
     </p>
 
