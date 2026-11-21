@@ -94,6 +94,21 @@ export async function withRetry<T>(label: string, fn: () => Promise<T>, waits = 
   }
 }
 
+/** Lab model topics; a cross-lab comparison carries none of them (it belongs to model-comparisons). */
+export const LAB_TOPICS = ["anthropic-models", "openai-models", "google-models", "meta-models", "xai-models", "other-models", "open-weights-and-local", "kimi-models", "deepseek-models", "glm-models"];
+/** A broad topic gives way to a narrower one tagged on the same segment: moves, not duplicates (pnpm retag added these later). */
+const NARROWER: Record<string, string[]> = {
+  harnesses: ["claude-code", "codex", "mcp"],
+  "other-models": ["google-models", "meta-models", "xai-models"],
+  "open-weights-and-local": ["kimi-models", "deepseek-models", "glm-models"],
+};
+/** Apply the topic rules to one segment's tags: narrowest topic wins, and a cross-lab comparison drops its lab topics. */
+export function normalizeTopics(topics: string[]): string[] {
+  let t = topics.filter((x) => !(NARROWER[x] ?? []).some((n) => topics.includes(n)));
+  if (t.includes("model-comparisons") && t.filter((x) => LAB_TOPICS.includes(x)).length >= 2) t = t.filter((x) => !LAB_TOPICS.includes(x));
+  return t;
+}
+
 export type TopicDef = { title: string; about: string; from?: string[]; group?: string };
 
 /** Whether a segment belongs to a topic: tagged with it, or for a derived topic (`from:` in topics.yaml), with any of its sources. */

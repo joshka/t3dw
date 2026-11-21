@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, inTopic, SEGMENTS, SUBS, type TopicDef, transcriptLines } from "./common.ts";
+import { DATA, inTopic, normalizeTopics, SEGMENTS, SUBS, type TopicDef, transcriptLines } from "./common.ts";
 
 const Video = z.object({ id: z.string(), title: z.string(), date: z.string(), duration: z.number().positive() }).passthrough();
 const Segments = z.object({
@@ -140,6 +140,8 @@ for (const id of ids) {
   segments.forEach((s, i) => {
     if (i && s.start !== segments[i - 1].end) err(id, `gap or overlap before segment at ${s.start}s`);
     for (const t of s.topics) if (!topics.has(t)) (t.startsWith("new:") ? warn : err)(id, `topic "${t}" not in topics.yaml (segment ${s.start}s)`);
+    const norm = normalizeTopics(s.topics);
+    if (norm.length !== s.topics.length) warn(id, `segment ${s.start}s has a broad topic beside a narrower one (${s.topics.filter((t) => !norm.includes(t)).join(", ")}); see normalizeTopics in common.ts`);
     for (const t of s.topics) if (derived.has(t)) err(id, `topic "${t}" is derived from other topics and can't be assigned (segment ${s.start}s)`);
   });
   if (Math.abs(segments.at(-1)!.end - video.duration) > 90) warn(id, `segments end at ${segments.at(-1)!.end}s, video is ${video.duration}s`);

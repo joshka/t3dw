@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson, prompt as promptFile } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson, prompt as promptFile, normalizeTopics } from "./common.ts";
 
 
 const Segmentation = z.object({
@@ -81,7 +81,8 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     const { segments, sponsors } = Segmentation.parse(JSON.parse(text));
     console.log(`${id} (${model}): ${segments.length} segments, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
     const end = segments.at(-1)?.end ?? 0;
-    if (attempt >= 2 || info.duration - end <= 90) return { video: info, model, segments, sponsors };
+    if (attempt >= 2 || info.duration - end <= 90)
+      return { video: info, model, segments: segments.map((s) => ({ ...s, topics: normalizeTopics(s.topics) })), sponsors };
     console.log(`  segments stop at ${end}s of ${info.duration}s; asking for the whole video`);
     messages.push(
       { role: "assistant", content: text },

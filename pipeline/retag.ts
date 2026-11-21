@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, SEGMENTS, type TopicDef, withRetry, writeJson, prompt as promptFile } from "./common.ts";
+import { DATA, SEGMENTS, type TopicDef, withRetry, writeJson, prompt as promptFile, normalizeTopics } from "./common.ts";
 
 const NON_CONTENT = ["sponsor", "intro", "outro"];
 const CONCURRENCY = 6;
@@ -71,7 +71,7 @@ async function retag(f: string) {
     if (!seg) continue; // a start the model made up
     const fresh = add.filter((t) => !seg.topics.includes(t));
     if (!fresh.length) continue;
-    seg.topics.push(...fresh);
+    seg.topics = normalizeTopics([...seg.topics, ...fresh]); // a narrower tag replaces the broad one
     added += fresh.length;
     notes.push(`  ${start}s ${seg.title}: +${fresh.join(", +")}`);
   }

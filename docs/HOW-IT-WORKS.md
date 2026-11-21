@@ -49,6 +49,7 @@ This is what `pnpm sync` does for a new upload. Every step is also a script you 
   - `claims`: facts, opinions and predictions
 - It also returns Theo's take on each sponsor (paid, invested, or in a video he's reacting to).
 - **Topics are controlled.** The model may only use slugs from `data/topics.yaml`. If nothing fits it proposes `new:<slug>`, which holds the video until a human adds or renames the topic. This keeps the topic pages from splintering.
+- **The narrowest topic wins.** After the model answers, `normalizeTopics` (in `common.ts`) drops a broad topic when a narrower one is on the same segment (`harnesses` gives way to `claude-code`, `codex` or `mcp`; `other-models` and `open-weights-and-local` give way to a lab's own topic), and a head-to-head across labs keeps only `model-comparisons`. `pnpm retag` applies the same rules, and `pnpm check` warns if a published segment breaks them.
 - **Names are controlled too.** `data/glossary.yaml` maps caption misspellings to real names (captions write "Soul" for Sol). It goes into every prompt that reads a transcript.
 
 ### 3. Digest (`pipeline/digest.ts`, Opus 5.5)
@@ -118,8 +119,14 @@ Regexes from `data/phrases.yaml` ("peace nerds", "I was wrong", ...) run over ev
   - `/`: the feed, grouped by month with a timeline rail
   - `/v/<id>/`: the digest plus the full segment outline
   - `/topics/` and `/topics/<slug>/`: the arc paragraph, then every dated moment
-  - `/phrases/`
-  - `/search/`: Pagefind; works only after a build, not in `pnpm dev`
+  - `/topics/` is grouped by company, then theme (`group:` in topics.yaml)
+  - `/phrases/`: catchphrases, his most-used words and the swear jar
+  - `/predictions/`: every claim tagged as a prediction, newest first
+  - `/mentions/`: products, projects and people from `data/links.yaml`, labs first with model families collapsed
+  - `/sponsors/`: every paid read with Theo's take, and the companies he's disclosed investing in
+  - `/about/` and `/feed.xml` (Atom)
+  - `/search/`: Pagefind over every page; works only after a build, not in `pnpm dev`
+  - Topics, mentions and sponsors share a sort bar (A–Z, most videos, latest), remembered per page
 - `components/Digest.astro` and `components/Segment.astro` are shared by all of them.
 - `layouts/Base.astro` holds the chrome and the keyboard script (j/k, o, O, /, ?), described in `DIGEST-RULES.md`.
 - Every internal link goes through `href()`, so `BASE_PATH` can move the site into a subfolder.
@@ -131,10 +138,11 @@ These files are where human judgement goes in:
 | File | What it controls | When you touch it |
 | --- | --- | --- |
 | `DIGEST-RULES.md` | Every prompt's rules, and the site's look | New feedback on style or structure |
-| `data/topics.yaml` | Which topic pages exist | A `new:` proposal holds a video |
+| `data/topics.yaml` | Which topic pages exist, and their section on `/topics/` (`group:`) | A `new:` proposal holds a video |
 | `data/glossary.yaml` | Name corrections in every prompt | `sync --report` lists unknown names |
-| `data/links.yaml` | Links for products and people Theo mentions ("Mentioned" line, `/mentions/`) | `sync --report` lists names in 3+ videos with no link |
-| `data/phrases.yaml` | Catchphrase patterns | Adding a phrase (check its hits first) |
+| `data/links.yaml` | Links for products and people Theo mentions ("Mentioned" line, `/mentions/`); a `match:` regex collapses a model family | `sync --report` lists names in 3+ videos with no link |
+| `data/phrases.yaml` | Catchphrase patterns (`per: video` for words said many times a video) | Adding a phrase (check its hits first; describe it neutrally) |
+| `data/segments/<id>.json` | A video's segments and sponsor list | The segmenter mislabels a sponsor (a garbled name, a paid plan as an investment) |
 | `data/digests/<id>.json` | A single digest | Fixing a mistake. Set `reviewed: true` so it's never regenerated |
 
 After adding a topic, `pnpm retag <slug>` tags existing segments with it. It reads only the segment summaries, so it's cheap. The next `pnpm arcs` then builds the topic's page.

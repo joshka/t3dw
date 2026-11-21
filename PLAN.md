@@ -4,11 +4,11 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 
 ## Where things stand
 
-- **Data:** 223 videos (2026-01-02 to now) with segments and digests, 33 topic arcs, related moments and catchphrases.
+- **Data:** 223 videos (2026-01-02 to now) with segments and digests, 43 topic arcs over 40 topics, related moments, catchphrases, and 180 checked links.
 - **Scheduled run:** `pnpm sync` runs twice a day as a T3 Code scheduled task on Josh's VM. It commits each passing video, holds failures in `cache/held/`, and pushes to GitHub.
   - The repo (`joshka/t3dw`) is private.
   - Nothing deploys from it yet. The site is served locally with `astro preview` on the VM.
-- **Checks:** `pnpm check` has 0 errors. Most of the remaining warnings come from the number matcher missing numbers written out in words (see the roadmap).
+- **Checks:** `pnpm check` has 0 errors, and no published video would be held. The remaining warnings are point counts over 10 and figures said away from their point, which don't hold.
 - **Supercuts:** an unmerged `supercuts` branch plays each catchphrase's clips back to back. It's work in progress in another thread.
 
 ## Settled decisions
@@ -32,11 +32,15 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
   - video pages with sponsor line and credits
   - topic pages with arcs
   - joke and mantra lists
-  - catchphrases page
+  - catchphrases page, with per-video counts for his most-used words and a swear jar
+  - predictions page, mentions index (model families grouped under their company), sponsors and disclosures page
+  - topics grouped by company and theme, and a sort control (A–Z, most videos, latest) on the indexes
+  - About page, Atom feed, noindex by default, usable from 320px to 1920px
   - Pagefind search
   - keyboard navigation
 - **First reviewed digests:** 10, the style examples.
 - **Repo:** README, how-it-works primer, licences, CI, prompts in `pipeline/prompts/*.md`.
+- **Topics split (2026-11-20):** Claude Code, Codex, MCP and Model comparisons out of harnesses and the lab topics; per-lab model topics for Google, Meta, xAI, Kimi, DeepSeek and GLM. `normalizeTopics` in `common.ts` keeps it that way for new videos (narrowest topic wins; a cross-lab comparison drops its lab topics).
 
 ## Roadmap
 
