@@ -18,7 +18,7 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
 <Base title="Predictions" description="Every prediction Theo made in his videos, dated and linked to the moment he said it.">
   <h1>Predictions</h1>
   <p class="hint">
-    {rows.length} things Theo said would happen, newest first. Each date opens the moment in the video's outline, and the time jumps to it on YouTube.
+    {rows.length} things Theo said would happen, newest first. Each one names its video, which opens the moment in the outline; the time jumps to it on YouTube.
   </p>
   {
     [...months].map(([m, rs]) => (
@@ -28,7 +28,7 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
           {rs.map(({ v, s, c }) => (
             <li>
               <a class="pdate" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={v.title}>{shortDate(v.date)}</a>
-              <span class="ptext">{c.text}</span>
+              <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a></span>
               <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
             </li>
           ))}
