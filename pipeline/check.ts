@@ -213,6 +213,8 @@ for (const id of ids) {
     if (name !== "_skip") {
       const url = typeof def === "string" ? def : (def as { url?: string })?.url;
       if (!url || !/^https:\/\/[^\s]+$/.test(url)) err("links.yaml", `${name}: needs an https URL`);
+      const match = typeof def === "object" && def && "match" in def ? (def as { match?: string }).match : undefined;
+      if (match) try { new RegExp(match, "i"); } catch { err("links.yaml", `${name}: match is not a valid regex`); }
     }
     for (const n of names) {
       const k = n.toLowerCase();

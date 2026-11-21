@@ -6,9 +6,57 @@
 #   Group:
 #     Name: https://url
 #     Name: { url: https://url, aliases: [Other Spelling, ...] }
+#     Name: { url: https://url, match: "^opus\\b" }   a family: any name the case-insensitive regex matches ("Opus 4.6", "Opus 5.5")
+# Exact names and aliases win; otherwise the first match: in file order, so put narrow families (Sol) before broad ones (GPT).
 #
 # Only add a URL you've checked. Leave out the ubiquitous (Anthropic, OpenAI, Google, GitHub, Apple, YouTube):
 # a link to them helps nobody. `pnpm sync --report` lists names in 3+ videos that have no entry here.
+
+Anthropic:
+  Anthropic: https://www.anthropic.com
+  Claude Code: { url: https://claude.com/product/claude-code, match: "^claude code\\b" }
+  Claude Agent SDK: { url: https://code.claude.com/docs/en/agent-sdk/overview, aliases: [Agent SDK] }
+  Fable: { url: https://www.anthropic.com/claude, match: "^(claude )?fable\\b" }
+  Mythos: { url: https://www.anthropic.com/claude, match: "^(claude )?mythos\\b" }
+  Opus: { url: https://www.anthropic.com/claude/opus, match: "^(claude )?opus\\b" }
+  Sonnet: { url: https://www.anthropic.com/claude/sonnet, match: "^(claude )?sonnet\\b" }
+  Haiku: { url: https://www.anthropic.com/claude/haiku, match: "^(claude )?haiku\\b" }
+  Claude: { url: https://claude.ai, match: "^claude\\b(?!\\.md)" }
+
+OpenAI:
+  OpenAI: https://openai.com
+  ChatGPT: { url: https://chatgpt.com, match: "^chatgpt\\b" }
+  Sol: { url: https://platform.openai.com/docs/models, match: "\\bsol$" }
+  Astra: { url: https://platform.openai.com/docs/models, match: "\\bastra$" }
+  Terra: { url: https://platform.openai.com/docs/models, match: "^(gpt[- ]?[\\d.]* )?terra$" }
+  Luna: { url: https://platform.openai.com/docs/models, match: "^(gpt[- ]?[\\d.]* )?luna$" }
+  GPT: { url: https://platform.openai.com/docs/models, match: "^(gpt\\b|gpt[- ]?\\d|o[134](-mini)?$)" }
+  Codex: { url: https://openai.com/codex, aliases: [Codex CLI] }
+
+Google:
+  Google: https://ai.google
+  Google DeepMind: { url: https://deepmind.google, aliases: [DeepMind] }
+  Gemini CLI: https://github.com/google-gemini/gemini-cli
+  Antigravity: https://antigravity.google
+  Gemini: { url: https://gemini.google.com, match: "^gemini\\b" }
+
+Meta:
+  Meta: { url: https://ai.meta.com, aliases: [Facebook] }
+  Muse: { url: https://ai.meta.com, match: "^muse\\b" }
+  Llama: { url: https://www.llama.com, match: "^llama\\b" }
+
+xAI:
+  xAI: { url: https://x.ai, aliases: [SpaceX AI] }
+  Grok: { url: https://grok.com, match: "^grok" }
+  X: { url: https://x.com, aliases: [Twitter] }
+
+Open-weights labs:
+  Kimi: { url: https://www.kimi.com, match: "^(kimi\\b|moonshot)" }
+  DeepSeek: { url: https://www.deepseek.com, match: "^deepseek" }
+  GLM: { url: https://z.ai, match: "^(glm\\b|glm-|z\\.ai$|zhipu)" }
+  Qwen: { url: https://qwen.ai, match: "^qwen" }
+  MiniMax: { url: https://www.minimax.io, match: "^minimax" }
+  Mistral: { url: https://mistral.ai, match: "^mistral" }
 
 Theo's projects:
   T3 Chat: https://t3.chat
@@ -17,12 +65,8 @@ Theo's projects:
   tRPC: https://trpc.io
 
 Coding agents and editors:
-  Claude Code: https://claude.com/product/claude-code
-  Codex: { url: https://openai.com/codex, aliases: [Codex CLI] }
   Cursor: https://cursor.com
   Open Code: https://opencode.ai
-  Antigravity: https://antigravity.google
-  Gemini CLI: https://github.com/google-gemini/gemini-cli
   Windsurf: https://windsurf.com
   GitHub Copilot: { url: https://github.com/features/copilot, aliases: [Copilot] }
   Amp: https://ampcode.com
@@ -49,7 +93,6 @@ AI platforms and benchmarks:
   SnitchBench: { url: https://snitchbench.t3.gg, aliases: [Snitch Bench] }
   Skatebench: { url: https://skatebench.t3.gg, aliases: [Skate Bench] }
   AI SDK: { url: https://ai-sdk.dev, aliases: [Vercel AI SDK] }
-  Claude Agent SDK: { url: https://code.claude.com/docs/en/agent-sdk/overview, aliases: [Agent SDK] }
   MCP: https://modelcontextprotocol.io
   AGENTS.md: https://agents.md
   Wispr Flow: { url: https://wisprflow.ai, aliases: [Whisper Flow] }
@@ -170,4 +213,4 @@ Sites and communities:
   XKCD: https://xkcd.com
 
 # Deliberately not linked: too common to help, or too vague (a first name, a feature). `--report` won't suggest these.
-_skip: [Anthropic, OpenAI, Google, GitHub, Microsoft, Apple, Amazon, Meta, YouTube, Twitter, X, Linux, Chrome, ChatGPT, Claude, Claude.ai, Claude Max, Grok, Grokbot, Gemini, AWS, Azure, Google Cloud, GCP, Nvidia, Intel, AMD, Samsung, TSMC, Broadcom, Twitch, Reddit, Discord, Slack, Instagram, Facebook, TikTok, Telegram, iMessage, Uber, Salesforce, Adobe, Dropbox, Nintendo, Firefox, Safari, Chromium, macOS, iOS, Android, iPhone, Mac Mini, MacBook, MacBook Pro, M5 Max, RTX 5090, App Store, Google Play, Siri, Git, Vim, Ubuntu, Kubernetes, CUDA, TPU, Trainium, Bedrock, Amazon Bedrock, S3, R2, AWS Lambda, AWS EC2, APFS, AppKit, SwiftUI, Xcode, Atom, jQuery, Rails, Doom, DEF CON, Department of War, Donald Trump, Elon Musk, Sam Altman, Dario Amodei, Jensen Huang, Tim Cook, Greg Brockman, Garry Tan, Linus Torvalds, SpaceX, SpaceX AI, xAI, DeepMind, Google DeepMind, Epic Games, Boris, Maria, Mark, Ben, Dax, Peter, Pete, Mario, Lauren, Yash, Jared, Addy, Dara, Thariq, Tibo]
+_skip: [GitHub, Microsoft, Apple, Amazon, YouTube, Linux, Chrome, AWS, Azure, Google Cloud, GCP, Nvidia, Intel, AMD, Samsung, TSMC, Broadcom, Twitch, Reddit, Discord, Slack, Instagram, TikTok, Telegram, iMessage, Uber, Salesforce, Adobe, Dropbox, Nintendo, Firefox, Safari, Chromium, macOS, iOS, Android, iPhone, Mac Mini, MacBook, MacBook Pro, M5 Max, RTX 5090, App Store, Google Play, Siri, Git, Vim, Ubuntu, Kubernetes, CUDA, TPU, Trainium, Bedrock, Amazon Bedrock, S3, R2, AWS Lambda, AWS EC2, APFS, AppKit, SwiftUI, Xcode, Atom, jQuery, Rails, Doom, DEF CON, Department of War, Donald Trump, Elon Musk, Sam Altman, Dario Amodei, Jensen Huang, Tim Cook, Greg Brockman, Garry Tan, Linus Torvalds, SpaceX, Epic Games, Boris, Maria, Mark, Ben, Dax, Peter, Pete, Mario, Lauren, Yash, Jared, Addy, Dara, Thariq, Tibo]

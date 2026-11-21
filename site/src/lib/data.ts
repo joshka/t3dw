@@ -124,22 +124,24 @@ export const issueUrl = (v: Video) => {
 };
 
 // Links for things Theo mentions (data/links.yaml), matched against segments' `things` by name or alias.
-type LinkDef = string | { url: string; aliases?: string[] };
+type LinkDef = string | { url: string; aliases?: string[]; match?: string };
 // links.yaml is grouped by kind (Group: { Name: def }); _skip lists names deliberately left unlinked.
 const linkGroups = (existsSync(join(DATA, "links.yaml")) ? parseYaml(readFileSync(join(DATA, "links.yaml"), "utf8")) : {}) as Record<string, Record<string, LinkDef> | string[]>;
 export const mentionGroups = Object.keys(linkGroups).filter((g) => !g.startsWith("_"));
 export type Mention = { name: string; url: string; slug: string; group: string };
 const linkByName = new Map<string, Mention>();
+const linkRules: [RegExp, Mention][] = []; // families (match:), in file order: "Opus 4.6" and "Opus 5.5" are both Opus
 for (const group of mentionGroups) for (const [name, def] of Object.entries(linkGroups[group] as Record<string, LinkDef>)) {
   const m = { name, group, url: typeof def === "string" ? def : def.url, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") };
   for (const n of [name, ...(typeof def === "string" ? [] : (def.aliases ?? []))]) linkByName.set(n.toLowerCase(), m);
+  if (typeof def !== "string" && def.match) linkRules.push([new RegExp(def.match, "i"), m]);
 }
 /** Linked things in a video's content segments, in order of first mention, each with the segment it first comes up in. */
 export const mentionsIn = (v: Video) => {
   const seen = new Map<string, { m: Mention; start: number }>();
   for (const s of v.segments.filter(isContent))
     for (const t of s.things) {
-      const m = linkByName.get(t.toLowerCase());
+      const m = linkByName.get(t.toLowerCase()) ?? linkRules.find(([re]) => re.test(t))?.[1];
       if (m && !seen.has(m.name)) seen.set(m.name, { m, start: s.start });
     }
   return [...seen.values()];

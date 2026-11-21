@@ -162,6 +162,9 @@ if (opts.report) {
   const known = new Set<string>(((linkGroups._skip as string[]) ?? []).map((n) => n.toLowerCase()));
   for (const [g, entries] of Object.entries(linkGroups))
     if (!g.startsWith("_")) for (const [k, v] of Object.entries(entries as Record<string, string | { aliases?: string[] }>)) for (const n of [k, ...(typeof v === "object" ? (v.aliases ?? []) : [])]) known.add(n.toLowerCase());
+  const rules = Object.entries(linkGroups).flatMap(([g, entries]) =>
+    g.startsWith("_") ? [] : Object.values(entries as Record<string, string | { match?: string }>).flatMap((v) => (typeof v === "object" && v.match ? [new RegExp(v.match, "i")] : [])),
+  );
   // models aren't linked: the glossary's models section, and versioned model names it doesn't list
   // (glossary.yaml is read as text everywhere, so take the "  Name:" keys under its models: block)
   const modelsBlock = readFileSync(join(DATA, "glossary.yaml"), "utf8").match(/^models:\n((?:[ #].*\n|\n)*)/m)?.[1] ?? "";
@@ -173,7 +176,7 @@ if (opts.report) {
     for (const s of segments) {
       if (["sponsor", "intro", "outro"].includes(s.kind)) continue;
       for (const t of s.things as string[]) {
-        if (known.has(t.toLowerCase()) || isModel(t)) continue;
+        if (known.has(t.toLowerCase()) || rules.some((re) => re.test(t)) || isModel(t)) continue;
         const e = seen.get(t) ?? { vids: new Set(), recent: false };
         e.vids.add(video.id);
         e.recent ||= video.date >= since;
