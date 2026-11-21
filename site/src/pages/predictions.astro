@@ -22,12 +22,12 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
   </p>
   {
     [...months].map(([m, rs]) => (
-      <section class="pred-month" data-nav>
+      <section class="pred-month">
         <p class="month">{monthName(m)} <span class="month-count">{rs.length}</span></p>
         <ul class="preds">
           {rs.map(({ v, s, c }) => (
-            <li>
-              <a class="pdate" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={v.title}>{shortDate(v.date)}</a>
+            <li data-nav>
+              <span class="pdate">{shortDate(v.date)}</span>
               <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a></span>
               <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
             </li>

@@ -26,15 +26,15 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
 <section class="video" id={`v-${v.id}`} data-nav>
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
-  {titleLink === "video" && topTopics.length > 0 && (
-    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)} title={t.title}>#{t.slug}</a></Fragment>)}</p>
-  )}
   <p class="meta">
     {Math.round(v.duration / 60)}m · {shortDate(v.date)}
     {d?.watch && <Fragment> · <Fragment set:html={d.watch} /></Fragment>}
     {titleLink === "video" && <Fragment> · <a href={href(`/v/${v.id}/`)}>{v.segments.length} segments</a></Fragment>}
     {titleLink === "youtube" && <Fragment> · <a href={v.url}>watch on YouTube</a></Fragment>}
   </p>
+  {titleLink === "video" && topTopics.length > 0 && (
+    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)} title={t.title}>#{t.slug}</a></Fragment>)}</p>
+  )}
   {
     sponsors.map((s) => (
       <p class="sponsor">
