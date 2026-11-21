@@ -99,6 +99,16 @@ header.site nav a{color:var(--mut)}
 header.site nav a[aria-current]{color:var(--fg)}
 .keys-hint{margin-left:auto;color:var(--mut);font-size:.78rem}
 .keys-hint b{color:var(--fg2);font-weight:600}
+/* phones: the nav wraps instead of pushing the page sideways, and the keyboard hint goes (no keyboard) */
+@media (max-width:700px){
+  body{padding:0 1rem}
+  header.site{flex-wrap:wrap;gap:.3rem 1rem}
+  header.site nav{flex-wrap:wrap;gap:.2rem .9rem}
+  .keys-hint{display:none}
+  [data-nav].current::before{left:-.6rem}
+  .topic-row{grid-template-columns:1fr}
+  .tname{grid-row:auto}
+}
 footer.site{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--faint);color:var(--mut);font-size:.8rem;max-width:52rem}
 .crumbs{display:flex;justify-content:space-between;font-size:.85rem;margin:0 0 .5rem}
 .crumbs a{color:var(--mut)}
