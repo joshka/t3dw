@@ -6,7 +6,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 
 - **Data:** 223 videos (2026-01-02 to now) with segments and digests, 33 topic arcs, related moments and catchphrases.
 - **Scheduled run:** `pnpm sync` runs twice a day as a T3 Code scheduled task on Josh's VM. It commits each passing video, holds failures in `cache/held/`, and pushes to GitHub.
-  - The repo is private, and it's still called `joshka/t3rants`.
+  - The repo (`joshka/t3dw`) is private.
   - Nothing deploys from it yet. The site is served locally with `astro preview` on the VM.
 - **Checks:** `pnpm check` has 0 errors. Most of the remaining warnings come from the number matcher missing numbers written out in words (see the roadmap).
 - **Supercuts:** an unmerged `supercuts` branch plays each catchphrase's clips back to back. It's work in progress in another thread.
@@ -44,8 +44,7 @@ Ordered by what unblocks the most. Each item is small unless marked.
 
 ### 1. Make it shareable (next)
 
-1. **Rename the GitHub repo** `t3rants` to `t3dw`, and update the remote.
-2. **About page:**
+1. **About page:**
    - unofficial, and made by Josh
    - how it's generated, with the models named
    - what's checked
@@ -53,9 +52,9 @@ Ordered by what unblocks the most. Each item is small unless marked.
    - how to report an error
    - a contact for Theo or a sponsor to ask for changes or removal
    Link it from the footer, along with the repo once it's public.
-3. **`noindex` meta tag** behind an env var, on by default until decision 4 resolves.
-4. **Deploy:** `wrangler.jsonc` serving `site/dist` as Cloudflare static assets, with Workers Builds on push (build command `pnpm build`). The build needs no secrets, because it reads only `data/`.
-5. **Message to Theo:** the link, what it is, the sponsor line, the offer to change or remove anything, and the name question.
+2. **`noindex` meta tag** behind an env var, on by default until decision 4 resolves.
+3. **Deploy:** `wrangler.jsonc` serving `site/dist` as Cloudflare static assets, with Workers Builds on push (build command `pnpm build`). The build needs no secrets, because it reads only `data/`.
+4. **Message to Theo:** the link, what it is, the sponsor line, the offer to change or remove anything, and the name question.
 
 ### 2. Fewer false holds
 
