@@ -1,0 +1,77 @@
+{
+  "id": "HQlk9RGx2dk",
+  "tldr": "Gemini 4 Neon, Google's medium model, may be Theo's favorite and the first real Opus 5.5 rival.",
+  "watch": "<b>Skim 8:00–20:20</b> for the disk, setup and TS Rust demos",
+  "summary": "Google released Gemini 4 Neon, a medium-sized model that scores 61 on the Artificial Analysis index and costs $3 in and $15 out per million tokens. After two days of heavy use Theo calls it the first real Opus 5.5 competitor and possibly his favorite model. In 10 hours it made TS Rust 5.95x smaller and 1.5x faster overall, after Astra spent over a week making it slower. He rates it more coherent than any Anthropic or OpenAI model, and his only complaints are weak 3D output and one missed skill trigger. He says it should have been called Gemini 5, and he recommends it over anything OpenAI has.",
+  "points": [
+    {
+      "t": 255,
+      "lead": "Third on Artificial Analysis.",
+      "text": "Scores 61 at XHigh, $3 in and $15 out per million, cached input 15 cents",
+      "detail": "That makes it meaningfully cheaper than Opus. Theo says Neon is good because Carbon was so bad, and he ignores Google's benchmark claims."
+    },
+    {
+      "t": 411,
+      "lead": "Safe and faster to start.",
+      "text": "Zero attack success on Grey Swan, time to first token cut over 50%",
+      "detail": "Luna had a 28.7% attack success rate. He credits his earlier video on Gemini speed for the latency fix."
+    },
+    {
+      "t": 480,
+      "lead": "Found his disk problem instantly.",
+      "text": "/work was formatted for a spinning hard drive, 3.8s of a 6.3s gap",
+      "detail": "He had used this thread as a test for 3 weeks and Astra never found it. He also praises how readable its answers are, with occasional em dashes as his only copy complaint."
+    },
+    {
+      "t": 677,
+      "lead": "Set up another machine alone.",
+      "text": "Installed Antigravity on his Windows rig, added it to T3 Code, then messaged another thread",
+      "detail": "Earlier, asked to review a Lakebed plan, Astra immediately adopted Neon's design ([10:55](https://youtu.be/HQlk9RGx2dk?t=655))."
+    },
+    {
+      "t": 766,
+      "lead": "It diagnosed a T3 Code bug.",
+      "text": "Worked around hidden HTML render output with screenshots, then filed a fix PR",
+      "detail": "His only real issue with the model was that it failed to trigger his full stop and Council skills from a garbled request ([14:39](https://youtu.be/HQlk9RGx2dk?t=879))."
+    },
+    {
+      "t": 923,
+      "lead": "Should have been Gemini 5.",
+      "text": "More coherent than any Anthropic model, far more than any OpenAI model",
+      "detail": "By coherence he means readable output, staying on task and keeping track over long runs. He added Neon to Council and removed the jester references."
+    },
+    {
+      "t": 1038,
+      "lead": "TS Rust 5.95x smaller in 10 hours.",
+      "text": "47.44 MB to 7.97 MB, 1.5x faster overall, suite time down 48.6%",
+      "detail": "- Astra spent 7+ days making it 46% smaller and 56% slower, then 4 days landing nothing.\n- Opus and Fable later got it about 20% faster.\n- Neon reached up to 20x faster warm starts, 2.3x on the Sentry repo."
+    },
+    {
+      "t": 1222,
+      "lead": "Wrote a plan as a real blog post.",
+      "text": "Followed his press release prompt and ignored the skill's style guide as asked",
+      "detail": "Ben found the Lakebed source control page too well written to seem like an LLM."
+    },
+    {
+      "t": 1403,
+      "lead": "Still hallucinates somewhat.",
+      "text": "10 of 72 TS Rust claims wrong, between Fable 5.2 and 5.1, half Carbon's rate",
+      "detail": "Code review gave 21 valid and 5 plausible claims, none wrong. It rose from Carbon's 12th to 6th in his aggregate, which he says doesn't reflect real use."
+    },
+    {
+      "t": 1516,
+      "lead": "Weak at 3D.",
+      "text": "Fish game test looks like older OpenAI models even at XHigh",
+      "detail": "He says 3D tests barely reflect day-to-day coding."
+    },
+    {
+      "t": 1610,
+      "lead": "Engineers rushed it out.",
+      "text": "DeepMind friends say engineers begged to ship it early, and it was undersold",
+      "detail": "He speculates research tested engineers' feedback on a medium model. He wants the big version called Gemini 5, and recommends T3 Code nightly over the Antigravity app ([30:17](https://youtu.be/HQlk9RGx2dk?t=1817))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-21",
+  "reviewed": false
+}
