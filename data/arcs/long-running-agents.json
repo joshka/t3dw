@@ -1,9 +1,9 @@
 {
   "slug": "long-running-agents",
-  "text": "On [Jan 16](Yr9O6KFwbW4@546) Theo explained Ralph loops, which restart an agent from outside with a file as the source of truth, but by [Mar 6](HD5TWE8xD7o@1186) he said they were no longer necessary because GPT-5.4 could run for hours from a single prompt with much better compaction. On [Jul 10](mHG7K7QmQyU@338) he reported GPT-5.6 threads running 20+ hours without /goal, alongside a multi-day port of TS Go to Rust. On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra pushed that TS Rust port from about 30% to over 80% of the test suite with 40 sub-agents before stalling at 82.6%, and on [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took it to 100% in under a day. On [Oct 28](NBCM_ZoWZo8@246) he showed Skate 3 bench, a Skate clone Claude built in a thread that ran 4 days on over 12 billion tokens, and at [34:10](NBCM_ZoWZo8@2050) Lust, a compiler spun out of TS Rust that turns a 17-minute Cargo build into 12 seconds. On [Nov 18](9KvI-zg4mfo@2382) he said OpenAI models failed TS Rust after over $300,000 in tokens while Opus did it in under two weeks for around $20,000, and Astra ran 7 days with zero compiler improvements. He now leans on Opus 5.5 for long unattended work and even switches to it at the end of Astra runs to get a readable summary.",
+  "text": "On [Jan 16](Yr9O6KFwbW4@546) Theo explained Ralph loops, which restart an agent from outside with a file as the source of truth, but by [Mar 6](HD5TWE8xD7o@1186) he said they were no longer necessary because GPT-5.4 could run for hours from a single prompt with much better compaction. On [Jul 10](mHG7K7QmQyU@338) he reported GPT-5.6 threads running 20+ hours without /goal, alongside a multi-day port of TS Go to Rust. On [Sep 11](P7bxbDSnZRM@1504) GPT-6 Astra pushed that TS Rust port from about 30% of the test suite to 82.6% with 40 sub-agents before stalling, and on [Sep 29](vu8X3YroB-w@1679) Opus 5.5 took it to 100% in under a day. On [Oct 28](NBCM_ZoWZo8@246) he showed Skate 3 bench, a Skate clone Claude built in a thread that ran 4 days on over 12 billion tokens, and at [34:10](NBCM_ZoWZo8@2050) Lust, a compiler spun out of TS Rust that turns a 17-minute Cargo build into 12 seconds. On [Nov 18](9KvI-zg4mfo@2382) he said OpenAI models failed TS Rust after over $300,000 in tokens while Opus did it in under two weeks for around $20,000. In a TS Rust optimization run on [Nov 20](HQlk9RGx2dk@1038), Astra spent 7+ days making the binary 46% smaller but 56% slower, and Opus and Fable later got it about 20% faster. Neon with the Antigravity swarm then shrank it from 47.44 MB to 7.97 MB in 10 hours with a 1.5x overall speedup, a result he said no other model reached in 10+ days and hundreds of thousands of dollars of tokens.",
   "through": {
-    "id": "9KvI-zg4mfo",
-    "date": "2026-11-18"
+    "id": "HQlk9RGx2dk",
+    "date": "2026-11-20"
   },
   "videos": {
     "Ge8LoXfJJdA": "b4a436f732e4",
@@ -84,8 +84,9 @@
     "GtJKFhztgdM": "a7bc57688739",
     "yh5IAUow4Hc": "bb8fe1c2edaf",
     "XtykeVoSmP8": "4d45eb915e9a",
-    "9KvI-zg4mfo": "983f353a80e9"
+    "9KvI-zg4mfo": "983f353a80e9",
+    "HQlk9RGx2dk": "29f784439106"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-19"
+  "generated": "2026-11-21"
 }
