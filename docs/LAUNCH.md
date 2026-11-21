@@ -19,16 +19,16 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 
 ## Message to Theo (draft, not sent)
 
-> Hey Theo, I built an unofficial digest site for your videos: https://t3dw.joshka.net
+> hey Theo - I built this to scratch my own itch. I don't have the time / attention to watch all your stuff every week, so I made something that digests each video: what you said, what's worth watching, timestamps, how your takes change over time, your sponsors (with your links).
 >
-> Each video gets a one-line summary, what's worth watching, and a few points that link to the exact second on YouTube. Topic pages follow how your take on things (models, harnesses, T3 Code) changed over time. It's generated with Opus 5.5 from the auto-captions and checked against them, and it updates twice a day.
+> https://t3dw.joshka.net (behind a login for now, what email should I add?)
 >
-> A few things I tried to get right:
-> - Every sponsor gets a line with your own soydev.link URL, so clicks still count, plus what you actually said about the product.
-> - No transcripts, clips or thumbnails. Everything links back to the video.
-> - It's `noindex` and I haven't posted it anywhere. I wanted you to see it first.
+> curious if you:
+> a) care about it
+> b) would push back against it being public
+> c) would want to do this yourself
 >
-> If you want anything changed or taken down, say so and it's done. The name is "t3;dw" (too long; didn't watch); happy to rename it if you'd rather it didn't lean on t3.
+> no pressure either way, happy to keep it private.
 >
 > Josh
 
