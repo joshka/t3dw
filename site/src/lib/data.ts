@@ -37,7 +37,7 @@ export type Video = {
 };
 export const CHANNEL_URL = "https://www.youtube.com/@theo";
 /** style: "joke" or "mantra" makes the arc a dated list (see DIGEST-RULES.md, Running jokes and mantras). */
-export type Topic = { slug: string; title: string; about: string; from?: string[]; style?: "joke" | "mantra" };
+export type Topic = { slug: string; title: string; about: string; from?: string[]; style?: "joke" | "mantra"; group?: string };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
   ([slug, t]) => ({ slug, ...t }),

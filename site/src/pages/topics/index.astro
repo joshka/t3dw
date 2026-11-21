@@ -13,15 +13,24 @@ const rows = topics
 // running jokes and mantras get their own list below the topics; they're a different kind of page
 const jokes = rows.filter((t) => t.style);
 const serious = rows.filter((t) => !t.style);
+// sections from topics.yaml's group:, companies first, then themes; a group not listed here goes after these, in file order
+const ORDER = ["Anthropic", "OpenAI", "Google", "Meta", "xAI", "Open-weights labs", "Across labs", "Agents and tooling", "Theo's work", "Software and the industry"];
+const groupNames = [...new Set([...ORDER, ...topics.map((t) => t.group).filter((g): g is string => !!g)])];
+const groups = [...groupNames, "Other"].map((g) => ({ g, rows: serious.filter((t) => (t.group ?? "Other") === g) })).filter((x) => x.rows.length);
+const gid = (g: string) => `g-${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
 ---
 
 <Base title="Topics">
   <h1>Topics</h1>
   <p class="hint">Each topic follows what Theo has said about it across videos, oldest first.</p>
   <p class="sortbar" hidden>Sort: <button type="button" data-sort="name">A–Z</button> · <button type="button" data-sort="count">Most videos</button> · <button type="button" data-sort="latest">Latest</button></p>
+  <p class="chips mention-toc">{groups.map(({ g, rows }) => <a class="chip" href={`#${gid(g)}`}>{g} <span class="mcount">{rows.length}</span></a>)}<a class="chip" href="#jokes">Running jokes and mantras <span class="mcount">{jokes.length}</span></a></p>
+  {groups.map(({ g, rows }) => (
+  <section class="topic-group" id={gid(g)}>
+  <p class="month">{g} <span class="month-count">{rows.length}</span></p>
   <div class="topic-list" data-sortable>
     {
-      serious.map((t) => (
+      rows.map((t) => (
         <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav data-name={t.title} data-count={t.videos} data-latest={t.last ?? ""}>
           <span class="tname">{t.title} <span class="tag-name">#{t.slug}</span></span>
           <span class="tabout">{t.about}</span>
@@ -32,7 +41,9 @@ const serious = rows.filter((t) => !t.style);
       ))
     }
   </div>
-  <h2 class="topics-jokes">Running jokes and mantras</h2>
+  </section>
+  ))}
+  <h2 class="topics-jokes" id="jokes">Running jokes and mantras</h2>
   <p class="hint">The things he keeps saying, and the things he keeps changing his mind about, as dated lists.</p>
   <div class="topic-list" data-sortable>
     {

@@ -1,92 +1,146 @@
-# Topic registry. Each topic becomes a story-arc page. The segmenter must pick slugs
+# Topic registry. `group:` puts a topic in a section of the topics index (company, then theme).
+# Each topic becomes a story-arc page. The segmenter must pick slugs
 # from this list; it may propose new ones, which are reviewed and added here by hand.
 anthropic-models:
   title: Anthropic models
-  about: Fable, Mythos, Opus, Sonnet and Haiku releases, what's new in each, and Anthropic as a lab.
+  about: Claude and Anthropic's model families (Fable, Mythos, Opus, Sonnet, Haiku), releases, what's new in each, and Anthropic as a lab.
+  group: Anthropic
 openai-models:
   title: OpenAI models
-  about: GPT model releases (Sol, Astra, Terra, Luna), what's new in each, and OpenAI as a lab.
+  about: ChatGPT and OpenAI's model families (GPT, Sol, Astra, Terra, Luna), releases, what's new in each, and OpenAI as a lab.
+  group: OpenAI
+google-models:
+  title: Google models
+  about: Gemini and Google's model families (Neon, Carbon, Argon, Hydrogen, Flash, Pro), Google DeepMind, and Google as an AI lab.
+  group: Google
+meta-models:
+  title: Meta models
+  about: Muse and Meta's models (Muse Wonderful, Muse Spark, Llama), and Meta (Facebook) as an AI lab.
+  group: Meta
+xai-models:
+  title: xAI and Grok
+  about: Grok and xAI's models, Grok on X (Twitter), and xAI as a lab.
+  group: xAI
 other-models:
   title: Other labs' models
-  about: Gemini, Grok, Muse and others, including Theo's running jokes about them.
+  about: Models from labs without their own topic (not Anthropic, OpenAI, Google, Meta or xAI, and not open-weights labs).
+  group: Across labs
 open-weights-and-local:
   title: Open weights and local models
-  about: Chinese open models, running models locally, fine-tuning and de-censoring.
+  about: Open-weights models without their own topic (Qwen, Mistral, MiniMax, MiMo, Llama), running models locally, fine-tuning and de-censoring.
+  group: Open-weights labs
+kimi-models:
+  title: Kimi (Moonshot)
+  about: Moonshot AI's Kimi models (K2, K3 and their variants) and Moonshot as a lab.
+  group: Open-weights labs
+deepseek-models:
+  title: DeepSeek
+  about: DeepSeek's models and DeepSeek as a lab.
+  group: Open-weights labs
+glm-models:
+  title: GLM (Z.ai)
+  about: Z.ai's GLM models, its coding plans, and Z.ai (Zhipu) as a lab.
+  group: Open-weights labs
 subscriptions-and-limits:
   title: Subscriptions, limits and pricing
   about: Claude and ChatGPT plans, usage limits, resets, API vs subscription value.
+  group: Across labs
 t3-code:
   title: T3 Code
   about: The open source agentic development environment Theo's team builds, its features and growth.
+  group: Theo's work
 harnesses:
   title: Harnesses and agent tooling
   about: What harnesses and agent interfaces are, how they differ, and whether the choice matters.
+  group: Agents and tooling
 claude-code:
   title: Claude Code
   about: Anthropic's coding agent itself, its features, changes, limits and how Theo uses it.
+  group: Anthropic
 codex:
   title: Codex
   about: OpenAI's coding agent and app itself, its features, changes and how Theo uses it.
+  group: OpenAI
 mcp:
   title: MCP
   about: The Model Context Protocol, MCP servers and tools, and whether they're worth it.
+  group: Agents and tooling
 model-comparisons:
   title: Model comparisons
   about: Head-to-head comparisons across labs, benchmarks between models, and which model to use for what.
+  group: Across labs
 agent-friendly-codebases:
   title: Agent-friendly codebases
   about: Keeping codebases easy for agents to work in ("gardening"), fixing causes over symptoms.
+  group: Agents and tooling
 code-review:
   title: Code review at agent scale
   about: How PRs get reviewed and merged when agents write most of the code.
+  group: Agents and tooling
 verification-and-evals:
   title: Verification and evals
   about: Giving agents ways to check their work, evals, benchmarks, hill climbing against a score.
+  group: Agents and tooling
 long-running-agents:
   title: Long-running agents
   about: Multi-day agent runs, TS Rust, Lust, the Skate clone, what makes them work.
+  group: Agents and tooling
 compute-and-infra:
   title: Compute and infrastructure
   about: CI, VMs, build speed, remote machines, the compute agents need.
+  group: Agents and tooling
 distillation-and-lab-secrecy:
   title: Distillation and lab secrecy
   about: Hidden reasoning, encrypted sub-agent prompts, account verification, labs protecting their data.
+  group: Across labs
 safety-and-alignment:
   title: Safety and alignment
   about: Safeguards, refusals, misalignment, ZDR and enterprise data policies.
+  group: Across labs
 design-and-ui:
   title: Design and UI with agents
   about: Getting good UI out of models, design skills, judging design.
+  group: Agents and tooling
 engineering-careers:
   title: The engineer's role
   about: How the job of a software engineer is changing, Theo's own career history.
+  group: Software and the industry
 agent-skills:
   title: Agent skills
   about: Skills for coding agents, the ones Theo writes and shares, and how they change what agents can do.
+  group: Agents and tooling
 react-native:
   title: React Native and mobile
   about: React Native, Expo and building mobile apps, including whether AI changes the case for them.
+  group: Software and the industry
 ai-watermarking:
   title: AI watermarking
   about: Marking and detecting AI-generated content, and Theo's view on whether it can work.
+  group: Across labs
 open-source:
   title: Open source and GitHub
   about: Open source as a business and how it is funded, GitHub's reliability and the alternatives (Codeberg, GitLab), fake stars, git and source control.
+  group: Software and the industry
 security:
   title: Security
   about: Exploits found by AI, supply-chain attacks on npm and GitHub, leaks, and what models like Mythos mean for software security.
+  group: Software and the industry
 web-dev:
   title: Web dev and the JS toolchain
   about: Frameworks (Next.js, TanStack), Vite, Bun, npm and dependencies, JavaScript bloat, databases, hosting platforms, Electron, logging, and which tools agents pick.
+  group: Software and the industry
 ai-business:
   title: The AI business
   about: AI labs' revenue, profits and valuations, ads in AI products, energy and water use, and where the industry is heading.
+  group: Across labs
 theo-channel:
   title: Theo's channel and business
   about: Theo's YouTube channel and how it works, sponsorships and which he turns down, creators and brand deals, and how T3 Chat came about.
+  group: Theo's work
 platforms-and-regulation:
   title: Platforms and regulation
   about: Apple and Google as platform owners, app store fees and antitrust rulings, software laws like age verification, and copyright takedowns.
+  group: Software and the industry
 be-nice:
   title: Be nice
   about: Theo asking his audience not to harass or pile on maintainers, lab employees and other creators, and to be decent to the people who build the things they use.
@@ -101,7 +155,7 @@ obsidian:
 model-picks:
   title: Theo's pick
   about: Which model Theo crowns the best or uses as his default, across every lab, and how long each one lasts.
-  from: [anthropic-models, openai-models, other-models, open-weights-and-local, model-comparisons]
+  from: [anthropic-models, openai-models, google-models, meta-models, xai-models, other-models, open-weights-and-local, model-comparisons]
   style: joke
 coding-agent-picks:
   title: Codex or Claude Code
@@ -121,7 +175,7 @@ skills-in-or-out:
 gemini:
   title: Gemini
   about: Theo's verdicts on Google's Gemini models, from nobody uses it to the jester in his orchestrator. Only Gemini moments count.
-  from: [other-models]
+  from: [google-models]
   style: joke
 railway:
   title: Railway
