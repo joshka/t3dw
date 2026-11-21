@@ -20,9 +20,9 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 
 ## Message to Theo (draft, not sent)
 
-> hey Theo - I built this to scratch my own itch. I don't have the time / attention to watch all your stuff every week, so I made something that digests each video: what you said, what's worth watching, timestamps, how your takes change over time, your sponsors (with your links).
+> hey Theo - I don't have the time / attention for two or 3 hours of theo each week, so I built t3dw.joshka.net to scratch my own itch. it digests each video: what you said, what's worth watching, timestamps, how your takes change over time, your sponsors (with your links).
 >
-> https://t3dw.joshka.net (behind a login for now, what email should I add?)
+> it's behind a login for now, what email should I add?
 >
 > curious if you:
 > a) care about it
