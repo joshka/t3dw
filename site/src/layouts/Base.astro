@@ -64,6 +64,16 @@ const nav = [
       <b>j</b>/<b>k</b> next/previous · <b>o</b> or <b>Enter</b> expand/collapse · <b>O</b> expand/collapse all · <b>/</b> search · <b>?</b> toggle this help
     </div>
     <script>
+      // phones: the nav scrolls sideways; bring the current page's link into view (no vertical scroll)
+      {
+        const nav = document.querySelector<HTMLElement>("header.site nav");
+        const cur = nav?.querySelector<HTMLElement>("a[aria-current]");
+        if (nav && cur && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2;
+        // fade the left edge too once links are scrolled off it
+        const edge = () => nav?.classList.toggle("scrolled", nav.scrollLeft > 4);
+        edge();
+        nav?.addEventListener("scroll", edge, { passive: true });
+      }
       // j/k move between [data-nav] blocks (videos on the feed, segments on a video page); o toggles the block's details.
       const items = [...document.querySelectorAll<HTMLElement>("[data-nav]")];
       let cur = -1;

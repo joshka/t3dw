@@ -99,16 +99,6 @@ header.site nav a{color:var(--mut)}
 header.site nav a[aria-current]{color:var(--fg)}
 .keys-hint{margin-left:auto;color:var(--mut);font-size:.78rem}
 .keys-hint b{color:var(--fg2);font-weight:600}
-/* phones: the nav wraps instead of pushing the page sideways, and the keyboard hint goes (no keyboard) */
-@media (max-width:700px){
-  body{padding:0 1rem}
-  header.site{flex-wrap:wrap;gap:.3rem 1rem}
-  header.site nav{flex-wrap:wrap;gap:.2rem .9rem}
-  .keys-hint{display:none}
-  [data-nav].current::before{left:-.6rem}
-  .topic-row{grid-template-columns:1fr}
-  .tname{grid-row:auto}
-}
 footer.site{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--faint);color:var(--mut);font-size:.8rem;max-width:52rem}
 .crumbs{display:flex;justify-content:space-between;font-size:.85rem;margin:0 0 .5rem}
 .crumbs a{color:var(--mut)}
@@ -225,3 +215,18 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .shits{max-width:52rem}
 .stake{display:block;color:var(--mut);font-size:.82rem}
 .sponsors .month{margin-top:2rem}
+
+/* phones (last, so these win): one-row header with a sideways-scrolling nav, no keyboard hint (no keyboard), stacked rows */
+@media (max-width:700px){
+  body{padding:0 1rem}
+  header.site{gap:1rem;align-items:center}
+  /* one row: the nav scrolls on its own (the page never does), fading at the right edge to show there's more */
+  header.site nav{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;gap:1rem;scrollbar-width:none;
+    -webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}
+  header.site nav::-webkit-scrollbar{display:none}
+  header.site nav.scrolled{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent)}
+  .keys-hint{display:none}
+  [data-nav].current::before{left:-.6rem}
+  .topic-row{grid-template-columns:1fr}
+  .tname{grid-row:auto}
+}
