@@ -18,11 +18,12 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 4. Check the live site: `curl -s https://t3dw.joshka.net/ | grep robots` shows the noindex tag, `/about/` loads, search works.
 5. Every push from `pnpm sync` then redeploys. Preview builds are off, since previews would sit outside the Access login.
 
-## Message to Theo (draft, not sent)
+## Message to Theo (sent on X, 2026-11-20, 9:45 PM)
 
 > hey Theo - I don't have the time / attention for two or 3 hours of theo each week, so I built [t3dw.joshka.net](https://t3dw.joshka.net) to scratch my own itch. it digests each video: what you said, what's worth watching, timestamps, how your takes change over time, your sponsors (with your links).
 >
 > it's behind a login for now, what email should I add?
+> I've invited you to the github repo if you'd prefer to take a look that way.
 >
 > curious if you:
 > a) care about it
@@ -30,8 +31,10 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 > c) would want to do this yourself
 >
 > no pressure either way, happy to keep it private.
->
-> Josh
+
+Follow-up (9:47 PM): "To be clear - this is pure ACK/NAK - I understand the reasons for both and why you might choose them."
+
+Sent with a screenshot of the latest video's digest on the feed. Waiting on his reply.
 
 ## Only if Theo says yes
 
