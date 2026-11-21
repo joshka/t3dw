@@ -157,7 +157,8 @@ section.video:first-of-type h2{margin-top:1.25rem}
 .month-count,.mcount{margin-left:.4rem}
 .month:has(+ section.video){margin:3rem 0 -.5rem}
 body:not(.has-rail) main{max-width:68rem}
-@media (max-width:1180px){.with-rail{display:block}.rail{display:none}}
+/* the rail only when the feed keeps a ~60rem list column beside it; below that the list matters more */
+@media (max-width:1360px){.with-rail{display:block}.rail{display:none}.with-rail main{max-width:68rem}}
 
 /* phrases: one section per catchphrase, its moments as small date links */
 .phrase{margin:1.25rem 0 0}
@@ -200,7 +201,7 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .mention-toc{margin:.8rem 0 0}
 .mention-toc .mcount{margin-left:.15rem}
 /* groups in three fixed columns (stacking when narrow), each group kept whole */
-.mention-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:0 3rem;align-items:start;margin-top:1.75rem}
+.mention-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr));gap:0 3rem;align-items:start;margin-top:1.75rem}
 .mention-cols .mentions{padding-bottom:1.75rem}
 .mention-cols .mentions .month{margin:0 0 .4rem}
 /* a mention's videos: date column then title, like the predictions list */
