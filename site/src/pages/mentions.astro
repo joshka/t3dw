@@ -23,16 +23,17 @@ for (const x of groups) {
   <p class="hint">
     Products, projects and people that come up in Theo's videos. Each name links to it; open a row for the videos it comes up in, each opening the moment in the outline.
   </p>
+  <p class="sortbar" hidden>Sort: <button type="button" data-sort="name">A–Z</button> · <button type="button" data-sort="count">Most videos</button> · <button type="button" data-sort="latest">Latest</button></p>
   <p class="chips mention-toc">{groups.map(({ g, rows }) => <a class="chip" href={`#${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{g} <span class="mcount">{rows.length}</span></a>)}</p>
   <div class="mention-cols">
   {cols.map((col) => (
   <div>
   {
     col.map(({ g, rows }) => (
-      <section class="mentions" id={g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}>
+      <section class="mentions" id={g.toLowerCase().replace(/[^a-z0-9]+/g, "-")} data-sortable>
         <p class="month">{g} <span class="month-count">{rows.length}</span></p>
         {rows.map(({ m, hits }) => (
-          <details id={m.slug} data-nav>
+          <details id={m.slug} data-nav data-name={m.name} data-count={hits.length} data-latest={hits[0].v.date}>
             <summary>
               <span class="txt">
                 <a href={m.url}>{m.name}</a> <span class="mcount">{hits.length} {hits.length === 1 ? "video" : "videos"} · latest {shortDate(hits[0].v.date)}</span>

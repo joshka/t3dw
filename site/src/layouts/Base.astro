@@ -64,6 +64,37 @@ const nav = [
       <b>j</b>/<b>k</b> next/previous · <b>o</b> or <b>Enter</b> expand/collapse · <b>O</b> expand/collapse all · <b>/</b> search · <b>?</b> toggle this help
     </div>
     <script>
+      // Sortable indexes (topics, mentions, sponsors): rows carry data-name / data-count / data-latest, and the
+      // sort bar reorders the rows inside each [data-sortable] list (so groups and columns stay put). The choice is
+      // remembered per page; without JS the server order (A-Z) stands and the bar stays hidden.
+      {
+        const bar = document.querySelector<HTMLElement>(".sortbar");
+        if (bar) {
+          const key = `t3dw-sort:${location.pathname}`;
+          const by: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+            name: (a, b) => (a.dataset.name ?? "").localeCompare(b.dataset.name ?? "", "en", { sensitivity: "base" }),
+            count: (a, b) => Number(b.dataset.count) - Number(a.dataset.count) || by.name(a, b),
+            latest: (a, b) => (b.dataset.latest ?? "").localeCompare(a.dataset.latest ?? "") || by.name(a, b),
+          };
+          const apply = (mode: string) => {
+            if (!by[mode]) mode = "name";
+            for (const list of document.querySelectorAll<HTMLElement>("[data-sortable]")) {
+              const rows = [...list.children].filter((e): e is HTMLElement => e instanceof HTMLElement && e.dataset.name !== undefined);
+              rows.sort(by[mode]).forEach((r) => list.append(r));
+            }
+            for (const btn of bar.querySelectorAll<HTMLButtonElement>("button")) btn.setAttribute("aria-pressed", String(btn.dataset.sort === mode));
+            try { localStorage.setItem(key, mode); } catch {}
+          };
+          bar.addEventListener("click", (e) => {
+            const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-sort]");
+            if (btn) apply(btn.dataset.sort!);
+          });
+          let saved = "name";
+          try { saved = localStorage.getItem(key) ?? "name"; } catch {}
+          apply(saved);
+          bar.hidden = false;
+        }
+      }
       // phones: the nav scrolls sideways; bring the current page's link into view (no vertical scroll)
       {
         const nav = document.querySelector<HTMLElement>("header.site nav");

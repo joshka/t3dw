@@ -18,10 +18,11 @@ const serious = rows.filter((t) => !t.style);
 <Base title="Topics">
   <h1>Topics</h1>
   <p class="hint">Each topic follows what Theo has said about it across videos, oldest first.</p>
-  <div class="topic-list">
+  <p class="sortbar" hidden>Sort: <button type="button" data-sort="name">A–Z</button> · <button type="button" data-sort="count">Most videos</button> · <button type="button" data-sort="latest">Latest</button></p>
+  <div class="topic-list" data-sortable>
     {
       serious.map((t) => (
-        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
+        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav data-name={t.title} data-count={t.videos} data-latest={t.last ?? ""}>
           <span class="tname">{t.title} <span class="tag-name">#{t.slug}</span></span>
           <span class="tabout">{t.about}</span>
           <span class="tcount">
@@ -33,10 +34,10 @@ const serious = rows.filter((t) => !t.style);
   </div>
   <h2 class="topics-jokes">Running jokes and mantras</h2>
   <p class="hint">The things he keeps saying, and the things he keeps changing his mind about, as dated lists.</p>
-  <div class="topic-list">
+  <div class="topic-list" data-sortable>
     {
       jokes.map((t) => (
-        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav>
+        <a class="topic-row" href={href(`/topics/${t.slug}/`)} data-nav data-name={t.title} data-count={t.videos} data-latest={t.last ?? ""}>
           <span class="tname">{t.title} <span class="tag-name">#{t.slug}</span></span>
           <span class="tabout">{t.about}</span>
           <span class="tcount">{t.style === "joke" ? "running joke" : "mantra"}{t.last && ` · latest ${shortDate(t.last)}`}</span>

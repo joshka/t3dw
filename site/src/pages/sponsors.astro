@@ -35,13 +35,14 @@ const groups = [
   <p class="hint">
     Who sponsored Theo's videos and the companies he says he has invested in. Each name links through his own sponsor link; open a row for every video, with his take on it, and ▶ jumps to the read on YouTube.
   </p>
+  <p class="sortbar" hidden>Sort: <button type="button" data-sort="name">A–Z</button> · <button type="button" data-sort="count">Most videos</button> · <button type="button" data-sort="latest">Latest</button></p>
   <p class="chips mention-toc">{groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title} <span class="mcount">{g.rows.length}</span></a>)}</p>
   {
     groups.map((g) => (
-      <section class="mentions sponsors" id={g.id}>
+      <section class="mentions sponsors" id={g.id} data-sortable>
         <p class="month">{g.title} <span class="month-count">{g.rows.length}</span></p>
         {g.rows.map((r) => (
-          <details id={`s-${r.slug}`} data-nav>
+          <details id={`s-${r.slug}`} data-nav data-name={r.name} data-count={r.hits.length} data-latest={r.hits[0].v.date}>
             <summary>
               <span class="txt">
                 {r.url ? <a href={r.url} rel="sponsored noopener">{r.name}</a> : <b>{r.name}</b>}
