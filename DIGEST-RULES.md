@@ -71,6 +71,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 ## Layout
 
 - The site is Astro (`site/`); styles live in `site/src/styles/digest.css`.
+- Every page shares the feed's frame (92rem: the content column plus the timeline rail), so the header never moves between pages, and every page's content column is the feed's list column (Josh, 2026-11-20: the whole site should be the main page's width).
 - Keep the list column wide (68rem at 15px). Josh prefers long lines for lists because the part that matters is in the first few words, so point lines should mostly fit on one line.
 - Only running prose is narrower: the expanded detail (~46rem) and the summary paragraph (~52rem).
 - Points have a marker column: a blue `›` (rotates when open) means there's more to read, and a grey `·` means the line is complete.

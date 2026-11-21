@@ -10,7 +10,7 @@ const months = [...Map.groupBy(videos, (v) => monthOf(v.date))];
 
 <Base>
   <h1>Theo's videos, digested</h1>
-  <p class="hint">Newest first. Each line is one point, click it for detail, ▶ jumps to that moment in the video.</p>
+  <p class="hint">Newest first. Each line is one point: open it for detail, and ▶ jumps to that moment in the video.</p>
   {
     months.map(([month, vs]) => (
       <Fragment>

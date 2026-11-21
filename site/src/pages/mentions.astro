@@ -21,7 +21,7 @@ for (const x of groups) {
 <Base title="Mentions" description="Products, projects and people Theo mentions, with links and every video they come up in.">
   <h1>Mentions</h1>
   <p class="hint">
-    Products, projects and people that come up in Theo's videos. The name links to it; open a row for every video it comes up in, linked to the moment in the outline.
+    Products, projects and people that come up in Theo's videos. Each name links to it; open a row for the videos it comes up in, each opening the moment in the outline.
   </p>
   <p class="chips mention-toc">{groups.map(({ g, rows }) => <a class="chip" href={`#${g.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}>{g} <span class="mcount">{rows.length}</span></a>)}</p>
   <div class="mention-cols">
