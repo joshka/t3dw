@@ -8,7 +8,8 @@ const rows = topics
     return { ...t, videos: tl.length, segments: tl.reduce((n, x) => n + x.segments.length, 0), last: tl.at(-1)?.video.date };
   })
   .filter((t) => t.segments > 0)
-  .sort((a, b) => b.segments - a.segments);
+  // A-Z, like the mentions and sponsors indexes; each row still shows its size
+  .sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base" }));
 // running jokes and mantras get their own list below the topics; they're a different kind of page
 const jokes = rows.filter((t) => t.style);
 const serious = rows.filter((t) => !t.style);
