@@ -1,0 +1,77 @@
+{
+  "id": "B2rFx4Fy1us",
+  "tldr": "Theo has stopped betting on open weight models and thinks the gap to closed labs will keep growing.",
+  "watch": "<b>Skim 11:58–18:26</b> for the T3 Code usage data and Max Bench",
+  "summary": "Theo says open weight models were level with closed ones in January 2025, when DeepSeek R1 beat o1, and will never be that close again. Open models get 0.5% of turns in T3 Code, and Max Bench shows many of them lose big chunks of their scores when public benchmark tasks are slightly changed. He gives three causes. US closed labs add compute faster, Anthropic and OpenAI have made distillation much harder, and Anthropic's models now speed up its own AI research in ways that can't be distilled. He points to the growing gap between Anthropic and OpenAI as proof that recursive self-improvement alone opens a gap. He hopes he's wrong but will ignore open models until shown otherwise.",
+  "points": [
+    {
+      "t": 167,
+      "lead": "The gap will keep growing.",
+      "text": "Open models fully caught up in January 2025 and will never be that close again",
+      "detail": "He has stopped betting on good open weight models."
+    },
+    {
+      "t": 505,
+      "lead": "No open model handles long tasks.",
+      "text": "Nothing open matches the long-running sub-agent coherence Fable 5 brought in June",
+      "detail": "Kimi K3.1 Pro can't do it, five months on. He says benchmarks measure the dimensions where open models do well and miss this one."
+    },
+    {
+      "t": 649,
+      "lead": "Index change hit open models hardest.",
+      "text": "Artificial Analysis's new index cost closed models 2.4 points on average, open models 13",
+      "detail": "He rejects the conspiracy claims and says the new numbers make more sense, such as Astra now ranking above Muse Wonderful."
+    },
+    {
+      "t": 718,
+      "lead": "Almost nobody uses them in T3 Code.",
+      "text": "0.5% of turns, 0.7% of tokens, installs ever using one fell from 16% to 6%",
+      "detail": "He says T3 Code does more tokens a day than Open Router, whose open model usage comes mostly from free tiers."
+    },
+    {
+      "t": 896,
+      "lead": "Changed tasks expose benchmaxxing.",
+      "text": "On Max Bench, Opus 5.5 held its score while DeepSeek V4.1 Flash fell almost 30 points",
+      "detail": "Justin Lo's Max Bench tweaks the 89 public Deep SWE tasks. GLM 5.3 fell 12 points and DeepSeek V4 Flash lost half its score. One open model got a perfect Skate Bench score, then zero when he doubled the questions ([16:47](https://youtu.be/B2rFx4Fy1us?t=1007))."
+    },
+    {
+      "t": 1106,
+      "lead": "Compute grows faster for closed labs.",
+      "text": "US labs scale GPUs 2 to 4x a year versus 1.5 to 2x for import-banned Chinese labs",
+      "detail": "He calls this an exponential gap, since more compute keeps producing better models."
+    },
+    {
+      "t": 1381,
+      "lead": "Distillation is now needed for agent behavior.",
+      "text": "Opus 5.5 and Fable 5.2 use read/edit file tools under 1% of the time, writing scripts instead",
+      "detail": "Labs need real agent histories to make synthetic training data. He thinks Anthropic won its war on distillation and degrades Opus reasoning traces on purpose. Orca Router reports stolen API keys being resold, which he says is really about logging requests and selling the data ([25:40](https://youtu.be/B2rFx4Fy1us?t=1540))."
+    },
+    {
+      "t": 1723,
+      "lead": "Kimi now distills OpenAI.",
+      "text": "Kimi K3.1 Pro's UI demos look nearly identical to GPT-6 Astra's",
+      "detail": "OpenAI now sends sub-agent prompts in Codex as encrypted blobs so they can't be read ([30:12](https://youtu.be/B2rFx4Fy1us?t=1812))."
+    },
+    {
+      "t": 1925,
+      "lead": "Anthropic is accelerating.",
+      "text": "METR estimates capability growth at about 2x the 2024–2025 pace, range 1.3x to 3x",
+      "detail": "Anthropic staff self-reported speedups went from 20 to 25% on Sonnet 3.7 to about 5x on Mythos 5 and 12x on the unreleased model four."
+    },
+    {
+      "t": 2087,
+      "lead": "Research skills can't be distilled.",
+      "text": "Anthropic blocks AI research tasks at the API and in Claude Code",
+      "detail": "Open labs can only distill coding behavior. With all three gaps at once, he thinks open models won't compete going forward."
+    },
+    {
+      "t": 2292,
+      "lead": "OpenAI already shows the effect.",
+      "text": "OpenAI has more GPUs but no models that improve models, and falls further behind Anthropic",
+      "detail": "Law changes, new distillation methods or new training methods could prove him wrong."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-11-23",
+  "reviewed": false
+}
