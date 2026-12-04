@@ -1,0 +1,59 @@
+{
+  "id": "kbLKROuv27g",
+  "tldr": "PNG got its first spec update in 20 years, adding HDR, official APNG and EXIF support.",
+  "watch": "<b>Skim 8:27–20:44</b> for HDR, APNG and EXIF",
+  "summary": "The PNG spec has been updated for the first time in over 20 years. The W3C timed text group needed HDR in PNG, and Adobe, Apple, BBC, Comcast, NBCUniversal, Google and MovieLabs joined the work. The new spec adds HDR through a four-byte CICP color space label, makes animated PNG official, and adds EXIF metadata. Chrome, Safari, Firefox, Photoshop, DaVinci Resolve and Avid already support it, and a fifth edition will work on compression. Theo calls it an obvious win for anything already using PNG, but still serves AVIF and WebP to users until compression improves.",
+  "points": [
+    {
+      "t": 163,
+      "lead": "Subtitles revived PNG.",
+      "text": "The W3C timed text group needed HDR, and big media companies joined in",
+      "detail": "The last spec came out 3.5 years before the first iPhone. The new spec defines the image/png and image/apng media types."
+    },
+    {
+      "t": 322,
+      "lead": "PNG for archives, not for users.",
+      "text": "Lossy formats degrade on every re-encode, but serve far smaller files",
+      "detail": "The US Library of Congress and other national archives recommend PNG. In his background removal tool, previews load at 8.3 KB while the source PNG is 3.83 MB ([7:17](https://youtu.be/kbLKROuv27g?t=437))."
+    },
+    {
+      "t": 577,
+      "lead": "PNG finally supports HDR.",
+      "text": "Exporting an HDR camera image to PNG used to throw the HDR away",
+      "detail": "He recommends Digital Foundry's Death Stranding video as an HDR demo ([8:51](https://youtu.be/kbLKROuv27g?t=531))."
+    },
+    {
+      "t": 782,
+      "lead": "HDR uses a four-byte CICP label.",
+      "text": "The color space tag from video, already used by AVIF and JPEG XL",
+      "detail": "Four numbers, one byte each, cover color primaries, transfer characteristics and more. Chris Lilley, a PNG co-author, explains it in his article."
+    },
+    {
+      "t": 946,
+      "lead": "HDR is backward compatible.",
+      "text": "Viewers without support show a slightly washed-out image",
+      "detail": ""
+    },
+    {
+      "t": 968,
+      "lead": "Animated PNG is now official.",
+      "text": "APNG, a Mozilla proposal ffmpeg wouldn't support, is in the spec",
+      "detail": "He finds it useful as a lossless transfer format, like a 30 to 40 MB animated Twitch emote from an animator. \"We shouldn't be loading 40 megs when we can be loading 40 kilobytes.\""
+    },
+    {
+      "t": 1130,
+      "lead": "EXIF support added.",
+      "text": "Converting to PNG no longer reliably strips image metadata",
+      "detail": ""
+    },
+    {
+      "t": 1177,
+      "lead": "Support is already broad.",
+      "text": "Chrome, Safari, Firefox, Photoshop, DaVinci Resolve and Avid support it",
+      "detail": "The fourth edition will improve HDR/SDR interop, and the fifth will target compression."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
