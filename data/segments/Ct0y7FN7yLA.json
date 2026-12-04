@@ -1,0 +1,383 @@
+{
+  "video": {
+    "id": "Ct0y7FN7yLA",
+    "title": "Was I wrong about Cloudflare?",
+    "url": "https://youtu.be/Ct0y7FN7yLA",
+    "date": "2025-10-04",
+    "duration": 1858,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Context and benchmarks"
+      },
+      {
+        "start": 110,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 218,
+        "title": "Addressing misconceptions"
+      },
+      {
+        "start": 328,
+        "title": "Technical architecture"
+      },
+      {
+        "start": 643,
+        "title": "Test suite implementation"
+      },
+      {
+        "start": 924,
+        "title": "Performance results"
+      },
+      {
+        "start": 1213,
+        "title": "Price and use cases"
+      },
+      {
+        "start": 1400,
+        "title": "Variability investigation"
+      },
+      {
+        "start": 1627,
+        "title": "Business transparency"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Responding to claims Cloudflare beats Vercel",
+      "summary": "Theo says he must punch down, defend Vercel and do math after another YouTuber claimed Cloudflare is three times faster than Vercel and accused him of lying. He notes he has lost more money than he made on Vercel and has found Cloudflare nicer to work with lately.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Dane",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Theo has lost more money than he has made from Vercel, and being tied to the brand has hurt him.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 219,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla is pitched as a multicloud platform using Cloudflare for CDN, DNS and firewall and Google Cloud for servers and databases, deploying from GitHub, GitLab or Bitbucket with one-click CDN. It offers templates from Django to Next.js and $50 of credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Kinsta",
+        "Cloudflare",
+        "Google Cloud"
+      ],
+      "claims": []
+    },
+    {
+      "start": 219,
+      "end": 273,
+      "title": "The accusation about CPU-bound SSR claims",
+      "summary": "Theo restates his original claim that Vercel is two to six times faster than Cloudflare for CPU-intensive server-side rendering. He says he had benchmarked this before and has published a new open source benchmark suite.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 227,
+          "text": "For CPU-intensive server-side rendering, Vercel is two to six times faster than Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 273,
+      "end": 318,
+      "title": "The rival sine and cosine benchmark",
+      "summary": "The other video's benchmark computes sine and cosine floating point math 100 million times. Theo points out its performance.now timing code does not work on Cloudflare.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 318,
+      "end": 501,
+      "title": "Workerd isolates versus Lambda Firecracker VMs",
+      "summary": "Theo draws the stack from CPU to code and explains Lambda and Firecracker isolate at the OS level while Cloudflare's workerd isolates inside a shared V8 instance. That makes Cloudflare cheaper but caps workers at about 128MB of RAM, while his Vercel functions were set to 4GB.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "workerd",
+        "AWS Lambda",
+        "Firecracker",
+        "V8",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 457,
+          "text": "Cloudflare is cheaper because it runs code in an existing V8 instance instead of spinning up a VM per request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 501,
+      "end": 634,
+      "title": "Spectre and frozen timers on Cloudflare",
+      "summary": "Because isolates share a V8 instance, Spectre-style timing side channel attacks are a risk, so Cloudflare freezes performance.now and Date.now until an IO boundary. Theo had to benchmark round-trip time instead of server-side duration.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Spectre",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 567,
+          "text": "On Cloudflare, timing CPU-bound work with performance.now returns zero because timers only advance at IO boundaries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 704,
+      "title": "Results of the rival benchmark",
+      "summary": "The other video measured Cloudflare averaging about 9.3 seconds and Vercel about 38 seconds. Theo notes it used Vercel's standard function size even though Vercel lets you raise resources.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 704,
+      "end": 907,
+      "title": "Theo's benchmark suite and Node compatibility",
+      "summary": "The suite renders a heavy prime, Fibonacci and random data component with Next.js (Cloudflare via OpenNext), buildless vanilla React SSR, a SvelteKit port by Ben, plain HTML, a copied sine bench and an integer math bench. He argues nobody does floating point math in server JS, and Vercel's full Node lets you call native Go or Rust binaries while workerd only polyfills part of Node.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Next.js",
+        "OpenNext",
+        "React",
+        "SvelteKit",
+        "Wrangler",
+        "Claude",
+        "Cloudflare",
+        "Vercel",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 840,
+          "text": "Heavy floating point math on the server should be done in a native language called from Node, not in JavaScript.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 729,
+          "text": "Wrangler is a good first-class CLI, while the Cloudflare dashboard is rough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 907,
+      "end": 1132,
+      "title": "Benchmark results across frameworks",
+      "summary": "After Cloudflare's recommended changes, Vercel was 5x faster on Next.js, 3.5x on vanilla React SSR, 2.59x on SvelteKit and 1.5x on the sine bench, which hit 3x in Cloudflare's favour with their account optimizations. Plain HTML was 1.06x, which he calls a tie.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Next.js",
+        "React",
+        "SvelteKit"
+      ],
+      "claims": [
+        {
+          "t": 930,
+          "text": "Vercel was about five times faster than Cloudflare on the Next.js render bench.",
+          "kind": "claim"
+        },
+        {
+          "t": 998,
+          "text": "Vercel was 3.5 times faster on vanilla React SSR and 2.59 times faster on SvelteKit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1132,
+      "end": 1200,
+      "title": "Cloudflare variability and performance tiers",
+      "summary": "Cloudflare response times varied by one to three seconds per test on free and pro accounts, and Ben's free-tier SvelteKit deploy kept timing out. Rerunning Vercel on standard instead of performance machines cost only 10 to 30 percent.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 1155,
+          "text": "Vercel's standard functions were only 10 to 30 percent slower than performance functions in these tests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1200,
+      "end": 1401,
+      "title": "Why pick Cloudflare anyway",
+      "summary": "Cloudflare is cheaper and bills on CPU time rather than wall clock, which suits AI workloads waiting on tokens, though Vercel's fluid compute makes Lambda cheaper than raw AWS. Theo also credits Wrangler, alignment with company values, and Cloudflare's support, while saying nobody likes Cloudflare sales.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Wrangler",
+        "AWS Lambda",
+        "Fluid Compute"
+      ],
+      "claims": [
+        {
+          "t": 1223,
+          "text": "Cloudflare's CPU-time billing is a better model for AI workloads that wait on third-party token generation.",
+          "kind": "claim"
+        },
+        {
+          "t": 1268,
+          "text": "With fluid compute, running Lambda through Vercel is cheaper than AWS directly for most workloads.",
+          "kind": "claim"
+        },
+        {
+          "t": 1311,
+          "text": "Building a modern framework app is much easier on Vercel than Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1401,
+      "end": 1624,
+      "title": "Sine bench theory and 13-second spikes",
+      "summary": "A Cloudflare theory is that a newer V8 speeds float math, but it is untested. Dane explained that load from one client hits one single-threaded worker per colo and bursty traffic did not trigger scaling, causing spikes like 2.3s CPU with 13s wall time; Theo says real apps are bound by database proximity.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "V8",
+        "Dane"
+      ],
+      "claims": [
+        {
+          "t": 1558,
+          "text": "Most server-side JavaScript workloads are bound by database latency, so the best server is the one closest to the database.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1624,
+      "end": 1757,
+      "title": "Defending his sponsorship model",
+      "summary": "Theo says he has two full-time channel staff plus part-timers and a business to fund. After the Vercel breakup he moved to one clearly timed ad per video, and nothing outside the ad is paid; he may drop his joke ad transitions.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Vercel",
+        "Linus Tech Tips"
+      ],
+      "claims": [
+        {
+          "t": 1690,
+          "text": "Nobody can pay Theo to talk or not talk about them outside of the one marked ad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1757,
+      "end": 1860,
+      "title": "Thanks and closing on the rival creator",
+      "summary": "Theo thanks Dane at Cloudflare and Ben for help, says a single sine benchmark is not due diligence, and hopes more tech creators enter the space despite the attack.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Cloudflare",
+        "Dane",
+        "Ben"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Multicloud platform using Cloudflare for CDN and DNS and Google Cloud for servers, with Git deploys, one-click CDN, many templates and $50 credit."
+    }
+  ]
+}
