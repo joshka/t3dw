@@ -58,7 +58,7 @@ Deployed on Cloudflare with the About page, OG cards, a 404 page, canonical link
    - how to report an error
    - a contact for Theo or a sponsor to ask for changes or removal
    Link it from the footer, along with the repo.
-2. **`noindex` meta tag** behind an env var, on by default; `NOINDEX=0` lifts it and builds the sitemap.
+2. **`noindex` meta tag** behind an env var. Off by default since launch (2026-12-03); `NOINDEX=1` turns it on and drops the sitemap.
 3. **Deploy:** `wrangler.jsonc` serving `site/dist` as Cloudflare static assets, with Workers Builds on push (build command `pnpm build`). The build needs no secrets, because it reads only `data/`.
 4. **Message to Theo:** sent 2026-11-20 (the link, what it is, the sponsor line, the offer to change or remove anything). No reply.
 
@@ -85,7 +85,7 @@ Done (2026-11-20):
    - fix a digest (and say which timestamp backs the change)
    - add a glossary name
    - propose a topic
-3. **"Something not quite right?" link** on every video page, opening a GitHub issue prefilled with the video, its digest file and blanks for the timestamp and what he said. Built; it shows when the site is built with `REPO_PUBLIC=1`.
+3. **"Something not quite right?" link** on every video page, opening a GitHub issue prefilled with the video, its digest file and blanks for the timestamp and what he said. Built; on by default, `REPO_PUBLIC=0` hides it.
 4. **A merged correction sets `reviewed: true`**, which protects it from regeneration.
 
 ### Later, or only if needed

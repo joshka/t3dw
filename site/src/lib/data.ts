@@ -103,10 +103,10 @@ export type Phrase = { slug: string; label: string; about: string; versus?: stri
 export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DATA, "phrases.json")) ? json("phrases.json") : { videos: 0, phrases: [] };
 export const videoById = new Map(videos.map((v) => [v.id, v]));
 
-// "Something not quite right?" links open a prefilled GitHub issue. On with REPO_PUBLIC=1 (the deployed build),
+// "Something not quite right?" links open a prefilled GitHub issue. Off with REPO_PUBLIC=0,
 // so a fork or a private copy doesn't link to issues it can't take.
 export const REPO = "https://github.com/joshka/t3dw";
-export const ISSUES = process.env.REPO_PUBLIC === "1";
+export const ISSUES = process.env.REPO_PUBLIC !== "0";
 export const issueUrl = (v: Video) => {
   const body = [
     `Video: ${v.title} (${v.date})`,

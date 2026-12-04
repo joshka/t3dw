@@ -12,6 +12,6 @@ export default defineConfig({
   trailingSlash: "ignore",
   // Extra hostnames the dev/preview server answers to, e.g. a machine's Tailscale name: ALLOWED_HOSTS=agents
   server: { allowedHosts: process.env.ALLOWED_HOSTS?.split(",").filter(Boolean) ?? [] },
-  // The sitemap only exists once the site may be indexed (NOINDEX=0, docs/LAUNCH.md); robots.txt points at it then.
-  integrations: [pagefind(), checkCards(), ...(process.env.NOINDEX === "0" ? [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })] : [])],
+  // NOINDEX=1 (a private copy) builds no sitemap; robots.txt points at it otherwise.
+  integrations: [pagefind(), checkCards(), ...(process.env.NOINDEX !== "1" ? [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })] : [])],
 });

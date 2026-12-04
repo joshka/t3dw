@@ -16,6 +16,5 @@ t3;dw is public (2026-12-03): the repo is public and the Cloudflare Access login
 
 ## Still to do
 
-- [ ] Set `REPO_PUBLIC=1` in the Workers Builds environment (the "Something not quite right?" issue link on video pages).
-- [ ] When ready for search traffic, set `NOINDEX=0`. Check `curl -s https://t3dw.joshka.net/robots.txt` shows the `Sitemap:` line and the sitemap lists the video pages.
+- [x] Issue links and indexing are on by default (2026-12-03). `REPO_PUBLIC=0` and `NOINDEX=1` turn them off for a private copy. Check `curl -s https://t3dw.joshka.net/robots.txt` shows the `Sitemap:` line.
 - [ ] After a deploy: a few pages, search, the 404 page (`/v/aaaaaaaaaaa/`), a link pasted into Discord or Slack, and `curl -sI https://t3dw.joshka.net/og/site.png | grep -i cache-control`.
