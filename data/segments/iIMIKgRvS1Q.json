@@ -1,0 +1,422 @@
+{
+  "video": {
+    "id": "iIMIKgRvS1Q",
+    "title": "I finally switched to Postgres.",
+    "url": "https://youtu.be/iIMIKgRvS1Q",
+    "date": "2025-07-04",
+    "duration": 1619,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Switching to Postgres"
+      },
+      {
+        "start": 123,
+        "title": "WorkOS sponsorship"
+      },
+      {
+        "start": 215,
+        "title": "The role of Vitess"
+      },
+      {
+        "start": 317,
+        "title": "PlanetScale Metal and IOPS"
+      },
+      {
+        "start": 633,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 915,
+        "title": "Convex migration results"
+      },
+      {
+        "start": 1038,
+        "title": "Why Postgres over MySQL"
+      },
+      {
+        "start": 1170,
+        "title": "Convex migration details"
+      },
+      {
+        "start": 1352,
+        "title": "The database stack"
+      },
+      {
+        "start": 1585,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 111,
+      "title": "Theo moves to Postgres via PlanetScale",
+      "summary": "Theo left PlanetScale for Convex to get better sync for T3 Chat, then PlanetScale launched PlanetScale for Postgres with Convex as a launch partner. That puts T3 Chat back on Postgres.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Convex",
+        "T3 Chat",
+        "Postgres",
+        "Square"
+      ],
+      "claims": [
+        {
+          "t": 67,
+          "text": "Convex has moved its databases to PlanetScale for Postgres.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 111,
+      "end": 222,
+      "title": "WorkOS sponsor read",
+      "summary": "Sponsor read for WorkOS auth, covering bot attacks, enterprise SSO onboarding, and a testimonial from Warp. Theo says rolling his own auth cost T3 Chat enterprise clients and they plan to move to WorkOS.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "WorkOS",
+        "Warp",
+        "T3 Chat",
+        "Cursor",
+        "OpenAI",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 222,
+      "end": 315,
+      "title": "Why PlanetScale built on MySQL and Vitess",
+      "summary": "PlanetScale bet on Vitess, a sharding layer built at YouTube and later rebuilt at GitHub, and MySQL's more modular internals made it easier to build around than tightly bound Postgres.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Vitess",
+        "MySQL",
+        "Postgres",
+        "YouTube",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 245,
+          "text": "Vitess was originally built at YouTube to scale its database layer.",
+          "kind": "claim"
+        },
+        {
+          "t": 268,
+          "text": "MySQL's internals are more separated than Postgres's, which makes swapping and integrating parts easier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 495,
+      "title": "Metal puts NVMe drives next to compute",
+      "summary": "PlanetScale has no Vitess for Postgres yet, and Supabase's equivalent repo is only a readme. The speed comes from Metal's local NVMe drives instead of network storage, which most clouds use because nodes can die and lose local data.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Supabase",
+        "AWS",
+        "Postgres"
+      ],
+      "claims": [
+        {
+          "t": 315,
+          "text": "Supabase's open source Vitess-for-Postgres repo is just a readme so far.",
+          "kind": "claim"
+        },
+        {
+          "t": 360,
+          "text": "Local PCIe NVMe drives drastically lower database latency compared to separated network storage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 495,
+      "end": 634,
+      "title": "Replication makes local storage safe",
+      "summary": "PlanetScale's systems tolerate node failure, every database is under 30 days old, and each primary replicates to two boxes that take over automatically. That let them ship servers with NVMe drives into AWS zones for unlimited IO, and Postgres simply runs on that infrastructure.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Vitess",
+        "T3 Chat",
+        "AWS",
+        "Postgres"
+      ],
+      "claims": [
+        {
+          "t": 495,
+          "text": "PlanetScale kills and resets any database older than 30 days.",
+          "kind": "claim"
+        },
+        {
+          "t": 611,
+          "text": "PlanetScale for Postgres is fast because it runs on existing Metal infrastructure, without special Postgres hacks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 769,
+      "title": "PlanetScale vs Neon benchmarks",
+      "summary": "A 4 vCPU, 32GB PlanetScale instance beats an 8 vCPU Neon instance by about 50% on queries per second, with flat P99 latency near 50ms while Neon spikes. PlanetScale costs $400 a month versus over $3,000 for Neon.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Neon",
+        "Lakebase"
+      ],
+      "claims": [
+        {
+          "t": 656,
+          "text": "PlanetScale had a consistent 50% queries-per-second lead over Neon at 64 connections.",
+          "kind": "claim"
+        },
+        {
+          "t": 746,
+          "text": "The PlanetScale instance costs $400 a month versus over $3,000 for the comparable Neon instance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 769,
+      "end": 912,
+      "title": "Aurora, Supabase and Heroku benchmarks",
+      "summary": "Against Aurora PlanetScale shows about 50% more QPS and nearly 3x better latency at $1,400 versus $1,800 a month. Supabase costs about $2,100 versus $1,400 and performs far worse, and Heroku is 16 to 20 times slower (1,000 vs 18,000 QPS) at $2,250 a month, which Theo recalls from building Ping.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Aurora",
+        "Supabase",
+        "Heroku",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 791,
+          "text": "PlanetScale costs $1,400 a month versus $1,800 for Aurora with better throughput.",
+          "kind": "claim"
+        },
+        {
+          "t": 867,
+          "text": "PlanetScale delivered 18,000 QPS versus about 1,000 on Heroku.",
+          "kind": "claim"
+        },
+        {
+          "t": 889,
+          "text": "Heroku sometimes hit 21 seconds of latency in the benchmark.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 912,
+      "end": 1027,
+      "title": "Real latency numbers for Chef and T3 Chat",
+      "summary": "Convex's Chef saw a big latency drop moving from Aurora MySQL to PlanetScale Postgres. In Axiom, T3 Chat's add-message write P99.9 fell from 100-180ms to 20-40ms, while reads were briefly slightly worse and then improved.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Chef",
+        "T3 Chat",
+        "Axiom",
+        "PlanetScale",
+        "Aurora"
+      ],
+      "claims": [
+        {
+          "t": 981,
+          "text": "T3 Chat's add-message write P99.9 dropped from 100-180ms to 20-40ms after the move, roughly 5x.",
+          "kind": "claim"
+        },
+        {
+          "t": 1027,
+          "text": "Reads improved less than writes and were slightly worse at first.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1027,
+      "end": 1185,
+      "title": "Why Convex chose Postgres over MySQL",
+      "summary": "PlanetScale MySQL allows only one database per instance, forcing hacks like table prefixes, while PlanetScale Postgres allows multiple databases per instance. That gives Convex multi-tenancy for free users on hardware where Metal starts at $600 a month.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Postgres",
+        "MySQL",
+        "Michael Arnaldi"
+      ],
+      "claims": [
+        {
+          "t": 1116,
+          "text": "PlanetScale for Postgres supports multiple databases per instance, unlike its MySQL offering.",
+          "kind": "claim"
+        },
+        {
+          "t": 1139,
+          "text": "PlanetScale Metal costs at least $600 a month and its cheapest tier is about $30 a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 1185,
+          "text": "PlanetScale's Sam says they intend to stay the only profitable and only fast Postgres provider.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1185,
+      "end": 1297,
+      "title": "Convex's blog post on leaving Aurora",
+      "summary": "Theo apologizes for a recent T3 Chat outage tied to the migration. Convex's post says Aurora was okay, PlanetScale was the only team they trusted to replace it, all new projects now run there, and their P50 latency became the new P99.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Aurora",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1274,
+          "text": "Convex's latency after the move had its P50 equal to its old P99, with large commit latency gains.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1297,
+      "end": 1411,
+      "title": "Convex architecture and read regression fixes",
+      "summary": "James's diagram shows only the Aurora storage node was swapped for PlanetScale. When Theo showed Convex a P99 read regression from about 90 to 112-120ms, they wrote Rust data-layer changes to fix it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Aurora",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1365,
+          "text": "T3 Chat read P99 went from about 90ms to 112-120ms after migration until Convex patched it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1411,
+      "end": 1568,
+      "title": "Database layers and where Convex stops",
+      "summary": "Convex is open source and self-hostable on MySQL or Postgres. Andrei's breakdown splits a database into query engine, schema, and storage, with Convex replacing the first two, Postgres's query planner causing latency, and Supabase building everything with weaker parts such as Convex's own auth.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Supabase",
+        "Postgres",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 1411,
+          "text": "Convex is fully open source with guides for self-hosting on MySQL or Postgres.",
+          "kind": "claim"
+        },
+        {
+          "t": 1502,
+          "text": "Postgres's query planner has caused latency issues, and much of Convex's work is opting out of it.",
+          "kind": "claim"
+        },
+        {
+          "t": 1546,
+          "text": "Supabase builds everything itself, leaving each individual part lackluster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1568,
+      "end": 1620,
+      "title": "Wrap-up on PlanetScale and Convex",
+      "summary": "Convex effectively becomes PlanetScale's free tier, and Theo is back on Postgres after nearly a decade without having to think about it. He recommends PlanetScale for raw speed and Convex for app convenience.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Convex",
+        "Postgres"
+      ],
+      "claims": [
+        {
+          "t": 1591,
+          "text": "Use PlanetScale for maximum database speed and Convex for convenient app development.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 111,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles enterprise SSO and bot protection; Theo says rolling his own auth lost T3 Chat clients and they plan to move."
+    }
+  ]
+}
