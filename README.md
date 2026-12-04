@@ -32,6 +32,7 @@ Yes, two AI providers. OpenAI is only there for embeddings, because that was the
 - [`AGENTS.md`](AGENTS.md): every command, the gotchas, and the architecture in detail.
 - [`DIGEST-RULES.md`](DIGEST-RULES.md): how digests are written and how the site looks. The prompts are built from it.
 - [`PLAN.md`](PLAN.md): decisions, status and roadmap.
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): fix a digest, add a glossary name or propose a topic, no API keys needed.
 
 ## Licence
 

@@ -81,7 +81,7 @@ Done (2026-11-20):
 ### 4. Open source
 
 1. **Make the repo public.** Done 2026-12-03.
-2. **CONTRIBUTING.md** with the three contributions that need no API key:
+2. **CONTRIBUTING.md** (done, 2026-12-03) with the three contributions that need no API key:
    - fix a digest (and say which timestamp backs the change)
    - add a glossary name
    - propose a topic
