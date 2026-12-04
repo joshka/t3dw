@@ -1,6 +1,6 @@
 # t3;dw
 
-*Too long; didn't watch.* An unofficial digest of Theo's ([t3.gg](https://t3.gg)) YouTube videos.
+*Too long; didn't watch.* An unofficial digest of Theo's ([t3.gg](https://t3.gg)) YouTube videos, live at **[t3dw.joshka.net](https://t3dw.joshka.net)**.
 
 Every video gets a one-line summary, advice on what's worth watching, and a handful of points with timestamp links. Each topic gets a page showing how Theo's position changed over time, and related moments are linked across videos. The site isn't affiliated with Theo. The videos and his words are his, and no transcripts are published.
 
