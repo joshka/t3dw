@@ -1,0 +1,352 @@
+{
+  "video": {
+    "id": "dPUzOQdUFSg",
+    "title": "I'm Finally Moving On (I have a new browser)",
+    "url": "https://youtu.be/dPUzOQdUFSg",
+    "date": "2025-01-30",
+    "duration": 1671,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The frustration with Arc"
+      },
+      {
+        "start": 61,
+        "title": "Sponsor: Convex"
+      },
+      {
+        "start": 103,
+        "title": "Demonstrating Convex"
+      },
+      {
+        "start": 204,
+        "title": "Evaluating browser options"
+      },
+      {
+        "start": 271,
+        "title": "Issues with Brave and Edge"
+      },
+      {
+        "start": 373,
+        "title": "The criteria for a browser"
+      },
+      {
+        "start": 441,
+        "title": "Why Vivaldi falls short"
+      },
+      {
+        "start": 734,
+        "title": "Building a custom browser"
+      },
+      {
+        "start": 892,
+        "title": "Discovering Zen Browser"
+      },
+      {
+        "start": 1038,
+        "title": "Configuring Zen Browser"
+      },
+      {
+        "start": 1271,
+        "title": "Final thoughts on browser choice"
+      },
+      {
+        "start": 1428,
+        "title": "Customizing Zen with mods"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 93,
+      "title": "Arc is dead and drains battery",
+      "summary": "Arc cut his M2 MacBook Pro battery from 8 to 10 hours to under two, and The Browser Company has posted nothing but icons for about a year. He declares Arc dead and apologizes to people who switched on his recommendation.",
+      "kind": "intro",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Arc",
+        "The Browser Company",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "With Arc open his MacBook gets less than two hours of battery instead of 8 to 10.",
+          "kind": "claim"
+        },
+        {
+          "t": 46,
+          "text": "Arc is dead as a browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 93,
+      "end": 204,
+      "title": "Convex sponsor read",
+      "summary": "Demo of a Convex template syncing chat messages across two browsers server side, with the query, mutation and schema each a few lines of TypeScript and useQuery jumping straight to backend code.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Convex",
+        "Next.js",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 273,
+      "title": "Why plain Chrome doesn't work for him",
+      "summary": "Chrome is stable with a good ecosystem but lacks the sidebar, hidden top bar and sensible hotkeys he got used to in Arc. He still advises most people to use Chrome and avoid getting hooked on custom workflows.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Chrome",
+        "Arc"
+      ],
+      "claims": [
+        {
+          "t": 251,
+          "text": "Most people should just use Chrome and avoid getting addicted to custom hotkeys and workflows.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 273,
+      "end": 384,
+      "title": "Brave and Edge rejected",
+      "summary": "Brave is a Web3-skinned worse Chrome with no hotkey control. Edge has vertical tabs but no hotkey customization, a janky sidebar animation and a top bar that can't be hidden; Zen is noted as close but Firefox-based.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Brave",
+        "Edge",
+        "Zen",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 295,
+          "text": "Edge is a better choice than Brave for sidebar functionality but still offers zero hotkey customization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 384,
+      "end": 472,
+      "title": "His browser requirements and Vivaldi",
+      "summary": "His list is vertical tabs, a hideable UI, Command Shift C to copy the URL (used 20+ times a day), a sidebar toggle hotkey, Chromium base and good performance. Vivaldi hit nearly all of them except hiding the top bar.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Vivaldi"
+      ],
+      "claims": []
+    },
+    {
+      "start": 472,
+      "end": 566,
+      "title": "Vivaldi quick commands and hotkey conflicts",
+      "summary": "He built a copy-URL quick command chain in Vivaldi, but web pages' hotkeys always override browser hotkeys, so Command Shift E in Excalidraw blocks his sidebar toggle with no setting to change it.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Vivaldi",
+        "Excalidraw",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 518,
+          "text": "Vivaldi always prioritizes a page's hotkeys over the browser's own, with no option to change it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 566,
+      "end": 722,
+      "title": "Vivaldi trackpad gesture problems",
+      "summary": "Two-finger swipe back and forward didn't work for him, forum posts show users relying on an extension since years ago, and the team favors right-click mouse gestures. He concludes Vivaldi refuses to budge on user requests.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Vivaldi"
+      ],
+      "claims": [
+        {
+          "t": 700,
+          "text": "The Vivaldi team treats anything not already an option as not mattering.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 722,
+      "end": 879,
+      "title": "Building his own Electron browser",
+      "summary": "In about an hour he built a not-a-browser in Electron with four files and an index.html, with tabs and navigation. Electron can't sandbox tabs safely, so a real version means a custom isolation layer or forking Chromium, and he won't do it.",
+      "kind": "tangent",
+      "topics": [
+        "browsers",
+        "web-dev"
+      ],
+      "things": [
+        "Electron",
+        "Chromium"
+      ],
+      "claims": [
+        {
+          "t": 789,
+          "text": "Electron can't properly sandbox tabs because it assumes you own every page loaded in it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 879,
+      "end": 1023,
+      "title": "Switching to Zen and backing its team",
+      "summary": "He has used Zen as his main browser for 24 hours and finds it better than Vivaldi in every way and better than Arc in some. He praises the non-VC team, is shipping a MacBook to a maintainer, and pays their top Patreon tier.",
+      "kind": "point",
+      "topics": [
+        "browsers",
+        "open-source"
+      ],
+      "things": [
+        "Zen",
+        "Firefox",
+        "Arc",
+        "Vivaldi"
+      ],
+      "claims": [
+        {
+          "t": 950,
+          "text": "Zen has been a net improvement over Vivaldi in every way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1023,
+      "end": 1183,
+      "title": "Zen bug fixes and copy URL hotkey",
+      "summary": "A beta bug stopped the sidebar reopening when its animation was disabled in about:config, and it was already fixed. Zen now defaults copy current URL to Shift Command C like Arc, and settings no longer conflict.",
+      "kind": "demo",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Zen",
+        "Arc"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1183,
+      "end": 1277,
+      "title": "Zen tab bar on right and hover fix",
+      "summary": "He puts the tab bar on the right, which Arc can't do, and hides window controls. A Discord member pointed him within five minutes to an experimental config stopping the top hover from shifting page content, leaving him happier than with Arc.",
+      "kind": "demo",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Zen",
+        "Arc"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1277,
+      "end": 1415,
+      "title": "Arc apology and final recommendations",
+      "summary": "Most Arc features like AI tools and Little Arc annoyed him; he wanted a sidebar, hotkeys, quick copy and a caring team. He still recommends Chrome for most, Zen for those willing to tinker, and calls Safari a toy.",
+      "kind": "point",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Arc",
+        "Zen",
+        "Chrome",
+        "Safari"
+      ],
+      "claims": [
+        {
+          "t": 1371,
+          "text": "Most people should still use Chrome, and Zen if they want these features and accept an early-stage browser.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1392,
+          "text": "Safari is a toy, not a browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1415,
+      "end": 1621,
+      "title": "Zen mods and CSS customization",
+      "summary": "Zen mods customize the browser itself, letting him hide the hover status bar and split-view focus highlight. A userChrome CSS rule made tab activity dots transparent, and mods let the team test ideas before merging them.",
+      "kind": "demo",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Zen",
+        "Firefox"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1621,
+      "end": 1670,
+      "title": "Shout out to Zen's Patreon",
+      "summary": "He links Zen's Patreon, urges support, and argues caring about users matters more than money or a decade of history.",
+      "kind": "outro",
+      "topics": [
+        "browsers",
+        "open-source"
+      ],
+      "things": [
+        "Zen"
+      ],
+      "claims": [
+        {
+          "t": 1621,
+          "text": "Viewers should contribute to Zen's Patreon.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 93,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Open source backend with server functions, vector search, cron jobs and file storage; queries are plain TypeScript with automatic realtime sync and end-to-end types."
+    }
+  ]
+}
