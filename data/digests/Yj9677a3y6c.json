@@ -1,0 +1,77 @@
+{
+  "id": "Yj9677a3y6c",
+  "tldr": "Anthropic bought Bun, and Theo, a Bun investor, thinks it's a good deal that secures Bun's future.",
+  "watch": "<b>Skim 7:50–24:30</b> for the backstory and his take on Codex's Rust rewrite",
+  "summary": "Anthropic acquired Bun, the JavaScript runtime that Claude Code already ships as, around the time Claude Code hit $1 billion in run-rate revenue. Bun stays MIT licensed and open source, and nearly the whole team moves over. Bun made zero revenue, and Jared didn't want to build the cloud hosting product that was supposed to fund it. Theo, a friend of Jared's and an investor, rejects the theory that this is a cloud play and says Anthropic is buying a dependency it can't afford to lose. He contrasts it with OpenAI rewriting Codex in Rust, which he says slowed them down. He backs the deal and asks Anthropic to open source Claude Code to calm fears about Bun.",
+  "points": [
+    {
+      "t": 179,
+      "lead": "Anthropic's post is about Claude Code.",
+      "text": "Claude Code hit $1B run-rate six months after launch; Claude mentioned 25 times, Bun 18",
+      "detail": "Claude Code already bundles Bun as its runtime, and the partnership drove the new native installer."
+    },
+    {
+      "t": 312,
+      "lead": "Single binaries without Rust.",
+      "text": "Claude Code's native installer is one Bun binary, so companies don't need Node installed",
+      "detail": "He has heard the same single-binary need is why Codex was rewritten in Rust, \"the worst possible reason to rewrite something in Rust.\""
+    },
+    {
+      "t": 402,
+      "lead": "Bun stays MIT and open source.",
+      "text": "Theo promises to be the loudest critic if Anthropic changes that",
+      "detail": "He argues Anthropic depends on Bun too much to neglect it. Claude Code ships as a Bun executable, so if Bun breaks, Claude Code breaks."
+    },
+    {
+      "t": 493,
+      "lead": "The team gets paid and Jared gets to build.",
+      "text": "Almost all of Bun moves over, and one hire in progress got a generous payout",
+      "detail": "Theo expects fewer extras like Redis and MySQL integrations and more focus on Node compatibility and shipping faster."
+    },
+    {
+      "t": 809,
+      "lead": "Claude has the most merged PRs in Bun.",
+      "text": "The Claude Code bot writes failing tests, fixes bugs and responds to review comments",
+      "detail": ""
+    },
+    {
+      "t": 833,
+      "lead": "Bun made zero revenue.",
+      "text": "The planned cloud hosting product would have pulled Jared off the open source runtime",
+      "detail": "Bun had four years of runway after raising $26M and downloads grew 25% in a month to 7.2 million ([18:21](https://youtu.be/Yj9677a3y6c?t=1101))."
+    },
+    {
+      "t": 966,
+      "lead": "A 4-hour walk with Boris started it.",
+      "text": "October 28 was the only day Jared made no commits; he then talked to competitors too",
+      "detail": ""
+    },
+    {
+      "t": 1236,
+      "lead": "Not a cloud bet.",
+      "text": "Anthropic is investing in tools it relies on, and its own code quality lags its research",
+      "detail": "He says Anthropic's JS expertise more than doubled through the acquisition, and Bun can now hire without watching its runway shrink."
+    },
+    {
+      "t": 1437,
+      "lead": "Codex's Rust move was a mistake.",
+      "text": "He warned OpenAI not to leave JS over Ink problems; they moved to Rust a week later",
+      "detail": "He says Rust slows iteration and Codex ships slower than Claude Code and Open Code. Cloudflare's Wrangler went from Ink to Go and back to TypeScript."
+    },
+    {
+      "t": 1596,
+      "lead": "JS suits LLM-heavy backends.",
+      "text": "LLM waits dwarf execution cost, and the event loop handles hundreds of streams well",
+      "detail": "He says only Go also handles that kind of concurrency nicely."
+    },
+    {
+      "t": 1687,
+      "lead": "Open source Claude Code.",
+      "text": "Owning a dependency competitors use invites fear of lockdown; opening Claude Code would ease it",
+      "detail": "He names Boris, Cat and Jared. His only big worry is Jared getting distracted by other projects at Anthropic ([29:20](https://youtu.be/Yj9677a3y6c?t=1760))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
