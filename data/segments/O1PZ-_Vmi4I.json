@@ -1,0 +1,168 @@
+{
+  "video": {
+    "id": "O1PZ-_Vmi4I",
+    "title": "Hacking websites with your company name",
+    "url": "https://youtu.be/O1PZ-_Vmi4I",
+    "date": "2025-05-13",
+    "duration": 672,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Bobby Tables story"
+      },
+      {
+        "start": 66,
+        "title": "Web scraping limitations"
+      },
+      {
+        "start": 188,
+        "title": "HTML company name hack"
+      },
+      {
+        "start": 313,
+        "title": "Government system security"
+      },
+      {
+        "start": 491,
+        "title": "Vanity plate vulnerabilities"
+      },
+      {
+        "start": 613,
+        "title": "Importance of input sanitation"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 73,
+      "title": "Bobby Tables and SQL injection names",
+      "summary": "Recaps the XKCD Bobby Tables comic where a student's name containing a drop table command wipes the school's records, then introduces a real company whose name could hack websites.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "XKCD"
+      ],
+      "claims": []
+    },
+    {
+      "start": 73,
+      "end": 184,
+      "title": "Bright Data sponsor read",
+      "summary": "Sponsor read for Bright Data covering web scraping through residential proxies, captcha and paywall workarounds, a dataset marketplace, and customers like McDonald's and Airtable.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Bright Data",
+        "McDonald's",
+        "Airtable"
+      ],
+      "claims": []
+    },
+    {
+      "start": 184,
+      "end": 319,
+      "title": "Company name with HTML script tags",
+      "summary": "A British software engineer registered a consulting company at Companies House whose name contained a closing tag and a script tag pointing at an XSS Hunter subdomain, which could trigger cross-site scripting on sites that render it unescaped. Theo guesses the founder works in pen testing.",
+      "kind": "reaction",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Companies House",
+        "XSS Hunter"
+      ],
+      "claims": [
+        {
+          "t": 297,
+          "text": "The founder is likely a pen tester, which makes the name a fitting joke for the business.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 453,
+      "title": "UK government site vulnerable, name removed",
+      "summary": "Companies House, a gov.uk service, was vulnerable, and it scrubbed the original name from its data feeds, replacing it with 'company name available on request'. Theo finds the GDS frontend uses Nunjucks, and the founder says he reported the issue to Companies House and the National Cyber Security Centre without disclosing it elsewhere.",
+      "kind": "reaction",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Companies House",
+        "Nunjucks",
+        "11ty",
+        "National Cyber Security Centre",
+        "The Guardian"
+      ],
+      "claims": []
+    },
+    {
+      "start": 453,
+      "end": 496,
+      "title": "React escapes HTML by default",
+      "summary": "The fix is encoding arbitrary strings in HTML. React does this by default and only lets you make this mistake through dangerouslySetInnerHTML. Companies House says it has put measures in place to prevent a repeat.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 453,
+          "text": "React escapes strings by default and requires dangerouslySetInnerHTML to inject raw HTML.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 611,
+      "title": "NULL license plate traffic tickets",
+      "summary": "Security researcher Joseph Tartaro registered the California vanity plate NULL in 2016 and was then sent $12,000 in other people's citations, because any ticket with a blank plate went to him. Some tickets dated from 2014, before he had the plate, and he got the total down to $6,200.",
+      "kind": "reaction",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "California DMV",
+        "DEF CON"
+      ],
+      "claims": []
+    },
+    {
+      "start": 611,
+      "end": 680,
+      "title": "Speed camera injection meme and outro",
+      "summary": "A Polish license plate meme tries a drop database injection against speed cameras, and nobody knows if it ever worked. Theo says government developers are lucky these bugs get found by hobbyists instead of attackers, and asks viewers to sanitize their inputs.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 658,
+          "text": "Sanitize your inputs.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 73,
+      "name": "Bright Data",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims to handle web scraping with residential proxies and captcha and paywall workarounds, scales for large jobs, and offers a dataset marketplace."
+    }
+  ]
+}
