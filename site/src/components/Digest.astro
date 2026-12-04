@@ -24,6 +24,7 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
 ---
 
 <section class="video" id={`v-${v.id}`} data-nav>
+  <div class="v-body">
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
   <p class="meta">
@@ -95,4 +96,5 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
       </Fragment>
     )
   }
+  </div>
 </section>
