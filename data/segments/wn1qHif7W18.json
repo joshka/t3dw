@@ -1,0 +1,340 @@
+{
+  "video": {
+    "id": "wn1qHif7W18",
+    "title": "Cloudflare and Vercel can't stop fighting",
+    "url": "https://youtu.be/wn1qHif7W18",
+    "date": "2025-09-12",
+    "duration": 2044,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Cloudflare strategy"
+      },
+      {
+        "start": 13,
+        "title": "Sponsor shoutout"
+      },
+      {
+        "start": 136,
+        "title": "Cloudflare business history"
+      },
+      {
+        "start": 358,
+        "title": "Edge compute explained"
+      },
+      {
+        "start": 617,
+        "title": "The edge routing controversy"
+      },
+      {
+        "start": 1042,
+        "title": "Cloudflare and Vercel beef"
+      },
+      {
+        "start": 1342,
+        "title": "Technical and comms failures"
+      },
+      {
+        "start": 1599,
+        "title": "DDoS protection problems"
+      },
+      {
+        "start": 1857,
+        "title": "Summary and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Cloudflare CTO tweet mocking Vercel",
+      "summary": "Theo reads a Cloudflare-side tweet mocking Vercel's bandwidth pricing and calling Guillermo a front-end designer who knows nothing about networks, and the reply chain around it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 68,
+      "end": 137,
+      "title": "Why this drama is costly for Theo",
+      "summary": "The beef is between Vercel CEO Guillermo Rauch and Cloudflare CTO Dane. Theo says both sides are right and wrong, both argue in bad faith, and covering it burns bridges with Vercel (no longer a sponsor) and Cloudflare.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "Both Guillermo and Dane are right and wrong about many things and both argue in bad faith.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 137,
+      "end": 274,
+      "title": "G2I sponsor read",
+      "summary": "G2I is a hiring service run by engineers who also run React Miami, offering a 14-day free trial, shared Slack channels, a video interview platform, and hires as fast as 7 days to first merged PR.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I",
+        "React Miami"
+      ],
+      "claims": []
+    },
+    {
+      "start": 274,
+      "end": 364,
+      "title": "History of Cloudflare and Vercel businesses",
+      "summary": "Cloudflare went from DDoS protection to DNS, to Workers and KV hosting, to zero-trust enterprise security. Vercel started as Zeit deploying Docker images, then moved to serverless, so the two were not originally competitors.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Cloudflare Workers",
+        "Next.js",
+        "AWS Lambda"
+      ],
+      "claims": []
+    },
+    {
+      "start": 364,
+      "end": 610,
+      "title": "How edge compute differs from centralized servers",
+      "summary": "Edge runs code near the user across hundreds of locations; Cloudflare runs many customers' code inside shared V8 isolates, which makes it cheap for low-compute, high-wait work but 2 to 6 times slower for CPU-heavy page rendering than Vercel. The two overlap on DNS, DDoS protection and CDN.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "V8",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 475,
+          "text": "Rendering a complex page is two to six times slower on Cloudflare's infra than on Vercel's.",
+          "kind": "claim"
+        },
+        {
+          "t": 521,
+          "text": "Cloudflare's edge is cheap because one V8 instance runs multiple developers' code and they don't charge for idle wait time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 610,
+      "end": 743,
+      "title": "Why compute belongs next to the database",
+      "summary": "Using a diagram, Theo shows that a server making two or more database calls should sit next to the database, which is why Vercel moved away from edge.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 699,
+          "text": "If a server makes two or more database requests and isn't placed next to the database, you are bad at writing software.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 743,
+      "end": 882,
+      "title": "Cloudflare routing US traffic to Europe",
+      "summary": "Tracker data shows 10 to 15% of free-plan requests leave the user's region and at peak 60 to 70% of US requests went to Europe. Pro is just as bad, Enterprise still around 8%, and only Argo plus Enterprise Spectrum at $70,000 a month minimum fixes it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Argo"
+      ],
+      "claims": [
+        {
+          "t": 743,
+          "text": "At peak hours over 60 to 70% of Cloudflare free-tier US requests were routed to Europe.",
+          "kind": "claim"
+        },
+        {
+          "t": 813,
+          "text": "Even Cloudflare's Enterprise plan misroutes around 8% of requests unless you pay for Argo and Spectrum.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 882,
+      "end": 1044,
+      "title": "Dane's hidden reply on the routing regression",
+      "summary": "Dane replied that a server-generation weighting bug caused misrouting and they were working on it, but only in replies with under 2,000 views. Five days later there is still no public report and the numbers are worse; Theo also criticizes Guillermo's reply.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 999,
+          "text": "Despite Dane calling it a regression being fixed, the misrouting numbers got worse days later.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1044,
+      "end": 1223,
+      "title": "Vercel used Cloudflare edge for middleware",
+      "summary": "Vercel paired Cloudflare's DDoS layer and edge compute with its own servers for things like Next.js middleware, but random misrouting could 10x response times, hurting latency-sensitive e-commerce sites going from half a second to 2 seconds.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1223,
+      "end": 1356,
+      "title": "Vercel shill narrative and Theo's sponsorships",
+      "summary": "Theo explains Vercel paid him not to use competitors in tutorials, the resulting paid-shill narrative made him switch to an ad in every video, and now Guillermo calls Cloudflare supporters reply bots and paid followers, the same thing done to him.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 1290,
+          "text": "The new per-video sponsor model is about 10 times more work per video than before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1356,
+      "end": 1587,
+      "title": "Guillermo is a backend expert, not a designer",
+      "summary": "Theo calls the situation Cloudflare's technical failures versus Vercel's comms failures. He rebuts the front-end designer jab, pointing to Guillermo creating socket.io and Mongoose and a 2010 Google group post announcing socket.io, and says Dane knows better.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "be-nice"
+      ],
+      "things": [
+        "socket.io",
+        "Mongoose",
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1356,
+          "text": "Technically most of what Guillermo says is true, but Dane is much better at comms and reporting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1587,
+      "end": 1878,
+      "title": "DDoS wars over Cloudflare proxying",
+      "summary": "Cloudflare's proxy strips data like IPs and EDNS info, so Vercel's firewall can't block attacks for customers who run Cloudflare in front; Guillermo told one user Cloudflare proxied millions of malicious requests and recommended turning off proxy mode.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Vercel Firewall"
+      ],
+      "claims": [
+        {
+          "t": 1766,
+          "text": "Vercel's logs indicated it would have significantly thwarted an attack with raw access to the traffic instead of Cloudflare's proxy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1878,
+      "end": 2036,
+      "title": "Both sides' bad faith and plea to stop",
+      "summary": "Theo says Vercel is largely the victim but frames it badly, while Dane wrote his post specifically to provoke Guillermo, causing an escalating bad-faith spiral. He asks both to text him instead of fighting on Twitter.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "be-nice"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1901,
+          "text": "Vercel should frame it as Cloudflare's edge not working for them rather than saying Cloudflare's compute sucks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2036,
+      "end": 2050,
+      "title": "Outro",
+      "summary": "Theo hopes viewers aren't mad about him covering the drama this way.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 137,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Engineer-staffed hiring firm offering a 14-day free trial, daily syncs in shared Slack, video interviews, and hires within about 7 days."
+    }
+  ]
+}

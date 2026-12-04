@@ -1,0 +1,65 @@
+{
+  "id": "wn1qHif7W18",
+  "tldr": "Theo says Cloudflare's routing and proxying hurt Vercel, but both CEOs argue in bad faith.",
+  "watch": "<b>Skim 12:23–31:18</b> for the routing data and the DDoS dispute",
+  "summary": "Cloudflare CTO Dane mocked Vercel's bandwidth pricing and called Guillermo Rauch a front-end designer who knows nothing about networks. Theo traces the beef to two problems. Cloudflare's edge misroutes requests, at peak sending 60 to 70% of US traffic to Europe, which broke Vercel's use of it for middleware. Cloudflare's proxy also strips data Vercel's firewall needs, so customers running both still got hit by attacks. Theo calls it Cloudflare's technical failures against Vercel's comms failures, and asks both of them to text him instead of fighting on Twitter.",
+  "points": [
+    {
+      "t": 475,
+      "lead": "Cloudflare's edge is cheap but weak.",
+      "text": "Shared V8 isolates suit low-compute work, heavy page rendering is 2 to 6 times slower than Vercel",
+      "detail": "Many customers' code runs inside one V8 instance, so idle waiting costs nothing. That suits routing, redirects and LLM proxying."
+    },
+    {
+      "t": 610,
+      "lead": "Compute belongs near the database.",
+      "text": "Two or more DB calls per request means the server should sit next to the DB",
+      "detail": "This is why Vercel moved away from edge. \"If it's making two or more and you're not putting them next to each other, you are bad at writing software.\""
+    },
+    {
+      "t": 743,
+      "lead": "Cloudflare sends US traffic to Europe.",
+      "text": "10 to 15% of free-plan requests leave the region, 60 to 70% of US requests at peak",
+      "detail": "Pro is just as bad and Enterprise still misroutes about 8% of the time. Only Argo plus Enterprise Spectrum, at $70,000 a month minimum, fixes it."
+    },
+    {
+      "t": 905,
+      "lead": "Dane blamed a weighting bug.",
+      "text": "Gen 11 and 12 servers were weighted equally, he said, only in replies under 2,000 views",
+      "detail": "Five days later there was still no public report and the numbers were worse. Theo also says Guillermo's reply should never have been written."
+    },
+    {
+      "t": 1044,
+      "lead": "Misrouting broke Vercel's middleware.",
+      "text": "Vercel used Cloudflare's edge before its servers, and misrouting could 10x response times",
+      "detail": "Latency-sensitive e-commerce sites went from half a second to 2 seconds per load."
+    },
+    {
+      "t": 1223,
+      "lead": "Guillermo now calls critics paid bots.",
+      "text": "Theo says Vercel paid him not to use competitors, and the shill narrative pushed him to ads in every video",
+      "detail": "Guillermo calls Cloudflare supporters reply bots and paid followers, the same thing done to Vercel's supporters, and Theo says that is just as unacceptable."
+    },
+    {
+      "t": 1356,
+      "lead": "Guillermo is a backend engineer.",
+      "text": "He created socket.io and Mongoose, and Theo says Dane knows that",
+      "detail": "Theo says Guillermo is bad at CSS. A 2010 Google group post announcing socket.io is his introduction to the world ([25:15](https://youtu.be/wn1qHif7W18?t=1515))."
+    },
+    {
+      "t": 1634,
+      "lead": "Cloudflare's proxy blinds Vercel's firewall.",
+      "text": "It strips IPs and EDNS data, so attacks pass through to Vercel customers",
+      "detail": "In one case Cloudflare proxied millions of malicious requests, and Guillermo told the user to turn off proxy mode. Theo says this is what set Guillermo off."
+    },
+    {
+      "t": 1878,
+      "lead": "Vercel is mostly the victim.",
+      "text": "But it frames things badly, and Dane wrote his post to provoke Guillermo",
+      "detail": "Theo says Vercel should have said Cloudflare's edge didn't work for its product and explained the problems. He asks both to text him instead of posting."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
