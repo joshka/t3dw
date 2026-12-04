@@ -1,0 +1,83 @@
+{
+  "id": "-g1yKRo5XtY",
+  "tldr": "Theo plans with a smart model, implements with a fast one, and keeps the plan instead of the code.",
+  "watch": "<b>Skim 34:53–55:30</b> for the workflow advice, the first half is a live demo",
+  "summary": "Theo builds Autodraftify, a CLI where one model writes an essay, another reviews it and the first revises it. He plans it in Cursor's agents view with Opus, reads and corrects the plan, then runs Composer 1, Opus and Gemini 3 Pro on it in parallel worktrees. He keeps Composer's version because it was fastest and the others broke the markdown formatting. On SnitchBench, models only managed the AI SDK v5 upgrade once he gave them a dry run mode and a type check command. He reviews PRs with Greptile, stays on Cursor's $20 tier, and says code is cheap now, so he throws failed attempts away and fixes the plan instead.",
+  "points": [
+    {
+      "t": 290,
+      "lead": "Initialize projects yourself.",
+      "text": "Use create-t3-app, create-next-app or bun init so the agent starts in a known environment",
+      "detail": "He uses no MCP servers and keeps rules minimal. A worktree setup script runs bun install and copies the .env file ([7:02](https://youtu.be/-g1yKRo5XtY?t=422))."
+    },
+    {
+      "t": 490,
+      "lead": "Dictate prompts by voice.",
+      "text": "He gives more context talking through Wispr Flow than typing",
+      "detail": "Opus plans for him, though he still likes GPT-5.1 for planning. Anthropic models and Composer 1 call tools most reliably."
+    },
+    {
+      "t": 608,
+      "lead": "Read the plan.",
+      "text": "He corrected it to drop the OpenAI package for OpenRouter and gitignore the runs directory",
+      "detail": ""
+    },
+    {
+      "t": 790,
+      "lead": "Worktrees run agents in parallel.",
+      "text": "Each branch gets its own local directory, between in-editor agents and cloud background agents",
+      "detail": "He ran Composer 1, Opus and Gemini 3 Pro on the same plan. Composer finished while the others were one to three steps in ([17:03](https://youtu.be/-g1yKRo5XtY?t=1023))."
+    },
+    {
+      "t": 1404,
+      "lead": "A fast model is enough with a good plan.",
+      "text": "He kept Composer's version after Opus and Gemini broke markdown indentation",
+      "detail": "Composer had defaulted to GPT-4o mini and Claude 3.5 Sonnet. With Opus 4.5 writing and Kimi K2 Thinking reviewing, the revised essay opened with a sharper hook."
+    },
+    {
+      "t": 1660,
+      "lead": "The GitHub CLI is terrible.",
+      "text": "Pushing a new repo took 11 steps and three network blocks",
+      "detail": "He opens PRs with Lazygit's shortcut instead and uses git add -p to review changes as he stages them."
+    },
+    {
+      "t": 1938,
+      "lead": "Review on a PR platform.",
+      "text": "Greptile caught tool results using result instead of output in a SnitchBench PR",
+      "detail": "He prefers PR-based review over Cursor's in-editor review. Greptile scored that PR 2/5."
+    },
+    {
+      "t": 2093,
+      "lead": "Give agents a way to verify.",
+      "text": "SnitchBench takes 6 to 8 hours, so he added a dry run and a type check",
+      "detail": "The dry run uses a simple math tool-call test, and `bunx tsc --noEmit` checks types. He says a 50-50 split between harness and instructions in a prompt is fair for complex projects."
+    },
+    {
+      "t": 2655,
+      "lead": "Maintain the plan, not the code.",
+      "text": "Throw failed attempts away, adjust the plan, rerun with a fast model",
+      "detail": "For each big change he merges there were four or five attempts. Agents need a plan, a verification harness and context with examples, and Ben suggests cloning dependency repos like Effect for their tests ([46:09](https://youtu.be/-g1yKRo5XtY?t=2769))."
+    },
+    {
+      "t": 2950,
+      "lead": "Editor over CLI agents.",
+      "text": "CLI tools lack LSP, so they don't know when types are wrong",
+      "detail": "He sometimes writes the API he wants with type errors left in and asks the agent to plan from it."
+    },
+    {
+      "t": 3088,
+      "lead": "Don't build what you don't understand.",
+      "text": "Autodraftify took about 10 minutes versus 30 minutes to an hour by hand",
+      "detail": ""
+    },
+    {
+      "t": 3157,
+      "lead": "Still on Cursor's $20 tier.",
+      "text": "Never paid overage, planning with expensive models and implementing with Grok Code or Composer",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
