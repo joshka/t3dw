@@ -1,0 +1,71 @@
+{
+  "id": "MEJQUwr9d_s",
+  "tldr": "MongoDB's stock jumped 40%, and Theo reluctantly credits AI vibe coding for its growth.",
+  "watch": "<b>Skim 17:00–25:52</b> for why AI helps Mongo; the booth story starts at 13:58",
+  "summary": "MongoDB's stock rose 40% in a day and a half to a $24 billion market cap, with Atlas revenue up 29%. Theo explains that Mongo stores schemaless JSON documents, which avoids migrations and makes sharding easier. He tells how a Mongo exec cornered him at an AI event after he joked that their head of devrel didn't recognize him, and calls Mongo a sales company like Oracle. He says schemaless storage suits enterprise vibe coding, where agents like Replit's have nuked tables over failed migrations. He thinks revenue grew far faster than customers because existing customers' non-dev teams now use AI tools to push more data through Atlas.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Mongo stock up 40%.",
+      "text": "$24 billion market cap, about half of Ford",
+      "detail": "Revenue rose 24% year over year. Atlas revenue rose 29% and is 74% of the total, and they added 2,800 customers. Theo owns no Mongo stock but has equity in many competitors."
+    },
+    {
+      "t": 255,
+      "lead": "Mongo has no fixed schema.",
+      "text": "Collections hold flexible JSON blobs where SQL tables define columns",
+      "detail": "Data is stored as BSON with indexable keys. He has called it Dynamo for babies, then \"databases for babies\"."
+    },
+    {
+      "t": 324,
+      "lead": "No schema means no failed migrations.",
+      "text": "Replit's agent nuked a prod table when a new mandatory field couldn't be migrated",
+      "detail": "The cost is that you never know for sure what shape a document has, since old data may predate the shape you enforce."
+    },
+    {
+      "t": 413,
+      "lead": "Sharding is easier without joins.",
+      "text": "Shard keys keep related documents on the same node",
+      "detail": "Joins across sharded SQL nodes get slow when one user's messages live on different nodes ([8:46](https://youtu.be/MEJQUwr9d_s?t=526))."
+    },
+    {
+      "t": 481,
+      "lead": "Self-hosting is hard, so people pay for Atlas.",
+      "text": "He also credits a strong sales team and easier use than DynamoDB",
+      "detail": "Mongo rose as the database built around JSON, behind the MEAN stack."
+    },
+    {
+      "t": 838,
+      "lead": "A Mongo exec cornered him.",
+      "text": "After he joked that Mongo's head of media and devrel didn't know him",
+      "detail": "The exec sat him and his channel manager down at the booth for an uncomfortable lecture. He concludes Mongo is a sales enterprise that sells to big corporations, like Oracle."
+    },
+    {
+      "t": 1020,
+      "lead": "Mongo suits enterprise vibe coding.",
+      "text": "Fortune 500s already have Mongo contracts and avoid migration failures",
+      "detail": "If a vibe-coded app gets traffic, they pay Atlas more. He contrasts PlanetScale, which also sells to enterprises but understands developers."
+    },
+    {
+      "t": 1091,
+      "lead": "DocumentDB is lining up against Mongo.",
+      "text": "Microsoft's open source DocumentDB moved to the Linux Foundation, backed by AWS and Google",
+      "detail": "Theo says Mongo switched to the SSPL license and sued the Linux Foundation. He compares the backlash to what happened with Redis."
+    },
+    {
+      "t": 1252,
+      "lead": "AI made some tech viable.",
+      "text": "Codex picked SQLite for his app and struggled with types and migrations",
+      "detail": "Cloudflare Workers became cost-effective for inference proxying like T3 Chat, and Convex's infra-in-code lets agents change it ([22:01](https://youtu.be/MEJQUwr9d_s?t=1321))."
+    },
+    {
+      "t": 1439,
+      "lead": "Existing customers are paying more.",
+      "text": "Customers grew about 5% while revenue grew about 30%",
+      "detail": "Jared Palmer told him he's surprised more vibe coders don't use Mongo. Theo's theory is that non-dev teams at existing customers use AI tools to generate more database I/O."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
