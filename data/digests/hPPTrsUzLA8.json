@@ -1,0 +1,65 @@
+{
+  "id": "hPPTrsUzLA8",
+  "tldr": "Anthropic added tool search, programmatic tool calling and tool examples to patch MCP; Theo calls it duct tape.",
+  "watch": "<b>Skim 3:27–11:00</b> for why MCP bloats context, then <b>16:46–28:00</b> for the numbers",
+  "summary": "Anthropic released three beta features for the Claude developer platform: a tool search tool, programmatic tool calling, and tool use examples. They target MCP's main problem, which is that every tool definition sits in context on every turn, and Anthropic's own example setup uses 55,000 tokens before the conversation starts. Tool search cut tokens by 85% and raised Opus 4.5 from 79.5% to 88.1% on MCP evals. Theo likes letting models write code to call tools, but dislikes the switch to Python and thinks the features contradict each other. He says the stack of layers is now deeper than TypeScript to JavaScript to V8 to C++, and calls the whole thing duct tape on a bad standard.",
+  "points": [
+    {
+      "t": 224,
+      "lead": "Tool definitions bloat every turn.",
+      "text": "A Supabase MCP's tens of thousands of tokens ride along on a front-end edit",
+      "detail": "Each tool call ends the model's turn and the whole history, definitions included, is resent, sometimes hundreds of times per user prompt ([6:45](https://youtu.be/hPPTrsUzLA8?t=405)). He says this makes agents more expensive, slower and dumber."
+    },
+    {
+      "t": 521,
+      "lead": "Calling tools from code is better.",
+      "text": "One script can look up a user and update the database in a single pass",
+      "detail": "He notes Anthropic, Cloudflare and he all agree on this, which he says is rare."
+    },
+    {
+      "t": 879,
+      "lead": "MCP overhead is huge.",
+      "text": "58 tools from five servers use 55,000 tokens, Jira alone adds 17,000",
+      "detail": "Anthropic has seen definitions take up to 134K tokens. Similar tool names cause wrong tool selection. He also complains MCP assumes a stateful long-lived server and is hard to run serverless ([14:16](https://youtu.be/hPPTrsUzLA8?t=856))."
+    },
+    {
+      "t": 988,
+      "lead": "Tool search cuts tokens 85%.",
+      "text": "Opus 4 went from 49% to 74%, Opus 4.5 from 79.5% to 88.1%",
+      "detail": "Tools marked defer loading are found by search and expanded on demand. Anthropic recommends it above 10k tokens of definitions or more than 10 tools, and it adds one extra turn ([22:06](https://youtu.be/hPPTrsUzLA8?t=1326))."
+    },
+    {
+      "t": 1210,
+      "lead": "Discovered tools risk prompt injection.",
+      "text": "They're added to message history to keep the cache, so fake definitions could slip in",
+      "detail": "Changing the system prompt per step would invalidate the prompt cache, which is why Anthropic puts found tools later in the history."
+    },
+    {
+      "t": 1506,
+      "lead": "Models miss lookups in big data.",
+      "text": "GPT-5 Nano peaks at 90.9% on the TOON benchmark, Haiku 4.5 at 59.8%",
+      "detail": "A code filter has zero failure rate, so having the model write a filter beats asking it to scan the data."
+    },
+    {
+      "t": 1688,
+      "lead": "Python is the wrong pick.",
+      "text": "Opus 4.1 scored 42.3 on Python and 47.7 on TypeScript in Tencent's AutoCode Benchmark",
+      "detail": "Anthropic had followed Cloudflare's TypeScript approach before switching."
+    },
+    {
+      "t": 1874,
+      "lead": "Tool examples raise accuracy to 90%.",
+      "text": "From 72% on complex parameters, but the examples are just bare sample inputs",
+      "detail": "He suggests going back to writing code."
+    },
+    {
+      "t": 1964,
+      "lead": "The features contradict each other.",
+      "text": "Programmatic calling replaces tool search and JSON examples rather than complementing them",
+      "detail": "He diagrams the layers (MCP server, definition, examples, search, sandbox VM, Python, system prompt hints) and says there are fewer layers from TypeScript down to C++ ([34:39](https://youtu.be/hPPTrsUzLA8?t=2079))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

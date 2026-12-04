@@ -1,11 +1,24 @@
 {
   "slug": "mcp",
-  "text": "On [Jan 2](Ge8LoXfJJdA@2338) Theo called MCP a one-year wonder, saying bash and CLIs like gh and Playwright beat MCP servers for coding agents and that skills had won. By [Jan 24](Jcuig8vhmx4@1875) he used zero MCP servers, and on [Apr 7](TilDSWeiAlw@1341) he said most MCP servers make the AI experience worse, pointing to an Anthropic example where MCP definitions took 72,000 tokens, almost 40% of context. The MCP 2026-07-28 spec moved to a stateless request-response core, and on [Aug 8](gVfEtktkvnE@163) he explained that the old model could leave one Codex prompt with five sub-agents holding 30 stateful MCP connections. In that video he came around partly, agreeing with Simon Willison at [11:21](gVfEtktkvnE@681) that MCP endpoints restrict agents more safely than a CLI, so he will use MCP for sensitive apps. He also warned at [12:30](gVfEtktkvnE@750) that the new spec is not backwards compatible with old clients and servers. On [Oct 30](ebILGCoN4UU@1196) he described T3 Code exposing its features through its own MCP so agents in Claude Code, Codex or Antigravity can search history, message threads and spawn sub agents. By [Nov 3](xq0eB8vxeqk@1600) he had built an eval from cases of models misusing that MCP and cut its tool descriptions to a third, saving 52% of tool tokens and 78% with tool search on, a change now in nightly.",
+  "text": "Theo started out lukewarm on MCP. On [Jun 6](NDYLKkd0_mc@272) he said he'd found little use for it and had just installed his first server, the Context 7 docs MCP. By [Oct 6](bAYZjVAodoo@541) he argued that piling on MCP servers bloats context and that models do better writing code that calls tools, citing Cloudflare's code mode, and at [22:15](bAYZjVAodoo@1335) he called MCP a patch for legacy infrastructure, like Terraform. Anthropic's own code execution post on [Nov 14](1piFEKA9XL0@184) reported a cut from 150,000 to 2,000 tokens, and on [Dec 2](hPPTrsUzLA8@723) he dismissed its tool search and programmatic tool calling features as duct tape on a bad standard. By [Jan 24](Jcuig8vhmx4@1875) he used zero MCP servers and was telling people stock Claude Code or Codex beats heavy setups. He softened on [Aug 8](gVfEtktkvnE@163) when the 2026-07-28 spec moved MCP to a stateless request-response core, and at [11:21](gVfEtktkvnE@681) he agreed with Simon Willison that MCP endpoints restrict agents more safely than a CLI and said he'd use it for sensitive apps. T3 Code now exposes its own features through an MCP, and on [Nov 3](xq0eB8vxeqk@1600) he said trimming its tool descriptions with an eval cut tool tokens 52%, or 78% with tool search on.",
   "through": {
     "id": "xq0eB8vxeqk",
     "date": "2026-11-03"
   },
   "videos": {
+    "a3j4olgIjk8": "450c5bb615cc",
+    "oeymZa5TjZo": "a54ee2d70e69",
+    "vEQ07-p8ZDE": "fed92cb1b356",
+    "NDYLKkd0_mc": "81b5e97cfb52",
+    "uqRF4IszorU": "4c5199be6e5b",
+    "CMjQKaoGJoc": "a50be88a0f07",
+    "ftGPty-dQR8": "9a83e93be669",
+    "4AeSZcRGp1E": "117592323b81",
+    "bAYZjVAodoo": "a81c9b9f8a13",
+    "05YgaYY2V2M": "867dd7067627",
+    "1piFEKA9XL0": "f15e94000fe2",
+    "hPPTrsUzLA8": "efbc6324e437",
+    "5DeqL844pH0": "a6d88483dc18",
     "Ge8LoXfJJdA": "9ef19c905b86",
     "Jcuig8vhmx4": "8370235f92c1",
     "TilDSWeiAlw": "22b198340eb6",
@@ -17,5 +30,5 @@
     "xq0eB8vxeqk": "781be1c87cb0"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-21"
+  "generated": "2026-12-04"
 }

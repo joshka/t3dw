@@ -1,0 +1,65 @@
+{
+  "id": "w61mLV5nZK0",
+  "tldr": "Vite passed Webpack in weekly npm installs, and Theo says nobody picks Webpack for new projects.",
+  "watch": "<b>Skim 22:30–39:20</b> for bundle splitting and what the numbers mean",
+  "summary": "Vite has passed Webpack in weekly npm installs after almost a decade. Theo walks from Browserify through Webpack, Create React App and Snowpack to Vite, which used esbuild for dev and Rollup for production. His own switch came when Rollup split his bundles better than his hand-written chunks. He says the install numbers undercount Webpack because enterprise builds hit caches and Next.js bundles Webpack inside itself, and vibe coding tools aren't behind the spike. Giant codebases still need Rspack, Turbopack or Rolldown, but he says Vite is the right default and nobody chooses Webpack in 2025.",
+  "points": [
+    {
+      "t": 220,
+      "lead": "Browserify brought npm to browsers.",
+      "text": "It shimmed CommonJS and Node built-ins, before Webpack 1.0 in February 2014",
+      "detail": "Bundling was needed because of the six-connections-per-origin limit. npm had over 50,000 modules by 2014."
+    },
+    {
+      "t": 464,
+      "lead": "Webpack made assets a dependency graph.",
+      "text": "Loaders, code splitting and hot module reload, pushed by Pete Hunt and React",
+      "detail": "Create React App hid the Webpack config behind an eject step ([10:42](https://youtu.be/w61mLV5nZK0?t=642))."
+    },
+    {
+      "t": 976,
+      "lead": "Webpack 2 to 4 took three weeks.",
+      "text": "His first month of React at Twitch, migrating the internal safety tools",
+      "detail": "4 to 5 took about a day. The pain made web development feel like engineering to him, and he moved his career toward front end."
+    },
+    {
+      "t": 1337,
+      "lead": "Vite paired esbuild with Rollup.",
+      "text": "Unbundled esbuild in dev, Rollup bundles in prod, where Snowpack built everything itself",
+      "detail": "His 2 to 3 second dev reloads at his startup became instant."
+    },
+    {
+      "t": 1632,
+      "lead": "Rollup split bundles better than him.",
+      "text": "His roughly 17 manual chunks broke the build, commenting them out gave the best split",
+      "detail": "In Webpack he defined entry points by hand and kept Webpack Bundle Analyzer running constantly."
+    },
+    {
+      "t": 1901,
+      "lead": "create-vite passed CRA and create-next-app.",
+      "text": "Create templates count real downloads each time an app is made",
+      "detail": "Around 2023, Create React App got 100 to 120,000 installs a day and create-vite-app about 900."
+    },
+    {
+      "t": 2107,
+      "lead": "Unbundled dev fails at Twitch scale.",
+      "text": "Twitch would load about 20,000 files, so giant codebases need Rspack or Turbopack",
+      "detail": "Turbopack is about 2x faster but he knows nobody using it in prod. Rspack from ByteDance migrated incrementally and works. Twitch's best Webpack hot reload was 8 to 10 seconds."
+    },
+    {
+      "t": 2263,
+      "lead": "Rolldown unifies dev and prod.",
+      "text": "Rollup rewritten in Rust, already closer to ready than Turbopack despite its four-year lead",
+      "detail": ""
+    },
+    {
+      "t": 2312,
+      "lead": "Webpack install counts are undercounted.",
+      "text": "Enterprise builds hit caches, Next.js bundles Webpack via NCC",
+      "detail": "Lovable, Bolt and v0 start from cached templates, so vibe coding doesn't explain the spike ([39:17](https://youtu.be/w61mLV5nZK0?t=2357)). \"Nobody is choosing to use Webpack in 2025.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

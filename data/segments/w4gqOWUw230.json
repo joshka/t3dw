@@ -1,0 +1,502 @@
+{
+  "video": {
+    "id": "w4gqOWUw230",
+    "title": "Life after TypeScript",
+    "url": "https://youtu.be/w4gqOWUw230",
+    "date": "2025-10-07",
+    "duration": 2567,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "TypeScript love and hate"
+      },
+      {
+        "start": 69,
+        "title": "Sponsor: Blacksmith CI"
+      },
+      {
+        "start": 184,
+        "title": "Motion's TypeScript history"
+      },
+      {
+        "start": 322,
+        "title": "Monorepo limitations"
+      },
+      {
+        "start": 511,
+        "title": "Shared logic vs components"
+      },
+      {
+        "start": 670,
+        "title": "Sample repo: T3 Turbo"
+      },
+      {
+        "start": 745,
+        "title": "Performance challenges"
+      },
+      {
+        "start": 909,
+        "title": "Tooling and build speed"
+      },
+      {
+        "start": 1023,
+        "title": "Scaling and control"
+      },
+      {
+        "start": 1184,
+        "title": "Linter and Zod issues"
+      },
+      {
+        "start": 1267,
+        "title": "The role of Zod"
+      },
+      {
+        "start": 1349,
+        "title": "ORM challenges"
+      },
+      {
+        "start": 1504,
+        "title": "Why enterprise uses Java"
+      },
+      {
+        "start": 1779,
+        "title": "Horizontal scaling"
+      },
+      {
+        "start": 1968,
+        "title": "Agentic workflows"
+      },
+      {
+        "start": 2073,
+        "title": "Choosing C#"
+      },
+      {
+        "start": 2184,
+        "title": "Entity Framework"
+      },
+      {
+        "start": 2302,
+        "title": "C# vs TypeScript"
+      },
+      {
+        "start": 2346,
+        "title": "Ecosystem and AI"
+      },
+      {
+        "start": 2404,
+        "title": "Conclusion: The Move"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Motion announces moving off TypeScript",
+      "summary": "Theo says TypeScript made his career but is imperfect, and introduces Motion's engineering post about leaving TypeScript, covering Turbo, the TypeScript Go rewrite and Zod v3 vs v4.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Motion",
+        "Turborepo",
+        "Zod"
+      ],
+      "claims": []
+    },
+    {
+      "start": 66,
+      "end": 181,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "Blacksmith runners replace GitHub Actions with a one-line change, claimed 75% cheaper, 2x faster builds and 40x faster Docker builds via NVMe caching, plus log search and Docker layer analytics.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "Azure",
+        "Docker"
+      ],
+      "claims": []
+    },
+    {
+      "start": 181,
+      "end": 335,
+      "title": "Motion's 2.5M line TypeScript monorepo",
+      "summary": "Motion ran a 2.5 million line TypeScript monorepo on Turborepo for five years, pivoting over 20 times, with React web, React Native mobile, Electron desktop and Pulumi infra as code. Theo praises full stack TypeScript for letting developers work across front and back end.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Motion",
+        "Turborepo",
+        "Lerna",
+        "Pulumi",
+        "React Native",
+        "Electron",
+        "Terraform"
+      ],
+      "claims": [
+        {
+          "t": 200,
+          "text": "Turborepo has rough edges but is still the best monorepo build option by far.",
+          "kind": "claim"
+        },
+        {
+          "t": 290,
+          "text": "If you still manage infrastructure by clicking in a dashboard you are probably screwed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 722,
+      "title": "React Native is not write once run everywhere",
+      "summary": "Motion struggled sharing code with React Native. Theo says React Native was built at Meta so web devs could contribute native features, so teams should share logic like API hooks and state, not UI components, and points to create-t3-turbo (5.6K stars, maintained by Julius) as an example.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Meta",
+        "Instagram",
+        "create-t3-turbo",
+        "Julius",
+        "Next.js",
+        "tRPC",
+        "Expo",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 427,
+          "text": "React Native's goal was never write once run everywhere; it was to let Meta's web devs add features to native apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 653,
+          "text": "Share logic between web and mobile but never share UI components, since that makes components worse on both.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 565,
+          "text": "Copy-pasting a utils folder between web and mobile projects is an acceptable way to share logic.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 722,
+      "end": 906,
+      "title": "Motion's React Native calendar hit 190% CPU",
+      "summary": "Shared library changes kept breaking mobile, and Motion's calendar screen hit 190% CPU from bridge round trips caused by nested components fetching their own data. Theo recommends hoisting data fetching and praises Motion's plan to build features in React Native first and convert to native when needed, noting T3 Chat mobile will use some native parts.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Motion",
+        "React Native",
+        "JSI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 814,
+          "text": "Moving all data fetching up so it happens once in the JS layer avoids repeated bridge hops on mobile.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 882,
+          "text": "Building mobile features in React Native first and converting hot paths to native is the right approach.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 906,
+      "end": 1199,
+      "title": "Controlling your destiny with tool vendors",
+      "summary": "Motion's language server crashed and CI took 20+ minutes while waiting on TypeScript Go. Theo only bets on vendors he can influence, recounts Daniel Rosenwasser taking a call with him at Twitch in 2019, and cites Meta's Hack, React Compiler and Static Hermes as fixing tooling instead of rewriting code.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript Go",
+        "Microsoft",
+        "Daniel Rosenwasser",
+        "Twitch",
+        "Vercel",
+        "Convex",
+        "Meta",
+        "Hack",
+        "PHP",
+        "React Compiler",
+        "Hermes",
+        "Static Hermes"
+      ],
+      "claims": [
+        {
+          "t": 1039,
+          "text": "Theo says he understands Microsoft's goals and plans better than Vercel's right now.",
+          "kind": "claim"
+        },
+        {
+          "t": 1063,
+          "text": "Company size does not determine how receptive a vendor is to feedback.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1199,
+      "end": 1353,
+      "title": "Biome lint rules and Zod validation",
+      "summary": "Motion waited on Biome for lint rules and needed Zod 4 because Zod v3 hit TypeScript max recursion depth. Theo disagrees that runtime types remove the need for Zod, saying every language needs validators for data crossing machines, and dunks on Haskell.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Biome",
+        "ESLint",
+        "Zod",
+        "Haskell",
+        ".NET"
+      ],
+      "claims": [
+        {
+          "t": 1266,
+          "text": "No language sanitizes API inputs by default, so you always need a validator like Zod.",
+          "kind": "claim"
+        },
+        {
+          "t": 1287,
+          "text": "Use Zod to validate input between machines, not between functions on the same server.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1353,
+      "end": 1511,
+      "title": "ORM bugs and fixes already in progress",
+      "summary": "Motion hit a Prisma bug that deletes a whole table when a where clause is undefined and found Drizzle pre-1.0. Theo notes Prisma improved by moving from Rust to TypeScript, and that each complaint is being worked on, including David's tRPC work finding TypeScript bugs worth up to 80% compiler performance.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Prisma",
+        "Drizzle",
+        "Zod",
+        "tRPC",
+        "TypeScript Go",
+        "Biome",
+        "JSI"
+      ],
+      "claims": [
+        {
+          "t": 1376,
+          "text": "Prisma got faster by moving off Rust to pure TypeScript.",
+          "kind": "claim"
+        },
+        {
+          "t": 1443,
+          "text": "TypeScript bug fixes found through tRPC profiling gave up to 80% compiler performance improvement for some apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1511,
+      "end": 1779,
+      "title": "Java and C# maturity versus TypeScript",
+      "summary": "Motion's CTO says he can't rest the company on others and cites mature ORMs, runtime types and multithreading in Java and .NET. Theo calls it grass-is-greener, notes Java is rebuilding its primitives, and argues you lose full stack type safety and that event loops handle I/O-bound CRUD well.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Java",
+        ".NET",
+        "Rails",
+        "Rack"
+      ],
+      "claims": [
+        {
+          "t": 1619,
+          "text": "The average Java app is probably on a Java version at least 6 years old.",
+          "kind": "claim"
+        },
+        {
+          "t": 1664,
+          "text": "You can write TypeScript backends like Java or .NET with simple REST endpoints and a simple ORM.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1732,
+          "text": "Many CRUD workloads perform better with an event loop than with traditional multithreading.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1779,
+      "end": 1982,
+      "title": "Three kinds of scale",
+      "summary": "Theo splits scale into QPS per box, horizontal scaling and codebase scaling. Motion's problems are codebase scaling; QPS barely matters now since one LLM call costs more than 100,000 requests, and moving to Java or .NET takes horizontal scaling back on yourself.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "Cloudflare",
+        "Kubernetes",
+        "Pulumi",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1891,
+          "text": "A 10x compute difference between JavaScript and Rust is a rounding error next to AI workload costs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1845,
+          "text": "Serverless TypeScript apps horizontally scale well because state lives in the database.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1982,
+      "end": 2187,
+      "title": "Sandboxing and choosing C#",
+      "summary": "Motion's trigger was needing to run arbitrary JS in an agentic workflow system. Theo says sandboxing is equally possible from Node or via services. Motion picked a garbage-collected statically typed language; Theo mentions Kotlin and says Go lacks nullable typing.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Motion",
+        "C#",
+        "Java",
+        "Kotlin",
+        "Go",
+        "Node"
+      ],
+      "claims": [
+        {
+          "t": 2027,
+          "text": "Node can spin up isolated sandboxes just as well as other languages; use a dedicated sandbox service.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2143,
+          "text": "Go does not express nullability in its types.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2187,
+      "end": 2389,
+      "title": "Entity Framework and C# similarity to TypeScript",
+      "summary": "Motion praises Entity Framework Core's one-line global query filters for soft deletes and default transactional change tracking. Theo says Effect handles similar things, and notes C# and TypeScript share a designer and similar syntax, plus a good-enough ecosystem argument he agrees with.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Entity Framework",
+        "C#",
+        "Prisma",
+        "Drizzle",
+        "Effect",
+        "Anders Hejlsberg",
+        "Charles Chen"
+      ],
+      "claims": [
+        {
+          "t": 2253,
+          "text": "Motion should have evaluated Effect for change tracking and transactions.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2365,
+          "text": "Ecosystem size has diminishing returns; what matters is whether it is large enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2389,
+      "end": 2526,
+      "title": "C# and AI coding guardrails",
+      "summary": "Motion's CTO found stricter compilers let Claude run longer unsupervised, and Roslyn lint rules can force XML docs on public methods. Theo agrees AI writes good C# backend code but says C# UI generation is bad.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "C#",
+        "F#",
+        "Claude",
+        "Kotlin",
+        "Elixir",
+        "Roslyn"
+      ],
+      "claims": [
+        {
+          "t": 2412,
+          "text": "Stronger compiler guardrails let AI agents work longer without human intervention.",
+          "kind": "claim"
+        },
+        {
+          "t": 2479,
+          "text": "AI writes better C# backend code than TypeScript, but badly for UI in C#.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2526,
+      "end": 2580,
+      "title": "Wrap-up on Motion's post",
+      "summary": "Theo calls the post phenomenal apart from overemphasizing runtime performance, thanks Motion for publishing, and notes they're hiring.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Motion"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims one-line GitHub Actions swap gives 75% lower cost, 2x faster builds, 40x faster Docker builds, and searchable logs with Docker layer analytics."
+    }
+  ]
+}

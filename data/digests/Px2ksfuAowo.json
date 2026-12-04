@@ -1,0 +1,71 @@
+{
+  "id": "Px2ksfuAowo",
+  "tldr": "Anthropic confirmed bugs that made Opus 4.1 and Sonnet 4 worse for weeks and disclosed them late.",
+  "watch": "<b>Skim 36:47–48:45</b> for the bug timeline and the four mistakes",
+  "summary": "Anthropic confirmed that Opus 4.1 gave degraded responses from August 25 to 28 because of an inference stack rollout. It also confirmed a Sonnet 4 bug that ran from August 5 to September 4 and got worse from August 29, around the time of the Opus fix. Theo links the problems to an early August push to cut Claude Code costs and free GPUs for training. He contrasts Anthropic's vague notices with OpenAI, which openly explained GPT-5's broken auto switcher and logged its own outages. He tells developers to reach Claude through OpenRouter, Vertex or Bedrock instead of Anthropic's own infrastructure, and asks Anthropic to commit to transparency before he visits its office.",
+  "points": [
+    {
+      "t": 293,
+      "lead": "claude.ai is down too often.",
+      "text": "99.24% uptime, about one failed visit in a hundred, and the API does better",
+      "detail": "A refresh during generation lost his claude.ai chat for good, even though an Anthropic employee had said this was fixed ([9:04](https://youtu.be/Px2ksfuAowo?t=544))."
+    },
+    {
+      "t": 726,
+      "lead": "Opus 4.1 was degraded for days.",
+      "text": "Started August 25, caused by an inference stack rollout meant to improve efficiency",
+      "detail": "Opus 4.1 launched August 5, two days before GPT-5. He reads \"Users may have seen\" as wording that hides a meaningful share of affected requests."
+    },
+    {
+      "t": 887,
+      "lead": "Anthropic puts GPUs into research first.",
+      "text": "API, claude.ai and research compete for a fixed GPU pool",
+      "detail": "Sam Altman's public order for OpenAI compute puts paying ChatGPT users first and new API demand fourth. Theo says Anthropic wants great models more than great products."
+    },
+    {
+      "t": 1280,
+      "lead": "Electricity explains off-peak discounts.",
+      "text": "His napkin math puts GPU cost and a year of power at roughly 50/50",
+      "detail": "His RTX 5090 at full load in San Francisco would cost a bit over $200 a month in power. An 8-GPU HGX box draws up to 5.6 kW, about $24,000 a year."
+    },
+    {
+      "t": 1531,
+      "lead": "Rate limits are tied to model deployments.",
+      "text": "Anthropic offered more Sonnet 4 limit for T3 Chat only by cutting other models' limits",
+      "detail": "Each GPU stays loaded with one model, since swapping hundreds of gigabytes per request would be too slow."
+    },
+    {
+      "t": 1733,
+      "lead": "Anthropic never lowers prices.",
+      "text": "Efficiency gains become margin, unlike OpenAI cutting O3's price by about 80%",
+      "detail": "Anthropic offered T3 Chat a 5% discount for a 3-month commitment of $20k a month."
+    },
+    {
+      "t": 1894,
+      "lead": "Use OpenRouter instead of Anthropic's API.",
+      "text": "Vertex and Bedrock host Claude at the same price and route around outages",
+      "detail": "Vertex showed about 99.75% uptime and was sometimes nearly 6 seconds faster to first token. Bedrock's uptime looked poor at the time. OpenRouter charges 5% on bring-your-own-key usage."
+    },
+    {
+      "t": 2319,
+      "lead": "The Opus fix made Sonnet 4 worse.",
+      "text": "A Sonnet 4 bug ran August 5 to September 4 and got worse from August 29",
+      "detail": "A separate bug hit some Haiku and Sonnet requests. Anthropic said \"a small percentage\" for one and \"some\" for the other without giving numbers."
+    },
+    {
+      "t": 2454,
+      "lead": "OpenAI explains its failures.",
+      "text": "Altman said GPT-5 seemed dumber because the auto switcher broke for part of a day",
+      "detail": "OpenAI also logged a ChatGPT empty-response outage from 1:10 to 2:51 a.m. Theo guesses a resumable streams rollout caused it ([45:43](https://youtu.be/Px2ksfuAowo?t=2743))."
+    },
+    {
+      "t": 2879,
+      "lead": "He lists four mistakes.",
+      "text": "Degrading models, not noticing, breaking others while fixing it, disclosing only afterwards",
+      "detail": "He still believes Anthropic didn't degrade quality on purpose. His Anthropic Weird Vibes video got 68.2% likes, his worst on the main channel, and he stands by its content ([48:45](https://youtu.be/Px2ksfuAowo?t=2925))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

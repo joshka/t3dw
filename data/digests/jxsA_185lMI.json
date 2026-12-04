@@ -1,0 +1,59 @@
+{
+  "id": "jxsA_185lMI",
+  "tldr": "OpenAI's OWL runs Chromium in a separate process under a SwiftUI app, which Theo finds terrifying to maintain.",
+  "watch": "<b>Skim 9:17–29:40</b> for the architecture walkthrough, rendering and the input diagram",
+  "summary": "OpenAI published how Atlas works. Its OWL layer (OpenAI Web Layer) runs Chromium's browser process outside the Atlas app, and the two talk over Mojo IPC. Atlas reimplements tabs, settings and bookmarks in SwiftUI, AppKit and Metal, so it is Mac only, and Theo doubts it will ever reach Windows. He accepts that a prebuilt Chromium binary lets builds take minutes. In his own test Atlas started slower than Helium. He walks through how pixels and input events cross the process boundary, and he expects the reliance on private APIs and Chromium internals to make long-term maintenance painful.",
+  "points": [
+    {
+      "t": 248,
+      "lead": "Google does most Chromium work.",
+      "text": "OpenAI credits a global community, but about 98% of the work comes from Google employees",
+      "detail": "He thinks Google deserves more respect for funding Chromium as open source."
+    },
+    {
+      "t": 293,
+      "lead": "Atlas is Mac only.",
+      "text": "The UI uses SwiftUI, AppKit and Metal, which will be very hard to port to Windows",
+      "detail": "He blames The Browser Company's SwiftUI bet for its failed Windows Arc effort. Helium instead customizes Chromium through C++ patch files ([6:46](https://youtu.be/jxsA_185lMI?t=406))."
+    },
+    {
+      "t": 452,
+      "lead": "OWL keeps Chromium patches small.",
+      "text": "Chromium runs in its own process so new versions merge quickly and new hires ship on day one",
+      "detail": ""
+    },
+    {
+      "t": 681,
+      "lead": "Startup isn't faster than Helium.",
+      "text": "His timing test had Helium open faster, despite OpenAI claiming near-instant pixels",
+      "detail": "He accepts the build claim. OWL ships as a prebuilt binary, so Atlas builds take minutes instead of hours, but he warns SwiftUI compile times will grow ([12:30](https://youtu.be/jxsA_185lMI?t=750))."
+    },
+    {
+      "t": 976,
+      "lead": "Much of the browser UI is reimplemented.",
+      "text": "Tabs, settings, bookmarks, downloads and autofill are rebuilt in SwiftUI over Mojo endpoints",
+      "detail": "He had thought Atlas was a much thinner Chromium wrapper. Custom Swift and TypeScript Mojo bindings expose sessions, profiles, web views and compositing layers ([13:59](https://youtu.be/jxsA_185lMI?t=839))."
+    },
+    {
+      "t": 1045,
+      "lead": "Rendering relies on private APIs.",
+      "text": "Chromium's CALayer context ID is embedded with the private CALayerHost API, select dropdowns handled separately",
+      "detail": "He expects breakage when Google changes internals like the top layer. Some UI borrows from installable web app code that Google has deprecated outside Chrome OS ([21:10](https://youtu.be/jxsA_185lMI?t=1270))."
+    },
+    {
+      "t": 1297,
+      "lead": "Input events make a round trip.",
+      "text": "macOS events become Blink web input events, and unhandled ones come back as synthesized fake NSEvents",
+      "detail": "He diagrams it at length and compares it to building Twitch Studio in Electron. Chat reports screen readers still work."
+    },
+    {
+      "t": 1663,
+      "lead": "Agent mode adds more compositing.",
+      "text": "Popups are composited into one screenshot for the computer use model, agent input bypasses the browser layer",
+      "detail": "Logged-out agent sessions use isolated in-memory storage partitions that are discarded at the end, which he calls one of the least scary parts."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

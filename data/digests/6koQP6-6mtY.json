@@ -1,0 +1,71 @@
+{
+  "id": "6koQP6-6mtY",
+  "tldr": "Theo says AI made code cheap, so he builds the simple way first and rewrites freely.",
+  "watch": "<b>Skim 15:15–25:55</b> and <b>32:30–60:05</b> for the dev changes; the first part covers search and trust",
+  "summary": "Theo now asks T3 Chat simple questions through a !t3 bang in his Unduck search engine more often than he uses Google. He trusts people by who they are more than by what they say, since AI helps people use the right words without the knowledge behind them. He thinks there will never be another T3 stack, because a new tool can't beat the AI accuracy that comes from training data on React and Python. He builds the easy way first and replaces it once it breaks, since rewriting has become cheap. T3 Chat's sync engine moved from one Redis blob to SQL this way. He says great engineers gain the most from AI and bad ones aren't worth hiring anymore.",
+  "points": [
+    {
+      "t": 198,
+      "lead": "The !t3 bang replaced Google.",
+      "text": "Simple but specific questions like ffmpeg commands go to T3 Chat now",
+      "detail": "Search skills still matter for niche problems, like undocumented Safari behaviour, where AI gets it wrong. Deep Research is too slow and wrong too often for him."
+    },
+    {
+      "t": 434,
+      "lead": "Who says it matters more.",
+      "text": "AI lets people use the right vocabulary without the knowledge, so he checks the person's history",
+      "detail": "He mutes anyone who cites Batterygate as proof Apple hates users ([13:23](https://youtu.be/6koQP6-6mtY?t=803)). Apple slowed how fast the CPU ramps up on degraded iPhone 6 batteries to stop shutdowns, which he calls the opposite of planned obsolescence."
+    },
+    {
+      "t": 960,
+      "lead": "No new T3 stack will come.",
+      "text": "Models are trained on today's tools, so new stacks and changes like hooks can't take hold",
+      "detail": "A 20% DX gain or 10% performance gain isn't worth it if it means a 70% drop in AI accuracy. He now picks tech more by popularity, and says never to learn something out of fear ([19:04](https://youtu.be/6koQP6-6mtY?t=1144))."
+    },
+    {
+      "t": 1329,
+      "lead": "AI gives everyone thought-speed coding.",
+      "text": "What ThePrimeagen gets from Vim, beginners now get, regardless of direction",
+      "detail": "\"AI allows you to move really fast and it doesn't give a [ __ ] which direction you're going in.\" He shows Cursor renaming name to modelName across T3 Chat's 893-line models file ([25:38](https://youtu.be/6koQP6-6mtY?t=1538))."
+    },
+    {
+      "t": 1655,
+      "lead": "Monorepos bad, isolated services good.",
+      "text": "Pic Thing got far simpler once background removal moved to image.engineering",
+      "detail": "image.engineering runs on Cloudflare Workers, takes an image URL as a query param and returns it with the background removed. His first two attempts kept a status queue in the app and polled every 5 seconds."
+    },
+    {
+      "t": 1953,
+      "lead": "Build it the easy way first.",
+      "text": "Build easy, fix what breaks, then replace it with the right hard solution",
+      "detail": "He worked this way at Twitch too. He won't recommend a camera until someone has hit the limits of a recent iPhone Pro, and applies that to GraphQL at startups ([35:58](https://youtu.be/6koQP6-6mtY?t=2158))."
+    },
+    {
+      "t": 2407,
+      "lead": "T3 Chat's sync engine was rebuilt twice.",
+      "text": "Gzipped Redis blob, then individual Redis entries in two days, then SQL in about two hours",
+      "detail": "He has built about five mini T3 Chats to test sync approaches. Most apps never cross what he calls the two-user line, so he reaches for SQLite but keeps Vercel for preview deploys ([46:38](https://youtu.be/6koQP6-6mtY?t=2798))."
+    },
+    {
+      "t": 2932,
+      "lead": "Functional pipes help AI.",
+      "text": "Input-to-output code works better than hidden cross-file links, so he accepts return types now",
+      "detail": "In T3 Chat's chat endpoint a verified chat request result is passed around 17 times in 6 files, which helps autocomplete. Backend and frontend should share a repo so type errors show agents what broke ([53:21](https://youtu.be/6koQP6-6mtY?t=3201))."
+    },
+    {
+      "t": 3335,
+      "lead": "Code is cheap, so rewrite.",
+      "text": "He once replaced a 20,000+ line Redux Saga service with under 500 lines in two days",
+      "detail": "Told it had no tests, he wrote an 800-line test file with 100% coverage in an hour and handed it in with his resignation. AI will write code better than you, but you have to model the codebase better ([1:01:13](https://youtu.be/6koQP6-6mtY?t=3673))."
+    },
+    {
+      "t": 3875,
+      "lead": "Great engineers are set.",
+      "text": "He feels less need to hire, and says bad engineers aren't worth the effort",
+      "detail": "He nearly hired a 17-year-old full time before learning his age. He compares AI to abundant food, which makes it easier to get fit and easier to get fat ([1:09:27](https://youtu.be/6koQP6-6mtY?t=4167))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "weLhik7ArCY",
+  "tldr": "The Shai Hulud worm hit 834 npm packages including PostHog, and Theo blames GitHub CI more than npm.",
+  "watch": "<b>Skim 4:29–18:25</b> for how the worm works and PostHog's postmortem",
+  "summary": "A new wave of the Shai Hulud campaign compromised npm packages from Zapier, AsyncAPI, Postman, PostHog and ENS, with 834 known hit so far. A preinstall script installs Bun and runs a hidden 10 MB payload that takes root on GitHub Actions, steals cloud and CI secrets, posts them to public repos, and republishes every package the victim maintains. PostHog was targeted directly through a fake typo-fix PR, after an engineer switched a workflow to pull_request_target. T3 Chat nearly got hit through its PostHog dependency. Theo says the fragile piece was GitHub CI, and the lesson is to know what lets code run on your systems.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Earlier npm hacks were mostly luck.",
+      "text": "The crypto-address swap only worked in bundled front-end code, so 1 of 19 packages could hurt anyone",
+      "detail": "This time the attack did real damage, and T3 Chat nearly got hit through PostHog."
+    },
+    {
+      "t": 269,
+      "lead": "A fake Bun setup runs the payload.",
+      "text": "Preinstall script setup_bun.js installs Bun and silently runs a 10 MB obfuscated script",
+      "detail": "Over 500 packages and 700+ versions in this wave. It finds a GitHub token in repos marked \"Shai Hulud, the second coming\", decoded through three layers of base64 to dodge secret scanners."
+    },
+    {
+      "t": 447,
+      "lead": "It takes over GitHub Actions runners.",
+      "text": "Gets root via sudo or Docker, hijacks DNS and flushes iptables",
+      "detail": "It then collects env vars, runs TruffleHog, and dumps AWS secrets from every region plus GCP and Azure secrets into public repos under the victim's account."
+    },
+    {
+      "t": 608,
+      "lead": "Stolen npm tokens spread the worm.",
+      "text": "It patches every package the maintainer owns, bumps the patch version and publishes",
+      "detail": "Theo notes these attackers know the JavaScript ecosystem well, unlike the previous hack."
+    },
+    {
+      "t": 698,
+      "lead": "Finds nothing, wipes your files.",
+      "text": "Deletes and overwrites user files on Windows, shreds them on Linux and Mac",
+      "detail": "Socket's list shows 834 packages known hit so far ([12:26](https://youtu.be/weLhik7ArCY?t=746))."
+    },
+    {
+      "t": 746,
+      "lead": "PostHog was a deliberate patient zero.",
+      "text": "A fake typo-fix PR on November 18 leaked a bot token with broad write access",
+      "detail": "Five days later the attacker tested the token, pushed a detached commit editing a lint workflow to dump all secrets including the npm token, and published malicious packages 12 hours later on November 24."
+    },
+    {
+      "t": 925,
+      "lead": "One word opened the hole.",
+      "text": "Switching a reviewer workflow to pull_request_target ran fork PR code with secrets",
+      "detail": "The change was meant to auto-assign reviewers for external contributors and sat unnoticed for about a month and a half. PostHog is moving to PNPM 10, which disables install scripts, and npm will revoke classic tokens on December 9, 2025."
+    },
+    {
+      "t": 1105,
+      "lead": "Remove, delete node_modules, rotate keys.",
+      "text": "Check for repos described \"Shai Hulud, the second coming\" and nuke secrets if found",
+      "detail": "He recommends Socket's free GitHub app and its firewall."
+    },
+    {
+      "t": 1149,
+      "lead": "Blame CI, not npm or open source.",
+      "text": "He fears people will call npm insecure or stop open sourcing",
+      "detail": "He says developers need to know what lets code run on their systems, and suggests security as a field with plenty of work ahead."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

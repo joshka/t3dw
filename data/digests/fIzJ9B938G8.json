@@ -1,0 +1,89 @@
+{
+  "id": "fIzJ9B938G8",
+  "tldr": "Theo argues mobile and web differ in deployment, platform, payments and routing, and shouldn't share one project.",
+  "watch": "<b>Skim 53:56–71:20</b> for the routing comparison that inspired the video",
+  "summary": "Theo walks through how mobile and web differ in deployment, platform, capabilities, payments and routing. Shipping to the web takes a link, while mobile starts at a high deployment floor and users stay on old versions, which pushed Facebook, YouTube and Slack toward server-driven UI. iOS has two blessed UI options and strong built-in accessibility, so apps that skip native elements like Flutter's feel off and hurt disabled users. Apple's 30% cut on digital goods left non-partnered Twitch streamers about $1 of a $5 mobile sub, while banks and Amazon pay nothing. Web navigation stacks URLs vertically while mobile apps choose push or replace for every navigation, so he thinks one routing paradigm for both makes both worse.",
+  "points": [
+    {
+      "t": 227,
+      "lead": "Mobile deployment starts hard.",
+      "text": "A web build is a link away, a mobile build needs TestFlight before his mom can try it",
+      "detail": "He thinks this gap matters more now that AI app builders get you a working app in a day and then the App Store takes a week."
+    },
+    {
+      "t": 430,
+      "lead": "He could build Vercel, not Expo.",
+      "text": "Web hosting is a free market, mobile has only Apple and Google",
+      "detail": "Apple killed Expo Go's ability to load an app from a URL or QR code because people used it to run unapproved software."
+    },
+    {
+      "t": 592,
+      "lead": "Google's antitrust loss could open iOS.",
+      "text": "Five years of catalog access for rival stores, no paid exclusive bundling",
+      "detail": "He pitches an Expo Go 3.0 style app that loads AI-built apps from screenshotted QR codes, and thinks Apple would struggle to block it legally ([12:57](https://youtu.be/fIzJ9B938G8?t=777))."
+    },
+    {
+      "t": 955,
+      "lead": "Old app versions linger for years.",
+      "text": "A Twitch layout bug fixed in 2 days drew reports for a year and a half",
+      "detail": "Up to 50% of Twitch users were on an old version a week after release. Facebook, Google, YouTube and Slack moved to server-driven UI so new content renders on any version ([19:02](https://youtu.be/fIzJ9B938G8?t=1142))."
+    },
+    {
+      "t": 1441,
+      "lead": "SwiftUI arrived six years after React.",
+      "text": "Announced June 2019, React in May 2013, and many devs still call it unstable",
+      "detail": ""
+    },
+    {
+      "t": 1489,
+      "lead": "Skipping native UI hurts accessibility.",
+      "text": "Flutter apps feel uncanny, and rolling your own drops Apple's screen reader support",
+      "detail": "Flutter's 3.29 blog post opened with a misaligned search bar that was later removed. His mom noticed the eBay Motors app felt wrong. He calls building outside the platform \"borderline irresponsible\" for non-games."
+    },
+    {
+      "t": 2257,
+      "lead": "Two closed platforms make React Native viable.",
+      "text": "Mobile has two consistent targets, the web has endless implementation variety",
+      "detail": "Flash, Java applets and Flutter web all faded. Meta has had 300+ engineers on React Native."
+    },
+    {
+      "t": 2402,
+      "lead": "Apple keeps the mobile web weak.",
+      "text": "PWAs struggle with backgrounding, fullscreen and full CPU/GPU access",
+      "detail": "Apple and Google want native apps for their 30% cut. He credits iOS's tight control for its strong security record."
+    },
+    {
+      "t": 2724,
+      "lead": "30% made sense in 2008.",
+      "text": "Stripe arrived in 2011, Epic takes about 9-12%, Stripe 2.9% plus 30 cents",
+      "detail": ""
+    },
+    {
+      "t": 2940,
+      "lead": "Apple took as much as creators on Twitch.",
+      "text": "A non-partnered streamer kept $1 of a $5 mobile sub, so Twitch raised it to $6",
+      "detail": "Banks and Amazon pay only the $100 dev fee because physical goods and services are exempt, while indie game devs pay 30%. Apple made a 15% video partner program to keep Prime Video after losing Netflix subs ([51:00](https://youtu.be/fIzJ9B938G8?t=3060))."
+    },
+    {
+      "t": 3236,
+      "lead": "Web routing has two axes.",
+      "text": "History stacks vertically, URL path segments describe the content horizontally",
+      "detail": "X photo links open as a modal on click and as a full page on direct load."
+    },
+    {
+      "t": 3748,
+      "lead": "Mobile apps choose push or replace.",
+      "text": "In Twitter, opening a post pushes a layer, switching profile tabs replaces in place",
+      "detail": "Gestures, back buttons and accessibility tools depend on this. Early Bluesky ported every URL as a view, so getting back took about 20 swipes."
+    },
+    {
+      "t": 4234,
+      "lead": "Universal web and mobile projects are suboptimal.",
+      "text": "One routing paradigm can't fit both, so he avoids tools that target both",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

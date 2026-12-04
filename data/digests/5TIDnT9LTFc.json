@@ -1,0 +1,65 @@
+{
+  "id": "5TIDnT9LTFc",
+  "tldr": "Theo backs Anthony Fu's epoch semver and plans to adopt it if it works for Fu's packages.",
+  "watch": "<b>Skim 6:52–21:30</b> for the argument and the proposal",
+  "summary": "Anthony Fu keeps UnoCSS, Slidev and other packages on 0.x because semver treats every minor bump as breaking when the major is zero. He proposes epoch semver, which makes the first number epoch times 100 plus major, so a big announcement bumps to 100 and small breaking changes still get their own major. Semver creator Tom Preston-Werner has also said major versions are not sacred. Theo realizes UploadThing's V7 marketing push fell into the trap of treating a major as a marketing event, and that fear of majors makes his team batch breaking changes. His only suggestion is multiplying by a thousand since packages like AWS already pass 100. He says he will adopt epoch semver for UploadThing if it goes well for Fu.",
+  "points": [
+    {
+      "t": 138,
+      "lead": "Stable packages stuck on 0.x.",
+      "text": "UnoCSS 0.65.3, Slidev 0.50, React Native 0.76, Sharp 0.33, all production ready",
+      "detail": ""
+    },
+    {
+      "t": 230,
+      "lead": "Versions are a contract.",
+      "text": "They tell users how much to check before upgrading, with detail in a real changelog",
+      "detail": "He asks public projects not to rely on commit messages for context."
+    },
+    {
+      "t": 389,
+      "lead": "People read majors logarithmically.",
+      "text": "2 to 3 looks huge, 125 to 126 looks trivial, though both are breaking",
+      "detail": "UploadThing v6 to v7 made uploads 10 to 50 times faster but looked like a one-number bump next to the smaller 1 to 6 changes."
+    },
+    {
+      "t": 482,
+      "lead": "Fear of majors delays fixes.",
+      "text": "UploadThing waits to batch breaking changes into one major, which he now calls stupid",
+      "detail": ""
+    },
+    {
+      "t": 689,
+      "lead": "Users tie numbers to features.",
+      "text": "People still think Next 13 means moving to the app router",
+      "detail": "People were surprised he upgraded to Next 15 without issues, though he wasn't using any Next 15 features."
+    },
+    {
+      "t": 826,
+      "lead": "Zero majors make minors breaking.",
+      "text": "A semver rule Theo didn't know and can't use, since UploadThing accidentally shipped 1.0",
+      "detail": "Fu admits he is abusing the rule. Node, Vite and Vitest instead ship scheduled yearly majors ([15:13](https://youtu.be/5TIDnT9LTFc?t=913))."
+    },
+    {
+      "t": 943,
+      "lead": "Epoch semver adds a marketing number.",
+      "text": "First number is epoch × 100 plus major, so UnoCSS 0.65.3 becomes 65.3.0",
+      "detail": "A new epoch bumps to 100, with an optional code name. Tom Preston-Werner, who wrote semver, says \"major versions are not sacred\" ([16:52](https://youtu.be/5TIDnT9LTFc?t=1012))."
+    },
+    {
+      "t": 1107,
+      "lead": "Multiply by 1000 instead.",
+      "text": "AWS packages already exceed 100, so a bigger number signals the scheme clearly",
+      "detail": ""
+    },
+    {
+      "t": 1199,
+      "lead": "He'll adopt it for UploadThing.",
+      "text": "If it goes well for Fu's packages, after realizing V7's marketing push fell into the trap",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,177 @@
+{
+  "video": {
+    "id": "PmXZvGtB7_U",
+    "title": "I like putting SQL in React",
+    "url": "https://youtu.be/PmXZvGtB7_U",
+    "date": "2025-06-18",
+    "duration": 749,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Vercel database debate"
+      },
+      {
+        "start": 91,
+        "title": "Exploring Savala database tools"
+      },
+      {
+        "start": 191,
+        "title": "Building custom UI workflows"
+      },
+      {
+        "start": 381,
+        "title": "Interactive server actions"
+      },
+      {
+        "start": 516,
+        "title": "The philosophy of convenience"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Vercel docs endpoint that creates a table",
+      "summary": "The Sentry CEO mocked a Next.js and Vercel database docs example where hitting pages/api/create-pets-table.ts creates a database table. Theo admits he does this kind of thing too and says he will defend it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sentry",
+        "Next.js",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 48,
+          "text": "Theo guesses the original version of the docs example was a server action rather than a plain endpoint.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 195,
+      "title": "Sevalla sponsor read on database studio",
+      "summary": "Sevalla's database studio lets you paste SQL, run statements individually or all at once, prettify it, and drop tables from a browser UI. The read also covers hosting with framework templates and CDN setup, plus $50 of free credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla"
+      ],
+      "claims": []
+    },
+    {
+      "start": 195,
+      "end": 277,
+      "title": "RenderATL demo app serving Angular from Next",
+      "summary": "Theo shows the project from his RenderATL talk \"abusing Next for fun and profit,\" which serves a working interactive Angular app from a Next.js API route to show that API routes can return more than JSON.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Angular",
+        "ThePrimeagen"
+      ],
+      "claims": []
+    },
+    {
+      "start": 277,
+      "end": 432,
+      "title": "Server actions as a UI for migration scripts",
+      "summary": "Bash scripts and CLIs are hard to step through, so Theo uses server actions bound to buttons to load 999 rows from a legacy database. A dangerously set script tag exposes the data as window.content in the browser console for inspection.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "SQLite"
+      ],
+      "claims": [
+        {
+          "t": 277,
+          "text": "Writing good UIs for CLIs is hard, and building a web UI around the process makes stepping through and debugging easier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 432,
+      "end": 527,
+      "title": "Running the migration into Mongo from a button",
+      "summary": "A form action button runs the migration with a Mongo client insertMany, bringing the count from 1,000 to 2,000 rows on a second run. Changing it to deleteMany with no filter wipes every row.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "MongoDB"
+      ],
+      "claims": []
+    },
+    {
+      "start": 527,
+      "end": 642,
+      "title": "Use the tool you already know best",
+      "summary": "The docs were written to help people get set up without leaving their codebase, not to be shipped as-is. Theo argues the best tool is the one you already understand, and that Next.js quirks such as window.content needing a page refresh are fine if you know them.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Bash"
+      ],
+      "claims": [
+        {
+          "t": 550,
+          "text": "The best tool is the one you already understand that can complete the task, not the one most perfectly tailored to it.",
+          "kind": "claim"
+        },
+        {
+          "t": 619,
+          "text": "Building an interface with a familiar tool on top of an unfamiliar one is a good way to start experimenting with it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 642,
+      "end": 760,
+      "title": "PHP devs have always done this",
+      "summary": "The commonly recommended way to load a Postgres dump into MySQL is a PHP script, so Theo calls PHP and Laravel fans mocking JavaScript devs for the same practice hypocritical. He closes saying a Bash version would have made mistakes more likely and harder to debug.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PHP",
+        "Laravel",
+        "PostgreSQL",
+        "MySQL"
+      ],
+      "claims": [
+        {
+          "t": 667,
+          "text": "The standard recommended script for populating MySQL from a Postgres dump file has been a PHP script for over a decade.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He generated test SQL, ran it in the browser studio to create and fill orders and users tables, and used one-click drop after a mistake."
+    }
+  ]
+}

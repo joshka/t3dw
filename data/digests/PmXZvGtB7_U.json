@@ -1,0 +1,53 @@
+{
+  "id": "PmXZvGtB7_U",
+  "tldr": "Theo defends running database migrations from Next.js server actions instead of Bash scripts.",
+  "watch": "<b>Skim 4:37–10:42</b> for the migration demo and his argument",
+  "summary": "The Sentry CEO mocked a Next.js and Vercel docs example where hitting an API route creates a database table. Theo admits he does the same kind of thing. From his RenderATL talk, he shows server actions bound to buttons that load 999 rows from a legacy database and migrate them into Mongo, with the data exposed in the browser console. He says the docs were written to get people set up without leaving their codebase, not to be shipped. He doesn't defend leaving it as a public endpoint, but thinks building a quick UI in a tool you already know is safer than writing a Bash script.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Vercel docs created tables via an endpoint.",
+      "text": "Hitting pages/api/create-pets-table.ts ran SQL that created the table, which the Sentry CEO mocked",
+      "detail": "Vercel has since changed the docs. Theo guesses the older version used a server action, because he does the same."
+    },
+    {
+      "t": 195,
+      "lead": "Next API routes can serve anything.",
+      "text": "His RenderATL demo serves a working interactive Angular app from a Next.js API route",
+      "detail": "The talk was called \"abusing next for fun and profit.\""
+    },
+    {
+      "t": 277,
+      "lead": "Buttons beat Bash scripts for migrations.",
+      "text": "Server actions bound to buttons let him step through a migration and check results",
+      "detail": "One button loads 999 rows from the legacy database. A dangerously set script tag exposes them as window.content in the browser console for inspection."
+    },
+    {
+      "t": 432,
+      "lead": "One click migrates into Mongo.",
+      "text": "A form action runs insertMany, taking the collection from 1,000 to 2,000 rows on a second run",
+      "detail": "Swapping it to deleteMany with no filter wiped every row."
+    },
+    {
+      "t": 527,
+      "lead": "The docs weren't meant for production.",
+      "text": "They help people get set up without leaving the codebase they're in",
+      "detail": ""
+    },
+    {
+      "t": 550,
+      "lead": "Use the tool you know best.",
+      "text": "The less you have to relearn, the more likely you finish the task",
+      "detail": "He accepts Next has quirks, like window.content only updating after a page refresh, and says that's fine if you know them. He hasn't touched Mongo since 2010, so wrapping it in Next made it easier to try."
+    },
+    {
+      "t": 642,
+      "lead": "PHP devs have always done this.",
+      "text": "The standard script for loading a Postgres dump into MySQL is written in PHP",
+      "detail": "He calls PHP and Laravel fans mocking JavaScript devs for the same thing funny. A Bash version would have made mistakes more likely and harder to debug ([11:53](https://youtu.be/PmXZvGtB7_U?t=713))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

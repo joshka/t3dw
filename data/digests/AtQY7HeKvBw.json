@@ -1,0 +1,65 @@
+{
+  "id": "AtQY7HeKvBw",
+  "tldr": "Theo agrees with Uncle Bob that apps shouldn't contain raw SQL, but wants an abstraction above SQL.",
+  "watch": "<b>Skim 33:00–61:50</b> for his own argument, the first half is mostly reacting to Bob",
+  "summary": "Uncle Bob replied to a Theo tweet saying embedding SQL in programs was one of the industry's gravest errors, and argued apps should call the database's internal functions directly. Theo traced what SQLite and Postgres do internally and says writing that layer yourself would be miserable. He credits SQL as a standard for enabling shared tooling and work like Vitess sharding, and dismisses Bob's SQL injection argument as a mostly solved problem. He disagrees that ORMs are bad and that the database shouldn't be the center, and argues an app should be a stateless function of its data, using his Convex port of T3 Chat as the example. He agrees with Bob that application code shouldn't contain SQL directly, but wants to go one layer up where Bob wants to go one layer down.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Bob calls embedded SQL a grave error.",
+      "text": "SQL was a console language for reports, he says, and apps should call functions instead",
+      "detail": "Bob posted it as a reply to Theo's tweet. In a follow-up he says the internal representation SQL compiles to is what programmers should use ([6:55](https://youtu.be/AtQY7HeKvBw?t=415))."
+    },
+    {
+      "t": 464,
+      "lead": "The internals are miserable to write.",
+      "text": "SQLite tokenizes, plans and compiles queries to VDBE bytecode through huge functions",
+      "detail": "He checked that the sqlite3Select function exists and is thousands of lines long, then looked at Postgres's exec_simple_query."
+    },
+    {
+      "t": 712,
+      "lead": "SQL as a standard enabled innovation.",
+      "text": "Shared tooling across databases, plus PlanetScale and Vitess sharding, row-level security, websocket layers",
+      "detail": "A DB class calling database internals would be tied to the implementation and couldn't be swapped out ([15:17](https://youtu.be/AtQY7HeKvBw?t=917))."
+    },
+    {
+      "t": 1143,
+      "lead": "Injection isn't a reason to drop SQL.",
+      "text": "Unsanitized HTML enables XSS and nobody concludes HTML should be abandoned",
+      "detail": "He says injection is mostly solved with tagged template literals and sanitizing query builders, and an XSS exploit is now far more likely ([26:20](https://youtu.be/AtQY7HeKvBw?t=1580))."
+    },
+    {
+      "t": 1808,
+      "lead": "Raw SQL in apps is bad for types.",
+      "text": "Drizzle infers types from the schema, so a renamed field errors where it's rendered",
+      "detail": "He calls migrations a terrible abstraction since git already holds the history of state."
+    },
+    {
+      "t": 1992,
+      "lead": "ORMs and SQL as a shared layer make sense.",
+      "text": "Analytics and on-call dashboards need to read data without going through the app's code",
+      "detail": "He admits most ORMs are bad and Active Record has issues. The ORM let him move from Redis to PlanetScale to a SQLite provider in hours ([39:08](https://youtu.be/AtQY7HeKvBw?t=2348))."
+    },
+    {
+      "t": 2439,
+      "lead": "Convex removes T3 Chat's sync code.",
+      "text": "Editing a thread title in the dashboard updates the UI instantly, no refetch",
+      "detail": "The current create message file is 618 lines of stream handling, where he found errors were never JSON parsed ([44:09](https://youtu.be/AtQY7HeKvBw?t=2649)). He has no equity in Convex, but is an adviser with equity in Gel."
+    },
+    {
+      "t": 2807,
+      "lead": "The database should be the center.",
+      "text": "Application equals a function of data, so bugs can be traced back step by step",
+      "detail": "Clean Code service graphs where every service hits the database end in chaos. Rewriting a checkout endpoint in OOP style hides state and the order of events ([55:14](https://youtu.be/AtQY7HeKvBw?t=3314))."
+    },
+    {
+      "t": 3662,
+      "lead": "Bob goes down, Theo goes up.",
+      "text": "Both agree SQL shouldn't be written in application code directly",
+      "detail": "Bob wants to replace SQL with calls into the database. Theo wants an abstraction above SQL that is easier to reason about in app design."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

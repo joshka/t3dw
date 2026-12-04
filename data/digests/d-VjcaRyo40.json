@@ -1,0 +1,65 @@
+{
+  "id": "d-VjcaRyo40",
+  "tldr": "o3-mini beats R1 on raw performance and speed, but Theo sees it as OpenAI catching up to DeepSeek.",
+  "watch": "<b>Skim 1:49–4:29</b> for pricing and <b>12:23–13:45</b> for the coding results",
+  "summary": "OpenAI released o3-mini at $1.10 in and $4.40 out per million tokens, exactly double DeepSeek R1. Theo tested Claude, o1 Pro, o3-mini and R1 on his three hardest Advent of Code problems (days 17, 21, 24). Only OpenAI's reasoning models solved day 24 part one, and no model solved any part two or day 21. o3-mini hides its reasoning in the API, doesn't stream output and uses its own non-markdown formatting. He thinks o3-mini is quite a bit better and faster than R1, but R1 shows its reasoning, is open source and is much cheaper, so o3-mini is OpenAI catching up.",
+  "points": [
+    {
+      "t": 109,
+      "lead": "o3-mini is cheap for OpenAI.",
+      "text": "$1.10 in, $4.40 out per million tokens, against o1 at $15/$60",
+      "detail": "- GPT-4o $2.50/$10, 4o-mini $0.15/$0.60\n- R1 $0.55/$2.19, DeepSeek V3 old pricing $0.14/$0.28\n- He says it makes Claude 3.5 Sonnet's value pitch weak. Claude is T3 Chat's biggest expense."
+    },
+    {
+      "t": 316,
+      "lead": "Tested on hard Advent of Code days.",
+      "text": "Days 17, 21 and 24 given to Claude, o1 Pro, o3-mini and R1",
+      "detail": "An o3-mini-high prompt in ChatGPT reasoned for about 30 minutes and silently died, and he calls the ChatGPT UI laggy ([6:06](https://youtu.be/d-VjcaRyo40?t=366))."
+    },
+    {
+      "t": 457,
+      "lead": "Day 17 and 21 mostly failed.",
+      "text": "o1, o3-mini and R1 solved day 17 part one, nothing solved day 21",
+      "detail": "Claude hallucinated a Windows file system problem on day 17 and ignored the instruction to read input.txt on day 21."
+    },
+    {
+      "t": 736,
+      "lead": "Only OpenAI solved day 24.",
+      "text": "o1 Pro and o3-mini got part one, R1 failed, Claude needed help",
+      "detail": "Both had a high failure rate, and combining parts one and two in one prompt hung. He admits it isn't a scientific test."
+    },
+    {
+      "t": 804,
+      "lead": "R1 distilled on Groq is very fast.",
+      "text": "Reasoning streams faster than he can scroll, but it failed day 21",
+      "detail": "Full R1 in T3 Chat runs through Hyperbolic, which is slow."
+    },
+    {
+      "t": 916,
+      "lead": "Reasoning stays hidden from the API.",
+      "text": "Summaries only show in ChatGPT, which he thinks keeps data from DeepSeek",
+      "detail": "The API also doesn't stream o3-mini responses. It sends the whole reply once done."
+    },
+    {
+      "t": 1010,
+      "lead": "o3-mini ignores markdown.",
+      "text": "Adds odd bars and rarely labels code block languages, even with a system prompt",
+      "detail": ""
+    },
+    {
+      "t": 1126,
+      "lead": "Cheaper and better than o1.",
+      "text": "Mckay Wrigley moved his o1 agents to o3-mini, 9x cheaper with equal or better results",
+      "detail": "On Codeforces, o3-mini low is close to o1, medium beats it and high beats it by a lot."
+    },
+    {
+      "t": 1194,
+      "lead": "Priced at exactly double R1.",
+      "text": "He thinks this was chosen to make self-hosted R1 hard to undercut",
+      "detail": "\"O3 mini is an attempt to catch up to where deep seek has put us in terms of the marketplace\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

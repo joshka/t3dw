@@ -1,0 +1,324 @@
+{
+  "video": {
+    "id": "Cifkb-ZVps4",
+    "title": "Watch this if you know HTML",
+    "url": "https://youtu.be/Cifkb-ZVps4",
+    "date": "2025-01-14",
+    "duration": 2926,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Web rendering overview"
+      },
+      {
+        "start": 67,
+        "title": "Sponsor: Clerk"
+      },
+      {
+        "start": 175,
+        "title": "Classic multi-page apps"
+      },
+      {
+        "start": 337,
+        "title": "Classic single-page apps"
+      },
+      {
+        "start": 712,
+        "title": "SPA navigation mechanics"
+      },
+      {
+        "start": 1013,
+        "title": "SSR single-page apps"
+      },
+      {
+        "start": 1655,
+        "title": "Isomorphic rendering"
+      },
+      {
+        "start": 2229,
+        "title": "Islands and split execution"
+      },
+      {
+        "start": 2884,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Intro to web rendering models",
+      "summary": "Theo introduces a diagram-heavy breakdown of rendering approaches, spun out of Ryan Carniato's article on JavaScript frameworks in 2025, covering how they affect Astro, Next, Nuxt and Solid.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ryan Carniato",
+        "Astro",
+        "Next.js",
+        "Nuxt",
+        "Solid"
+      ],
+      "claims": []
+    },
+    {
+      "start": 69,
+      "end": 172,
+      "title": "Clerk sponsor read",
+      "summary": "Theo says he was skeptical of auth platforms but adopted Clerk for React Native and now uses it for every product he's shipped in the last 3 years. Its components inspired UploadThing's, and the first 10,000 active users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 172,
+      "end": 340,
+      "title": "How classic multi-page apps work",
+      "summary": "In a classic MPA the server returns full HTML for every page, either from static files like index.html and about.html or from functions generating HTML per request.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 318,
+          "text": "In an MPA the server must have or generate the entire page at once before sending it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 710,
+      "title": "Classic SPA loading waterfall using Twitch",
+      "summary": "Twitch with JavaScript disabled returns about 70 lines of skeleton HTML with the wrong title for every URL. The browser then fetches JS, parses it, calls APIs and renders, with dozens of requests before the page shows content.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 435,
+          "text": "Twitch's HTML minus scripts is about 70 lines and identical for every page.",
+          "kind": "claim"
+        },
+        {
+          "t": 688,
+          "text": "Slow React sites come from doing everything on the client, not from React being flawed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 710,
+      "end": 1009,
+      "title": "SPA navigation versus MPA navigation",
+      "summary": "Once JS is loaded, SPA navigation shows new UI instantly and fetches only data, possibly from cache. MPA navigation leaves the user on the old page with only Chrome's loading bar until the server responds.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Router",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 940,
+          "text": "Every crossing between browser and server adds waiting time the user feels.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1009,
+      "end": 1195,
+      "title": "SSR SPAs and hydration",
+      "summary": "Running React on the server sends complete HTML with embedded data, as shown with Next.js data in Ping's HTML. React then reruns on the client to hydrate and attach event handlers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Ping"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1195,
+      "end": 1442,
+      "title": "Catches of SSR: dead buttons and double data",
+      "summary": "Buttons don't work until JS hydrates them, usually patched with event replay queues, and Qwik considers hydration the root problem. Ping's privacy policy text is sent twice, once as HTML and again inside the JS bundle.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Qwik",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 1286,
+          "text": "Theo thinks Qwik's opposition to hydration is an overreaction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1442,
+      "end": 1672,
+      "title": "SSR navigation and Next.js pages router blocking",
+      "summary": "After first load SSR SPAs fetch only JSON per page and can keep persistent elements like a picture-in-picture player. The old Next.js pages router blocks navigation until the data blob returns, so Ping shows loading states client-side instead.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Ping",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1626,
+          "text": "Full SSR gets the best and worst of both SPAs and MPAs, sending too much data while blocking navigation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1672,
+      "end": 2087,
+      "title": "Isomorphic SSR with Suspense and server components",
+      "summary": "Isomorphic code runs differently on server and client, so Suspense boundaries show loading states instantly on navigation while the server streams new HTML chunks. Server components keep large render logic on the server and send only HTML, similar to htmx.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Server Components",
+        "htmx"
+      ],
+      "claims": [
+        {
+          "t": 2064,
+          "text": "Isomorphic SPAs combine SPA instant navigation with MPA HTML-first delivery.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2087,
+      "end": 2224,
+      "title": "Isomorphic catch: no static CDN HTML",
+      "summary": "Every request must run server-side React, so static HTML from a CDN is lost unless an edge worker like Vercel's checks for cached HTML, with partial pre-rendering as a further layer. Many backend teams won't let frontend run JS servers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2224,
+      "end": 2526,
+      "title": "MPA split execution with server islands",
+      "summary": "Astro-style server islands ship a static page from S3 or a CDN, then a small embedded script fetches HTML for dynamic islands like an Amazon shopping cart from the server.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Astro",
+        "Amazon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2526,
+      "end": 2757,
+      "title": "Theo's goals and partial pre-rendering",
+      "summary": "Moving from Ping as an SPA to UploadThing's server-first approach forced a static-or-dynamic tradeoff. He wants instant link clicks, no server wait on first load, and server-generated dynamic parts, which partial pre-rendering achieves only with smart edge infrastructure.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ping",
+        "UploadThing",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2619,
+          "text": "Serverless cold starts can take seconds before the server even starts responding.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2757,
+      "end": 2896,
+      "title": "Islands versus Vercel edge model tradeoffs",
+      "summary": "Server islands move the edge worker's job into client JS, so dynamic requests start only after the page loads, but hosting stays simple with S3 and a plain Node server or Lambda.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Netlify",
+        "Astro"
+      ],
+      "claims": [
+        {
+          "t": 2873,
+          "text": "Besides Cloudflare, edge services like Netlify and Vercel route traffic through their main service first, making the edge slower.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2896,
+      "end": 2940,
+      "title": "Outro and follow-up video",
+      "summary": "Theo credits Ryan Carniato's article and points to the upcoming JavaScript frameworks in 2025 video.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ryan Carniato"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Adopted Clerk for React Native auth and now uses it for every product shipped in 3 years; its components inspired UploadThing's."
+    }
+  ]
+}

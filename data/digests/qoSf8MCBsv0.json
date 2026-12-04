@@ -1,0 +1,65 @@
+{
+  "id": "qoSf8MCBsv0",
+  "tldr": "TypeScript 5.8 beta adds erasableSyntaxOnly, which bans TS-only runtime syntax like enums.",
+  "watch": "<b>Watch 9:57–19:35</b> for Node type stripping and erasableSyntaxOnly",
+  "summary": "TypeScript 5.8 went into beta, and Theo calls it one of the biggest releases in a while. Return statements can now be checked against conditional return types, which saves library authors from writing function overloads or type assertions. The main feature is erasableSyntaxOnly, which bans TypeScript syntax that has runtime behavior, such as enums, namespaces and class parameter properties. With it on, Node can run .ts files by stripping types, and tools like Bloomberg's TS Blank Space give correct error locations with no build step. Theo plans to turn it on in most of his projects and says TypeScript is moving toward a minimal standard for type definitions.",
+  "points": [
+    {
+      "t": 153,
+      "lead": "No semver in TypeScript.",
+      "text": "5.9 will be followed by 6.0, so 5.8 is still a big release",
+      "detail": ""
+    },
+    {
+      "t": 402,
+      "lead": "Conditional return types now check.",
+      "text": "Generic parameters narrow by control flow, so returns no longer need overloads or assertions",
+      "detail": "The conditional type has to be exhaustive with a never fallback. The version that maps selection kinds to return types in an interface is cleaner and he'll use that pattern, though narrowing several layers deep still fails ([8:10](https://youtu.be/qoSf8MCBsv0?t=490))."
+    },
+    {
+      "t": 556,
+      "lead": "require() of ESM under nodenext.",
+      "text": "Mixing import and require, as Bun allows, stops breaking TypeScript",
+      "detail": "A new node18 module mode gives a stable reference for projects pinned to Node 18."
+    },
+    {
+      "t": 697,
+      "lead": "Node runs .ts files, but not enums.",
+      "text": "Node 23 strips plain type syntax with no flags, enums fail because they can't be deleted",
+      "detail": "Enum members resolve to numbers, so a subscriber value of 0 fails a truthiness check. \"don't use them generally speaking\""
+    },
+    {
+      "t": 797,
+      "lead": "erasableSyntaxOnly bans runtime TS syntax.",
+      "text": "No enums, namespaces, modules or class parameter properties",
+      "detail": "He's sad to lose tsconfig import path aliases, which still need a build step for browsers. He'll turn the flag on for a significant number of his projects."
+    },
+    {
+      "t": 901,
+      "lead": "TS Blank Space removes the need for source maps.",
+      "text": "Bloomberg's tool swaps types for whitespace so line and column numbers stay correct",
+      "detail": "Combined with erasableSyntaxOnly, a zero-build setup gets correct error locations with no compiler. Amaro does similar work."
+    },
+    {
+      "t": 1106,
+      "lead": "Use as const arrays instead of enums.",
+      "text": "A const string array plus a derived type gives the same safety and runs in Node",
+      "detail": ""
+    },
+    {
+      "t": 1175,
+      "lead": "libReplacement can now be turned off.",
+      "text": "Stops TypeScript watching node_modules for replacement lib packages, which he'll disable everywhere",
+      "detail": "Computed property names in classes are also kept as written in declaration files."
+    },
+    {
+      "t": 1286,
+      "lead": "Faster editing in big projects.",
+      "text": "Fewer array allocations for paths and no tsconfig revalidation on minor edits",
+      "detail": "He expects big wins for monorepos, though no numbers were published."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

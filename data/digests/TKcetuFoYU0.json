@@ -1,0 +1,77 @@
+{
+  "id": "TKcetuFoYU0",
+  "tldr": "Ryan Carniato expects a quiet 2025 for JS frameworks, and Theo thinks compilers will make React the last framework.",
+  "watch": "<b>Skim 29:58–44:19</b> for React Compiler, Svelte 5 runes and the memoization demo",
+  "summary": "Ryan Carniato, creator of SolidJS, wrote that web dev hasn't gotten simpler and that 2024 was the year everyone accepted there are no silver bullets. Frameworks moved back toward the server, and Theo points out that almost every new meta-framework except SolidStart and Analog has VC money behind it. He says much of the complexity people feel comes from frontend devs who ignored the server, and that every website benefits from a JavaScript backend-for-frontend layer. React Compiler and Svelte 5 runes each reversed their framework's original pitch. Theo demos the compiler fixing memoization mistakes and predicts it, along with server components, will make React the last framework. Both expect 2025 to be a boring year that sets up a better future.",
+  "points": [
+    {
+      "t": 157,
+      "lead": "Web dev hasn't gotten simpler.",
+      "text": "2024 was the year people accepted there are no silver bullets",
+      "detail": "Theo adds that tools built for hard problems got used on easy ones, like Rust or Zig for REST APIs or React for a blog."
+    },
+    {
+      "t": 290,
+      "lead": "Most new meta-frameworks are VC-backed.",
+      "text": "Only SolidStart and Analog have no VC money behind them",
+      "detail": "SvelteKit is mostly maintained by Vercel devs, Remix was acquired by Shopify, Qwik comes from Builder.io and Fresh from Deno, and Astro is its own VC-backed company."
+    },
+    {
+      "t": 405,
+      "lead": "Out-of-order streaming belongs on the list.",
+      "text": "Ryan's list of routing advances left it out, and Theo still has to explain it to most teams",
+      "detail": "He explained it to the Laravel Inertia team and to José Valim at ElixirConf. He also defines server functions, optimistic updates, server islands and single flight mutations ([8:18](https://youtu.be/TKcetuFoYU0?t=498))."
+    },
+    {
+      "t": 704,
+      "lead": "Every website benefits from a BFF.",
+      "text": "Add a thin JS backend-for-frontend layer even if your main APIs are written in Go or Rust",
+      "detail": "He credits the take to Ryan. \"If you don't use JavaScript on the server some amount you are almost certainly making a bad website.\""
+    },
+    {
+      "t": 887,
+      "lead": "GraphQL looks simpler only from the client.",
+      "text": "In his five-stack video, full-stack tRPC took less TypeScript than the GraphQL client alone",
+      "detail": "A GraphQL company CEO wrote a comparison that set GraphQL client code against tRPC client plus server code. Theo says the CEO later apologized to him."
+    },
+    {
+      "t": 1110,
+      "lead": "Frontend devs ignored the server.",
+      "text": "New tools feel complex because the server is no longer hidden from them",
+      "detail": "He says he had to explain what a cold start was to Dan Abramov in a 2022 Twitter space."
+    },
+    {
+      "t": 1450,
+      "lead": "Vercel PPR roughly matches Netlify Edge.",
+      "text": "Ryan's SolidStart test found image preloading made more difference than either",
+      "detail": "Theo suspects Vercel's edge pays a penalty because requests go through a gateway first."
+    },
+    {
+      "t": 1782,
+      "lead": "React and Svelte swapped philosophies.",
+      "text": "React Compiler memoizes automatically the way Svelte 3 did, and Svelte 5 runes use explicit signals like Solid",
+      "detail": "Theo sees a spiral staircase that keeps rising in quality. He built Ping alone and Ironmouse was using it 5 days after he started."
+    },
+    {
+      "t": 2037,
+      "lead": "React Compiler is one flag.",
+      "text": "The React team takes on the complexity, and Theo says that makes React the last framework",
+      "detail": "Apps get simpler code to own, and AI can keep learning from decades of plain React code."
+    },
+    {
+      "t": 2288,
+      "lead": "The compiler matches what devs intended.",
+      "text": "Inline objects and callbacks quietly break React.memo, and the compiler fixes it with no memo code",
+      "detail": "His demo renders 10,000 boxes and rerenders all of them on every color change. Ryan disagrees and says constraining the language loses the ability to express intent."
+    },
+    {
+      "t": 3114,
+      "lead": "Expect a boring 2025.",
+      "text": "Ryan predicts no big leap, says HTMX won't take over, and says compilers solve a lot",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

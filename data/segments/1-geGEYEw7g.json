@@ -1,0 +1,253 @@
+{
+  "video": {
+    "id": "1-geGEYEw7g",
+    "title": "Spain blocks half the internet",
+    "url": "https://youtu.be/1-geGEYEw7g",
+    "date": "2025-04-17",
+    "duration": 1177,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Cloudflare and Spanish censorship"
+      },
+      {
+        "start": 92,
+        "title": "Agora conversational AI demo"
+      },
+      {
+        "start": 169,
+        "title": "The IPv4 address crisis"
+      },
+      {
+        "start": 257,
+        "title": "How IP address sharing works"
+      },
+      {
+        "start": 362,
+        "title": "IPv6 and Cloudflare protection"
+      },
+      {
+        "start": 455,
+        "title": "DDoS security measures"
+      },
+      {
+        "start": 533,
+        "title": "The anatomy of a piracy takedown"
+      },
+      {
+        "start": 721,
+        "title": "Spanish government bans IPs"
+      },
+      {
+        "start": 873,
+        "title": "Collateral damage of bans"
+      },
+      {
+        "start": 964,
+        "title": "Takeaways and solutions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Spain blocks Cloudflare IPs during football",
+      "summary": "Cloudflare is used on about 20.5% of websites for hosting, CDN and DOS protection. Spain blocks Cloudflare's IP addresses whenever a football game is on, and Vercel is hit the same way.",
+      "kind": "intro",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "Cloudflare is used on roughly 20.5% of websites.",
+          "kind": "claim"
+        },
+        {
+          "t": 45,
+          "text": "Spain fully blocks Cloudflare IP addresses whenever a football game is going on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 166,
+      "title": "Agora conversational AI sponsor read",
+      "summary": "Agora's video infra powered Ping, and its conversational AI engine answers a live voice demo almost instantly with interruption support. It takes about five lines of code, lets you plug in any model, and is being considered for T3 Chat.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Agora",
+        "Ping",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 438,
+      "title": "IPv4 exhaustion and shared IP addresses",
+      "summary": "IPv4 addresses are four numbers like a phone number, sold in blocks, and essentially used up. Hosts like Vercel map many domains to one IP, shown by marker.com and unduck.link resolving to the same Vercel address, while IPv6 has 2^128 addresses but poor ISP support.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 255,
+          "text": "The world has run out of IPv4 addresses.",
+          "kind": "claim"
+        },
+        {
+          "t": 393,
+          "text": "Most ISPs don't support IPv6, so nearly all websites still need IPv4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 438,
+      "end": 528,
+      "title": "How Cloudflare DOS protection shares IPs",
+      "summary": "Cloudflare and Vercel share pools of IP addresses across customers and put bot checks in front of sites under attack. He guesses half or more of the sites he visits rely on one of them, including T3 Chat.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 483,
+          "text": "Cloudflare and Vercel are by far the two best options for DOS protection.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 528,
+      "end": 730,
+      "title": "Layers of piracy takedowns in the stack",
+      "summary": "Recalling his H.IO takedown video, he diagrams a pirated football stream on Twitch behind Cloudflare DOS, DNS and registrar layers. Lawyers can go after the streamer, then Twitch, then Cloudflare, each step less precise.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Twitch",
+        "Cloudflare",
+        "Brand Shield",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 642,
+          "text": "Restreaming a pay-per-view game is illegal, but targeting layers below the host is the wrong way to stop it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 730,
+      "end": 955,
+      "title": "Court-ordered IP bans and Telefonica",
+      "summary": "A judge granted La Liga's demand that Spanish ISPs block any IP flagged for piracy, taking down shared IPs used by millions of unrelated sites. Telefonica owns sports rights and is the biggest ISP, so T3 Chat, government services and airline sites go down during games.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "La Liga",
+        "Telefonica",
+        "Cloudflare",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 864,
+          "text": "T3 Chat is unreachable in Spain during football games because Vercel IPs are blocked.",
+          "kind": "claim"
+        },
+        {
+          "t": 911,
+          "text": "Rivals Cloudflare and Vercel agree this ruling is bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 955,
+      "end": 1069,
+      "title": "Takeaways: IPv6, tech-literate judges, VPNs",
+      "summary": "He calls for IPv6 so sites get dedicated IPs, judges who understand the internet (citing Texas patent-troll courts), Spanish public outrage, and a VPN to hide activity from Telefonica.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "web-dev"
+      ],
+      "things": [
+        "Telefonica"
+      ],
+      "claims": [
+        {
+          "t": 955,
+          "text": "Wider IPv6 adoption would reduce collateral damage from IP blocking.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1023,
+          "text": "People in Spain should use a VPN for now.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1069,
+      "end": 1180,
+      "title": "Judge dismisses Cloudflare appeal",
+      "summary": "The judge dismissed appeals from Cloudflare and RootedCON, letting La Liga keep blocking unrelated IPs. He says the judge is corrupt or incompetent and that illegal content should be handled at the host, not the IP address.",
+      "kind": "outro",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Cloudflare",
+        "RootedCON",
+        "La Liga",
+        "Telefonica"
+      ],
+      "claims": [
+        {
+          "t": 1136,
+          "text": "Illegal content should be enforced at the point of hosting, not by blocking IP addresses.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Agora",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built Ping on Agora for 5+ years; its conversational AI engine responded near-instantly in a live demo and is being considered for T3 Chat."
+    }
+  ]
+}

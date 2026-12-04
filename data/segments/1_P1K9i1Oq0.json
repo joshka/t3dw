@@ -1,0 +1,440 @@
+{
+  "video": {
+    "id": "1_P1K9i1Oq0",
+    "title": "Cursor just started their war on GitHub",
+    "url": "https://youtu.be/1_P1K9i1Oq0",
+    "date": "2025-12-20",
+    "duration": 1696,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The unexpected acquisition"
+      },
+      {
+        "start": 65,
+        "title": "Sponsor shoutout: Depot"
+      },
+      {
+        "start": 167,
+        "title": "What is Graphite?"
+      },
+      {
+        "start": 260,
+        "title": "The power of stacked diffs"
+      },
+      {
+        "start": 454,
+        "title": "Why Cursor needed Graphite"
+      },
+      {
+        "start": 560,
+        "title": "AI agents and future plans"
+      },
+      {
+        "start": 760,
+        "title": "The future of Cursor and PRs"
+      },
+      {
+        "start": 870,
+        "title": "Analyzing the blog posts"
+      },
+      {
+        "start": 1030,
+        "title": "GitHub's impending obsolescence"
+      },
+      {
+        "start": 1150,
+        "title": "What this means for the future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 62,
+      "title": "Cursor acquiring Graphite and disclosures",
+      "summary": "Cursor is acquiring Graphite. Theo says he is an early investor in Cursor, has been close with Graphite for years, spoke with Graphite's CEO, and takes no money from either company for this video.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "code-review"
+      ],
+      "things": [
+        "Cursor",
+        "Graphite",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "GitHub is bad and Graphite has made code review and managing pull requests significantly better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 62,
+      "end": 170,
+      "title": "Depot sponsor read",
+      "summary": "Depot speeds up Docker builds and GitHub Actions. The read cites PostHog Docker builds dropping from 157 minutes to 5 and Mastodon builds from 16.5 minutes to 2:48, and says Ben uses Depot for the channel's internal sponsor tooling.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "PostHog",
+        "Mastodon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 170,
+      "end": 290,
+      "title": "What Graphite is and how T3 uses it",
+      "summary": "Graphite is a layer on GitHub's APIs that T3 Chat uses for pull requests. He shows a 4,000-line wrapped feature PR it handles smoothly, and notes most founders are ex-Meta engineers bringing Facebook's stacked diff workflow.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "open-source"
+      ],
+      "things": [
+        "Graphite",
+        "GitHub",
+        "T3 Chat",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 267,
+          "text": "Graphite handles giant pull requests that would make GitHub's UI collapse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 290,
+      "end": 404,
+      "title": "Stacked diffs and why AI makes them universal",
+      "summary": "Stacked diffs let you build PRs on PRs, fix a middle slice and squash once all are approved. This used to help maybe 5% of fast engineers, and with Opus 4.5 nearly everyone now ships that fast.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers"
+      ],
+      "things": [
+        "Graphite",
+        "Opus 4.5",
+        "Cursor",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 358,
+          "text": "Lots of people using Opus 4.5 now move roughly as fast as Theo used to, often faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 404,
+          "text": "Shipping code fast doesn't matter if you can't review it fast enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 404,
+      "end": 534,
+      "title": "Cursor's bugs and Graphite's polish",
+      "summary": "Theo's team spent two hours at Cursor's office complaining about bugs, and Cursor committed to a bug-fixing push with daily updates. He jokes Cursor bought a code review company to fix its bugs and praises Graphite's polished review UI built from scratch.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "Graphite",
+        "VS Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 511,
+          "text": "Graphite's code review website is far ahead of GitHub's; he swaps GitHub review URLs for Graphite ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 534,
+      "end": 646,
+      "title": "PRs as the wrong primitive and AI review",
+      "summary": "Pull requests don't fit iterative AI-built changes, so stacked diffs make sense. AI is arguably better at reviewing code than writing it, but he finds Graphite Agent and Cursor's Bugbot not great compared to CodeRabbit and Greptile.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "Graphite Agent",
+        "Bugbot",
+        "CodeRabbit",
+        "Greptile",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 579,
+          "text": "AI review mistakes are cheap while catches are valuable, so AI is arguably better at reviewing than writing code.",
+          "kind": "claim"
+        },
+        {
+          "t": 601,
+          "text": "The code review quality of Graphite's agent and Cursor's Bugbot is not particularly good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 646,
+      "end": 759,
+      "title": "How the acquisition started",
+      "summary": "Talks began around integrating Cursor's background agent into Graphite and sharing chat history with PRs. Graphite CEO Merrill told Theo it will still support tools like Claude Code, and joining Cursor removes fundraising and profitability pressure.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "Cursor",
+        "Claude Code",
+        "Codex",
+        "Merrill"
+      ],
+      "claims": []
+    },
+    {
+      "start": 759,
+      "end": 870,
+      "title": "Supermaven comparison and message to Cursor",
+      "summary": "Supermaven is no longer maintained after its acquisition, though Jacob built Cursor's tab complete and much of Composer 1. All 70+ Graphite staff stay in their New York office, and Theo tells Cursor to prove Graphite's value by shipping fewer regressions.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "code-review"
+      ],
+      "things": [
+        "Supermaven",
+        "Cursor",
+        "Graphite",
+        "Composer 1",
+        "Jacob"
+      ],
+      "claims": [
+        {
+          "t": 826,
+          "text": "Cursor should use Graphite to stop shipping regressions and tell that story next year.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 870,
+      "end": 1028,
+      "title": "GitHub API pain and Graphite as GitHub alternative",
+      "summary": "Cursor's post says review and merging are the bottleneck. Theo says over 90% of Graphite's backend work is fighting GitHub's API with 30-second responses and 10% error rates, so they mirror repos on their own infra and could replace GitHub entirely.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "code-review"
+      ],
+      "things": [
+        "Cursor",
+        "Graphite",
+        "GitHub",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 917,
+          "text": "Over 90% of Graphite's backend work goes into making the GitHub API usable.",
+          "kind": "claim"
+        },
+        {
+          "t": 962,
+          "text": "Developers will eventually use Graphite without bothering with GitHub.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1028,
+      "end": 1115,
+      "title": "Graphite homepage and GitHub leadership",
+      "summary": "Graphite's homepage lists PRs awaiting your review or response, which GitHub would never build. He quotes Nick from The Browser Company predicting GitHub loses its lead in 3 years and blames GitHub leaders who don't write code.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Graphite",
+        "GitHub",
+        "The Browser Company",
+        "Azure",
+        "Copilot"
+      ],
+      "claims": [
+        {
+          "t": 1071,
+          "text": "GitHub doesn't ship anything real anymore.",
+          "kind": "claim"
+        },
+        {
+          "t": 1093,
+          "text": "GitHub fails developers because its leader has never written code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1115,
+      "end": 1180,
+      "title": "Outer Wilds tangent",
+      "summary": "The acquisition adds Outer Wilds fans to Cursor since Theo got Graphite's founders hooked on it. He tells viewers to buy it on Steam without looking anything up.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Outer Wilds",
+        "Graphite",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1137,
+          "text": "Play Outer Wilds for 2 hours knowing as little as possible.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1180,
+      "end": 1359,
+      "title": "Graphite's announcement and review bottleneck",
+      "summary": "Graphite's post says the bottleneck moved from writing code to reviewing it. Customers include Shopify, Snowflake, Robinhood, Figma, Ramp and Vercel, and the vision is self-driving PRs where humans and agents collaborate.",
+      "kind": "reaction",
+      "topics": [
+        "code-review",
+        "ai-business"
+      ],
+      "things": [
+        "Graphite",
+        "Cursor",
+        "Shopify",
+        "Snowflake",
+        "Robinhood",
+        "Figma",
+        "Ramp",
+        "Vercel",
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1359,
+      "end": 1426,
+      "title": "Acquisition wasn't planned",
+      "summary": "Graphite says acquisition wasn't on its radar. Theo heard it leaked from a competitor days earlier and dismissed it, and shares the VC joke about asking for partnerships to get acquired.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Graphite",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1426,
+      "end": 1563,
+      "title": "What it means for Graphite",
+      "summary": "Theo can switch IDEs easily but cannot imagine leaving Graphite and vows to complain loudly if it dies. Graphite's roadmap includes stacked PRs, merge queues, Cursor integrations and merging its AI reviewer with Bugbot.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "harnesses"
+      ],
+      "things": [
+        "Graphite",
+        "Cursor",
+        "VS Code",
+        "Copilot",
+        "Claude Code",
+        "Windsurf",
+        "Antigravity",
+        "Bugbot"
+      ],
+      "claims": [
+        {
+          "t": 1450,
+          "text": "The gap between Cursor and its alternatives is real but small, while Graphite has no real competitor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1563,
+      "end": 1652,
+      "title": "Deal closing and Theo's feelings",
+      "summary": "The deal closes in a few weeks and was announced early to get ahead of leaks. Theo predicts Cursor buys Linear next and says if Graphite had to be acquired, Cursor is the best outcome.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Cursor",
+        "Graphite",
+        "Linear",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1584,
+          "text": "Cursor will buy Linear next.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1652,
+      "end": 1695,
+      "title": "Outro",
+      "summary": "He scrapped a planned GitHub alternatives video and asks viewers how they feel about the acquisition.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "GitHub",
+        "Graphite"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 21,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he is an early investor in Cursor while covering its acquisition of Graphite."
+    },
+    {
+      "t": 62,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims faster Docker and GitHub Actions builds, PostHog Docker builds from 157 to 5 minutes; Ben uses it for internal tooling builds."
+    }
+  ]
+}

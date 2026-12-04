@@ -1,0 +1,95 @@
+{
+  "id": "HBpOzj-iBUg",
+  "tldr": "Theo says the CTOs moving off React are misinformed, and React's recent bets mostly help big apps.",
+  "watch": "<b>Skim 4:52–41:16</b> for hooks, server components and compiler at scale",
+  "summary": "A members-only Medium article claims Silicon Valley CTOs are quietly moving off React because its bets failed large apps. Theo walks through hooks, concurrent mode, server components and React Compiler and argues each one mainly benefits big companies. At Meta the compiler made some interactions over twice as fast. He then takes the article's complaints one at a time: performance ceilings, 67% of time spent on React work, onboarding, churn and 1,500+ dependencies. He blames bigger apps and weaker developers for most of it. He concludes everyone quoted should have stayed on React and fixed their performance problems instead.",
+  "points": [
+    {
+      "t": 246,
+      "lead": "Twitch scaled fine on React.",
+      "text": "Over 600 devs worked on the Twitch site, and TypeScript was the bottleneck",
+      "detail": "He was answering a fintech VP who said 200 devs on React caused scaling problems that were impossible to ignore."
+    },
+    {
+      "t": 315,
+      "lead": "Hooks beat the old patterns.",
+      "text": "Higher order components and render props lost types and composability, useQuery fixed that",
+      "detail": "Custom hooks like useUserData make state reusable across components. He says people nostalgic for class components \"just aren't building serious apps.\""
+    },
+    {
+      "t": 749,
+      "lead": "Easy state means more bad state.",
+      "text": "Hooks let many more less-experienced devs write stateful code, so bad decisions add up",
+      "detail": "He compares it to cars replacing horses. Raw accident counts rise even though cars are safer per mile."
+    },
+    {
+      "t": 1001,
+      "lead": "Concurrent mode helped big apps most.",
+      "text": "Renders pause for user input, and most apps got faster by bumping versions",
+      "detail": ""
+    },
+    {
+      "t": 1455,
+      "lead": "Server components are server-driven UI for everyone.",
+      "text": "Big feeds need the server to send UI so old app versions don't break",
+      "detail": "Every large company built its own version. Messenger's Project Lightspeed drives its UI through SQLite migrations ([28:09](https://youtu.be/HBpOzj-iBUg?t=1689)). Benefits include less client logic, less version drift, lighter bundles and smaller payloads."
+    },
+    {
+      "t": 2013,
+      "lead": "Skip server components unless they solve your problem.",
+      "text": "Use them for version drift, oversized bundles, or 15 to 20% smaller payloads",
+      "detail": "If the saving would take a bill from $10 to $8, he says to ignore them for now."
+    },
+    {
+      "t": 2153,
+      "lead": "React Compiler paid off at Meta.",
+      "text": "Some interactions over 2x faster, loads and navigations up to 12% faster",
+      "detail": "Quest Store got at least 4% faster on loads and navigations, and instagram.com averaged 3% per route, with no memory or crash impact."
+    },
+    {
+      "t": 2499,
+      "lead": "Browsers are slower than native.",
+      "text": "Reaching 60% of a native app's complexity in React is impressive, he says",
+      "detail": "He recommends stepping outside React when that's simpler, like using querySelectorAll to pause audio. T3 Chat's state lives in Dexie and is moving toward Convex."
+    },
+    {
+      "t": 2863,
+      "lead": "React work is about 10% of T3 Chat PRs.",
+      "text": "Recent merged PRs barely touch React-specific code, against the article's 67% claim",
+      "detail": "He says a Svelte-based chat app crashed his Chrome tab twice."
+    },
+    {
+      "t": 3405,
+      "lead": "Onboarding got slower because apps grew.",
+      "text": "Two weeks in 2018 to two to three months in 2022 reflects app complexity",
+      "detail": "Tools made complex apps easier to build, so apps and user expectations got more complex. Moving off React also shrinks the talent pool."
+    },
+    {
+      "t": 3569,
+      "lead": "Most \"churn\" is optional.",
+      "text": "Class and function components interoperate, old Redux runs alongside Zustand and React Query",
+      "detail": "He has used React Query as his main state tool since 2018. Context-for-everything is the only real churn he concedes ([1:14:41](https://youtu.be/HBpOzj-iBUg?t=4481)). A vanilla CRA app ports to Next.js in about two hours with AI."
+    },
+    {
+      "t": 4527,
+      "lead": "Old tech is fine.",
+      "text": "T3 Chat's state runs on Dexie, first committed in February 2014",
+      "detail": ""
+    },
+    {
+      "t": 4870,
+      "lead": "Dependency bloat isn't a React problem.",
+      "text": "Copy-paste simple code like shadcn does, islands like Astro make it worse",
+      "detail": "The article cited 1,500 to 2,000 npm dependencies per React app."
+    },
+    {
+      "t": 5173,
+      "lead": "React's size barely matters.",
+      "text": "React is about 130 KB, T3 Chat loads 3.6 to 4 MB of JavaScript",
+      "detail": "He was mocking a streaming company that built a framework 20% of React's size."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "jCv0KSxMqlo",
+  "tldr": "Qwen is quietly the base for the top open models, and Theo thinks its license makes it the safer bet.",
+  "watch": "<b>Skim 6:25–15:45</b> for the distill demo and the R1 benchmarks",
+  "summary": "All top 10 models on the Hugging Face Open LLM leaderboard are Qwen derivatives, built by people fine-tuning or distilling Alibaba's open model. Theo explains distillation as mass-generating outputs from a bigger model to train a smaller one. In T3 Chat, a Qwen 32B R1 distill answered faster than the Llama 70B distill with a near-identical answer, while plain Qwen 2.5 answered very differently and without reasoning. DeepSeek's own R1 Qwen 32B distill beats o1-mini on benchmarks at 1,000+ tokens per second. He expects Qwen to stay underrated as an implementation detail under other models, and he calls its Apache license a safer business bet than Llama's.",
+  "points": [
+    {
+      "t": 121,
+      "lead": "Qwen derivatives top the leaderboard.",
+      "text": "All top 10 models on the Hugging Face Open LLM leaderboard are built on Qwen",
+      "detail": ""
+    },
+    {
+      "t": 251,
+      "lead": "Distillation is fine-tuning at scale.",
+      "text": "Generate huge numbers of answers from a costly model and train a cheaper one on them",
+      "detail": "Fine-tuning shifts a model's weights with your own examples. Distilling does the same with outputs from a bigger model until the small one mimics it."
+    },
+    {
+      "t": 480,
+      "lead": "The Qwen distill was fastest.",
+      "text": "Qwen 32B R1 distill beat the Llama 70B distill on speed with a near-identical answer",
+      "detail": "Plain Qwen 2.5 gave a very different answer with no reasoning. Distilling on R1 outputs makes Qwen \"effectively hallucinate that it can think\" ([9:09](https://youtu.be/jCv0KSxMqlo?t=549))."
+    },
+    {
+      "t": 571,
+      "lead": "Easy to train on, openly licensed.",
+      "text": "Anyone can release their own Qwen fine-tune, which is why it floods the leaderboard",
+      "detail": "One high-scoring model used only 13 kg of CO2. The leaderboard winner is Qwen 2.5 72B merged with itself, then fine-tuned ([11:49](https://youtu.be/jCv0KSxMqlo?t=709))."
+    },
+    {
+      "t": 640,
+      "lead": "The Qwen distill loops more.",
+      "text": "On Advent of Code 2021 day 6 it looped more than other R1 distills but broke out fast",
+      "detail": ""
+    },
+    {
+      "t": 804,
+      "lead": "R1 Qwen 32B beats o1-mini.",
+      "text": "DeepSeek shipped six dense distills on Llama and Qwen alongside R1",
+      "detail": "The distills run at 1,000+ tokens per second, against roughly 70 to 180 for OpenAI's best. Qwen 2.5 was pretrained on 18 trillion tokens."
+    },
+    {
+      "t": 993,
+      "lead": "OpenAI is catching up on distilling.",
+      "text": "Sam Altman calls GPT-4.5 the last non-chain-of-thought model",
+      "detail": "Theo reads this as OpenAI distilling its reasoning models into cheaper ones, which Llama, Qwen and DeepSeek caught on to earlier."
+    },
+    {
+      "t": 1109,
+      "lead": "Qwen will stay underrated.",
+      "text": "Users will pick R1 distills or get routed automatically without knowing Qwen is underneath",
+      "detail": ""
+    },
+    {
+      "t": 1156,
+      "lead": "Qwen's license beats Llama's.",
+      "text": "Qwen uses Apache, DeepSeek MIT, Llama needs a Meta license above 700M monthly users",
+      "detail": "Llama 3.1 and 3.3 also require a prominent Built with Llama label. He says the most open models right now come out of China."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

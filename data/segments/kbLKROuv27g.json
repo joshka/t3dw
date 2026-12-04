@@ -1,0 +1,308 @@
+{
+  "video": {
+    "id": "kbLKROuv27g",
+    "title": "20 years later, PNG 3.0 is finally here",
+    "url": "https://youtu.be/kbLKROuv27g",
+    "date": "2025-06-28",
+    "duration": 1292,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of PNG in 2025"
+      },
+      {
+        "start": 78,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 170,
+        "title": "History and resurrection"
+      },
+      {
+        "start": 222,
+        "title": "What's new in the spec"
+      },
+      {
+        "start": 391,
+        "title": "Lossless vs lossy formats"
+      },
+      {
+        "start": 529,
+        "title": "HDR support in depth"
+      },
+      {
+        "start": 656,
+        "title": "Color spaces explained"
+      },
+      {
+        "start": 790,
+        "title": "APNG and Exif data"
+      },
+      {
+        "start": 1014,
+        "title": "Future updates and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 72,
+      "title": "PNG gets its first spec update in 20 years",
+      "summary": "PNG is overused yet missing features like animation, good compression and HDR support. The spec has now been updated, and CSS had HDR support before PNG did.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PNG"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "PNG cannot be animated, compresses poorly and has lacked HDR support.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 72,
+      "end": 163,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith CI runners replace GitHub Actions with a one-line YAML change, using gaming CPUs, colocated cache and NVMe Docker layer caching. They claim half the per-minute price, roughly double speed, 75% savings and 3,000 free minutes a month.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "Mintlify",
+        "Clerk"
+      ],
+      "claims": []
+    },
+    {
+      "start": 163,
+      "end": 298,
+      "title": "How PNG was revived and the new spec",
+      "summary": "The last PNG spec came out over 20 years ago, 3.5 years before the iPhone. A W3C timed text group needed HDR in PNG, drawing in Adobe, Apple, BBC, Comcast, NBCUniversal, Google and MovieLabs; the new spec defines image/png and image/apng media types.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PNG",
+        "W3C",
+        "Adobe",
+        "Apple",
+        "Google",
+        "BBC",
+        "Comcast",
+        "NBCUniversal",
+        "MovieLabs",
+        "APNG"
+      ],
+      "claims": [
+        {
+          "t": 209,
+          "text": "Work has already begun on the next two PNG spec updates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 298,
+      "end": 507,
+      "title": "PNG for archiving, lossy formats for serving",
+      "summary": "Archives like the US Library of Congress recommend PNG, and Theo agrees lossless is right for preservation since repeated lossy re-encoding degrades images. For users he serves AVIF and WebP, showing his background removal tool loading 8.3 KB previews versus a 3.83 MB source PNG.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PNG",
+        "WebP",
+        "AVIF",
+        "Library of Congress",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 322,
+          "text": "PNGs can be around 100 times bigger than alternatives with no perceivable quality difference.",
+          "kind": "claim"
+        },
+        {
+          "t": 462,
+          "text": "Sites should serve compressed formats but provide a way to download the full-quality source image.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 507,
+      "end": 647,
+      "title": "What HDR is and why PNG needed it",
+      "summary": "Theo recommends Digital Foundry's Death Stranding video as an HDR demo and explains high dynamic range as darker darks, brighter brights and a wider color gamut. Exporting HDR camera images to PNG used to discard the HDR entirely.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Digital Foundry",
+        "Death Stranding",
+        "PNG"
+      ],
+      "claims": [
+        {
+          "t": 531,
+          "text": "The intro of Digital Foundry's Death Stranding video is one of the best HDR demos he has seen.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 647,
+      "end": 851,
+      "title": "Chris Lilley's explainer on color and CICP",
+      "summary": "Walking through Chris Lilley's article on XYZ color values, chromaticity, primaries like Rec 2020 and Rec 709, and transfer functions. PNG now supports CICP, a four-byte color space label from video already used by AVIF and JPEG XL.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chris Lilley",
+        "CICP",
+        "AVIF",
+        "JPEG XL",
+        "Juxtopposed",
+        "PNG"
+      ],
+      "claims": [
+        {
+          "t": 647,
+          "text": "The new PNG HDR support adds only four bytes plus normal chunk overhead.",
+          "kind": "claim"
+        },
+        {
+          "t": 738,
+          "text": "Sending a mid value on a 0-255 scale yields about 21% brightness, not 50%, due to the transfer function.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 851,
+      "end": 968,
+      "title": "HDR standards and backward compatibility",
+      "summary": "HDR white is far brighter than SDR white, and BT.2100 and HLG are the main HDR standards, with HLG used for live sports and iPhone clips. PNG's HDR is optional, so unsupported viewers show a slightly washed-out image.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "BT.2100",
+        "HLG",
+        "Slack",
+        "PNG"
+      ],
+      "claims": [
+        {
+          "t": 946,
+          "text": "The new PNG HDR support is backwards compatible, appearing washed out on unsupported viewers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 968,
+      "end": 1130,
+      "title": "Animated PNG becomes official",
+      "summary": "APNG, a Mozilla proposal long only in Firefox and unsupported by tools like ffmpeg, is now in the spec. Theo calls it useful as a lossless transfer format for things like animated Twitch emotes, but warns against serving 40 MB files instead of 40 KB ones.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "APNG",
+        "Firefox",
+        "Mozilla",
+        "ffmpeg",
+        "GIF",
+        "WebP",
+        "WebM",
+        "AVIF",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1011,
+          "text": "GIFs store a full image per frame, so size grows with every frame.",
+          "kind": "claim"
+        },
+        {
+          "t": 1107,
+          "text": "Most consumption should not use lossless formats.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1130,
+      "end": 1244,
+      "title": "EXIF support, adoption and next editions",
+      "summary": "PNG now supports EXIF metadata, ending the trick of converting to PNG to strip it. Chrome, Safari, Firefox, Photoshop, DaVinci Resolve and Avid already support the spec; the fourth edition will improve HDR/SDR interop and the fifth will target compression.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "EXIF",
+        "Chrome",
+        "Safari",
+        "Firefox",
+        "Photoshop",
+        "DaVinci Resolve",
+        "Avid Media Composer"
+      ],
+      "claims": [
+        {
+          "t": 1223,
+          "text": "The fourth edition of PNG will be short and focus on HDR and SDR interoperability, with compression research for the fifth.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1244,
+      "end": 1290,
+      "title": "Theo's verdict on PNG 3.0",
+      "summary": "Theo calls it an obvious win that everything on PNG should adopt, while wanting better compression before he recommends PNG for user-facing images.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PNG"
+      ],
+      "claims": [
+        {
+          "t": 1244,
+          "text": "Everything already using PNG should adopt the new standard.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 72,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims a one-line switch from GitHub Actions gives faster builds on gaming CPUs, faster caching, up to 75% lower cost, and 3,000 free minutes monthly."
+    }
+  ]
+}

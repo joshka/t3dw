@@ -1,14 +1,19 @@
 {
   "slug": "ai-watermarking",
-  "text": "On [May 13](S9EGx6ik-18@275) Theo ran Thariq's article through Pangram Labs, which called it 100% human while the example HTML files scored as fully AI generated, and he said Pangram had been close to 100% accurate in his tests. By [Aug 14](Be-NqsW-wuk@338) Anthropic had started watermarking Claude output, and Theo showed that re-exporting as JPEG or rescaling defeats nearly every image watermark he has tried. At [9:50](Be-NqsW-wuk@590) he showed a 1% sharpen, blur or resize wiping out the noise patterns used by Google's SynthID and GPT Image 2 with no visible change. Anthropic says its text watermarks apply across the API, Claude Code, Cowork, AWS and Google Cloud, but at [18:00](Be-NqsW-wuk@1080) he argued any basic edit breaks them, so only raw copy-pasters and auto-reply bots get caught. At [23:20](Be-NqsW-wuk@1400) he added that the Unicode spaces and homoglyphs labs use can be swapped out and SynthID text marks removed by paraphrasing. He now says signing human-made content with C2PA, for example in camera chips, is the only approach that will work long term, since that metadata can be removed but not faked, as he explained at [26:02](Be-NqsW-wuk@1562).",
+  "text": "When OpenAI added C2PA metadata and an internal detection tool to its image model on [Mar 26](bTNVqAPlw3s@1454), Theo guessed a Photoshop user could get around it and said OpenAI couldn't publish the tool because people would use it to test their evasions. On [Jul 24](T2uUqs9LwTY@1128) he called California's requirement for a free AI detection tool nontrivial to meet, and by [Oct 1](fSeo63tjtIs@1133) a fake CCTV clip of Sam Altman stealing a GPU led him to predict that image and video evidence will soon be unusable. Testing Google's SynthID on [Nov 26](UV9GqinedQ8@1084), he found cropping and PNG to JPEG didn't strip it, but a slight blur, a noise layer or AI upscaling did almost every time, and he said Google shipped it for plausible deniability. Text detection fared better in his hands on [May 13](S9EGx6ik-18@275), where Pangram Labs had close to a 100% hit rate in his tests. When Anthropic added watermarks to Claude's output on [Aug 14](Be-NqsW-wuk@1080), he said any basic edit breaks them, so only raw copy-pasters and auto-reply bots get caught, and he expects other labs to follow. At [23:20](Be-NqsW-wuk@1400) he added that Unicode tricks can be replaced and SynthID text marks removed by paraphrasing. His position now is that marking AI content won't hold up, and signing human-made media at the source, such as in camera chips with C2PA, is the only approach that will work long term.",
   "through": {
     "id": "Be-NqsW-wuk",
     "date": "2026-08-14"
   },
   "videos": {
+    "bTNVqAPlw3s": "6570d41dae9e",
+    "_3PCta2uyvc": "ec4ca2ccf8f2",
+    "T2uUqs9LwTY": "9f3cf7bd1012",
+    "fSeo63tjtIs": "d1e3357585fb",
+    "UV9GqinedQ8": "29cc7bcb7556",
     "S9EGx6ik-18": "cbf2383daef4",
     "Be-NqsW-wuk": "e192297c30fc"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-11-19"
+  "generated": "2026-12-04"
 }

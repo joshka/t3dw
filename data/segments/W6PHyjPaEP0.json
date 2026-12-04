@@ -1,0 +1,437 @@
+{
+  "video": {
+    "id": "W6PHyjPaEP0",
+    "title": "OpenAI just dropped a Cursor competitor?",
+    "url": "https://youtu.be/W6PHyjPaEP0",
+    "date": "2025-08-28",
+    "duration": 2020,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Codex"
+      },
+      {
+        "start": 78,
+        "title": "Vapi voice agents"
+      },
+      {
+        "start": 204,
+        "title": "Building with Codex"
+      },
+      {
+        "start": 393,
+        "title": "CLI vs Cloud attempts"
+      },
+      {
+        "start": 511,
+        "title": "Fal.ai integration"
+      },
+      {
+        "start": 778,
+        "title": "History persistence"
+      },
+      {
+        "start": 1014,
+        "title": "Cloud task delegation"
+      },
+      {
+        "start": 1339,
+        "title": "Git and PR handling"
+      },
+      {
+        "start": 1561,
+        "title": "Cloud sync debugging"
+      },
+      {
+        "start": 1976,
+        "title": "Final impressions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "OpenAI launches Codex IDE extension and cloud",
+      "summary": "OpenAI's new Codex bundle in the ChatGPT subscription adds an IDE extension, local-to-cloud agent handoff, GitHub code review and a Rust rewrite of the Codex CLI. Theo recalls OpenAI nearly buying Windsurf and working with Cursor for the GPT-5 launch, and admits he keeps paying for the $200/month plan.",
+      "kind": "intro",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI",
+        "Cursor",
+        "Windsurf",
+        "Microsoft",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Rewriting the Codex CLI in Rust was mostly done for bad reasons.",
+          "kind": "claim"
+        },
+        {
+          "t": 46,
+          "text": "OpenAI keeps trying to appeal to developers with mixed success.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 205,
+      "title": "Vapi voice agents sponsor read",
+      "summary": "Theo mentions upcoming hand surgery that will limit his typing, then shows Vapi's TypeScript SDK creating an assistant, attaching it to a phone number and placing calls with calls.create. He says T3 Chat users want voice and Vapi is the likely partner.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Vapi",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 136,
+          "text": "For voice agents latency matters most, so a reasoning model is usually the wrong choice.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 205,
+      "end": 298,
+      "title": "Codex naming mess and installing the extension",
+      "summary": "Codex has been a model, a CLI, a cloud background agent and now a subscription feature. Theo recalls spending 30 minutes pasting env vars into Codex cloud before the page crashed, then installs the extension in Cursor and looks at reasoning levels and local versus cloud options.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "Cursor",
+        "Windsurf",
+        "VS Code",
+        "Devin"
+      ],
+      "claims": []
+    },
+    {
+      "start": 298,
+      "end": 387,
+      "title": "First Codex IDE run on a Next.js app",
+      "summary": "Codex builds an image studio UI in a fresh Next.js app with Tailwind and dark mode. Theo likes the collapsible step bullets and GPT-5's subtle gradients but notes cut-off text, a custom diff view ignoring his syntax theme and bad reflow.",
+      "kind": "demo",
+      "topics": [
+        "codex",
+        "design-and-ui"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5",
+        "Next.js",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 343,
+          "text": "GPT-5 produces good subtle background gradients and well-spaced layouts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 387,
+      "end": 500,
+      "title": "Codex CLI versus Claude Code on the same prompt",
+      "summary": "Theo runs the same prompt in the Codex CLI and Claude Code. The Codex CLI works well inside tmux but is slow, and Claude Code's UI feels more polished; Claude's output broke the CSS by applying a glass style in an unsupported way.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "codex",
+        "claude-code"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "tmux",
+        "Turborepo"
+      ],
+      "claims": [
+        {
+          "t": 455,
+          "text": "Claude Code's UI feels more fleshed out than the Codex CLI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 500,
+      "end": 662,
+      "title": "Fal image gen task and Claude's cost",
+      "summary": "Theo asks Codex to implement the top three Fal image models with their SDK. Claude Code took 2 minutes 30 seconds, read about a million tokens and cost 63 cents on API pricing, and Theo says the GPT-5 UI looks best.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Fal",
+        "Codex",
+        "Claude Code",
+        "GPT-5",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "Anthropic models keep adding their own CSS resets even though Tailwind has one.",
+          "kind": "claim"
+        },
+        {
+          "t": 639,
+          "text": "The GPT-5 version objectively looks best.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 662,
+      "end": 849,
+      "title": "Testing Codex's working image generation",
+      "summary": "Codex picked three Flux models and the generator works on the first try. Theo audits the code (an any type, defaults of four images), fixes a wrong model slug, then asks Codex to make history persist across browsers via cloud storage.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "Fal",
+        "Flux"
+      ],
+      "claims": [
+        {
+          "t": 708,
+          "text": "AI models love using any in TypeScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 849,
+      "end": 966,
+      "title": "UploadThing benchmark and Turso persistence",
+      "summary": "Theo says his benchmark shows smarter models like Claude Opus and GPT-5 recommend UploadThing more often. Codex chose Turso for the database and persistence works; Theo only deleted code and changed one character to build the whole app.",
+      "kind": "demo",
+      "topics": [
+        "codex",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Turso",
+        "Claude Opus",
+        "GPT-5",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 849,
+          "text": "How likely a model is to recommend UploadThing scales with its intelligence.",
+          "kind": "claim"
+        },
+        {
+          "t": 942,
+          "text": "He built a working AI image studio without writing code beyond a one-character fix and a deletion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 966,
+      "end": 1059,
+      "title": "Codex usage limits and token comparison",
+      "summary": "Plus, Team and Enterprise users get 30 to 150 messages per 5 hours with an unstated weekly limit, Pro gets more, and cloud tasks are generous for a limited time. Codex used about 59k tokens with 430k cached, while Claude Code read 900k cached tokens and cost 63 cents for the UI alone.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "model-comparisons"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "ChatGPT Plus",
+        "ChatGPT Pro"
+      ],
+      "claims": [
+        {
+          "t": 1037,
+          "text": "Theo no longer sees the appeal of Claude Code and has heard it is getting worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1059,
+      "end": 1194,
+      "title": "Codex cloud environments and parallel tasks",
+      "summary": "Theo creates a cloud environment (env file pasting now works) and sends a type-error fix to the cloud while fixing a hydration error locally with a screenshot. The CLI has no cloud option; only the web and IDE extension do.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1194,
+      "end": 1262,
+      "title": "How the hydration error fix works",
+      "summary": "A Math.random call ran on both server and client, producing mismatched HTML. Codex moved the random value into a useEffect so both render zero first, which fixed it, though Theo would rather render that component client-only.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1262,
+      "end": 1472,
+      "title": "Cloud task fails to open a PR",
+      "summary": "The cloud task ran tsc and lint and added types, plus conditional UploadThing imports. Asking it to file a PR looped and failed after 4 minutes 25 seconds, and a web-started task opened a PR that missed the type errors.",
+      "kind": "demo",
+      "topics": [
+        "codex",
+        "code-review"
+      ],
+      "things": [
+        "Codex",
+        "GitHub",
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1472,
+      "end": 1566,
+      "title": "Why agent orchestration is hard for OpenAI",
+      "summary": "Theo says Devin still wins because it works. Syncing editor, cloud UI, diffs, the GitHub API and sandboxes for every language is a separate problem from making a good LLM, like how T3 Chat wins by focusing on chat UI.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "ai-business"
+      ],
+      "things": [
+        "Devin",
+        "OpenAI",
+        "T3 Chat",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1494,
+          "text": "OpenAI is not necessarily equipped to orchestrate editor, cloud, GitHub and sandbox experiences well.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1566,
+      "end": 1750,
+      "title": "Retry from main and ChatGPT phone integration",
+      "summary": "Theo retries a background task based on main and gets a live Codex notification on his phone through the ChatGPT app, which he sees as the lock-in advantage. PRs work when the task starts from a branch instead of local editor state.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "ChatGPT",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1682,
+          "text": "Bundling Codex into the ChatGPT app and existing GitHub connections creates lock-in.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1750,
+      "end": 1887,
+      "title": "Dirty local state and background PR use case",
+      "summary": "Tasks started from a dirty local editor state can't file PRs directly, and the UI doesn't say so; the IDE also has no create-PR button. Theo's ideal use is offloading small annoyances noticed mid-work into background PRs instead of issues.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "code-review"
+      ],
+      "things": [
+        "Codex",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 1773,
+          "text": "This is another argument that Git is a poor fit for AI agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1887,
+      "end": 1978,
+      "title": "Verdict on Codex and vague usage limits",
+      "summary": "One subscription covering a background agent, CLI, editor extension, chat app and GitHub integration is compelling. Theo criticizes the 5x range in stated message limits and undisclosed weekly caps, and recommends ChatGPT subscribers try it.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Codex",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1955,
+          "text": "If you already pay for ChatGPT, give Codex a shot.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1978,
+      "end": 2025,
+      "title": "T3 Chat plug and sign-off",
+      "summary": "Theo pitches T3 Chat at $8 a month with every model and transparent limits, offers a $1 first month with a code, and says he may file T3 Chat PRs via Codex depending on how it handles Effect.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "T3 Chat",
+        "Effect",
+        "Codex"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Vapi",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Vapi's TypeScript SDK creates voice assistants and places AI phone calls in a few lines; Theo plans to move his phone bots and maybe T3 Chat voice to it."
+    }
+  ]
+}

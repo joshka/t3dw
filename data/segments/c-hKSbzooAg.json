@@ -1,0 +1,1088 @@
+{
+  "video": {
+    "id": "c-hKSbzooAg",
+    "title": "My Biggest Tutorial Ever (Build A FULL Google Drive Clone with React, Next, TypeScript and more)",
+    "url": "https://youtu.be/c-hKSbzooAg",
+    "date": "2025-01-31",
+    "duration": 12454,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Intro"
+      },
+      {
+        "start": 123,
+        "title": "Init"
+      },
+      {
+        "start": 446,
+        "title": "UI scaffolding"
+      },
+      {
+        "start": 743,
+        "title": "CI/CD and deployment"
+      },
+      {
+        "start": 1378,
+        "title": "Database setup (with SingleStore)"
+      },
+      {
+        "start": 3184,
+        "title": "Database schema and table creation"
+      },
+      {
+        "start": 4098,
+        "title": "Connecting the UI to the database"
+      },
+      {
+        "start": 5482,
+        "title": "Fixing breadcrumbs"
+      },
+      {
+        "start": 5988,
+        "title": "Tidying up data layer"
+      },
+      {
+        "start": 6570,
+        "title": "Authentication (with Clerk)"
+      },
+      {
+        "start": 7375,
+        "title": "File uploads (with UploadThing)"
+      },
+      {
+        "start": 8619,
+        "title": "Modeling files in DB"
+      },
+      {
+        "start": 9646,
+        "title": "Analytics (with Posthog)"
+      },
+      {
+        "start": 10720,
+        "title": "General tidying up"
+      },
+      {
+        "start": 11449,
+        "title": "Home page and onboarding flows"
+      },
+      {
+        "start": 12233,
+        "title": "Homework"
+      },
+      {
+        "start": 12411,
+        "title": "Outro"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 65,
+      "title": "Tutorial format for the Google Drive clone",
+      "summary": "Theo introduces a full stack Google Drive clone tutorial. He chose to show his real process, including rabbit holes, heavy AI tool use and live debugging.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Google Drive"
+      ],
+      "claims": []
+    },
+    {
+      "start": 65,
+      "end": 111,
+      "title": "Sponsor thanks for the free tutorial",
+      "summary": "Clerk, SingleStore, Netlify and PostHog paid for the tutorial so it can be free. Theo says he doesn't like charging for education.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Clerk",
+        "SingleStore",
+        "Netlify",
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 111,
+      "end": 270,
+      "title": "Scaffolding with create-t3-app",
+      "summary": "He runs pnpm create t3-app with TypeScript, Tailwind, Drizzle and app router, skipping tRPC and NextAuth. The env.js file uses T3 Env so missing environment variables fail at build time.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "create-t3-app",
+        "T3 Env",
+        "Drizzle",
+        "Tailwind",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 111,
+          "text": "Get a project deployed as early as possible so breakage shows up as you add pieces.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 270,
+      "end": 453,
+      "title": "GitHub repo and first Netlify deploy",
+      "summary": "He creates a private GitHub repo through the website instead of the gh CLI, imports it into Netlify and enters the database URL env var by hand. Netlify then deploys on every push and builds a preview for each pull request.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GitHub",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 385,
+          "text": "Environment files should never be committed and only NEXT_PUBLIC variables reach the client.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 453,
+      "end": 636,
+      "title": "Generating the Drive UI with v0",
+      "summary": "He prompts v0 for a Google Drive clone with mock data, then asks for dark mode, a list view, no sidebar and breadcrumbs. He uses the add to codebase shadcn command and picks the neutral color theme.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "vibe-coding"
+      ],
+      "things": [
+        "v0",
+        "shadcn/ui",
+        "Radix",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 522,
+          "text": "Tools like v0 are useful for trying different UI structures quickly even if the code is thrown away.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 636,
+      "end": 757,
+      "title": "Fixing the shadcn install conflict",
+      "summary": "The shadcn install created a duplicate app folder outside src, which confused Next.js. Deleting it and the .next directory fixed the page.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "shadcn/ui",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 757,
+      "end": 916,
+      "title": "Branch, pull request and preview build",
+      "summary": "He pushes a branch using git push autoSetupRemote config and opens a PR, and Netlify posts a preview deploy. He reviews the added packages: Radix Slot, class-variance-authority, clsx, Lucide, tailwind-merge and tailwindcss-animate.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "code-review"
+      ],
+      "things": [
+        "GitHub",
+        "Netlify",
+        "Lucide",
+        "class-variance-authority",
+        "clsx",
+        "tailwind-merge"
+      ],
+      "claims": [
+        {
+          "t": 781,
+          "text": "Set push.autoSetupRemote and push.default current in git config so new branches push without extra steps.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 916,
+      "end": 1014,
+      "title": "Disabling lint and type errors in builds",
+      "summary": "The preview build failed on unused variable lint errors. He sets ESLint ignoreDuringBuilds and TypeScript ignoreBuildErrors in next.config and leaves those checks to CI.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ESLint",
+        "TypeScript",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 916,
+          "text": "Small lint and type issues should not block preview deploys and belong in CI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1014,
+      "end": 1269,
+      "title": "Adding a GitHub Actions CI workflow",
+      "summary": "He adds a ci.yml that installs pnpm, copies .env.example, and runs typecheck and lint on push. He fixes the flagged errors, swapping || for ?? and explaining nullish coalescing, then merges.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "GitHub Actions",
+        "pnpm",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 1152,
+          "text": "Nullish coalescing is better than || here because || also falls back on false and empty strings.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1269,
+      "end": 1380,
+      "title": "Keeping a to-do list in the README",
+      "summary": "He writes a to-do list in the README covering database setup, moving folder state to the URL, auth and file uploads. He moves auth ahead of uploads.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1269,
+          "text": "Track upcoming work in a README or notes and keep updating it as you go.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1380,
+      "end": 1604,
+      "title": "Creating the SingleStore database",
+      "summary": "He creates a free SingleStore starter workspace in us-east-1 and copies the user, password, host, port and database name into env vars. He adds Zod validation for them in T3 Env and lets Cursor fill in runtimeEnv.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SingleStore",
+        "T3 Env",
+        "Zod",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1604,
+      "end": 1764,
+      "title": "Drizzle connection pool for SingleStore",
+      "summary": "He installs mysql2 and explains he prefers pnpm over Bun after migration problems. In a later insert he configures a mysql2 connection pool cached on globalThis, with an empty ssl object and maxIdle 0 to avoid dropped dev connections.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SingleStore",
+        "Drizzle",
+        "mysql2",
+        "pnpm",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1764,
+      "end": 1944,
+      "title": "Drizzle config, table filter and first push",
+      "summary": "He sets the SingleStore dialect and a tablesFilter prefix so several projects can share one free database. A deprecation strike-through on singlestoreTable only refers to the third argument's new array form, and db:push creates a test users table.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "SingleStore"
+      ],
+      "claims": [
+        {
+          "t": 1898,
+          "text": "Theo considers migrations an anti-pattern and uses db push instead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1944,
+      "end": 2154,
+      "title": "Production env vars and session notes",
+      "summary": "He imports the env vars into Netlify by pasting a .env block, with optional per-context values. He writes a dated note of next steps so he can resume quickly after a break.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 2131,
+          "text": "Leave yourself notes on next steps when pausing a project because you won't remember.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2154,
+      "end": 2407,
+      "title": "Splitting files and folders in mock data",
+      "summary": "The v0 mock data used one type for files and folders with optional URL and size. He splits them into separate types, makes parent required on files, and adds an explicit root folder.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 2201,
+          "text": "Files are real while folders are a mental model, so they should be modeled separately.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2407,
+      "end": 2801,
+      "title": "FileRow and FolderRow components",
+      "summary": "He breaks rows into FileRow and FolderRow, binds the folder click handler in the parent, and aliases the Lucide Folder icon. File links use a plain a tag with target blank because they point off-site, where Next Link brings no benefit.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Lucide"
+      ],
+      "claims": [
+        {
+          "t": 2779,
+          "text": "Use an a tag rather than Next Link for links to external files.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2801,
+      "end": 3178,
+      "title": "Rendering rows and debugging breadcrumbs",
+      "summary": "He wires the rows with keys and fixes a wrong parent ID in the mock data. He chases an apparent infinite loop in breadcrumbs that came from a null check, then wraps breadcrumbs in useMemo and tests nesting three folders deep.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3178,
+      "end": 3409,
+      "title": "Files and folders tables with parent index",
+      "summary": "He defines files and folders tables with auto-increment IDs, name, size, URL and parent, and adds an index on parent for fast folder lookups. He removes the users table because Clerk will hold users.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "SingleStore",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 3225,
+          "text": "Integer IDs are a good choice in MySQL-style databases and he has regretted not having them more than having them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3409,
+      "end": 3664,
+      "title": "Fixing table prefix and bigint IDs",
+      "summary": "The tables lacked the prefix because he used singlestoreTable instead of the createTable helper. With the filter disabled, the push failed because SingleStore needs bigint IDs, so he switches to bigint and drops the old tables by hand.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SingleStore",
+        "Drizzle"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3664,
+      "end": 4057,
+      "title": "Seeding data with a server action sandbox",
+      "summary": "He builds a /sandbox page with a form whose use server action inserts the mock folders and files. use server makes a function callable from the client as a POST to the route, and the action inserted 5 folders and 6 files.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 3757,
+          "text": "use server does not mark code as server code; it exposes a server function for the client to call.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4057,
+      "end": 4338,
+      "title": "Passing database rows into the client component",
+      "summary": "He stashes the sandbox, copies the page into a DriveContents client component typed with Drizzle's $inferSelect, and adds import server-only to the DB module. Folder IDs become numbers, with root hardcoded as 1.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 4242,
+          "text": "Add import server-only to server modules so importing them on the client errors.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4338,
+      "end": 4633,
+      "title": "Server component queries and CI env fix",
+      "summary": "Removing use client makes the page a server component that selects files and folders directly, so real data renders and deploys on Netlify. CI failed on missing env vars, so he fills .env.example with placeholder values.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Next.js",
+        "Netlify",
+        "GitHub Actions",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 4588,
+          "text": "A quick typecheck in CI is almost always worth the small setup.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4633,
+      "end": 4888,
+      "title": "Dynamic route for folder IDs",
+      "summary": "He creates /f/[folderId] and explains that awaiting params, now async in Next.js, marks the route dynamic so it isn't statically generated.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4888,
+      "end": 5174,
+      "title": "Validating folder IDs and filtering by parent",
+      "summary": "Zod has no clean string-to-number check, so he uses parseInt and returns an invalid folder ID message. Queries filter on the indexed parent column, the homepage becomes a placeholder, and the change deploys.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zod",
+        "Drizzle",
+        "Netlify"
+      ],
+      "claims": []
+    },
+    {
+      "start": 5174,
+      "end": 5477,
+      "title": "Replacing onClick navigation with links",
+      "summary": "He notes follow-ups including PostHog analytics, which he says every product he cares about gets. Folder rows become Next Link components to /f/id and the client state is removed, though Lucide's Link icon keeps getting auto-imported.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Lucide",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 5244,
+          "text": "If Theo ships a product without PostHog it means he doesn't care about it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5477,
+      "end": 5989,
+      "title": "Parallel fetching and breadcrumb parents",
+      "summary": "He runs the folder, file and parent queries in parallel with Promise.all and writes getAllParents to walk up the folder chain. Reversed breadcrumbs are fixed with unshift instead of reverse, since reverse mutates the array.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 5826,
+          "text": "Avoid calling reverse on arrays in React because it mutates the original; build the data in the right order.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 5989,
+      "end": 6317,
+      "title": "Moving queries into a data access file",
+      "summary": "He renames schema exports to filesTable and foldersTable with F2 and moves all queries into server/db/queries.ts, shrinking the page component to 26 lines.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "VS Code",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 6082,
+          "text": "Keep data access in a separate layer from components rather than writing SQL inside them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 6317,
+      "end": 6501,
+      "title": "Grouping functions under QUERIES object",
+      "summary": "He wraps the query functions in an exported QUERIES object, separate from mutations, so call sites show where the data comes from.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 6391,
+          "text": "Separating queries from mutations makes clear which calls are safe to rerun.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 6501,
+      "end": 6595,
+      "title": "Cat break",
+      "summary": "His cat demands attention after days of long work sessions, and Theo jokes about whether to get a cat.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 6595,
+      "end": 7029,
+      "title": "Adding Clerk authentication",
+      "summary": "He sets up Clerk with Google sign-in, adds middleware and ClerkProvider, and puts SignedIn, SignedOut and UserButton in the top nav. Middleware only verifies cookies while access checks happen server-side, and sign-in works within about 8 minutes.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 6665,
+          "text": "Use a plain .env file; the other env file variants should be avoided.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 7029,
+      "end": 7218,
+      "title": "Expired GPG key fixed with T3 Chat",
+      "summary": "Committing failed because his four-year-old GPG key expired. He asks T3 Chat how to generate a new key and learns the default is now ECC, which is smaller and faster than RSA.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "GPG",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 7218,
+      "end": 7402,
+      "title": "Missing Clerk key breaks production build",
+      "summary": "The Netlify build fails because the Clerk secret key wasn't added, and Clerk reports it at build time. He adds the key and explains production apps need their own OAuth credentials with Google or Apple.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Netlify"
+      ],
+      "claims": []
+    },
+    {
+      "start": 7402,
+      "end": 7796,
+      "title": "UploadThing setup and file router",
+      "summary": "He adds UploadThing keys and creates the file router. Middleware runs on the user's request with Clerk auth and its return value is passed to onUploadComplete, which UploadThing's servers call after the file goes directly to them.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Clerk",
+        "S3"
+      ],
+      "claims": []
+    },
+    {
+      "start": 7796,
+      "end": 8051,
+      "title": "createFile mutation and shared DB types",
+      "summary": "He exports DB_FileType and DB_FolderType from the schema and adds a MUTATIONS.createFile that inserts the uploaded file with the user ID. He credits the Pretty TypeScript Errors extension for readable errors.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "Pretty TypeScript Errors",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 7909,
+          "text": "Every table should have createdAt and updatedAt fields.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 8051,
+      "end": 8416,
+      "title": "Upload button and refreshing with router",
+      "summary": "He exposes the route, adds the typed UploadButton, which errors on invalid endpoints, and wraps Tailwind with withUt. The first upload had no parent, so he hardcodes one and calls router.refresh on upload complete to show new files.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Tailwind",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 8416,
+      "end": 8624,
+      "title": "New to-dos and git amend",
+      "summary": "He adds to-dos for uploading to the right folder, delete and non-image files, and urges viewers to keep building for an hour or two after the tutorial. He shows git commit --amend in Vim and updates the site metadata.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vim",
+        "git"
+      ],
+      "claims": [
+        {
+          "t": 8462,
+          "text": "Spend at least an hour or two adding features after a tutorial so the lessons stick.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 8624,
+      "end": 8887,
+      "title": "Adding owner IDs and timestamps",
+      "summary": "He adds ownerId with indexes plus createdAt and updatedAt to both tables and wipes existing rows. import server-only in the schema breaks drizzle-kit, and he changes the table prefix.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "SingleStore"
+      ],
+      "claims": []
+    },
+    {
+      "start": 8887,
+      "end": 9144,
+      "title": "Seeding owned folders from sandbox",
+      "summary": "The sandbox action inserts a root folder with $returningId, then the mock folders under it owned by the signed-in user. The page lists the user's folders to find the new root ID.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "Clerk",
+        "SingleStore"
+      ],
+      "claims": []
+    },
+    {
+      "start": 9144,
+      "end": 9514,
+      "title": "Uploading into the current folder securely",
+      "summary": "He adds a Zod input with folderId to the upload route and checks that the folder exists and belongs to the user. The current folder ID flows through props to the button, and a missing ownerId bug is found by following type errors.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "UploadThing",
+        "Zod",
+        "Julius",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 9302,
+          "text": "Follow type errors from a single source of truth to find what is missing.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 9514,
+      "end": 9625,
+      "title": "Allowing any file type up to 1GB",
+      "summary": "Changing the route to blob with a 1GB limit and 999 files allows any upload. He renames it driveUploader and type errors flag the stale client reference.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 9625,
+      "end": 9898,
+      "title": "PostHog install and route groups",
+      "summary": "He creates a PostHog project and adds public env vars and a provider inside the Clerk provider. He explains route groups in parentheses and private folders with underscores.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Clerk",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 9898,
+      "end": 10128,
+      "title": "Reverse proxy to dodge ad blockers",
+      "summary": "His ad blocker blocks PostHog requests, so he adds Next.js rewrites to proxy analytics through his own domain. Rewrites forward silently, unlike redirects.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 9969,
+          "text": "Any analytics setup needs a reverse proxy or it loses data from ad-block users.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 10128,
+      "end": 10446,
+      "title": "Page view tracking and user identify",
+      "summary": "He adds a page view component that captures on navigation and a useEffect that identifies users by Clerk ID and email. He replaces PostHog's Suspense wrapper with next/dynamic and ssr false.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Clerk",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 10446,
+      "end": 10608,
+      "title": "Netlify rewrite fix for PostHog",
+      "summary": "In a later insert, Theo explains production events failed because the Next.js rewrites with trailing slashes didn't work on Netlify. He found the fix in PostHog's docs and moved the rewrites to a netlify.toml file.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Netlify"
+      ],
+      "claims": []
+    },
+    {
+      "start": 10608,
+      "end": 10720,
+      "title": "PostHog insights on T3 Chat",
+      "summary": "He builds a PostHog insight from T3 Chat's chat created event broken down by requested model, shown as a time series and a bar chart.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 10720,
+      "end": 10859,
+      "title": "Consistent sort order and lint fix",
+      "summary": "He adds orderBy ID to the queries so items stop reshuffling on refresh, and notices the seed created two root folders. He adds the PostHog key to .env.example to fix CI.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle"
+      ],
+      "claims": []
+    },
+    {
+      "start": 10859,
+      "end": 11162,
+      "title": "Delete file server action",
+      "summary": "Every export from a use server file becomes a callable endpoint, so deleteFile checks the session and filters on both file ID and owner ID. It deletes from UploadThing with UTApi using a key parsed from the URL, which he says should be stored instead.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "UploadThing",
+        "Clerk",
+        "Drizzle",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 10929,
+          "text": "Treat exports from use server files as public POST endpoints and authenticate them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 11162,
+      "end": 11449,
+      "title": "Delete button and cookie refresh trick",
+      "summary": "He adds a trash icon button that calls the server action from the client. Setting a random cookie in the action makes Next.js send updated page content in the same request.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "shadcn/ui",
+        "Lucide"
+      ],
+      "claims": []
+    },
+    {
+      "start": 11449,
+      "end": 11714,
+      "title": "v0 homepage and sign-in redirect",
+      "summary": "He generates a dark marketing homepage with v0. Get Started becomes a form server action that redirects to /sign-in or /drive based on Clerk session.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "v0",
+        "Clerk",
+        "Vivaldi",
+        "Firefox"
+      ],
+      "claims": []
+    },
+    {
+      "start": 11714,
+      "end": 11903,
+      "title": "Drive route finds the root folder",
+      "summary": "A getRootFolderForUser query selects the user's folder with null parent, and /drive redirects there or to onboarding. He sets the sign-in redirect URL to /drive.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Drizzle"
+      ],
+      "claims": []
+    },
+    {
+      "start": 11903,
+      "end": 12227,
+      "title": "Onboarding creates a new drive",
+      "summary": "A button-triggered onboardUser mutation creates the root folder plus Trash, Shared and Documents for new users. He moves the pages into a route group with a shared layout and the full flow works on a second account.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 11926,
+          "text": "Have the user click a button to create data rather than doing it on load, to avoid race conditions.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 12227,
+      "end": 12406,
+      "title": "Homework features for viewers",
+      "summary": "He lists follow-ups: folder creation, deletion and rename, owner access checks, a file view page, upload toasts, graying rows during delete, file limits and storing file keys.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 12406,
+      "end": 12460,
+      "title": "Thanks to sponsors and team",
+      "summary": "Theo thanks the sponsors, his team members Faze and Ben, and the viewers, calling this the most effort he has put into one video.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 65,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Clerk is the auth he uses on basically every product he builds; setting up Google sign-in here took under 8 minutes."
+    },
+    {
+      "t": 65,
+      "name": "SingleStore",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "The read claims SQL with document-database performance and analytics, a free database, and ready-made Drizzle bindings."
+    },
+    {
+      "t": 65,
+      "name": "Netlify",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "The read claims automatic deploys on push and preview builds for every pull request with no setup."
+    },
+    {
+      "t": 65,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He puts PostHog on every product he cares about and charts T3 Chat messages per model with it."
+    }
+  ]
+}

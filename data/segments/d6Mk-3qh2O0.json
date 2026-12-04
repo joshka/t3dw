@@ -1,0 +1,555 @@
+{
+  "video": {
+    "id": "d6Mk-3qh2O0",
+    "title": "The Future of React",
+    "url": "https://youtu.be/d6Mk-3qh2O0",
+    "date": "2025-10-13",
+    "duration": 4128,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "React ecosystem updates"
+      },
+      {
+        "start": 104,
+        "title": "Code review sponsor"
+      },
+      {
+        "start": 246,
+        "title": "React foundation"
+      },
+      {
+        "start": 511,
+        "title": "Async React and transitions"
+      },
+      {
+        "start": 1156,
+        "title": "React compiler and signals"
+      },
+      {
+        "start": 2221,
+        "title": "External state management"
+      },
+      {
+        "start": 2741,
+        "title": "Server components in router"
+      },
+      {
+        "start": 3325,
+        "title": "React Native and Hermes"
+      },
+      {
+        "start": 3909,
+        "title": "Remix v3 and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Overview of ReactConf topics",
+      "summary": "Theo is back from ReactConf and lists what he will cover: the React Foundation, view transitions and async React, React Fir, server components in React Router, React Native and Static Hermes, and Remix V3.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ReactConf",
+        "React Router",
+        "Next.js",
+        "Static Hermes",
+        "Remix V3",
+        "Create React App"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Server components in React Router are possibly the path to server components for most apps, since many projects will never move off React Router.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 244,
+      "title": "Greptile sponsor read",
+      "summary": "Theo tried Greptile on PRs including his Cloudflare vs Vercel bench and liked its emoji reactions. PostHog's use of it surfaced over 100 potential outages; pricing is $30/month, free for open source, 50% off for startups.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "PostHog",
+        "Brex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 244,
+      "end": 517,
+      "title": "React moves to the React Foundation",
+      "summary": "React and React Native move from Meta to a foundation with Amazon, Callstack, Expo, Meta, Microsoft, Software Mansion and Vercel. Theo sees it as a hedge against Meta reorgs, expects slower decisions, and thinks server components might not have happened under this structure.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "React Foundation",
+        "Meta",
+        "Amazon",
+        "Callstack",
+        "Expo",
+        "Microsoft",
+        "Software Mansion",
+        "Vercel",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 380,
+          "text": "A framework owned by one small team inside a large company is one reorg away from dying.",
+          "kind": "claim"
+        },
+        {
+          "t": 449,
+          "text": "Most React contributions still come from Meta, not Vercel.",
+          "kind": "claim"
+        },
+        {
+          "t": 471,
+          "text": "Foundation governance will make React move slower but more stably.",
+          "kind": "prediction"
+        },
+        {
+          "t": 493,
+          "text": "Under this structure server components likely would not have happened, since only Vercel and slightly Meta invested in them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 517,
+      "end": 628,
+      "title": "History of concurrent and async React",
+      "summary": "Ricky's talk traces the 2015-2016 rewrite toward incremental rendering, the 2018 Concurrent React demo and hooks, up to async React. Theo says it requires building apps async-first rather than dropping in features.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ricky",
+        "Concurrent React",
+        "ui.dev"
+      ],
+      "claims": []
+    },
+    {
+      "start": 628,
+      "end": 814,
+      "title": "Replacing useEffect with suspense and view transitions",
+      "summary": "The talk demo removes a useEffect fetch, caches promises for use, revalidates in a transition, uses suspense for fallbacks, and adds a one-line view transition.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ricky"
+      ],
+      "claims": [
+        {
+          "t": 672,
+          "text": "It is best to refetch from the server rather than patch client caches, which needs coordination like suspense.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 814,
+      "end": 977,
+      "title": "Components shouldn't exist until data does",
+      "summary": "Theo finds 33 isLoading instances in his own codebase and shows how suspense hoists loading control flow out of components while view transitions handle animating between states.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 950,
+          "text": "Suspense plus view transitions should make components simpler and apps faster by removing loading blockers in the tree.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 977,
+      "end": 1161,
+      "title": "Auto debouncing and React's new opinions",
+      "summary": "React debounces near-simultaneous transitions so updates land together, at the cost of 100-200ms delays. View transitions are in Canary, not React 19.2, and Theo calls this React's most opinionated design, which reduces boilerplate.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Canary",
+        "React 19.2",
+        "Chrome",
+        "Safari",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 1093,
+          "text": "Frameworks with no opinions require a lot of boilerplate; taking opinions simplifies apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1161,
+      "end": 1478,
+      "title": "React Fir benchmark and signals prototype",
+      "summary": "Theo notes his panel point that AI raises the value of stable APIs, then shows Joe's Fir talk: a draw benchmark with 5,000 interactions taking nearly 4 seconds, improved by React Compiler, while a signals-based runtime prototype performed worse.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Fir",
+        "Joe",
+        "React Compiler",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 1161,
+          "text": "With AI, maintaining a stable API matters more because LLMs keep writing deprecated APIs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1385,
+          "text": "React Compiler can significantly improve performance of context-based apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1478,
+      "end": 1680,
+      "title": "How signals differ from React propagation",
+      "summary": "Theo draws how React passes changes through every layer from context while signals bind consumers directly to data. Putting useState in root context forces recomputing the whole tree.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Solid",
+        "Ryan"
+      ],
+      "claims": [
+        {
+          "t": 1615,
+          "text": "Putting useState in context near the app root is destructive for performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1680,
+      "end": 1860,
+      "title": "Signals library with the same data model",
+      "summary": "Joe ports the draw benchmark to a signals-based library with the same context data model and it is still slow, because one giant input invalidates every derived node.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Joe",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 1747,
+          "text": "A bad data model can trash almost any rendering model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1860,
+      "end": 2050,
+      "title": "Why one big entities array is slow",
+      "summary": "Theo codes a list where any change to one of 5,000 entities in an array busts the whole array, and points to Legend State's observable arrays and For component as a fix.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Legend State",
+        "Jay"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2050,
+      "end": 2207,
+      "title": "Fine-grained data modeling and Fir algorithm",
+      "summary": "Theo agrees with Ricky that fine-grained updates need fine-grained data, argues the average React codebase is worse than the average Solid one, and Joe introduces Fir's hybrid eager-lazy algorithm as a constrained prototype.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Fir",
+        "Solid",
+        "Ricky",
+        "Joe"
+      ],
+      "claims": [
+        {
+          "t": 2073,
+          "text": "The average React developer uses it because they were told to, so the average React codebase is worse than the average Solid one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2207,
+      "end": 2454,
+      "title": "External store fixes the data model",
+      "summary": "Moving state to an external store with per-entity subscriptions makes React Compiler dramatically faster, and Fir plus the store is faster still. Theo bets Solid would be faster with the same change.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "React Fir",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 2432,
+          "text": "Most slow React apps are slow because of state management and data model, not React's render model.",
+          "kind": "claim"
+        },
+        {
+          "t": 2410,
+          "text": "Solid would beat React given the same data architecture fix.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2454,
+      "end": 2749,
+      "title": "Fir is an exploration, not a release",
+      "summary": "Theo stresses Fir is not announced work, realistic benchmarks show smaller gains and missing features could eat them, and the talk dunks on signals more than needed. He recommends Ryan's Friday streams.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Fir",
+        "Joe",
+        "Solid",
+        "Ryan",
+        "Ricky",
+        "Remix V3"
+      ],
+      "claims": [
+        {
+          "t": 2498,
+          "text": "Other frameworks might be 10-50% faster for bad state code but would not fix the data architecture problem.",
+          "kind": "claim"
+        },
+        {
+          "t": 2683,
+          "text": "A realistic benchmark written idiomatically in Solid would have the best numbers.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2704,
+          "text": "Watch Ryan's Friday streams for deep dives on signals and these benchmarks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2749,
+      "end": 3017,
+      "title": "Enabling server components in React Router",
+      "summary": "Theo logs 100 complex children rendering on the client, switches to the unstable React Router RSC plugin, and returns rendered components from a loader so they render on the server.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Router",
+        "Kent",
+        "Remix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3017,
+      "end": 3329,
+      "title": "Mixing server and client components in React Router",
+      "summary": "Theo adds a client counter alongside server-rendered content, then builds an async route needing use client and an export named ServerComponent. He calls this the path for most apps, including Twitch, to adopt server components without Next.js app router.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Router",
+        "Next.js",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 3149,
+          "text": "React Router's async client component error is better than what Next.js gives.",
+          "kind": "claim"
+        },
+        {
+          "t": 3262,
+          "text": "React Router RSC is the path forward for most apps to adopt server components.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3329,
+      "end": 3526,
+      "title": "Why React Native's bridge was async",
+      "summary": "The old bridge was async so JS could be debugged in Chrome over a network hop, which creators regret. The bridgeless architecture is now the default for new Expo and React Native projects and removes many performance issues.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Expo",
+        "Excalidraw",
+        "Shopify",
+        "Chrome DevTools"
+      ],
+      "claims": [
+        {
+          "t": 3439,
+          "text": "The React Native bridge was async largely so JavaScript could be debugged in Chrome on another machine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3526,
+      "end": 3642,
+      "title": "React Native 0.82 single architecture",
+      "summary": "From React Native 0.82 the new architecture is the only one, cutting bundle size by up to 1 MB and an iOS example build from 300 to 140 seconds. Dev tools are being overhauled and a standard DOM API is coming.",
+      "kind": "reaction",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 3598,
+          "text": "Maintaining projects through React Native updates has been far worse than web React updates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3642,
+      "end": 3901,
+      "title": "Hermes engine and Hermes V1",
+      "summary": "Hermes is built for fast startup on mobile, unlike V8. Hermes V1 averages 60% faster on synthetic benchmarks, up to 9% better in Expensify and up to 7.6% on low-end Android, and supports features natively so polyfills can go.",
+      "kind": "reaction",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Hermes",
+        "Hermes V1",
+        "V8",
+        "Expensify",
+        "Babel"
+      ],
+      "claims": [
+        {
+          "t": 3687,
+          "text": "V8 initializes too slowly for mobile app launch, which is why Hermes exists.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3901,
+      "end": 4014,
+      "title": "Static Hermes compiling JS to native",
+      "summary": "Static Hermes compiles a TypeScript subset to native code for hot libraries like state, animation, or possibly React Compiler, not whole apps. New architecture shows 10% faster Android launch.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Static Hermes",
+        "React Compiler",
+        "Babel"
+      ],
+      "claims": [
+        {
+          "t": 3924,
+          "text": "Static Hermes could compile React Compiler itself to native, avoiding its Babel dependency.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 4014,
+      "end": 4081,
+      "title": "Remix V3 leaves React",
+      "summary": "Remix V3 drops React but keeps JSX, with components calling this.update to re-render. Theo will wait for docs before covering it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Remix V3",
+        "Vite Conf",
+        "Bun 1.3"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4081,
+      "end": 4130,
+      "title": "Wrap-up on React's direction",
+      "summary": "Theo sums up that React aims to run existing code faster while simplifying it, with async React the only syntax change, and jokes he got this far without saying AI.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He enabled it on PRs including his Cloudflare vs Vercel bench and found no flaws; PostHog logged over 100 prevented outages."
+    }
+  ]
+}

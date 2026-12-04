@@ -1,0 +1,59 @@
+{
+  "id": "bIr7NtNRDmE",
+  "tldr": "Theo launched T3 Chat, a local first AI chat app built in 5 days to be faster than ChatGPT or Claude.",
+  "watch": "<b>Skim 3:05–6:29</b> for how the speed is built",
+  "summary": "Theo launched T3 Chat, a free AI chat app with an $8/month Pro tier for higher message limits. It is local first, keeps working offline, and was built in 5 days. After more than 100,000 messages in the first 12 hours, he added model selection without raising the price. The speed comes from a client-only React Router app inside Next.js, a custom sync layer on Dexie, cached auth state, navigation on mouse down and heavy prefetching. He admits incumbents could kill it by fixing their own apps, but says they rarely manage to, and he'd switch to a better one if it appeared. He says the interesting part is the UX around the AI.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "T3 Chat is free.",
+      "text": "Pro is $8 a month and right now only raises message limits",
+      "detail": "It streams in real time, lets you switch threads mid-stream and navigates with Wi-Fi off. Built in 5 days."
+    },
+    {
+      "t": 117,
+      "lead": "Model selection at no extra cost.",
+      "text": "Still $8 a month for 500 messages every 7 days",
+      "detail": "Added after over 100,000 messages in the first 12 hours. He'd rather eat some cost than guess a perfect pricing model up front."
+    },
+    {
+      "t": 185,
+      "lead": "Next.js forced into a client-only app.",
+      "text": "A static app shell loads a React Router app with SSR off, via a rewrite",
+      "detail": "Terms, privacy and auth still use normal Next.js server components. The server is only needed while an LLM response streams in."
+    },
+    {
+      "t": 275,
+      "lead": "Custom sync layer on Dexie.",
+      "text": "Dexie wraps IndexedDB, whose API he calls garbage, and he skipped Dexie Cloud",
+      "detail": ""
+    },
+    {
+      "t": 321,
+      "lead": "Stale states, no loading states.",
+      "text": "Auth cached in local storage, mouse-down navigation, prefetching, React compiler",
+      "detail": "Aiden from Million helped tune rendering speed."
+    },
+    {
+      "t": 389,
+      "lead": "Claude shows spinners everywhere.",
+      "text": "Each navigation in Claude's web app loads, and responses start slowly",
+      "detail": ""
+    },
+    {
+      "t": 436,
+      "lead": "Incumbents could kill it, but rarely do.",
+      "text": "He'd switch if someone built a better chat app",
+      "detail": "He cites Zoom and Ping, and Twitch failing with Guest Star. He jokes the ChatGPT team is busy rewriting their Next app in Remix."
+    },
+    {
+      "t": 527,
+      "lead": "The point is the UX.",
+      "text": "Desktop app with hotkeys, file uploads, projects, local search, branching chats planned",
+      "detail": "He wants it to feel like Superhuman and Linear. He says this local first approach isn't worth it for apps heavy on server work."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

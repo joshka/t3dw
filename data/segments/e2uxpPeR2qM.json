@@ -1,0 +1,404 @@
+{
+  "video": {
+    "id": "e2uxpPeR2qM",
+    "title": "Claude Code just got WAY more expensive (called it)",
+    "url": "https://youtu.be/e2uxpPeR2qM",
+    "date": "2025-08-01",
+    "duration": 1171,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The free lunch is over"
+      },
+      {
+        "start": 77,
+        "title": "AI for efficient code review"
+      },
+      {
+        "start": 216,
+        "title": "The economics of AI tokens"
+      },
+      {
+        "start": 469,
+        "title": "Abusing the $200 plan"
+      },
+      {
+        "start": 584,
+        "title": "Case studies in extreme usage"
+      },
+      {
+        "start": 745,
+        "title": "ZIRP and subsidized AI"
+      },
+      {
+        "start": 815,
+        "title": "Anthropic's new limits"
+      },
+      {
+        "start": 966,
+        "title": "The cost of AI inference"
+      },
+      {
+        "start": 1046,
+        "title": "Future alternatives and summary"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Anthropic adds weekly Claude Code limits",
+      "summary": "Theo recalls telling people Claude Code's cheap pricing wouldn't last after the Cursor pricing backlash. Anthropic is rolling out weekly limits for Pro and Max users because one user consumed tens of thousands of dollars of usage on the $200 plan.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "There is no free lunch in GPU-powered AI because inference costs so much to run.",
+          "kind": "claim"
+        },
+        {
+          "t": 44,
+          "text": "Some Claude Code power users were costing Anthropic tens of thousands of dollars on the $200 plan.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 211,
+      "title": "CodeRabbit sponsor read",
+      "summary": "Theo uses CodeRabbit to review his PRs within five minutes before his team looks at them. It caught a possible infinite loop in a T3 Chat migration and offered a one-click fix, and he says he asked to invest in the company.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 178,
+          "text": "Human code review should focus on understanding the code, leaving syntax and small bugs to AI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 211,
+      "end": 288,
+      "title": "History of Claude Code's rise",
+      "summary": "Claude 3.5 Sonnet's tool calling let Cursor and Windsurf build agentic coding tools, and Anthropic built Claude Code internally then hesitantly released it. Creators Boris and Cat left for Cursor right as Claude Code's popularity, and abuse, exploded.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude 3.5 Sonnet",
+        "Cursor",
+        "Windsurf",
+        "Claude Code",
+        "Boris"
+      ],
+      "claims": [
+        {
+          "t": 244,
+          "text": "Anthropic was hesitant to release Claude Code because it feared it was their secret sauce.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 288,
+      "end": 399,
+      "title": "How token pricing makes models expensive",
+      "summary": "Before the $200 Max tier, Claude Code billed raw API token costs. Theo explains input and output tokens, notes Claude 4 at $3 in and $15 out, and shows Artificial Analysis data where GPT-4.1 runs the benchmark for $65 and Gemini 2.0 Flash for $3, while 2.5 Flash costs over 100 times more due to reasoning tokens.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude 4",
+        "Claude 4 Opus",
+        "o3 Pro",
+        "GPT-4.1",
+        "Gemini 2.0 Flash",
+        "Gemini 2.5 Flash",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 378,
+          "text": "Cost per token is misleading because different models generate very different amounts of tokens for the same work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 399,
+      "end": 466,
+      "title": "Grok 4 burns tokens on T3 Chat",
+      "summary": "T3 Chat's Grok bill was higher than expected because Grok 4 averages over 2,000 output tokens per message, mostly hidden reasoning. On a cost-to-run chart nothing is both smart and cheap.",
+      "kind": "point",
+      "topics": [
+        "xai-models",
+        "model-comparisons"
+      ],
+      "things": [
+        "Grok 4",
+        "T3 Chat",
+        "o3",
+        "o3 Pro",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 399,
+          "text": "Grok 4 averages over 2,000 output tokens per message on T3 Chat.",
+          "kind": "claim"
+        },
+        {
+          "t": 443,
+          "text": "o3 is a better model than Grok 4 for under a third of the cost to run.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 466,
+      "end": 559,
+      "title": "Why no subscription can be truly unlimited",
+      "summary": "Theo ran single Claude Code commands costing $12 to $15 that he threw away, and Claude Code is locked to Anthropic models with weak Haiku for traversal. Power users want a flat price with no limits, but anyone who'd accept $2,000 a month costs more than that, as Sam Altman said of OpenAI's $200 tier losing money.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude 3 Haiku",
+        "Sam Altman",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 512,
+          "text": "If you think $2,000 a month is reasonable for your usage, you cost far more than $2,000.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 559,
+      "end": 653,
+      "title": "Boris and Cat return; Claude Pewtor",
+      "summary": "Theo believes Boris and Cat returned to Anthropic to save Claude Code as it grew. McKay Wrigley runs a Mac Mini where Claude Opus loops 24/7 with full control, writing music, time capsules and a dream journal.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "Boris",
+        "McKay Wrigley",
+        "Claude Code",
+        "Claude 4 Opus",
+        "Mac Mini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 653,
+      "end": 743,
+      "title": "Zack Jackson's heavy Claude Code usage",
+      "summary": "Zack Jackson ran a cluster of machines on the $200 tier, porting TSLint to Go, compiling a Linux kernel to Wasm, splitting a 100,000-line PR and decompiling a 10 MB minified file in one week. Anthropic's under-5% figure means thousands of users abusing the plan.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Zack Jackson",
+        "Rspack",
+        "TSLint",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 721,
+          "text": "Under 5% of hundreds of thousands of users means thousands were abusing Claude Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 743,
+      "end": 854,
+      "title": "ZIRP-style subsidies and old limit math",
+      "summary": "Theo compares the subsidy to ZIRP-era startups like The Browser Company with 130+ staff and no paying users, calling it effective marketing for Claude Code. He admits his earlier $400 a day estimate was too low since one request could do many back-and-forths and reach thousands of dollars a day.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "The Browser Company",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 788,
+          "text": "Anthropic ate the costs as marketing to make Claude Code popular, and it worked.",
+          "kind": "claim"
+        },
+        {
+          "t": 831,
+          "text": "Users were hitting thousands of dollars of inference a day on Claude Code plans.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 854,
+      "end": 899,
+      "title": "Investor disclosure and T3 Chat plug",
+      "summary": "Theo discloses he invests in and advises many AI builder tools including Cursor, while running T3 Chat with big Anthropic bills. He plugs T3 Chat at $8 a month with a $1 first month code.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Cursor",
+        "T3 Chat",
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 899,
+      "end": 1031,
+      "title": "Anthropic's announcement and API price complaints",
+      "summary": "The announcement sets weekly limits from August 28, cites account sharing and reselling, and lets Max users buy extra usage at API rates. Replies call API pricing too expensive, but Theo argues GPU capacity sold cheaply to subscribers is capacity Anthropic can't sell at full price to businesses.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "claude-code"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 987,
+          "text": "Anthropic has no reason to give $1,000 of inference for $200 when businesses will pay $1,000 for it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1031,
+      "end": 1099,
+      "title": "Cursor parallel and cheaper alternatives",
+      "summary": "Cursor changed pricing to stay solvent, and Theo says Anthropic is less excusable for repeating the mistake. Armin Ronacher's Sentry clone ran 2.5 hours and generated 25k lines that failed, while Theo finds Open Code cheaper and Qwen 3 Coder with Cline handles large contexts.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Armin Ronacher",
+        "Sentry",
+        "Open Code",
+        "Qwen 3 Coder",
+        "Cline"
+      ],
+      "claims": [
+        {
+          "t": 1075,
+          "text": "Open Code is significantly cheaper than Claude Code even with the same Claude models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1099,
+      "end": 1165,
+      "title": "Too good to be true means subsidized",
+      "summary": "Theo's takeaways: if it's cheaper than API prices it's marketing, and nothing can be unlimited when AI is constrained by electricity and GPUs.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "ai-business"
+      ],
+      "things": [
+        "Anthropic",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1099,
+          "text": "If one tool charges $400 and another $200 for the same usage, the cheaper one is likely subsidized.",
+          "kind": "claim"
+        },
+        {
+          "t": 1144,
+          "text": "There is no such thing as unlimited in a space limited by electricity and GPUs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1165,
+      "end": 1185,
+      "title": "Outro",
+      "summary": "Theo asks viewers whether they're leaving Claude Code or accepting the new pricing.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviews his PRs within five minutes before teammates look, and caught a possible infinite loop in a T3 Chat migration with a one-click fix."
+    },
+    {
+      "t": 111,
+      "name": "CodeRabbit",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He says he asked CodeRabbit to let him invest because he expects them to last."
+    },
+    {
+      "t": 854,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Discloses he is an investor and adviser to Cursor among other AI builder tools."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "video": {
+    "id": "U8L_KOQmDj4",
+    "title": "Responding to Prime's take about frontend frameworks",
+    "url": "https://youtu.be/U8L_KOQmDj4",
+    "date": "2025-02-22",
+    "duration": 1348,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 140,
+        "title": "The case against frameworks"
+      },
+      {
+        "start": 272,
+        "title": "Analyzing developer experience"
+      },
+      {
+        "start": 436,
+        "title": "Functionality vs complexity"
+      },
+      {
+        "start": 562,
+        "title": "React's monumental advantages"
+      },
+      {
+        "start": 742,
+        "title": "Complexity and team scaling"
+      },
+      {
+        "start": 920,
+        "title": "The role of Typescript"
+      },
+      {
+        "start": 1056,
+        "title": "The spiral of progress"
+      },
+      {
+        "start": 1137,
+        "title": "Final thoughts on tools"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 39,
+      "title": "Intro to reacting to Prime's framework video",
+      "summary": "Theo introduces ThePrimeagen's 4 minute 20 second video about the client/server framework cycle, saying he agrees with much of it but thinks it misses important details.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ThePrimeagen"
+      ],
+      "claims": []
+    },
+    {
+      "start": 39,
+      "end": 141,
+      "title": "G2i sponsor read",
+      "summary": "Sponsor read for G2i, a hiring service that runs React Miami and claims 8,000 engineers ready to start in under a week, with pre-recorded video interviews and a goal of 7 days from interview to first PR.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i",
+        "React Miami",
+        "Webflow",
+        "Meta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 141,
+      "end": 273,
+      "title": "Prime's take that coding always sucks at scale",
+      "summary": "Prime says the web keeps swinging between client and server, and that every tool from jQuery onward feels great until around 20,000 lines of code and then gets bad. Theo notes he is moving T3 Chat back to the client despite championing server components.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ThePrimeagen",
+        "jQuery",
+        "Next.js",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "Prime predicts that in two years people will push to move everything back to the client again.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 273,
+      "end": 413,
+      "title": "DX drops as code size grows",
+      "summary": "Theo charts developer experience against amount of code and agrees DX falls past certain thresholds. He argues people's first React experience is often a huge old codebase, while Svelte codebases are smaller so they feel better.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 345,
+          "text": "Many developers hate React because their first exposure is a large, already degraded codebase.",
+          "kind": "claim"
+        },
+        {
+          "t": 367,
+          "text": "Svelte feels better partly because Svelte projects and teams are inherently smaller.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 413,
+      "end": 577,
+      "title": "Measuring DX against functionality, not lines",
+      "summary": "Theo reframes the chart as DX versus functionality delivered to users. Vanilla HTML and Ajax topped out around Gmail-level apps because you manually manage every binding, and jQuery let apps go much further before hitting the DX wall.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "jQuery",
+        "Gmail",
+        "Twitter",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 530,
+          "text": "jQuery gave an exponential increase in what apps could do before hitting DX walls compared to vanilla HTML.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 577,
+      "end": 780,
+      "title": "Why React beats jQuery for complex apps",
+      "summary": "Theo argues React's top-down state model makes complex functionality and large-team maintainability easier, and writes pseudo-jQuery Ajax code to show how element existence and data binding break down across files and contributors.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 600,
+          "text": "React makes maintainability of larger codebases significantly better than jQuery.",
+          "kind": "claim"
+        },
+        {
+          "t": 758,
+          "text": "React lets 10 developers work three months before hitting the DX cliff where jQuery got 2 developers there in a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 780,
+      "end": 986,
+      "title": "Server components and complexity per functionality",
+      "summary": "Server components aim to avoid data-loading waterfalls in SPAs. Theo charts complexity versus functionality for a hypothetical T5 Chat, arguing jQuery and React are equally miserable at the same complexity but React delivers far more functionality there, and user expectations rose accordingly.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "jQuery",
+        "Figma",
+        "Gmail"
+      ],
+      "claims": [
+        {
+          "t": 894,
+          "text": "Something as complex as T3 Chat in jQuery could be something as complex as Figma in React.",
+          "kind": "claim"
+        },
+        {
+          "t": 964,
+          "text": "Teams of two or three can now build Gmail alternatives that feel as good as Gmail.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 986,
+      "end": 1124,
+      "title": "TypeScript and rising expectations",
+      "summary": "Theo says TypeScript is the biggest addition, letting him do more risky refactors per month than in his whole prior career. He argues teams need to admit when solutions overreach without claiming new tools have no benefit, and that Netflix would not have worked well on jQuery.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "React",
+        "Netflix",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 1099,
+          "text": "A company the size of Netflix would not have had a good time building on jQuery.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1124,
+      "end": 1259,
+      "title": "Software gets 3x easier every 3 years",
+      "summary": "Theo cites a quote from Luke at LTT that software gets about 3x easier to build every 3 years, pointing to building a working Zoom alternative, Ping, himself in a week before AI tools. He says we are on a spiral staircase, not a pendulum.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Ping",
+        "Zoom",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1147,
+          "text": "Any piece of software gets around 3x easier to build every 3 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1259,
+      "end": 1350,
+      "title": "Admitting tool limits and outro",
+      "summary": "Theo says he acknowledges serverless is a poor fit for T3 Chat's sync engine, which needs dedicated servers and websockets, and asks jQuery fans to admit its limits too before signing off.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "jQuery",
+        "htmx"
+      ],
+      "claims": [
+        {
+          "t": 1281,
+          "text": "Building a live-updating sync engine properly requires a dedicated server and websockets, not serverless.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 39,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims 8,000 engineers available within a week, recorded video interviews, Slack-channel updates and a 7-day interview-to-first-PR goal."
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "video": {
+    "id": "OpXLWJd2iO0",
+    "title": "Inertia 2.0: It's like Next but better (and you can use React!)",
+    "url": "https://youtu.be/OpXLWJd2iO0",
+    "date": "2025-01-06",
+    "duration": 1141,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Revisiting inertia"
+      },
+      {
+        "start": 69,
+        "title": "Sponsor: PostHog"
+      },
+      {
+        "start": 126,
+        "title": "Introduction to inertia 2.0"
+      },
+      {
+        "start": 168,
+        "title": "How inertia works"
+      },
+      {
+        "start": 264,
+        "title": "Forms and mutations"
+      },
+      {
+        "start": 310,
+        "title": "Demo app analysis"
+      },
+      {
+        "start": 398,
+        "title": "Polling and revalidation"
+      },
+      {
+        "start": 483,
+        "title": "Prefetching data"
+      },
+      {
+        "start": 575,
+        "title": "Deferred props"
+      },
+      {
+        "start": 763,
+        "title": "Advanced loading patterns"
+      },
+      {
+        "start": 1019,
+        "title": "Conclusion and takeaways"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Inertia 2.0 intro after rough Laravel trial",
+      "summary": "After a rough first try at Laravel, Theo says Inertia was the highlight, a React router that lets you host apps on Laravel or Phoenix. With 2.0 he says Laravel now feels like one of the best React frameworks.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Laravel",
+        "Phoenix",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Inertia 2.0 makes Laravel feel like one of the best React frameworks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 124,
+      "title": "PostHog sponsor read",
+      "summary": "Theo says he used PostHog for analytics for years before it sponsored and puts every revenue-generating user-facing project on it. The free tier covers over 90% of users, pricing is usage-based, and the suite includes web analytics, session replay, feature flags, experiments and surveys.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 124,
+      "end": 269,
+      "title": "How Inertia passes PHP data to React",
+      "summary": "Inertia lets a PHP controller query the ORM and call inertia render with a component and props, which get server or client rendered without building an API. Theo argues this removes the need for a separate TypeScript backend or REST API.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Laravel",
+        "React",
+        "Vue",
+        "Svelte",
+        "Rails"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "If you build with backend frameworks plus React you should use something like Inertia instead of a REST API.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 269,
+      "end": 407,
+      "title": "Server-driven redirects after form posts",
+      "summary": "Theo walks through the CRM demo, where a form posts to users.store and the controller validates, saves and redirects, so the client navigates with no extra code. He argues the backend should tell the frontend what to do after a mutation.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Laravel",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 383,
+          "text": "The frontend should be told by the backend what to do after a change occurs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 407,
+      "end": 475,
+      "title": "Inertia 1 limits and the new usePoll",
+      "summary": "Inertia 1 struggled with live chat, polling and infinite scroll because the server redirected the whole page. 2.0 adds a usePoll hook that stops on unmount, returns start and stop, and accepts router reload options to pick which props revalidate.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 475,
+      "end": 588,
+      "title": "Prefetching options in Inertia 2.0",
+      "summary": "Links prefetch on hover after 75ms with a 30 second cache by default, configurable cacheFor, prefetch on click or mount, combinable strategies, programmatic router.prefetch, flush all for logout, and stale-while-revalidate. Theo tells Next.js to take notes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 499,
+          "text": "Per-link cache times could cause unintuitive behavior if people set different values everywhere.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 588,
+      "end": 770,
+      "title": "Deferred props compared to Remix and LiveView",
+      "summary": "Deferred props let the first response include fast data while slow data like permissions streams in later, with a client fallback similar to Suspense but using string keys without type safety. Theo says Remix had defer and he believes Inertia beat Phoenix LiveView to it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Remix",
+        "Phoenix LiveView",
+        "José Valim",
+        "Chris McCord"
+      ],
+      "claims": [
+        {
+          "t": 725,
+          "text": "Inertia may be the only non-TypeScript framework with server-side defer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 770,
+      "end": 1004,
+      "title": "Demo of suspense and streaming in a mock app",
+      "summary": "In a mock React server components app, a 1 second user fetch and a 5 second content fetch block the page until the slowest finishes. Wrapping slow parts in Suspense returns the page instantly and streams each piece when ready.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 891,
+          "text": "Without defer, one slow API slows down the whole page.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1004,
+      "end": 1095,
+      "title": "Merge props, infinite scroll, WhenVisible",
+      "summary": "Merge props append arrays or merge objects across responses, which powers infinite scroll. The WhenVisible component fires expensive queries only when a section scrolls into view, with an optional buffer.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Phoenix LiveView"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1095,
+      "end": 1141,
+      "title": "Other frameworks should learn from Inertia",
+      "summary": "Theo says he told the Next.js team to study Inertia and that any community wanting React devs should copy it. Frontends and backends should know more about each other.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inertia",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1095,
+          "text": "Other language communities wanting React devs should take a close look at Inertia.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He has used it for analytics for years on every revenue-generating user-facing project, before it sponsored."
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "video": {
+    "id": "WdmfFmwsGDo",
+    "title": "Is Electron really that bad?",
+    "url": "https://youtu.be/WdmfFmwsGDo",
+    "date": "2025-03-06",
+    "duration": 2260,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Defending electron"
+      },
+      {
+        "start": 37,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 117,
+        "title": "History of atom"
+      },
+      {
+        "start": 264,
+        "title": "Atom's legacy"
+      },
+      {
+        "start": 364,
+        "title": "Popularity and adoption"
+      },
+      {
+        "start": 436,
+        "title": "Critiques of electron"
+      },
+      {
+        "start": 625,
+        "title": "Why electron sucks"
+      },
+      {
+        "start": 749,
+        "title": "Debunking misconceptions"
+      },
+      {
+        "start": 809,
+        "title": "Bad developers are the issue"
+      },
+      {
+        "start": 1069,
+        "title": "Performance realities"
+      },
+      {
+        "start": 1287,
+        "title": "Electron and linux"
+      },
+      {
+        "start": 1587,
+        "title": "Rethinking quality and speed"
+      },
+      {
+        "start": 1713,
+        "title": "Tauri and rust"
+      },
+      {
+        "start": 1908,
+        "title": "React native and future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 24,
+      "title": "Intro defending Electron",
+      "summary": "Electron gets hate it doesn't deserve, and bad Electron apps have created unfair negative sentiment. Linux users in particular benefit from it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "Electron as a technology is important and pretty good, and most of the hate it gets is undeserved.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 24,
+      "end": 113,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith CI runners replace GitHub runners with one line, offering 25 GB cache instead of 10, faster networking, and up to 2x faster runs. PostHog cut builds from 8m38s to 1m27s at almost a tenth the price.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions",
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 113,
+      "end": 296,
+      "title": "Electron's origin inside GitHub's Atom",
+      "summary": "GitHub's web developers built Atom as an extensible editor using a stripped-down Chrome shell to ship on Windows, Mac and Linux. Atom was slow next to Sublime Text, but the shell was extracted and named Electron.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electron",
+        "Atom",
+        "GitHub",
+        "Sublime Text",
+        "JetBrains",
+        "Vim"
+      ],
+      "claims": [
+        {
+          "t": 272,
+          "text": "Electron was ripped out of Atom's Chrome shell and named as a part of the atom.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 296,
+      "end": 412,
+      "title": "VS Code proved Electron wasn't the problem",
+      "summary": "Microsoft's IDE team built VS Code on Electron and made one of the best editors ever, showing Atom's slowness wasn't Electron's fault. Electron has 115,000 GitHub stars and powers Slack, Discord, Teams, Figma, Notion, Obsidian, 1Password and more.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "VS Code",
+        "Microsoft",
+        "Electron",
+        "Slack",
+        "Discord",
+        "Microsoft Teams",
+        "Figma",
+        "Notion",
+        "Obsidian",
+        "1Password",
+        "Postman"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "VS Code proved that Electron wasn't the problem with Atom.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 412,
+      "end": 618,
+      "title": "Why Electron got popular and Daring Fireball's critique",
+      "summary": "Electron let web teams ship desktop apps for every platform from one codebase, at the cost of every app bundling its own Chrome. Theo reads Daring Fireball's 2018 piece calling Electron a scourge and comparing it to Word 6 for Mac, noting half his open apps are Electron.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Daring Fireball",
+        "Electron",
+        "Microsoft Word",
+        "Google Docs",
+        "Arc",
+        "Cursor",
+        "Notion",
+        "Legcord"
+      ],
+      "claims": [
+        {
+          "t": 436,
+          "text": "Each Electron app ships its own Chrome shell, so a computer may run more than 10 copies of Chrome.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 618,
+      "end": 733,
+      "title": "Common complaints against Electron",
+      "summary": "The complaints: apps don't feel native and differ from each other, JavaScript is slow, and companies can ship worse, more fragile software faster. Theo says two are somewhat valid and all are overblown.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electron"
+      ],
+      "claims": []
+    },
+    {
+      "start": 733,
+      "end": 801,
+      "title": "Native feel no longer matters",
+      "summary": "Even Apple's new apps like Journal lack native functionality, and the Mac experience hasn't improved in 10 years besides the processor. Native feel means little when native software is worse than web software.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "Journal",
+        "macOS"
+      ],
+      "claims": [
+        {
+          "t": 757,
+          "text": "Native feel is over, and that's fine because the Mac experience hasn't improved for a decade.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 801,
+      "end": 1074,
+      "title": "Bad apps come from bad devs, not Electron",
+      "summary": "Theo guesses about 5% of developers care deeply about quality, and any popular tool attracts the rest, so Electron has many bad apps. Discord is his example, where a 17-year-old intern fixed a third of the bugs in three months; he uses Legcord instead.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Discord",
+        "Legcord",
+        "Electron",
+        "Swift"
+      ],
+      "claims": [
+        {
+          "t": 801,
+          "text": "Roughly 5% of developers care a lot about the quality of what they ship.",
+          "kind": "claim"
+        },
+        {
+          "t": 1029,
+          "text": "The abundance of bad Electron apps reflects Electron's popularity, not a flaw in the tech.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1074,
+      "end": 1283,
+      "title": "Electron can outperform native SwiftUI",
+      "summary": "BoltAI's native SwiftUI chat hit 100% CPU on messages over 2,000 characters; switching components got it to 36%, and moving to JavaScriptCore plus CSS rendering topped at 34% CPU with 60fps scrolling and live markdown. Chromium renders text better than you can.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "BoltAI",
+        "SwiftUI",
+        "Chromium",
+        "Spotify",
+        "JavaScriptCore"
+      ],
+      "claims": [
+        {
+          "t": 1074,
+          "text": "A well-written Electron app is often faster than an equivalent well-written native app.",
+          "kind": "claim"
+        },
+        {
+          "t": 1260,
+          "text": "Electron doesn't fit cases like native GPU rendering for game engine editors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1283,
+      "end": 1508,
+      "title": "Electron is essential for Linux",
+      "summary": "Companies were never going to build Qt or GTK apps for Linux, and the Chromium team handles X to Wayland and cross-platform support. Theo says Linux cannot succeed if Electron fails and attacks Arch forum users who hate it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Linux",
+        "Chromium",
+        "Wayland",
+        "Chromebook",
+        "Qt",
+        "GTK",
+        "Framework"
+      ],
+      "claims": [
+        {
+          "t": 1419,
+          "text": "There is no world in which Linux succeeds and Electron fails.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1508,
+      "end": 1707,
+      "title": "Bugginess comes from business incentives",
+      "summary": "ChatGPT desktop, Spotify, Notion, VS Code, Cursor and Discord wouldn't exist without Electron. Electron apps are buggy because companies grow fast, hire poorly and ship more features, and blaming Electron for Discord misses the incentives.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "Spotify",
+        "Notion",
+        "VS Code",
+        "Cursor",
+        "Discord"
+      ],
+      "claims": [
+        {
+          "t": 1574,
+          "text": "If something eventually replaces Discord, it will also be built in Electron.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1707,
+      "end": 1775,
+      "title": "Canadahonk agrees Electron is overhated",
+      "summary": "In a clip from another day, Canadahonk, creator of test262 and the Porffor ahead-of-time JS compiler, says Electron is overhated. Theo says every performance-focused JS dev he respects agrees.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Canadahonk",
+        "test262",
+        "Porffor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1775,
+      "end": 1913,
+      "title": "Tauri is for Rust developers",
+      "summary": "Tauri uses a system webview and expects native work in Rust, lacking Electron's package ecosystem, and is less stable. Theo recommends it only for Rust devs adding a UI to Rust apps.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tauri",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1889,
+          "text": "Use Tauri if you're a Rust dev building Rust software that needs a UI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1913,
+      "end": 2074,
+      "title": "React Native for Windows and macOS",
+      "summary": "Microsoft maintains React Native for Windows and macOS, used in Outlook, Calendar, Office, the Xbox UI and the Windows 11 start menu. Bluesky shows React Native apps can beat native Twitter.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Microsoft",
+        "Bluesky",
+        "Outlook",
+        "Xbox",
+        "Windows 11",
+        "Microsoft Office",
+        "WSL"
+      ],
+      "claims": [
+        {
+          "t": 2050,
+          "text": "Microsoft will eventually recommend React Native as the way to build desktop apps.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2074,
+      "end": 2185,
+      "title": "Expo and native rendering tradeoffs",
+      "summary": "Expo makes React Native mobile apps easy, including cloud builds without a Mac, and similar tooling for desktop would help. React Native renders native components, which can still be slower than a webview.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "React Native",
+        "SwiftUI"
+      ],
+      "claims": [
+        {
+          "t": 2097,
+          "text": "Theo can't imagine building a mobile app today without Expo.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2164,
+          "text": "The performance differences between Electron, React Native and native are too small to decide on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2185,
+      "end": 2264,
+      "title": "Thanks to the Electron team",
+      "summary": "Theo thanks Electron maintainers and ecosystem builders for letting him move to Mac and ship to every desktop platform, and asks haters to direct criticism at him.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "be-nice"
+      ],
+      "things": [
+        "Electron"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 24,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-line switch from GitHub runners; 25 GB cache, up to 2x faster runs; PostHog builds fell from 8m38s to 1m27s at near a tenth the cost."
+    }
+  ]
+}

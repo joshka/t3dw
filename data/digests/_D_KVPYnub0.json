@@ -1,0 +1,65 @@
+{
+  "id": "_D_KVPYnub0",
+  "tldr": "Rust in WASM ran a factorial benchmark in about a third of JS's time, but wiring it into Next.js took Theo an hour.",
+  "watch": "<b>Skim 0:00–1:32 and 27:47–32:15</b>, the middle is an hour of debugging",
+  "summary": "An article by Oz shows how to call Rust from Angular by compiling it to WebAssembly with wasm-pack inside an NX workspace. Theo agrees with its premise that WASM suits heavy data work like video, images, cryptography and physics, and is a poor replacement for UI frameworks. He tries to mirror the setup in a vanilla Next.js app and then a Turborepo monorepo, and keeps hitting binding errors and functions that return undefined. It finally works after roughly an hour, once he imports the binding only on the client through next/dynamic, though types still don't resolve. The article's benchmark runs the same factorial a million times and Rust takes about a third as long as JavaScript.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "WASM won't speed up UI frameworks.",
+      "text": "DOM bindings are no faster than JavaScript and the binaries are large",
+      "detail": "It fits input-to-output data processing, like FFmpeg in the browser or the kind of work Figma does."
+    },
+    {
+      "t": 197,
+      "lead": "FFmpeg has a WASM build.",
+      "text": "ffmpeg.wasm installs from npm, runs browser-only and is MIT licensed",
+      "detail": "You call load, pass it blobs and run transcode arguments through exec. It has about 133.5k stars."
+    },
+    {
+      "t": 279,
+      "lead": "The article uses wasm-pack and NX.",
+      "text": "A Rust library wrapped in an Angular library that exports types and an init function",
+      "detail": "The wrapper lets other libraries in the monorepo use the module. Dropping the .wasm in an assets folder would work for a single app."
+    },
+    {
+      "t": 554,
+      "lead": "The .wasm file is only 15 KB.",
+      "text": "Smaller than he expected, though Rust build times annoyed him",
+      "detail": ""
+    },
+    {
+      "t": 650,
+      "lead": "First attempts fail to load the binary.",
+      "text": "Add-to-stack-pointer errors, then init demands a buffer source",
+      "detail": "Moving to a Turborepo monorepo gave the same error ([15:41](https://youtu.be/_D_KVPYnub0?t=941))."
+    },
+    {
+      "t": 1393,
+      "lead": "Raw WASM returns nothing useful.",
+      "text": "With instantiateStreaming, results must be pulled manually out of WASM memory",
+      "detail": "Chat pointed this out. Theo: \"that's so much worse\"."
+    },
+    {
+      "t": 1597,
+      "lead": "Client-only import fixed it.",
+      "text": "Using a Remix example's rust-fibonacci package plus next/dynamic, after roughly an hour",
+      "detail": "The Node binding didn't play with webpack on the server. Type definitions still didn't resolve."
+    },
+    {
+      "t": 1733,
+      "lead": "Importing the .wasm into init was the shortcut.",
+      "text": "He realized passing the imported binary to init would have been much quicker",
+      "detail": "He calls the article's tsconfig path edits sketchy for a monorepo, since package management should handle that."
+    },
+    {
+      "t": 1912,
+      "lead": "Rust took about a third of the time.",
+      "text": "Same factorial computed a million times in Rust versus JavaScript",
+      "detail": "The Rust version loops internally and returns a string result."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

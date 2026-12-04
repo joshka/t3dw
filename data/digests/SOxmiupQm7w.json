@@ -1,0 +1,83 @@
+{
+  "id": "SOxmiupQm7w",
+  "tldr": "Theo says his early-access GPT-5 was the same medium model on the API. ChatGPT and Cursor made it feel worse.",
+  "watch": "<b>Skim 3:05–21:30</b> for the snapshot explanation and the Cursor problems",
+  "summary": "Theo's early-access GPT-5 snapshots, including the reasoning alpha and a Cursor sys-prompt variant, were the same model OpenAI released. OpenAI told him it matched standard medium-reasoning GPT-5, and he first used GPT-5 high on launch day. He blames the bad launch on the layers people use. ChatGPT's auto router was broken for a day, and Cursor shows no loading state while GPT-5 writes tool calls. He still calls GPT-5 the best UI model and the one he uses every day. At DEF CON it gave him useful clues on puzzles while Claude invented answers. He agrees with a LessWrong post that the botched launch is making people underestimate the model.",
+  "points": [
+    {
+      "t": 185,
+      "lead": "No special version.",
+      "text": "Every early snapshot he tested is the same model as released GPT-5",
+      "detail": "The sys-prompt slug only added a custom system prompt OpenAI wrote for Cursor. Nectarine was another name for the same endpoint. OpenAI reopened the reasoning alpha endpoint and he spent a week testing it against standard GPT-5, and they behaved almost identically."
+    },
+    {
+      "t": 499,
+      "lead": "He never used GPT-5 high.",
+      "text": "His testing snapshot was standard medium-reasoning GPT-5 on a separate fast queue",
+      "detail": "The first time he tried GPT-5 high was launch day."
+    },
+    {
+      "t": 570,
+      "lead": "Smart models can be bad to work with.",
+      "text": "Grok 4 tops benchmarks but overthinks and hallucinates tool call syntax",
+      "detail": "It will generate 10,000 tokens to name a skateboard trick when other models use about 15. GPT-5 has the opposite trait and does exactly what it's told, so tooling built around Claude works poorly with it."
+    },
+    {
+      "t": 708,
+      "lead": "The surfaces broke the launch.",
+      "text": "Most people used ChatGPT or Cursor, and ChatGPT's auto router failed at launch",
+      "detail": "\"A chain is only as strong as its weakest link.\" Sam Altman said the auto switcher outage made GPT-5 seem way dumber. T3 Chat called the API directly with no router."
+    },
+    {
+      "t": 1042,
+      "lead": "Cursor looks frozen with GPT-5.",
+      "text": "No UI state while it writes tool calls, and the edit tool kept failing",
+      "detail": "Sonnet, Opus and the stealth model Sonic show visible progress. He sent traces to Cursor about the edit tool failures."
+    },
+    {
+      "t": 1247,
+      "lead": "GPT-5 beats Claude for his work.",
+      "text": "It follows instructions, is the best UI model, and the Cursor team still daily-drives it",
+      "detail": "It often thinks 5 minutes and edits five lines across two files. He hasn't found a problem Opus solved that GPT-5 couldn't ([24:09](https://youtu.be/SOxmiupQm7w?t=1449))."
+    },
+    {
+      "t": 1473,
+      "lead": "Claude invented puzzle answers.",
+      "text": "On DEF CON's Gold Bug puzzles, GPT-5 gave clues while Opus and Sonnet made up answers",
+      "detail": "GPT-5 caught the 2.5 vs 2.6 oz discrepancy in the Smuggler's Manifest and pointed him to the ADFGX cipher. Claude guessed \"secret locket\" and \"emerald stone\". Neither solved it. He still prefers Claude for personal conversations."
+    },
+    {
+      "t": 1976,
+      "lead": "Vibe coded the official coin viewer.",
+      "text": "A React Three Fiber gold coin viewer built with GPT-5 in 20 to 30 minutes",
+      "detail": "Crypto Village made it the official viewer. He wrote about 5,000 lines in Cursor during DEF CON."
+    },
+    {
+      "t": 2088,
+      "lead": "A reverse DeepSeek moment.",
+      "text": "He agrees the botched launch causes underestimation, but says 4o to 5 was a big jump",
+      "detail": "He calls 4o a garbage model and agrees GPT-5 is a refinement that behaves better."
+    },
+    {
+      "t": 2310,
+      "lead": "Task length is the metric he watches.",
+      "text": "GPT-5 works over two hours before passing a 50% failure rate",
+      "detail": "The length of tasks AI can do doubles every seven months. GPT-5 finished Pokémon Red in 6,500 steps against 18,000 for o3."
+    },
+    {
+      "t": 2583,
+      "lead": "Chat apps are nearly maxed out.",
+      "text": "The fight is moving to tooling like Google's URL context",
+      "detail": "He worries DC could read the launch as a sign AGI is no longer a risk."
+    },
+    {
+      "t": 2742,
+      "lead": "Mini and Nano are underrated.",
+      "text": "He uses GPT-5 Mini more than GPT-5 because it's good and very cheap",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

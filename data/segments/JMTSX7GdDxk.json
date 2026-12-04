@@ -1,0 +1,309 @@
+{
+  "video": {
+    "id": "JMTSX7GdDxk",
+    "title": "React 19.2 Dropped Early???",
+    "url": "https://youtu.be/JMTSX7GdDxk",
+    "date": "2025-10-02",
+    "duration": 1661,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "React 19.2 introduction"
+      },
+      {
+        "start": 52,
+        "title": "Convex sponsorship"
+      },
+      {
+        "start": 169,
+        "title": "Overview of release features"
+      },
+      {
+        "start": 214,
+        "title": "The Activity API"
+      },
+      {
+        "start": 379,
+        "title": "UseEffectEvent hook"
+      },
+      {
+        "start": 809,
+        "title": "CacheSignal API"
+      },
+      {
+        "start": 1016,
+        "title": "Performance tracking tools"
+      },
+      {
+        "start": 1198,
+        "title": "Partial pre-rendering"
+      },
+      {
+        "start": 1335,
+        "title": "Suspense boundary batching"
+      },
+      {
+        "start": 1454,
+        "title": "Node web stream support"
+      },
+      {
+        "start": 1533,
+        "title": "Miscellaneous updates"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "React 19.2 released before React Conf",
+      "summary": "React 19.2 shipped a week ahead of React Conf, which suggests bigger announcements are being held for the event. Activity is the feature he is most curious about.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Conf"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The React team is probably saving bigger announcements for React Conf.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 166,
+      "title": "Convex sponsor read",
+      "summary": "An anti-ad for Convex listing four reasons not to use it: your data team queries the production database, you don't use TypeScript, you hate open source, or you're paid to glue infrastructure together. Theo has moved his side projects and T3 Chat to it.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 291,
+      "title": "Release overview and Activity component",
+      "summary": "19.2 is the third release in a year, after 19 in December and 19.1 in June. It adds Activity, useEffectEvent, cacheSignal, performance tracks and partial pre-rendering in React DOM. Activity with mode hidden deprioritizes children, unmounts effects and defers updates so hidden parts are pre-rendered and keep their state.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 268,
+          "text": "Activity lets you pre-render hidden parts of the app without hurting the performance of visible parts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 291,
+      "end": 382,
+      "title": "Activity tabs demo from React docs",
+      "summary": "In the docs demo the conditionally rendered posts tab shows a loading state on every first visit. With Activity the hidden tab fetches its data in the background, so switching after a moment is instant.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 382,
+      "end": 607,
+      "title": "useEffectEvent and why it helps the compiler",
+      "summary": "useEffectEvent separates event logic from an effect so values like theme don't force a chat room reconnect, replacing lint-rule disabling or ref workarounds. It must be declared in the same component as its effect, which fits the React Compiler working per component.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Compiler",
+        "ESLint"
+      ],
+      "claims": [
+        {
+          "t": 518,
+          "text": "useEffectEvent is likely easier for the React Compiler to optimize than ref-based workarounds.",
+          "kind": "claim"
+        },
+        {
+          "t": 495,
+          "text": "More compiler-friendly primitives like this will show up in future React releases.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 607,
+      "end": 812,
+      "title": "Effect events versus user events",
+      "summary": "Behavior should be moved into user actions like onClick where possible, and effect events cover non-user triggers such as room connections or URL changes. The onVisit example logs page visits with cart item counts without firing on every cart change, and Gabriel's Axiom web vitals code shows the ref pattern this replaces.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Axiom",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 630,
+          "text": "Move as much behavior as possible into user-triggered handlers instead of state changes that trigger effects.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 812,
+      "end": 1014,
+      "title": "cacheSignal for server components",
+      "summary": "React's cache dedupes a function across one server render, and cacheSignal fires when that render completes, aborts or fails so fetches or database connections can be cancelled. The naming is confusing because it is a request-level dedupe.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Server Components"
+      ],
+      "claims": [
+        {
+          "t": 991,
+          "text": "cache would be clearer if it were called dedupe since it is a per-request cache.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1014,
+      "end": 1200,
+      "title": "React performance tracks in Chrome DevTools",
+      "summary": "New Scheduler and Components tracks show React priorities, renders, commits, blocking and effects inside the performance panel. Recording in Helium shows the conditional demo blocking for one second while the Activity version renders without blocking.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Chrome DevTools",
+        "Helium",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1177,
+          "text": "The performance tracks may be the biggest change in 19.2 for profiling work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1200,
+      "end": 1338,
+      "title": "Partial pre-rendering built into React DOM",
+      "summary": "PPR, previously hacked into Next.js, is now in React DOM with a prelude for the static shell and a postponed state to resume later. Static shells like Amazon's nav can be served from a CDN while user-specific async parts stream in.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React DOM",
+        "Next.js",
+        "Amazon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1338,
+      "end": 1539,
+      "title": "SSR suspense batching and web streams in Node",
+      "summary": "Server-rendered suspense boundaries now batch reveals briefly to match client behavior and prepare for view transitions during SSR. Web streams support in Node helps runtimes like Cloudflare Workers, though Node streams are faster and should remain the default.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Node.js",
+        "Cloudflare Workers"
+      ],
+      "claims": [
+        {
+          "t": 1447,
+          "text": "More about view transitions will be announced very soon.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1472,
+          "text": "Use Node streams by default since they are better implemented than web streams.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1539,
+      "end": 1585,
+      "title": "ESLint plugin and useId prefix changes",
+      "summary": "The React Hooks ESLint plugin is updated to enforce rules the compiler depends on, with a recommended-legacy config for those not ready. The useId prefix changed ahead of view transition support.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ESLint",
+        "React Compiler"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1585,
+      "end": 1670,
+      "title": "Verdict on React 19.2",
+      "summary": "He is glad the team still adds small APIs despite LLMs being trained on older React syntax, since two-line changes unlock view transitions and compiler wins. He thinks 19.2 makes React 20 more interesting.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1585,
+          "text": "React 19.2 makes the React 20 launch much more interesting.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He moved all his side projects and T3 Chat to Convex; it is poor for data-team analytics queries and non-TypeScript stacks."
+    }
+  ]
+}

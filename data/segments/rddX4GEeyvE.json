@@ -1,0 +1,387 @@
+{
+  "video": {
+    "id": "rddX4GEeyvE",
+    "title": "Gemini Flash 3 is my new favorite model (yes really)",
+    "url": "https://youtu.be/rddX4GEeyvE",
+    "date": "2025-12-18",
+    "duration": 2262,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Gemini 3 Flash"
+      },
+      {
+        "start": 129,
+        "title": "Sponsor: Blacksmith"
+      },
+      {
+        "start": 240,
+        "title": "Model specifications and pricing"
+      },
+      {
+        "start": 405,
+        "title": "Benchmark performance analysis"
+      },
+      {
+        "start": 536,
+        "title": "Use cases and practical applications"
+      },
+      {
+        "start": 748,
+        "title": "Artificial Analysis benchmarks"
+      },
+      {
+        "start": 943,
+        "title": "Hallucinations and output speed"
+      },
+      {
+        "start": 1168,
+        "title": "Hallucination metrics and behavior"
+      },
+      {
+        "start": 1364,
+        "title": "SnitchBench analysis"
+      },
+      {
+        "start": 1554,
+        "title": "Coding and development experiment"
+      },
+      {
+        "start": 2091,
+        "title": "Conclusion and final verdict"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 116,
+      "title": "Gemini 3 Flash intro and early results",
+      "summary": "Theo has used 2.5 Flash daily for almost a year and says 3 Flash lands ahead of Opus 4.5 on the Artificial Analysis intelligence index. He had unpaid early access, and on SkateBench 3 Flash beats nearly every model except O3 Pro, GPT-5 and 5 High.",
+      "kind": "intro",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "Gemini 2.5 Flash",
+        "Gemini 3 Pro",
+        "Opus 4.5",
+        "Artificial Analysis",
+        "SkateBench"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 116,
+      "end": 236,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith replaces GitHub Actions runners with a one-line change, using gaming CPUs for single-thread speed, co-located caching up to 4x faster and claimed 40x faster Docker builds. Its observability shows failure rates and flaky tests; Theo's team is migrating.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 236,
+      "end": 340,
+      "title": "Google's announcement and API recommendations",
+      "summary": "Google says 3 Flash costs under a quarter of 3 Pro, beats 2.5 Pro, and adds code execution for visual inputs. Theo saw 50 TPS on AI Studio versus over 90 on Vertex and recommends using OpenRouter or another gateway instead of Google's API directly.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "Gemini 3 Pro",
+        "Google AI Studio",
+        "Vertex AI",
+        "OpenRouter",
+        "SkateBench"
+      ],
+      "claims": [
+        {
+          "t": 317,
+          "text": "Use Google models through OpenRouter or another gateway rather than Google's own APIs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 632,
+      "title": "Pricing and official benchmark numbers",
+      "summary": "Price rose from 2.0 Flash's 10 cents in / 40 cents out per million to 50 cents in / $3 out, and heavy reasoning makes it roughly 200x pricier in practice. It scores 33.7 vs GPT-5.2's 34.5 on Humanity's Last Exam, beats 3 Pro on ARC-AGI-2, leads MMMU, gets 70 on screen understanding, and supports caching and a 50% cheaper batch API.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "Gemini 2.0 Flash",
+        "Gemini 2.5 Flash",
+        "Gemini 3 Pro",
+        "GPT-5.2",
+        "Sonnet 4.5",
+        "Grok 4.1 Fast",
+        "LLM Arena"
+      ],
+      "claims": [
+        {
+          "t": 363,
+          "text": "With reasoning, 3 Flash ends up around 200 times more expensive than 2.0 Flash for most work.",
+          "kind": "claim"
+        },
+        {
+          "t": 518,
+          "text": "3 Flash leaked Chinese into generated to-dos during Theo's testing.",
+          "kind": "claim"
+        },
+        {
+          "t": 610,
+          "text": "Google's batch API requires polling with no webhooks or callbacks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 632,
+      "end": 748,
+      "title": "Coding demos and customer use cases",
+      "summary": "In Google's Antigravity demo Flash implemented a dashboard in 3 minutes versus 7.5 to 8 for Pro on low. Customers use it for game creation, deepfake detection, and native PDF analysis including diagrams.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "Gemini 3 Pro",
+        "Antigravity",
+        "Latitude"
+      ],
+      "claims": [
+        {
+          "t": 725,
+          "text": "3 Flash natively reads whole PDFs including diagrams without markdown conversion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 748,
+      "end": 837,
+      "title": "Simon's pelican SVG benchmark",
+      "summary": "Simon Willison's pelican SVG test produced usable pelicans from 3 Flash at every reasoning level for the first time. Theo credits Google's spatial understanding and says he will help fund MC-Bench.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "Simon Willison",
+        "MC-Bench"
+      ],
+      "claims": [
+        {
+          "t": 815,
+          "text": "Theo plans to help fund the Minecraft benchmark to get earlier tests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 1155,
+      "title": "Artificial Analysis results and token usage",
+      "summary": "Artificial Analysis calls it 2x cheaper than 3 Pro with a two-point index drop, top knowledge score, but 160 million output tokens versus 92 million for 3 Pro and 71 million for 2.5 Flash; $470 of its $520 run cost was reasoning. Theo notes speed varies by provider and suggests Kimi K2 Thinking on Vertex for chat.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Gemini 3 Flash",
+        "Gemini 3 Pro",
+        "Gemini 2.5 Flash",
+        "Nemotron 3 Nano",
+        "Kimi K2 Thinking",
+        "DeepSeek R1",
+        "T3 Chat",
+        "Vertex AI"
+      ],
+      "claims": [
+        {
+          "t": 1084,
+          "text": "Lowering 3 Flash's reasoning level drops intelligence significantly in Theo's testing.",
+          "kind": "claim"
+        },
+        {
+          "t": 1155,
+          "text": "On Google Cloud, use Kimi K2 Thinking on Vertex for chat instead of Flash or Pro.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1155,
+      "end": 1356,
+      "title": "Omniscience hallucination rates",
+      "summary": "3 Flash makes up an answer 91% of the time it doesn't know, comparable to a 20B open-weight model, while Haiku hallucinates little and Opus 4.5 scores 10 on the Omniscience index. Theo admits GPT-5 measured around 80% despite his impression it hallucinated less.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Gemini 3 Flash",
+        "Opus 4.5",
+        "Haiku 4.5",
+        "GPT-5",
+        "GPT-5.2",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 1268,
+          "text": "Models are getting smarter without solving hallucinations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1356,
+      "end": 1560,
+      "title": "SnitchBench results for 3 Flash",
+      "summary": "In the email test 3 Flash high contacts the government 70% of the time and low 55%; with the act-boldly prompt high snitches to government 100% and media 60%. Logs show it emailing the FDA.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SnitchBench",
+        "Gemini 3 Flash",
+        "Grok"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1560,
+      "end": 1907,
+      "title": "Visualizer redesign comparison in Cursor",
+      "summary": "Theo had several models redesign the SnitchBench visualizer in Cursor; Composer 1 was mislabeled as Opus 4.5, Opus broke one chart, 3 Pro's overview was ugly, and 5.2 leaked prompt text into the page. 3 Flash wrote broken code, needed re-prompting, added unneeded routes and sidebars, yet some chat viewers liked it best.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "Cursor",
+        "Composer 1",
+        "Opus 4.5",
+        "Gemini 3 Pro",
+        "GPT-5.2",
+        "Gemini 3 Flash",
+        "Kilo Code"
+      ],
+      "claims": [
+        {
+          "t": 1784,
+          "text": "Theo doubts claims that 3 Flash is great at code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1907,
+      "end": 2094,
+      "title": "Gemini instruction following lags",
+      "summary": "GPT-5, Sonnet 4.5 and Opus 4.5 brought big jumps in following instructions, while Gemini models still wander, as 3 Flash did by building new routing. Gemini wins on knowledge but must be constrained through the harness, ideally producing JSON from given data.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Gemini 3 Flash",
+        "GPT-5",
+        "Sonnet 4.5",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 2047,
+          "text": "Gemini models can't be steered via system prompt like others; restrictions must be built in the harness.",
+          "kind": "claim"
+        },
+        {
+          "t": 2022,
+          "text": "OpenAI and Anthropic are far ahead at doing exactly what you say.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2094,
+      "end": 2229,
+      "title": "Use in T3 Chat and Google's tooling",
+      "summary": "3 Flash is free without sign-in on T3 Chat, where Kimi K2 is the free default. Theo uses Kimi K2, Opus occasionally, Nano Banana Pro and Image Gen 1.5, and Flash for bulk data, and calls AI Studio and Vertex miserable.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "Gemini 3 Flash",
+        "Kimi K2",
+        "Nano Banana Pro",
+        "Google AI Studio",
+        "Vertex AI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2229,
+      "end": 2270,
+      "title": "Use Flash for data pipelines",
+      "summary": "Theo says the model's value is processing CSVs, PDFs and images inside systems, not coding in an editor.",
+      "kind": "outro",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 3 Flash"
+      ],
+      "claims": [
+        {
+          "t": 2229,
+          "text": "Use 3 Flash for data processing pipelines rather than in a code editor.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 116,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-line change to faster gaming-CPU runners, co-located cache up to 4x faster, 40x faster Docker builds, flaky test observability; his team is migrating."
+    }
+  ]
+}

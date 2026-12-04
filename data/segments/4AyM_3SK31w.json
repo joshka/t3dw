@@ -1,0 +1,376 @@
+{
+  "video": {
+    "id": "4AyM_3SK31w",
+    "title": "I think I'm addicted to Opus 4.5...",
+    "url": "https://youtu.be/4AyM_3SK31w",
+    "date": "2025-12-27",
+    "duration": 1880,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Opus is changing my workflow"
+      },
+      {
+        "start": 116,
+        "title": "Using Convex for backend"
+      },
+      {
+        "start": 255,
+        "title": "Implementing legacy models"
+      },
+      {
+        "start": 526,
+        "title": "Chat archiving feature"
+      },
+      {
+        "start": 796,
+        "title": "Improving loading states"
+      },
+      {
+        "start": 1015,
+        "title": "Coordinated loading animation"
+      },
+      {
+        "start": 1265,
+        "title": "Implementing profiles"
+      },
+      {
+        "start": 1731,
+        "title": "Final thoughts on Opus"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 113,
+      "title": "Theo hooked on Opus 4.5 for daily coding",
+      "summary": "Despite Gemini 3 Flash launching, Theo says Opus 4.5 has solved his daily problems. He went from no PRs on T3 Chat since October to about seven in a day, mostly Opus-written, and dropped a planned Opus vs GPT-5.2 vs Gemini 3 Pro comparison because he just wants to build.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Gemini 3 Flash",
+        "Gemini 3 Pro",
+        "GPT-5.2",
+        "GPT-5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Opus 4.5 has changed the way Theo codes more than GPT-5 did.",
+          "kind": "claim"
+        },
+        {
+          "t": 91,
+          "text": "His first Opus 4.5 video undersold it because he had not used it daily yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 113,
+      "end": 245,
+      "title": "Convex sponsor read with T3 Chat Wrapped",
+      "summary": "Theo shows the Convex dashboard for T3 Chat's dev environment, deleting Wrapped data that recomputes live. A Convex workflow retrying PostHog calls cut the error rate from about 14% to near zero, and schema mismatches block pushes until bad data is deleted.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 180,
+          "text": "Retrying workflow steLps in Convex cut the Wrapped generation error rate from about 14% to basically zero.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 245,
+      "end": 337,
+      "title": "Kimi default and Opus as a harness workhorse",
+      "summary": "The first PR switched T3 Chat's default model to Kimi, which Theo says is better to talk to, while Opus needs a harness to be useful. A legacy models section now hides 55 of the 80 to 90 models, built mostly in one shot by Opus.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "kimi-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Kimi",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Opus is a workhorse that is useless without a harness and is not great for general chat.",
+          "kind": "claim"
+        },
+        {
+          "t": 291,
+          "text": "55 of T3 Chat's roughly 80 to 90 models are now marked legacy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 337,
+      "end": 520,
+      "title": "Building the legacy models feature in Cursor",
+      "summary": "Theo prompted Opus in Cursor with a screenshot to add a legacy flag and folded UI. It built the UI, sorting and state and ran type check and lint, but mislabeled almost every model, so Theo tagged them by hand.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Cursor",
+        "T3 Chat",
+        "Julius",
+        "GPT-5.2"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "Opus got the legacy true/false tagging of models almost all wrong, only catching ones like Claude 3.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 520,
+      "end": 657,
+      "title": "Chat archiving demo and Convex schema push",
+      "summary": "Theo demos archive threads on his local branch, hitting schema validation errors that block Convex from pushing functions until he deletes mismatched rows. After clearing threads, right-click archive works and archived chats show in an archive view.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Opus 4.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 657,
+      "end": 792,
+      "title": "Archive plan, Cursor plan bugs, query params",
+      "summary": "Opus planned the archive feature covering a Convex index, show-archive param, mutation hook and context menu items, but Cursor lost the saved plan. Theo says he hated Claude Code even more and Cursor is still his favorite way to use Opus; a follow-up moved archive state to a query param.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "anthropic-models"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code",
+        "Opus 4.5",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 702,
+          "text": "Cursor's plan mode is the best way to use Opus if you're willing to fight its bugs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 724,
+          "text": "Theo has a Cursor crash-out video pending unless they fix the stability issues.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 792,
+      "end": 1017,
+      "title": "Fixing the sidebar loading skeleton",
+      "summary": "Opus's first fade-in attempt broke because the virtualizer's translateY conflicted with its transform and items re-animated on scroll. Theo steered it to animate the container and replace a JavaScript spinner delay with a 2-second CSS animation delay.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Opus 4.5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 974,
+          "text": "Working with Opus feels like back-and-forth with a skilled junior employee compressed from days into minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1017,
+      "end": 1246,
+      "title": "Coordinated fade-in and planning over code",
+      "summary": "Opus's plan to sync loading via atoms was obviously wrong, so Theo had it write a single hook checking both the messages and thread queries. He argues fixing a bad plan is far cheaper than reading bad code, and with a good plan Opus performs nearly perfectly.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "harnesses"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Cursor",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 1063,
+          "text": "In Cursor, start plan mode in a fresh thread to avoid many edge-case bugs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1223,
+          "text": "Reading and fixing a bad plan is much faster than reading bad generated code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1223,
+          "text": "As long as Opus has a good plan it performs nearly perfectly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1246,
+      "end": 1522,
+      "title": "Opus builds T3 Chat profiles feature",
+      "summary": "Theo had Opus plan and build profiles like Chrome or Arc's, first backend Convex schema and functions, then a separate UI plan with a dot menu switcher. It worked after fixing an undefined default profile edge case; GPT-5 had earlier produced about 72 type errors on the same task.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 4.5",
+        "GPT-5",
+        "Convex",
+        "T3 Chat",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1499,
+          "text": "GPT-5 added about 72 type errors when Theo tried the profiles feature with it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1522,
+      "end": 1638,
+      "title": "Reviewing the profiles PR",
+      "summary": "Theo reads code before asking the team to review, and Greptile and CodeRabbit both roasted the profiles code. After rebasing, the diff shrank from about 3,000 to about 1,000 lines, mostly real code he would ship with some changes.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "CodeRabbit",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1546,
+          "text": "Never ask your team to review code you haven't read yourself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1638,
+      "end": 1755,
+      "title": "Prototyping is now cheap with Opus",
+      "summary": "Theo now spends 20 minutes prototyping ideas with Opus instead of days of planning, having filed about seven Opus-written PRs in two days. He still says AI won't replace engineers and 10x productivity claims are stupid, yet these features exist only because of the model.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "T3 Chat",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1662,
+          "text": "Opus could not swap T3 Chat's database off Convex but can prototype almost any feature.",
+          "kind": "claim"
+        },
+        {
+          "t": 1709,
+          "text": "AI is not going to replace engineers.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1755,
+      "end": 1843,
+      "title": "Opus debugging limits and agent mode shift",
+      "summary": "Opus often created as many bugs as it fixed when debugging, and Theo switched to GPT-5 twice for niche CSS bugs. He now rarely leaves Cursor's agent mode, steering the model toward solutions rather than files.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 4.5",
+        "GPT-5",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1755,
+          "text": "Models need to get much better at debugging for feature-heavy AI development to hold up long term.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1843,
+      "end": 1890,
+      "title": "Wrap-up on Opus in a 60k-line codebase",
+      "summary": "Theo notes T3 Chat is about 60,000 lines of TypeScript and Opus navigates it consistently. He urges viewers to try it.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1821,
+          "text": "Viewers hesitant about Opus should try it.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used for T3 Chat Wrapped; retrying workflow steps cut PostHog-related errors from about 14% to near zero, with live schema-driven pushes."
+    }
+  ]
+}

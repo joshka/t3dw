@@ -1,0 +1,65 @@
+{
+  "id": "LrUpYblQIV4",
+  "tldr": "Theo agrees React is the default, but says alternatives stall because the problems left are small.",
+  "watch": "<b>Skim 30:38–38:20</b> for his problem-space argument, then 59:35–64:40 on adoption",
+  "summary": "Lauren's post argues React now wins by reflex, so Svelte, Solid and Qwik never get a fair evaluation. Theo agrees React is often picked without thought, and agrees the post fully applies to Lauren's teams, which need Next.js-sized bundles to run well on mobile web. He disagrees on why the alternatives aren't adopted. JS, Ajax, jQuery, React and TypeScript shrank the web's problem space so much that going from 90% to 95% good enough doesn't move most developers. He defends React's backward compatibility, rejects web components as an alternative, and walks through Ricky's reply that React's real work since Fiber has been scheduling. He thinks most devs should use the default, and the worrying part is that the best devs now default to React too.",
+  "points": [
+    {
+      "t": 274,
+      "lead": "The virtual DOM isn't pure overhead.",
+      "text": "Its cost buys a way of writing UI as plain JavaScript, and other frameworks are adding compilers too",
+      "detail": "Cloudflare's dashboard outage came from a misused useEffect. Later he blames Cloudflare's long refusal to adopt React Query just as much ([40:28](https://youtu.be/LrUpYblQIV4?t=2428))."
+    },
+    {
+      "t": 587,
+      "lead": "Five criteria for picking a framework.",
+      "text": "Team familiarity, long-term viability, codebase scalability, performance ceiling, standards and accessibility",
+      "detail": "React scores well on familiarity and maintenance. He criticizes Flutter web for drawing its own text so screen readers can't work."
+    },
+    {
+      "t": 1056,
+      "lead": "Learn what the tool replaces first.",
+      "text": "Using React to skip learning the web is bad, same for AI tools and compilers",
+      "detail": "\"If you can't do the thing without the tool, you shouldn't do the thing with the tool either.\" Being the default also means the worst developers pile onto React ([19:03](https://youtu.be/LrUpYblQIV4?t=1143))."
+    },
+    {
+      "t": 1255,
+      "lead": "The framework benchmark is an odd case.",
+      "text": "React with hooks and transitions is almost 10x slower than vanilla on swap rows, close on replacing all rows",
+      "detail": "His Twitch chat renderer performed nearly identically in Solid and React ([27:37](https://youtu.be/LrUpYblQIV4?t=1657)). Swapping React for Svelte would barely shrink T3 Chat's multi-megabyte bundle."
+    },
+    {
+      "t": 1792,
+      "lead": "Qwik's resumability is overrated.",
+      "text": "It only matters when users click instantly on load, like add-to-cart on e-commerce",
+      "detail": ""
+    },
+    {
+      "t": 1838,
+      "lead": "The remaining problems are too small.",
+      "text": "Going from 90% to 95% good enough doesn't feel worth switching frameworks",
+      "detail": "He got this from conversations with Ryan Carniato, who cares most about the last 5%. He compares it to stopping caring about cameras after the Lumix S5IIX ([35:37](https://youtu.be/LrUpYblQIV4?t=2137))."
+    },
+    {
+      "t": 3242,
+      "lead": "React is the most stable framework.",
+      "text": "Code from React's first release runs in modern React, unlike Vue 2 to 3",
+      "detail": "Server components are harder to adopt because they have to start at the root of the app. He dismisses web components because they don't compose ([52:08](https://youtu.be/LrUpYblQIV4?t=3128))."
+    },
+    {
+      "t": 3575,
+      "lead": "Win the innovators first.",
+      "text": "Svelte and Solid haven't left the innovator stage, teaching them in bootcamps won't help",
+      "detail": "Under 2.5% of big React apps use server components. Copilot has over 20 million users and is about halfway through late majority, Cursor is only starting into early majority."
+    },
+    {
+      "t": 3905,
+      "lead": "Ricky says React solved scheduling.",
+      "text": "Fiber in 2017 targeted scheduling, now Suspense, transitions, Activity and RSC ship it",
+      "detail": "Theo agrees it matters at Facebook scale but says the new features ask devs to think more, which the average dev won't do. He compares it to rewriting in Rust before trying concurrency, where Go or better TypeScript often wins ([1:06:12](https://youtu.be/LrUpYblQIV4?t=3972))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

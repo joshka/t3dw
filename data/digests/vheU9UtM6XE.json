@@ -1,0 +1,65 @@
+{
+  "id": "vheU9UtM6XE",
+  "tldr": "Theo now thinks GPT-4o image gen is a big leap, likely autoregressive with internal tool calls.",
+  "watch": "<b>Skim 2:25–10:59</b> for the demos, <b>11:00–21:10</b> for how he thinks it works",
+  "summary": "Theo says he underestimated OpenAI's new 4o image generation in his last video. A four-panel comic scripted with o3-mini came out nearly perfect, and the model made usable thumbnail art, Ghibli edits, logo removals and a restyled T3 Chat UI, though edits shift small details and ChatGPT's chat list kept losing chats. He reads ByteDance's VAR paper, which replaces diffusion with coarse-to-fine next-scale prediction and claims 20x faster inference and LLM-like scaling. He guesses OpenAI added internal tool calls for placing text, finding regions and correcting images, which would explain the yellow filter and duplicated elements in his last thumbnail. He thinks the main value is cheap experimentation, like trying five thumbnail ideas and refining the one that works.",
+  "points": [
+    {
+      "t": 156,
+      "lead": "A comic came out nearly perfect.",
+      "text": "o3-mini wrote a four-panel script, ChatGPT rendered it on the first roll",
+      "detail": "Mistakes were a few typos, ellipsized text and a J in place of the I in \"curiosity\"."
+    },
+    {
+      "t": 292,
+      "lead": "Specific enough for thumbnails.",
+      "text": "Generated a fake Microsoft and OpenAI chat with logos, consistently across rolls",
+      "detail": "Before, AI image gen was only good for stock-style assets like money on fire."
+    },
+    {
+      "t": 477,
+      "lead": "Edits change other details.",
+      "text": "Removing logos also moved his mic, and \"cup\" made it drop the mug's handle",
+      "detail": "You can't restrict a change to one area like in Midjourney, so you have to watch for subtle regressions. ChatGPT's chat list also lost and reordered new chats ([10:14](https://youtu.be/vheU9UtM6XE?t=614))."
+    },
+    {
+      "t": 705,
+      "lead": "It's likely ByteDance's VAR technique.",
+      "text": "Coarse-to-fine next-scale prediction instead of diffusion, with 20x faster inference",
+      "detail": "The paper says GPT-style autoregressive models beat diffusion transformers for the first time and show LLM-like power-law scaling. Theo says this means more compute now gives better images, which wasn't true for diffusion."
+    },
+    {
+      "t": 912,
+      "lead": "Tool calls are the big change.",
+      "text": "He guesses at internal tools for scaffolding panels, finding chunks, placing text, reflection",
+      "detail": "The model reasons over the image step by step like the o-series models. He hasn't had this confirmed."
+    },
+    {
+      "t": 1444,
+      "lead": "Tools explain the odd artifacts.",
+      "text": "A filter tool applied at the end yellowed his whole thumbnail, a tool called twice duplicated tweet elements",
+      "detail": "He also guesses at correction tools for five-fingered hands and anatomy, and perspective text as a pixel-coordinate transform."
+    },
+    {
+      "t": 1606,
+      "lead": "Mocks help design and engineering.",
+      "text": "Devs can show rough ideas early, designers can build throwaway mocks for user testing",
+      "detail": "He disagrees that designers will replace programmers."
+    },
+    {
+      "t": 1692,
+      "lead": "The AI thumbnail lost its A/B test.",
+      "text": "Ben's split-heart logo version won by far more than the usual 2% or less gap",
+      "detail": "He says AI's value for a small team is making five versions cheaply and refining the one that resonates."
+    },
+    {
+      "t": 1918,
+      "lead": "Compositing still struggles.",
+      "text": "Placing him in a whiteboard photo worked but mangled his look",
+      "detail": "Transparent backgrounds work but are still far from perfect."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

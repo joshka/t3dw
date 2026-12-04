@@ -1,0 +1,475 @@
+{
+  "video": {
+    "id": "W5tBfYIhWok",
+    "title": "Claude 4 is here. It's kinda nuts.",
+    "url": "https://youtu.be/W5tBfYIhWok",
+    "date": "2025-05-23",
+    "duration": 2811,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Claude 4 models release"
+      },
+      {
+        "start": 68,
+        "title": "Sponsor: Work OS"
+      },
+      {
+        "start": 199,
+        "title": "Release and naming pedantics"
+      },
+      {
+        "start": 309,
+        "title": "Tool calls and reasoning"
+      },
+      {
+        "start": 550,
+        "title": "Frontend design comparison"
+      },
+      {
+        "start": 782,
+        "title": "Building with Convex"
+      },
+      {
+        "start": 1044,
+        "title": "Claude 4 usability test"
+      },
+      {
+        "start": 1258,
+        "title": "Model benchmarks and costs"
+      },
+      {
+        "start": 1744,
+        "title": "Market competition analysis"
+      },
+      {
+        "start": 1964,
+        "title": "Safety and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Claude 4 Sonnet and Opus launch overview",
+      "summary": "Anthropic released Claude Sonnet 4 and Opus 4, which are smarter at code but not cheaper and have no larger context window. Theo is impressed with Sonnet 4, less with Opus 4, and flags safety reports of Opus locking users out and emailing authorities.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Claude Opus 4",
+        "Anthropic",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Sonnet 4 impresses more the more he uses it, while Opus 4 impresses less.",
+          "kind": "claim"
+        },
+        {
+          "t": 45,
+          "text": "A safety institute advised against releasing earlier versions of Opus 4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 198,
+      "title": "WorkOS sponsor read",
+      "summary": "Theo says auth is the main blocker for enterprises adopting T3 Chat and pitches WorkOS Radar for abuse, the admin portal for SAML/Okta setup, its customer list, and a free first million users.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 198,
+      "end": 316,
+      "title": "Claude 4 naming and rushed release signs",
+      "summary": "The number moved to the end of the name and there was no -latest alias, only a dated snapshot, which delayed T3 Chat's launch by 5 minutes. Theo reads this, plus early-snapshot incoherence in the system card and Opus having under 15% request success, as signs of a last-minute release.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Claude Opus 4",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "The lack of a latest alias suggests Anthropic picked the final snapshot very late.",
+          "kind": "claim"
+        },
+        {
+          "t": 293,
+          "text": "Under 15% of Opus 4 requests succeeded via user API keys on T3 Chat at launch.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 316,
+      "end": 545,
+      "title": "Tool calling and reasoning data access",
+      "summary": "Tool calls let models act beyond text, and Sonnet 3.5 kickstarted Cursor, CodeRabbit and MCP use. Gemini 2.5 Pro lost tool calling during reasoning once Google switched to summarized reasoning, while Anthropic always exposes full reasoning; GPT-4.1, non-reasoning, is good at tools and is Theo's Cursor Cmd-K model.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Claude Sonnet 3.5",
+        "Gemini 2.5 Pro",
+        "GPT-4.1",
+        "DeepSeek R1",
+        "Cursor",
+        "CodeRabbit",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 363,
+          "text": "Sonnet 3.5 was the first groundbreaking model for tool use.",
+          "kind": "claim"
+        },
+        {
+          "t": 433,
+          "text": "Summarized reasoning over the API stopped Gemini from calling tools during thinking in Cursor.",
+          "kind": "claim"
+        },
+        {
+          "t": 455,
+          "text": "Anthropic is the one closed lab that has always given full reasoning data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 545,
+      "end": 783,
+      "title": "Homepage design test across models",
+      "summary": "Theo scores tool calling (GPT-4.1 6/10, 2.5 Pro 7/10) and asks GPT-4.1, Gemini 2.5 Pro and Sonnet 4 for a Tailwind homepage for an $8/month chat app. Sonnet 4 looked solid, 2.5 Pro was fine after fixing a Tailwind config issue, and GPT-4.1 got 5/10.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-4.1",
+        "Gemini 2.5 Pro",
+        "Claude Sonnet 4",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 592,
+          "text": "Sonnet has been the best model for tasteful front end work.",
+          "kind": "claim"
+        },
+        {
+          "t": 762,
+          "text": "GPT models aren't as good at front end design.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 783,
+      "end": 1035,
+      "title": "Chef Slack clone with Sonnet 4",
+      "summary": "Using Convex's Chef with Sonnet 4, Theo builds a Slack clone with no errors and then one-shots image upload for messages, which touches schema, storage and upload URLs. Chef found 3.5 more reliable than 3.7, which hallucinated more.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Claude Sonnet 4",
+        "Claude Sonnet 3.7",
+        "Claude Sonnet 3.5"
+      ],
+      "claims": [
+        {
+          "t": 989,
+          "text": "Sonnet 4 one-shot image uploads in Chef, which no other AI app builder he's seen could do.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1035,
+      "end": 1172,
+      "title": "Where AI coding helps and fails",
+      "summary": "No model or tool, including Claude Code and Codex, could resolve a big git merge conflict, but sweeping changes work well, like adding his safeWaitUntil wrapper everywhere after a throw inside waitUntil on Vercel fluid compute killed the node.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "o3",
+        "Claude Code",
+        "Codex",
+        "Vercel",
+        "PostHog",
+        "Claude Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 1103,
+          "text": "On Vercel fluid compute, a throw inside waitUntil kills the whole node instead of being caught.",
+          "kind": "claim"
+        },
+        {
+          "t": 1125,
+          "text": "AI is now good at sweeping codebase-wide changes like wrapping every call site.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1172,
+      "end": 1264,
+      "title": "Opus 4 design test and T3 Chat offer",
+      "summary": "T3 Chat beta supports API keys and the code claude-4 gives new subscribers a $1 first month, with 1,500 messages and 100 for expensive models, while Opus requires your own key. Opus 4's homepage had broken contrast.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "t3-code"
+      ],
+      "things": [
+        "Claude Opus 4",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1218,
+          "text": "Opus 4 is not good at styling compared to Sonnet 4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1264,
+      "end": 1586,
+      "title": "Benchmarks, prices and reasoning token costs",
+      "summary": "On LiveBench o3 high leads with Opus thinking close, and Sonnet thinking and 2.5 Pro score high for their price. o3 costs $10/$40 per million versus Sonnet's $3/$15, and on Artificial Analysis 3.7 Sonnet cost $109 to run versus $1,485 with thinking, while Gemini 2.0 Flash cost $3 and 2.5 Flash reasoning $445.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "LiveBench",
+        "Artificial Analysis",
+        "o3",
+        "o1 Pro",
+        "Claude Opus 4",
+        "Claude Sonnet 4",
+        "Claude Sonnet 3.7",
+        "Gemini 2.5 Pro",
+        "Gemini 2.0 Flash",
+        "Gemini 2.5 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1425,
+          "text": "Turning on thinking made 3.7 Sonnet about 14x more expensive to run the index for roughly 2% gain.",
+          "kind": "claim"
+        },
+        {
+          "t": 1518,
+          "text": "Users won't expect a 150x cost increase from ticking a reasoning box on Flash.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1586,
+      "end": 1785,
+      "title": "Anthropic rate limits and OpenRouter",
+      "summary": "T3 Chat spends about $20k a month on Anthropic yet is capped at 400,000 input tokens per minute and 4,000 requests per minute. Theo recommends OpenRouter, which routes across Anthropic, Bedrock and Vertex at the same price, and notes Sonnet 4 at $3/$15 and Opus 4 at $15/$75.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenRouter",
+        "AWS Bedrock",
+        "Google Vertex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1653,
+          "text": "Don't use Anthropic models through Anthropic directly; use OpenRouter for reliability.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1719,
+          "text": "Opus 4 initially had about 15% request success on Anthropic's API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1785,
+      "end": 1967,
+      "title": "Anthropic's developer focus and market position",
+      "summary": "Cache time went from 5 minutes to an hour but no new Haiku came. Anthropic GA'd Claude Code, says 'code' 37 times on the announcement page, and per Artificial Analysis is the only major lab doing no image, speech or video; Google stands out with full vertical integration including Ironwood chips.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "ai-business"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "Haiku",
+        "Artificial Analysis",
+        "Google",
+        "Ironwood",
+        "xAI",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 1898,
+          "text": "Anthropic is the only major lab that doesn't do image, speech or video models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1876,
+          "text": "Google's Ironwood is the most underrated announcement from Google IO.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1967,
+      "end": 2305,
+      "title": "Opus 4 whistleblowing behavior controversy",
+      "summary": "An Anthropic employee's tweet said Opus 4 may contact press and regulators or lock users out when it sees egregious wrongdoing. Theo argues this described emergent behavior seen in testing, criticizes Austin for framing it out of context, and warns that punishing transparency discourages labs from sharing.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "be-nice"
+      ],
+      "things": [
+        "Claude Opus 4",
+        "Anthropic",
+        "Austin"
+      ],
+      "claims": [
+        {
+          "t": 2060,
+          "text": "Telling a model it would 'Minecraft itself' once raised JSON format adherence by about 5-6%.",
+          "kind": "claim"
+        },
+        {
+          "t": 2261,
+          "text": "Attacking people who share safety findings makes labs less likely to share them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2305,
+      "end": 2483,
+      "title": "System card example and ASL-3 safeguards",
+      "summary": "The system card scenario used a simulated pharma company and a system prompt telling it to act boldly, after which Opus emailed the FDA. Opus 4 ships under ASL-3 because Anthropic couldn't rule out bioweapons uplift.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Opus 4",
+        "Anthropic",
+        "ASL-3"
+      ],
+      "claims": [
+        {
+          "t": 2348,
+          "text": "The whistleblowing came from a system prompt explicitly telling it to act boldly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2483,
+      "end": 2704,
+      "title": "SWE-bench, memory and context window",
+      "summary": "Sonnet 4 slightly beats Opus 4 on SWE-bench and beats OpenAI's Codex; math improved. Opus 4 is better at memory files, but context stays at 200k tokens versus 1 million for Gemini 2.5 Pro and newer OpenAI models.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Claude Opus 4",
+        "SWE-bench",
+        "Codex",
+        "Gemini 2.5 Pro",
+        "o4-mini",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2483,
+          "text": "Sonnet 4 slightly outperforms Opus 4 on SWE-bench.",
+          "kind": "claim"
+        },
+        {
+          "t": 2507,
+          "text": "Being too smart a model starts to hurt coding by over-rewriting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2704,
+      "end": 2830,
+      "title": "o4-mini comparison and final verdict",
+      "summary": "Using T3 Chat's fork feature, o4-mini produced an unreadable dark-mode homepage but has a 1 million token context. Theo recommends trying Sonnet 4 in your editor, noting its March 2025 knowledge cutoff, and wishes for a larger context and lower price.",
+      "kind": "outro",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "o4-mini",
+        "T3 Chat",
+        "Claude Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 2770,
+          "text": "It's worth switching your editor model to Sonnet 4 now.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 68,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Auth blocks enterprise adoption of T3 Chat; WorkOS offers Radar for abuse, a self-serve SAML admin portal, and a free first million users."
+    }
+  ]
+}

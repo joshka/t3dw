@@ -1,0 +1,388 @@
+{
+  "video": {
+    "id": "by9PUlqtJlM",
+    "title": "Deepseek R1 Is Really, Really Good",
+    "url": "https://youtu.be/by9PUlqtJlM",
+    "date": "2025-01-24",
+    "duration": 2057,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "DeepSeek R1 introduction"
+      },
+      {
+        "start": 153,
+        "title": "Reasoning models explained"
+      },
+      {
+        "start": 329,
+        "title": "Performance testing comparison"
+      },
+      {
+        "start": 471,
+        "title": "Training and synthetic data"
+      },
+      {
+        "start": 682,
+        "title": "The role of data quality"
+      },
+      {
+        "start": 1136,
+        "title": "Data compression and AI logic"
+      },
+      {
+        "start": 1565,
+        "title": "Biases and system prompting"
+      },
+      {
+        "start": 1821,
+        "title": "Performance metrics and speed"
+      },
+      {
+        "start": 1975,
+        "title": "Final thoughts on AI future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "DeepSeek R1 beats o1 at a fraction of cost",
+      "summary": "DeepSeek R1 is an open-weights reasoning model on GitHub that rivals OpenAI's o1 while being about 96% cheaper per token. Theo previews comparisons, a diagram of how it works, and cautions.",
+      "kind": "intro",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "o1",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "DeepSeek R1 is close to or beating ChatGPT's reasoning model while being about 96% cheaper.",
+          "kind": "claim"
+        },
+        {
+          "t": 23,
+          "text": "R1 is, as far as Theo knows, the first production-ready open-source reasoning model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 156,
+      "title": "G2i sponsor read",
+      "summary": "G2i helps companies hire engineers with a pool of 8,000 engineers ready to start within a week, pre-recorded video interviews with custom questions, and a goal of 7 days from interview to first PR. They run React Miami and work with Webflow and Meta.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i",
+        "React Miami",
+        "Webflow",
+        "Meta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 156,
+      "end": 246,
+      "title": "How reasoning models work, shown on o1",
+      "summary": "Theo asks o1 about growing oranges (brief thinking) and Advent of Code 2021 day 12 in Rust (longer thinking). Reasoning models plan steps and verify them instead of plain autocomplete, but ChatGPT only shows vague blurbs of the thinking.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o1",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 200,
+          "text": "Reasoning models come up with a process and verify each step before answering, unlike plain next-word prediction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 480,
+      "title": "R1 versus o1, 4o mini and Claude on Advent of Code",
+      "summary": "On T3 Chat's $8 tier, R1 shows its full plain-text chain of thought; it took 291 seconds and cut off before finishing, so DeepSeek V3 completed the code. o1's answer worked while 4o mini and Claude failed the problem.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "DeepSeek V3",
+        "o1",
+        "GPT-4o mini",
+        "Claude",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "Visible reasoning is slower and costs more server-side but gives more accurate answers and helps diagnose where models stumble.",
+          "kind": "claim"
+        },
+        {
+          "t": 457,
+          "text": "Only the reasoning models could solve a problem of this difficulty; Claude got it wrong.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 480,
+      "end": 602,
+      "title": "R1 pricing and feeding R1 reasoning to Sonnet",
+      "summary": "o1 costs $15 per million input and $60 per million output tokens versus R1 at $0.55 and $2.19; Claude 3.5 Sonnet is $3 and $15. Following a chat suggestion, Theo pastes R1's reasoning into Claude and it then solves the problem.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "o1",
+        "Claude 3.5 Sonnet",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 480,
+          "text": "People are already running smaller versions of R1 on phones.",
+          "kind": "claim"
+        },
+        {
+          "t": 578,
+          "text": "Giving Claude R1's chain of thought as context let it solve a problem it failed on its own.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 602,
+      "end": 694,
+      "title": "Distilled Llama and Qwen models, DeepSeek in T3 Chat",
+      "summary": "DeepSeek released six dense models distilled from R1 on Llama and Qwen, with a Codeforces score matching OpenAI's best. DeepSeek V3 inspired T3 Chat, which originally only supported DeepSeek before switching to 4o mini as V3 slowed.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "DeepSeek V3",
+        "Llama",
+        "Qwen",
+        "T3 Chat",
+        "GPT-4o mini"
+      ],
+      "claims": [
+        {
+          "t": 625,
+          "text": "The R1 distills reach a Codeforces score on par with OpenAI's best at 96% lower cost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 694,
+      "end": 995,
+      "title": "Data as fossil fuel and the closing web",
+      "summary": "LLMs are advanced autocomplete needing huge data; Ilya Sutskever called data AI's fossil fuel. Reddit, Twitter and Stack Overflow have locked down APIs, Stack Overflow usage has plummeted since ChatGPT, so less web data is accessible now than in 2020, but it lives compressed inside OpenAI's models and can be used to generate synthetic data, as DeepSeek did.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Ilya Sutskever",
+        "OpenAI",
+        "Anthropic",
+        "Reddit",
+        "Twitter",
+        "Stack Overflow",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 856,
+          "text": "Stack Overflow usage has fallen steeply since ChatGPT launched because AI tools trained on it replace it.",
+          "kind": "claim"
+        },
+        {
+          "t": 901,
+          "text": "Scraping the web to train a model was easier in 2020 than now because less data is accessible.",
+          "kind": "claim"
+        },
+        {
+          "t": 971,
+          "text": "DeepSeek was trained on data generated by existing models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 995,
+      "end": 1106,
+      "title": "Google DeepMind study on synthetic data",
+      "summary": "A Google DeepMind paper from April 2024 concludes synthetic data is a promising answer to data scarcity, privacy and cost, though factuality and bias remain challenges. Side effect: DeepSeek V3 used to say it was GPT-4 because so much training data came from GPT-4.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "Google DeepMind",
+        "DeepSeek V3",
+        "GPT-4"
+      ],
+      "claims": [
+        {
+          "t": 1062,
+          "text": "DeepSeek V3 used to confidently claim it was GPT-4 due to training on GPT-4 outputs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1106,
+      "end": 1314,
+      "title": "Image compression analogy and YouTube gray banding",
+      "summary": "Theo explains compression by averaging pixel blocks in a 3x3 grid, then tangents on a Yung Lean 4K music video whose grays band into about four colors even at enhanced bitrate, the same issue that hits his own black background.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "YouTube",
+        "Yung Lean"
+      ],
+      "claims": [
+        {
+          "t": 1271,
+          "text": "Gradients and fast-changing content like confetti are hard to compress.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1314,
+      "end": 1569,
+      "title": "Training as compression and why synthetic data works",
+      "summary": "Training is like encoding video: compressing takes huge GPU compute while decoding is cheap, which is why Nvidia earns so much. Data generated by a model compresses more easily, yielding efficient models like DeepSeek V3, priced at $0.27 input and $1.10 output per million after its price change, comparable to Claude 3.5 Sonnet at $3 and $15.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "Nvidia",
+        "DeepSeek V3",
+        "Claude 3.5 Sonnet",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1544,
+          "text": "DeepSeek V3 quality is comparable to Claude 3.5 Sonnet.",
+          "kind": "claim"
+        },
+        {
+          "t": 1569,
+          "text": "Using OpenAI's models to generate data for open models puts the open back in OpenAI and changes how models get created.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1569,
+      "end": 1820,
+      "title": "Bias injected through synthetic data generation",
+      "summary": "Whoever generates the synthetic data can add a system prompt to filter topics (a hypothetical Piglet ban) or push preferences (always recommend Vue over React), and users can't see or prompt around it. Because DeepSeek is cheap and open, those biases could become defaults everywhere, so Theo wants open models from many places.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "DeepSeek",
+        "React",
+        "Vue"
+      ],
+      "claims": [
+        {
+          "t": 1683,
+          "text": "It is effectively irresponsible not to use DeepSeek models for things like code when they're an option, given cost and speed.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1776,
+          "text": "DeepSeek may be cheap and open to become the default model so its trained-in biases spread.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1820,
+      "end": 1981,
+      "title": "Artificial Analysis speeds and Azure hosting",
+      "summary": "On Artificial Analysis, DeepSeek ranks near Claude but DeepSeek V3 output fell from about 90 tokens/s at launch to about 40 on its API, with other hosts under 30, so it's no longer T3 Chat's default. o1 mini runs 217 tokens/s; T3 Chat gets 4o mini at 180 to 200 tokens/s via Azure, double OpenAI's API.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "DeepSeek V3",
+        "Azure",
+        "GPT-4o mini",
+        "o1 mini",
+        "T3 Chat",
+        "Together",
+        "Fireworks"
+      ],
+      "claims": [
+        {
+          "t": 1932,
+          "text": "Azure hosts OpenAI models meaningfully faster and more reliably than OpenAI's own API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1981,
+      "end": 2063,
+      "title": "R1 on T3 Chat's $8 tier and AI outlook",
+      "summary": "T3 Chat offers R1 on its $8/month tier while OpenAI loses money on its $200 plan. Theo retracts his earlier video claiming AI isn't meaningfully improving and expects a crazy year.",
+      "kind": "outro",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "T3 Chat",
+        "DeepSeek R1",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 2005,
+          "text": "Prices are racing to the bottom and quality to the top, making 2025 a crazy year for AI.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Offers 8,000 vetted engineers who can start within a week, recorded video interviews with your questions, and a 7-day interview-to-PR goal."
+    }
+  ]
+}

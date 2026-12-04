@@ -1,0 +1,65 @@
+{
+  "id": "0UpMV7KWiCc",
+  "tldr": "V8 made JSON.stringify more than 2x faster by adding a side-effect-free fast path.",
+  "watch": "<b>Skim 14:45–22:00</b> for hidden classes and the JSON.parse trick",
+  "summary": "The Chrome team made JSON.stringify in V8 more than twice as fast, shipping in V8 13.8 (Chrome 138). The new fast path applies when serializing can't run user code or trigger garbage collection. It is iterative instead of recursive. It has separate one-byte and two-byte string serializers, SIMD escape scanning, a hidden-class flag that lets same-shaped objects copy keys straight to the buffer, Dragonbox number conversion and a segmented buffer. Replacer or space arguments, custom toJSON, and index keys on objects all fall back to the slow path. GPT-5 without web search guessed most of these optimizations, and Theo calls the write-up very good.",
+  "points": [
+    {
+      "t": 250,
+      "lead": "No side effects, faster path.",
+      "text": "If serializing can't run user code or trigger GC, V8 skips defensive checks",
+      "detail": "The new path is iterative, so there are no stack overflow checks and deeper nesting works. Oliver measured the old limit at about 4,000 levels ([11:21](https://youtu.be/0UpMV7KWiCc?t=681))."
+    },
+    {
+      "t": 340,
+      "lead": "Serializer compiled twice.",
+      "text": "One version for one-byte ASCII strings, one for two-byte strings, at a binary size cost",
+      "detail": "The check that detects lazily built cons (rope) strings, which can trigger GC when flattened, also detects two-byte strings. So switching serializers mid-way is essentially free."
+    },
+    {
+      "t": 704,
+      "lead": "SIMD scans for escape characters.",
+      "text": "Long strings use hardware SIMD like ARM64 Neon, short ones use SWAR bit tricks",
+      "detail": "V8 is about 1.6 million lines of code, almost 3 million with tests and comments, and JSC is 800K ([13:40](https://youtu.be/0UpMV7KWiCc?t=820))."
+    },
+    {
+      "t": 885,
+      "lead": "Same-shaped objects skip key checks.",
+      "text": "Hidden classes get flagged fast JSON iterable, so arrays of same-shape objects copy keys directly",
+      "detail": "The flag is set when no key is a symbol, all are enumerable and none need escaping. JSON.parse uses it for fast key comparisons too."
+    },
+    {
+      "t": 1242,
+      "lead": "JSON.parse can beat object literals.",
+      "text": "JSON's simpler grammar parses faster, so big config objects can load faster as strings",
+      "detail": "V8's own example is an inline Redux store. He says this rarely makes an app slow, but it's worth trying if the profiler shows time spent allocating a value."
+    },
+    {
+      "t": 1355,
+      "lead": "Dragonbox replaces Grisu3.",
+      "text": "Faster number-to-string conversion, which also speeds up every Number.prototype.toString call",
+      "detail": "The output buffer is now a list of segments in V8 zone memory, so it never gets reallocated and copied ([24:33](https://youtu.be/0UpMV7KWiCc?t=1473))."
+    },
+    {
+      "t": 1588,
+      "lead": "Fancy options fall off the fast path.",
+      "text": "Replacer or space arguments, custom toJSON, and index keys on objects use the slow serializer",
+      "detail": "Most API responses and config objects meet the conditions automatically."
+    },
+    {
+      "t": 1720,
+      "lead": "GPT-5 guessed most of it.",
+      "text": "Without search, it proposed hidden-class property plans, SIMD ASCII scans and a two-tier string path",
+      "detail": ""
+    },
+    {
+      "t": 1810,
+      "lead": "More than 2x on JetStream2.",
+      "text": "Ships in V8 13.8, Chrome 138, measured as benchmark scores",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

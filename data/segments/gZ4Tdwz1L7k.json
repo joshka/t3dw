@@ -1,0 +1,850 @@
+{
+  "video": {
+    "id": "gZ4Tdwz1L7k",
+    "title": "Why I moved away from SQL",
+    "url": "https://youtu.be/gZ4Tdwz1L7k",
+    "date": "2025-07-19",
+    "duration": 5834,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Convex"
+      },
+      {
+        "start": 90,
+        "title": "Augment Code sponsorship"
+      },
+      {
+        "start": 230,
+        "title": "The T3 Stack story"
+      },
+      {
+        "start": 932,
+        "title": "Reevaluating Convex"
+      },
+      {
+        "start": 1295,
+        "title": "Sponsorship and discovery"
+      },
+      {
+        "start": 1874,
+        "title": "Infra as code"
+      },
+      {
+        "start": 2407,
+        "title": "AI app builder demo"
+      },
+      {
+        "start": 2809,
+        "title": "The sync engine problem"
+      },
+      {
+        "start": 3441,
+        "title": "Rewriting T3 Chat"
+      },
+      {
+        "start": 3535,
+        "title": "When to use Convex"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Intro to Theo's move to Convex",
+      "summary": "Theo introduces Convex as the database, backend and sync engine he now uses for all of T3 Chat. He dismissed it in 2021 as a tool for toy apps and now regrets holding that take for so long. Convex sponsors the channel but is not sponsoring this video.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Theo regrets holding his early take that Convex was only for toy apps and beginners.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 226,
+      "title": "Augment Code sponsor read",
+      "summary": "Augment Code answers how useEffect is implemented in the 593,962-line React codebase within seconds and links to the exact file. The read also says it topped SWE-bench and open sourced how.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Augment Code",
+        "React",
+        "VS Code",
+        "SWE-bench"
+      ],
+      "claims": []
+    },
+    {
+      "start": 226,
+      "end": 386,
+      "title": "2021 Convex office meetup and T3 name",
+      "summary": "Around December 2021 Theo attended talks by Ryan Carniato and Jarred Sumner at the Convex office without knowing what Convex was. He explains that T3 comes from the three letters after T in his name, inspired by his friend 3V, and that he coined the T3 stack in November 2021 after growing up with LAMP and MEAN stacks.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Convex",
+        "Ryan Carniato",
+        "Jarred Sumner",
+        "Solid",
+        "Bun",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 293,
+          "text": "The 3 in T3 stands for the three letters after T in Theo's name, not Tailwind, TypeScript and tRPC.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 386,
+      "end": 545,
+      "title": "Theo's 2021 useBackend proposal",
+      "summary": "In July 2021, while building Ping, Theo wrote a proposal for a useBackend hook that would let backend code live inline in React and be split at compile time into a React Query call plus a generated endpoint. He wanted the type safety he had with GraphQL codegen at Twitch.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ping",
+        "React Query",
+        "Prisma",
+        "Next.js",
+        "Vercel",
+        "GraphQL",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 431,
+          "text": "Theo moved to Next.js only for its API directory deployment convenience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 545,
+      "end": 839,
+      "title": "Tanner's homework leads Theo to tRPC",
+      "summary": "In a Twitter Space, Tanner Linsley pointed Theo to Blitz and tRPC and asked him to report back. Theo rejected Blitz as too monolithic and opinionated, pushed through tRPC's rough onboarding, and fell in love with it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "React Query",
+        "Blitz",
+        "tRPC",
+        "Astro",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "Theo did not want a Rails-like solution that prescribed everything and wanted swappable modular tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 839,
+      "end": 1068,
+      "title": "T3 stack origins and core principles",
+      "summary": "Theo rewrote Jacob Evans's roughly 8,000-line Firebase project into about 500 lines with the T3 stack, then streamed it on November 30, 2021, a video now at 285,000 plays that started his channel. create-t3-app was briefly the third most popular way to start a React app, and his principles were modularity, full-stack type safety and a single source of truth.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Jacob Evans",
+        "Firebase",
+        "tRPC",
+        "Tailwind",
+        "Next.js",
+        "create-t3-app",
+        "Prisma",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 978,
+          "text": "create-t3-app was briefly the third most popular way to spin up a React app.",
+          "kind": "claim"
+        },
+        {
+          "t": 1024,
+          "text": "Copy-pasting functions is fine, but types for the same data should be defined in one place.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1068,
+      "end": 1166,
+      "title": "First impression of Convex as closed Blitz",
+      "summary": "A Convex employee, Tom, told Theo they were heavily inspired by tRPC for their SDK. Theo heard it as a closed-source Blitz with more lock-in and dismissed it as for side projects.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "Blitz"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1166,
+      "end": 1307,
+      "title": "Tanner and Web Dev Cody change his mind",
+      "summary": "Around June 2024 Tanner Linsley told Theo the Convex team really knew what they were doing, which mattered because Tanner quickly drops things that fail his sniff test. Web Dev Cody had also posted about using Convex over Supabase in February 2024.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "Convex",
+        "Web Dev Cody",
+        "Supabase",
+        "TanStack Start"
+      ],
+      "claims": [
+        {
+          "t": 1192,
+          "text": "Theo predicts TanStack Start will change things a lot once Tanner says it is ready.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1307,
+      "end": 1538,
+      "title": "Vercel breakup and new sponsor model",
+      "summary": "Theo's old model of only taking sponsors he shipped in production barely paid his team and lost him money for three years, while viewers assumed Vercel paid for his opinions. In September 2024 he ended the Vercel deal and moved to clearly marked ads from a broader set of brands, which turned out far more profitable.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1375,
+          "text": "Theo says he is the only influencer Vercel has ever paid.",
+          "kind": "claim"
+        },
+        {
+          "t": 1514,
+          "text": "The new clearly-delimited ad model turned out much more profitable than the old one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1538,
+      "end": 1695,
+      "title": "Why channel and T3 Chat stay separate",
+      "summary": "Theo explains that trading channel coverage for discounts on his company would be fraud, so the YouTube business and T3 Chat are separate entities. He paid full price for Vercel throughout and says companies can only pay to be in an ad, not in a video.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Vercel",
+        "T3 Chat",
+        "Y Combinator"
+      ],
+      "claims": [
+        {
+          "t": 1651,
+          "text": "You cannot pay Theo to be in a video, only to be in an ad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1695,
+      "end": 1919,
+      "title": "Convex sponsorship and consulting time",
+      "summary": "Infinite Red and Frontend Masters were the first sponsors after the change, paying under a fifth of current rates. Convex followed, and Theo only accepted because of Tanner's endorsement; he spent a lot of free consulting time on their homepage copy and learned Convex was fully open source, with CEO Jamie deploying it on Railway on weekends.",
+      "kind": "point",
+      "topics": [
+        "theo-channel",
+        "web-dev"
+      ],
+      "things": [
+        "Infinite Red",
+        "Frontend Masters",
+        "Convex",
+        "Tanner Linsley",
+        "Railway"
+      ],
+      "claims": [
+        {
+          "t": 1873,
+          "text": "Sponsors don't get to give Theo a script, and he turns down products he can't honestly recommend.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1919,
+      "end": 2009,
+      "title": "The convex folder as true infra as code",
+      "summary": "Theo's click moment was seeing that a Convex app's schema, auth, file uploads and queries all live in one convex folder. He calls it the only true infrastructure-as-code platform, since the code can be handed to someone else and deployed with no dashboard setup.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Terraform"
+      ],
+      "claims": [
+        {
+          "t": 1988,
+          "text": "Convex is the only true infra-as-code platform.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2009,
+      "end": 2122,
+      "title": "StackBlitz, Bolt and Theo's investment",
+      "summary": "Eric from StackBlitz showed Theo Bolt.new early, and Theo ran some ads for it. Bolt became a multi-million-dollar business that saved StackBlitz from near bankruptcy, and Theo became an investor.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "theo-channel",
+        "vibe-coding"
+      ],
+      "things": [
+        "StackBlitz",
+        "Bolt"
+      ],
+      "claims": [
+        {
+          "t": 2075,
+          "text": "Bolt saved StackBlitz, which was on the brink of bankruptcy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2122,
+      "end": 2306,
+      "title": "Convex as React for the backend",
+      "summary": "AI app builders like Lovable, Bolt and v0 fail at adding auth or file upload most of the time, while handling React UI well because React keeps concerns in one place. Theo argues Convex is an alternative set of backend primitives the way React replaced DOM manipulation, though unlike React it can't be adopted incrementally.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lovable",
+        "Bolt",
+        "v0",
+        "React",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2122,
+          "text": "AI app builders fail to set up auth over 75% of the time.",
+          "kind": "claim"
+        },
+        {
+          "t": 2167,
+          "text": "Convex is React for your backend.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2306,
+      "end": 2416,
+      "title": "Code-only primitives suit LLMs",
+      "summary": "Everything in Convex is TypeScript in files with no dashboard, CLI or IAM roles, so LLMs can change the database by editing code. Theo says this removes the need for an MCP to inspect database shape.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 2349,
+          "text": "AI is good at Convex because it can change the database without an MCP or tool calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2416,
+      "end": 2625,
+      "title": "Chef AI builder and live data demo",
+      "summary": "Theo shares March 2025 DMs with Jamie suggesting an AI app builder on Bolt's open source code, which became Chef. He builds a Slack clone with Chef and edits a message in the embedded database dashboard, and the UI updates instantly.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Bolt",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 2463,
+          "text": "Apps built with Chef aren't flashy but they work, unlike other AI app builders.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2625,
+      "end": 2812,
+      "title": "Live sync in T3 Chat and jQuery comparison",
+      "summary": "Theo edits a thread title in his T3 Chat dev Convex dashboard and it changes instantly in the app. He compares this to how React removed jQuery-era checks for whether elements exist before updating them.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "Next.js",
+        "jQuery",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2767,
+          "text": "Convex replaces database migrations and IAM roles with TypeScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2812,
+      "end": 3044,
+      "title": "T3 Chat's DIY local-first sync engine",
+      "summary": "Theo wanted T3 Chat fast, so he built his own local-first sync engine on Dexie and tried Zero, TinyBase and Legend State. He argues local-first means different things to everyone, so no single solution fits both Figma and Linear, and Convex was honest about not supporting it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Dexie",
+        "IndexedDB",
+        "Zero",
+        "TinyBase",
+        "Legend State",
+        "Figma",
+        "Linear",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2925,
+          "text": "Everyone in the sync engine and local-first space is either ignorant or lying about what works.",
+          "kind": "claim"
+        },
+        {
+          "t": 2972,
+          "text": "No one-size sync solution can work for both Figma and Linear.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3044,
+      "end": 3232,
+      "title": "Why token streams can't go through a DB",
+      "summary": "Theo almost bought a startup to get a sync engine built. Sync engines resend the whole message on each update, so streaming tokens through the database is unworkable when T3 Chat processes at least a trillion tokens a month.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3164,
+          "text": "T3 Chat goes through at least a trillion tokens a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 3187,
+          "text": "Sync engine companies claiming they handle token streaming are lying.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3232,
+      "end": 3417,
+      "title": "Streams as optimistic updates with Redis",
+      "summary": "Following Convex's advice, Theo stores only completed messages in Convex and streams partial tokens over server-sent events as an optimistic update. Wrapping the stream in Redis pub/sub made resumable streams work, shown with Kimi K2 across two browsers.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Redis",
+        "Kimi K2"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3417,
+      "end": 3528,
+      "title": "Rewriting T3 Chat on Convex",
+      "summary": "Theo was the only one who understood the DIY sync engine, so he rewrote T3 Chat on Convex. In a shared Slack he blamed Convex about 10 times and was wrong every time, and 98% or more of queries hit the cache.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 3505,
+          "text": "At least 98% of T3 Chat's Convex queries hit the cache instead of the database.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3528,
+      "end": 3829,
+      "title": "When not to use Convex",
+      "summary": "If the app and backend are TypeScript and only they use the database, Theo says to use Convex. If other backends like Go or other teams need the same database, it doesn't fit, and analytics teams should get data piped to ClickHouse, Axiom or PostHog. He now agrees with Uncle Bob that SQL has no place in application code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "ClickHouse",
+        "Axiom",
+        "PostHog",
+        "Uncle Bob",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3573,
+          "text": "If your database is only used by a TypeScript app and backend, you should almost certainly use Convex.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3735,
+          "text": "Give your data team a separate analytics database instead of your application database.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3781,
+          "text": "SQL is a data language and has no place in application code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3829,
+      "end": 3898,
+      "title": "Convex built in Rust, vibe coding",
+      "summary": "Convex itself is written in Rust and open on GitHub. Theo says he has never had as much fun vibe coding as with Convex and Claude 4 because the primitives are simple and well documented.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Claude 4"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3898,
+      "end": 4052,
+      "title": "Client code and three annoyances",
+      "summary": "In the Chef Slack clone, messages come from Convex's useQuery, which Theo prefers over its React Query bindings. His gripes are the clobbered useQuery name, the magic 'skip' string argument, and returning undefined and throwing instead of a data/loading/error object.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 3919,
+          "text": "With Convex and React, use Convex's own hooks rather than its React Query bindings.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4052,
+      "end": 4350,
+      "title": "Backend query code and joins",
+      "summary": "Mutations need no cache invalidation. Queries use typed args with v.id validators that reject IDs from the wrong table, and author data is joined by mapping over messages with db.get. Theo insists auth users and app profiles live in separate tables.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "Valibot",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 4212,
+          "text": "Auth and token data should be kept separate from application profile data.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4350,
+      "end": 4558,
+      "title": "Convex runtime makes naive code fast",
+      "summary": "Convex functions run on a custom Rust-based V8 runtime, not Node, that keeps values like new Date consistent per request. It flattens awaited DB calls into one transaction and rolls back fully on failure, so simple TypeScript loops perform well and suit AI better than untyped SQL.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "V8",
+        "Cloudflare Workers"
+      ],
+      "claims": [
+        {
+          "t": 4442,
+          "text": "Convex flattens awaited DB calls into a single transaction and rolls back fully if any part fails.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4558,
+      "end": 4758,
+      "title": "Deploy and end-to-end type safety demo",
+      "summary": "Theo clones the Chef app, runs dev backend and provisions a cloud Convex project in a few clicks. Renaming a returned field instantly shows type errors in the UI even without saving, because codegen generates pointers to source types, which helps AI see errors where they occur.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "pnpm"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4758,
+      "end": 4919,
+      "title": "How live updates work via cache keys",
+      "summary": "Mutations are plain db.insert calls in TypeScript. Convex compiles each query into a cache key over the rows it touches and invalidates and pushes updates when a write affects them, which is why direct dashboard edits also sync. Theo defers the little things he loves to a future video.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4919,
+      "end": 5078,
+      "title": "Convex is not client-to-database like Firebase",
+      "summary": "Clients can't access Convex tables directly and can only go through defined queries and mutations. Theo contrasts this with Firebase, whose patterns let the hacker Eva compromise many companies with unprotected tables.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Convex",
+        "Firebase",
+        "GraphQL",
+        "Arc"
+      ],
+      "claims": [
+        {
+          "t": 5009,
+          "text": "Firebase encourages bad data access patterns that Convex blocks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5078,
+      "end": 5192,
+      "title": "Scaling doubts and PlanetScale",
+      "summary": "Supabase collapsed instantly under a T3 Chat load test. Theo pushed Convex to build on PlanetScale, and PlanetScale CEO Sam Lambert said he wished he could hire the Convex team, who scaled Dropbox.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Supabase",
+        "PlanetScale",
+        "Sam Lambert",
+        "Dropbox",
+        "S3",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 5100,
+          "text": "Supabase collapsed instantly under T3 Chat's test load.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5192,
+      "end": 5396,
+      "title": "Two kinds of lock-in",
+      "summary": "Theo separates provider-specific code, like Gel's own query language, from platforms that provide things you'd otherwise build. Moving off Vercel adds code without deleting any, so he doesn't consider it real lock-in.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Gel",
+        "EdgeDB",
+        "Vercel",
+        "Next.js",
+        "Cloudflare",
+        "Netlify",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 5372,
+          "text": "Moving off Vercel is writing code it saved you from, not lock-in.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5396,
+      "end": 5668,
+      "title": "Convex lock-in, self-hosting and costs",
+      "summary": "Convex is partly both kinds of lock-in, but it is self-hostable and data syncs out easily. For T3 Chat it saves about $800 a month on Vercel, with another $500 coming, and $800 a month on PlanetScale, while costing about $600 a month.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Vercel",
+        "PlanetScale",
+        "Next.js",
+        "Pusher",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 5645,
+          "text": "Convex costs T3 Chat about $600 a month while saving over $1,500.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5668,
+      "end": 5760,
+      "title": "How Convex makes money",
+      "summary": "Convex bets that startups using it ship faster and grow into large customers after six months. T3 Chat pays Anthropic at least $30,000 a month versus $600 for Convex.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Convex",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 5691,
+          "text": "Startups using Convex ship faster and hit product-market fit sooner than competitors on traditional stacks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5760,
+      "end": 5850,
+      "title": "Wrap-up on Convex",
+      "summary": "Convex's primitives are small and compose well, like React's hooks and components. Theo urges skeptics who think it's only for side projects not to repeat his four-year mistake.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "React"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Augment Code",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He still keeps it open in big projects to find things, and it explained React's useEffect across 593,962 lines in seconds."
+    },
+    {
+      "t": 2097,
+      "name": "Bolt",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He invested in StackBlitz after seeing Bolt.new early; Bolt grew to millions in revenue and saved StackBlitz from near bankruptcy."
+    }
+  ]
+}

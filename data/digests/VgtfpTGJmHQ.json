@@ -1,0 +1,71 @@
+{
+  "id": "VgtfpTGJmHQ",
+  "tldr": "Cursor 2.0 adds an agents view and its own fast model, Composer, and Theo is very impressed.",
+  "watch": "<b>Skim 4:50–8:00</b> and <b>14:14–21:25</b> for the demos",
+  "summary": "Cursor 2.0 adds an agents view (Cmd+E) for running many agents in parallel, with git worktrees, several models on one task, a new review view and a built-in browser. It also ships Composer 1, Cursor's own model, which Cursor says is four times faster than similarly intelligent models. Composer came out of the Supermaven team and was trained with RL on real engineering tasks. Live, Composer's SnitchBench upgrade to AI SDK v5 mostly worked, though a missing env file and an OpenAI provider error got in the way. Theo, a Cursor investor, says it has become his only way of coding and has him trying more models and writing more tests.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "New agents view.",
+      "text": "Cmd+E toggles between the classic editor and a view for managing parallel agents",
+      "detail": "He says it has been the only way he's coded for a few days."
+    },
+    {
+      "t": 46,
+      "lead": "Theo is a Cursor investor.",
+      "text": "He discloses it and says it has never stopped him being harsh on them",
+      "detail": "His manager Ben called it \"my GPT5 moment\"."
+    },
+    {
+      "t": 178,
+      "lead": "Composer is Cursor's own model.",
+      "text": "Four times faster than similarly intelligent models, most turns under 30 seconds",
+      "detail": "Cheetah was an early version. It comes from the Supermaven team led by Jacob, trained with RL on real tasks in large codebases, and can edit multiple files in parallel."
+    },
+    {
+      "t": 368,
+      "lead": "Several models on one task.",
+      "text": "GPT-5 Codex, Composer and Haiku ran the same prompt in separate worktrees",
+      "detail": "GPT-5 was still planning while Haiku was coding. Composer looped on a failed string replace. Worktrees live in a hidden folder in the user's Cursor directory ([17:00](https://youtu.be/VgtfpTGJmHQ?t=1020))."
+    },
+    {
+      "t": 461,
+      "lead": "The review view is good.",
+      "text": "Per-file Monaco-style diffs you can review in one pass",
+      "detail": "Accepting changes from another worktree later clobbered his files, so he had to stash and rerun ([10:48](https://youtu.be/VgtfpTGJmHQ?t=648))."
+    },
+    {
+      "t": 785,
+      "lead": "The upgrade failures were partly his fault.",
+      "text": "He had removed his environment file, and an OpenAI provider parameter error remained",
+      "detail": "He says he already has a PR where the upgrade worked, and blames LLM nondeterminism for the rough run."
+    },
+    {
+      "t": 854,
+      "lead": "Composer's UI work is solid.",
+      "text": "Built an image generator app from scratch with no lint errors",
+      "detail": "He rates it about as good as Anthropic models and slightly below GPT-5, which is still the best at UI but slowest. He guesses Cursor trained on accepted outputs from users who opted in to share data."
+    },
+    {
+      "t": 1042,
+      "lead": "Priced like GPT-5 Codex.",
+      "text": "Most of his Composer requests cost under a cent",
+      "detail": ""
+    },
+    {
+      "t": 1151,
+      "lead": "The built-in browser works.",
+      "text": "After a restart and a wrong URL, the agent screenshotted the page and fixed the layout",
+      "detail": "It removed the header and centered the output after seeing its first pass was wrong, a loop he used to do by hand."
+    },
+    {
+      "t": 1264,
+      "lead": "It changed how he codes.",
+      "text": "He tries more models and writes more tests to check their output",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

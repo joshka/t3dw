@@ -1,0 +1,65 @@
+{
+  "id": "NeJ6wq2szVs",
+  "tldr": "Dominic Gannaway's new Ripple framework gives Theo the same feeling Solid did when it first appeared.",
+  "watch": "<b>Skim 18:00–27:50</b> for the syntax tour, the first half is framework comparison",
+  "summary": "Dominic Gannaway, who worked on React, Inferno and Svelte 5, built Ripple in under a week. It is a TypeScript-first UI framework with its own .ripple superset language and a component keyword. Markup and TypeScript can nest inside each other freely, and a dollar sign marks anything that updates, including variables, props, class and children. It ships with TypeScript support, a VS Code extension and Prettier on day one, but has no SSR and no global state. Theo likes native if/else and for...of in markup best and plans to join its Discord. He says it understands React's strengths and weaknesses the way Solid did.",
+  "points": [
+    {
+      "t": 186,
+      "lead": "Built in under a week.",
+      "text": "Dominic's ideal Inferno-style framework, and it doesn't use signals",
+      "detail": "Inferno, his earlier React-like framework, is still beaten only by blockdom and Malina on the js-framework-benchmark row test, and is slightly faster than Solid."
+    },
+    {
+      "t": 336,
+      "lead": "JS and TS come before HTML.",
+      "text": "State drives UI, and components can be defined anywhere in a file",
+      "detail": "The .ripple extension adds a component keyword, similar to the component and hook keywords React tried in Flow. Dominic says this gives better DX for both humans and LLMs."
+    },
+    {
+      "t": 515,
+      "lead": "Tooling is ready, SSR isn't.",
+      "text": "TypeScript, VS Code extension and Prettier from day one, but no SSR and a JavaScript codebase",
+      "detail": "The extension isn't on Cursor's Open VSX yet. In the demo, class replaces className and moving state outside a component failed."
+    },
+    {
+      "t": 1006,
+      "lead": "Markup and TypeScript nest both ways.",
+      "text": "TypeScript can hold markup that holds more TypeScript, wherever you want",
+      "detail": "React puts markup inside TypeScript, and Vue and Svelte do the reverse. He puts Ripple at the most permissive end of a scale running from do what you want to \"use our file structure or else\"."
+    },
+    {
+      "t": 1186,
+      "lead": "Dollar sign means it updates.",
+      "text": "Reactive variables, object properties, props, class and children all need the prefix",
+      "detail": "Anything without a dollar sign skips work on the happy path, which he thinks is the right call. Effects need no dependency array, and arrays need Ripple's reactive array type ([20:30](https://youtu.be/NeJ6wq2szVs?t=1230))."
+    },
+    {
+      "t": 1279,
+      "lead": "JSX only inside component bodies.",
+      "text": "You can't assign markup to a variable and reuse it like in React",
+      "detail": ""
+    },
+    {
+      "t": 1304,
+      "lead": "Native if/else in markup is his favorite.",
+      "text": "for...of loops and inline debugger statements work in markup too",
+      "detail": ""
+    },
+    {
+      "t": 1511,
+      "lead": "Element hooks, scoped styles, context.",
+      "text": "@use works like Svelte 5's attach, and context resolves top to bottom",
+      "detail": "Dominic added context while Theo was filming. Event names follow React's style."
+    },
+    {
+      "t": 1674,
+      "lead": "Await works, global state won't.",
+      "text": "Await in markup works inside a try block, global state will get compiler errors",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

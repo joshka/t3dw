@@ -1,0 +1,65 @@
+{
+  "id": "7WunWabAzxc",
+  "tldr": "Theo is skeptical of TanStack DB, which he sees as leaky Electric shape bindings.",
+  "watch": "<b>Skim 17:49–37:39</b> for the TanStack DB critique",
+  "summary": "TanStack Optimistic, now renamed TanStack DB, extends TanStack Query with collections, live queries and optimistic mutations. Theo first argues optimistic updates in React Query are bad because query keys and data types aren't linked, so cache updates break when API shapes change. He compares Convex, whose optimistic updates in T3 Chat are fully type safe and tied to one mutation function. TanStack DB passes the transaction in at call time, so mutation logic and optimistic behavior can drift, and its collections map directly onto Electric SQL's shapes. Theo, an Electric investor, thinks it should be called TanStack shape bindings and only suits people who shape their backend to fit it.",
+  "points": [
+    {
+      "t": 254,
+      "lead": "React Query optimism isn't type safe.",
+      "text": "cancelQueries, getQueryData and setQueryData use string keys with no link to the data's type",
+      "detail": "Invalidating instead means two network round trips. Server-side filters make it worse, since the client can't know if a new to-do passes the filter."
+    },
+    {
+      "t": 458,
+      "lead": "Typed query factories fix the keys.",
+      "text": "React Query Kit or tRPC's integration bind keys to types via a create query call",
+      "detail": "TkDodo's optimistic updates post says you have to recreate server logic on the client, and its examples aren't type safe either."
+    },
+    {
+      "t": 713,
+      "lead": "Convex does it type safely.",
+      "text": "In T3 Chat, localStore.getQuery returns a typed value for the thread title update",
+      "detail": "It still replicates server logic, so a thread found through search wouldn't get the optimistic update."
+    },
+    {
+      "t": 1057,
+      "lead": "TanStack DB adds collections and live queries.",
+      "text": "Collections need a query key, query function, ID getter and a Standard Schema schema",
+      "detail": "Live queries use a new query syntax, which Theo is skeptical of."
+    },
+    {
+      "t": 1240,
+      "lead": "The mutation API leaks.",
+      "text": "useOptimisticMutation gets its transaction passed at call time, so logic can drift",
+      "detail": "In React Query and Convex, a mutation is bound to one function. He calls TanStack DB's approach \"taking the problem with React Query and making it 10 times worse.\""
+    },
+    {
+      "t": 1469,
+      "lead": "The overlay pattern is good.",
+      "text": "Synced data stays immutable and optimistic changes sit on top until the server responds",
+      "detail": "T3 Chat does something similar, caching sidebar threads in local storage to show them on first paint."
+    },
+    {
+      "t": 1701,
+      "lead": "Backend logic is still separate.",
+      "text": "The endpoint, permission checks and row-level security still have to be written",
+      "detail": "He misses T3 Chat's original setup, one gzipped JSON blob per user in Upstash Redis, which broke at multi-megabyte payloads. He says not to copy it ([29:55](https://youtu.be/7WunWabAzxc?t=1795))."
+    },
+    {
+      "t": 1952,
+      "lead": "It's really Electric shape bindings.",
+      "text": "Collections map onto Electric SQL's shapes and shape streams",
+      "detail": "It feels like a funnel to Electric, a company he's invested in and would profit from."
+    },
+    {
+      "t": 2118,
+      "lead": "Too specialized for most apps.",
+      "text": "You have to shape your backend to fit it, the opposite of React Query's async-function model",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

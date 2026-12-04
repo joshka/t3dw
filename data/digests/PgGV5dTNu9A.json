@@ -1,0 +1,71 @@
+{
+  "id": "PgGV5dTNu9A",
+  "tldr": "Databricks bought Neon because AI agents love its cheap databases but its costs had no path forward.",
+  "watch": "<b>Skim 9:06–23:05</b> for the costs, fundraising math and why Neon sold",
+  "summary": "Databricks has agreed to acquire Neon, the serverless Postgres company whose cheap per-PR database branching made it the default for AI app builders like v0, Lovable, Bolt and Replit. Theo says Neon overhired to 130 employees, most of its customers pay $0, and AI tools create 4x more databases than humans do on it while bringing in little revenue. With $129.6M already raised, he guesses Nikita couldn't raise again at a high valuation. PlanetScale went the other way, cutting its free tier and staff to become profitable. Databricks, an enterprise analytics company, gets a way into small teams and AI agents, and Neon users are protected. Theo thinks the 2020s wave of database startups is probably over.",
+  "points": [
+    {
+      "t": 248,
+      "lead": "Postgres struggles with serverless.",
+      "text": "Each serverless request opens its own connection, so pool limits get hit fast",
+      "detail": "On Heroku's free tier with Vercel he was told to buy a $400/month pooling add-on. PlanetScale avoids this with an HTTP layer."
+    },
+    {
+      "t": 383,
+      "lead": "Neon made branching cheap.",
+      "text": "A Postgres rewrite makes individual databases cheap enough for per-PR preview environments",
+      "detail": "Free plan has 10 projects, $20/month gets 100 projects with autoscaling. He calls its uptime \"horrifying,\" though it has improved."
+    },
+    {
+      "t": 546,
+      "lead": "Neon overhired.",
+      "text": "130 employees for 750,000 databases, versus under 40 at PlanetScale and 2 at T3 Chat",
+      "detail": "At an assumed $90k salary that is $11.7M a year in payroll alone."
+    },
+    {
+      "t": 690,
+      "lead": "PlanetScale scales, Turso is cheap.",
+      "text": "Neon sat between PlanetScale's expensive reliable databases and Turso's free but fragile SQLite",
+      "detail": "Turso offers 500 free databases but lost all data on its new AWS deployment and once served users other people's databases."
+    },
+    {
+      "t": 876,
+      "lead": "Only PlanetScale makes money per user.",
+      "text": "Every PlanetScale user pays more than they cost, the average Neon customer pays $0",
+      "detail": "From UploadThing he concludes \"you will never make a successful business charging devs $10 a month.\""
+    },
+    {
+      "t": 993,
+      "lead": "PlanetScale chose profitability.",
+      "text": "Sam Lambert saw in 2023 another higher round was unlikely and cut costs",
+      "detail": "With fake numbers he shows a down round turning an eighth of the company given away into a third. PlanetScale now runs T3 Chat, Square and Cash App."
+    },
+    {
+      "t": 1224,
+      "lead": "AI builders bring Neon databases, not revenue.",
+      "text": "v0, Lovable, Bolt and Replit default to Neon's free tier, creating 4x more databases than humans",
+      "detail": "Neon raised $129.6M. Theo guesses VCs balked when Nikita asked for a high valuation, leaving acquisition as the option."
+    },
+    {
+      "t": 1385,
+      "lead": "Databricks gets small teams.",
+      "text": "An enterprise analytics company with no small-company foothold buys growth among small and AI teams",
+      "detail": "He argues big companies are turning into many small vibe-coding teams, and Neon gets Databricks in with them ([27:15](https://youtu.be/PgGV5dTNu9A?t=1635))."
+    },
+    {
+      "t": 1522,
+      "lead": "Neon cargo-culted a big company.",
+      "text": "Theo makes startups he invests in promise to stay under 10 employees by year end",
+      "detail": "He notes Neon's own posts avoid the word acquisition."
+    },
+    {
+      "t": 1770,
+      "lead": "Niche tools turned out ideal for AI.",
+      "text": "Convex, Cloudflare Workers and Neon built for simple workloads that suit agents",
+      "detail": "Convex keeps the whole backend as typed files. Workers bill CPU time, so a 70-second DeepSeek stream costs about 40 nanoseconds of compute, though SSR is slow."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

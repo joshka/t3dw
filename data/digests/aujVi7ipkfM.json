@@ -1,0 +1,65 @@
+{
+  "id": "aujVi7ipkfM",
+  "tldr": "Create React App is finally marked deprecated, and Theo wants it to refuse to run without a flag.",
+  "watch": "<b>Skim 16:27–24:00</b> for the docs fight and the deprecation, the rest is CRA history",
+  "summary": "Create React App is now officially marked deprecated after Ricky on the React team made it his top priority, five years after Theo first called for killing it. CRA existed because early React needed a bundler, JSX transpiler and linter, and it bundled webpack, Babel and ESLint so beginners could reach hello world. It popularized eject, the in-browser error overlay and fast refresh, but never handled HTML generation, serving or APIs. A Bluesky argument between Tanner Linsley and Joe from the React team over Google still pointing to CRA helped push the change, and CRA still gets about 140,000 invocations a week. Theo says beginners should start with Next.js, pure SPAs should use Vite, and CRA should error out unless run with an explicit flag.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "CRA solved JSX tooling pain.",
+      "text": "It bundled webpack, Babel and ESLint so beginners could try React",
+      "detail": "It left routing, testing and styling to the user. jQuery users had never needed a bundler or compiler, so setting all that up just to try React was rare."
+    },
+    {
+      "t": 406,
+      "lead": "It's broken and silent today.",
+      "text": "Running it fails on React 19 and shows no deprecation warning",
+      "detail": "Ejecting adds almost 2,000 lines of config to the codebase forever. He recalls upgrading webpack 2 to 4 at Twitch as hellish ([8:39](https://youtu.be/aujVi7ipkfM?t=519))."
+    },
+    {
+      "t": 585,
+      "lead": "Chatbots still recommend it.",
+      "text": "T3 Chat suggested create-react-app for starting a new React app",
+      "detail": ""
+    },
+    {
+      "t": 600,
+      "lead": "CRA introduced lasting tools.",
+      "text": "Eject, Dan Abramov's in-browser error overlay, hot reloading and fast refresh",
+      "detail": "Fast refresh keeps component state across edits. He says building Ping's video calls without it would have meant reconnecting to a call on every CSS change."
+    },
+    {
+      "t": 781,
+      "lead": "Use Next.js or Vite instead.",
+      "text": "CRA never handled HTML generation, serving or APIs and was built on webpack hacks",
+      "detail": "react.dev recommends Next.js, Remix (napping), Gatsby (dead) and Expo, with Vite and Parcel at the bottom. For a fully client-side SPA he says to use Vite."
+    },
+    {
+      "t": 1056,
+      "lead": "Tanner and Joe argued over the docs.",
+      "text": "Google still points to CRA; Joe called Tanner's complaint FUD, Theo defended Tanner",
+      "detail": "Theo agrees with Joe that beginners shouldn't be pushed to SPAs and says they should start with Next.js. \"The problem isn't that V isn't mentioned the problem is that new react app on Google still points to create react app as the first result\""
+    },
+    {
+      "t": 1191,
+      "lead": "140,000 runs a week.",
+      "text": "npm trends still show heavy create-react-app use",
+      "detail": "The stats are skewed by a troll who spammed 8 million downloads in a week."
+    },
+    {
+      "t": 1261,
+      "lead": "Make it error out.",
+      "text": "CRA should refuse to run unless passed an I-know-what-I'm-doing flag",
+      "detail": "Tutorials old enough to recommend CRA shouldn't be followed. He says warnings get ignored, so the easy path has to stop leading to CRA."
+    },
+    {
+      "t": 1328,
+      "lead": "CRA is officially deprecated.",
+      "text": "Ricky made it his top priority after five years of complaints",
+      "detail": "Theo wants Ricky to go further with a hard block, since AI chatbots and Google still steer people to CRA."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

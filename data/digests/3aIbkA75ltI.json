@@ -1,0 +1,77 @@
+{
+  "id": "3aIbkA75ltI",
+  "tldr": "No. Shopify says five years of React Native gave faster, more stable apps and portable teams.",
+  "watch": "<b>Skim 6:41–17:07</b> for the results and performance, the rest is Theo's tangents",
+  "summary": "Shopify published a report on five years of React Native, which it adopted to build features once, let engineers work across iOS, Android and web, and stop chasing feature parity. Its apps now run at 99.9% crash-free sessions with screen loads under 500ms. It expected 80% code sharing between iOS and Android and got 95 to 99%. The listed downsides are bad debugging, painful version upgrades and more reliance on third-party libraries, and Shopify still uses native code for hardware, widgets and background sync. Theo agrees throughout, mixes in Twitch stories, and tells native developers to teach React Native teams instead of fighting them.",
+  "points": [
+    {
+      "t": 262,
+      "lead": "Three reasons for switching.",
+      "text": "Write features once, let engineers work across platforms, stop chasing feature parity",
+      "detail": "At Twitch, chat was built by the web team and then separate iOS and Android engineers had to port it, which Theo calls hellish to orchestrate."
+    },
+    {
+      "t": 401,
+      "lead": "Faster and more stable apps.",
+      "text": "99.9% crash-free sessions and screen loads under 500ms across all Shopify apps",
+      "detail": "Shop moved in 2019, Inbox by Q2 2020, point of sale later, with each team picking its own timing. Shopify says native doesn't automatically mean fast and React Native doesn't automatically mean slow ([16:10](https://youtu.be/3aIbkA75ltI?t=970))."
+    },
+    {
+      "t": 515,
+      "lead": "Point of sale needed 2x responsiveness.",
+      "text": "Cashiers use it from muscle memory while talking to customers",
+      "detail": "Theo ranks apps by time spent, from tools touched once up to muscle-memory tools like Neovim and Salesforce, and puts POS at the top. Shopify tested on low-power Android devices because many stores run old phones ([14:38](https://youtu.be/3aIbkA75ltI?t=878))."
+    },
+    {
+      "t": 899,
+      "lead": "95 to 99% shared code.",
+      "text": "Shopify expected 80% code sharing between iOS and Android",
+      "detail": "Theo recalls Shopify saying React Native beat their native POS performance, but couldn't find the quote."
+    },
+    {
+      "t": 1057,
+      "lead": "Hot reloading and TypeScript matter most.",
+      "text": "No multi-minute native compiles, and engineers move between React web and mobile",
+      "detail": "Theo says he's heard of Instagram compile times measured in days. He argues mobile devs fear servers so much \"that Firebase exists\" ([20:15](https://youtu.be/3aIbkA75ltI?t=1215))."
+    },
+    {
+      "t": 1353,
+      "lead": "Share logic, not UI.",
+      "text": "Put state, sync and data fetching in hooks used by both web and mobile",
+      "detail": "He suggests starting with one folder and copy-pasting between the apps."
+    },
+    {
+      "t": 1442,
+      "lead": "Let motivated engineers fix things anywhere.",
+      "text": "Twitch's 3 to 6 month mobile bootcamp produced one Android-only sort change",
+      "detail": "Theo rebuilt the Twitch app in a week and got an HR warning because the mobile team was mad."
+    },
+    {
+      "t": 1621,
+      "lead": "Native developers are still crucial.",
+      "text": "Their taste about navigation and platform conventions is what web devs lack",
+      "detail": "Theo asks them to teach instead of treating it as us versus them. He says he wouldn't wish a React Native version bump on his worst enemy ([31:31](https://youtu.be/3aIbkA75ltI?t=1891))."
+    },
+    {
+      "t": 1958,
+      "lead": "100% React Native is an anti-goal.",
+      "text": "Native fits device hardware, on-device AI, widgets, Watch apps, Siri shortcuts, offline sync",
+      "detail": ""
+    },
+    {
+      "t": 2025,
+      "lead": "Debugging and upgrades still hurt.",
+      "text": "Meta is rewriting the debugger, and third-party reliance grows",
+      "detail": "Theo sees the third-party libraries as a plus, pointing to Expo packages like expo-av."
+    },
+    {
+      "t": 2254,
+      "lead": "Shared libraries came later.",
+      "text": "From late 2023 Shopify pulled identity, monitoring and performance code into shared packages",
+      "detail": "At Twitch, readable username colors were written in C++ to share the math across web, iOS and Android."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,221 @@
+{
+  "video": {
+    "id": "JZ_P5iYhiA4",
+    "title": "Falling in love with “if” in CSS (sorry Tailwind…)",
+    "url": "https://youtu.be/JZ_P5iYhiA4",
+    "date": "2025-07-06",
+    "duration": 1032,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to CSS if()"
+      },
+      {
+        "start": 47,
+        "title": "Sponsor: Frontend Masters"
+      },
+      {
+        "start": 163,
+        "title": "Demoing the if() function"
+      },
+      {
+        "start": 397,
+        "title": "Accessibility with reading-flow"
+      },
+      {
+        "start": 451,
+        "title": "Advanced conditional logic"
+      },
+      {
+        "start": 744,
+        "title": "Combining conditions for UI"
+      },
+      {
+        "start": 971,
+        "title": "Conclusion and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 43,
+      "title": "CSS now has an if function",
+      "summary": "CSS gained a real if function, letting styles compose conditionally where previously you had to apply and remove classes.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "The CSS if function will remove much of the need to toggle classes for conditional styling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 43,
+      "end": 164,
+      "title": "Frontend Masters sponsor read",
+      "summary": "Frontend Masters courses are taught by industry experts like Lydia, Scott Moss, Kevin Powell and ThePrimeagen, with over 200 courses and 25% off via his link.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Frontend Masters",
+        "ThePrimeagen",
+        "Kevin Powell",
+        "Scott Moss"
+      ],
+      "claims": []
+    },
+    {
+      "start": 164,
+      "end": 434,
+      "title": "Una's demo of if with data status",
+      "summary": "Una's video shows cards whose data-status attribute is cast into a custom property with attr(), then if() with style queries sets border, background and grid column. It ships in Chrome 137 and works like a switch statement.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Una Kravets",
+        "Chrome 137",
+        "Tailwind",
+        "clsx"
+      ],
+      "claims": [
+        {
+          "t": 199,
+          "text": "The CSS if function lands in Chrome 137.",
+          "kind": "claim"
+        },
+        {
+          "t": 272,
+          "text": "if() will make class-name helpers like clsx less necessary for Tailwind users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 457,
+      "title": "Reading flow property for accessibility",
+      "summary": "Una explains the new reading-flow property, which makes screen readers follow grid column order when visual order differs from DOM order.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Una Kravets",
+        "Rachel Andrew"
+      ],
+      "claims": [
+        {
+          "t": 411,
+          "text": "reading-flow set to grid columns fixes the mismatch between visual order and DOM source order for screen readers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 457,
+      "end": 688,
+      "title": "Button demo and ordering versus pseudo-classes",
+      "summary": "A demo registers hover, focus-visible and active as global custom properties so if() can pick a button background. He contrasts this with pseudo-class rules where the last-defined rule wins, which breaks when reordered.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 644,
+          "text": "With if(), the first true condition applies, which is clearer than cascade order where later classes override earlier ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 688,
+      "end": 829,
+      "title": "Browser primitives reduce need for frameworks",
+      "summary": "He argues if() makes browser primitives composable enough to reduce framework reliance, works in inline styles, and can branch on media features like pointer or OKLCH support instead of media wrappers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Google",
+        "Tailwind Merge"
+      ],
+      "claims": [
+        {
+          "t": 688,
+          "text": "If Google wants frameworks to be less necessary, CSS if is one of the best steps it can take.",
+          "kind": "claim"
+        },
+        {
+          "t": 712,
+          "text": "if() works inside inline styles, avoiding conflicts with stylesheet classes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 829,
+      "end": 966,
+      "title": "Mixing status and overdue conditions",
+      "summary": "He shows the old attribute-selector version needing the card class defined four times, then edits the demo so overdue cards get a red border unless status is complete, controlled by condition order.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 877,
+          "text": "if() lets one property check different attributes in a chosen priority order.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 966,
+      "end": 1032,
+      "title": "Excitement for CSS but staying on Tailwind",
+      "summary": "Chat says this makes them want to write CSS again, and inline styles get more useful. He still plans to stick with Tailwind because his team and AI agents are good at it.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1012,
+          "text": "He will keep using Tailwind for now because his team and agents work well with it.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 43,
+      "name": "Frontend Masters",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Over 200 courses taught by industry experts he knows personally, cheap team seats, and 25% off with his link."
+    }
+  ]
+}

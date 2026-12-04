@@ -1,0 +1,53 @@
+{
+  "id": "1-geGEYEw7g",
+  "tldr": "A Spanish judge lets La Liga block shared Cloudflare and Vercel IPs during football games.",
+  "watch": "<b>Skim 12:10–17:50</b> for the ruling and his takeaways",
+  "summary": "A Spanish judge granted La Liga's demand that every Spanish ISP block any IP address it flags for piracy. Cloudflare and Vercel share each IP across many customers because IPv4 addresses have run out, so unrelated sites go dark whenever a football game is on. That includes T3 Chat, government services and airline sites. Telefonica owns the sports rights and is also Spain's biggest ISP. The judge dismissed appeals from Cloudflare and RootedCON. Theo calls the judge corrupt or incompetent and says illegal content should be handled at the host, not the IP address.",
+  "points": [
+    {
+      "t": 45,
+      "lead": "Spain blocks Cloudflare during football.",
+      "text": "Cloudflare runs on about 20.5% of websites, and Vercel is hit the same way",
+      "detail": ""
+    },
+    {
+      "t": 166,
+      "lead": "IPv4 addresses have run out.",
+      "text": "Hosts put many domains on one IP, and IPv6 still lacks ISP support",
+      "detail": "He shows marker.com and unduck.link resolving to the same Vercel IP. IPv6 has 2^128 addresses, but most ISPs don't support it, so sites still need IPv4."
+    },
+    {
+      "t": 438,
+      "lead": "Cloudflare shares IPs across customers.",
+      "text": "Its DOS protection puts bot checks in front of sites, and many sites depend on it",
+      "detail": "He guesses half or more of the sites he visits use Cloudflare or Vercel, and T3 Chat relies on them."
+    },
+    {
+      "t": 528,
+      "lead": "Each takedown layer is less precise.",
+      "text": "Lawyers can go after the streamer, then Twitch, then Cloudflare",
+      "detail": "He builds on his H.IO takedown video, his most popular, where a DNS provider took down a whole site over one game."
+    },
+    {
+      "t": 753,
+      "lead": "A judge ordered ISPs to block flagged IPs.",
+      "text": "Every Spanish ISP must block any IP that La Liga reports for piracy",
+      "detail": "Telefonica owns the sports channels and is the most popular ISP in Spain. During games T3 Chat, government services and airline sites can be unreachable ([14:24](https://youtu.be/1-geGEYEw7g?t=864))."
+    },
+    {
+      "t": 955,
+      "lead": "He wants IPv6 and judges who understand tech.",
+      "text": "Dedicated IPs would avoid the collateral damage, and Spaniards should use a VPN",
+      "detail": "He compares it to a Texas court where patent trolls file because the judges don't understand technology. He also tells Spaniards to speak up and keep Telefonica from seeing their traffic."
+    },
+    {
+      "t": 1069,
+      "lead": "The judge dismissed Cloudflare's appeal.",
+      "text": "RootedCON's appeal was dismissed too, so La Liga keeps blocking unrelated IPs",
+      "detail": "He says the judge is \"either corrupt or stupid\" and that illegal content should be dealt with at the point of hosting."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

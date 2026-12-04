@@ -1,0 +1,602 @@
+{
+  "video": {
+    "id": "kEPLuEjVr_4",
+    "title": "So close to Opus at 1/10th the price (GLM-4.7 and Minimax M2.1 showdown)",
+    "url": "https://youtu.be/kEPLuEjVr_4",
+    "date": "2025-12-24",
+    "duration": 2979,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to new models"
+      },
+      {
+        "start": 88,
+        "title": "GLM 4.7 features & testing"
+      },
+      {
+        "start": 369,
+        "title": "Minimax M2.1 features"
+      },
+      {
+        "start": 778,
+        "title": "Building with GLM 4.7"
+      },
+      {
+        "start": 1476,
+        "title": "Building with Minimax M2.1"
+      },
+      {
+        "start": 1883,
+        "title": "Model comparison and pricing"
+      },
+      {
+        "start": 2063,
+        "title": "UI design capability testing"
+      },
+      {
+        "start": 2424,
+        "title": "Advanced UI design with Anthropic"
+      },
+      {
+        "start": 2795,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Two new open models over the holidays",
+      "summary": "GLM 4.7 and MiniMax M2.1 dropped from competing labs during holiday week, echoing DeepSeek's end-of-year releases last year. Theo rejects claims that they beat Opus 4.5, says they are still impressive, and notes he spent two days testing them in Kilo Code and OpenCode.",
+      "kind": "intro",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GLM 4.7",
+        "MiniMax M2.1",
+        "Opus 4.5",
+        "DeepSeek",
+        "Kilo Code",
+        "OpenCode"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Neither GLM 4.7 nor MiniMax M2.1 is better than Opus 4.5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 252,
+      "title": "GLM 4.7 announced features and benchmarks",
+      "summary": "Z.ai pitches GLM 4.7 as a coding model with gains over 4.6 on SWE-bench, SWE-bench Multilingual and Terminal Bench (up to 41), plus better UI output, tool use and HLE scores. Its benchmarks sit roughly level with GPT-5.1 High and ahead of Sonnet 4.5, while Gemini 3 Pro tops reasoning benches, which Theo says shows benches shouldn't be trusted because 3 Pro is miserable to use.",
+      "kind": "point",
+      "topics": [
+        "glm-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GLM 4.7",
+        "GLM 4.6",
+        "DeepSeek 3.2",
+        "Sonnet 4.5",
+        "GPT-5.1",
+        "Gemini 3 Pro",
+        "SWE-bench",
+        "Terminal Bench"
+      ],
+      "claims": [
+        {
+          "t": 207,
+          "text": "Gemini 3 Pro winning reasoning benchmarks shows benchmarks shouldn't be trusted much, since it is miserable to actually use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 252,
+      "end": 365,
+      "title": "GLM 4.7 design demos, Skate Bench, model size",
+      "summary": "GLM 4.7's demo websites look more unique than 4.6's generic output. On Theo's skateboarding trick bench it scored 66%, the highest open-weight score and above DeepSeek 3.2, while MiniMax M2.1 did poorly; the weights are 717 GB for a 358B parameter model, too big for consumer hardware.",
+      "kind": "point",
+      "topics": [
+        "glm-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GLM 4.7",
+        "Skate Bench",
+        "DeepSeek 3.2",
+        "MiniMax M2.1",
+        "Hugging Face"
+      ],
+      "claims": [
+        {
+          "t": 275,
+          "text": "GLM 4.7 scored 66% on Skate Bench, the highest of any open-weight model.",
+          "kind": "claim"
+        },
+        {
+          "t": 320,
+          "text": "GLM 4.7's weights are 717 GB and even compressed versions are over 300 GB.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 365,
+      "end": 452,
+      "title": "MiniMax M2.1 early access and bias disclosure",
+      "summary": "MiniMax gave Theo early access and a free $50/month subscription, though he mostly used OpenRouter. He says he likes the teams at Z.ai, Moonshot and MiniMax more than the big labs, calls Kimi K2 his favorite chat model, and notes M2.1 now targets Rust, Go, TypeScript and other languages beyond Python.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "theo-channel"
+      ],
+      "things": [
+        "MiniMax M2.1",
+        "MiniMax",
+        "Z.ai",
+        "Moonshot",
+        "Kimi K2",
+        "OpenRouter",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 429,
+          "text": "Earlier MiniMax models focused on Python, which is why they benchmarked well but were bad for Theo's TypeScript work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 452,
+      "end": 499,
+      "title": "Tencent benchmark finds Elixir best language",
+      "summary": "A Tencent benchmark comparing model performance across programming languages put Elixir at 97.5%, far above Python at 65%, TypeScript at 61.3%, JavaScript at 60.9% and Ruby at 81%. Theo offers a dedicated video on it.",
+      "kind": "tangent",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Tencent",
+        "Elixir",
+        "Python",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 452,
+          "text": "In Tencent's benchmark models performed best in Elixir at 97.5%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 499,
+      "end": 656,
+      "title": "MiniMax M2.1 claimed improvements and harness support",
+      "summary": "MiniMax claims better office-style instruction following, more concise answers, and generalization across harnesses like Kilo Code, OpenCode and Claude Code. Theo wants a tool to swap between stock and modified Claude Code configs, and dismisses the claim that M2.1 beats Sonnet 4.5 and approaches Opus, noting their Vibe Bench compares against GLM 4.6.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local",
+        "harnesses"
+      ],
+      "things": [
+        "MiniMax M2.1",
+        "Claude Code",
+        "Kilo Code",
+        "OpenCode",
+        "Vibe Bench",
+        "Sonnet 4.5",
+        "GLM 4.6"
+      ],
+      "claims": [
+        {
+          "t": 521,
+          "text": "M2.1 responses are noticeably more concise than before.",
+          "kind": "claim"
+        },
+        {
+          "t": 612,
+          "text": "MiniMax's claim that M2.1 outperforms Sonnet 4.5 and approaches Opus is overstated.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 656,
+      "end": 838,
+      "title": "Archive feature test setup in OpenCode",
+      "summary": "Theo reruns a T3 Chat thread-archive feature that Opus 4.5 built easily in Cursor, this time in OpenCode with GLM 4.7 (free there for now). M2.1 weights are expected on Christmas Day, and he shows OpenCode's sidebar, TypeScript LSP and oxlint feedback, and explore sub-agents.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "model-comparisons"
+      ],
+      "things": [
+        "OpenCode",
+        "GLM 4.7",
+        "MiniMax M2.1",
+        "Opus 4.5",
+        "T3 Chat",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 747,
+          "text": "MiniMax M2.1 weights are expected to be released on Christmas Day.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 838,
+      "end": 1093,
+      "title": "GLM 4.7 struggles building archive feature",
+      "summary": "GLM 4.7's first run took an hour, wrote a flawed plan, repeatedly broke React code, duplicated code, failed edit tool calls, and confused tRPC with Convex despite the prompt. A manual compaction at 80k tokens broke generation; the result worked only after steering and had poor UI with no URL state.",
+      "kind": "demo",
+      "topics": [
+        "glm-models"
+      ],
+      "things": [
+        "GLM 4.7",
+        "OpenCode",
+        "Convex",
+        "tRPC",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 932,
+          "text": "GLM 4.7 loses track of the original prompt as context grows.",
+          "kind": "claim"
+        },
+        {
+          "t": 838,
+          "text": "Don't run manual context compaction in OpenCode during a generation because it breaks it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1093,
+      "end": 1402,
+      "title": "MiniMax M2.1 builds archive feature cheaply",
+      "summary": "M2.1 in OpenCode used about 66k tokens and cost about 4 cents, under 10 cents in total, finishing in about 7 minutes. It hit repeated edit tool string-match errors and missed hiding archived threads, then fixed a has-archived-threads bug after an LSP type error, ending with a working feature.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "harnesses"
+      ],
+      "things": [
+        "MiniMax M2.1",
+        "OpenCode",
+        "Opus",
+        "Claude Code",
+        "Dax"
+      ],
+      "claims": [
+        {
+          "t": 1204,
+          "text": "Different models need different system prompts and harness tweaks, contrary to Dax's view.",
+          "kind": "claim"
+        },
+        {
+          "t": 1316,
+          "text": "LSP support is valuable because models can fix errors they are shown.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1402,
+      "end": 1470,
+      "title": "MiniMax handles long tasks better than GLM",
+      "summary": "M2.1 planned well, followed its plan, and ran 20 minutes on over 400 lines without losing instructions. GLM 4.7 needs tasks broken into small pieces; Theo calls M2.1 a Walmart-brand Opus.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "long-running-agents"
+      ],
+      "things": [
+        "MiniMax M2.1",
+        "GLM 4.7",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 1424,
+          "text": "GLM 4.7 needs work broken into small tasks, while MiniMax M2.1 can run long tasks with occasional reminders.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1470,
+      "end": 1675,
+      "title": "MiniMax plan in Kilo Code architect mode",
+      "summary": "In Kilo Code, M2.1 wrote a markdown plan file in the repo, noticed the existing visibility field in the schema, and split backend, frontend and UI phases, though it included current-state analysis and too much code. Theo discloses Kilo has sponsored before and notes Kilo and Cursor index the codebase while OpenCode relies on tool calls.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Kilo Code",
+        "MiniMax M2.1",
+        "Cursor",
+        "OpenCode",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1652,
+          "text": "Cursor indexes the codebase and uses custom search, while OpenCode gets context only through tool calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1675,
+      "end": 1837,
+      "title": "Hosting speeds and running M2 locally",
+      "summary": "On OpenRouter, M2.1 runs about 75 TPS via MiniMax; GLM 4.7 hits over 150 TPS on Z.ai but as low as 8 on other hosts. MiniMax M2 is 229B with 10B active versus GLM's 358B with 32B active, and a 78 GB GGUF of M2 ran at about 35 TPS on Theo's 128 GB MacBook.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenRouter",
+        "MiniMax M2",
+        "MiniMax M2.1",
+        "GLM 4.7",
+        "Z.ai",
+        "Novita",
+        "Perplexity"
+      ],
+      "claims": [
+        {
+          "t": 1745,
+          "text": "MiniMax activates 10B parameters versus GLM 4.7's 32B, which helps it run faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 1793,
+          "text": "MiniMax M2 runs at about 35 tokens per second on a 128 GB MacBook.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1837,
+      "end": 1906,
+      "title": "Kilo thread dies, Opus comparison",
+      "summary": "The Kilo run failed with a tool-ID-not-found error halfway through phase two after spending 40 cents, killing the thread. Opus handled the same task straight through in Cursor and well in OpenCode.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "model-comparisons"
+      ],
+      "things": [
+        "Kilo Code",
+        "MiniMax M2.1",
+        "Opus",
+        "Cursor",
+        "OpenCode",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1884,
+          "text": "Try MiniMax with Claude Code as they recommend, since their plans are cheap.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1906,
+      "end": 2068,
+      "title": "Price comparison against Opus and Sonnet",
+      "summary": "Opus 4.5 costs $5 in and $25 out per million tokens, Sonnet 4.5 $3 and $15, GLM 4.7 $0.40 and $1.50, and MiniMax M2.1 $0.30 and $1.20. Theo calls M2.1 roughly Opus 4.1 quality at a 60th the price, cheaper even than Gemini 3 Flash at $0.50 and $3, while warning these models emit more tokens.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Opus 4.1",
+        "Sonnet 4.5",
+        "GLM 4.7",
+        "MiniMax M2.1",
+        "Gemini 3 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1906,
+          "text": "Cheaper per-token prices don't fully translate since these models generate more tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 1978,
+          "text": "MiniMax M2.1 is about 1/20th the price of Opus 4.5 and performs similarly to Opus 4.1.",
+          "kind": "claim"
+        },
+        {
+          "t": 2024,
+          "text": "Prices may fall further as other hosts serve the open weights.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2068,
+      "end": 2342,
+      "title": "Image gen studio UI test",
+      "summary": "GLM 4.7 used npm in a Bun project, got stuck running dev servers, and produced a broken compressed layout. MiniMax took 7 minutes 59 seconds and about 1 cent for nearly 400 lines, producing a decent but unremarkable UI below Opus, GPT and Gemini 3.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "model-comparisons"
+      ],
+      "things": [
+        "GLM 4.7",
+        "MiniMax M2.1",
+        "OpenCode",
+        "Bun",
+        "Opus",
+        "Gemini 3"
+      ],
+      "claims": [
+        {
+          "t": 2093,
+          "text": "GLM 4.7 is better for non-coding uses like tool calling and object generation, while MiniMax is better at long tasks.",
+          "kind": "claim"
+        },
+        {
+          "t": 2320,
+          "text": "MiniMax wrote almost 400 lines of code for 1 cent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2342,
+      "end": 2567,
+      "title": "Mixing models by strength and cost",
+      "summary": "Theo uses Opus for most work and GPT-5.2 extra high for deep planning and tricky CSS. He tries MiniMax as the general model with GLM 4.7 as UI specialist in Kilo, and suggests using cheap models for implementation and Opus with the frontend skill only for marketing pages.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "Opus 4.5",
+        "GPT-5.2",
+        "MiniMax M2.1",
+        "GLM 4.7",
+        "Kilo Code"
+      ],
+      "claims": [
+        {
+          "t": 2365,
+          "text": "GPT-5.2 is still better than Opus at planning and complex CSS and spatial layout.",
+          "kind": "claim"
+        },
+        {
+          "t": 2522,
+          "text": "Use a cheap model like MiniMax for general work and spend on Opus only for front-end UI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2567,
+      "end": 2750,
+      "title": "GLM restyle and Opus design skill results",
+      "summary": "GLM's restyle of the MiniMax app looked cleaner and minimal, but Kilo then broke, and GLM's own OpenCode version had a broken layout and a hardcoded data URL background. Opus with Anthropic's frontend design skill made a striking but overdone site for about $1 in 4 minutes.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "model-comparisons"
+      ],
+      "things": [
+        "GLM 4.7",
+        "Kilo Code",
+        "OpenCode",
+        "Opus",
+        "Claude Code",
+        "MiniMax M2.1"
+      ],
+      "claims": [
+        {
+          "t": 2634,
+          "text": "GLM 4.7's UI ability is weaker than its showcase suggests.",
+          "kind": "claim"
+        },
+        {
+          "t": 2727,
+          "text": "A feature costs 10 to 40 cents with MiniMax versus about 10x more with Opus for design.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2750,
+      "end": 2792,
+      "title": "T3 Chat promo code",
+      "summary": "Theo plugs T3 Chat as the best UI for chatting with models like Gemini 3, Nano Banana and Kimi K2, offering the first month for $1 instead of $8 with code cheap bastard.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "Gemini 3",
+        "Nano Banana",
+        "Kimi K2"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2792,
+      "end": 2905,
+      "title": "Frontend design skill and Claude Code repo",
+      "summary": "The frontend design skill is about 900 tokens telling the model to avoid Inter, Roboto and purple gradients, which Theo says reveals model habits. He notes the Claude Code GitHub repo with ~50k stars doesn't contain its source, and Claude Code is the only major closed-source CLI with record DMCAs after a source map leak.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2838,
+          "text": "Reading Anthropic's skills shows how its models misbehave by default.",
+          "kind": "claim"
+        },
+        {
+          "t": 2883,
+          "text": "Claude Code is the only major coding CLI that is still closed source.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2905,
+      "end": 2990,
+      "title": "Verdict on GLM 4.7 and MiniMax M2.1",
+      "summary": "GLM 4.7 is good at focused small tasks and MiniMax M2.1 can run long; both cut costs sharply. Theo recommends them with OpenCode for budget users and says this performance seemed impossible 6 months ago.",
+      "kind": "outro",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GLM 4.7",
+        "MiniMax M2.1",
+        "OpenCode",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2929,
+          "text": "Budget users should try these open-weight models with tools like OpenCode.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": []
+}

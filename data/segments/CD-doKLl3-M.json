@@ -1,0 +1,413 @@
+{
+  "video": {
+    "id": "CD-doKLl3-M",
+    "title": "Why Microsoft deleted this extension from MILLIONS of computers",
+    "url": "https://youtu.be/CD-doKLl3-M",
+    "date": "2025-03-02",
+    "duration": 3135,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The VS Code theme drama"
+      },
+      {
+        "start": 218,
+        "title": "Defining malicious software"
+      },
+      {
+        "start": 491,
+        "title": "The timeline of developer conflict"
+      },
+      {
+        "start": 868,
+        "title": "The escalation and removal"
+      },
+      {
+        "start": 1297,
+        "title": "Analyzing the developer's behavior"
+      },
+      {
+        "start": 1793,
+        "title": "Intent vs. stupidity"
+      },
+      {
+        "start": 2045,
+        "title": "The psychology of internet fame"
+      },
+      {
+        "start": 3001,
+        "title": "Community call to action"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "VS Code removes Material Theme",
+      "summary": "The VS Code team deleted the Material Theme from the marketplace and uninstalled it from millions of devices. Theo says he spent 40+ hours over 4 days researching it, then plugs T3 Chat at $8 a month with a free code for the first 100 people because there is no sponsor.",
+      "kind": "intro",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "VS Code",
+        "Material Theme",
+        "Mattia",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 90,
+      "end": 202,
+      "title": "Background on Mattia and Theo's fork",
+      "summary": "A VS Code team member sent Theo a Hacker News thread because he maintains a fork of the theme. Mattia had closed-sourced the theme, threatened to sue Zed and Sublime Text over forks, and built a theme with generators that spawn processes and read the file system.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "security"
+      ],
+      "things": [
+        "Mattia",
+        "Material Theme",
+        "Zed",
+        "Sublime Text",
+        "Hacker News",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 180,
+          "text": "The Material Theme codebase uses generators with process spawning and file system access instead of plain JSON hex codes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 202,
+      "end": 427,
+      "title": "Signs of a malicious extension",
+      "summary": "Extensions have broad access, so Theo lists three signs of malware: requesting access it doesn't need, depending on packages it doesn't need, and obfuscating code. He cites the xz utils hack and says JavaScript obfuscation can make code around 80% slower.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "xz utils",
+        "Chrome",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "A theme that spawns child processes or reads the file system is very likely doing something malicious.",
+          "kind": "claim"
+        },
+        {
+          "t": 384,
+          "text": "Heavy JavaScript obfuscation can make code up to 80% slower, so nobody does it without something to hide.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 427,
+      "end": 543,
+      "title": "Obfuscated code and malice versus stupidity",
+      "summary": "Theo shows the theme's obfuscated bundle with parseInt-style calls rebuilding basic strings. He says this combination almost always means malice but invokes Hanlon's razor, arguing Mattia may just be incompetent.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Mattia",
+        "Material Theme"
+      ],
+      "claims": [
+        {
+          "t": 450,
+          "text": "Software that requests unneeded access, adds risky dependencies and obfuscates its code is almost certainly malicious.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 543,
+      "end": 744,
+      "title": "How the license change drama unfolded",
+      "summary": "Mattia had made about $10,000 through Open Collective, then dropped the Apache 2 license and rewrote the commit history to sell the theme. He attacked Zed in a dev.to post, Theo forked the last open source version, and Mattia began obfuscating his code generators.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mattia",
+        "Open Collective",
+        "Zed",
+        "Sublime Text",
+        "dev.to",
+        "Material Theme"
+      ],
+      "claims": [
+        {
+          "t": 655,
+          "text": "Changing a project's license cannot revoke the license on old versions contributed by many people, so forks are legitimate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 744,
+      "end": 908,
+      "title": "Removal reason and the response he could have given",
+      "summary": "The Equinusocio extensions were removed on February 26 for heavily obfuscated code and unreasonable dependencies including child process spawning. Theo describes how a calm appeal, removing the dependencies, and publishing source could have redeemed him.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "VS Code Marketplace",
+        "Equinusocio",
+        "Mattia"
+      ],
+      "claims": [
+        {
+          "t": 815,
+          "text": "Theo and others auditing the bundle found bad practices but nothing explicitly malicious yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 908,
+      "end": 1065,
+      "title": "Mattia's actual response and conspiracy claims",
+      "summary": "Mattia republished the repo 8 or 9 times, created over 500 GitHub accounts and republished under four names. He blamed Theo's video and claimed Theo conspired with the VS Code team, though the person who contacted Theo was a stranger checking his fork.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "Mattia",
+        "GitHub",
+        "VS Code",
+        "Isidor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1065,
+      "end": 1176,
+      "title": "Theo's overnight audit of his fork",
+      "summary": "Theo told the VS Code team to remove his fork without asking if they found malware, audited it until 5am, and stripped changelog, analytics, Open Collective and HTML rendering code that pulled two-sentence release notes from a Sanity CMS.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "VS Code",
+        "Sanity",
+        "Open Collective"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1176,
+      "end": 1315,
+      "title": "Icon theme was the risky one",
+      "summary": "The VS Code team found the Material Icon Theme, also published by Mattia, was the most potentially malicious package. Mattia's new marketplace issue was edited 24 times in 10 hours, repeatedly adding and removing a clown emoji next to Theo's name.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Material Icon Theme",
+        "Mattia",
+        "VS Code Marketplace"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1315,
+      "end": 1500,
+      "title": "Every step Mattia got wrong",
+      "summary": "Theo lists the sequence: going after Sublime Text, borrowing Google's Material name, changing the license without consent, force-pushing away all contributor history, and attacking Zed. He wrote a blog post so searches for Mattia surface this, as he did with the Faker.js author.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mattia",
+        "Sublime Text",
+        "Google",
+        "Zed",
+        "Faker.js",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1500,
+      "end": 1779,
+      "title": "The open source maintainer spiral",
+      "summary": "Theo describes a common pattern where a maintainer feels underpaid, attacks others, obfuscates, begs for money, blames everyone, then ships malware as with Faker.js. He says he is 50/50 on whether this was malware and would unlist his videos if Mattia apologized.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "security"
+      ],
+      "things": [
+        "Faker.js",
+        "Mattia",
+        "Open Collective"
+      ],
+      "claims": [
+        {
+          "t": 1545,
+          "text": "Theo is 50/50 on whether the package was actually malware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1779,
+      "end": 2013,
+      "title": "Why the history justifies assuming malice",
+      "summary": "Theo draws a line at the removal and uses an analogy of an activist who harassed gas car drivers then showed up at a mechanic job with weapons. The behavior pattern and the history each alone justify assuming malware, unless Mattia is extremely stupid.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "Mattia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2013,
+      "end": 2290,
+      "title": "Humans can't handle internet-scale negativity",
+      "summary": "Theo cuts to an earlier recording arguing people evolved to know 20 to 30 people and weigh negatives heavily, like avoiding berries after one bad one. The internet enlarges the circle and the negative share, which drives people mad.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 2290,
+      "end": 2562,
+      "title": "Mattia's addiction to attention and entitlement",
+      "summary": "Theo theorizes Mattia got hooked on praise from millions of installs, felt entitled to money, and blamed others when interest faded. His harassment then brought far more negativity, which he redirected into blaming Theo.",
+      "kind": "tangent",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mattia",
+        "Material Theme"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2562,
+      "end": 2700,
+      "title": "Unnamed maintainer hit by a pile-on",
+      "summary": "Theo describes a prominent maintainer of a widely installed dependency who defended his project, got called bad faith by another influencer, and suddenly faced hundreds of negative comments. He says going from 5 critics in 30 years to 500 in 30 minutes shuts the brain down.",
+      "kind": "tangent",
+      "topics": [
+        "be-nice",
+        "open-source"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 2700,
+      "end": 2857,
+      "title": "How Theo copes with negativity",
+      "summary": "Theo says he mentally erases negative feedback and instead listens to people he respects such as Ryan Carniato, Tanner Linsley and Fred Schott. He recommends going offline and spending time with real friends, like his skateboarding friends, rather than caving to the mob.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel",
+        "be-nice"
+      ],
+      "things": [
+        "Ryan Carniato",
+        "Tanner Linsley",
+        "Fred Schott",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 2812,
+          "text": "When targeted by a pile-on, step away from the internet and spend time with people you know offline.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2857,
+      "end": 2993,
+      "title": "Why people stay in the negative circle",
+      "summary": "Some people have no offline friends or fear harm to their project; Theo called the unnamed maintainer and told him to go offline for a week or two. He says Mattia lacks such support and blames Theo instead, and chat summarizes it as go touch grass.",
+      "kind": "tangent",
+      "topics": [
+        "be-nice"
+      ],
+      "things": [
+        "Mattia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2993,
+      "end": 3062,
+      "title": "Report malicious extensions to VS Code",
+      "summary": "A VS Code team member asked viewers to report abuse when they see suspicious marketplace extensions. Theo praises the VS Code team's responsiveness and contrasts it with the Chrome extension team.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "VS Code Marketplace",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 3016,
+          "text": "Viewers should download extension code, check it, and report anything suspicious even if unsure.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3062,
+      "end": 3140,
+      "title": "Wrap-up and catching bad actors early",
+      "summary": "Theo says it's probably not malware but still alarming, suggests picking a different theme, and urges calling out maintainers who delete history and threaten lawsuits before they spiral further.",
+      "kind": "outro",
+      "topics": [
+        "open-source",
+        "security"
+      ],
+      "things": [
+        "Material Theme"
+      ],
+      "claims": [
+        {
+          "t": 3086,
+          "text": "Users should pick a different theme than Material Theme.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": []
+}

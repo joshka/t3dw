@@ -1,0 +1,421 @@
+{
+  "video": {
+    "id": "CvXsGWDozRw",
+    "title": "JavaScript is fast enough (don't rewrite your code)",
+    "url": "https://youtu.be/CvXsGWDozRw",
+    "date": "2025-04-21",
+    "duration": 2091,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to JS rewrites"
+      },
+      {
+        "start": 38,
+        "title": "Sponsor: G2I"
+      },
+      {
+        "start": 157,
+        "title": "Skepticism and personal bias"
+      },
+      {
+        "start": 255,
+        "title": "JavaScript performance potential"
+      },
+      {
+        "start": 347,
+        "title": "The fallacy of the rewrite"
+      },
+      {
+        "start": 449,
+        "title": "Rewrites and performance insights"
+      },
+      {
+        "start": 543,
+        "title": "Bytecode caching and JIT"
+      },
+      {
+        "start": 722,
+        "title": "Node script performance"
+      },
+      {
+        "start": 868,
+        "title": "Community and debuggability"
+      },
+      {
+        "start": 1051,
+        "title": "Patching dependencies"
+      },
+      {
+        "start": 1161,
+        "title": "Barriers to contribution"
+      },
+      {
+        "start": 1333,
+        "title": "TypeScript and debugging"
+      },
+      {
+        "start": 1472,
+        "title": "React Native and ecosystems"
+      },
+      {
+        "start": 1723,
+        "title": "Rust versus Go"
+      },
+      {
+        "start": 1790,
+        "title": "Final thoughts on JS tooling"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 30,
+      "title": "Should JS tools be rewritten in Rust",
+      "summary": "Opens with the question of whether JavaScript is too slow for Electron apps, backends and tooling, and whether Rust rewrites are worth the lost velocity.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Electron"
+      ],
+      "claims": []
+    },
+    {
+      "start": 30,
+      "end": 157,
+      "title": "G2I hiring sponsor read",
+      "summary": "Sponsor read for G2I, which claims 8,000+ experienced engineers, video pre-interviews, 7 days from interview to first PR, and Shop Monkey hiring 17 engineers in 60 days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I",
+        "Shop Monkey",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 251,
+      "title": "Nolan Lawson's bias as a JS developer",
+      "summary": "Reads Nolan Lawson's article opening, where the author admits his investment in JavaScript skills; Theo praises the honesty and corrects himself that Servo is a rendering engine, not a JS runtime.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nolan Lawson",
+        "Servo",
+        "Rust",
+        "Zig",
+        "Go",
+        "Elixir"
+      ],
+      "claims": []
+    },
+    {
+      "start": 251,
+      "end": 340,
+      "title": "Low-hanging fruit in JS performance",
+      "summary": "Marvin Hagemeister, creator of Preact, sped up ESLint and Tailwind by avoiding needless type conversions and nested function creation; a Tailwind class-name parse went from 400ms to 92ms.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Marvin Hagemeister",
+        "Preact",
+        "ESLint",
+        "Tailwind",
+        "WASM"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "A Tailwind class-name parsing path dropped from 400ms to 92ms through JS-only optimizations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 543,
+      "title": "Rewrites are faster because they're rewrites",
+      "summary": "New tools like Rolldown, Oxlint, Biome and Turbopack benefit from a settled API surface and existing test suites; Theo argues fast JS beats slow JS, and plays a Ryan Carniato clip on the fallacy of the rewrite.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rolldown",
+        "Rollup",
+        "Oxlint",
+        "ESLint",
+        "Biome",
+        "Prettier",
+        "Turbopack",
+        "Webpack",
+        "Ryan Carniato",
+        "SolidJS",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "A rewrite fixes most performance problems regardless of language; it could have been done in JS.",
+          "kind": "claim"
+        },
+        {
+          "t": 521,
+          "text": "Ryan Carniato's streams are worth watching every Friday.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 543,
+      "end": 869,
+      "title": "Bytecode cache and JIT advantages",
+      "summary": "Browsers cache bytecode and JIT hot functions, which Node scripts mostly miss; Vercel cut cold starts up to 27% with bytecode caching, Node's compile cache env var helps CLIs, and a JS BlurHash matched the Rust WASM version by the fifth iteration.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Node.js",
+        "V8",
+        "Joyee Cheung",
+        "PHP",
+        "BlurHash",
+        "Porffor",
+        "Canadahonk",
+        "test262"
+      ],
+      "claims": [
+        {
+          "t": 612,
+          "text": "Vercel reduced cold starts by up to 27% by caching bytecode.",
+          "kind": "claim"
+        },
+        {
+          "t": 730,
+          "text": "Setting NODE_COMPILE_CACHE lets Node cache bytecode and speeds up spinning up scripts.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 774,
+          "text": "The JS BlurHash library caught up to the Rust WASM version after about five iterations due to JIT.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 869,
+      "end": 1163,
+      "title": "JS as a working-class language",
+      "summary": "Crossing in and out of WASM costs enough to erase gains; JS is a necessary default for browser apps, which makes contributing and patching dependencies easy, with patch-package at 2.6 million weekly installs.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "WASM",
+        "HTMX",
+        "Matteo Collina",
+        "Fastify",
+        "patch-package",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1095,
+          "text": "patch-package gets about 2.6 million installs a week.",
+          "kind": "claim"
+        },
+        {
+          "t": 1095,
+          "text": "No other language community has a comparable culture of patching dependencies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1163,
+      "end": 1394,
+      "title": "Webpack vs esbuild contributor charts",
+      "summary": "Webpack has eight contributors with 100+ commits while esbuild's Evan Wallace has nearly 4,000 and the next has 16, because few JS devs know Go; Vite has a healthy chart, and chat notes OXC in Rust has many contributors.",
+      "kind": "demo",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "Webpack",
+        "esbuild",
+        "Evan Wallace",
+        "Vite",
+        "Rollup",
+        "Go",
+        "OXC"
+      ],
+      "claims": [
+        {
+          "t": 1233,
+          "text": "esbuild gets few contributions because it is written in Go, which most JS devs don't know.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1394,
+      "end": 1486,
+      "title": "TypeScript debugging and ts-blank-space",
+      "summary": "TypeScript complicates patching but stays close to JS; Theo highlights ts-blank-space, which replaces types with whitespace so source positions line up, and notes JS libraries debug with familiar devtools.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "ts-blank-space",
+        "Bloomberg"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1486,
+      "end": 1712,
+      "title": "React Native lets more people contribute",
+      "summary": "At Twitch, React devs had to beg mobile teams to port features like a ban button; Theo argues React Native lets product teams contribute to mobile, blames Twitch's app quality on this, and urges native devs to gatekeep quality instead of blocking contributions.",
+      "kind": "tangent",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "React Native",
+        "Twitch",
+        "Swift",
+        "Kotlin"
+      ],
+      "claims": [
+        {
+          "t": 1577,
+          "text": "The main reason the Twitch app is bad is that the people who care most about Twitch can't contribute to the mobile apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 1689,
+          "text": "Native mobile devs should hold React Native contributions to a high bar rather than block them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1712,
+      "end": 1801,
+      "title": "Go was underexplored versus Rust",
+      "summary": "JS tools are slow largely from reading many files without parallelism; Rust is 10x more work to parallelize, so Theo thinks the ecosystem went hard on Rust too early and should have explored Go.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Go",
+        "Rust",
+        "Node.js"
+      ],
+      "claims": [
+        {
+          "t": 1779,
+          "text": "The JS tooling world overindexed on Rust and should have explored Go more for parallel workloads.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1801,
+      "end": 1916,
+      "title": "Performance tricks in Chrome DevTools",
+      "summary": "Seth Brenith's DevTools commits use a Uint8Array as a bit vector, speeding heap snapshot initialization from about 3.2s to 2.9s, showing JS optimization is far from exhausted.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome DevTools",
+        "Seth Brenith",
+        "OXC",
+        "VoidZero"
+      ],
+      "claims": [
+        {
+          "t": 1843,
+          "text": "A bit-vector change sped up heap snapshot initialization from about 3.2 to 2.9 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1916,
+      "end": 2050,
+      "title": "Risk of an elite Rust tooling priesthood",
+      "summary": "If JS tooling requires Rust or Zig, ordinary JS devs can't innovate or fix bugs, facing segfaults instead of JS errors; Theo says JS is where innovations start before spreading, comparing his Rails and Elixir Phoenix rewrites.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Rust",
+        "Zig",
+        "Rails",
+        "Elixir",
+        "Phoenix"
+      ],
+      "claims": [
+        {
+          "t": 1985,
+          "text": "Moving JS tooling to other languages reduces the likelihood that new innovations get built.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2050,
+      "end": 2100,
+      "title": "Wrap-up and Nolan Lawson's blog",
+      "summary": "Theo mostly agrees, recommends Nolan Lawson's blog Read the Tea Leaves, and asks viewers whether to rewrite in Rust.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nolan Lawson"
+      ],
+      "claims": [
+        {
+          "t": 2050,
+          "text": "Nolan Lawson's blog should be on your reading list.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 30,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims 8,000+ experienced engineers, video pre-interviews, seven days from interview to first PR, and Shop Monkey hiring 17 engineers in 60 days."
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "video": {
+    "id": "Vd98UhPGVfY",
+    "title": "Vercel Finally Caught Up",
+    "url": "https://youtu.be/Vd98UhPGVfY",
+    "date": "2025-06-27",
+    "duration": 4179,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and sponsor"
+      },
+      {
+        "start": 137,
+        "title": "Overview of new features"
+      },
+      {
+        "start": 191,
+        "title": "Active CPU billing explained"
+      },
+      {
+        "start": 1332,
+        "title": "Vercel vs Cloudflare pricing"
+      },
+      {
+        "start": 1918,
+        "title": "Code sandboxing feature"
+      },
+      {
+        "start": 2299,
+        "title": "Vercel queues feature"
+      },
+      {
+        "start": 2556,
+        "title": "Bot ID protection"
+      },
+      {
+        "start": 3388,
+        "title": "AI gateway for model routing"
+      },
+      {
+        "start": 3975,
+        "title": "Other updates and wrap up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 44,
+      "title": "Vercel ships a batch of new features",
+      "summary": "Theo says Vercel dropped many long-awaited things at once, including new pricing, queues, sandboxed code execution and captcha handling. He notes Vercel has not paid him in a long time and he now pays them a lot because of T3 Chat.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "T3 Chat",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 44,
+      "end": 133,
+      "title": "WorkOS sponsor read",
+      "summary": "Sponsor read for WorkOS, an auth platform for making apps enterprise ready. Names Cursor, OpenAI, Vercel, Carta and Vanta as customers and quotes a founder who regretted not adopting it earlier.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Cursor",
+        "OpenAI",
+        "Vercel",
+        "Carta",
+        "Vanta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 133,
+      "end": 201,
+      "title": "Overview of what Vercel announced",
+      "summary": "Theo lists the announcements to cover: active CPU billing, Vercel Sandbox for untrusted or AI-generated code, Queues, the BotID captcha replacement and the AI Gateway as an OpenRouter alternative.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "OpenRouter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 201,
+      "end": 382,
+      "title": "Servers versus serverless billing",
+      "summary": "A fixed $10/month server caps concurrent users, forcing scaling and Kubernetes pain. Serverless bills in gigabyte hours with one instance per request, which works well when requests take 100 to 200 ms.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Kubernetes"
+      ],
+      "claims": [
+        {
+          "t": 357,
+          "text": "Serverless is often cheaper than provisioning a big enough server for short web requests because you don't pay for downtime.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 382,
+      "end": 564,
+      "title": "LLM requests are long but use little CPU",
+      "summary": "Streaming an OpenAI response turns a 100 ms request into 20 seconds. Theo plots workloads on duration versus CPU intensity and says LLM proxy endpoints sit in the rare high-duration, low-CPU corner that platforms were not built for.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "OpenAI",
+        "T3 Chat",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 520,
+          "text": "Endpoints that forward requests to the OpenAI API and stream tokens back are very high duration with extremely low CPU usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 564,
+      "end": 652,
+      "title": "Cloudflare Workers have weak CPUs",
+      "summary": "Server rendering on Cloudflare Workers takes two to four times longer than on Vercel or Lambda because of weaker CPUs and different virtualization. Cloudflare excels as a request router and bills on net CPU.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Cloudflare Workers",
+        "Vercel",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 587,
+          "text": "Rendering React to HTML can take about four times longer on Cloudflare Workers than on Vercel or Lambda.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 652,
+      "end": 881,
+      "title": "How fluid compute fills idle CPU time",
+      "summary": "A 100 ms metadata request uses about 15 ms of CPU while waiting on the database. Fluid compute stuffs other requests into idle gaps so 400 ms of requests bill as 150 ms, but dead zones are still paid for.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Fluid compute"
+      ],
+      "claims": []
+    },
+    {
+      "start": 881,
+      "end": 1110,
+      "title": "Why Cloudflare isolates can bill net CPU",
+      "summary": "A 20 second AI generation may use as little as 100 nanoseconds of CPU, so duration billing is brutal. Cloudflare shares V8 isolates across different developers' code, while Vercel fluid only shares a node within one customer's binary.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "V8",
+        "Fluid compute"
+      ],
+      "claims": [
+        {
+          "t": 975,
+          "text": "Theo guesses Vercel's average CPU utilization during requests fell from 60 to 80% to under 5% as AI workloads grew.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1110,
+      "end": 1320,
+      "title": "Cloudflare pricing and the 100x gap",
+      "summary": "Cloudflare charges 2 cents per million CPU milliseconds with a 5 minute CPU limit and no duration limit. For 100 requests of 80 seconds using 5 ms CPU each, serverless bills 8,000 s, fluid 80 s and net CPU 0.5 s.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Fluid compute"
+      ],
+      "claims": [
+        {
+          "t": 1200,
+          "text": "Theo says he has seen up to a 100x cost difference between Vercel fluid and Cloudflare for inference workloads, from NDA numbers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1320,
+      "end": 1500,
+      "title": "Vercel's active CPU pricing announcement",
+      "summary": "Vercel's post says fluid cut costs up to 85 to 90% and active CPU pricing now only charges CPU when code runs. Theo has seen 85 to 90% in T3 Chat's dashboards and notes image conversion will now cost real CPU while overall bills drop.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Fluid compute",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1479,
+          "text": "T3 Chat's image conversion was effectively free under fluid and will now cost CPU, but total bills should be much cheaper.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1500,
+      "end": 1733,
+      "title": "Active CPU price math versus Cloudflare",
+      "summary": "Vercel active CPU starts at $0.128 per hour versus about 7.2 cents per hour on Cloudflare. Vercel adds memory at 1 cent per GB-hour and 60 cents per million requests versus Cloudflare's 30 cents, so Theo estimates Vercel is about 2x more expensive at worst.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1616,
+          "text": "Cloudflare Workers are limited to 10 MB of code and 128 MB of memory per request.",
+          "kind": "claim"
+        },
+        {
+          "t": 1710,
+          "text": "Vercel averages out to at worst about 2x the cost of Cloudflare under the new pricing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1733,
+      "end": 1923,
+      "title": "T3 Chat's inference bill dwarfs compute",
+      "summary": "T3 Chat's Gemini bill is 40 times its Vercel compute bill and all inference is about 180 times. Theo expects inference to be roughly 400 times compute after the change, making the 2x premium for Node compatibility, faster CPU and DX reasonable; Vercel also retired edge middleware.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "ai-business"
+      ],
+      "things": [
+        "T3 Chat",
+        "Gemini",
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1733,
+          "text": "T3 Chat's Gemini bill is 40 times higher than its Vercel compute bill.",
+          "kind": "claim"
+        },
+        {
+          "t": 1783,
+          "text": "After active CPU pricing, T3 Chat's inference bill will be about 400 times its compute bill.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1828,
+          "text": "The argument to leave Vercel for Cloudflare at scale is largely gone now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1923,
+      "end": 2132,
+      "title": "Vercel Sandbox and Cloudflare Node limits",
+      "summary": "Vercel Sandbox is a standalone SDK for running untrusted or AI-generated code in ephemeral VMs, usable from any platform. Theo rants that Cloudflare can't run native code like ffmpeg or Sharp, then walks through a sandbox example with 4 vCPUs, Node 22 and a 5 minute timeout.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel Sandbox",
+        "Vercel",
+        "Cloudflare",
+        "ffmpeg",
+        "Sharp",
+        "Node.js"
+      ],
+      "claims": [
+        {
+          "t": 1991,
+          "text": "You cannot run workloads more complex than plain JavaScript, like ffmpeg or Sharp, on Cloudflare Workers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2132,
+      "end": 2291,
+      "title": "Cloudflare sandboxes and platform competition",
+      "summary": "Cloudflare published a sandbox post within hours of Vercel's. Theo credits the Vercel and Cloudflare rivalry for cheaper pricing and containers, mentions Anthropic's shareable Claude apps and Daytona, and leans toward Cloudflare for zero-trust sandboxing.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Anthropic",
+        "Claude",
+        "Daytona",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2248,
+          "text": "Safe sandboxes for running untrusted code will matter more because AI writes code that acts on the real world.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2291,
+      "end": 2561,
+      "title": "Vercel Queues for long-running tasks",
+      "summary": "o3 Pro requests on T3 Chat time out because functions are capped at 800 seconds, which queues would fix. Theo compares Vercel Queues (limited beta, append-only log, pub/sub, streaming, typed SDK) with Temporal, Inngest and Trigger.dev and recommends Trigger.dev for now.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel Queues",
+        "T3 Chat",
+        "o3 Pro",
+        "Temporal",
+        "Inngest",
+        "Trigger.dev",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 2337,
+          "text": "Some o3 Pro requests on T3 Chat time out because their functions are limited to 800 seconds.",
+          "kind": "claim"
+        },
+        {
+          "t": 2538,
+          "text": "Until Vercel Queues matures, Theo recommends Trigger.dev.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2561,
+      "end": 2742,
+      "title": "What Theo wants from a captcha",
+      "summary": "Turnstile, reCAPTCHA and hCaptcha have no npm packages. Theo wants invisible mode, low false positives, a React-aware typed package, error states and promotion to a visible challenge on failure, which hCaptcha does and reCAPTCHA leaves to you.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "hCaptcha",
+        "reCAPTCHA",
+        "Cloudflare Turnstile"
+      ],
+      "claims": [
+        {
+          "t": 2696,
+          "text": "Building your own invisible-to-visible captcha promotion risks creating a test harness for bot makers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2742,
+      "end": 3086,
+      "title": "Vercel BotID setup and Kasada",
+      "summary": "hCaptcha costs $1 per 1,000 verifications while a solver charges $15 per 1,000. BotID injects mutating obfuscated code with no UI, uses Kasada for deep analysis, and needs a Next config wrapper for rewrites plus a client component listing protected routes.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel BotID",
+        "Kasada",
+        "hCaptcha",
+        "Next.js",
+        "Playwright",
+        "Puppeteer"
+      ],
+      "claims": [
+        {
+          "t": 2924,
+          "text": "With reCAPTCHA, T3 Chat lost over 5% of requests if the threshold went above 0.3.",
+          "kind": "claim"
+        },
+        {
+          "t": 3062,
+          "text": "BotID looks tied to Vercel and Next.js because it needs request data it doesn't let you pass.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3086,
+      "end": 3380,
+      "title": "BotID pricing beats Turnstile",
+      "summary": "Basic BotID is free on all plans and deep analysis costs $1 per 1,000 requests, matching hCaptcha and reCAPTCHA. Theo says Turnstile failed about 15% of real users in invisible mode, asks Vercel for per-route deep analysis, and notes Resend halved login time switching off Turnstile.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel BotID",
+        "Cloudflare Turnstile",
+        "hCaptcha",
+        "reCAPTCHA",
+        "Resend",
+        "T3 Chat",
+        "WorkOS"
+      ],
+      "claims": [
+        {
+          "t": 3153,
+          "text": "Cloudflare Turnstile in invisible mode failed roughly 15% of real users' requests.",
+          "kind": "claim"
+        },
+        {
+          "t": 3198,
+          "text": "T3 Chat would almost certainly have used BotID if it existed when they built their captcha system.",
+          "kind": "claim"
+        },
+        {
+          "t": 3245,
+          "text": "Vercel should allow choosing basic or deep analysis per route in code rather than per project.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3380,
+      "end": 3634,
+      "title": "AI Gateway and Anthropic API rate limits",
+      "summary": "Vercel's AI Gateway offers multi-provider routing, fallbacks and higher limits. Theo calls the Anthropic API the worst way to use Claude: Sonnet 4 base tier allows 50 requests and 20k input tokens per minute, and a $20K/month commitment only earns a 5% discount.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel AI Gateway",
+        "Anthropic",
+        "Claude Sonnet 4",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3470,
+          "text": "Claude Sonnet 4 on Anthropic's base tier allows 20k input tokens per minute, which a single large request can saturate.",
+          "kind": "claim"
+        },
+        {
+          "t": 3589,
+          "text": "Committing to $20K a month of Anthropic spend only gets a 5% discount.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3634,
+      "end": 3969,
+      "title": "OpenRouter versus Vercel's gateway",
+      "summary": "At Claude 4's launch Opus had a 15% success rate on the official API. Bedrock and Vertex host Claude at the same price, and OpenRouter defaults Claude Sonnet to Vertex at nearly 2x speed; Theo plans to move T3 Chat to OpenRouter and bets the focused team beats Vercel, citing UploadThing over Vercel Blob.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter",
+        "Vercel AI Gateway",
+        "Anthropic",
+        "Claude Opus 4",
+        "Claude Sonnet 4",
+        "AWS Bedrock",
+        "Google Vertex",
+        "UploadThing",
+        "Vercel Blob",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3634,
+          "text": "When Claude 4 launched, Opus had a 15% success rate on Anthropic's official API.",
+          "kind": "claim"
+        },
+        {
+          "t": 3722,
+          "text": "OpenRouter routes Claude Sonnet through Google Vertex by default because it is almost twice as fast as Anthropic's API.",
+          "kind": "claim"
+        },
+        {
+          "t": 3924,
+          "text": "Theo doesn't expect Vercel's AI Gateway to beat OpenRouter.",
+          "kind": "prediction"
+        },
+        {
+          "t": 3946,
+          "text": "Use Claude models via OpenRouter, AI Gateway, Bedrock or Vertex instead of Anthropic's API directly.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3969,
+      "end": 4149,
+      "title": "Rolling releases, microfrontends, Vercel Agent",
+      "summary": "Rolling releases let you send a percentage of traffic to a new version, which T3 Chat's beta needed. Microfrontends let teams ship independently, which Twitch should have done; Theo recommends Zephyr Cloud, an early sponsor. Vercel Agent analyzes deployment data and suggests fixes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "T3 Chat",
+        "Twitch",
+        "Zephyr Cloud",
+        "Vercel Agent",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 4082,
+          "text": "Zephyr Cloud is the team to talk to for scalable microfrontends.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4149,
+      "end": 4190,
+      "title": "Good day to be a Vercel customer",
+      "summary": "Theo says these launches will save him time, money and frustration, and possibly users if BotID causes fewer captcha failures.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 44,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims WorkOS makes enterprise-ready auth easy for TypeScript developers, citing Cursor, OpenAI, Vercel, Carta and Vanta as users."
+    }
+  ]
+}

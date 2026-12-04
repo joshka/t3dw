@@ -1,0 +1,71 @@
+{
+  "id": "iG4AGQqbA6I",
+  "tldr": "Chrome's CSS Wrapped 2025 lists 22 features, and Theo likes most of them despite AI-written copy.",
+  "watch": "<b>Skim 9:49–14:48</b> for select, carousels and scroll target groups",
+  "summary": "The Chrome team published CSS Wrapped 2025, a tour of 22 CSS and UI features that shipped this year. Highlights include a fully stylable select element, pure-CSS carousels, invoker commands that open dialogs without JavaScript, moveBefore, typed attr() and corner-shape. Many are Chromium-only, and Firefox and Safari are missing several. Theo calls the page's marketing copy and images AI slop, and he is sad that Adam Argyle, Nicole Sullivan and Addy Osmani have all left the Chrome team. He thinks most of the features are good for the web and thanks the Chrome team for continuing to ship them.",
+  "points": [
+    {
+      "t": 159,
+      "lead": "Chrome lost three favourites.",
+      "text": "Adam Argyle was laid off, Nicole Sullivan went to Safari, Addy Osmani left",
+      "detail": "He asks viewers to leave kind words for the Chrome team, since continued investment depends on Google's view of it."
+    },
+    {
+      "t": 319,
+      "lead": "Buttons can open dialogs without JS.",
+      "text": "command and commandfor attributes tie a button to a dialog or popover",
+      "detail": "Custom commands prefixed with two dashes can be handled through events. He likes keeping related elements' relationship out of a separate JS file, for the same reason he likes Tailwind."
+    },
+    {
+      "t": 452,
+      "lead": "Dialog light dismiss is opt-in.",
+      "text": "closedby defaults to none to keep old behavior, which he compares to triple equals",
+      "detail": "popover=hint lets tooltips and link previews open without closing other popovers ([8:40](https://youtu.be/iG4AGQqbA6I?t=520))."
+    },
+    {
+      "t": 589,
+      "lead": "The select element is finally stylable.",
+      "text": "appearance base-select and picker pseudo-elements, no custom JavaScript, after about two decades",
+      "detail": "Firefox falls back to the native list, and the demo asks for Chrome 135+."
+    },
+    {
+      "t": 748,
+      "lead": "Carousels and scroll spy in pure CSS.",
+      "text": "scroll-button, scroll-marker and scroll-target-group with target-current",
+      "detail": "He says Ken Wheeler's jQuery carousel era is ending, and calls scroll-target-group possibly his favorite so far."
+    },
+    {
+      "t": 1231,
+      "lead": "sibling-index() can't chain animations.",
+      "text": "Staggered animations use the index, but ordered fade-outs still need JS",
+      "detail": "scrollIntoView with container nearest scrolls only the nearest scroller, which he says would help T3 Chat ([22:24](https://youtu.be/iG4AGQqbA6I?t=1344))."
+    },
+    {
+      "t": 1553,
+      "lead": "moveBefore keeps element state.",
+      "text": "A playing YouTube iframe keeps playing when moved, insertBefore reloads it",
+      "detail": "Safari doesn't support it. Nested view transition groups also landed, keeping 3D and clipping effects ([23:47](https://youtu.be/iG4AGQqbA6I?t=1427))."
+    },
+    {
+      "t": 1689,
+      "lead": "Typed attr() makes CSS-only components viable.",
+      "text": "data-rating 4.5 times 20% fills a star gradient to 90%",
+      "detail": "He dislikes the ToggleEvent.source cookie banner example, since the buttons could just get click handlers."
+    },
+    {
+      "t": 1871,
+      "lead": "Text can be visually centered.",
+      "text": "text-box-trim and text-box-edge trim to cap height and alphabetic baseline",
+      "detail": "\"If you thought it was hard to center a div, wait till you see how hard it is to center text.\""
+    },
+    {
+      "t": 2028,
+      "lead": "shape() and corner-shape add custom shapes.",
+      "text": "Responsive clip shapes, squircle and scoop corners, and superellipse()",
+      "detail": "He finds shape() syntax rough. CSS if() with range queries and the stretch keyword are also covered ([35:54](https://youtu.be/iG4AGQqbA6I?t=2154))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

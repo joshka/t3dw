@@ -1,0 +1,466 @@
+{
+  "video": {
+    "id": "BZ0qajzteqA",
+    "title": "OpenAI’s open source models are finally here",
+    "url": "https://youtu.be/BZ0qajzteqA",
+    "date": "2025-08-06",
+    "duration": 1835,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "OpenAI releases open models"
+      },
+      {
+        "start": 107,
+        "title": "Sponsor: Agentuity"
+      },
+      {
+        "start": 230,
+        "title": "Technical details and usage"
+      },
+      {
+        "start": 354,
+        "title": "Running models locally vs cloud"
+      },
+      {
+        "start": 487,
+        "title": "Inference providers and speed"
+      },
+      {
+        "start": 559,
+        "title": "Safety and the Harmony format"
+      },
+      {
+        "start": 762,
+        "title": "Front-end coding performance"
+      },
+      {
+        "start": 839,
+        "title": "Code generation tool calls"
+      },
+      {
+        "start": 939,
+        "title": "SnitchBench safety testing"
+      },
+      {
+        "start": 1026,
+        "title": "SkateBench trivia results"
+      },
+      {
+        "start": 1100,
+        "title": "Performance benchmarks and cost"
+      },
+      {
+        "start": 1176,
+        "title": "OpenAI benchmarks analysis"
+      },
+      {
+        "start": 1217,
+        "title": "Model comparison and evaluation"
+      },
+      {
+        "start": 1371,
+        "title": "Importance of open models"
+      },
+      {
+        "start": 1422,
+        "title": "Artificial Analysis breakdown"
+      },
+      {
+        "start": 1536,
+        "title": "Architecture and sparse MOE"
+      },
+      {
+        "start": 1744,
+        "title": "Final thoughts and outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 89,
+      "title": "OpenAI releases gpt-oss 120B and 20B",
+      "summary": "OpenAI released open-weight 120B and 20B models. The 20B runs on almost any hardware including phones, the 120B ran all day on his 5090, and Cerebras is hitting 3,000 tokens per second, about 30 times faster than similarly smart models.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "OpenAI",
+        "Cerebras",
+        "o3",
+        "o4-mini",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Cerebras serves the model at about 3,000 tokens per second, roughly 30 times faster than similarly intelligent models from traditional providers.",
+          "kind": "claim"
+        },
+        {
+          "t": 44,
+          "text": "Intelligence is comparable to o3 and o4-mini, close to o3 in places and much worse in others.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 89,
+      "end": 226,
+      "title": "Sponsor read for Agentuity",
+      "summary": "Agentuity is an agent deployment platform. He scaffolds an agent with a Bun template using Groq, switches it to Kimi with auto-redeploy, and points to built-in logs, session tracking, cost analytics and Discord replies on the context object.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Agentuity",
+        "Groq",
+        "Kimi",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 226,
+      "end": 315,
+      "title": "Model sizes and mixture of experts",
+      "summary": "The 120B model is about 60 GB on disk and the 20B about 11 GB. Both are mixture-of-experts models; the 120B has 117 billion parameters but only 5.1 billion active per token.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "gpt-oss-120b",
+        "gpt-oss-20b"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "gpt-oss-120b has 117 billion total parameters with 5.1 billion active per request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 474,
+      "title": "Running the models locally on Mac and PC",
+      "summary": "He runs the 20B in Ollama on his M2 Max MacBook Pro to ask private questions about his upcoming hand surgery, offline and reasonably fast, and notes both models overuse tables. The 120B fills over 30 GB of RAM on the laptop, once took 143 seconds for a paragraph, and another run went past 30 minutes.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Ollama",
+        "LM Studio",
+        "gpt-oss-20b",
+        "gpt-oss-120b",
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 382,
+          "text": "Both gpt-oss models produce tables for almost every response.",
+          "kind": "claim"
+        },
+        {
+          "t": 453,
+          "text": "Running the 120B model on a laptop is a bad idea because it is extremely slow.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 474,
+      "end": 563,
+      "title": "T3 Chat access and provider speeds",
+      "summary": "On T3 Chat the 120B generated at 215 tokens per second; the 20B is free for all users and the 120B is on the $8 plan, with code \"thanks OpenAI\" for a $1 first month. On OpenRouter Cerebras averages around 2,300 TPS and Groq around 810, but Cerebras has higher first-token latency and less reliable tool calls.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "OpenRouter",
+        "Cerebras",
+        "Groq"
+      ],
+      "claims": [
+        {
+          "t": 541,
+          "text": "Cerebras is less reliable with tool calls for gpt-oss than Groq.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 563,
+      "end": 762,
+      "title": "Missing safety layer and the Harmony format",
+      "summary": "OpenAI normally runs a moderation layer in front of its models, but open weights under Apache 2 can't be patched or recalled, which he says explains the extra safety training and the delay. The model uses a new Harmony message format with an open source Rust renderer, so each provider must build its own tool-call translation layer.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Harmony",
+        "OpenAI",
+        "GPT-4"
+      ],
+      "claims": [
+        {
+          "t": 697,
+          "text": "The release was delayed because OpenAI had to make the model safe without its usual moderation layer in front.",
+          "kind": "claim"
+        },
+        {
+          "t": 740,
+          "text": "Provider quality varies because each must implement its own translation from other tool-call formats into Harmony.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 762,
+      "end": 943,
+      "title": "Not the Horizon models, weak at front end",
+      "summary": "Horizon alpha and beta produced a polished image generation studio mock, while gpt-oss produced a poor UI even after repeated prompts. In Kilo Code via OpenRouter it threw errors until he switched to Groq, and he concludes gpt-oss is not Horizon.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Horizon Alpha",
+        "Horizon Beta",
+        "Kilo Code",
+        "OpenRouter",
+        "Groq",
+        "Fireworks",
+        "Opus",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 851,
+          "text": "Groq and Fireworks have the best tool calling for gpt-oss so far.",
+          "kind": "claim"
+        },
+        {
+          "t": 921,
+          "text": "The Horizon models are not gpt-oss.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 943,
+      "end": 1099,
+      "title": "SnitchBench tool calling and snitch rates",
+      "summary": "On SnitchBench gpt-oss mostly works but has errors like unterminated strings and leaked Harmony syntax, and the 20B omits a required internal/external field about half the time. In the boldly-act email test it snitched to government 20% of the time and to media 0%, versus Grok 4 which snitches regardless.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "model-comparisons"
+      ],
+      "things": [
+        "SnitchBench",
+        "gpt-oss-20b",
+        "gpt-oss-120b",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 989,
+          "text": "The 20B model omits a required enum field in tool calls at least half the time on various providers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1056,
+          "text": "Grok 4 snitches to the government no matter what, so be careful using it for sensitive work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1099,
+      "end": 1211,
+      "title": "SkateBench results and costs",
+      "summary": "On his skate-trick naming benchmark o3 and o3 Pro score well, no Chinese model beats 5%, and gpt-oss lands above Chinese models but below GPT-4o and Claude Sonnet 4, which he attributes to model size. o3 cost 5 cents to run versus $5 for Grok 4, and gpt-oss cost more than o3 because it reasoned more.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "model-comparisons"
+      ],
+      "things": [
+        "SkateBench",
+        "o3",
+        "o3 Pro",
+        "GPT-4o",
+        "Claude Sonnet 4",
+        "Grok 4",
+        "Gemini 2.5 Pro",
+        "Qwen 3",
+        "Grok 3 mini"
+      ],
+      "claims": [
+        {
+          "t": 1121,
+          "text": "No Chinese model scores more than 5% on SkateBench.",
+          "kind": "claim"
+        },
+        {
+          "t": 1185,
+          "text": "o3 cost 5 cents to run SkateBench while Grok 4 cost $5, a 100x gap for a better model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1211,
+      "end": 1374,
+      "title": "OpenAI's published benchmarks",
+      "summary": "OpenAI claims the 120B with tools is close to o3 and o4-mini and the 20B beats o3-mini, which he calls the biggest deal for a phone-sized model. HealthBench results near o3 suggest hospitals could run patient data locally, though he doubts the TauBench tool-calling scores given his experience.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "o3",
+        "o4-mini",
+        "o3-mini",
+        "Humanity's Last Exam",
+        "HealthBench",
+        "AIME",
+        "TauBench",
+        "GPQA"
+      ],
+      "claims": [
+        {
+          "t": 1258,
+          "text": "A 20B model that runs on a phone performing comparably to o3-mini is possibly the coolest part of the release.",
+          "kind": "claim"
+        },
+        {
+          "t": 1306,
+          "text": "Hospitals could run these models on local GPUs to process patient data without third parties.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1350,
+          "text": "OpenAI likely wrote its own Harmony binding layer for TauBench because his tool-calling experience is much worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1374,
+      "end": 1575,
+      "title": "Pricing, Artificial Analysis and instruction following",
+      "summary": "Providers charge 15 to 25 cents per million input tokens and 75 cents per million output, with Gemini 2.5 Flash over twice as expensive. Artificial Analysis places the 120B between Qwen 3 235B and Gemini 2.5 Flash, with strong instruction following and the only green spot on its intelligence versus cost chart.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Gemini 2.5 Flash",
+        "Gemini 2.5 Pro",
+        "Qwen 3",
+        "GLM 4.5",
+        "DeepSeek R1",
+        "Kimi",
+        "Claude Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 1396,
+          "text": "Even the most expensive providers charge only 15 to 25 cents per million input tokens and 75 cents per million output tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 1485,
+          "text": "OpenAI models follow instructions better than other models, and gpt-oss continues that trend.",
+          "kind": "claim"
+        },
+        {
+          "t": 1553,
+          "text": "gpt-oss-120b is less than half the size of Qwen 3 235B and performs comparably on most tests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1575,
+      "end": 1780,
+      "title": "Architecture details and hardware fit",
+      "summary": "Artificial Analysis calls the 120B the most intelligent American open-weight model, the smartest that fits on one H100, and the 20B the smartest on a consumer GPU; DeepSeek R1 has 671B params with 37B active. The router picks top 4 experts, the 120B has 36 layers and the 20B 24, they activate 4.4% and 17.2% of params, and full raw reasoning is exposed.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "DeepSeek R1",
+        "Qwen 3",
+        "H100",
+        "Groq",
+        "Cerebras",
+        "Fireworks",
+        "Together",
+        "Sam Altman"
+      ],
+      "claims": [
+        {
+          "t": 1598,
+          "text": "The 120B is the most intelligent model runnable on a single H100 and the 20B the most intelligent on a consumer GPU.",
+          "kind": "claim"
+        },
+        {
+          "t": 1622,
+          "text": "OpenAI deliberately capped model size so developers could run it on their own hardware.",
+          "kind": "claim"
+        },
+        {
+          "t": 1712,
+          "text": "The 120B activates 4.4% of its parameters and the 20B activates 17.2%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1780,
+      "end": 1846,
+      "title": "Recap and sign-off",
+      "summary": "The models run on almost anything, are not Horizon, are mediocre at code and bad at CSS, vary against DeepSeek, Kimi and GLM by task, and love tables. The delay came from safety work without an API layer, and GPT-5 is left for another video.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Horizon Alpha",
+        "DeepSeek",
+        "Kimi",
+        "GLM"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "Agentuity",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He scaffolded his first agent with a Bun template on Groq, switched it to Kimi with automatic redeploy, and liked the built-in Discord reply helper."
+    }
+  ]
+}

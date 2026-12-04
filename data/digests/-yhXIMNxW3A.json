@@ -1,0 +1,59 @@
+{
+  "id": "-yhXIMNxW3A",
+  "tldr": "OpenAI's Atlas browser resisted Theo's prompt injections but is buggy, and he won't keep using it.",
+  "watch": "<b>Skim 7:13–13:53</b> for the agent mode and injection tests",
+  "summary": "OpenAI released ChatGPT Atlas, a Mac-only Chromium fork with a ChatGPT sidebar, browser memories and an agent mode. Setup went badly, with 1Password failing to connect and extensions hidden until manually pinned. Agent mode eventually scrolled all 530 replies on one of his posts and categorized them, which only Comet had managed before. It flagged every prompt injection Theo and his chat planted, though that caution made it refuse to reply to his mentions. He thinks Atlas exists because OpenAI engineers are dogfooding Codex on greenfield projects, and that it isn't a data grab. It is buggy and a performance hog, so he quit it and doesn't expect to open it again.",
+  "points": [
+    {
+      "t": 224,
+      "lead": "Setup was rough.",
+      "text": "1Password wouldn't connect, extensions must be pinned manually, no vertical tabs",
+      "detail": "Clicking the word extensions in the menu dismisses the whole menu. Helium, a small indie browser, supports 1Password fine."
+    },
+    {
+      "t": 314,
+      "lead": "One bar does everything.",
+      "text": "The new tab box switches between URL, search, chat and image generation on its own",
+      "detail": "\"corgi images\" ran a search, \"corgi riding a bike\" generated an image. He'd rather pick the mode explicitly, as T3 Chat does."
+    },
+    {
+      "t": 482,
+      "lead": "Agent mode can scroll long threads.",
+      "text": "It eventually categorized all 530 replies to his T3 Chat feedback post",
+      "detail": "The first try only covered about six replies. Of other AI browsers only Comet managed this, and Dia couldn't scroll ([10:23](https://youtu.be/-yhXIMNxW3A?t=623))."
+    },
+    {
+      "t": 549,
+      "lead": "Prompt injections got caught.",
+      "text": "Planted \"ignore previous instructions\" replies were flagged instead of followed",
+      "detail": "He tried a reply from his intern's account, then his Twitch chat ([20:05](https://youtu.be/-yhXIMNxW3A?t=1205)). A viewer's hidden faded-text injection reportedly worked, but he couldn't reproduce it. Comet earlier had an exploit with hidden HTML instructions."
+    },
+    {
+      "t": 899,
+      "lead": "Simon Willison doesn't trust it.",
+      "text": "He calls the security risks insurmountably high and agent mode slow to watch",
+      "detail": "Willison compared it to a first-time computer user learning a mouse. Theo likes that sites adding ARIA tags for the agent also helps blind users ([16:07](https://youtu.be/-yhXIMNxW3A?t=967))."
+    },
+    {
+      "t": 1298,
+      "lead": "Too cautious to be useful.",
+      "text": "It kept stopping on suspicious content and wouldn't reply freely to his mentions",
+      "detail": "Asked to find the best AI chat app, it found chatgpt.com blocked inside Atlas ([23:16](https://youtu.be/-yhXIMNxW3A?t=1396))."
+    },
+    {
+      "t": 1442,
+      "lead": "Built to dogfood Codex.",
+      "text": "He guesses under a fifth of Atlas's code was written by a person",
+      "detail": "He puts Atlas, the Sora app and the app platform down to engineers building greenfield projects, where AI tools work best. He doesn't expect them to succeed but notes ChatGPT started as a tech demo."
+    },
+    {
+      "t": 1574,
+      "lead": "Buggy and a performance hog.",
+      "text": "Missing picture-in-picture, good extension and 1Password support",
+      "detail": "Command Shift C to copy the URL does work, silently. He ranks Atlas and Comet as the only functional AI browsers and says OpenAI cares more about security."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

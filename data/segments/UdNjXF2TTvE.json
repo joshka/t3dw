@@ -1,0 +1,255 @@
+{
+  "video": {
+    "id": "UdNjXF2TTvE",
+    "title": "The worst code I've ever seen",
+    "url": "https://youtu.be/UdNjXF2TTvE",
+    "date": "2025-02-15",
+    "duration": 1133,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The horrifying code"
+      },
+      {
+        "start": 39,
+        "title": "Browserbase sponsorship"
+      },
+      {
+        "start": 145,
+        "title": "Investigating the source"
+      },
+      {
+        "start": 222,
+        "title": "Code breakdown"
+      },
+      {
+        "start": 375,
+        "title": "Authentication issues"
+      },
+      {
+        "start": 459,
+        "title": "Client-side flaws"
+      },
+      {
+        "start": 564,
+        "title": "Claude's code review"
+      },
+      {
+        "start": 636,
+        "title": "Real-world usage"
+      },
+      {
+        "start": 749,
+        "title": "IT and analytics"
+      },
+      {
+        "start": 839,
+        "title": "Analyzing permutations"
+      },
+      {
+        "start": 968,
+        "title": "OCR and AI theory"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 36,
+      "title": "Intro to the worst code wallpaper",
+      "summary": "Theo introduces a piece of code posted on Twitter as a wallpaper and promises to go through it line by line plus the history of where it came from.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 36,
+      "end": 145,
+      "title": "Browserbase sponsor read and Stagehand",
+      "summary": "Browserbase hosts Chromium instances you connect to via Playwright or Puppeteer over CDP. Its open source Stagehand package lets you act and extract data with natural-language instructions and a Zod schema. Theo says he liked them enough to invest.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Browserbase",
+        "Stagehand",
+        "Playwright",
+        "Puppeteer",
+        "Zod",
+        "Chromium"
+      ],
+      "claims": [
+        {
+          "t": 111,
+          "text": "Zod is the best validation library.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 145,
+      "end": 229,
+      "title": "Tracing the original source of the code",
+      "summary": "Theo found the code in a deleted Programming Horror post via Web Archive. The original is syntactically valid except the later-added show(login failed) line, and includes a 'TODO put this in a different file' comment.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Gabriel",
+        "Reddit",
+        "Web Archive"
+      ],
+      "claims": []
+    },
+    {
+      "start": 229,
+      "end": 365,
+      "title": "Client-side select star from users",
+      "summary": "The code sits on line 541 of an HTML file and fetches every user from the database on the client. Theo compares it to his One App Five Stacks project, which only fetches data server side, and notes anyone could run 'delete from users' from the browser console.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Sublime Text",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 342,
+          "text": "Exposing an SQL API service on the client lets any user run arbitrary queries like deleting the users table.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 365,
+      "end": 547,
+      "title": "Loop, plaintext passwords and if true equals true",
+      "summary": "The for loop without await suggests pre-async code using blocking XHR. It compares plaintext form passwords to every account, and Theo guesses the 'if \"true\" == \"true\"' check was once an account.isActive string comparison left behind.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 386,
+          "text": "The code likely predates async/await and forEach, using blocking XHR requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 547,
+      "end": 635,
+      "title": "Client-side login cookie and Claude's review",
+      "summary": "On success the jQuery code sets a logged_in=yes cookie client side that expires in one day. Theo has Claude list the issues: plaintext passwords, SQL injection, weak session management, and likes a commenter's idea to use it as an interview question.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Claude",
+        "Cursor",
+        "Arc",
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 590,
+          "text": "Asking candidates to point out at least four bad things in this code is a good interview question.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 635,
+      "end": 843,
+      "title": "Intranet origin and the poster's other code",
+      "summary": "The original poster said it ran on a company intranet that was actually publicly accessible. Their other posts show fake 'establishing secure connection' setTimeout messages that race each other and a hardcoded server name; Theo guesses the author was a data analyst or IT person, citing the XKCD file copy dialog comic.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Capital One",
+        "XKCD",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 748,
+          "text": "The author was probably a data analyst or IT person forced to write JavaScript, not a professional developer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 843,
+      "end": 1008,
+      "title": "How the login failed line mutated",
+      "summary": "Later versions change only the last line, dropping the ID selector and the space in 'login failed', which breaks the code since jQuery show only takes durations. Theo guesses an Italian programming Facebook page added it for readability.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "jQuery",
+        "Facebook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1008,
+      "end": 1135,
+      "title": "OCR copying and AI upscaling theory",
+      "summary": "Theo concludes the code was OCR-copied, edited, then the wallpaper image was upscaled with waifu2x, which introduced spaces and odd glyph rounding. He closes saying he still gets to blame AI.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "macOS Preview",
+        "waifu2x"
+      ],
+      "claims": [
+        {
+          "t": 1055,
+          "text": "The wallpaper version was produced by an AI upscaler (waifu2x) that introduced spacing artifacts.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 36,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts remote Chromium for Playwright or Puppeteer; Stagehand lets code act and extract typed data with natural language and Zod schemas."
+    },
+    {
+      "t": 43,
+      "name": "Browserbase",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he likes Browserbase so much that he invested in the company."
+    }
+  ]
+}

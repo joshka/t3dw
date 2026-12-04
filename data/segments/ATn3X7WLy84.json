@@ -1,0 +1,348 @@
+{
+  "video": {
+    "id": "ATn3X7WLy84",
+    "title": "Is This The End Of T3 Stack? (JStack Breakdown)",
+    "url": "https://youtu.be/ATn3X7WLy84",
+    "date": "2025-02-08",
+    "duration": 1767,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The T3 stack legacy"
+      },
+      {
+        "start": 61,
+        "title": "Introducing JStack"
+      },
+      {
+        "start": 88,
+        "title": "CodeRabbit sponsor segment"
+      },
+      {
+        "start": 178,
+        "title": "Exploring JStack features"
+      },
+      {
+        "start": 281,
+        "title": "Scaffolding a JStack app"
+      },
+      {
+        "start": 386,
+        "title": "State management philosophy"
+      },
+      {
+        "start": 512,
+        "title": "Comparing tRPC and JStack"
+      },
+      {
+        "start": 770,
+        "title": "Deep dive into JStack internals"
+      },
+      {
+        "start": 1046,
+        "title": "JStack client and middleware"
+      },
+      {
+        "start": 1265,
+        "title": "Building with JStack"
+      },
+      {
+        "start": 1542,
+        "title": "Final thoughts on the stack"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Origin of T3 Stack and its tools",
+      "summary": "Theo coined T3 Stack after MEAN and LAMP stacks, built around Next.js, TypeScript, React, Tailwind and tRPC. He says the stack as proposed isn't even how he uses it today.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Stack",
+        "Next.js",
+        "TypeScript",
+        "React",
+        "Tailwind",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 68,
+      "end": 91,
+      "title": "Josh Tried Coding releases JStack",
+      "summary": "Josh Tried Coding released JStack, which resembles T3 Stack but differs in a few key ways.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "Josh Tried Coding"
+      ],
+      "claims": []
+    },
+    {
+      "start": 91,
+      "end": 176,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit reviews Theo's team's PRs; it caught a bug that would have double counted limits on T3 Chat that CTO Mark admits he'd have missed. It costs $15/month, is free for open source, and draws flow diagrams for PRs.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "CodeRabbit",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 176,
+      "end": 366,
+      "title": "JStack homepage and project scaffolding",
+      "summary": "JStack's homepage promises lightweight end-to-end type-safe Next.js apps, has 1,318 stars and an llms.txt for AI editors like Cursor, and uses Hono. Theo scaffolds an app, skips the Drizzle DB option, and knocks it for not initializing git, shipping a yarn lock and a Wrangler file.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "Hono",
+        "Cursor",
+        "Drizzle",
+        "Neon",
+        "Vercel Postgres",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 366,
+      "end": 434,
+      "title": "Josh's critique of tRPC's React Query coupling",
+      "summary": "Josh credits T3 Stack as inspiration but wanted independent state management because tRPC couples tightly to React Query hooks. Theo disagrees and prefers the tRPC React Query binding as a dumb mirror of server state.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "React Query",
+        "JStack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 434,
+      "end": 692,
+      "title": "Combining two queries in tRPC client code",
+      "summary": "In a Create T3 App demo Theo shows two useQuery calls that must be merged in React, and a manual async alternative that loses parallelism and tRPC's automatic batching. He argues the less state managed in React the better.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Create T3 App",
+        "tRPC",
+        "React Query",
+        "Zustand",
+        "Dexie",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 624,
+          "text": "tRPC with React Query walks the render tree and batches all pending queries into a single request.",
+          "kind": "claim"
+        },
+        {
+          "t": 669,
+          "text": "The less state management you write in React, the fewer obnoxious debugging errors you get.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 692,
+      "end": 760,
+      "title": "Bespoke backend endpoint as the better fix",
+      "summary": "Theo creates a single 'hello plus latest' tRPC procedure that combines both results on the server, removing all front-end merging code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 738,
+          "text": "Anywhere you can move state away from the browser you should, and otherwise pull it out of React.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 760,
+      "end": 987,
+      "title": "JStack routers and SuperJSON responses",
+      "summary": "JStack's router and procedure code is nearly identical to Create T3 App's tRPC setup, which Theo calls a tribute rather than a ripoff. Responses must go through c.superjson so dates and BigInts survive, and Zod handles input validation.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "tRPC",
+        "SuperJSON",
+        "Zod",
+        "Create T3 App"
+      ],
+      "claims": [
+        {
+          "t": 964,
+          "text": "JStack might become his recommended path since he has wanted a more minimal tRPC alternative.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 987,
+      "end": 1150,
+      "title": "JStack app router, Hono and client docs",
+      "summary": "JStack embeds a Hono router in a Next.js catch-all API route and offers a vanilla client you call inside useQuery. Theo notes this drops built-in React Query bindings in exchange for simplicity.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "Hono",
+        "Next.js",
+        "React Query"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1150,
+      "end": 1269,
+      "title": "tRPC vanilla client and JStack's simplicity",
+      "summary": "Julius, a tRPC lead maintainer, points out JStack is effectively the tRPC vanilla client. Theo says tRPC was too hard to set up before Create T3 App and JStack's package with middleware, Zod validation and websockets is a simpler option, though C vs CTX contexts are confusing.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "JStack",
+        "Julius",
+        "Create T3 App",
+        "Hono",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 1221,
+          "text": "JStack should have launched as a package rather than a template repo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1269,
+      "end": 1424,
+      "title": "Query keys and invalidation pitfalls",
+      "summary": "Running the JStack app, Theo shows manual React Query keys can silently mismatch on invalidation with no type error, while tRPC's typed invalidate takes inputs and avoids magic strings.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "React Query",
+        "tRPC",
+        "UploadThing",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1424,
+      "end": 1540,
+      "title": "Missing go-to-definition and listing posts",
+      "summary": "JStack lacks tRPC's command-click jump from frontend call to backend procedure, which Theo calls a table-stakes feature. He adds a get-all-posts endpoint with Cursor and lists posts.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "tRPC",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1540,
+      "end": 1677,
+      "title": "No request batching and batching debate",
+      "summary": "The network tab shows separate GET requests per query because JStack's client doesn't own resolution. Theo responds to chat that batching is a band-aid, saying codebases with 5+ people need it unless they use Relay-style compiled fetching.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "tRPC",
+        "Relay",
+        "GraphQL",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 1608,
+          "text": "Only small codebases or Relay-style setups avoid batching or chaotic waterfalls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1677,
+      "end": 1766,
+      "title": "Verdict on JStack versus tRPC",
+      "summary": "Theo is staying with T3 Stack and tRPC and awaits the next tRPC release with server component support. He calls JStack a good minimal option for those who don't want React Query ties and can lose command-click.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JStack",
+        "tRPC",
+        "T3 Stack",
+        "Hono"
+      ],
+      "claims": [
+        {
+          "t": 1744,
+          "text": "Everyone deserves full-stack type safety without needing tRPC.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviews his team's PRs; caught a T3 Chat limit double-counting bug his CTO Mark would have missed; $15/month, free for open source.<br>"
+    }
+  ]
+}

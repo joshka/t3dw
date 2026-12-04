@@ -1,0 +1,71 @@
+{
+  "id": "No0k-TMRuMA",
+  "tldr": "Theo calls ByteDance's Lynx the strongest React Native competitor he has seen.",
+  "watch": "<b>Skim 5:13–7:26 and 30:36–50:30</b> for the threading model and the scoring",
+  "summary": "ByteDance open sourced Lynx, a cross-platform framework that renders real native UI from web-style markup and CSS. It runs a separate main thread for UI and touch handling and a background thread for your code. That avoids React Native's single JS queue, but calls between threads take helpers, and mistakes only show up at runtime with no type error. Lynx powers TikTok search, Studio, Shop and Live, and supports over-the-air updates, Chrome DevTools debugging and an instant first frame via its PrimJS engine. On Theo's six criteria for a mobile stack, Flutter fails three while React Native and Lynx pass all six, and he calls Lynx a legitimate, mature solution early in its ecosystem.",
+  "points": [
+    {
+      "t": 153,
+      "lead": "React Native has one JS queue.",
+      "text": "Every touch and keypress queues on one thread, so weak Androids get laggy text input",
+      "detail": "JSI shares memory between JS and native to speed things up, but input still competes with all other JS work."
+    },
+    {
+      "t": 313,
+      "lead": "Lynx runs two threads.",
+      "text": "A main thread for UI updates and a background thread for developer code",
+      "detail": "Heavy data work no longer blocks 60 FPS updates. React can't copy this in browsers because workers must cross a bridge to touch the UI. Lynx owns its embedded runtime."
+    },
+    {
+      "t": 447,
+      "lead": "Lynx renders real native UI.",
+      "text": "Flutter draws its own engine, Lynx uses platform elements without React Native's bindings",
+      "detail": "Theo blames Flutter's canvas approach for its uncanny scrolling, broken font kerning and accessibility gaps. ByteDance used Flutter heavily and dropped it for Lynx."
+    },
+    {
+      "t": 906,
+      "lead": "Main-thread handlers mutate refs directly.",
+      "text": "Instant CSS hot reload, and touch code updates elements without rerendering components",
+      "detail": "He compares it to react-three-fiber's useFrame or jQuery. React Native has setNativeProps and Reanimated, but Lynx makes this a recommended primitive ([19:00](https://youtu.be/No0k-TMRuMA?t=1140))."
+    },
+    {
+      "t": 1365,
+      "lead": "Cross-thread calls are fragile.",
+      "text": "runOnMainThread and runOnBackground helpers, values must be serializable",
+      "detail": "Main-thread functions can be passed through background code but not called there. Being confusing, failing at runtime and giving no type error is a combo \"uniquely brutal for onboarding\" ([26:43](https://youtu.be/No0k-TMRuMA?t=1603))."
+    },
+    {
+      "t": 1936,
+      "lead": "Updates can skip the App Store.",
+      "text": "20 to 40% of users can stay on old versions for weeks or months after a release",
+      "detail": "With Module Federation, only changed modules ship. TikTok uses this for Shop, Live and events like the Met Gala without waiting on Apple review ([36:51](https://youtu.be/No0k-TMRuMA?t=2211))."
+    },
+    {
+      "t": 2550,
+      "lead": "First frame renders instantly.",
+      "text": "PrimJS, built on QuickJS, skips React Native's loading screen",
+      "detail": "QuickJS is 210KB of x86 code. PrimJS adds an optimized interpreter, object model integration and its own garbage collector. Migrating from web views gave 2 to 4x faster launches internally."
+    },
+    {
+      "t": 2709,
+      "lead": "Full Chrome DevTools support.",
+      "text": "A desktop app inspects elements running on the device",
+      "detail": "Theo calls debugging one of the biggest arguments against React Native, which was stuck with Flipper for years."
+    },
+    {
+      "t": 2913,
+      "lead": "Lynx checks all six boxes.",
+      "text": "Native UI, distribution outside the App Store, web DX, ecosystem, devtools, open source",
+      "detail": "Flutter fails three. React Native and Lynx pass all six. Other frameworks already make up about half of Lynx usage, and the release starts at 3.x because it is the production version ([50:33](https://youtu.be/No0k-TMRuMA?t=3033))."
+    },
+    {
+      "t": 3232,
+      "lead": "Packages may not bundle cleanly.",
+      "text": "Main-thread directives make libraries Lynx-specific, like server components rules",
+      "detail": "The main thread renders first and the background thread hydrates, which he compares to on-device SSR."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

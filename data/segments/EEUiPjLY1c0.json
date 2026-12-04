@@ -1,0 +1,608 @@
+{
+  "video": {
+    "id": "EEUiPjLY1c0",
+    "title": "Why is everyone so unhappy with JavaScript?",
+    "url": "https://youtu.be/EEUiPjLY1c0",
+    "date": "2025-01-08",
+    "duration": 2833,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 32,
+        "title": "Sponsor: CodeRabbit"
+      },
+      {
+        "start": 137,
+        "title": "State of JS 2024"
+      },
+      {
+        "start": 231,
+        "title": "Survey demographics"
+      },
+      {
+        "start": 367,
+        "title": "Syntax and language features"
+      },
+      {
+        "start": 527,
+        "title": "Browser APIs usage"
+      },
+      {
+        "start": 571,
+        "title": "Language pain points"
+      },
+      {
+        "start": 628,
+        "title": "Framework sentiment"
+      },
+      {
+        "start": 832,
+        "title": "Framework sentiment trends"
+      },
+      {
+        "start": 1058,
+        "title": "Meta-framework sentiment"
+      },
+      {
+        "start": 1175,
+        "title": "Library tier list"
+      },
+      {
+        "start": 1273,
+        "title": "Framework usage statistics"
+      },
+      {
+        "start": 1360,
+        "title": "Salary and company size"
+      },
+      {
+        "start": 1547,
+        "title": "Meta-framework analytics"
+      },
+      {
+        "start": 1713,
+        "title": "Testing and tooling"
+      },
+      {
+        "start": 1853,
+        "title": "Mobile and desktop tools"
+      },
+      {
+        "start": 1974,
+        "title": "Build tools analytics"
+      },
+      {
+        "start": 2066,
+        "title": "Monorepo tooling"
+      },
+      {
+        "start": 2136,
+        "title": "Backend and runtimes"
+      },
+      {
+        "start": 2219,
+        "title": "AI and tools"
+      },
+      {
+        "start": 2276,
+        "title": "TS usage and patterns"
+      },
+      {
+        "start": 2384,
+        "title": "Proposals and happiness"
+      },
+      {
+        "start": 2471,
+        "title": "Influencers and community"
+      },
+      {
+        "start": 2574,
+        "title": "Survey awards"
+      },
+      {
+        "start": 2636,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Intro to State of JS 2024",
+      "summary": "2024 felt slower than 2023 for JavaScript, with few new APIs in React and Next.js, but keeping track of the ecosystem still matters.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "State of JS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 135,
+      "title": "CodeRabbit sponsor read",
+      "summary": "A real UploadThing PR shows CodeRabbit summarizing changes, catching a camelCase PHP function name, offering one-click commit suggestions, and accepting Julius's inline pushback about the Go SDK alphabet. Free for open source, $12/month base.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "UploadThing",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 135,
+      "end": 227,
+      "title": "Survey framing and Theo's JS history",
+      "summary": "The top three frontend frameworks of 2024 all launched over a decade ago. Theo hated frontend in 2014, only got into JS in 2019, and praises Vite and Vitest leading newer tooling.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Vite",
+        "Vitest",
+        "State of JS"
+      ],
+      "claims": [
+        {
+          "t": 135,
+          "text": "2024's top three frontend frameworks were all launched over a decade ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 227,
+      "end": 359,
+      "title": "Demographics, income and degrees",
+      "summary": "15% of respondents are US-based and 43% are 30 to 39. Only 25% lack a degree, and median salary is much higher with one; Theo recalls being warned against retitling himself frontend developer.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 337,
+          "text": "Finishing a degree yields significantly higher median income even though top earners are similar either way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 613,
+      "title": "JS syntax, array and browser API usage",
+      "summary": "85% use nullish coalescing, 76% replaceAll. Theo demos sort mutating vs toSorted, pushes Promise.allSettled over Promise.all, praises Set methods and groupBy, and finds geolocation at 35% oddly above WebGL and WebRTC.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Temporal",
+        "TanStack",
+        "SuperJSON"
+      ],
+      "claims": [
+        {
+          "t": 455,
+          "text": "Promise.allSettled is what you want most of the time instead of Promise.all.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 543,
+          "text": "PWAs feel dead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 613,
+      "end": 843,
+      "title": "Why popular tools get worse sentiment",
+      "summary": "Webpack is 35% negative, React roughly 50% positive. Theo argues devs who didn't choose a tool dislike it, so Next.js sentiment will worsen as it becomes the default way businesses use React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "webpack",
+        "Vite",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 733,
+          "text": "Next.js sentiment will get worse as more devs use it because their company chose it.",
+          "kind": "prediction"
+        },
+        {
+          "t": 820,
+          "text": "Angular stopped changing for its core base and is now walking that back.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 843,
+      "end": 985,
+      "title": "Library sentiment for Storybook, Vue, Svelte and more",
+      "summary": "Theo dislikes Storybook outside UI library browsing. Angular sits at 40% negative, Cordova and Ionic are dying, SvelteKit's split hurts, and Remix, Biome and tsup show surprisingly negative numbers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Storybook",
+        "Vue",
+        "Angular",
+        "Svelte",
+        "SvelteKit",
+        "Cordova",
+        "Ionic",
+        "Turborepo",
+        "Remix",
+        "Biome",
+        "Solid",
+        "tsup",
+        "htmx"
+      ],
+      "claims": [
+        {
+          "t": 894,
+          "text": "Turn-your-website-into-an-app tools like Cordova and Ionic are terrible and dying.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 985,
+      "end": 1167,
+      "title": "Every tool's sentiment drifting negative",
+      "summary": "Usage-vs-sentiment charts show React going up then left. Almost every framework and build tool moved left except Angular and Expo, so Theo concludes frontend devs are getting more negative, despite Next.js 14 adding no new APIs.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "React",
+        "Angular",
+        "Expo",
+        "Vite",
+        "webpack",
+        "Astro",
+        "Next.js",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 1100,
+          "text": "If you build a React Native app without Expo you're screwed.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1122,
+          "text": "Tools didn't get worse; frontend devs are getting more negative.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1167,
+      "end": 1303,
+      "title": "Library tier list and retention",
+      "summary": "Vite, Vitest, Playwright, Astro and pnpm rank high, Svelte drops a tier. Turborepo is only noticed when configured or broken, Solid has 90% retention among 1,016 users, and Cordova, Gatsby and Lerna are effectively dead.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Vitest",
+        "Playwright",
+        "Astro",
+        "pnpm",
+        "Turborepo",
+        "Turbopack",
+        "Solid",
+        "Gatsby",
+        "Lerna"
+      ],
+      "claims": [
+        {
+          "t": 1211,
+          "text": "Most people in a project with Turborepo set up correctly won't even know it's there.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1303,
+      "end": 1507,
+      "title": "Framework ranks, Svelte adoption and income",
+      "summary": "No rank changes between 2023 and 2024. Theo told Rich Harris that Stake is built on Svelte, notes Apple Music uses it, and finds React, Solid and Svelte have near-identical income splits while Vue skews lower.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Svelte",
+        "Rich Harris",
+        "Stake",
+        "Apple Music",
+        "React",
+        "Vue",
+        "Solid",
+        "Preact",
+        "Lit"
+      ],
+      "claims": [
+        {
+          "t": 1394,
+          "text": "Svelte is the first new framework in a decade to reach meaningful work adoption.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1507,
+      "end": 1621,
+      "title": "Framework pain points center on React",
+      "summary": "React issues are the biggest pain point, citing complexity and memoization, which Theo says the React Compiler is solving with little attention.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Compiler",
+        "Angular"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1621,
+      "end": 1853,
+      "title": "Meta-frameworks led by Next.js",
+      "summary": "Next.js has 5,100 of about 10,000 responses vs Astro's 1,400; Astro climbed from sixth to second but must more than double. Theo credits Brandon Roberts' Analog for Angular's revival, and notes no framework is the second most used full-stack choice.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Astro",
+        "Remix",
+        "Nuxt",
+        "Docusaurus",
+        "Analog",
+        "Brandon Roberts",
+        "TanStack Start",
+        "Gatsby"
+      ],
+      "claims": [
+        {
+          "t": 1741,
+          "text": "Next.js is the option if you want to make money as a full-stack developer.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1670,
+          "text": "Astro doubled from 2022 to 2023 but grew only about a fifth since.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1853,
+      "end": 1966,
+      "title": "Testing and electron vs Tauri",
+      "summary": "Playwright is growing and happiness lines are flat, which Theo finds hard on framework authors like the Svelte 5 team. He calls Tauri a frontend for Rust CLI tools, not an Electron replacement.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Jest",
+        "Storybook",
+        "Playwright",
+        "Svelte",
+        "Electron",
+        "Tauri"
+      ],
+      "claims": [
+        {
+          "t": 1943,
+          "text": "Tauri is not a competent replacement for Electron.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1966,
+      "end": 2124,
+      "title": "Build tools, monorepos and utility libraries",
+      "summary": "Vite's growth slowed because remaining webpack users are locked in. Monorepo tools have never improved in happiness; Theo uses date-fns and Day.js and thanks survey author Sacha Greif.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "webpack",
+        "Bun",
+        "pnpm",
+        "Nx",
+        "Turborepo",
+        "date-fns",
+        "Day.js",
+        "Three.js",
+        "D3",
+        "Sacha Greif"
+      ],
+      "claims": [
+        {
+          "t": 1990,
+          "text": "Vite may now follow the up-then-left sentiment pattern as growth stalls.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2124,
+      "end": 2309,
+      "title": "Backend, runtimes, AI tools and hosting",
+      "summary": "Theo recommends Fastify over Express and uses both Fastify and Hono at UploadThing. Bun passed Deno, ChatGPT beat Copilot, Cursor is the only IDE over 10%, and Heroku still sits at 19%.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Express",
+        "NestJS",
+        "Fastify",
+        "Hono",
+        "UploadThing",
+        "Bun",
+        "Deno",
+        "Cloudflare Workers",
+        "Vercel",
+        "ChatGPT",
+        "Copilot",
+        "Claude",
+        "Gemini",
+        "Cursor",
+        "Netlify",
+        "Heroku"
+      ],
+      "claims": [
+        {
+          "t": 2148,
+          "text": "If you're starting a project with Express, consider Fastify instead.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2239,
+          "text": "Claude usage will rise next year while ChatGPT stays flat.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2309,
+      "end": 2471,
+      "title": "TypeScript share, rendering patterns and wishlist",
+      "summary": "Under 20% write mostly JS over TS. SSR is at 60%, PPR 8%, streamed SSR 9%. Theo wants the pipe operator and says JS happiness hasn't moved in five years.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Next.js",
+        "Temporal"
+      ],
+      "claims": [
+        {
+          "t": 2357,
+          "text": "Partial prerendering needs to become a standard like static revalidation did.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2471,
+      "end": 2565,
+      "title": "Video creators ranking and midudev",
+      "summary": "Theo ranks close to Fireship, with ThePrimeagen nearby and Spanish creator midudev fourth; he praises midudev and the SVGL tool from his community.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Fireship",
+        "ThePrimeagen",
+        "midudev",
+        "SVGL",
+        "Kevin Powell",
+        "Low Level",
+        "Pirate Software"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2565,
+      "end": 2764,
+      "title": "Awards and guest conclusions",
+      "summary": "Vitest wins retention, Rolldown interest, Analog most write-ins. Theo pushes back on a conclusion favoring a few stable tools, saying top-10% devs use many tools.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Vite",
+        "Vitest",
+        "Rolldown",
+        "Analog",
+        "Angular",
+        "Astro",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 2742,
+          "text": "Nobody in the top percentile of a tool only uses that tool.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2764,
+      "end": 2829,
+      "title": "Slower year did not improve sentiment",
+      "summary": "Less change in 2024 still brought slightly lower sentiment, so innovation isn't penalized more than stagnation.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 2787,
+          "text": "Not innovating doesn't improve developer sentiment either.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "On UploadThing PRs it summarized changes, caught a camelCase PHP function, offered one-click fixes Julius used, and took his inline pushback."
+    }
+  ]
+}

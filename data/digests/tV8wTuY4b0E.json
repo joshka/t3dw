@@ -1,0 +1,77 @@
+{
+  "id": "tV8wTuY4b0E",
+  "tldr": "Theo likes Vercel's 'use workflow' directives for durable code, despite Tanner Linsley's objections.",
+  "watch": "<b>Skim 4:32–6:14</b> and <b>29:45–34:40</b> for the reliability math and the Tanner debate",
+  "summary": "Vercel released a workflows SDK that uses 'use workflow' and 'use step' directives to make plain JS/TS functions durable, retrying steps and surviving long waits like a 7-day sleep. Theo compares it to Temporal, Inngest and Trigger.dev, which force you to restructure code or move logic into separate infra. Vercel retries each step up to three times, caches results, and fixes Date and Math.random so replays stay deterministic. Tanner Linsley argues directives are untyped, unconfigurable strings that look like language features, and proposes workflow() and step() wrapper functions instead. Theo concedes directives compose badly across packages but holds that a wrapper shouldn't change how the lines inside a function run, so he prefers the directive and plans to try it.",
+  "points": [
+    {
+      "t": 272,
+      "lead": "Waiting code dies on redeploys.",
+      "text": "Vercel functions cap around 800 seconds, and real servers restart or redeploy mid-wait",
+      "detail": "A welcome email followed by a check-in 7 days later breaks either way. Workflow providers like Temporal fix this by moving the function's logic and state into separate infra that calls your code over HTTP."
+    },
+    {
+      "t": 614,
+      "lead": "Small failure rates compound.",
+      "text": "Steps failing 0.5%, 1% and 1% leave about 97.5% reliability, retries cut that sharply",
+      "detail": "Handling retries and scheduling usually makes code less readable. Vercel uses directives and compiler work so the code can read as plain intent."
+    },
+    {
+      "t": 1245,
+      "lead": "It extends how far plain code goes.",
+      "text": "Like HTMX delays the need for React, this delays the need for Inngest or Trigger",
+      "detail": "Effect handles errors well but stops helping once the server restarts. Theo says it would let T3 Chat support slow models like GPT-5 Pro, which can take 10 to 30 minutes ([24:07](https://youtu.be/tV8wTuY4b0E?t=1447))."
+    },
+    {
+      "t": 1562,
+      "lead": "Steps are retried and cached.",
+      "text": "Up to three retries by default, results cached, Date and Math.random fixed across replays",
+      "detail": "Without this, a new Date in a function rerun after a 7-day sleep would return the rerun's time. Cloudflare and Convex also patch Date."
+    },
+    {
+      "t": 1784,
+      "lead": "Tanner's case against directives.",
+      "text": "Untyped, unextensible strings that look like language features and have no place for options",
+      "detail": "Theo doubts people think 'use client' is native JS, but agrees 'use server' was misnamed since it defines server functions the client can call. He prefers Tanner's explicit cache() API over 'use cache'."
+    },
+    {
+      "t": 2192,
+      "lead": "A server() wrapper is compiler magic too.",
+      "text": "Sebastian Markbage's inline delete action shows 'use server' capturing component context",
+      "detail": "The pattern breaks because a 'use client' component with hooks can't contain a 'use server' function."
+    },
+    {
+      "t": 2733,
+      "lead": "Retry policy belongs inside the step.",
+      "text": "Rate limits and one-off errors need different retries, so he prefers throwing retryable errors",
+      "detail": "He rejects Tanner's option of a globally injected workflow variable, and so does Tanner's chat."
+    },
+    {
+      "t": 3095,
+      "lead": "Directives compose badly across packages.",
+      "text": "Bundlers strip them, so shipping steps or server code in a library is hard",
+      "detail": "His counter is that \"You can't import infrastructure.\" He'd accept Bun-style import attributes, though they force separate files."
+    },
+    {
+      "t": 3277,
+      "lead": "Wrappers shouldn't change a function's insides.",
+      "text": "'use workflow' sits inside the function whose lines it changes, which he prefers",
+      "detail": "Inngest and Trigger make you restructure into tasks and step.run calls. Vercel converts existing functions with a few strings."
+    },
+    {
+      "t": 3579,
+      "lead": "Lock-in is real but the SDK is open.",
+      "text": "Nothing in it is tied to Vercel, and he'd like Convex to adopt the syntax",
+      "detail": "Skew protection for queued jobs when code changes comes built in."
+    },
+    {
+      "t": 3689,
+      "lead": "Chat leans bad, Theo will try it.",
+      "text": "The poll leaned mostly bad but closer than he expected",
+      "detail": "He accepts the point that dropping the wrapper hurts type inference. He says he dislikes defending a company he doesn't like against people he respects."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

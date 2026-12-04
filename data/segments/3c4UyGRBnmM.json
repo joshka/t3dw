@@ -1,0 +1,714 @@
+{
+  "video": {
+    "id": "3c4UyGRBnmM",
+    "title": "Breaking down my current tech stack",
+    "url": "https://youtu.be/3c4UyGRBnmM",
+    "date": "2025-08-26",
+    "duration": 2848,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Stack update and sponsor"
+      },
+      {
+        "start": 113,
+        "title": "Mobbin design tool"
+      },
+      {
+        "start": 225,
+        "title": "Stack components breakdown"
+      },
+      {
+        "start": 306,
+        "title": "Client frameworks"
+      },
+      {
+        "start": 657,
+        "title": "Styling and tools"
+      },
+      {
+        "start": 786,
+        "title": "Backend hosting"
+      },
+      {
+        "start": 1068,
+        "title": "Database and Convex"
+      },
+      {
+        "start": 1201,
+        "title": "Auth solutions"
+      },
+      {
+        "start": 1725,
+        "title": "Payments and Stripe"
+      },
+      {
+        "start": 1954,
+        "title": "Analytics tools"
+      },
+      {
+        "start": 2047,
+        "title": "Security and bots"
+      },
+      {
+        "start": 2433,
+        "title": "File storage"
+      },
+      {
+        "start": 2604,
+        "title": "Stack conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 112,
+      "title": "Intro to Theo's current stack",
+      "summary": "The T3 stack began with Ping, the video call app he still uses for collabs. His stack has since moved away from SQL, Next.js server components and tRPC, and keeping everything in code files makes it work well with AI coding.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Stack",
+        "Ping",
+        "Next.js",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "When everything in a codebase is a file instead of dashboard config, AI is much better at working with it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 112,
+      "end": 227,
+      "title": "Mobbin sponsor read",
+      "summary": "Mobbin has over 500,000 screens from over a thousand iOS, Android and web apps. He shows his own account browsing shopping app onboarding tours from Walmart and IKEA and pasting screenshots into an AI editor. It costs $10 a month.",
+      "kind": "sponsor",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Mobbin",
+        "T3 Chat",
+        "Uber",
+        "Walmart",
+        "IKEA"
+      ],
+      "claims": [
+        {
+          "t": 204,
+          "text": "Mobbin costs $10 a month and he would pay $100.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 227,
+      "end": 318,
+      "title": "The pieces of a web stack",
+      "summary": "He lists the layers he will cover: database, API layer, auth, client framework, style system, package management, hosting, analytics and monorepos. Language is TypeScript because client code has to exist anyway.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Elixir"
+      ],
+      "claims": [
+        {
+          "t": 272,
+          "text": "If something could be written in TypeScript and isn't, you're likely being irresponsible.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 318,
+      "end": 412,
+      "title": "React and the Next, Vite, TanStack choice",
+      "summary": "He still uses React because every library, bundler, editor and AI agent supports it. The real options are Next.js, Vite and TanStack Start, and he still leans toward Next.js while watching TanStack.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Vite",
+        "TanStack Start",
+        "TanStack Router"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "Few ecosystems are as composable and comprehensive as React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 412,
+      "end": 550,
+      "title": "Choosing by router and static pages",
+      "summary": "The choice is really between routers: Next's router, TanStack Router, or React Router with Vite. The deciding question is whether you need static pages; UploadThing's homepage works with JavaScript off, and Next.js makes that mix easiest.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "TanStack Router",
+        "React Router",
+        "Wouter",
+        "Webflow",
+        "Astro",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 504,
+          "text": "If you want a static homepage and a dynamic app in one project, Next.js is the easiest path.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 550,
+      "end": 662,
+      "title": "Next.js multi-zones, Vite, and Remix",
+      "summary": "He plans to use Next.js multi-zones so the blog, dashboard and homepage are separate apps with separate build times. Vite plus React Router is good for side projects, while Remix is moving off React and should be avoided for now.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vite",
+        "React Router",
+        "Remix",
+        "TanStack Start"
+      ],
+      "claims": [
+        {
+          "t": 572,
+          "text": "Blog build times are often worse than app build times because parsing markdown in JavaScript is slow.",
+          "kind": "claim"
+        },
+        {
+          "t": 617,
+          "text": "Avoid Remix for now since the next version is moving off React.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 662,
+      "end": 777,
+      "title": "Tailwind, shadcn and pnpm",
+      "summary": "Styles are Tailwind plus a heavily customized shadcn. He stays on pnpm because Bun is unpleasant in monorepos with Turborepo, and considers Antfu's ni to switch package managers by lock file.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind",
+        "shadcn/ui",
+        "pnpm",
+        "Bun",
+        "Turborepo",
+        "ni",
+        "npm",
+        "Yarn"
+      ],
+      "claims": [
+        {
+          "t": 753,
+          "text": "If you have more than about three projects and aren't using pnpm or Bun, which cache packages globally, you should switch off npm and Yarn.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 777,
+      "end": 978,
+      "title": "Staying on Vercel over Cloudflare",
+      "summary": "Vercel gets preview environments and fluid compute right. Cloudflare Workers bill only for compute so long AI inference waits are cheap, but they aren't Node, and deploying is much harder; three Cloudflare employees couldn't debug his Wrangler issue and env var support only landed recently.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Cloudflare Workers",
+        "Wrangler",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 844,
+          "text": "Cloudflare bills by compute used, so a 20 minute request waiting on the OpenAI API costs about a tenth of a second.",
+          "kind": "claim"
+        },
+        {
+          "t": 912,
+          "text": "He understood Cloudflare's deployment process better than the Wrangler team while debugging hashed bundles.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 978,
+      "end": 1073,
+      "title": "Fluid compute made Vercel cheaper than Lambda",
+      "summary": "With fluid compute one Vercel function handles many requests while a Lambda handles one, putting Vercel between Lambda and a $5 VPS in cost. Fluid compute cut T3 Chat's bill by 90% when they were about to leave.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "AWS Lambda",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1051,
+          "text": "Fluid compute dropped T3 Chat's Vercel bill by 90%.",
+          "kind": "claim"
+        },
+        {
+          "t": 1027,
+          "text": "His old Vercel sponsor deal cost him more money than any company he's talked about.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1073,
+      "end": 1189,
+      "title": "Convex replaced the whole data layer",
+      "summary": "Convex now replaces MySQL on PlanetScale, Drizzle, tRPC, Pusher and React Query in his stack. He praises its optimistic updates and only uses tRPC for things outside Convex.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Prisma",
+        "Drizzle",
+        "tRPC",
+        "Pusher",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 1119,
+          "text": "Convex's optimistic update path is excellent.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1189,
+      "end": 1259,
+      "title": "Auth options and Better Auth investment",
+      "summary": "Convex's own auth package is weak and he never got it working. Rolling auth yourself is a mistake; among packages OpenAuth, Auth.js and Lucia fall short, and he recommends Better Auth while disclosing he is an investor.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "OpenAuth",
+        "Auth.js",
+        "Lucia",
+        "Better Auth",
+        "Auth0",
+        "Clerk",
+        "WorkOS"
+      ],
+      "claims": [
+        {
+          "t": 1211,
+          "text": "Don't roll your own auth; use a package or service.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1234,
+          "text": "Lucia is dead and shouldn't be used.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1259,
+      "end": 1396,
+      "title": "Clerk versus WorkOS",
+      "summary": "Clerk is his default for new projects with built-in payments and components, and users only count after returning past their first 24 hours. WorkOS is for selling to enterprises needing SAML and Okta and is used by OpenAI, Cursor, PlanetScale and Vercel.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "WorkOS",
+        "OpenAI",
+        "Cursor",
+        "PlanetScale",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1303,
+          "text": "Clerk does not count a user toward limits if they only use the app within the first 24 hours.",
+          "kind": "claim"
+        },
+        {
+          "t": 1372,
+          "text": "Pick WorkOS if you sell to enterprises that need SAML and Okta.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1396,
+      "end": 1533,
+      "title": "Better Auth and Convex components",
+      "summary": "Better Auth is open source packages from a YC startup with no hosted platform, so integration is your problem. Convex components like workpool add sub-tables and logic, and a Convex Better Auth component is in progress.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Better Auth",
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1464,
+          "text": "Convex and Better Auth are both investing in a Better Auth integration via Convex components.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1533,
+      "end": 1713,
+      "title": "Config as code, no dashboards",
+      "summary": "Convex config lives in the convex folder, so his image studio runs with just install and dev. He avoids dashboard state because it isn't in the codebase and AI handles code better, and expects a new create-t3-app once Better Auth plus Convex stabilizes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Better Auth",
+        "fal",
+        "Supabase",
+        "create-t3-app"
+      ],
+      "claims": [
+        {
+          "t": 1603,
+          "text": "Source code should define all project behavior because AI is far better at code than navigating dashboards.",
+          "kind": "claim"
+        },
+        {
+          "t": 1691,
+          "text": "He'll revisit create-t3-app when Better Auth and Convex become a stable path.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1713,
+      "end": 1939,
+      "title": "Payments with Stripe, Autumn and Polar",
+      "summary": "Use Stripe or something built on it like Autumn, which configures prices in a TypeScript file. His Stripe guide repo has over 5K stars; T3 Chat keeps auth in an isolated OpenAuth service on Cloudflare KV and subscription state in Upstash KV, away from the app database.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "Autumn",
+        "Polar",
+        "Clerk",
+        "OpenAuth",
+        "Upstash",
+        "Convex",
+        "WorkOS",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1736,
+          "text": "If you're not building payments on Stripe you're being irresponsible.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1849,
+          "text": "T3 Chat will likely move auth to WorkOS to sell to enterprises.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1939,
+      "end": 2049,
+      "title": "PostHog versus Plausible analytics",
+      "summary": "He has used PostHog for almost four years, mostly for product analytics. Plausible is good for web analytics; if users sign in pick PostHog, if they don't pick Plausible.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Plausible",
+        "Google Analytics",
+        "Mixpanel",
+        "Amplitude"
+      ],
+      "claims": [
+        {
+          "t": 2027,
+          "text": "If users sign in use PostHog, if not use Plausible.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2049,
+      "end": 2181,
+      "title": "hCaptcha and Turnstile problems",
+      "summary": "T3 Chat uses hCaptcha but the docs are unclear and the company pushed an unrelated ad deal. Cloudflare Turnstile fails about 40% of the time without the visible widget and cost them users and business.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "hCaptcha",
+        "reCAPTCHA",
+        "Cloudflare Turnstile",
+        "Vercel BotID",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2115,
+          "text": "Turnstile has around a 40% failure chance if you don't show the visible widget.",
+          "kind": "claim"
+        },
+        {
+          "t": 2137,
+          "text": "Avoid Turnstile in its current state.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2181,
+      "end": 2362,
+      "title": "Vercel BotID and bot vs DoS protection",
+      "summary": "BotID has a free basic tier and a deep analysis tier at about $1 per thousand checks, and integrates with a config wrapper and one check call versus his thousand lines for reCAPTCHA v3. T3 Chat only runs bot checks on message generation.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Vercel BotID",
+        "reCAPTCHA",
+        "hCaptcha",
+        "Cloudflare Turnstile",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2224,
+          "text": "Getting reCAPTCHA v3 working took him about a thousand lines of JS and two days.",
+          "kind": "claim"
+        },
+        {
+          "t": 2317,
+          "text": "DoS protection blocks fake traffic before code runs, while bot protection verifies humans on expensive actions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2362,
+      "end": 2429,
+      "title": "Arcjet sponsor and investment",
+      "summary": "Arcjet is a recent sponsor and old investment of his, offering bot detection, rate limiting, email validation and DoS protection through an SDK with rules and token buckets.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Arcjet",
+        "Vercel BotID",
+        "hCaptcha"
+      ],
+      "claims": [
+        {
+          "t": 2407,
+          "text": "Off Vercel use hCaptcha or Arcjet; on Vercel BotID is promising.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2429,
+      "end": 2498,
+      "title": "Recap of the core stack",
+      "summary": "Convex for database and app layer, tRPC when needed, Better Auth or Clerk or WorkOS, React with Vite or Next, Tailwind and shadcn, pnpm, Vercel, PostHog, BotID or Arcjet, and Stripe with Autumn or Polar. Convex now runs on PlanetScale.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "Better Auth",
+        "Clerk",
+        "WorkOS",
+        "Vercel",
+        "PlanetScale",
+        "PostHog",
+        "Stripe",
+        "Autumn",
+        "Polar"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2498,
+      "end": 2610,
+      "title": "UploadThing versus Convex file storage",
+      "summary": "Convex storage lacks public versus private files and signed URLs. He used it in his image studio and realized UploadThing would have handled the fetching and blob conversion code for him.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2588,
+          "text": "Convex storage URLs are permanent and can't be temporary signed URLs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2610,
+      "end": 2747,
+      "title": "Monorepos, Expo, Effect, KV and Cursor",
+      "summary": "Turborepo makes monorepos tolerable, mobile stays on Expo and React Native with a coming T3 Chat app, and Effect traces into Axiom have paid off. He still uses Cursor and avoids CLI agents like Claude Code and Codex.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "Turborepo",
+        "Expo",
+        "React Native",
+        "Effect",
+        "Axiom",
+        "Julius",
+        "Cursor",
+        "Copilot",
+        "Kilo Code",
+        "Cline",
+        "Claude Code",
+        "Open Code",
+        "Codex",
+        "Upstash"
+      ],
+      "claims": [
+        {
+          "t": 2610,
+          "text": "T3 Chat's React Native app will be better than every other AI chat app.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2655,
+          "text": "Effect has made error management and tracing much better for T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2747,
+      "end": 2792,
+      "title": "Background agents and team tools",
+      "summary": "He hasn't been happy with any background agent he tried. The team uses Discord, Graphite for code review and CodeRabbit for review feedback.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Discord",
+        "Graphite",
+        "CodeRabbit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2792,
+      "end": 2850,
+      "title": "Treat the stack as modular",
+      "summary": "The stack is meant to be swapped piece by piece, and he wants viewers to think about their stack the same way rather than copy his.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 112,
+      "name": "Mobbin",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He subscribed during an earlier ad read and T3 Chat uses it for design references pasted into AI editors; costs $10 a month."
+    },
+    {
+      "t": 1234,
+      "name": "Better Auth",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He invested because the team builds strong open source auth packages and a Convex integration is coming."
+    },
+    {
+      "t": 2362,
+      "name": "Arcjet",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Old investment and recent sponsor offering bot detection, rate limiting, email validation and DoS protection via an SDK."
+    }
+  ]
+}

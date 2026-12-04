@@ -1,0 +1,428 @@
+{
+  "video": {
+    "id": "a3j4olgIjk8",
+    "title": "Claude 3.7 is the best model for devs.",
+    "url": "https://youtu.be/a3j4olgIjk8",
+    "date": "2025-02-25",
+    "duration": 1658,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Claude 3.7"
+      },
+      {
+        "start": 91,
+        "title": "Benchmarks and performance"
+      },
+      {
+        "start": 316,
+        "title": "Agentic tool use in coding"
+      },
+      {
+        "start": 571,
+        "title": "Exploring thinking mode"
+      },
+      {
+        "start": 685,
+        "title": "Claude 3.7 in T3 Chat"
+      },
+      {
+        "start": 881,
+        "title": "Advanced usage examples"
+      },
+      {
+        "start": 1133,
+        "title": "Claude Code CLI tool"
+      },
+      {
+        "start": 1465,
+        "title": "Refactor review and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Claude 3.7 release overview",
+      "summary": "Theo calls Claude 3.7 his new favorite model and the best ever for code, though it costs over three times as much as o3-mini. It adds a visible thinking mode and ships alongside Claude Code, a new CLI, and it is already available in T3 Chat for $8 a month.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models",
+        "claude-code"
+      ],
+      "things": [
+        "Claude 3.7",
+        "Claude 3.5",
+        "o3-mini",
+        "Claude Code",
+        "Cursor",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "Claude 3.7 is the best model ever made for code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 228,
+      "title": "Hybrid reasoning and the SWE-Lancer benchmark",
+      "summary": "Claude 3.7 is a hybrid reasoning model with thinking visible to the user. OpenAI's own SWE-Lancer benchmark of Upwork tasks showed Claude 3.5 solving 24% of application logic problems against 8% for GPT-4o and 16% for o1, and over 40% on server-side logic where GPT-4o and o1 stayed under 25%.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude 3.7",
+        "Claude 3.5",
+        "GPT-4o",
+        "o1",
+        "OpenAI",
+        "SWE-Lancer",
+        "Upwork"
+      ],
+      "claims": [
+        {
+          "t": 156,
+          "text": "OpenAI's SWE-Lancer benchmark showed Claude 3.5 Sonnet beating GPT-4o and o1 on real Upwork coding tasks.",
+          "kind": "claim"
+        },
+        {
+          "t": 182,
+          "text": "Running SWE-Lancer on Claude 3.7 will show even higher numbers.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 228,
+      "end": 319,
+      "title": "Pricing versus o3-mini and o1",
+      "summary": "o3-mini costs $1.10 per million input tokens and $4.40 output, o1 costs $15 and $60, and Claude stays at $3 and $15, more than 3x o3-mini. Theo criticizes Anthropic's chart ordering and the separately colored custom-scaffold result, which he considers benchmark-specific cheating.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "o3-mini",
+        "o1",
+        "Claude 3.7",
+        "Gemini",
+        "DeepSeek R1"
+      ],
+      "claims": [
+        {
+          "t": 250,
+          "text": "Claude costs more than three times as much as o3-mini.",
+          "kind": "claim"
+        },
+        {
+          "t": 296,
+          "text": "Using a custom scaffold written for a benchmark to boost scores is cheating.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 462,
+      "title": "Tool use and compounding agentic accuracy",
+      "summary": "Theo explains tools as function definitions the model asks your code to run, and says Claude has followed tools best in his T3 Chat testing. He shows how per-call accuracy compounds: 81% over four tool calls drops to about 43%, while 73% drops to about 30%.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "mcp"
+      ],
+      "things": [
+        "Claude 3.7",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 365,
+          "text": "Claude has historically been better at tool calling than other models, including thinking models.",
+          "kind": "claim"
+        },
+        {
+          "t": 439,
+          "text": "Small per-call accuracy gaps become large in agentic flows with four or more tool calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 462,
+      "end": 574,
+      "title": "Other benchmarks and weak math",
+      "summary": "Grok 3 scores well but still has no API, while Anthropic shipped its API on day zero. o3-mini comes close to non-thinking 3.7 at much lower cost, Claude leads on multilingual Q&A and instruction following, and o1, o3-mini and R1 beat it on math.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Grok 3",
+        "o3-mini",
+        "o1",
+        "DeepSeek R1",
+        "Claude 3.7",
+        "Claude 3.5"
+      ],
+      "claims": [
+        {
+          "t": 530,
+          "text": "For hard math, o1, o3-mini or R1 are cheaper and better than Claude 3.7.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 462,
+          "text": "xAI ships things when it feels like it rather than when ready, making Grok 3 hard to test.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 574,
+      "end": 685,
+      "title": "Advent of Code test and Python in thinking",
+      "summary": "On a hard Advent of Code keypad problem Claude 3.7 failed both parts but stopped hallucinating fake APIs. Its thinking switched to Python despite TypeScript being requested, and with an October 2024 training cutoff it cannot have memorized the answer.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude 3.7",
+        "Advent of Code"
+      ],
+      "claims": [
+        {
+          "t": 641,
+          "text": "The Python switch in its reasoning suggests Anthropic is not hiding or filtering the thinking.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 685,
+      "end": 823,
+      "title": "Reasoning effort settings in T3 Chat",
+      "summary": "T3 Chat offers Sonnet 3.7 and Sonnet reasoning with low, medium and high effort, implemented by splitting the output token budget between reasoning and answer. On high, the ball bounce prompt got truncated, and Claude's habit of rewriting the whole program while thinking burns tokens.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "Claude 3.7",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 775,
+          "text": "Claude's reasoning rewrites the whole program repeatedly, which makes it expensive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 823,
+      "end": 937,
+      "title": "Thinking hurts the ball bounce test",
+      "summary": "The thinking version broke collision detection in the Python ball bounce test while standard 3.7 got it right. Rerunning with low thinking also worked, so Theo suggests low or standard to save money and avoid the model gaslighting itself.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude 3.7",
+        "uv",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 848,
+          "text": "Thinking models can talk themselves out of solving certain puzzles.",
+          "kind": "claim"
+        },
+        {
+          "t": 915,
+          "text": "Use low reasoning or standard Claude 3.7 to save money and get better outputs when it overthinks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 937,
+      "end": 1074,
+      "title": "neverthrow refactor in Cursor",
+      "summary": "On his try-never-throw branch Theo is overhauling T3 Chat's chat message backend to return ok/err results. Cursor agent mode with 3.7 converted the other files including async wrappers like the fingerprint check, and the huge change worked without breaking anything.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Cursor",
+        "Claude 3.7",
+        "neverthrow",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1052,
+          "text": "Claude 3.7 in Cursor completed a large neverthrow refactor without breaking anything.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1074,
+      "end": 1096,
+      "title": "Cursor investment disclosure",
+      "summary": "Theo discloses he is an investor in Cursor and says it has impressed him, but it is no longer the only way to use Claude on a codebase.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1096,
+      "end": 1141,
+      "title": "Claude plays Pokemon benchmark",
+      "summary": "Anthropic's extended thinking post explains thinking is a mode of the same model, and shows Claude models playing Pokemon Red, with 3.7 reaching Surge's badge, farther than earlier models. Theo shares Amanda's joke that AGI is the model that catches Mewtwo.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude 3.7",
+        "Pokemon Red",
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1141,
+      "end": 1302,
+      "title": "Claude Code refactor demo begins",
+      "summary": "Theo runs Claude Code on his pre-neverthrow refactor branch, asking it to convert process request and its imports. He likes the polished terminal UI but worries since it bills through the API and every token costs money.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude 3.7",
+        "pnpm",
+        "neverthrow"
+      ],
+      "claims": [
+        {
+          "t": 1257,
+          "text": "Anthropic should lower the price of Claude 3.5.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1302,
+      "end": 1417,
+      "title": "Refusals cut 45% and slow progress",
+      "summary": "Anthropic says 3.7 has 45% fewer unnecessary refusals. Claude Code feels slow on this task, and Theo recounts building a pager service for model launches where AI tools barely helped.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude 3.7",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1302,
+          "text": "Claude 3.7 Sonnet reduces unnecessary refusals by 45% versus its predecessor.",
+          "kind": "claim"
+        },
+        {
+          "t": 1393,
+          "text": "Cursor is still the better way to do this work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1417,
+      "end": 1576,
+      "title": "Claude Code result costs 73 cents",
+      "summary": "Type check passed and the app worked on first try, costing 73 cents. Theo recommends lazygit for opening PRs, then reviews a solid type-safe diff that skipped Prettier formatting and touched the pnpm lock.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "lazygit",
+        "GitHub CLI",
+        "Prettier",
+        "pnpm",
+        "shadcn/ui"
+      ],
+      "claims": [
+        {
+          "t": 1440,
+          "text": "The Claude Code refactor cost 73 cents and worked first try.",
+          "kind": "claim"
+        },
+        {
+          "t": 1462,
+          "text": "lazygit is faster than the GitHub CLI for opening PRs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1576,
+      "end": 1665,
+      "title": "Verdict and T3 Chat plug",
+      "summary": "3.7 becomes his model in Cursor and for hard problems in T3 Chat, though Gemini stays his default for speed. He wants Anthropic to cut prices and plugs T3 Chat at $8 a month.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude 3.7",
+        "Cursor",
+        "T3 Chat",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 1621,
+          "text": "Claude 3.7 is the workhorse model for real production code work.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 1074,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He discloses investing in Cursor; its agent mode with Claude 3.7 refactored his chat backend to neverthrow without breaking anything."
+    }
+  ]
+}

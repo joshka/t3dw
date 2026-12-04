@@ -1,0 +1,257 @@
+{
+  "video": {
+    "id": "7bvBVBy_CrM",
+    "title": "I hate JavaScript",
+    "url": "https://youtu.be/7bvBVBy_CrM",
+    "date": "2025-09-20",
+    "duration": 1269,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The cursed nature of JS"
+      },
+      {
+        "start": 99,
+        "title": "Cloud hosting sponsor"
+      },
+      {
+        "start": 206,
+        "title": "Date class quiz basics"
+      },
+      {
+        "start": 322,
+        "title": "Invalid date behaviors"
+      },
+      {
+        "start": 476,
+        "title": "Weird parsing rules"
+      },
+      {
+        "start": 576,
+        "title": "Time zone parsing pain"
+      },
+      {
+        "start": 661,
+        "title": "Advanced date hacks"
+      },
+      {
+        "start": 769,
+        "title": "Temporal API solution"
+      },
+      {
+        "start": 815,
+        "title": "The cursed XKCD"
+      },
+      {
+        "start": 894,
+        "title": "Firefox browser differences"
+      },
+      {
+        "start": 1056,
+        "title": "Conclusion and pain"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 94,
+      "title": "Intro and JavaScript Date highlight reel",
+      "summary": "JavaScript was designed in a week and the Date class combines its weirdness with time zone weirdness. A highlight reel of Theo's frustration plays.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "JavaScript was designed in a week and is a cursed language despite taking over the world.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 94,
+      "end": 204,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla, built by the Kinsta team, hosts apps, databases and CDN on GCP and Cloudflare, with DDoS protection, one-click CDN caching, a database dashboard with SQL, and templates like Ghost. $50 free credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Kinsta",
+        "GCP",
+        "Cloudflare",
+        "Ghost"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 418,
+      "title": "Date quiz begins with numbers and parse",
+      "summary": "Taking Sam's JavaScript Date quiz, Theo finds new Date with string '0' gives 2000 while '1' and '2' give 2001, Date.parse only works on strings, and invalid dates are still Date objects where toISOString throws but toTimeString returns 'Invalid Date'.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 298,
+          "text": "An invalid date in JavaScript is still a Date object, not null or an error.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 418,
+      "end": 604,
+      "title": "Two-digit years, decimals and junk strings",
+      "summary": "Values 13 through 31 fail to parse, 49 becomes 2049 and 50 becomes 1950, 100 becomes year 0100, '12.1' acts like 12, and strings like 'perhaps 1' ignore the word. Theo concludes the dumbest guess is usually right.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 441,
+          "text": "In JavaScript Date parsing, 49 maps to 2049 while 50 maps to 1950.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 604,
+      "end": 763,
+      "title": "Month names, UTC offsets and parentheses",
+      "summary": "'maybe 1' gets parsed as May, 'May 4 UTC' uses the UTC part, arbitrary UTC offsets work, a trailing 60 becomes 1960, and text in parentheses is always ignored. Theo scores almost 50% with cheating.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 715,
+          "text": "Text inside parentheses is ignored by JavaScript's Date parser regardless of position.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 763,
+      "end": 906,
+      "title": "Temporal API and why JS can't be fixed",
+      "summary": "Theo looks forward to the Temporal API and recommends Day.js or date-fns over new Date. He credits Sam and argues browsers can never fix behavior because old unmaintained sites depend on it, citing the XKCD spacebar heating comic.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Temporal API",
+        "Day.js",
+        "date-fns",
+        "XKCD",
+        "Sam"
+      ],
+      "claims": [
+        {
+          "t": 786,
+          "text": "Use Day.js or date-fns instead of the native Date constructor.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 861,
+          "text": "Browsers cannot fix cursed JavaScript behavior because abandoned sites rely on it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 906,
+      "end": 1096,
+      "title": "Firefox parses dates differently",
+      "summary": "Date is provided by the runtime rather than V8, so Firefox differs. Decimal, negative, 'maybe 1', May 4th and offset examples are invalid in Firefox, and Theo compares the rabbit hole to Spinda's spot placement in Pokémon.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "browsers"
+      ],
+      "things": [
+        "Firefox",
+        "V8",
+        "Bun",
+        "Node",
+        "Chrome",
+        "Deno",
+        "Spinda",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 951,
+          "text": "V8 doesn't implement Date itself; each runtime like Node, Chromium and Deno provides it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1096,
+      "end": 1211,
+      "title": "Brendan Eich on copying Java's Date",
+      "summary": "Brendan Eich commented that JS 1.0 Date was copied from JDK 1.0's java.util.Date, which Java later deprecated for Calendar while JavaScript must stay backward compatible. Theo recommends Tom Scott's time zones video.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Brendan Eich",
+        "Java",
+        "Tom Scott"
+      ],
+      "claims": [
+        {
+          "t": 1118,
+          "text": "JavaScript's Date implementation was copied from Java's JDK 1.0 java.util.Date.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1211,
+      "end": 1276,
+      "title": "Outro and more May 4th experiments",
+      "summary": "After signing off, Theo keeps testing and finds '2021-5' honors May while time values like 13:74 still parse.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 94,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims one platform for app hosting, databases and Cloudflare CDN on GCP, with SQL dashboard, templates and $50 credit."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "mmjUlFIaNLE",
+  "tldr": "After two weeks on Firefox via Zen, Theo calls Firefox broken for dev work and web standards.",
+  "watch": "<b>Skim 3:08–15:17</b> for the devtools, WebRTC and gradient demos",
+  "summary": "Theo used Zen, a Firefox-based browser, every day for two weeks after leaving Arc, and now calls Firefox atrocious. Its devtools can't show a streamed HTTP response until it finishes, and a web standard Request has no body in Firefox. Ping had to block Firefox because it couldn't send above 30 FPS and crashed when others did. Firefox also lacks container queries and view transitions, and it renders gradients as visible bands, a bug that has been open for 14 years. He kept Vivaldi open for devtools but will stay on Zen and hopes Firefox fixes these issues.",
+  "points": [
+    {
+      "t": 188,
+      "lead": "Request bodies missing in Firefox.",
+      "text": "egoist found a web standard Request has a readable stream body in Chrome, none in Firefox",
+      "detail": "Theo says web standards people agree it's a bug and egoist was \"entirely right\" ([18:37](https://youtu.be/mmjUlFIaNLE?t=1117))."
+    },
+    {
+      "t": 237,
+      "lead": "Devtools can't show streams.",
+      "text": "Firefox devtools show nothing until a streamed response completes",
+      "detail": "T3 Chat responses can take 30 seconds to a minute, so he does T3 Chat work in a Chromium browser."
+    },
+    {
+      "t": 350,
+      "lead": "Ping blocked Firefox.",
+      "text": "No H.264 on Apple Silicon Macs and no frame rate changes",
+      "detail": "If anyone else in the call sent above 30 FPS, every extra frame leaked memory and Firefox crashed 5 to 15 minutes in. Blocking Firefox was easier than capping everyone at 30."
+    },
+    {
+      "t": 441,
+      "lead": "Firefox trails on standards.",
+      "text": "It implements Chrome's open standards about a third of the time, often after Samsung Internet",
+      "detail": "A WebRTC chart shows Firefox dropping out at high resolutions and 60 FPS, so it can't create a 1080p video track."
+    },
+    {
+      "t": 576,
+      "lead": "Fewer people use Firefox than claim to.",
+      "text": "About 45 to 50% of viewers say Firefox, channel data shows about 15%",
+      "detail": "Firefox is 16% on T3 Chat, about 12% on UploadThing and 18% on t3.gg. A chat poll showed more Firefox users dislike it than Chrome users dislike Chrome."
+    },
+    {
+      "t": 811,
+      "lead": "No container queries or view transitions.",
+      "text": "Firefox is the only major browser not pursuing container queries, and Web Share is missing",
+      "detail": "He demos view transitions on his blog and the Styx creator's site, then Firefox renders a page with half its text missing."
+    },
+    {
+      "t": 929,
+      "lead": "Gradients render as bands.",
+      "text": "His tutorial falls back to a plain background in Firefox, and claude.ai looks bad",
+      "detail": "It happens in the Tailwind playground and stock Firefox with hardware acceleration on. The dithering issue has been open for 14 years."
+    },
+    {
+      "t": 1161,
+      "lead": "Chromium had the best battery life.",
+      "text": "On an M2 14-inch MacBook, Arc about 2 hours, Zen and Firefox about 4, Vivaldi about 10",
+      "detail": "Safari was slightly better than Zen. He concedes Firefox's stricter IndexedDB never broke T3 Chat."
+    },
+    {
+      "t": 1254,
+      "lead": "Firefox devtools were worse.",
+      "text": "He expected stable, good devtools, but after two weeks they were worse in every way",
+      "detail": "A week in he had to keep Vivaldi open for devtools. He'll keep using Zen and hopes it pulls Firefox forward."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

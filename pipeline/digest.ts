@@ -4,6 +4,7 @@
 //   pnpm digest                  every segmented video without a digest
 //   pnpm digest <id> [<id>...]   just these
 //   pnpm digest --force <id>     redo (refuses digests marked reviewed unless named explicitly)
+//   pnpm digest --batch          through the Message Batches API: half price, results within 24h
 //   pnpm digest --out cache/compare/digest <id>   write elsewhere for comparison
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -11,7 +12,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, transcriptText, withRetry, writeJson, prompt as promptFile } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, transcriptText, withRetry, writeJson, runBatch, prompt as promptFile } from "./common.ts";
 
 const DIGESTS = join(DATA, "digests");
 const EXAMPLES = ["Hq2c7pww1Ds", "GtJKFhztgdM"]; // style examples: digests shaped by Josh's feedback in the first session
@@ -45,7 +46,7 @@ const example = (id: string) => {
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
-  options: { force: { type: "boolean" }, model: { type: "string", default: "claude-opus-5-5" }, out: { type: "string" } },
+  options: { force: { type: "boolean" }, batch: { type: "boolean" }, model: { type: "string", default: "claude-opus-5-5" }, out: { type: "string" } },
 });
 const outDir = opts.out ? join(ROOT, opts.out) : DIGESTS;
 // newest first, so a backfill fills the site from the top down
@@ -56,13 +57,14 @@ const examples = EXAMPLES.map(example).join("\n\n");
 const client = new Anthropic();
 mkdirSync(outDir, { recursive: true });
 
-for (const id of ids) {
+const todo = ids.filter((id) => {
   const out = join(outDir, `${id}.json`);
-  if (existsSync(out)) {
-    const existing = JSON.parse(readFileSync(out, "utf8"));
-    if (!opts.force) continue;
-    if (existing.reviewed && !positionals.includes(id)) continue; // never regenerate reviewed work in bulk
-  }
+  if (!existsSync(out)) return true;
+  if (!opts.force) return false;
+  return !JSON.parse(readFileSync(out, "utf8")).reviewed || positionals.includes(id); // never regenerate reviewed work in bulk
+});
+
+function params(id: string) {
   const { video, segments } = JSON.parse(readFileSync(join(SEGMENTS, `${id}.json`), "utf8"));
   const segText = segments
     .map((s: any) => `[${s.start}-${s.end}] ${s.kind}: ${s.title}. ${s.summary}`)
@@ -78,20 +80,22 @@ for (const id of ids) {
     segments: segText,
     transcript: transcriptText(id),
   });
-  const message = await withRetry(id, () =>
-    client.messages
-      .stream({
-        model: opts.model!,
-        max_tokens: 64000,
-        output_config: { effort: "medium", format: zodOutputFormat(Digest) },
-        messages: [{ role: "user", content: prompt }],
-      })
-      .finalMessage(),
-  );
+  return {
+    model: opts.model!,
+    max_tokens: 64000,
+    output_config: { effort: "medium" as const, format: zodOutputFormat(Digest) },
+    messages: [{ role: "user" as const, content: prompt }],
+  };
+}
+
+function save(id: string, message: Anthropic.Message) {
   if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
   const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
   const digest = Digest.parse(JSON.parse(text));
   digest.points.sort((a, b) => a.t - b.t);
-  writeJson(out, { id, ...digest, model: opts.model, generated: new Date().toISOString().slice(0, 10), reviewed: false });
+  writeJson(join(outDir, `${id}.json`), { id, ...digest, model: opts.model, generated: new Date().toISOString().slice(0, 10), reviewed: false });
   console.log(`${id}: ${digest.points.length} points, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
 }
+
+if (opts.batch) await runBatch(client, "digest", todo.map((id) => ({ id, params: params(id) })), save);
+else for (const id of todo) save(id, await withRetry(id, () => client.messages.stream(params(id)).finalMessage()));

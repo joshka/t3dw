@@ -1,0 +1,455 @@
+{
+  "video": {
+    "id": "C84YEp-8-hI",
+    "title": "Watch this if you hate React Server Components",
+    "url": "https://youtu.be/C84YEp-8-hI",
+    "date": "2025-10-31",
+    "duration": 2718,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Initial skepticism"
+      },
+      {
+        "start": 101,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 185,
+        "title": "Context and benchmarks"
+      },
+      {
+        "start": 426,
+        "title": "Measurement methodology"
+      },
+      {
+        "start": 581,
+        "title": "Client-side rendering"
+      },
+      {
+        "start": 885,
+        "title": "Basic server rendering"
+      },
+      {
+        "start": 1168,
+        "title": "SSR with data fetching"
+      },
+      {
+        "start": 1424,
+        "title": "Understanding RSCs"
+      },
+      {
+        "start": 1850,
+        "title": "Streaming and RSCs"
+      },
+      {
+        "start": 2042,
+        "title": "Next.js migration"
+      },
+      {
+        "start": 2215,
+        "title": "RSC performance results"
+      },
+      {
+        "start": 2378,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 98,
+      "title": "Theo's history with React Server Components",
+      "summary": "Theo was skeptical of the first server components preview, became their main defender, yet barely uses them in production; T3 Chat shims React Router instead. He introduces Nadia's blog post measuring whether server components improve performance.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Server Components",
+        "T3 Chat",
+        "React Router",
+        "Nadia Makarevich",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Theo rarely uses server components in the apps he ships to production and T3 Chat basically doesn't use them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 98,
+      "end": 183,
+      "title": "Frontend Masters sponsor read",
+      "summary": "Frontend Masters courses are made by working engineers such as Brian Holt and David from XState, with over 250 courses on a monthly subscription and 25% off through Theo's link.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Frontend Masters",
+        "ThePrimeagen",
+        "Brian Holt"
+      ],
+      "claims": []
+    },
+    {
+      "start": 183,
+      "end": 337,
+      "title": "Rant about getServerSideProps",
+      "summary": "Theo calls Next.js getServerSideProps the worst API ever, a downgrade from server components, because the page component and the data function have no typed relationship. His blog restarted partly to complain about Next.js type safety four years ago.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "getServerSideProps",
+        "Remix",
+        "Prisma"
+      ],
+      "claims": [
+        {
+          "t": 226,
+          "text": "getServerSideProps is worse in every measurable way than the current server component APIs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 337,
+      "end": 469,
+      "title": "Article goals and the test inbox app",
+      "summary": "Nadia compares client-side rendering, SSR and server components on a semi-real multi-page inbox app published on GitHub. The sidebar endpoint takes 100 ms and the messages endpoint up to 1 second; Theo also recommends her web performance and advanced React books.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nadia Makarevich",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 359,
+          "text": "SSR renders client components on the server too, while server components only ever run on the server, so they are different things.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 469,
+      "end": 583,
+      "title": "Measurement methodology and metrics",
+      "summary": "Tests use Chrome DevTools with 6x CPU slowdown and slow 4G, measuring LCP, sidebar visible, messages visible and toggle interactive. Since HTTP/1 dev servers allow only six parallel requests, she uses Caddy as a reverse proxy to imitate a CDN.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome DevTools",
+        "Caddy"
+      ],
+      "claims": [
+        {
+          "t": 492,
+          "text": "To be sure your site works on slow devices, buy a slow device and test on it, though DevTools throttling still helps.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 583,
+      "end": 737,
+      "title": "Client-side rendering load waterfall",
+      "summary": "With CSR the HTML is an empty div, so nothing shows until all JS downloads and executes, and data fetching via TanStack Query only starts afterwards. Uncached, first paint takes 4.1 seconds.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Query",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 692,
+          "text": "In the test app, uncached client-side rendering takes 4.1 seconds to first paint.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 737,
+      "end": 896,
+      "title": "Why SPAs still win in some cases",
+      "summary": "SPAs give near-instant transitions (80 ms in her app), which is why T3 Chat is a SPA that preloads data. Theo disputes the cost argument, citing his blog post that SSR is effectively free; cached JS drops LCP to 800 ms and the UI is interactive as soon as it appears.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 805,
+          "text": "Server-side rendering is not expensive and is effectively free in most cases.",
+          "kind": "claim"
+        },
+        {
+          "t": 851,
+          "text": "With JS in the browser cache, CSR LCP drops to 800 milliseconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 896,
+      "end": 1165,
+      "title": "SSR without data fetching",
+      "summary": "Rendering the app with renderToString sends real HTML, helping SEO and cutting time to a visible page by over 2x, but the same JS must still load before anything is interactive. Most frameworks replay clicks made during that gap; Qwik was built around avoiding it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Qwik",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1143,
+          "text": "SSR without data only moves LCP earlier; data fetching and interactivity timing stay the same.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1165,
+      "end": 1323,
+      "title": "SSR with server-side data fetching",
+      "summary": "Fetching sidebar and messages on the server and inlining the data on window for hydration means no loading states, but the HTML waits on API calls. LCP becomes 2.1 seconds and interactivity gets worse because JS can't start downloading.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "getServerSideProps"
+      ],
+      "claims": [
+        {
+          "t": 1299,
+          "text": "Server data fetching in classic SSR blocks the HTML and delays JS, worsening time to interactive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1323,
+      "end": 1437,
+      "title": "Next.js pages router results",
+      "summary": "The pages router version behaves like her DIY SSR but becomes interactive at 3.5 seconds, better than the vanilla versions, and messages appear a second earlier thanks to more JS chunks loading in parallel. Those chunks steal bandwidth from CSS, slightly hurting LCP.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1367,
+          "text": "Despite raw SSR throughput benchmarks favoring vanilla React, Next.js performs better for real client-side behavior, which is why frameworks matter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1437,
+      "end": 1691,
+      "title": "Whiteboard of blocking steps in CSR and SSR",
+      "summary": "Theo draws the four steps (send HTML, load JS, run JS, fetch data) and argues SSR's real problem is not the interactivity gap but that every approach only reorders steps that block each other. RSCs should let data fetching run in parallel with HTML and JS.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1461,
+          "text": "The biggest issue with SSR is that the HTML, JS and data steps can't happen in parallel.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1691,
+      "end": 1935,
+      "title": "How server components send the tree",
+      "summary": "Server components could start fetches, stream placeholders, and send the rendered tree so the client doesn't rebuild it, shrinking the bundle. In app router the tree is embedded via __next_f.push, meaning data is sent twice, and it can be generated at build time without a server.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js app router",
+        "React Server Components"
+      ],
+      "claims": [
+        {
+          "t": 1890,
+          "text": "The 'server components' name and rollout are part of why people misunderstand them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1935,
+      "end": 2046,
+      "title": "Async components, streaming and suspense",
+      "summary": "Async components with Suspense let the server stream chunks that pop into place, and chunk boundaries are Suspense boundaries, not components. Nadia failed to build it DIY; Theo says only two RSC frameworks are viable and Next.js app router is still the usual way.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js app router",
+        "React Router",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2003,
+          "text": "Implementing server components without a framework is hard, so only two RSC frameworks are viable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2046,
+      "end": 2226,
+      "title": "Lift-and-shift migration to app router",
+      "summary": "Moving to app router with use client everywhere improved LCP from 1.76 to 1.28 seconds but made sidebar and messages about 700 ms slower, because app router delays JS until CSS loads and does more main-thread work. Theo notes inlining Tailwind CSS could help and shares an XKCD about expert blind spots.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js app router",
+        "Next.js pages router",
+        "Tailwind",
+        "XKCD"
+      ],
+      "claims": [
+        {
+          "t": 2114,
+          "text": "App router delays JS downloads until CSS has loaded, unlike pages router.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2226,
+      "end": 2365,
+      "title": "Server components and suspense results",
+      "summary": "Removing use client cut JS on some pages, like login to nearly zero, but had zero impact on inbox metrics. An async sidebar without Suspense made LCP 1.78 seconds; with Suspense LCP dropped to 1.28, and raising endpoint delays to 3 and 5 seconds showed streaming's benefit.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Server Components",
+        "Suspense"
+      ],
+      "claims": [
+        {
+          "t": 2249,
+          "text": "Server components alone, without rewritten data fetching, had no performance impact in her app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2365,
+      "end": 2475,
+      "title": "Conclusions of the benchmark",
+      "summary": "CSR is worst for initial load, SSR improves load at the cost of an interactivity gap, and migrating pages to app router can worsen performance unless data fetching moves to the server with Suspense boundaries. Theo advises not migrating if you have no plans to move data fetching to the server.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js app router",
+        "Next.js pages router"
+      ],
+      "claims": [
+        {
+          "t": 2431,
+          "text": "Streaming and Suspense, not server components alone, deliver the performance gains.",
+          "kind": "claim"
+        },
+        {
+          "t": 2454,
+          "text": "If you're happy with routing and won't move data fetching to the server, don't migrate to app router yet.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2475,
+      "end": 2656,
+      "title": "Partial prerendering and chat objections",
+      "summary": "Theo says omitting partial prerendering doesn't matter since her local reverse proxy already responds instantly; PPR caches the tree up to the first await on a CDN and enables prefetching for navigation. He rejects chat's claim that pages router with client fetching performed best.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Partial Prerendering",
+        "Next.js 16",
+        "Next.js app router"
+      ],
+      "claims": [
+        {
+          "t": 2611,
+          "text": "Implemented correctly, pages router is never better than app router.",
+          "kind": "claim"
+        },
+        {
+          "t": 2633,
+          "text": "Framework prefetching of extra pages is fine as long as it doesn't block more important fetches.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2656,
+      "end": 2715,
+      "title": "Praise for Nadia's write-up",
+      "summary": "Theo calls the article one of the best first-principles breakdowns of rendering methods and their performance, and recommends Nadia's books on advanced React and web performance.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nadia Makarevich"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 98,
+      "name": "Frontend Masters",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims courses are taught by engineers at real companies, with over 250 courses on a monthly subscription and 25% off via his link."
+    }
+  ]
+}

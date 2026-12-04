@@ -1,0 +1,455 @@
+{
+  "video": {
+    "id": "eBXyn8SXFtU",
+    "title": "Git is holding us back",
+    "url": "https://youtu.be/eBXyn8SXFtU",
+    "date": "2025-08-29",
+    "duration": 1899,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The case for a git alternative"
+      },
+      {
+        "start": 232,
+        "title": "Problems with Git workflow"
+      },
+      {
+        "start": 379,
+        "title": "History and success of Git"
+      },
+      {
+        "start": 634,
+        "title": "Limitations of Git with AI"
+      },
+      {
+        "start": 825,
+        "title": "Alternative version control systems"
+      },
+      {
+        "start": 925,
+        "title": "Rethinking code version primitives"
+      },
+      {
+        "start": 1046,
+        "title": "Current code review issues"
+      },
+      {
+        "start": 1135,
+        "title": "Introducing Zed and DeltaDB"
+      },
+      {
+        "start": 1363,
+        "title": "The vision for collaborative coding"
+      },
+      {
+        "start": 1550,
+        "title": "Operation-level version control"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Git is essential but should be rethought",
+      "summary": "Git underpins open source, GitHub and company workflows, yet Theo is almost certain it is not the best possible solution. AI agents and non-Git-savvy contributors now edit codebases, raising the need for something better.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Git",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Git is almost certainly not the best possible version control solution.",
+          "kind": "claim"
+        },
+        {
+          "t": 46,
+          "text": "AI agents contributing code make the need for a Git alternative greater than ever.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 155,
+      "title": "Zed raises $32M and announces Delta DB",
+      "summary": "Zed, a from-scratch Rust editor, raised $32 million from Sequoia and is introducing DeltaDB, a Git-compatible alternative meant to turn the IDE into a collaborative workspace.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "Sequoia",
+        "DeltaDB",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 112,
+          "text": "Zed's DeltaDB is designed as an alternative to Git that stays compatible with Git.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 155,
+      "end": 248,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles SAML, Okta and enterprise auth setup through an admin portal link, is used by OpenAI, Plaid, Carta, Vercel and Cursor, and is free for the first million users. Theo says T3 is moving to it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "OpenAI",
+        "Plaid",
+        "Carta",
+        "Vercel",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 248,
+      "end": 385,
+      "title": "Casey Muratori says source control should be invisible",
+      "summary": "Clip from Casey Muratori on ThePrimeagen's podcast arguing that merge-vs-rebase debates occupying programmers' minds mean source control has failed. Theo agrees with every word despite liking Git.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Casey Muratori",
+        "ThePrimeagen",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 317,
+          "text": "Programmers are facilitating source control instead of source control facilitating programming.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 385,
+      "end": 432,
+      "title": "Theo learned Git hosting Minecraft servers",
+      "summary": "Theo learned Git, GNU screen and SSH managing Minecraft server plugins before writing code, which helped him in college when peers lost code.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Git",
+        "Minecraft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 432,
+      "end": 613,
+      "title": "History of Git from BitKeeper to GitHub",
+      "summary": "Before Git there were SVN and proprietary BitKeeper; patches went over email. Linus built Git after the Linux team lost BitKeeper access, and GitHub's pull requests gave it the centralized workflow developers wanted.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Git",
+        "SVN",
+        "BitKeeper",
+        "Mercurial",
+        "Linus Torvalds",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 499,
+          "text": "Git was built for Linus's needs, which do not match what most developers need today.",
+          "kind": "claim"
+        },
+        {
+          "t": 522,
+          "text": "Without GitHub, Git likely would not have found its success.",
+          "kind": "claim"
+        },
+        {
+          "t": 568,
+          "text": "Around 95% of developers do most of their work in Git, and it has been the standard for almost 20 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 613,
+      "end": 775,
+      "title": "Merge conflicts break partial commits",
+      "summary": "During T3 Chat's roughly 8,000-line Convex backend migration, AI agents got about half of a merge conflict right, but Git gives no way to commit or stash partial resolution mid-merge. Worktrees and amending do not fix this.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 728,
+          "text": "Most AI tools tested resolved about half of a large merge conflict correctly and half wrong.",
+          "kind": "claim"
+        },
+        {
+          "t": 704,
+          "text": "Git cannot commit partial work during a merge conflict.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 775,
+      "end": 914,
+      "title": "Stacked PRs, Graphite and JJ",
+      "summary": "Stacked PRs break when the base PR is squash-merged or rebased. Theo praises Graphite (a past sponsor, not an investment), notes Meta uses Mercurial with stacked diffs, and wants to try JJ because it records conflicts in commits.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Graphite",
+        "Meta",
+        "Mercurial",
+        "JJ",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 797,
+          "text": "Meta avoids Git and uses Mercurial with stacked diffs.",
+          "kind": "claim"
+        },
+        {
+          "t": 844,
+          "text": "GitHub only added issue dependencies in August 2025.",
+          "kind": "claim"
+        },
+        {
+          "t": 820,
+          "text": "Theo plans to try JJ the following week because it can record conflicts in commits.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 914,
+      "end": 1050,
+      "title": "Missing primitives between commits and PRs",
+      "summary": "On a spectrum from a line of code to a repo, nothing sits between commits and pull requests, and nothing is tracked before a commit beyond undo. Theo wants pre-commit history with metadata about which agent wrote a line, plus stackable reviewable units.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Git LFS",
+        "Graphite",
+        "JJ"
+      ],
+      "claims": [
+        {
+          "t": 914,
+          "text": "Git LFS is a pile of hacks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1050,
+      "end": 1141,
+      "title": "Code review on GitHub is bad",
+      "summary": "An article from a Zed friend describes reviewing PRs locally because GitHub's UI is slow. Theo reviews with Graphite or the VS Code GitHub PR extension, and blames GitHub more than Git.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "GitHub",
+        "Graphite",
+        "VS Code",
+        "Magit"
+      ],
+      "claims": [
+        {
+          "t": 1118,
+          "text": "GitHub is not a good enough platform for code review, mostly GitHub's fault rather than Git's.",
+          "kind": "claim"
+        },
+        {
+          "t": 1072,
+          "text": "The GitHub extension for VS Code is underrated for reviewing PRs in the editor.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1141,
+      "end": 1209,
+      "title": "Why Zed can build a Git alternative",
+      "summary": "Theo wants to see which prompt produced a line and revert agent steps safely. Zed built its own Rust rendering layer, its own agents and the ACP standard while others fork VS Code and Cline.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "harnesses"
+      ],
+      "things": [
+        "Zed",
+        "ACP",
+        "Cline",
+        "Cursor",
+        "Neovim"
+      ],
+      "claims": [
+        {
+          "t": 1141,
+          "text": "Version control should record which prompt led to each line of code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1209,
+      "end": 1366,
+      "title": "Zed team fixed perf on Theo's laptop",
+      "summary": "Zed initially ran around 60 fps with dips on Theo's M2 MacBook due to Metal assumptions; the team visited his apartment and spent about 2 hours debugging with custom builds. He says he is not a Zed investor and some of his investments lose if Zed wins.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "Rust",
+        "Metal",
+        "MacBook"
+      ],
+      "claims": [
+        {
+          "t": 1233,
+          "text": "Writing everything in Rust does not automatically make software fast.",
+          "kind": "claim"
+        },
+        {
+          "t": 1209,
+          "text": "A Zed engineer says AI writes Rust well when used properly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1366,
+      "end": 1543,
+      "title": "Zed's plan for operation-based version control",
+      "summary": "Zed's Series B post describes keeping conversations attached to code and an operation-based VCS tracking edit-level changes inside the editor. Theo argues an editor beats web UIs or VS Code extensions for this, and plays more Casey Muratori on not wanting to be blocked by repo state.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "Casey Muratori",
+        "VS Code",
+        "Cursor",
+        "Windsurf",
+        "Graphite"
+      ],
+      "claims": [
+        {
+          "t": 1543,
+          "text": "Zed should recruit Casey Muratori as an ally.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1543,
+      "end": 1726,
+      "title": "Snapshots fail for AI collaboration",
+      "summary": "Zed argues commit snapshots disconnect discussions from code and fit poorly with rapid agent back-and-forth, likening it to a fax machine. Theo adds that nobody reads commit history and editor checkpoints live in local cache, not source control.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "T3 Chat",
+        "Cursor",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1588,
+          "text": "Nobody reads commit history because it is not a useful artifact.",
+          "kind": "claim"
+        },
+        {
+          "t": 1680,
+          "text": "Background agents may have become popular because interactive Git flows with agents are so bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1726,
+      "end": 1861,
+      "title": "DeltaDB uses CRDTs and stays open source",
+      "summary": "Delta records every operation with CRDTs, interoperates with Git, and supports character-level permalinks that survive code changes. Zed is GPL3 for the editor and Apache for the framework, and plans to open source Delta with optional paid services.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "DeltaDB",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 1771,
+          "text": "Multi-human live editing never made sense, but AI agents working that way does.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1861,
+      "end": 1905,
+      "title": "Why Theo trusts Zed to do it",
+      "summary": "Theo says the team that built cross-OS font rendering and GPU shaders in Rust can pull this off and asks viewers if he is too excited or too harsh on Git.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Zed"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 155,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles SAML and Okta enterprise auth via an admin portal link, free for the first million users; T3 is moving to it."
+    }
+  ]
+}

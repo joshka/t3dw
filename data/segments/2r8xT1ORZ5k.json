@@ -1,0 +1,367 @@
+{
+  "video": {
+    "id": "2r8xT1ORZ5k",
+    "title": "Is gpt-5.1 the best code model ever?",
+    "url": "https://youtu.be/2r8xT1ORZ5k",
+    "date": "2025-11-17",
+    "duration": 1676,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Initial impressions"
+      },
+      {
+        "start": 79,
+        "title": "Daytona integration"
+      },
+      {
+        "start": 213,
+        "title": "Benchmarking and analysis"
+      },
+      {
+        "start": 466,
+        "title": "API vs Chat interface"
+      },
+      {
+        "start": 574,
+        "title": "Practical coding struggles"
+      },
+      {
+        "start": 828,
+        "title": "Workflow and planning"
+      },
+      {
+        "start": 1082,
+        "title": "UI and token experiments"
+      },
+      {
+        "start": 1335,
+        "title": "Tailwind v4 testing"
+      },
+      {
+        "start": 1555,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "GPT-5.1 hype versus Theo's experience",
+      "summary": "Opens with praise from others (CodeRabbit precision, 5.1 Codex beating Sonnet 4.5 on SWE-bench at 26x cheaper, Artificial Analysis +2 points). After a week of early API access, Theo says 5.1 is about as good as GPT-5, sometimes faster, sometimes worse, with strange behavior in code.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex",
+        "Sonnet 4.5",
+        "Artificial Analysis",
+        "CodeRabbit"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "In daily use GPT-5.1 has been about as good as GPT-5, sometimes faster and sometimes worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 212,
+      "title": "Daytona sandbox sponsor read",
+      "summary": "Sponsor read for Daytona, sandboxes for running AI-generated code with an SDK that spins up stateful environments with process execution, file system, git and LSP support.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona",
+        "MCP",
+        "Cursor",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 212,
+      "end": 387,
+      "title": "Benchmarks, cost and token usage for 5.1",
+      "summary": "5.1 Codex scores 70.4 vs Sonnet's 69.8 on SWE-bench, a meaningless gap, but costs far less while taking more than twice as long. Reasoning effort now varies with task difficulty; Artificial Analysis ranks it top though its index puts Kimi K2 Thinking above Sonnet 4.5, and Codex Mini reaches 71 TPS.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex",
+        "GPT-5.1 Codex Mini",
+        "Sonnet 4.5",
+        "Kimi K2",
+        "Grok 4",
+        "Composer 1",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 250,
+          "text": "GPT-5.1's biggest change is that reasoning token count varies much more with task complexity.",
+          "kind": "claim"
+        },
+        {
+          "t": 296,
+          "text": "The Artificial Analysis intelligence index is questionable since it rates Kimi K2 Thinking meaningfully above Sonnet 4.5.",
+          "kind": "claim"
+        },
+        {
+          "t": 364,
+          "text": "GPT-5.1 feels faster than GPT-5 for most tasks because it uses fewer reasoning tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 387,
+      "end": 475,
+      "title": "Non-reasoning mode and 24-hour prompt caching",
+      "summary": "Theo still uses GPT-4.1 for Cmd+K inline edits and thinks 5.1 with reasoning off could replace it. OpenAI's prompt cache extended to 24 hours, which he plans to turn on for T3 Chat; he ranks Anthropic last among major labs for API caching.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-4.1",
+        "Simon Willison",
+        "T3 Chat",
+        "Anthropic",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 431,
+          "text": "Anthropic is now last among major labs for API prompt caching experience.",
+          "kind": "claim"
+        },
+        {
+          "t": 453,
+          "text": "24-hour prompt caching should make T3 Chat faster and cheaper.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 475,
+      "end": 589,
+      "title": "Writing style better over API than ChatGPT",
+      "summary": "The Java defense and spilled-coffee prompts give simpler, less bullet-heavy answers over the API in T3 Chat than on chatgpt.com, likely due to the system prompt. Plugs T3 Chat at $8/month with code for a $1 first month and asks people not to demand refunds.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1",
+        "T3 Chat",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 475,
+          "text": "GPT-5.1's writing is noticeably better over the API than on the ChatGPT site, probably due to the system prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 589,
+      "end": 769,
+      "title": "Skatebench regression and Codex CLI weirdness",
+      "summary": "Skatebench dropped from 99% to 81% in one run. In the Codex CLI, 5.1 Codex wasn't available on his Pro account (later fixed), and the model used npm despite a bun lockfile, wrote Tailwind v3 configs, and did edits via Perl regexes, with 12 to 30 minute runs.",
+      "kind": "demo",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Codex",
+        "Codex",
+        "Skatebench",
+        "SnitchBench",
+        "Bun",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 589,
+          "text": "GPT-5.1 regressed on Skatebench from 99% to 81% in a single run.",
+          "kind": "claim"
+        },
+        {
+          "t": 747,
+          "text": "5.1 Codex consistently made code edits by running Perl regexes, taking 12 to 30 minutes for a style pass.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 769,
+      "end": 837,
+      "title": "Image gen studio UI test",
+      "summary": "The image generation studio test finished in 1 minute 25 seconds and looks slightly better than GPT-5, but it is back to overusing cards. UI seems slightly improved in 5.1.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Codex",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 815,
+          "text": "GPT-5.1 is a slight improvement on UI work but has returned to card-heavy layouts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 948,
+      "title": "Odd command behavior in Cursor",
+      "summary": "In Cursor, 5.1 echoed noop into /dev/null, made no changes, and twice hung running a non-terminating dev server while other models in parallel worktrees finished.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5.1",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 859,
+          "text": "GPT-5.1 doesn't seem to understand that dev servers don't terminate and hangs on them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 948,
+      "end": 1084,
+      "title": "AI SDK v5 migration of SnitchBench",
+      "summary": "5.1 Codex's three-step plan failed repeatedly even with docs provided. Switching to 5.1 high fast produced a seven-step plan that succeeded, the first time a model did this upgrade in plan-then-implement, though he stresses results are non-deterministic.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex",
+        "AI SDK",
+        "SnitchBench"
+      ],
+      "claims": [
+        {
+          "t": 1041,
+          "text": "GPT-5.1 high was the first model to complete the AI SDK v5 upgrade in a plan then implement two-step.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1084,
+      "end": 1339,
+      "title": "Token-highlighting test across seven models",
+      "summary": "Using Cursor worktrees, he ran Sonnet 4.5, 5.1 Codex, 5.1, 5.1 high, Haiku 4.5, Composer and Codex Mini on adding syntax highlighting and token highlighting to his TOON comparison app. Most failed or broke formatting; only Haiku 4.5 got it right in one run, which convinced him benchmarks are mostly useless.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex",
+        "GPT-5.1 Codex Mini",
+        "Sonnet 4.5",
+        "Haiku 4.5",
+        "Composer 1",
+        "Cursor",
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 1317,
+          "text": "Model output is so non-deterministic that many benchmarks are now useless.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1339,
+      "end": 1575,
+      "title": "Tailwind v4 fix test across models",
+      "summary": "Asked to fix broken Tailwind styles, most models only changed the CSS import and recreated v3 config files; none added the Tailwind Vite plugin. With Tailwind v4 specified, only 5.1 Codex got it right once, effectively a one out of five on the fourth attempt.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "web-dev"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex",
+        "GPT-5.1 Codex Mini",
+        "Sonnet 4.5",
+        "Haiku 4.5",
+        "Composer 1",
+        "Tailwind",
+        "Vite"
+      ],
+      "claims": [
+        {
+          "t": 1432,
+          "text": "None of the models looked up that Tailwind v4 needs the Vite plugin package.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1575,
+      "end": 1684,
+      "title": "Verdict and planning workflow",
+      "summary": "5.1 doesn't feel like a big upgrade, but 5.1 high (non-Codex) is his default planning model, with fast models like Composer 1 or 5.1 Codex Mini executing. He finds the weirdness and inconsistency frustrating and asks viewers for their experience.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1",
+        "GPT-5.1 Codex Mini",
+        "Composer 1",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 1575,
+          "text": "Use GPT-5.1 high, not Codex, for planning and faster small models to execute.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Daytona",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Daytona's SDK spins up stateful, secure sandboxes for AI code with process execution, file system, git and LSP support in minutes."
+    }
+  ]
+}

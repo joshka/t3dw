@@ -1,0 +1,481 @@
+{
+  "video": {
+    "id": "mMQCLQTky34",
+    "title": "Why is Next.js so slow??",
+    "url": "https://youtu.be/mMQCLQTky34",
+    "date": "2025-04-06",
+    "duration": 3091,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with slow sites"
+      },
+      {
+        "start": 83,
+        "title": "Server hosting sponsor"
+      },
+      {
+        "start": 185,
+        "title": "History of web performance"
+      },
+      {
+        "start": 226,
+        "title": "Traditional multi-page apps"
+      },
+      {
+        "start": 348,
+        "title": "Single page applications"
+      },
+      {
+        "start": 512,
+        "title": "Latency and user perception"
+      },
+      {
+        "start": 994,
+        "title": "Understanding server components"
+      },
+      {
+        "start": 1174,
+        "title": "Demoing slow RSC apps"
+      },
+      {
+        "start": 1396,
+        "title": "Fixing slow component loads"
+      },
+      {
+        "start": 1941,
+        "title": "Partial pre-rendering"
+      },
+      {
+        "start": 2048,
+        "title": "Type safety and build tools"
+      },
+      {
+        "start": 2235,
+        "title": "Optimal RSC implementation"
+      },
+      {
+        "start": 2436,
+        "title": "Comparing rendering models"
+      },
+      {
+        "start": 2933,
+        "title": "Browser limitations and HTMX"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 77,
+      "title": "Dax's complaint about slow server component apps",
+      "summary": "Dax posted that server component apps feel slow, with nearly 1 second page navigations. Theo agrees most RSC apps he has seen are rough but blames developers who don't understand how server components behave, more than the Next.js or React teams.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dax",
+        "Next.js",
+        "React",
+        "Vercel",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Slow server component sites are mostly the fault of developers rather than the Next.js or React teams.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 77,
+      "end": 187,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla, built by Kinsta, deploys real server instances with Cloudflare DDoS protection and CDN, object storage, databases and pipelines with preview environments for pull requests. The read offers $50 of free credit.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sevalla",
+        "Kinsta",
+        "Cloudflare",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 187,
+      "end": 244,
+      "title": "Pushback on server components",
+      "summary": "Michael Jackson from Remix said server components aren't working out, and Evan said the overhead is the issue. Theo points to his long reply to Dax and his older video on all the ways HTML gets to the browser.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Michael Jackson",
+        "Remix",
+        "Evan",
+        "Dax"
+      ],
+      "claims": []
+    },
+    {
+      "start": 244,
+      "end": 333,
+      "title": "How the traditional web served HTML",
+      "summary": "In the original model every link click or form post sent a request to the server, which responded with new HTML. The server controlled what was in the browser, so every interaction carried a delay.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 333,
+      "end": 540,
+      "title": "How single page apps load",
+      "summary": "A single page app serves one empty HTML file from a CDN for every URL, then loads app.js, which calls a separate API server for JSON data before rendering content.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Twitch",
+        "Excalidraw"
+      ],
+      "claims": []
+    },
+    {
+      "start": 540,
+      "end": 700,
+      "title": "SPA loading states and client navigation",
+      "summary": "SPAs let components show their own loading state and navigate entirely on the client without a server request. Full content takes longer overall, but the instant response to a click makes them feel faster.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 657,
+          "text": "An app whose content takes longer to load but changes instantly on click feels faster than one that waits for the server.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 700,
+      "end": 904,
+      "title": "Feedback must appear where the user clicked",
+      "summary": "Theo built apps with 3 to 6 second full loads that felt fine because the page changed within about 13 ms of a click, and the clicked element itself should show the change. Laravel with Inertia feels good because React or Vue runs the client, and view transitions can't help when the new page hasn't arrived.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Laravel",
+        "Inertia",
+        "Rails",
+        "React",
+        "Vue"
+      ],
+      "claims": [
+        {
+          "t": 745,
+          "text": "The point of interaction must visibly change on click or the app will feel slow and users will click repeatedly.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 881,
+          "text": "View transitions do not help when the new page's content hasn't loaded yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 904,
+      "end": 994,
+      "title": "Response time thresholds and T3 Chat",
+      "summary": "Feedback under 50 ms feels really fast and over 150 ms feels unresponsive. T3 Chat immediately marks a sidebar thread as navigating, and SPAs let web apps feel like apps rather than sites.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 904,
+          "text": "Showing a response in under 50 ms feels fast, while more than 150 ms feels unresponsive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 994,
+      "end": 1175,
+      "title": "How server components route requests",
+      "summary": "With server components the URL matters again, so a smart CDN serves cached static pages and forwards dynamic ones to the server, and every uncached navigation needs a server round trip. Hosting an RSC Next.js app on Docker without a CDN performs worse than an SPA, and Theo says many web devs don't understand servers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Docker",
+        "Dan Abramov"
+      ],
+      "claims": [
+        {
+          "t": 1084,
+          "text": "Using server components without a CDN between the user and the server is using them wrong.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1175,
+      "end": 1402,
+      "title": "Demo app with a slow dynamic page",
+      "summary": "In his mock dashboard the second and third pages load instantly with no network requests, but the first page takes 576 ms because it is forced dynamic with an artificial 400 ms wait. Static pages are bundled in the JS, so RSC acts like an SPA when it can and an MPA when it should.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1198,
+          "text": "0.1 seconds is the threshold for feeling instant, 1 second the limit for flow of thought, and 10 seconds loses attention.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1402,
+      "end": 1776,
+      "title": "Fixing it with loading.tsx",
+      "summary": "Adding a single loading.tsx file makes the sidebar highlight change the moment he clicks. Next.js walks the route tree at build time, and when it hits dynamic children it falls back to the nearest loading file or Suspense boundary above them to build a static shell.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React Suspense"
+      ],
+      "claims": [
+        {
+          "t": 1731,
+          "text": "Loading states or Suspense placed above dynamic content let Next.js send a static version of the page immediately.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1776,
+      "end": 1934,
+      "title": "Why the client loading pattern doesn't transfer",
+      "summary": "Async server functions can't return a loading state and then return data later the way client components do. Wrapping children in Suspense in the layout works on refresh, but client navigation to the 4 second page still blocks because the build step doesn't treat it as a static boundary.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1934,
+      "end": 2073,
+      "title": "PPR, dynamic IO and moving Suspense",
+      "summary": "He enables partial pre-rendering and dynamic IO, both experimental, and navigation still blocks because layouts don't rerun on the client. After a tangent asking GitHub to open external links in new tabs, moving the Suspense boundary into the page component makes navigation immediate.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2003,
+          "text": "GitHub should open non-GitHub links in a new tab.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2073,
+      "end": 2232,
+      "title": "loading.tsx as the shortcut and missing type safety",
+      "summary": "Exporting a default component from loading.tsx automatically wraps the page in a loading boundary, and Dax's slow demo could have been fixed with that file. TypeScript can't warn that a dynamic component lacks a loading state above it, so Theo has considered a build or lint plugin to check this.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 2143,
+          "text": "Avoid doing dynamic work or data loading in layout files.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2165,
+          "text": "Dax's slow demo could have been fixed by adding a loading.tsx file.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2232,
+      "end": 2344,
+      "title": "Build output and partial pre-rendering",
+      "summary": "The Vercel build output marks each route as static, dynamic or partially pre-rendered, which he wants to turn into errors for unexpected dynamic routes. PPR was announced about two years ago and Vercel still hesitates to recommend it, but Theo expects it to become the default.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 2322,
+          "text": "Partial pre-rendering will become the standard for all dynamic routes in Next.js.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2344,
+      "end": 2435,
+      "title": "Client and server camps are both wrong",
+      "summary": "SPA fans say RSC made things slower and backend fans say just send HTML. Theo says client navigation is objectively better for latency, but 15 plus requests per navigation make backend performance hard, and RSC sits in between.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 2390,
+          "text": "A 2 second load feels fine with immediate feedback while a 600 ms load without feedback feels bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2435,
+      "end": 2732,
+      "title": "Timing chart of MPA, SPA and naive RSC",
+      "summary": "An MPA might load full content in 0.7 seconds with nothing shown before, an SPA might take 2.5 seconds but respond in 0.05 seconds, and an SPA dev's RSC app might take 1.2 seconds with no click response. His Ping dashboard responds instantly on every click, and Lee notes PPR awaits use cache and dynamic IO.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ping",
+        "Lee Robinson",
+        "HTMX",
+        "Laravel",
+        "Rails"
+      ],
+      "claims": [
+        {
+          "t": 2527,
+          "text": "Most users perceive an SPA that responds immediately as faster even if it finishes loading later.",
+          "kind": "claim"
+        },
+        {
+          "t": 2708,
+          "text": "HTMX doesn't solve the problem of slow click response.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2732,
+      "end": 2937,
+      "title": "Server components done right",
+      "summary": "A backend-minded dev using RSC gets SPA-speed first response and near MPA full content time. He frames the goal as zero time in the browser's bad loading state and short developer-controlled loading, which RSC delivers only with loading files and Suspense used carefully.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2915,
+          "text": "Put loading states everywhere they make sense when using server components.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2937,
+      "end": 3069,
+      "title": "HTMX and browser loading bars",
+      "summary": "HTMX argued the browser's loading bar beats a spinner, and Theo says browser loading behavior is bad and users rage click. He says he is stuck telling React devs not everything should be JSON and telling HTMX devs that client-side loading states help.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTMX",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2959,
+          "text": "A developer-controlled loading spinner is significantly better UX than the browser's loading bar.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3069,
+      "end": 3120,
+      "title": "Wrap-up",
+      "summary": "He asks viewers whether RSCs are overrated or the drama is overblown.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 77,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims it hosts real servers with Cloudflare DDoS and CDN, storage, databases and preview environments, with $50 free credit."
+    }
+  ]
+}

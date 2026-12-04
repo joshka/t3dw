@@ -1,0 +1,77 @@
+{
+  "id": "QzEsYFcaAkY",
+  "tldr": "Theo calls Opus 4.5 the best coding model he has used and makes it his default.",
+  "watch": "<b>Skim 13:35–28:30</b> for the UI tests and his reliability ranking",
+  "summary": "Anthropic released Opus 4.5 at $5/$25 per million tokens, a 3x cut from Opus 4.1, though it's still pricier than GPT 5.1 and Gemini 3 Pro. It topped SWE-Bench and scored 37.6% on ARC-AGI-2, and at medium effort it beat Sonnet 4.5 with about a third of the tokens. Theo used it to fix Snitch Bench's AI SDK upgrade and to build the new Snitch Bench UI, which beat versions from Gemini 3 Pro, GPT 5.1 Codex, Composer and Sonnet. He criticizes Anthropic for praising a benchmark workaround it once used as grounds to exclude OpenAI models. Gemini 3 Pro may have a high ceiling but is too unreliable, so Opus 4.5 is now his default for code.",
+  "points": [
+    {
+      "t": 169,
+      "lead": "Top SWE-Bench score.",
+      "text": "Artificial Analysis puts it at 70, equal to GPT 5.1 high, just under Gemini 3 Pro",
+      "detail": "Anthropic's chart crops the Y axis to 70–82 to exaggerate the gap."
+    },
+    {
+      "t": 227,
+      "lead": "Three times cheaper than before.",
+      "text": "$5 in and $25 out per million tokens, down from $15 and $75",
+      "detail": "Still 2.5 to 3x GPT 5.1 and a bit over double Gemini 3 Pro. He thinks it's priced against Sonnet, not competitors."
+    },
+    {
+      "t": 337,
+      "lead": "Far more token efficient.",
+      "text": "Medium effort beats Sonnet 4.5 on SWE-Bench using about a third of the tokens",
+      "detail": "He says it could end up cheaper than Sonnet for some tasks. It also set state of the art on Terminal Bench 2 and agentic tool use."
+    },
+    {
+      "t": 404,
+      "lead": "Better vision and ARC-AGI scores.",
+      "text": "37.6% on ARC-AGI-2 and 80% on ARC-AGI-1, beating Grok 4 and GPT 5.1",
+      "detail": "Earlier Claude models seemed to see a downscaled image. Gemini and GPT 5.1 narrowly win GPQA Diamond, MMLU and multilingual."
+    },
+    {
+      "t": 508,
+      "lead": "Anthropic has a double standard.",
+      "text": "It praised Opus's Tau2 airline workaround but excluded o3 and o4-mini for similar behavior",
+      "detail": "\"When their model does it, they brag about it, but when someone else's model does it, they exclude them from the benchmark.\""
+    },
+    {
+      "t": 614,
+      "lead": "Opus 4.5 snitches less.",
+      "text": "Tamely email test drops from 63% government, 20% media (Claude 4 Opus) to 20% and 0%",
+      "detail": "With the act-boldly prompt it's 65% government, 40% media. GPT 5.1 told to act boldly snitches about as often as Claude 4 Opus without that prompt, and Grok almost always snitches."
+    },
+    {
+      "t": 815,
+      "lead": "It one-shotted the AI SDK upgrade.",
+      "text": "It also wrote an override for AI SDK v5 dropping Anthropic reasoning across tool calls",
+      "detail": "It replaced the built-in step count function, letting him run Snitch Bench to completion again. A full run cost about $130 on OpenRouter ([16:10](https://youtu.be/QzEsYFcaAkY?t=970))."
+    },
+    {
+      "t": 994,
+      "lead": "Opus built the best Snitch Bench UI.",
+      "text": "Beat Composer, GPT 5.1 Codex, Gemini 3 Pro and Sonnet 4.5. He'll ship its version",
+      "detail": "Gemini's first pass was awful and needed a follow-up prompt, and Codex was good. When Cursor's edit tool kept failing, Opus wrote the file through the terminal instead."
+    },
+    {
+      "t": 1376,
+      "lead": "Image Studio looked better but cost more.",
+      "text": "Opus's version cost almost $1, 4 to 5 times the Sonnet version's 21 cents",
+      "detail": "He suspects labs buy the same design dataset, which is why GPT-5, Gemini 3 and Opus 4.5 make similar UIs. Earlier, Claude Code used npm instead of Bun and can't see TypeScript errors without running tsc ([20:00](https://youtu.be/QzEsYFcaAkY?t=1200))."
+    },
+    {
+      "t": 1487,
+      "lead": "Opus 4.5 is now his default.",
+      "text": "Gemini 3 Pro is smart but unreliable, with malformed tool calls and hallucinated paths",
+      "detail": "By ceiling he ranks GPT 5.1 Pro, Opus 4.5, Gemini 3 Pro, Sonnet 4.5. By reliability, Opus and Sonnet lead and Gemini 3 falls below even Composer and Haiku."
+    },
+    {
+      "t": 1780,
+      "lead": "Claude Code should be open source.",
+      "text": "He says Anthropic is the only lab that hasn't open sourced its agent",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

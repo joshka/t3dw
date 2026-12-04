@@ -1,0 +1,286 @@
+{
+  "video": {
+    "id": "vf7bI5nZyi8",
+    "title": "Netflix Removed React?",
+    "url": "https://youtu.be/vf7bI5nZyi8",
+    "date": "2025-01-09",
+    "duration": 1235,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Netflix React drama"
+      },
+      {
+        "start": 65,
+        "title": "Sponsor: Convex"
+      },
+      {
+        "start": 153,
+        "title": "Contextualizing the 2017 talk"
+      },
+      {
+        "start": 331,
+        "title": "Double-fetching issues"
+      },
+      {
+        "start": 447,
+        "title": "The advent of server components"
+      },
+      {
+        "start": 581,
+        "title": "Server-driven UI patterns"
+      },
+      {
+        "start": 884,
+        "title": "Why this isn't just PHP"
+      },
+      {
+        "start": 1021,
+        "title": "Modern performance solutions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Viral claim Netflix removed React",
+      "summary": "A tweet claims Netflix removed React and its site got 50% faster, shared by someone pushing an AI startup using a talk from about 7 years ago. Theo sets up a look at how Netflix actually used React.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netflix",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "The viral claim that Netflix removed React for a 50% speedup is misleading context from a seven-year-old talk.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 160,
+      "title": "Convex sponsor read",
+      "summary": "Demo of a live-syncing chat app built on Convex, where the frontend uses useQuery and mutations and the backend query fetches the last 100 messages with validated sends.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 297,
+      "title": "Netflix engineer explains the landing page",
+      "summary": "A 2017 Hacker News comment from a Netflix engineer says React was only removed from the client bundle; the landing page is still server rendered with React because it is heavily A/B tested, ML-customized and localized for almost 200 countries.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netflix",
+        "React",
+        "Hacker News"
+      ],
+      "claims": [
+        {
+          "t": 182,
+          "text": "Netflix did not remove React from its codebase, only from the client JavaScript on the landing page.",
+          "kind": "claim"
+        },
+        {
+          "t": 228,
+          "text": "Netflix's landing page is its most A/B tested page, using ML models to customize messaging and imagery.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 297,
+      "end": 456,
+      "title": "Terms of use and double fetching data",
+      "summary": "Netflix's terms of use component has some of the most complex logic due to country rules. Theo shows on Ping.gg that old-style SSR sends terms of service text both in HTML and again in the JS bundle, which server components avoid.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netflix",
+        "Ping.gg",
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 390,
+          "text": "Traditional React SSR requires shipping all content again in the JS bundle to hydrate, double-sending data.",
+          "kind": "claim"
+        },
+        {
+          "t": 434,
+          "text": "Server components let content be sent as HTML only without duplicating it in JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 456,
+      "end": 547,
+      "title": "Prefetching signup flow and Sophie's reply",
+      "summary": "Theo mocks optimizing for slow connections on a streaming service; Netflix server rendered the landing page while prefetching React and Redux for the signup SPA. React team member Sophie replied asking Netflix to collaborate instead of announcing forks.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netflix",
+        "React",
+        "Redux",
+        "Sophie Alpert"
+      ],
+      "claims": [
+        {
+          "t": 524,
+          "text": "The React team has become much more reachable for big companies with compelling problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 547,
+      "end": 757,
+      "title": "UploadThing patterns demo with server components",
+      "summary": "Theo shows a 205 KB file of Hero Patterns SVGs in UploadThing that would exceed React's size if shipped to the client; as a server component only the rendered patterns' HTML goes to the user, and adding use client would ship it all.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Hero Patterns",
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 547,
+          "text": "Netflix's described approach would be handled almost entirely by the React server component model.",
+          "kind": "claim"
+        },
+        {
+          "t": 640,
+          "text": "The SVG pattern file alone is 205 KB, bigger than all of React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 757,
+      "end": 938,
+      "title": "Server driven UI and per-country permutations",
+      "summary": "SPAs must ship code for every UI state; server components let the server send only the rendered permutation, so a US user wouldn't download India or Germany variants. Theo says Netflix effectively reimplemented server components and rejects the 'just PHP' comparison.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "PHP",
+        "Netflix"
+      ],
+      "claims": [
+        {
+          "t": 869,
+          "text": "Implementing Netflix's approach with server components would likely save more than 50%.",
+          "kind": "claim"
+        },
+        {
+          "t": 893,
+          "text": "Server components are not reinvented PHP because the same component can run on client and server.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 938,
+      "end": 986,
+      "title": "Next Faster as a McMaster example",
+      "summary": "McMaster-Carr is thought to be vanilla HTML but uses megabytes of JS; Ethan Niser and crew's Next Faster rebuild loads pages instantly with Next.js server rendering.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "McMaster-Carr",
+        "Next Faster",
+        "Ethan Niser",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 938,
+          "text": "McMaster-Carr uses multiple megabytes of JavaScript rather than being vanilla HTML.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 986,
+      "end": 1125,
+      "title": "Tabs demo passing server components as props",
+      "summary": "A tab component logs renders on the client in the classic model; as server components passed as props to a client tab wrapper, all tabs pre-render on the server and switching produces no client logs or JS.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1054,
+          "text": "Passing server components as props to client components is something no other framework offers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1125,
+      "end": 1240,
+      "title": "Rant against AI grifters sharing old talks",
+      "summary": "Theo calls the tweet an AI grifter misusing a seven-year-old talk, sympathizes with Netflix for lacking server components in the SPA era, and asks people to stop sharing things they don't understand.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Netflix",
+        "Next Faster"
+      ],
+      "claims": [
+        {
+          "t": 1191,
+          "text": "Nobody at Netflix would say removing React this way is the right approach today.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Convex handles the whole backend for React apps, with a live-syncing chat needing minimal frontend code and simple schema and queries."
+    }
+  ]
+}

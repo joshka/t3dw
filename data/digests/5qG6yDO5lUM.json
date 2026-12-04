@@ -1,0 +1,95 @@
+{
+  "id": "5qG6yDO5lUM",
+  "tldr": "Theo's stack is React, Next.js, tRPC and TypeScript, kept as simple as each app allows.",
+  "watch": "<b>Skim 25:21–35:40</b> for the simplicity rule, state managers and tRPC",
+  "summary": "Theo walks through the stack behind Pick Thing, T3 Chat and smaller apps. His defaults are TypeScript, React, Tailwind, shadcn, Next.js, tRPC, React Query, Clerk, PostHog, Drizzle, pnpm, Node and T3 Env. Marker Thing has no database and Unduck has no front-end library, while T3 Chat runs React Router inside Next.js, uses OpenAuth and moved from Upstash Redis to PlanetScale. He no longer trusts Turso and recommends starting with a KV store, since moving from KV to SQL is easy and the reverse is a rewrite. His rule is to start with the simplest thing, add complexity when needed, and keep deleting what isn't needed.",
+  "points": [
+    {
+      "t": 404,
+      "lead": "React only when the UI needs it.",
+      "text": "Unduck is vanilla TypeScript with inline HTML, Pick Thing needs React",
+      "detail": ""
+    },
+    {
+      "t": 540,
+      "lead": "Clerk and PostHog by default.",
+      "text": "Clerk is the easiest Next.js auth, PostHog gives per-user product analytics",
+      "detail": "PostHog isn't paying for this mention. If a project has PostHog set up, he cares about it. He has been moving away from Plausible because it only gives anonymous page views."
+    },
+    {
+      "t": 788,
+      "lead": "Marker Thing has no database.",
+      "text": "It builds pages from the Twitch API with Clerk credentials, about 1,200 lines",
+      "detail": "He wrote it more complex three times before trimming it down. He also rewrote Pick Thing about four times ([16:55](https://youtu.be/5qG6yDO5lUM?t=1015))."
+    },
+    {
+      "t": 1195,
+      "lead": "Sync Stripe to a KV store.",
+      "text": "He would gut Pick Thing's relational Stripe subscription modeling",
+      "detail": ""
+    },
+    {
+      "t": 1312,
+      "lead": "He doesn't trust Turso.",
+      "text": "It once served other users' S3 backups and wiped AWS users' databases",
+      "detail": "PlanetScale killed its free tier, which is why small projects moved to Turso. T3 Chat started on Redis via Upstash and moved to PlanetScale when per-user storage got too big ([24:33](https://youtu.be/5qG6yDO5lUM?t=1473))."
+    },
+    {
+      "t": 1521,
+      "lead": "Prisma Postgres and Convex are the better options.",
+      "text": "Both sponsor him, and he might move T3 Chat to Convex",
+      "detail": "Convex runs your queries on its own infra so updates go live. He would only move T3 Chat if its local sync and caching story matures."
+    },
+    {
+      "t": 1657,
+      "lead": "Start simple, then delete complexity.",
+      "text": "Add complexity when necessary and regularly check whether it still is",
+      "detail": "Google Sheets fails as a simple database because its API and auth are terrible. He gave up after two hours on Will Osman's hiring board and moved to Notion ([28:24](https://youtu.be/5qG6yDO5lUM?t=1704))."
+    },
+    {
+      "t": 1957,
+      "lead": "Always add React Query.",
+      "text": "Every time he skipped it he regretted it",
+      "detail": "His other state picks are server components, Jotai, Zustand, Legend State and Dexie. Dexie powers T3 Chat's IndexedDB storage and is worth it above about 10 MB of client data."
+    },
+    {
+      "t": 2203,
+      "lead": "tRPC keeps getting added back.",
+      "text": "Pick Thing and T3 Chat both started without it, and T3 Chat's server actions were gutted",
+      "detail": "The new integration generates React Query options, and command-clicking a call on the client jumps to the backend procedure."
+    },
+    {
+      "t": 2384,
+      "lead": "T3 Chat runs React Router inside Next.js.",
+      "text": "A static app shell, config rewrites and a tRPC header hack, which he doesn't recommend",
+      "detail": "Moving to TanStack Start or Remix is blocked on missing pieces, so Next is more stable for now. He still uses React Router v4 syntax from Twitch in 2018."
+    },
+    {
+      "t": 2660,
+      "lead": "Start with a KV.",
+      "text": "Moving KV to SQL is easy, SQL to KV is a rewrite",
+      "detail": "T3 Chat still keeps its rate limiting and Stripe state in Upstash Redis next to SQL ([57:51](https://youtu.be/5qG6yDO5lUM?t=3471))."
+    },
+    {
+      "t": 2827,
+      "lead": "OpenAuth keeps auth out of his database.",
+      "text": "T3 Chat's auth is a 20-line Cloudflare worker writing to Workers KV",
+      "detail": "Clerk stays his default, and WorkOS is the likely pick for enterprise SSO."
+    },
+    {
+      "t": 3036,
+      "lead": "Background removal happens on first render.",
+      "text": "A Cloudflare image service generates the image when it's requested, so there's no state to track",
+      "detail": "He goes to great lengths to keep one source of truth. \"every time I have data in two places I have four problems at least\""
+    },
+    {
+      "t": 3267,
+      "lead": "UploadThing, Drizzle and T3 Env everywhere.",
+      "text": "T3 Env validates env vars with Zod at build time",
+      "detail": "Missing env vars made up half or more of create-t3-app support tickets. T3 Env, made by Julius, is now more popular than create-t3-app."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

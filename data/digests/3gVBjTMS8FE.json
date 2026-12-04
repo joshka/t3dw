@@ -1,0 +1,83 @@
+{
+  "id": "3gVBjTMS8FE",
+  "tldr": "T3 Chat ended up on Dexie locally with SQL on PlanetScale, and Theo says don't build local first.",
+  "watch": "<b>Skim 21:47–47:00</b> for the Redis failure, PlanetScale move and conclusion",
+  "summary": "T3 Chat keeps all its data in the browser with Dexie over IndexedDB, so navigation and search work with no network requests. Theo tried Zero, Jazz, TinyBase and Legend State for sync and dropped each one, then rolled his own. His first server sync stored each user's whole database as one gzipped blob in Redis, which broke when users pasted huge messages. Giving every message and thread its own Redis key took Upstash from 50,000 keys to almost a million in hours. He moved to SQL on PlanetScale in a roughly 200-line PR that touched no frontend files. He thinks local first is rarely worth it and that caching and prefetching from the server gets you most of the speed.",
+  "points": [
+    {
+      "t": 250,
+      "lead": "ChatGPT's sidebar waits on the server.",
+      "text": "Scrolling fetches more convos with spinners up to 7 seconds, refresh shows five or six pop-in states",
+      "detail": ""
+    },
+    {
+      "t": 339,
+      "lead": "T3 Chat fetches nothing to navigate.",
+      "text": "Threads, messages, projects and search tokens live in IndexedDB, synced in one request on sign-in",
+      "detail": "The sync response was 90 KB for him. After that, navigation and search work with networking turned off."
+    },
+    {
+      "t": 754,
+      "lead": "Zero splits the schema in three.",
+      "text": "Schema in code, handwritten SQL and a permissions model, plus deploys that forced downtime",
+      "detail": "He also left because he thought Zero was closed source. Chat found Apache-licensed parts in its monorepo, and he admitted he was wrong ([15:59](https://youtu.be/3gVBjTMS8FE?t=959))."
+    },
+    {
+      "t": 1027,
+      "lead": "Dexie powers the local side.",
+      "text": "An old IndexedDB wrapper, and streaming tokens just append to a message row",
+      "detail": "useLiveQuery rerenders on each change, so his team used heavy memoization and React Scan to keep tokens from rerendering the whole app. Dexie Cloud is closed source and charges 12 cents per user per month, which would bankrupt T3 Chat at 300,000 users ([20:37](https://youtu.be/3gVBjTMS8FE?t=1237))."
+    },
+    {
+      "t": 1307,
+      "lead": "The first sync was one gzipped blob.",
+      "text": "The whole local DB, superjson-encoded and gzipped into a Redis key per user",
+      "detail": "His test with 1,000 threads came to about 200 KB. Users pasting 100,000-word messages hit 800 KB, and some reached 2 to 3 MB."
+    },
+    {
+      "t": 1511,
+      "lead": "Jazz, TinyBase and Legend State didn't fit.",
+      "text": "Jazz had no signed-out path, TinyBase sync meant websockets, Legend's sync plugins were too rough",
+      "detail": "He spent the night before launch rebuilding T3 Chat in Jazz and rage quit back to Dexie. The creators of TinyBase and Legend told him to build sync himself."
+    },
+    {
+      "t": 1723,
+      "lead": "Sync forces soft deletes.",
+      "text": "Another client would sync a deleted thread back up, so deletes null the data and mark it deleted",
+      "detail": ""
+    },
+    {
+      "t": 1932,
+      "lead": "Per-message Redis keys exploded.",
+      "text": "Keys went from 50,000 to almost a million in a few hours on Upstash",
+      "detail": "T3 Chat used about 70 GB of bandwidth in its first 3 weeks and another 40 GB in a day after the change. Keys are prefixed with the user ID so client-made thread IDs can't overwrite someone else's data."
+    },
+    {
+      "t": 2252,
+      "lead": "PlanetScale handles it on the $30 tier.",
+      "text": "Up to 200 row reads per second, p50 7 ms, p95 under 50 ms",
+      "detail": "He discloses a small equity stake in PlanetScale, a former sponsor. The migration PR was about 200 lines, backfilled old KV data lazily with waitUntil, and changed no frontend file ([40:00](https://youtu.be/3gVBjTMS8FE?t=2400))."
+    },
+    {
+      "t": 2646,
+      "lead": "Other hosted databases won't scale here.",
+      "text": "He says Turso, Neon and Vercel Postgres fall short and Supabase hits connection limits",
+      "detail": "SingleStore scales but starts at $50 a month and isn't focused on TypeScript."
+    },
+    {
+      "t": 2837,
+      "lead": "Don't build local first.",
+      "text": "Basic caching and prefetching gets an app 95% or more of the speed",
+      "detail": "He places T3 Chat, Linear and Figma on a spectrum with needs too different for one tool. If you must, he ranks Dexie, Jazz, Zero, Legend State, TinyBase, then ElectricSQL for Postgres, which he invested in ([50:24](https://youtu.be/3gVBjTMS8FE?t=3024))."
+    },
+    {
+      "t": 3162,
+      "lead": "Persist React Query instead.",
+      "text": "T3 Chat caches React Query results with a local storage persister",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

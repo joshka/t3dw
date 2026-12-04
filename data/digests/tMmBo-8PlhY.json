@@ -1,0 +1,59 @@
+{
+  "id": "tMmBo-8PlhY",
+  "tldr": "Microsoft built Edit, a tiny modeless MS DOS style terminal editor in Rust, and Theo likes it.",
+  "watch": "<b>Skim 4:09–13:22</b> for the design choices and size",
+  "summary": "Microsoft released Edit, an MIT-licensed terminal text editor in Rust styled like the old MS DOS editor. It will preview in Windows Insider and ship in Windows 11, giving 64-bit Windows a built-in CLI editor for the first time. The lead dev prototyped it in C, C++, Zig and Rust, then rejected Nano, Micro and others for size or weak Windows support. The Windows build is under 250K and about 16k lines of Rust, with mouse selection, find and replace and word wrap but no syntax highlighting or plugins. Theo came to mock it, but he thinks it is a good reference codebase and may be the Windows Terminal team trying out Rust. He doesn't expect it to replace Neovim.",
+  "points": [
+    {
+      "t": 170,
+      "lead": "It builds and runs on Mac.",
+      "text": "Control S, Control O, menus, undo and cut/paste work, no syntax highlighting or plugins",
+      "detail": "Officially it installs only on Windows, but Theo compiled the Rust project himself. Mouse selection also works on Mac ([11:03](https://youtu.be/tMmBo-8PlhY?t=663))."
+    },
+    {
+      "t": 260,
+      "lead": "Custom TUI for a C plugin model.",
+      "text": "Existing terminal UI libraries mapped poorly to plain C or were too large",
+      "detail": ""
+    },
+    {
+      "t": 294,
+      "lead": "Prototyped in four languages.",
+      "text": "The lead dev liked Zig most, then C, Rust and C++",
+      "detail": "Zig isn't supported internally at Microsoft, so he kept going in C, then ported to Rust in a few days. He disliked Rust's weak allocator support and how hard it is to build trees."
+    },
+    {
+      "t": 371,
+      "lead": "Other editors were rejected.",
+      "text": "Nano, Kilo, Micro and Yori fell short on size, Unicode, VT output for SSH or Windows support",
+      "detail": "Micro was the one they wanted most but it was too large. The editor took about 4 months, plus the dev's weekends and Christmas."
+    },
+    {
+      "t": 476,
+      "lead": "Windows Terminal mattered more than WSL.",
+      "text": "Theo says it gave Windows devs their first pleasant terminal",
+      "detail": "Edit came from the Windows Terminal team, and he guesses it is that team's exploration of Rust after using mostly C++."
+    },
+    {
+      "t": 570,
+      "lead": "Shipping in Windows 11.",
+      "text": "Replaces the MS DOS editor, which never shipped with 64-bit Windows",
+      "detail": "The Windows build is under 250K, small enough to get past fights over Windows image size. The codebase is about 16k lines of Rust ([11:28](https://youtu.be/tMmBo-8PlhY?t=688))."
+    },
+    {
+      "t": 711,
+      "lead": "Modeless to avoid the Vim problem.",
+      "text": "Microsoft wanted a Nano-style editor so new users don't get stuck trying to exit",
+      "detail": "Theo notes Windows now ships C++, C, assembly, Rust and React Native code, with the start menu in React Native."
+    },
+    {
+      "t": 802,
+      "lead": "Impressed, but no Neovim replacement.",
+      "text": "A good reference codebase and maybe a sign of heavier Rust use at Microsoft",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

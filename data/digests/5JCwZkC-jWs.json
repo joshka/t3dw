@@ -1,0 +1,59 @@
+{
+  "id": "5JCwZkC-jWs",
+  "tldr": "Amazon's Vega OS for Fire TV ships React Native in the OS, and Theo thinks it's a great idea.",
+  "watch": "<b>Skim 3:46–10:43</b> for the Pony console explanation of prewarmed runtimes",
+  "summary": "Amazon released Vega OS, a Linux-based OS for Fire TV Sticks and Echo Show, with React Native built in as a shared system library. Apps get smaller and start faster because they don't each bundle their own runtime. Theo explains the idea through a made-up console maker, Pony, that keeps a V8 instance warm with common modules and injects small app bundles on demand. Vega renders through Amazon's Skia-based UI framework, pins React Native to 0.72, and wraps many Expo libraries. Theo praises the docs and argues React Native is so large that nobody will build a Svelte or Solid equivalent.",
+  "points": [
+    {
+      "t": 187,
+      "lead": "React Native ships inside the OS.",
+      "text": "libReactNative is a shared system file, so apps are smaller and boot faster",
+      "detail": "Apps share one native binding kept in memory. On his phone he probably has 17 copies of React Native across apps ([17:03](https://youtu.be/5JCwZkC-jWs?t=1023))."
+    },
+    {
+      "t": 226,
+      "lead": "Console surfaces share most of their JS.",
+      "text": "Home, shop, settings and quick actions share about 80% of code, so it's bundled together",
+      "detail": "His hypothetical Pony GameStation 5 bundles React Native, Apollo GraphQL and input bindings once for every surface."
+    },
+    {
+      "t": 506,
+      "lead": "A warm runtime skips startup.",
+      "text": "Pony keeps V8 running with core modules loaded and injects app code on button press",
+      "detail": "This skips V8 spin-up, module loading and JIT time, which matters for menus like quick actions. Vega moves the same idea up to the OS layer."
+    },
+    {
+      "t": 643,
+      "lead": "Vega wraps Expo libraries.",
+      "text": "Amazon-flavored packages like @amazon-devices/expo application sit on top of Expo",
+      "detail": "Vega supports React Native for Vega and Vega WebView, and scales from Fire TV Sticks to Echo Show."
+    },
+    {
+      "t": 801,
+      "lead": "Vega renders with Skia.",
+      "text": "Amazon's Skia-based UI framework suits a platform with no system UI layer",
+      "detail": "It uses the new architecture with Fabric and Turbo modules. Vega also adds tvOS focus APIs, W3C-standard media playback over GStreamer, internationalization and headless tasks ([16:41](https://youtu.be/5JCwZkC-jWs?t=1001))."
+    },
+    {
+      "t": 1156,
+      "lead": "React Native is pinned to 0.72.",
+      "text": "76 is the next target; Theo accepts it after supporting Roku at Twitch",
+      "detail": "Amazon's performance docs cover React Compiler, FlashList for scroll views and a built-in cached Image component. He says FlashList would have fixed Arc's downloads list breaking past about 400 items."
+    },
+    {
+      "t": 1360,
+      "lead": "React Native needs far more people.",
+      "text": "About 15 people work on core React at Meta, 200+ on React Native",
+      "detail": "His numbers come from conversations a year or two ago. The Flutter team lost two-thirds of its staff and is down to about 20."
+    },
+    {
+      "t": 1501,
+      "lead": "React Native's codebase is huge.",
+      "text": "Core React package is 14,000 lines, React Native's core package 472,000",
+      "detail": "React Native has 2,779 GitHub contributors against about 1,700 for React. \"We'll never see a spelt native or a SolidJS native\" unless they build on the React Native team's work."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

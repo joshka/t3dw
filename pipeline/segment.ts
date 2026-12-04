@@ -3,6 +3,7 @@
 //   pnpm segment                 every cached transcript that has no segments yet
 //   pnpm segment <id> [<id>...]  just these
 //   pnpm segment --force <id>    redo even if segments exist
+//   pnpm segment --batch          through the Message Batches API: half price, results within 24h
 //   pnpm segment --model claude-haiku-5-5 --out cache/compare/sonnet <id>   try another model without touching data/
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -11,7 +12,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { parse as parseYaml } from "yaml";
 import { z } from "zod";
-import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson, prompt as promptFile, normalizeTopics } from "./common.ts";
+import { DATA, ROOT, SEGMENTS, SUBS, transcriptText, videoInfo, withRetry, writeJson, runBatch, prompt as promptFile, normalizeTopics } from "./common.ts";
 
 
 const Segmentation = z.object({
@@ -51,9 +52,9 @@ const Segmentation = z.object({
 });
 
 
-async function segment(client: Anthropic, model: string, id: string, topics: Record<string, { about: string }>, glossary: string) {
+function segmentPrompt(id: string, topics: Record<string, { about: string }>, glossary: string) {
   const info = videoInfo(id);
-  const prompt = promptFile("segment", {
+  return promptFile("segment", {
     topics: Object.entries(topics).filter(([, t]) => !(t as { from?: string[] }).from).map(([s, t]) => `- ${s}: ${t.about}`).join("\n"),
     glossary,
     title: info.title,
@@ -61,6 +62,18 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     minutes: String(Math.round(info.duration / 60)),
     transcript: transcriptText(id),
   });
+}
+
+const params = (model: string, messages: Anthropic.MessageParam[]) => ({
+  model,
+  max_tokens: 64000,
+  output_config: { effort: "medium" as const, format: zodOutputFormat(Segmentation) },
+  messages,
+});
+
+async function segment(client: Anthropic, model: string, id: string, topics: Record<string, { about: string }>, glossary: string) {
+  const info = videoInfo(id);
+  const prompt = segmentPrompt(id, topics, glossary);
   // The model sometimes returns only the opening segment and stops (TWoS5Nmyoc8 did it twice running). When the
   // segments end well short of the video, send its answer back once with where it stopped and ask for all of it.
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: prompt }];
@@ -68,12 +81,7 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
     // Streamed so a long segmentation isn't cut off by the non-streaming output cap.
     const message = await withRetry(id, () =>
       client.messages
-        .stream({
-          model,
-          max_tokens: 64000,
-          output_config: { effort: "medium", format: zodOutputFormat(Segmentation) },
-          messages,
-        })
+        .stream(params(model, messages))
         .finalMessage(),
     );
     if (message.stop_reason !== "end_turn") throw new Error(`${id}: stopped with ${message.stop_reason}`);
@@ -96,7 +104,7 @@ async function segment(client: Anthropic, model: string, id: string, topics: Rec
 
 const { values: opts, positionals } = parseArgs({
   allowPositionals: true,
-  options: { force: { type: "boolean" }, model: { type: "string", default: "claude-opus-5-5" }, out: { type: "string" } },
+  options: { force: { type: "boolean" }, batch: { type: "boolean" }, model: { type: "string", default: "claude-opus-5-5" }, out: { type: "string" } },
 });
 const outDir = opts.out ? join(ROOT, opts.out) : SEGMENTS;
 let ids = positionals;
@@ -106,8 +114,20 @@ const topics = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8"));
 const glossary = readFileSync(join(DATA, "glossary.yaml"), "utf8").replace(/^#.*\n/gm, "");
 const client = new Anthropic();
 mkdirSync(outDir, { recursive: true });
-for (const id of ids) {
-  const out = join(outDir, `${id}.json`);
-  if (existsSync(out) && !opts.force) continue;
-  writeJson(out, await segment(client, opts.model!, id, topics, glossary));
+ids = ids.filter((id) => opts.force || !existsSync(join(outDir, `${id}.json`)));
+if (opts.batch) {
+  const requests = ids.map((id) => ({ id, params: params(opts.model!, [{ role: "user", content: segmentPrompt(id, topics, glossary) }]) }));
+  await runBatch(client, "segment", requests, async (id, message) => {
+    if (message.stop_reason !== "end_turn") throw new Error(`stopped with ${message.stop_reason}`);
+    const info = videoInfo(id);
+    const text = message.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+    const { segments, sponsors } = Segmentation.parse(JSON.parse(text));
+    const end = segments.at(-1)?.end ?? 0;
+    console.log(`${id} (${opts.model}, batch): ${segments.length} segments, ${message.usage.input_tokens} in / ${message.usage.output_tokens} out`);
+    // stopped well short of the end: redo it live, which asks again for the whole video
+    if (info.duration - end > 90) return writeJson(join(outDir, `${id}.json`), await segment(client, opts.model!, id, topics, glossary));
+    writeJson(join(outDir, `${id}.json`), { video: info, model: opts.model, segments: segments.map((s) => ({ ...s, topics: normalizeTopics(s.topics) })), sponsors });
+  });
+} else {
+  for (const id of ids) writeJson(join(outDir, `${id}.json`), await segment(client, opts.model!, id, topics, glossary));
 }

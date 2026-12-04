@@ -1,0 +1,403 @@
+{
+  "video": {
+    "id": "eoqpXbe8dyA",
+    "title": "I spent $4,000 to make TypeScript faster",
+    "url": "https://youtu.be/eoqpXbe8dyA",
+    "date": "2025-07-18",
+    "duration": 1802,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with TypeScript"
+      },
+      {
+        "start": 93,
+        "title": "ArcJet security sponsor"
+      },
+      {
+        "start": 231,
+        "title": "TRPC and performance issues"
+      },
+      {
+        "start": 450,
+        "title": "Type inference and performance"
+      },
+      {
+        "start": 642,
+        "title": "Fixing the TypeScript server"
+      },
+      {
+        "start": 813,
+        "title": "Technical details of the fix"
+      },
+      {
+        "start": 1014,
+        "title": "Performance results"
+      },
+      {
+        "start": 1277,
+        "title": "TypeScript 5.9 beta features"
+      },
+      {
+        "start": 1450,
+        "title": "Expandable hovers and UI"
+      },
+      {
+        "start": 1701,
+        "title": "Future TypeScript developments"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "TypeScript server slowness and the paid audit",
+      "summary": "In big codebases using Zod and tRPC, Theo restarts the TypeScript server constantly because type inference makes it crash or lag. He and Alex, tRPC's creator, paid a TypeScript performance expert to audit tRPC, which led to a fix merged into the TypeScript 5.9 beta.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "tRPC",
+        "Zod",
+        "TypeScript 5.9"
+      ],
+      "claims": [
+        {
+          "t": 65,
+          "text": "The audit led to a change merged into TypeScript itself, available in the 5.9 beta.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 226,
+      "title": "ArcJet sponsor read",
+      "summary": "ArcJet adds rate limiting, bot protection and attack shielding in code for frameworks including Node, Bun, Next.js, SvelteKit and Nest.js, with a WASM binding that verifies requests locally. Theo says he was an early investor and that T3 Chat has been hit by bots abusing AI generation endpoints.",
+      "kind": "sponsor",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "ArcJet",
+        "T3 Chat",
+        "Next.js",
+        "Nest.js",
+        "SvelteKit",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 109,
+          "text": "Theo was an early investor in ArcJet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 226,
+      "end": 312,
+      "title": "How the effort started and what tRPC is",
+      "summary": "Alex asked Theo to introduce him to David, and they formed a group chat about performance of deeply nested tRPC routers. Theo explains tRPC as the best way to link a TypeScript backend and frontend, created by Colin as a demo, taken over by Alex, and an inspiration for Convex.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "Convex",
+        "Zod",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 243,
+          "text": "If both your backend and frontend are TypeScript and you aren't using tRPC, Theo questions the decision.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 312,
+      "end": 447,
+      "title": "tRPC end-to-end type safety in T3 Chat",
+      "summary": "Theo shows the useUserInfo hook in T3 Chat using React Query with tRPC query options; command-click jumps to the backend procedure, and removing a field produces a type error in an unsaved file with no codegen. He shows protected procedures that guarantee an authenticated user.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "T3 Chat",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 402,
+          "text": "End-to-end inferred types give AI agents the feedback they need to know whether a change is good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 628,
+      "title": "Why nested tRPC routers strain inference",
+      "summary": "T3 Chat's router composes sub-routers for billing, account services and auth, with inputs and return types all inferred and no type annotations. Any change forces reinference up the whole chain, an n×n style problem that slows compilation and the editor.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "T3 Chat",
+        "Valibot",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 563,
+          "text": "Avoid writing explicit return types because they can clobber the types of what you return.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 607,
+          "text": "Every new tRPC endpoint requires rechecking all endpoints when anything changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 628,
+      "end": 744,
+      "title": "Bringing in David from ArkType",
+      "summary": "Theo describes validators from Yup to Zod, ArkType and Valibot, crediting ArkType's David with pushing schema validation forward and deep knowledge of TypeScript performance. The audit targeted why project references didn't help tRPC projects.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ArkType",
+        "Zod",
+        "Valibot",
+        "Yup",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 652,
+          "text": "ArkType is the best performing validator by far.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 744,
+      "end": 903,
+      "title": "TypeScript cache bug in nested merge types",
+      "summary": "David found only small tRPC issues but uncovered TypeScript caching breaking on deeply nested mapped types; Andarist then made two PRs. A merge type example breaks at certain nesting depths because instantiation runs just to build the cache key.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "ArkType",
+        "Andarist",
+        "tRPC",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 880,
+          "text": "getObjectTypeInstantiation instantiated type arguments to build its cache key, so it could never skip work on a cache hit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 903,
+      "end": 1012,
+      "title": "The Andarist PR and its code change",
+      "summary": "Testing in tRPC repos halved check time, and 50-deep chains now type check where only 15 to 25 worked before. Most of the diff is test changes; the real change adds an active mapper cache in the giant checker file, and it sparked debate.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Andarist",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 925,
+          "text": "The change halved check time in tRPC-based repositories.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1012,
+      "end": 1250,
+      "title": "Benchmark results and Hejlsberg's review",
+      "summary": "Using attest, adding one value to a merge took instantiations from 59,000 to 177,000 to 531,000. In a tRPC repo the branch cut instantiations to 817K, more than halving check time; Answer Overflow and cal.com were test cases, and Anders Hejlsberg accepted the change after microbenchmarks, with a 78% instantiation reduction.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "attest",
+        "ArkType",
+        "Andarist",
+        "Answer Overflow",
+        "cal.com",
+        "Anders Hejlsberg",
+        "TypeScript Go"
+      ],
+      "claims": [
+        {
+          "t": 1106,
+          "text": "The branch cut the check time in a tRPC repo by over half with a slight memory increase.",
+          "kind": "claim"
+        },
+        {
+          "t": 1202,
+          "text": "The changes cut type instantiations by 78%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1250,
+      "end": 1295,
+      "title": "Paying ArkType and Andarist",
+      "summary": "Theo sent $3,000 to ArkType and an extra payment to Andarist on top of his existing $50 a month sponsorship. He urges people to pay maintainers whose work benefits them.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "ArkType",
+        "Andarist"
+      ],
+      "claims": [
+        {
+          "t": 1272,
+          "text": "If these tools benefit you, pay the maintainers who make them happen.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1295,
+      "end": 1456,
+      "title": "TypeScript 5.9 beta smaller features",
+      "summary": "Theo says the beta is safe to use but nightlies aren't. 5.9 makes tsc --init minimal with noUncheckedIndexedAccess on, adds import defer, a node20 module mode, and DOM API hover summaries contributed by Adam Nagy, such as the Web MIDI API.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript 5.9",
+        "Adam Nagy"
+      ],
+      "claims": [
+        {
+          "t": 1295,
+          "text": "Using the TypeScript beta is fine; avoid nightlies.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1456,
+      "end": 1576,
+      "title": "Expandable hovers in TypeScript 5.9",
+      "summary": "Expandable hovers let you expand a type like options in place instead of seeing only its name; his chat says it makes Effect usable. It's in preview and didn't work in his VS Code, likely needing Insiders, and he'll push Cursor to adopt it.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript 5.9",
+        "VS Code",
+        "Cursor",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 1553,
+          "text": "Expandable hovers should reach VS Code forks soon after VS Code.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1576,
+      "end": 1711,
+      "title": "Hover length limit and Pretty TypeScript Errors",
+      "summary": "5.9 makes the maximum hover length configurable or disableable, fixing truncation that hides information. Theo recommends the Pretty TypeScript Errors extension, which renders errors as an SVG icon to work around VS Code limits and links to Matt Pocock's TS Error Translator.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Pretty TypeScript Errors",
+        "VS Code",
+        "TS Error Translator",
+        "Matt Pocock"
+      ],
+      "claims": [
+        {
+          "t": 1598,
+          "text": "Theo recommends the Pretty TypeScript Errors extension.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1711,
+      "end": 1800,
+      "title": "Closure optimization, native port, wrap-up",
+      "summary": "Avoiding closure creation in file existence checks sped up type checks up to 11% in some large projects. The Go native port will become TypeScript 7 with nightly previews, and Theo praises the team for merging this change during the rewrite.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript 7",
+        "TypeScript Go",
+        "Vincent Bailey"
+      ],
+      "claims": [
+        {
+          "t": 1711,
+          "text": "Avoiding pass-through closures sped up type checks by up to 11% in some large projects.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Arcjet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims in-code rate limiting, bot protection and token-based limits for AI endpoints across major frameworks, verified locally via WASM."
+    },
+    {
+      "t": 109,
+      "name": "Arcjet",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he was an early investor in ArcJet before it sponsored him."
+    }
+  ]
+}

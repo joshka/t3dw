@@ -1,0 +1,391 @@
+{
+  "video": {
+    "id": "qF7iXBk1s5o",
+    "title": "I had no idea it was this bad...",
+    "url": "https://youtu.be/qF7iXBk1s5o",
+    "date": "2025-02-10",
+    "duration": 3254,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 132,
+        "title": "Inline elements behavior"
+      },
+      {
+        "start": 506,
+        "title": "Block elements and CSS"
+      },
+      {
+        "start": 915,
+        "title": "Preformatted text quirks"
+      },
+      {
+        "start": 1328,
+        "title": "CSS white-space property"
+      },
+      {
+        "start": 1403,
+        "title": "The nbsp entity"
+      },
+      {
+        "start": 1731,
+        "title": "Root causes of ambiguity"
+      },
+      {
+        "start": 1961,
+        "title": "Impact on tooling"
+      },
+      {
+        "start": 2287,
+        "title": "CMS and minification issues"
+      },
+      {
+        "start": 2587,
+        "title": "Proposed syntax fixes"
+      },
+      {
+        "start": 2954,
+        "title": "The ncsp proposal"
+      },
+      {
+        "start": 3057,
+        "title": "Practical mitigation"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 48,
+      "title": "Intro to HTML whitespace problems",
+      "summary": "HTML lets you indent content inside a div without it showing, which raises the question of when spaces actually render. Theo calls this the longest article he has considered covering and says HTML whitespace is fundamentally broken.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTML"
+      ],
+      "claims": []
+    },
+    {
+      "start": 48,
+      "end": 130,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith replaces GitHub runners with a one-line change, with 25GB cache instead of 10GB, faster networking, and up to 2x faster runs. PostHog cut builds from 8m38s to 1m27s at almost a tenth of the price.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "PostHog",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 130,
+      "end": 277,
+      "title": "Inline element whitespace and collapsing",
+      "summary": "The article is by Doug Parker of the Angular team. Multiple spaces, tabs and newlines between inline elements collapse into a single space rendered as its own text node that inherits neither link's styles.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Doug Parker",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 208,
+          "text": "Multiple spaces, tabs and newlines in HTML collapse into a single space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 277,
+      "end": 511,
+      "title": "Significant spaces and the link underline footgun",
+      "summary": "Leading and trailing whitespace in a rendering block is dropped, and when spaces collapse the surviving one goes to whichever node came first. A link on its own line therefore gets a trailing underlined space, which Theo says he has hit many times. Prettier's odd formatting exists to work around this.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Prettier"
+      ],
+      "claims": [
+        {
+          "t": 418,
+          "text": "Putting a link on its own line makes the collapsed space land inside the link, extending its underline.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 511,
+      "end": 788,
+      "title": "Block elements and CSS changing text content",
+      "summary": "Whitespace-only blocks are dropped entirely. An aside styled display inline behaves like a span, so CSS changes the actual text, innerText differs from textContent, and Windows Narrator reads split aside tags as separate words. Theo recalls a Twitch bug where Narrator rereads all of chat.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Windows Narrator",
+        "Twitch",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 669,
+          "text": "innerText is style-aware and returns different text than textContent depending on CSS display.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 788,
+      "end": 923,
+      "title": "CSS decides whitespace, UploadThing SEO bug",
+      "summary": "Whitespace handling is done by CSS, not the HTML parser, so search engines may index different text. Theo shows a Vercel message where Google mangled UploadThing's title because it ignored CSS newlines, a bug he got the day before.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Vercel",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 833,
+          "text": "Search engines may index different text depending on whether they apply CSS, breaking separation of concerns.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 923,
+      "end": 1316,
+      "title": "Pre tags and their inconsistent newlines",
+      "summary": "Pre preserves whitespace except the first newline after the opening tag and the last before the closing one, and textContent and innerText disagree about them. Indenting pre content changes its output, so nesting breaks. Theo praises the dedent library for handling these cases and says he will never use pre again.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "dedent"
+      ],
+      "claims": [
+        {
+          "t": 1293,
+          "text": "Theo says he will never use the pre tag again.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1316,
+      "end": 1404,
+      "title": "CSS white-space property adds complexity",
+      "summary": "The white-space CSS property with pre, pre-line and pre-wrap opts elements into pre rules, and the spec is maintained by the CSS working group. Flexbox forces block rendering on children and inline-block is also whitespace sensitive.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS Working Group"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1404,
+      "end": 1734,
+      "title": "nbsp line wrapping bugs",
+      "summary": "Theo uses flex gap or margins instead of trusting HTML spacing. nbsp is non-breaking and non-collapsing, but between blocks it causes line-wrap bugs that most devs never test. The article's answer is margin or padding in CSS, which matches Theo's joke solution of splitting text into a flex-wrapped array.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1614,
+          "text": "Most usage of nbsp likely has line wrapping bugs developers don't notice.",
+          "kind": "claim"
+        },
+        {
+          "t": 1710,
+          "text": "The correct way to space two elements is margin or padding in CSS.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1734,
+      "end": 1961,
+      "title": "Why HTML whitespace is ambiguous",
+      "summary": "The browser cannot know whether a space is for the user or for line length, so HTML uses heuristics that usually work. Other languages quote user-visible strings. Theo has worked in codebases with lint rules banning bare strings in JSX and plans to enable that rule, also noting it helps i18n.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript",
+        "JSX"
+      ],
+      "claims": [
+        {
+          "t": 1847,
+          "text": "Theo plans to enable lint rules banning bare strings in JSX in his codebases.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1961,
+      "end": 2275,
+      "title": "Prettier and formatter whitespace sensitivity",
+      "summary": "Theo calls Prettier one of the most impactful dev tools, but formatting changes significant whitespace. Its htmlWhitespaceSensitivity option offers ignore, strict (producing ugly tag-split output) and css, which infers default display per tag and breaks when CSS changes display.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Prettier"
+      ],
+      "claims": [
+        {
+          "t": 1984,
+          "text": "Prettier has had among the most meaningful impact on how developers write code.",
+          "kind": "claim"
+        },
+        {
+          "t": 2254,
+          "text": "HTML formatting is fundamentally unsolvable without knowing CSS display values.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2275,
+      "end": 2553,
+      "title": "CMS content and cross-platform text",
+      "summary": "Marketing copy from a CMS gets HTML collapsing rules its authors don't know, so double spaces and blank lines vanish. The same text renders differently in native iOS and Android apps; Theo credits React Native for solving some of this. He also says he likes Oxford commas.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "React Native"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2553,
+      "end": 2600,
+      "title": "HTML minifiers must keep extra spaces",
+      "summary": "Minifiers can collapse runs of spaces but must keep leading and trailing spaces since they can't know render context, enlarging output for every user.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 2600,
+      "end": 2943,
+      "title": "Proposal for quoted strings in HTML",
+      "summary": "The author proposes quoting all text, triple-quoted indentation-aware multiline strings like C#, errors for unquoted text, standard white-space behavior and removing pre. Theo likes it, notes C# shares a creator with TypeScript, and points out the narrator inline-joining issue remains.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "C#",
+        "TypeScript",
+        "Python",
+        "nunjucks"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2943,
+      "end": 3061,
+      "title": "Non-collapsible space entity proposal",
+      "summary": "Since HTML must stay backwards compatible, the author proposes an &ncsp; entity for a non-collapsing space that still wraps, likely requiring a new Unicode character. Theo upvotes the CSS working group issue and asks viewers to only thumbs-up, not comment.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "be-nice"
+      ],
+      "things": [
+        "CSS Working Group",
+        "Unicode"
+      ],
+      "claims": [
+        {
+          "t": 3036,
+          "text": "Viewers should only thumbs-up the CSS working group issue and not spam comments.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3061,
+      "end": 3222,
+      "title": "Practical advice to avoid whitespace bugs",
+      "summary": "Avoid leading and trailing whitespace in links, avoid changing layout with display, give flex and grid block children like div, avoid the white-space property, and avoid insignificant whitespace in pre tags. Theo wonders if this favors Tailwind.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 3083,
+          "text": "Avoid leading and trailing whitespace in links, the biggest whitespace problem.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3222,
+      "end": 3260,
+      "title": "Outro and credit to Doug Parker",
+      "summary": "Theo skips the appendix on whether HTML is just a document, tells viewers to read the article, and credits Doug Parker.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Doug Parker"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 48,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-line swap from GitHub runners; 25GB cache vs 10GB, up to 2x faster; PostHog builds went from 8m38s to 1m27s."
+    }
+  ]
+}

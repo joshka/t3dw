@@ -1,0 +1,71 @@
+{
+  "id": "vcfISXg--R0",
+  "tldr": "PostHog materialized views took T3 Chat Rewind from 10–20 minutes per user to about 10 seconds.",
+  "watch": "<b>Watch 14:18–18:30</b> for the materialized views fix",
+  "summary": "T3 Chat Rewind had to read billions of PostHog event rows. The first version took 10 to 20 minutes per user, and PostHog allowed only three concurrent queries, so 3,000 generations piled up in the queue overnight. Merging queries with UNION ALL kept them under the rate limits but stayed slow. Materialized views fixed it by caching per-user aggregates as tables, which brought every step under a second and production runs to about 10 seconds. His unmerged experiments with PostHog's beta Endpoints and a single query got reruns under 200 milliseconds, but production keeps the 10-second version because that was fast enough.",
+  "points": [
+    {
+      "t": 338,
+      "lead": "The original queries were full scans.",
+      "text": "Ten queries per user, three full table scans for date stats alone, plus heavy percentile queries",
+      "detail": "Steps took 15.5, 20, 10 and 30 seconds. He filtered out error rows because DeepSeek via OpenRouter had logged thousands of events on errors."
+    },
+    {
+      "t": 498,
+      "lead": "PostHog rate limits hit at launch.",
+      "text": "3 concurrent queries, 240 per minute, 2400 per hour",
+      "detail": "\"Pro tip, when you're using a database for something it's not meant to be used for, go check its limitations.\""
+    },
+    {
+      "t": 541,
+      "lead": "PostHog hardcoded T3 Chat's limit.",
+      "text": "They shipped an open source change raising the limit for T3 Chat's team ID days before Christmas",
+      "detail": "He says this wouldn't have been needed if they had known about the techniques PostHog taught them afterwards."
+    },
+    {
+      "t": 633,
+      "lead": "Unions cut query count, not time.",
+      "text": "UNION ALL queries written with Opus stayed under rate limits, but steps still took 40–50 seconds",
+      "detail": "Fixes before that included a feature flag, logging, and a bug where PostHog's default limit of 100 cut results to 100 days. Splitting the percentile queries into separate steps let each retry on its own, but one still timed out at 141 seconds ([13:31](https://youtu.be/vcfISXg--R0?t=811))."
+    },
+    {
+      "t": 858,
+      "lead": "Materialized views fixed it.",
+      "text": "Cached subqueries stored in S3, e.g. usage by user 2025 with 107,000 rows",
+      "detail": "Queries became a few lines reading from these views. Each step dropped to 400–700 ms from a run of over 6 minutes, and PostHog doesn't bill for queries or views."
+    },
+    {
+      "t": 1068,
+      "lead": "Production runs take about 10 seconds.",
+      "text": "16,700 generations so far, updating live in the UI through Convex",
+      "detail": ""
+    },
+    {
+      "t": 1157,
+      "lead": "One action got it to 3 seconds.",
+      "text": "Two unioned stages in a single Convex action, parsed with an Effect schema",
+      "detail": "He pastes the materialized view queries as comments at the top of the file so coworkers and agents know what the views contain. Data uses a fixed cutoff date because live data would undo the caching ([21:58](https://youtu.be/vcfISXg--R0?t=1318))."
+    },
+    {
+      "t": 1385,
+      "lead": "PostHog Endpoints have no rate limits yet.",
+      "text": "The beta exposes dashboard queries over an API, which took about 4 seconds with two round trips",
+      "detail": ""
+    },
+    {
+      "t": 1494,
+      "lead": "A single query runs under 200 ms.",
+      "text": "Computing percentiles for every model let everything fit in one query",
+      "detail": "Warm reruns took 157 and 185 ms. Jobs ran so fast that Convex couldn't redeploy the schema change."
+    },
+    {
+      "t": 1651,
+      "lead": "10 seconds shipped.",
+      "text": "He didn't ask Mark to review three over-optimization PRs, but may ship parts like per-model percentiles",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

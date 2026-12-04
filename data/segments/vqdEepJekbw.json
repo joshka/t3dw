@@ -1,0 +1,239 @@
+{
+  "video": {
+    "id": "vqdEepJekbw",
+    "title": "Antivirus Software Kills Startups",
+    "url": "https://youtu.be/vqdEepJekbw",
+    "date": "2025-01-28",
+    "duration": 1157,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The nightmare of running a business"
+      },
+      {
+        "start": 85,
+        "title": "Appwrite sponsor message"
+      },
+      {
+        "start": 166,
+        "title": "The first major domain block"
+      },
+      {
+        "start": 389,
+        "title": "Impossible to fill forms"
+      },
+      {
+        "start": 622,
+        "title": "Malwarebytes forum saga"
+      },
+      {
+        "start": 922,
+        "title": "The threat detection industry is broken"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 79,
+      "title": "Threat analysis companies hurting startups",
+      "summary": "Running a company with real users brings strange problems, and Malwarebytes and other threat analysis vendors have repeatedly blocked his startups. He links it to his earlier video on similar drama, which got 900,000 views.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Malwarebytes",
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 79,
+      "end": 166,
+      "title": "Appwrite sponsor read",
+      "summary": "Appwrite is pitched as an all-in-one open source backend covering data, files, auth and realtime subscriptions behind one SDK, self-hostable, with support for Flutter and Swift.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Appwrite",
+        "Vercel",
+        "Flutter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 270,
+      "title": "Quad9 DNS blocks UploadThing CDN",
+      "summary": "After switching to Quad9 for its low latency in SF, his UploadThing file links stopped loading. A VPN test showed the utfs domain was blocked by DNS, and Quad9 lets you look up why a domain is blocked.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Quad9",
+        "UploadThing",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 225,
+          "text": "Cloudflare had earlier reported malware on UploadThing, which was removed over a month before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 270,
+      "end": 388,
+      "title": "Quad9 support and the public suffix list",
+      "summary": "Quad9 support replied within about 20 minutes on New Year's Eve, explaining the public suffix list. UploadThing didn't qualify because it uses paths instead of per-user subdomains, and support pointed him to VirusTotal's vendor list.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Quad9",
+        "VirusTotal",
+        "Vercel",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 295,
+          "text": "Domains where users can create subdomains, like vercel.app, can join the public suffix list so one bad subdomain doesn't get the whole domain blocked.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 388,
+      "end": 607,
+      "title": "ThreatStop and G Data broken appeal forms",
+      "summary": "ThreatStop's false-positive form errored on every browser, OS, ISP and VPN he tried until a viewer submitted it via Firefox mobile on AT&T. G Data's desktop form kept skipping steps and could only be submitted through its mobile layout; LinkedIn outreach finally worked, taking 3 days.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "ThreatStop",
+        "G Data",
+        "VirusTotal"
+      ],
+      "claims": [
+        {
+          "t": 564,
+          "text": "The two vendors that flagged UploadThing were also the two with the most broken false-positive reporting.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 607,
+      "end": 760,
+      "title": "Malwarebytes silently blocks UploadThing",
+      "summary": "Weeks later, despite blocking executable uploads on the free tier, Malwarebytes blocked UploadThing and broke a customer's launch. Info requires installing the paid app, and appeals happen only via a public forum thread; he asks viewers not to flame the companies.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "be-nice"
+      ],
+      "things": [
+        "Malwarebytes",
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 760,
+      "end": 930,
+      "title": "Tagging Malwarebytes staff to get unblocked",
+      "summary": "He refreshed the phpBB forum, found online staff and tagged them, citing his 200,000 Twitter followers. The block came from one bad zip file and was lifted over two hours later, with the client manifest update taking another day.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Malwarebytes",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 834,
+          "text": "Malwarebytes blocked a CDN used by hundreds of thousands of developers over one zip file instead of notifying UploadThing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 930,
+      "end": 975,
+      "title": "Akamai flags T3 Chat as malware",
+      "summary": "Akamai blocked T3 Chat with a malware warning; via a follower's Slack contact he learned it was because the domain was recently registered.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Akamai",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 975,
+      "end": 1109,
+      "title": "Vendor incentives punish small startups",
+      "summary": "T3 Chat hosts no user content yet got blocked. Vendors won't block popular things like S3 but will blindly block startups, so only 20-year incumbents or famous founders can get fixes; he takes ownership toward customers.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Amazon S3",
+        "Malwarebytes",
+        "T3 Chat",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 1019,
+          "text": "Threat vendors are incentivized never to block popular services but to block early-stage startups whose users will blame the startup.",
+          "kind": "claim"
+        },
+        {
+          "t": 1085,
+          "text": "Hosting user-generated content today requires decades of history or a large audience to get false positives fixed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1109,
+      "end": 1156,
+      "title": "Apology to affected customers",
+      "summary": "He apologizes to UploadThing and T3 Chat customers, says the team is rebuilding file resolution to prevent this, and says these vendors should go out of business.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "UploadThing",
+        "T3 Chat",
+        "Malwarebytes"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 79,
+      "name": "Appwrite",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "All-in-one open source backend with auth, database, storage and realtime subscriptions via one SDK, self-hostable, supporting web, Flutter and Swift."
+    }
+  ]
+}

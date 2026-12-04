@@ -1,0 +1,359 @@
+{
+  "video": {
+    "id": "ptJn3AYLixk",
+    "title": "Did Meta Really Fake Benchmarks?",
+    "url": "https://youtu.be/ptJn3AYLixk",
+    "date": "2025-04-11",
+    "duration": 1403,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of Meta AI"
+      },
+      {
+        "start": 60,
+        "title": "Improving code review"
+      },
+      {
+        "start": 200,
+        "title": "Llama 4 architecture"
+      },
+      {
+        "start": 331,
+        "title": "Model performance and claims"
+      },
+      {
+        "start": 669,
+        "title": "Benchmark skepticism"
+      },
+      {
+        "start": 829,
+        "title": "Controversy and departures"
+      },
+      {
+        "start": 974,
+        "title": "Real-world testing"
+      },
+      {
+        "start": 1120,
+        "title": "Market and performance analysis"
+      },
+      {
+        "start": 1257,
+        "title": "Licensing and conclusions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 54,
+      "title": "Meta's role in open-weight AI and Llama 4",
+      "summary": "The Llama line kickstarted open-weight AI and tools like Groq and Ollama, but Qwen and DeepSeek have since overtaken Meta. Llama 4 just dropped with a 10 million token context window and many catches.",
+      "kind": "intro",
+      "topics": [
+        "meta-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Meta",
+        "Llama 4",
+        "Qwen",
+        "DeepSeek",
+        "Groq",
+        "Ollama"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "There are now better open options than Llama, such as Qwen and DeepSeek.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 54,
+      "end": 200,
+      "title": "Graphite and Diamond sponsor read",
+      "summary": "Graphite adds stacked PRs and a faster review UI on top of GitHub, handling a 70-file PR without lag. Its AI reviewer Diamond suggests fixes and is free for up to 100 PRs per month.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "Diamond",
+        "GitHub",
+        "Vercel",
+        "Mercurial"
+      ],
+      "claims": [
+        {
+          "t": 65,
+          "text": "Theo estimates about 30% of his time goes to fighting GitHub bugs while reviewing code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 200,
+      "end": 271,
+      "title": "Llama 4 herd and the rushed Saturday launch",
+      "summary": "Llama 4 has three models, Behemoth, Maverick and Scout, released April 5th on a Saturday after Git commits moved the date from the 7th. Theo is certain the anonymous Quasar Alpha model on OpenRouter is not from Meta.",
+      "kind": "point",
+      "topics": [
+        "meta-models"
+      ],
+      "things": [
+        "Llama 4",
+        "Llama 4 Behemoth",
+        "Llama 4 Maverick",
+        "Llama 4 Scout",
+        "Quasar Alpha",
+        "OpenRouter",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 249,
+          "text": "Quasar Alpha is not a Meta model, based on its outputs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 271,
+      "end": 429,
+      "title": "How mixture of experts models work",
+      "summary": "Theo corrects mixing up multimodal and mixture of experts, then diagrams how MoE activates only part of the parameters. Scout has 16 experts and Maverick 128, both with 17 billion active parameters.",
+      "kind": "point",
+      "topics": [
+        "meta-models"
+      ],
+      "things": [
+        "Llama 4 Scout",
+        "Llama 4 Maverick",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 385,
+          "text": "Mixture of experts lets models with huge parameter counts be viable by only traversing relevant parts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 429,
+      "end": 616,
+      "title": "Meta's chosen benchmark comparisons look suspicious",
+      "summary": "Scout is compared against Gemma 3, Gemini 2.0 Flash-Lite and Mistral 3.1, which Theo reads as a sign it loses to regular Flash, priced at 10 cents input and 40 cents output per million tokens. Maverick claims parity with DeepSeek V3 and a 1417 LMArena Elo from an experimental chat version.",
+      "kind": "point",
+      "topics": [
+        "meta-models"
+      ],
+      "things": [
+        "Llama 4 Scout",
+        "Llama 4 Maverick",
+        "Gemma 3",
+        "Gemini 2.0 Flash",
+        "Gemini 2.0 Flash-Lite",
+        "Mistral 3.1",
+        "GPT-4o",
+        "DeepSeek V3",
+        "LMArena",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 526,
+          "text": "Gemini 2.0 Flash-Lite mainly exists as a benchmark punching bag for weak models like Scout.",
+          "kind": "claim"
+        },
+        {
+          "t": 572,
+          "text": "DeepSeek's results shook Meta's AI department because it built better models without Meta's compute.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 616,
+      "end": 683,
+      "title": "Behemoth claims and availability on T3 Chat",
+      "summary": "Scout and Maverick are distilled from Behemoth, a 288 billion active parameter model claimed to beat GPT-4.5, Sonnet 3.7 and Gemini 2.0 Pro. None are reasoning models; Scout and Maverick are on T3 Chat and Theo isn't impressed.",
+      "kind": "point",
+      "topics": [
+        "meta-models"
+      ],
+      "things": [
+        "Llama 4 Behemoth",
+        "GPT-4.5",
+        "Claude 3.7 Sonnet",
+        "Gemini 2.0 Pro",
+        "Gemini 2.5 Pro",
+        "Hugging Face",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 638,
+          "text": "Meta still has no reasoning model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 683,
+      "end": 825,
+      "title": "Llama 4 fails long-context retrieval benchmarks",
+      "summary": "On a long-context retrieval benchmark Scout scored 11% at 60K tokens and 15% at 120K, versus 90% for Gemini 2.5 Pro. Browserbase's HTML retrieval test had Gemini 2.0 Flash at 90%, Maverick 82% and Scout 65%.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Llama 4 Scout",
+        "Llama 4 Maverick",
+        "Gemini 2.0 Flash",
+        "Gemini 2.5 Pro",
+        "Llama 3.3",
+        "Browserbase",
+        "Claude 3.5 Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 753,
+          "text": "Google is still the king of large context despite Llama 4's bigger number.",
+          "kind": "claim"
+        },
+        {
+          "t": 801,
+          "text": "Claude 3.5 Sonnet was a lucky roll, scoring well above other Claude models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 825,
+      "end": 1046,
+      "title": "Benchmark faking allegations and Meta's response",
+      "summary": "Meta's LMArena score used a conversationality-tuned Maverick it didn't release, and a purported ex-employee claimed leadership mixed test sets into post-training. Meta denied training on test sets and blamed provider implementations, which Theo finds plausible given how hard MoE deployment is.",
+      "kind": "point",
+      "topics": [
+        "meta-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Llama 4 Maverick",
+        "LMArena",
+        "Meta",
+        "Together",
+        "Groq",
+        "DeepSeek",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 847,
+          "text": "Meta gamed LMArena by testing a tailored model version and releasing a different vanilla one.",
+          "kind": "claim"
+        },
+        {
+          "t": 979,
+          "text": "Much of Llama 4's perceived badness likely comes from broken implementations or bad quantizations.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1046,
+      "end": 1255,
+      "title": "Llama 4 speed demo and price-performance charts",
+      "summary": "Scout solves Advent of Code 2021 day 3 very fast on Groq, more than twice GPT-4o mini's speed. On Artificial Analysis Scout scores 43 and is slightly worse and pricier than Gemini 2.0 Flash, while o3-mini and DeepSeek R1 lead price to performance.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Llama 4 Scout",
+        "Llama 4 Maverick",
+        "Groq",
+        "GPT-4o mini",
+        "Gemini 2.0 Flash",
+        "o1",
+        "o3-mini",
+        "DeepSeek R1",
+        "Quasar Alpha",
+        "Artificial Analysis",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1139,
+          "text": "Scout is hard to justify since Gemini 2.0 Flash is as fast, similarly priced and slightly better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1255,
+      "end": 1324,
+      "title": "Llama 4 license restrictions",
+      "summary": "Companies over 700 million MAU need a special license, products must show 'Built with Llama', and derived models must start with 'Llama' in their name. Theo thinks this discourages heavy investment in the model.",
+      "kind": "point",
+      "topics": [
+        "meta-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Llama 4",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 1300,
+          "text": "The license terms make it less likely people invest heavily in Llama 4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1324,
+      "end": 1413,
+      "title": "Verdict on Meta and Llama 4",
+      "summary": "Weak comparisons, missing demos and the license hurt, but Meta remains the biggest company betting on open source, like Google with Android. Theo hopes the rumors are false and Behemoth impresses, but doesn't think Llama 4 is the future.",
+      "kind": "outro",
+      "topics": [
+        "meta-models"
+      ],
+      "things": [
+        "Meta",
+        "Llama 4",
+        "Llama 4 Behemoth",
+        "DeepSeek",
+        "OpenAI",
+        "Android",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1393,
+          "text": "Llama 4 is not the future of AI.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 54,
+      "name": "Graphite",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses it for stacked PRs and smoother reviews of 70-file PRs; says AI review reduced bugs shipped to prod. Diamond free up to 100 PRs monthly."
+    }
+  ]
+}

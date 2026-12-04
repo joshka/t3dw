@@ -1,0 +1,59 @@
+{
+  "id": "ljW1smUpa2U",
+  "tldr": "Firebase Studio looks great but skips the backend, and Bolt, v0 and Lovable all failed at auth.",
+  "watch": "<b>Skim 8:01–19:00</b> for the Firebase Studio attempts, <b>27:26–31:00</b> for the verdict",
+  "summary": "Google launched Firebase Studio, an AI app builder that combines Project IDX, Genkit, Gemini and Firebase. Theo notes IDX agreed to sponsor six future ads, but this video isn't sponsored. He asked it three times for a party planner app with auth and persistence. Gemini generated polished UI very fast, but buttons were invisible, an invite function was left as a TODO, and the form posted nowhere. Bolt, v0 and Lovable got further on the same prompt and still broke on Supabase auth and event creation. He thinks Firebase Studio is the best positioned of the four and wouldn't recommend it until Google shows it doing working full stack setup.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Firebase could be AWS for AI.",
+      "text": "An all-in-one backend an agent can set up, where Convex is the other candidate",
+      "detail": "App builders can make pages but struggle with auth, syncing state and stitching together Supabase, Netlify and Clerk or WorkOS."
+    },
+    {
+      "t": 389,
+      "lead": "It doesn't feel like Google.",
+      "text": "Generates a Next.js app, VS Code-based browser editor, preview URLs for any device",
+      "detail": "He calls it \"the best looking AI app builder I've seen\" and finds the import repo button on the homepage bold."
+    },
+    {
+      "t": 550,
+      "lead": "Fast generation, broken output.",
+      "text": "Gemini writes files very quickly, but buttons are invisible and there are no loading states",
+      "detail": "Every run asks for a Gemini API key, which took almost a minute to generate. Saving and reloading in the editor didn't work ([12:01](https://youtu.be/ljW1smUpa2U?t=721))."
+    },
+    {
+      "t": 821,
+      "lead": "You can sketch UI changes on a canvas.",
+      "text": "Draw on the app and it builds the change, which he calls innovative",
+      "detail": "He first said it was tldraw, then corrected it to Excalidraw at the end ([30:42](https://youtu.be/ljW1smUpa2U?t=1842))."
+    },
+    {
+      "t": 958,
+      "lead": "No backend at all.",
+      "text": "The invite function is a TODO and the form posts nowhere, even when he demands persistence",
+      "detail": "He says integrating with the Firebase backend is the whole point of the product ([18:21](https://youtu.be/ljW1smUpa2U?t=1101))."
+    },
+    {
+      "t": 1145,
+      "lead": "Bolt writes server code but breaks.",
+      "text": "Supabase linking, migrations and missing imports, then row-level security and event errors",
+      "detail": ""
+    },
+    {
+      "t": 1400,
+      "lead": "v0 and Lovable fail at auth too.",
+      "text": "v0's confirmation link points at localhost 3000, Lovable shows \"Authentication coming soon\"",
+      "detail": "He rates v0 the most reliable but slow, Lovable slow with the best UX, Bolt the most flexible. Lovable eventually signs in, but events never save ([29:46](https://youtu.be/ljW1smUpa2U?t=1786))."
+    },
+    {
+      "t": 1646,
+      "lead": "Google should focus on full stack.",
+      "text": "Right now it only replaces other builders' integrations button",
+      "detail": "He'd wait for demos of working full stack setup before recommending it, though he sees more promise here than in the other tools."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

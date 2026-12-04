@@ -1,0 +1,65 @@
+{
+  "id": "xIRL3klHM9I",
+  "tldr": "Theo agrees with Nicole's article that stored booleans should usually be timestamps or enums.",
+  "watch": "<b>Skim 3:59–15:50</b> for the data design examples",
+  "summary": "Theo reads Nicole's article arguing that most booleans should be some other type. A confirmed boolean next to a confirmed_at timestamp lets the two drift apart, so he stores only a nullable timestamp. Separate completed, failed and in_progress booleans can contradict each other, so he uses one status enum plus started_at and finished_at and derives the rest. He also argues permissions are logic, which is why he dislikes row level security in Firebase and Supabase. He agrees with the article's conclusion that booleans belong in application logic and should not be stored as data.",
+  "points": [
+    {
+      "t": 225,
+      "lead": "Store a timestamp, drop the boolean.",
+      "text": "A nullable confirmed_at says both whether and when someone confirmed",
+      "detail": "Having both has_confirmed and confirmed_at is what he calls a split brain, where one code path sets one field and forgets the other. The timestamp also lets you find which users a confirmation bug affected."
+    },
+    {
+      "t": 338,
+      "lead": "Datetimes index as well as booleans.",
+      "text": "He rejects a chat claim that booleans are kept for indexing speed",
+      "detail": "You can also sort by the datetime once it's indexed."
+    },
+    {
+      "t": 384,
+      "lead": "Use one status enum.",
+      "text": "Separate completed, failed and in_progress booleans end up in conflicting states",
+      "detail": "A failed job that never cleared in_progress shows a loading spinner in the client. States that can't both be true should not be storable together."
+    },
+    {
+      "t": 547,
+      "lead": "Derive job details from status and times.",
+      "text": "Status plus started_at and finished_at give duration, failure time and average time to fail",
+      "detail": "Adding a failed_at column because the UI wants it is the common mistake. He calls this data normalization and warns against designing tables around what the UI shows."
+    },
+    {
+      "t": 702,
+      "lead": "Put created_at and updated_at everywhere.",
+      "text": "They cost almost nothing and Convex and most ORMs add them for you",
+      "detail": ""
+    },
+    {
+      "t": 769,
+      "lead": "String enums checked with Zod work fine.",
+      "text": "Jold from Graphite's approach avoids migrations, given TypeScript's rough enums",
+      "detail": "The risk is removing a value, which leaves stored data that fails the validator."
+    },
+    {
+      "t": 836,
+      "lead": "Permissions are logic.",
+      "text": "Why he dislikes row level security in Firebase and Supabase",
+      "detail": "He says many recent security issues come from misconfigured Firebase and Supabase permissions, and hacker crews look for sites on those backends."
+    },
+    {
+      "t": 950,
+      "lead": "Booleans are for naming conditions.",
+      "text": "He asks in review for nested ternaries to become named variables or functions like canUserDoThis",
+      "detail": "He writes variable names four to five words long and prefers early returns to switch statements."
+    },
+    {
+      "t": 1130,
+      "lead": "Booleans belong in logic.",
+      "text": "Storing them couples the data to application logic",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

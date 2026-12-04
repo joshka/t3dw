@@ -1,0 +1,89 @@
+{
+  "id": "WM1R3kS01NA",
+  "tldr": "Jamie Birch's article explains why so many JS runtimes exist, and Theo calls it the best overview he's seen.",
+  "watch": "<b>Skim 7:57–13:14</b> for why workerd differs from Node, then <b>37:06–45:24</b> for React Native",
+  "summary": "Jamie Birch's article traces JavaScript runtimes across edge servers, microcontrollers, other language VMs, mobile, desktop and smart TVs. Edge requests are almost always cold and run on weak CPUs, so Cloudflare runs every developer's code as service workers inside one shared V8 instance. Each new runtime picked a different engine, from Bun on JavaScriptCore to LLRT on QuickJS, and microcontroller engines like Elk run in about 100 bytes. React Native renders native views and has nothing in common with Electron, and by 2025 it ran 30 of the top 100 iOS apps against 3 web view apps. The article's answer is that startup, runtime speed, bundle size, API support and native access conflict, so no single runtime can win.",
+  "points": [
+    {
+      "t": 477,
+      "lead": "Edge requests are almost always cold.",
+      "text": "Lambda requests mostly hit warm boxes, edge requests land on one of hundreds of servers",
+      "detail": "Edge boxes also have a fraction of a base Lambda's CPU, so Node's V8 setup doesn't fit there. He calls edge servers glorified switch statements."
+    },
+    {
+      "t": 592,
+      "lead": "Cloudflare shares one V8 instance.",
+      "text": "Each developer's code runs as a service worker inside a shared V8, no VM per developer",
+      "detail": "The cost is weaker performance and a sandbox with no file access and no calling ffmpeg."
+    },
+    {
+      "t": 794,
+      "lead": "Edge success set off a runtime gold rush.",
+      "text": "Deno Deploy, Bun, WinterJS and AWS LLRT followed, each on a different engine",
+      "detail": "- Deno started with $4.9M and raised a $21M Series A, Bun raised $7M\n- Deno and workerd use V8, Bun uses JavaScriptCore, WinterJS uses SpiderMonkey, LLRT uses QuickJS (about 2 MB)"
+    },
+    {
+      "t": 1060,
+      "lead": "JS runs on tiny microcontrollers.",
+      "text": "Duktape, Espruino, mJS, JerryScript, Moddable and Elk run in under 64 KB of RAM",
+      "detail": "Elk needs little more than 100 bytes. Microcontrollers can cost as little as 3 cents."
+    },
+    {
+      "t": 1197,
+      "lead": "Engines execute, runtimes wrap.",
+      "text": "The engine parses and runs code, the runtime adds system APIs like setTimeout",
+      "detail": ""
+    },
+    {
+      "t": 1335,
+      "lead": "Polyglot engines go back to Rhino.",
+      "text": "Rhino, made in 97, gave two-way Java interop, later replaced by Nashorn and GraalJS",
+      "detail": "There are JS engines for .NET, Python, Ruby, Go, Rust and Zig. Oracle owns the JavaScript trademark, which Deno is fighting in court ([24:10](https://youtu.be/WM1R3kS01NA?t=1450))."
+    },
+    {
+      "t": 1566,
+      "lead": "Porffor compiles JS to Wasm.",
+      "text": "10 to 30x smaller than other JS Wasm projects, one example went from 90 MB to under 100 KB",
+      "detail": "It's by Oliver (CanadaHonk), creator of test262, and reached 58% test262 conformance less than a year after going full-time in 2024."
+    },
+    {
+      "t": 1818,
+      "lead": "Avoid Ionic, Capacitor and Cordova.",
+      "text": "Theo would pick stabbing his eye with a fork every time",
+      "detail": "Electron began as GitHub's Atom Shell because GitHub had web devs and wanted to compete with Sublime Text."
+    },
+    {
+      "t": 1977,
+      "lead": "Preinstalled TV apps subsidise TVs.",
+      "text": "Theo says each app button cuts a TV's price by about $10 to $15",
+      "detail": "Fire TV and Tizen use Cordova, Roku uses its own language BrightScript. There are over 1.26 billion connected TVs."
+    },
+    {
+      "t": 2226,
+      "lead": "React Native is nothing like Electron.",
+      "text": "It uses JS to drive native UI and switched to Hermes, built around Apple's JIT ban",
+      "detail": "\"If you see these technologies as similar, you don't understand either of them.\" Hermes became the default in 2022, and JSI replaced the message bridge."
+    },
+    {
+      "t": 2480,
+      "lead": "React Native dominates mobile.",
+      "text": "30 of the top 100 iOS apps in 2025 versus 3 web view apps",
+      "detail": "34% of RevenueCat apps use React Native, under 1% use frameworks like Cordova. Theo says the PlayStation OS uses React Native and Xbox uses it heavily ([46:30](https://youtu.be/WM1R3kS01NA?t=2790))."
+    },
+    {
+      "t": 2590,
+      "lead": "Electron fits desktop.",
+      "text": "About 90% of computer time is web, so native UI matters less there than on mobile",
+      "detail": "React Native has 20 desktop modules in its directory versus 1,700 for mobile."
+    },
+    {
+      "t": 3110,
+      "lead": "No single runtime can win.",
+      "text": "Startup, runtime speed, bundle size, API support and native access all conflict",
+      "detail": "Jamie made over 5,260 revisions to the article. The addendum adds ByteDance's Lynx on PrimJS and Ladybird's LibJS."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

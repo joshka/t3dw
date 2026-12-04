@@ -79,7 +79,10 @@ export const fmt = (t: number) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 };
 export const yt = (id: string, t: number) => `https://youtu.be/${id}?t=${t}`;
-export const shortDate = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+/** "Sep 22", or "Sep 22, 2025" for a year before the latest video's, so dated lists read right across years. `year: false` where the page already shows it. */
+export const shortDate = (d: string, { year = d.slice(0, 4) < latestYear } = {}) =>
+  new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(year && { year: "numeric" }), timeZone: "UTC" });
+const latestYear = videos.reduce((y, v) => (v.date.slice(0, 4) > y ? v.date.slice(0, 4) : y), "");
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 /** Internal link that respects BASE_PATH. */
@@ -96,7 +99,24 @@ export const sponsorUrl = (v: Video, name: string) => {
 /** "Where things stand" paragraph from `pnpm arcs`. Moment links are written as [Sep 22](videoId@start). */
 export type Arc = { text: string; through: { id: string; date: string } };
 export const arcFor = (slug: string): (Arc & { style?: string }) | undefined => (existsSync(join(DATA, "arcs", `${slug}.json`)) ? json("arcs", `${slug}.json`) : undefined);
-export const arcLinks = (text: string) => text.replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);
+/**
+ * Moment links as site links. Labels are written without a year ("Sep 22"), so once an arc spans more than one year
+ * a date label gets its year whenever the year changes from the link before it, and on the first link.
+ */
+export const arcLinks = (text: string) => {
+  const link = /\[([A-Z][a-z]{2} \d{1,2})\]\(([\w-]{11})@(\d+)\)/g;
+  const year = (id: string) => videoById.get(id)?.date.slice(0, 4);
+  const years = new Set([...text.matchAll(link)].map((m) => year(m[2])));
+  let prev: string | undefined;
+  return text
+    .replace(link, (all, label: string, id: string, t: string) => {
+      const y = year(id);
+      const show = years.size > 1 && y && y !== prev;
+      prev = y;
+      return `[${show ? `${label}, ${y}` : label}](${id}@${t})`;
+    })
+    .replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);
+};
 
 /** Catchphrases from `pnpm phrases`: where each is said (video and second), oldest first. */
 export type Phrase = { slug: string; label: string; about: string; versus?: string; per?: "video"; hits: { id: string; t: number }[] };

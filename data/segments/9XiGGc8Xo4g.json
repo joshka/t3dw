@@ -1,0 +1,228 @@
+{
+  "video": {
+    "id": "9XiGGc8Xo4g",
+    "title": "React caused an outage for Cloudflare?",
+    "url": "https://youtu.be/9XiGGc8Xo4g",
+    "date": "2025-09-22",
+    "duration": 992,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the outage"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 163,
+        "title": "Analyzing the postmortem"
+      },
+      {
+        "start": 436,
+        "title": "Cloudflare's response actions"
+      },
+      {
+        "start": 570,
+        "title": "React and data fetching code"
+      },
+      {
+        "start": 789,
+        "title": "Industry response and solution"
+      },
+      {
+        "start": 931,
+        "title": "Final thoughts on Cloudflare"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Cloudflare dashboard DDoSed itself via useEffect",
+      "summary": "Cloudflare's dashboard and API went down because a rogue React useEffect made its own users DDoS the tenant service. Theo says employees warned the team about this around seven years ago.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "The outage was preventable and Cloudflare employees warned about it roughly seven years ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 160,
+      "title": "G2I sponsor read",
+      "summary": "G2I is pitched as a hybrid of software platform and human network that refers vetted engineers on flexible terms, from 2 months to 3 years, without recruiter costs.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 292,
+      "title": "Cloudflare postmortem summary of the outage",
+      "summary": "The postmortem says a useEffect dependency array held an object recreated every render, so the tenant service API got called many times, coinciding with a tenant service update. Tenant service handles API authorization, so its failure returned 500s across APIs. Theo says the wording blames React and glosses over the API change, and accuses the dashboard team of gutting engineers' fixes over a dislike of external libraries.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "React",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 248,
+          "text": "Cloudflare's dashboard leadership rejected engineers' proposed fixes because they dislike external libraries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 292,
+      "end": 432,
+      "title": "Timeline points to tenant service as root cause",
+      "summary": "The dashboard change shipped at 16:32 with no issues, the tenant API deploy came at 17:50 and impact started at 17:57, and service recovered when tenant changes were reverted. Theo concludes the post over-blames React and under-blames the tenant service, so it shouldn't be trusted.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 386,
+          "text": "The tenant service API changes appear to be the actual root cause, not the React code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 432,
+      "end": 567,
+      "title": "Recovery steps and thundering herd",
+      "summary": "Cloudflare added a global rate limit and more Kubernetes pods to the Go tenant service, then a patch made things worse. Restarting caused every dashboard to reauthenticate at once, a thundering herd amplified by the dashboard bug; fixes include Argo Rollouts, a hotfix and more capacity. The control plane failure did not affect the data plane.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Argo Rollouts",
+        "Kubernetes",
+        "Go",
+        "Rob Pike"
+      ],
+      "claims": []
+    },
+    {
+      "start": 567,
+      "end": 732,
+      "title": "How the useEffect infinite loop happens",
+      "summary": "Theo walks through a useEffect fetching /organizations with an inline user data object in the dependency array, which is recreated each render and triggers endless refetches. He shows the React Query version where the query key controls reruns.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Query"
+      ],
+      "claims": []
+    },
+    {
+      "start": 732,
+      "end": 868,
+      "title": "Never fetch data in useEffect, use React Query",
+      "summary": "Theo says fetching in an effect is wrong 100% of the time, and React Query handles retries, errors, loading, suspense and shared data. He praises TkDodo's 30-post Practical React Query series and says whoever blocked React Query at Cloudflare should be let go.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "TkDodo",
+        "Cloudflare",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 732,
+          "text": "If you are fetching data in a useEffect you are using React incorrectly, 100% of the time.",
+          "kind": "claim"
+        },
+        {
+          "t": 844,
+          "text": "Cloudflare should move dashboard data fetching to React Query.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 868,
+      "end": 937,
+      "title": "Ecosystem has standardized on React Query",
+      "summary": "Theo cites Dominik's point that the postmortem misses the obvious fix of refactoring to React Query, and says around 60% of React devs use it, with others on SWR.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "SWR",
+        "TkDodo",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 868,
+          "text": "About 60% of React developers use React Query.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 937,
+      "end": 1000,
+      "title": "Response to Cloudflare CTO and dashboard rant",
+      "summary": "Theo answers the Cloudflare CTO's jab at Guillermo Rauch by saying Cloudflare knows networks but not web development, and calls the Cloudflare dashboard one of the worst tools he uses. He tells front-end devs to demand fixes before joining.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Guillermo Rauch"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 68,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims a technical team refers vetted engineers for short or multi-year engagements without recruiter costs."
+    }
+  ]
+}

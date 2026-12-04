@@ -1,0 +1,391 @@
+{
+  "video": {
+    "id": "Wdyndb17K58",
+    "title": "I Fixed Stripe",
+    "url": "https://youtu.be/Wdyndb17K58",
+    "date": "2025-01-29",
+    "duration": 1709,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Intro"
+      },
+      {
+        "start": 51,
+        "title": "Sponsor"
+      },
+      {
+        "start": 191,
+        "title": "Split Brain"
+      },
+      {
+        "start": 469,
+        "title": "My Solution"
+      },
+      {
+        "start": 692,
+        "title": "How I Use It"
+      },
+      {
+        "start": 748,
+        "title": "Customer ID"
+      },
+      {
+        "start": 788,
+        "title": "Create Checkout"
+      },
+      {
+        "start": 829,
+        "title": "Create Customer"
+      },
+      {
+        "start": 943,
+        "title": "Checkout Session"
+      },
+      {
+        "start": 1070,
+        "title": "Success Page"
+      },
+      {
+        "start": 1180,
+        "title": "Subscriptions"
+      },
+      {
+        "start": 1373,
+        "title": "Price ID"
+      },
+      {
+        "start": 1433,
+        "title": "Other Options"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Why Stripe is painful to set up in 2025",
+      "summary": "Stripe pioneered developer-first payments APIs and docs, yet setting it up in 2025 is full of odd edges and webhook event types. Theo published a repo, my stripe recommendations, documenting what he learned.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The rest of the industry caught up to Stripe's developer experience while Stripe slowly got worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 157,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit leaves AI review comments on PRs, with per-file summaries, diagrams and one-click suggested fixes, and now docstring generation. The UploadThing team runs it on every PR, including Julius's file-deletion change.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "UploadThing",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 270,
+      "title": "The split brain problem with Stripe",
+      "summary": "Setting up Stripe was the biggest pain point building T3 Chat, worse than auth, and Stripe has a call scheduled with him. He diagrams how an API must check a database for paid status, so payment data lives in both Stripe and your database and must be kept in sync.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "Setting up Stripe was a bigger pain than auth while building T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 270,
+      "end": 445,
+      "title": "Why the Stripe API and webhooks fail",
+      "summary": "You can't query Stripe by your own user ID, the API is limited to 100 reads and 100 writes per second, and calls take 3 to 10 seconds. Stripe's recommended webhooks arrive out of order and carry partial data, and checkouts can happen before a customer exists.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 314,
+          "text": "Stripe's API is rate limited to 100 reads and 100 writes per second.",
+          "kind": "claim"
+        },
+        {
+          "t": 336,
+          "text": "Each Stripe API call takes 3 to 10 seconds to resolve.",
+          "kind": "claim"
+        },
+        {
+          "t": 380,
+          "text": "Stripe webhook events have no guaranteed order and can be partial, so relying on their payloads is unsafe.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 445,
+      "end": 627,
+      "title": "Webhooks as triggers to resync Stripe state",
+      "summary": "His webhook handler verifies the signature, uses waitUntil to return 200 immediately, filters to allowed events, requires a customer ID, and ignores the payload. It then calls one function that fetches the latest subscription for that customer from Stripe and writes it to a KV store.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 556,
+          "text": "Never trust the data in a Stripe webhook event; use it only as a signal to refetch state.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 627,
+      "end": 785,
+      "title": "KV store for paid status checks",
+      "summary": "A dumb key-value store (he uses Upstash) maps user ID to customer ID and customer ID to subscription state, so paid checks are fast. Syncing takes 3 to 4 seconds per event, so state is at most about 4 seconds behind Stripe; his getSubTier function returns Pro only when status is active.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "Upstash",
+        "Redis",
+        "Cloudflare KV"
+      ],
+      "claims": [
+        {
+          "t": 627,
+          "text": "The single sync function made dealing with Stripe at least five times easier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 785,
+      "end": 1011,
+      "title": "Create the Stripe customer before checkout",
+      "summary": "The checkout action checks auth, blocks users who already have a sub, and creates a Stripe customer with user ID and email metadata if none is stored, saving it to KV. Always pass an existing customer ID to checkout and put user metadata in subscription_data too; the whole thing is 75 lines.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 831,
+          "text": "Never let someone check out through Stripe until you have generated a customer ID for them.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 876,
+          "text": "Without creating customers first, one user can end up with five unlinked Stripe customer IDs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1011,
+      "end": 1146,
+      "title": "Syncing on the success redirect",
+      "summary": "Users returning from checkout may still look free tier because webhooks haven't arrived. His /success server component calls the same sync function for the user's customer ID before redirecting to /chat, so state is current on arrival.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1056,
+          "text": "Redirect to a /success route that syncs Stripe state on the backend before sending users into the app.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1146,
+      "end": 1281,
+      "title": "Double subscriptions and bad Stripe defaults",
+      "summary": "About five T3 Chat customers checked out twice and had two active subs; Stripe has a hidden setting to limit customers to one subscription that isn't on by default. The usage-based billing endpoint sums calls within a 5-minute window but overwrites the total outside it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1192,
+          "text": "Enable the limit customers to one subscription setting under checkout and payment links.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1214,
+          "text": "Stripe's usage endpoint sums reports within 5 minutes but sets the total for reports outside that window.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1281,
+      "end": 1372,
+      "title": "Cash App Pay used by scammers",
+      "summary": "Of about 17 Cash App Pay checkouts on T3 Chat, 16 were scammers exploiting the early redirect to the success URL to get a sub without paying. He says to turn it off and that Stripe should disable it by default.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Stripe",
+        "Cash App",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1281,
+          "text": "16 of roughly 17 Cash App Pay checkouts on T3 Chat were scam attempts.",
+          "kind": "claim"
+        },
+        {
+          "t": 1326,
+          "text": "Turn off Cash App Pay in Stripe.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1350,
+          "text": "Most Cash App Pay requests through Stripe are probably never fulfilled.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1372,
+      "end": 1440,
+      "title": "Price IDs differ between dev and prod",
+      "summary": "Each subscription item needs a price ID that differs between dev and prod, forcing environment variables and redeploys when tiers change. Keeping dev, prod, UI and existing subs in sync is manual.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1440,
+      "end": 1576,
+      "title": "Lemon Squeezy and Polar as alternatives",
+      "summary": "Lemon Squeezy was a merchant of record that Stripe acquired, and its founder now leads Stripe's effort to fix these problems with Theo. Polar offers simpler checkout on top of Stripe, is open source, and charges slightly more than Stripe.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lemon Squeezy",
+        "Polar",
+        "Stripe",
+        "Paddle",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1553,
+          "text": "He probably would have used Polar for T3 Chat had he looked at it seriously earlier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1576,
+      "end": 1670,
+      "title": "Framework billing and Clerk's unshipped integration",
+      "summary": "Laravel and Rails payment tooling is often limited and shares the same edge cases. Clerk's CEO announced a Stripe billing integration in April of the previous year that still hasn't shipped, and Theo calls it vaporware.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Laravel",
+        "Rails",
+        "Clerk",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 1622,
+          "text": "Recurring billing should be integrated with the auth layer because it is tied to users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1645,
+          "text": "Clerk's billing integration is vaporware until it ships.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1670,
+      "end": 1712,
+      "title": "Closing thoughts on Stripe",
+      "summary": "He will talk with the Stripe team soon and points to his doc for integrating Stripe properly. Set up payments very carefully.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used on every UploadThing PR; on Julius's file-deletion PR it summarized changes and caught unhandled edge cases with one-click fixes."
+    }
+  ]
+}

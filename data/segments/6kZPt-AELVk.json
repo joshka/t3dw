@@ -1,0 +1,275 @@
+{
+  "video": {
+    "id": "6kZPt-AELVk",
+    "title": "I’m so tired.",
+    "url": "https://youtu.be/6kZPt-AELVk",
+    "date": "2025-12-14",
+    "duration": 1247,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "React exploit overview"
+      },
+      {
+        "start": 62,
+        "title": "Sponsor: ArcJet security"
+      },
+      {
+        "start": 169,
+        "title": "Analyzing new React CVEs"
+      },
+      {
+        "start": 371,
+        "title": "Vulnerability technical details"
+      },
+      {
+        "start": 590,
+        "title": "Debunking insecurity claims"
+      },
+      {
+        "start": 841,
+        "title": "Comparing tech controversies"
+      },
+      {
+        "start": 957,
+        "title": "Vercel deployment frustrations"
+      },
+      {
+        "start": 1146,
+        "title": "Final thoughts and wrap up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Two new React exploits after React2Shell",
+      "summary": "Right after last week's React remote code execution bug, two more React exploits were found, and the old bookmark server action snippet is circulating again as proof React is insecure.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 46,
+      "end": 160,
+      "title": "Arcjet sponsor read",
+      "summary": "Arcjet is a type-safe TypeScript SDK that puts security rules like email validation in source code, so blocking disposable or invalid emails takes one rule and a missing email is a type error.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Arcjet"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 339,
+      "title": "New React CVEs and Vercel's firewall bounty",
+      "summary": "The new CVEs score 7.5 (denial of service) and 5.3 (source code exposure) versus 10 for React2Shell; React 19 users should be on 19.2.3 and Next.js users on the latest version. Vercel paid out about $750K across 15 unique firewall bypasses from its bounty.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Vercel",
+        "Log4Shell"
+      ],
+      "claims": [
+        {
+          "t": 223,
+          "text": "React 19 users are safe as long as they are on 19.2.3.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 294,
+          "text": "Vercel paid about $750K to researchers for 15 unique bypasses of its React exploit firewall blocking.",
+          "kind": "claim"
+        },
+        {
+          "t": 317,
+          "text": "Follow-up CVEs after a critical disclosure are a sign of a healthy response cycle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 477,
+      "title": "Denial of service CVE in server functions",
+      "summary": "A crafted HTTP request to a server function endpoint causes an infinite loop during deserialization, hanging the server even for apps only using server components. It took two patches (19.2.2 then 19.2.3), and on serverless compute it becomes a denial-of-wallet attack.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 453,
+          "text": "The DoS bug is far less severe than React2Shell because it does not expose user data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 477,
+      "end": 591,
+      "title": "Source code exposure CVE and reputation hit",
+      "summary": "A malicious request can return the minified source of a server function that stringifies an argument, leaking hardcoded secrets but not environment variables. Three CVEs in a week will hurt React's reputation, similar to Cloudflare's outages.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 526,
+          "text": "Runtime secrets in environment variables are not exposed by the source code leak.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 591,
+      "end": 843,
+      "title": "Why the server action SQL snippet is safe",
+      "summary": "The bookmark snippet is backend code, and the sql tagged template receives a string array plus separate arguments, so values are not interpolated into the query. Critics should use an ORM or Convex, and many run Firebase with insecure defaults.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security",
+        "be-nice"
+      ],
+      "things": [
+        "React",
+        "Convex",
+        "Firebase"
+      ],
+      "claims": [
+        {
+          "t": 591,
+          "text": "Nothing in the bookmark server action SQL snippet is unsafe.",
+          "kind": "claim"
+        },
+        {
+          "t": 660,
+          "text": "Tagged template functions receive the string parts as an array and the values as separate ordered arguments.",
+          "kind": "claim"
+        },
+        {
+          "t": 798,
+          "text": "If you think this code is insecure, use an ORM or a service like Convex instead of raw database access.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 843,
+      "end": 957,
+      "title": "Batterygate as a bad-faith comparison",
+      "summary": "Batterygate throttled how fast degraded iPhones ramped to full clock speed to prevent shutdowns, not their max speed. Citing it as planned obsolescence is the same bad-faith move as posting the React snippet.",
+      "kind": "tangent",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "iPhone"
+      ],
+      "claims": [
+        {
+          "t": 866,
+          "text": "Apple limited the ramp-up acceleration on degraded batteries, not the phone's top clock speed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 957,
+      "end": 1138,
+      "title": "Vercel deploy failures patching Skate Bench",
+      "summary": "Updating Skate Bench data on Vercel failed three times: builds ran and were billed before the vulnerable Next.js check, and the v0 Tailwind template broke under Turbopack in Next 16 until he used --webpack. He plans his own shadcn template with Cursor and Opus or Gemini 3.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "v0",
+        "Next.js",
+        "Turbopack",
+        "Tailwind",
+        "Skate Bench",
+        "shadcn",
+        "Cursor",
+        "Gemini 3",
+        "Opus"
+      ],
+      "claims": [
+        {
+          "t": 1002,
+          "text": "Vercel billed build time for deployments it then blocked for a vulnerable Next.js version.",
+          "kind": "claim"
+        },
+        {
+          "t": 1025,
+          "text": "Vercel's own v0 Tailwind template fails to build with Turbopack on Next 16.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1138,
+      "end": 1244,
+      "title": "Update React, stay quiet, fix Vercel logs",
+      "summary": "Researchers are now spotlighting React, but staying on the latest version keeps you safe and other frameworks have undiscovered bugs too. He tells uninformed critics to stay out and calls Vercel's logs unusable for his team.",
+      "kind": "outro",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1161,
+          "text": "React is not inherently insecure; other frameworks have similar bugs that just haven't been found yet.",
+          "kind": "claim"
+        },
+        {
+          "t": 1204,
+          "text": "Vercel's logs are so broken they actively harm his business.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Arcjet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Type-safe TypeScript SDK that defines security rules like email validation in code, blocking disposable emails with one rule."
+    }
+  ]
+}

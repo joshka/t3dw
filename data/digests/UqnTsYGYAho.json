@@ -1,0 +1,71 @@
+{
+  "id": "UqnTsYGYAho",
+  "tldr": "Theo walks through Pete Hunt's 2013 React talk and says it ushered in the modern web.",
+  "watch": "<b>Skim 17:25–49:20</b> for the core arguments and his demos",
+  "summary": "Pete Hunt's \"Rethinking Best Practices\" talk answered the hostile reception React got in 2013, when people mocked JSX and said React broke best practices. Pete argued templates separate technologies instead of concerns, and that display logic and markup are coupled anyway. Theo backs this with a Twitch diagram where splitting code by layer means one chat change needs five teams' approval. He demos jQuery and Angular counters breaking where React's model of rerendering everything from state avoids the bug. Theo says React was the end of MVC, components won, and the web he loves started with this talk.",
+  "points": [
+    {
+      "t": 225,
+      "lead": "React launched to a poor reception.",
+      "text": "Commenters called it a PHP-like extension and hated JSX",
+      "detail": "One wrote that every example was \"100 times the code I would write using straight HTML\". At the time frameworks only handled interactive parts while server templates rendered the rest."
+    },
+    {
+      "t": 296,
+      "lead": "Old frameworks split one concern apart.",
+      "text": "Counter rewritten in AngularJS, jQuery and Backbone needs controllers, manual DOM updates or bindings",
+      "detail": "Theo says the count going up and the count being rendered are the same concern."
+    },
+    {
+      "t": 621,
+      "lead": "React was the end of MVC.",
+      "text": "Pete called it maybe the V in MVC, Theo says it took ten years to accept",
+      "detail": "He doubts Laravel would be MVC if it were built today."
+    },
+    {
+      "t": 909,
+      "lead": "Templates couple controller and view.",
+      "text": "A view model field like row color silently ties the template to the controller",
+      "detail": "Pete applies this to Angular directives and server templating like Jinja, and says templates \"separate technologies and not concerns\" ([24:28](https://youtu.be/UqnTsYGYAho?t=1468))."
+    },
+    {
+      "t": 1049,
+      "lead": "Separate by feature, not by layer.",
+      "text": "At Twitch, a new chat message type touched styling, markup, JS, websocket and backend teams",
+      "detail": "Facebook let each feature own its whole vertical so bugs stay in one box. Theo says the same reasoning is why Tailwind won."
+    },
+    {
+      "t": 1899,
+      "lead": "Keep logic in plain functions.",
+      "text": "He estimates over 80% of function definitions in T3 Chat live outside components",
+      "detail": "Pete showed reuse through plain functions and composition. Theo says hooks did the same for state about six years later."
+    },
+    {
+      "t": 2103,
+      "lead": "JSX escapes XSS for free.",
+      "text": "A script tag in a username renders as text unless you use dangerouslySetInnerHTML",
+      "detail": "JSX is syntax for function calls, so values get sanitized. Theo says labeling JSX optional came from the backlash and nobody writes React without it ([39:57](https://youtu.be/UqnTsYGYAho?t=2397))."
+    },
+    {
+      "t": 2611,
+      "lead": "UI is a function of state.",
+      "text": "Rerendering on every change removes a whole class of stale-UI bugs",
+      "detail": "His copy-pasted jQuery counter jumped to 13 because the shared count wasn't updated in both places ([47:41](https://youtu.be/UqnTsYGYAho?t=2861)). React's tradeoff is rendering too often."
+    },
+    {
+      "t": 2979,
+      "lead": "Virtual DOM made it fast and server-renderable.",
+      "text": "Ryan Florence left Ember over input lag, and render-to-string enabled SSR and hydration",
+      "detail": "Pete showed 60fps demos in non-JIT iPhone 5 web views. Theo notes diffing can now be the bottleneck in big apps, which React Scan detects."
+    },
+    {
+      "t": 3318,
+      "lead": "Components won.",
+      "text": "HTMX is the only template-focused tool with traction since, and SwiftUI mirrors React",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

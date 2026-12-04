@@ -1,0 +1,522 @@
+{
+  "video": {
+    "id": "WM1R3kS01NA",
+    "title": "How did we get here? (A rant about Javascript runtimes)",
+    "url": "https://youtu.be/WM1R3kS01NA",
+    "date": "2025-08-20",
+    "duration": 3302,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 60,
+        "title": "Sponsor & Runtimes Quiz"
+      },
+      {
+        "start": 216,
+        "title": "The Rise of Edge Computing"
+      },
+      {
+        "start": 799,
+        "title": "Gold Rush & New Engines"
+      },
+      {
+        "start": 993,
+        "title": "Microcontrollers & IoT"
+      },
+      {
+        "start": 1277,
+        "title": "Polyglot Engines"
+      },
+      {
+        "start": 1687,
+        "title": "Native & TV Applications"
+      },
+      {
+        "start": 2817,
+        "title": "Node.js on Mobile & Desktop"
+      },
+      {
+        "start": 3050,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Why so many JavaScript runtimes",
+      "summary": "Theo lists runtimes like Porffor, V8, Node, Deno, Bun and workerd and asks why so many exist, setting up a reading of Jamie Birch's article.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Porffor",
+        "V8",
+        "Node",
+        "Deno",
+        "Bun",
+        "workerd"
+      ],
+      "claims": []
+    },
+    {
+      "start": 66,
+      "end": 156,
+      "title": "WorkOS sponsor read",
+      "summary": "Sponsor read for WorkOS enterprise auth: admin portal for IT to pick their identity provider, customers like Carta, Plaid, Vercel, Cursor, first million users free, and T3 moving to it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 156,
+      "end": 221,
+      "title": "Naming runtimes from memory",
+      "summary": "Theo tries to name runtimes off the top of his head: QuickJS, Node, workerd, Deno, Bun, Porffor, JSC, Hermes, and Amazon's LLRT, which he needed chat's help for.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "QuickJS",
+        "Hermes",
+        "LLRT",
+        "JavaScriptCore"
+      ],
+      "claims": []
+    },
+    {
+      "start": 221,
+      "end": 477,
+      "title": "History of edge computing and latency",
+      "summary": "The article traces edge computing from Akamai in 2002 through Lambda in 2014, Lambda@Edge in 2017 and Cloudflare Workers six months later. Theo draws how round trips, database distance and edge redirects affect latency.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Akamai",
+        "AWS Lambda",
+        "Cloudflare Workers"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "Cloudflare Workers was the first time a company directly productized a JS runtime.",
+          "kind": "claim"
+        },
+        {
+          "t": 408,
+          "text": "Edge servers help only when a request needs little back and forth with a centralized database.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 477,
+      "end": 794,
+      "title": "Why workerd differs from Node on Lambda",
+      "summary": "Edge requests are almost always cold while Lambda requests are mostly warm, and edge boxes have far less CPU. Cloudflare shares one V8 instance across developers and isolates each one's code as service workers, which forbids file access or calling ffmpeg.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "workerd",
+        "V8",
+        "Cloudflare",
+        "AWS Lambda",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 500,
+          "text": "With hundreds of edge locations, the chance of hitting a warm server is nearly zero.",
+          "kind": "claim"
+        },
+        {
+          "t": 592,
+          "text": "Edge servers are glorified switch statements, good at resolving small amounts of code near the user.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 794,
+      "end": 993,
+      "title": "Edge runtime gold rush and engines",
+      "summary": "Deno (2018, Deno Deploy with $4.9M then a $21M Series A), Bun ($7M), WinterCG, Wasmer's WinterJS and AWS LLRT followed. They use V8, JavaScriptCore, SpiderMonkey and QuickJS, which is about 2 MB and starts almost instantly.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Deno",
+        "Bun",
+        "WinterCG",
+        "WinterJS",
+        "Wasmer",
+        "LLRT",
+        "QuickJS",
+        "SpiderMonkey",
+        "JavaScriptCore"
+      ],
+      "claims": [
+        {
+          "t": 881,
+          "text": "Theo had the only YouTube video covering LLRT for about three weeks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 993,
+      "end": 1106,
+      "title": "JavaScript on microcontrollers",
+      "summary": "Microcontrollers can cost 3 cents with bytes of RAM, so tiny engines like Duktape, Espruino, mJS, JerryScript, Moddable and Elk exist, running in under 64 KB and Elk in about 100 bytes. Theo jokes about his $1,400 Pixel Fold.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Elk",
+        "JerryScript",
+        "Espruino",
+        "Duktape",
+        "Moddable",
+        "Pixel Fold"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1106,
+      "end": 1197,
+      "title": "Investment in TS Circuit",
+      "summary": "Theo plugs his investment in his college friend Sevy's startup TS Circuit, open source tools for designing PCBs with React and TypeScript, which lets AI generate circuit boards as code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TS Circuit",
+        "Sevy"
+      ],
+      "claims": [
+        {
+          "t": 1150,
+          "text": "AI is bad at visual circuit board design but good at React, so a React syntax makes circuit boards vibe-codeable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1197,
+      "end": 1289,
+      "title": "Engine vs runtime, IoT runtimes",
+      "summary": "Using T3 Chat, Theo explains that the engine parses and executes code while the runtime wraps it with system APIs like setTimeout. The article covers IoT.js, low.js and other microcontroller runtimes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "IoT.js",
+        "low.js",
+        "JerryScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1289,
+      "end": 1543,
+      "title": "Polyglot engines on the JVM",
+      "summary": "Rhino from 1997 gave two-way Java interop, was in JDK 6, then superseded by Nashorn in 2014 and GraalJS. Theo recalls JRuby at Amazon, the Oracle JavaScript trademark fight with Deno, and lists engines for .NET, Python, Ruby, Go, Rust and Zig.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rhino",
+        "Nashorn",
+        "GraalJS",
+        "JRuby",
+        "Oracle",
+        "Deno",
+        "RingoJS",
+        "Boa"
+      ],
+      "claims": [
+        {
+          "t": 1450,
+          "text": "Oracle's trademark means you cannot run a conference named JavaScript without being sued.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1543,
+      "end": 1682,
+      "title": "JS engines in JS and Porffor",
+      "summary": "Narcissus, JSComp and Porffor by Oliver (CanadaHonk), creator of test262. Porffor compiles JS to Wasm, 10-30x smaller than other JS Wasm projects, a native example going from 90 MB to under 100 KB, reaching 58% test262 conformance.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Porffor",
+        "test262",
+        "Narcissus",
+        "Oliver (CanadaHonk)"
+      ],
+      "claims": [
+        {
+          "t": 1589,
+          "text": "Shipping a JS game with Porffor would be a few megabytes instead of 300+ for bundled Node.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1682,
+      "end": 1909,
+      "title": "Web views on mobile and Electron history",
+      "summary": "PhoneGap (2009) became Cordova with Ionic, which Theo says to avoid at all costs. Electron came from GitHub's Atom Shell, built because GitHub had web devs not native devs and wanted to compete with Sublime Text.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "PhoneGap",
+        "Cordova",
+        "Ionic",
+        "Capacitor",
+        "Electron",
+        "Atom",
+        "NW.js",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1818,
+          "text": "Theo would rather stab himself in the eye with a fork than use Ionic, Capacitor or Cordova.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1909,
+      "end": 2090,
+      "title": "Smart TV JavaScript platforms",
+      "summary": "Smart TVs run forked browsers with HbbTV, OIPF and webOS standards. Fire TV and Tizen use Cordova, Roku uses its own BrightScript. Theo claims each preinstalled app button cuts TV price by about $10-15, and there are 1.26 billion connected TVs.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Roku",
+        "BrightScript",
+        "webOS",
+        "Tizen",
+        "Fire TV",
+        "Netflix",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 1977,
+          "text": "Smart TVs are cheaper than dumb TVs because app buttons subsidize them by around $10-15 each.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2090,
+      "end": 2226,
+      "title": "Windows Phone and old mobile OSes",
+      "summary": "Theo polls chat on Windows Phone, recalls almost buying the Microsoft Kin instead of the Droid which led him into dev, and covers KaiOS and webOS on the Palm Pre.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Windows Phone",
+        "Kin",
+        "Droid",
+        "KaiOS",
+        "Palm Pre",
+        "webOS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2226,
+      "end": 2456,
+      "title": "React Native, Hermes and JSI",
+      "summary": "React Native renders native views from JS, unlike Electron. It moved from JSC to Hermes in 2019 with ahead-of-time compilation working around Apple's JIT ban, default since 2022, and JSI replaced the bridge across many engines.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Hermes",
+        "Static Hermes",
+        "JSI",
+        "Apple",
+        "Microsoft",
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 2317,
+          "text": "Apple bans JIT on iOS mainly because it hates developers and lacks a reason to unban it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2456,
+      "end": 2724,
+      "title": "React Native adoption and desktop",
+      "summary": "By 2025, 30 of the top 100 iOS apps used React Native versus 3 web view apps, and 34% of RevenueCat apps use it. On desktop React Native has 20 modules versus 1,700 for mobile; Theo argues Electron fits desktop since ~90% of computer time is web.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "React Native",
+        "RevenueCat",
+        "Evan Bacon",
+        "Electron",
+        "Cordova",
+        "Windows start menu"
+      ],
+      "claims": [
+        {
+          "t": 2612,
+          "text": "Over 90% of computer time is spent in the browser or Electron apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 2635,
+          "text": "Electron makes sense on desktop while Cordova makes almost none on mobile.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2724,
+      "end": 2930,
+      "title": "React Native on TV and NativeScript",
+      "summary": "React Native powers TV apps like Crunchyroll and NFL; Theo says PlayStation's OS uses React Native and Xbox does heavily. NativeScript (2014) standardized on JIT-less V8 and is being rebuilt as engine-agnostic Node-API bindings.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "NativeScript",
+        "Callstack",
+        "PlayStation",
+        "Xbox",
+        "Twitch",
+        "Node-API"
+      ],
+      "claims": [
+        {
+          "t": 2790,
+          "text": "The entire PlayStation OS uses React Native.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2930,
+      "end": 3064,
+      "title": "Node on mobile and desktop GUIs",
+      "summary": "Janea Systems ported Node to mobile in 2017 using ChakraCore to avoid JIT, later V8 JIT-less; Samsung built a lightweight Node on Escargot. Desktop Node GUI bindings never competed with Electron.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Node",
+        "Janea Systems",
+        "ChakraCore",
+        "Escargot",
+        "Samsung"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3064,
+      "end": 3245,
+      "title": "Article conclusion and addendum",
+      "summary": "No single runtime wins because startup, runtime speed, bundle size, API support and native access conflict. Jamie wrote it over 5,260 revisions; addendum mentions ByteDance's Lynx on PrimJS and Ladybird's LibJS.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lynx",
+        "PrimJS",
+        "Ladybird",
+        "LibJS",
+        "Jamie Birch"
+      ],
+      "claims": [
+        {
+          "t": 3155,
+          "text": "Nobody ever regretted learning JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3245,
+      "end": 3311,
+      "title": "Honorable mentions and sign-off",
+      "summary": "Theo reads honorable mentions like GJS and MuJS, recommends subscribing to Jamie's writing, and ends.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Jamie Birch"
+      ],
+      "claims": [
+        {
+          "t": 3270,
+          "text": "Subscribe to and follow Jamie for this kind of writing.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Enterprise auth with an admin portal for IT to connect identity providers, first million users free; T3 is moving to it."
+    },
+    {
+      "t": 1106,
+      "name": "TS Circuit",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo invested in his college friend Sevy's open source tools for designing PCBs with React and TypeScript."
+    }
+  ]
+}

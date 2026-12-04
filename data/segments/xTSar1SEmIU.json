@@ -1,0 +1,350 @@
+{
+  "video": {
+    "id": "xTSar1SEmIU",
+    "title": "The Github Tax (I can't believe they actually did this...)",
+    "url": "https://youtu.be/xTSar1SEmIU",
+    "date": "2025-12-17",
+    "duration": 1248,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The controversial fee"
+      },
+      {
+        "start": 133,
+        "title": "Infinite Red sponsorship"
+      },
+      {
+        "start": 222,
+        "title": "Alternatives to GitHub"
+      },
+      {
+        "start": 357,
+        "title": "GitHub Actions limitations"
+      },
+      {
+        "start": 552,
+        "title": "Management issues"
+      },
+      {
+        "start": 714,
+        "title": "The death of GitHub"
+      },
+      {
+        "start": 900,
+        "title": "Industry reactions"
+      },
+      {
+        "start": 1083,
+        "title": "Future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 109,
+      "title": "GitHub's new fee for self-hosted runners",
+      "summary": "GitHub will charge 0.2 cents per minute when Actions jobs run on runners outside GitHub, after years of neglecting Actions. Theo puts the fee at 12 cents an hour, or over $86 a month for a runner going full time, on compute sent elsewhere.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra",
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "GitHub Actions",
+        "ThePrimeagen",
+        "Blacksmith",
+        "Depot"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "GitHub built a bad platform in Actions and now charges people for using alternatives.",
+          "kind": "claim"
+        },
+        {
+          "t": 88,
+          "text": "A 0.2 cent per minute fee works out to 12 cents an hour, or over $86 a month for a runner going full time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 109,
+      "end": 132,
+      "title": "Disclosure of investments in Blacksmith and Depot",
+      "summary": "Theo says Blacksmith and Depot did not sponsor this video, but he works with them and has invested in both. He says he has more money in Microsoft.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Blacksmith",
+        "Depot",
+        "Microsoft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 132,
+      "end": 222,
+      "title": "Sponsor read for Infinite Red",
+      "summary": "Theo announces the T3 Chat mobile app is coming and Infinite Red is building it. The read pitches Infinite Red for React Native work and says clients include Starbucks and Amazon.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "T3 Chat",
+        "Jamon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 222,
+      "end": 359,
+      "title": "How Depot and Blacksmith speed up CI",
+      "summary": "Depot made PostHog's Docker build over 37x faster, from over 2 hours to under 5 minutes, using caching, faster CPUs and local drives. Blacksmith is a one-line runner swap in the workflow file and adds observability that Actions lacks. Theo also tells viewers to turn off SponsorBlock on his channel.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "theo-channel"
+      ],
+      "things": [
+        "Depot",
+        "Blacksmith",
+        "PostHog",
+        "GitHub Actions",
+        "SponsorBlock"
+      ],
+      "claims": [
+        {
+          "t": 267,
+          "text": "Depot cut PostHog's Docker build from over 2 hours to under 5 minutes, a 37x speedup.",
+          "kind": "claim"
+        },
+        {
+          "t": 222,
+          "text": "Viewers should turn off SponsorBlock on his channel because his sponsors are relevant.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 496,
+      "title": "Actions billing and Blacksmith pricing",
+      "summary": "Theo says Actions runs on expensive Azure and the team is half its former size with 60+ people left. Actions rounds every job up to a full minute, while Blacksmith bills actual time at 0.4 cents per minute, 0.25 cents for ARM, with 3,000 free minutes, so the 0.2 cent fee nearly doubles the ARM cost.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub Actions",
+        "Azure",
+        "AWS",
+        "Blacksmith",
+        "Depot"
+      ],
+      "claims": [
+        {
+          "t": 359,
+          "text": "Moving the same boxes from Azure to AWS would save 30 to 40% and run faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 382,
+          "text": "The GitHub Actions team is about half its former size, still over 60 people.",
+          "kind": "claim"
+        },
+        {
+          "t": 405,
+          "text": "GitHub Actions bills every job rounded up to the full minute.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 634,
+      "title": "Fee subsidizes price cuts, no CEO to blame",
+      "summary": "GitHub's own pricing table shows the 1-core Linux rate is 0.2 cents with no cut, and the fee subsidizes cheaper 2-core, Windows and Mac runners plus free open source use. Theo says not to blame Jared, since GitHub has no CEO and nobody is steering.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "be-nice"
+      ],
+      "things": [
+        "GitHub",
+        "Jared",
+        "ThePrimeagen",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 588,
+          "text": "GitHub will likely make only a few thousand to a few hundred thousand dollars a month from these changes.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 723,
+      "title": "Zig leaving GitHub and the safe sleep bug",
+      "summary": "Zig moved off GitHub over Actions problems and surfaced the safe sleep bug. Theo suspects GitHub's architecture keeps a 1-core box polling external jobs, which would explain the fee.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Zig",
+        "GitHub Actions"
+      ],
+      "claims": [
+        {
+          "t": 701,
+          "text": "GitHub may be running a slim one-core box to check status of externally run jobs, explaining the price.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 723,
+      "end": 902,
+      "title": "Actions standard no longer worth defending",
+      "summary": "Third-party runners built around the Actions YAML standard, but a fee on private repos removes the reason to keep it. Theo says GitHub is dying, and Copilot lost a two-year lead to Cursor.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-source"
+      ],
+      "things": [
+        "GitHub Actions",
+        "Depot",
+        "Blacksmith",
+        "Copilot",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 792,
+          "text": "The incentive to use Depot or Blacksmith is stronger than ever, and devs should adopt non-Actions workflow definitions when offered.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 881,
+          "text": "Copilot had a two-year lead over Cursor and still lost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 902,
+      "end": 1014,
+      "title": "Reactions from Mitchell, Gergely and Corey",
+      "summary": "Mitchell Hashimoto calls charging for self-hosted runners the wrong lever at a low point for GitHub's reputation. Gergely notes Copilot's lead evaporated, and Corey asks why GitHub would burn goodwill over a change it says affects few customers.",
+      "kind": "reaction",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Mitchell Hashimoto",
+        "Gergely Orosz",
+        "Corey",
+        "GitHub",
+        "Copilot",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1014,
+      "end": 1083,
+      "title": "Fee punishes efficient short jobs",
+      "summary": "Because the 0.2 cent fee applies at a full minute, a 5 second job pays the same, erasing the savings of per-second billing elsewhere. Jobs that skip on markdown-only changes still incur the fee.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub Actions",
+        "Blacksmith",
+        "Depot"
+      ],
+      "claims": [
+        {
+          "t": 1038,
+          "text": "Under the new fee, even a 5 second job is charged as a full minute.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1083,
+      "end": 1150,
+      "title": "Depot CEO Kyle's response",
+      "summary": "Kyle from Depot calls the control plane fee a nail in the coffin that hits all self-hosted runners and asks whether source sync fees are next. Theo says GitHub is attacking people who built something better.",
+      "kind": "reaction",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Kyle",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1150,
+      "end": 1260,
+      "title": "Appeal to GitHub employees and outro",
+      "summary": "Theo says this is not the GitHub that made his career, urges employees to threaten to quit unless it changes, and says he will move the moment a real competitor exists.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1219,
+          "text": "Theo will move off GitHub as soon as a real competitor exists.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 132,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo picked Infinite Red to build the T3 Chat mobile app and works with their team, including Jamon, regularly."
+    },
+    {
+      "t": 109,
+      "name": "Blacksmith",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he has invested in Blacksmith; it did not sponsor this video."
+    },
+    {
+      "t": 109,
+      "name": "Depot",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he has invested in Depot; it did not sponsor this video."
+    }
+  ]
+}

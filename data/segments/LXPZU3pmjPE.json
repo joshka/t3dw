@@ -1,0 +1,412 @@
+{
+  "video": {
+    "id": "LXPZU3pmjPE",
+    "title": "Did gpt-5 just shadow drop? Horizon is the best code model ever",
+    "url": "https://youtu.be/LXPZU3pmjPE",
+    "date": "2025-08-03",
+    "duration": 1380,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Horizon"
+      },
+      {
+        "start": 74,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 146,
+        "title": "What are the Horizon Models"
+      },
+      {
+        "start": 218,
+        "title": "Model Performance and Tests"
+      },
+      {
+        "start": 376,
+        "title": "UI and SVG Generation"
+      },
+      {
+        "start": 468,
+        "title": "Cursor Integration Challenges"
+      },
+      {
+        "start": 572,
+        "title": "UI Design Comparisons"
+      },
+      {
+        "start": 685,
+        "title": "Skateboarding Knowledge Tests"
+      },
+      {
+        "start": 868,
+        "title": "Benchmark Results"
+      },
+      {
+        "start": 972,
+        "title": "Real-world vs Benchmark Usage"
+      },
+      {
+        "start": 1133,
+        "title": "Lobster and Final Thoughts"
+      },
+      {
+        "start": 1260,
+        "title": "Generating Tailwind UI"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Horizon Alpha and Beta beat Opus at UI",
+      "summary": "Two anonymous Horizon models appeared on OpenRouter, and their mock image-studio UI in Next.js looks far better than Claude 4 Opus output for the same prompt.",
+      "kind": "intro",
+      "topics": [
+        "design-and-ui",
+        "model-comparisons"
+      ],
+      "things": [
+        "Horizon Alpha",
+        "Horizon Beta",
+        "OpenRouter",
+        "Claude 4 Opus",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Horizon Alpha's generated UI is significantly better than Claude 4 Opus's for the same prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 140,
+      "title": "Depot sponsor read",
+      "summary": "Depot replaces GitHub Actions runners with a one-line change; PostHog's Docker build dropped 41x from over 3 hours to under five minutes, at half the price of GitHub Actions.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "GitHub Actions",
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 140,
+      "end": 222,
+      "title": "What Horizon is and T3 Chat access",
+      "summary": "Horizon Beta is free on OpenRouter with unknown host, data likely trained on, and Alpha already removed. T3 Chat supports both and offers code Horizon for a $1 first month.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "theo-channel"
+      ],
+      "things": [
+        "OpenRouter",
+        "T3 Chat",
+        "Horizon Alpha",
+        "Horizon Beta"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "Horizon Beta will probably not be available for long, so try it now.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 222,
+      "end": 380,
+      "title": "Speed, self-identification and tokenizer clues",
+      "summary": "Horizon is non-reasoning and runs at roughly 90 to 125 tokens per second. Alpha claims to be an OpenAI model, but tokenization of a noisy input differs from GPT-4o and 4.1 and matches Qwen, so nobody can know its origin.",
+      "kind": "point",
+      "topics": [
+        "other-models"
+      ],
+      "things": [
+        "Horizon Alpha",
+        "Horizon Beta",
+        "GPT-4o",
+        "GPT-4.1 Mini",
+        "Qwen",
+        "DeepSeek",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 289,
+          "text": "A model saying it is from OpenAI proves nothing because models like DeepSeek were trained on OpenAI-generated data.",
+          "kind": "claim"
+        },
+        {
+          "t": 356,
+          "text": "Nobody can know whether Horizon is GPT-5, an OpenAI open model or Claude 5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 380,
+      "end": 449,
+      "title": "Ball test, pelican and SVG results",
+      "summary": "Horizon produced one of the best hexagon ball demos, a top-tier pelican-on-bicycle SVG beating reasoning models, and good Star Wars SVGs.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "other-models"
+      ],
+      "things": [
+        "Horizon Alpha",
+        "Horizon Beta"
+      ],
+      "claims": [
+        {
+          "t": 425,
+          "text": "Horizon Alpha's pelican SVG is one of the best seen to date.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 584,
+      "title": "Running Horizon in Cursor via OpenRouter hack",
+      "summary": "He tricks Cursor into treating Horizon as an OpenAI model with a custom endpoint. It starts with a to-do list tool call, then often errors out after the first step; Alpha briefly had reasoning for about 30 minutes, apparently by mistake.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "other-models"
+      ],
+      "things": [
+        "Cursor",
+        "OpenRouter",
+        "Horizon Alpha",
+        "Horizon Beta",
+        "Kimi K2"
+      ],
+      "claims": [
+        {
+          "t": 494,
+          "text": "Horizon Alpha briefly reasoned due to an implementation error, showing the underlying model supports reasoning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 584,
+      "end": 695,
+      "title": "Comparing UI outputs across models",
+      "summary": "Kimi K2 overuses Tailwind slate blue, Claude 4 Sonnet has big padding and rounded corners, and Opus uses the signature purple-to-pink Claude gradient. Both Horizon versions have tasteful gradients from identical prompts.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "model-comparisons"
+      ],
+      "things": [
+        "Kimi K2",
+        "Claude 4 Sonnet",
+        "Claude 4 Opus",
+        "Horizon Alpha",
+        "Horizon Beta",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 629,
+          "text": "Purple-to-pink cringy gradients are a recognizable Claude signature.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 695,
+      "end": 900,
+      "title": "360 flip history test and Skate Bench",
+      "summary": "Horizon correctly credits Jason Lee and its formatting closely mirrors GPT-4.1, unlike o4-mini or Claude 4 Sonnet. Kimi K2 and Qwen 3 32B get the history wrong; on Skate Bench Chinese models score near zero and Horizon about 20%, between Grok 3 Mini and GPT-4o.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Horizon Alpha",
+        "Horizon Beta",
+        "GPT-4.1",
+        "o4-mini",
+        "Claude 4 Sonnet",
+        "Kimi K2",
+        "Qwen 3 32B",
+        "Groq",
+        "Skate Bench",
+        "o3",
+        "o3 Pro",
+        "Grok 3 Mini",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 762,
+          "text": "Horizon's answer structure is very similar to GPT-4.1's.",
+          "kind": "claim"
+        },
+        {
+          "t": 877,
+          "text": "Horizon Alpha and Beta scored around 20% on Skate Bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 900,
+      "end": 1034,
+      "title": "Summary of known Horizon traits",
+      "summary": "Non-reasoning, good at UI, SVGs and tool calls, around 110 tokens per second, plans aggressively with to-do tools. SnitchBench snitching was about 10% on the boldly prompt and 0% on tamely; math benchmarks are weak, below Llama 4 Maverick.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SnitchBench",
+        "Llama 4 Maverick",
+        "o3 Mini High",
+        "o4-mini"
+      ],
+      "claims": [
+        {
+          "t": 945,
+          "text": "Horizon barely snitched on SnitchBench, about 10% boldly and 0% tamely.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1034,
+      "end": 1125,
+      "title": "Benchmarks don't match real coding experience",
+      "summary": "Artificial Analysis ranks Claude 4 Opus thinking below Gemini 2.5 Flash, and LiveCodeBench and SciCode rank Claude models low, which contradicts his experience. He expects Horizon would also bench poorly despite stunning results.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "model-comparisons"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "Claude 4 Opus",
+        "Gemini 2.5 Flash",
+        "LiveCodeBench",
+        "SciCode",
+        "o4-mini",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 1034,
+          "text": "Common benchmarks no longer reflect how good models are for real coding work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1125,
+      "end": 1217,
+      "title": "Lobster on LMArena likely same model",
+      "summary": "An anonymous LMArena model called Lobster beats Grok 4 on UI and shares Horizon's faded corner dot gradient style, so he thinks it is the same model.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "LMArena",
+        "Lobster",
+        "Grok 4",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1148,
+          "text": "Lobster on LMArena is likely the same model as Horizon.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1217,
+      "end": 1284,
+      "title": "Why it's free and who made it",
+      "summary": "The provider is likely training on inputs and gathering reception, iterating from alpha to beta. Theories say alpha is 20B and beta 120B, but it is probably a major lab testing an upcoming release.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 1261,
+          "text": "Horizon is probably a major lab testing something dropping soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1284,
+      "end": 1353,
+      "title": "Testing Horizon through T3 Chat and Tailwind Play",
+      "summary": "He prompts Horizon in T3 Chat for a Tailwind HTML body and pastes it into the Tailwind playground; speed dropped from 160 to 80 tokens per second as infra got hammered, output still looks good.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Chat",
+        "Tailwind",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1284,
+          "text": "Use tools that accept an OpenRouter key or T3 Chat rather than hacking Cursor.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1353,
+      "end": 1390,
+      "title": "Outro and next week predictions",
+      "summary": "He asks whether he is overhyping it and expects a big week of model drops.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 1353,
+          "text": "Next week will bring major model drops.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His team saw a 20-minute laptop build finish in 5 minutes on Depot; read claims PostHog Docker builds dropped 41x at half GitHub Actions' price."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "8dTN4PBD2rg",
+  "tldr": "Google's Antigravity is a buggy, free Windsurf-based VS Code fork with a promising agent manager.",
+  "watch": "<b>Skim 4:07–9:24</b> for the agent manager and the Gemini 3 game demo",
+  "summary": "Google released Antigravity, a VS Code fork built around Gemini 3 that is free during preview, with limits that reset every 5 hours. It reuses Windsurf code, and Ben saw it still mention Windsurf's Cascade agent. Its agent manager sits in its own window as an inbox across projects, and Command E jumps to the editor. Gemini 3 one-shot an aquarium game in Three.js and in Phaser, generated its own art, and checked the result by controlling Chrome. Codex High failed both after almost an hour. Threads died, the Svelte extension broke, and Ben called it the worst editor he's seen. Theo is still hopeful and wants other editors to copy the agent manager.",
+  "points": [
+    {
+      "t": 156,
+      "lead": "It's Windsurf underneath.",
+      "text": "VS Code OSS base, Open VSX extensions, and Cascade references from Windsurf",
+      "detail": "Tab autocomplete works but is nowhere near as good as Cursor's. Preview use is free with limits that reset every 5 hours, though Theo still hit them while testing."
+    },
+    {
+      "t": 247,
+      "lead": "The agent manager is a separate inbox.",
+      "text": "Planning is the default, projects get workspaces, Command E opens the editor",
+      "detail": "Theo likes the manager controlling the editor from outside. He finds it absurd there's no git worktree support for parallel work inside one project."
+    },
+    {
+      "t": 339,
+      "lead": "Gemini 3 one-shot a game Codex couldn't.",
+      "text": "Insane Aquarium clone in Three.js and Phaser worked first try",
+      "detail": "Codex High used 3.5 million tokens over almost an hour on the Three.js version without a working result. Its Phaser version kept erroring too."
+    },
+    {
+      "t": 454,
+      "lead": "It made its own art and tested in Chrome.",
+      "text": "Generated images mid-reasoning, then took screenshots and a gameplay reel via an extension",
+      "detail": "Asked for transparent backgrounds, it drew a fake transparent checkerboard instead."
+    },
+    {
+      "t": 564,
+      "lead": "Threads die and the browser agent misfires.",
+      "text": "Main thread kept failing with agent errors, another agent opened the wrong port",
+      "detail": "Gemini 3 ignores Bun unless told to, even when the project has a bun lock file."
+    },
+    {
+      "t": 682,
+      "lead": "Ben thinks the editor is broken.",
+      "text": "Broken Svelte extension, no syntax highlighting, dead arrow keys, a review UI that closes instantly",
+      "detail": "\"This is so obviously a build of Windsurf that they took and then added a bunch of tumors on top of.\""
+    },
+    {
+      "t": 865,
+      "lead": "Best browser use in an IDE, with costs.",
+      "text": "Drains battery, the glow effect lags typing, workspace login took two days",
+      "detail": "Login only worked with personal Gmail accounts at first. Web reads don't appear as tool calls. He only tested Gemini 3 because API access came late."
+    },
+    {
+      "t": 1021,
+      "lead": "He's hopeful about it.",
+      "text": "Free inference, Chrome control and the agent manager flow, which he hopes others copy",
+      "detail": "He suspects the editor might make Gemini 3 dumber but isn't sure."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

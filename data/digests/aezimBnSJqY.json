@@ -1,0 +1,65 @@
+{
+  "id": "aezimBnSJqY",
+  "tldr": "TanStack Form V1 shipped after two years, and Theo wants it as the default React form library.",
+  "watch": "<b>Skim 4:05–25:00</b> for the type safety and server validation demos",
+  "summary": "TanStack Form V1 is out after about two years of work, led largely by Corbin Crutchley, who dropped his own HouseForm library to join Tanner. It infers field names and types from default values so users never pass generics, works with Zod, Valibot and ArkType, and has async validation with abort signals built in. It has first-class server validation for Next.js App Router and TanStack Start, plus createFormHook and withForm for reusable fields and splitting large forms. Theo's one complaint is that inputs are controlled, which he says is rough in React Native. He hasn't used it yet but says it should be the default form library in React going forward.",
+  "points": [
+    {
+      "t": 174,
+      "lead": "First form library built on inference.",
+      "text": "Theo says it's the first form library of the inference-heavy TypeScript era",
+      "detail": "Corbin was building HouseForm, joined Tanner almost immediately, and ended up leading much of the effort."
+    },
+    {
+      "t": 245,
+      "lead": "Types come from default values.",
+      "text": "Wrong field names and wrong value types error, validators per field are typed",
+      "detail": "Works with standard-schema libraries (Zod, Valibot, ArkType). Async validation has abort-signal cancellation and debouncing baked in ([5:39](https://youtu.be/aezimBnSJqY?t=339))."
+    },
+    {
+      "t": 373,
+      "lead": "Controlled inputs worry him.",
+      "text": "Controlled is better for most things but rough in React Native",
+      "detail": "A controlled input stores every keystroke in React state, which can make typed letters lag behind. He accepts it's probably the best choice in the browser ([11:00](https://youtu.be/aezimBnSJqY?t=660))."
+    },
+    {
+      "t": 453,
+      "lead": "Unified APIs need limits.",
+      "text": "He agrees with one API set but warns useEffect does too many things",
+      "detail": "Corbin clarified they mean avoiding split APIs like React Hook Form's register versus Controller. \"Use effect probably should have been three APIs.\""
+    },
+    {
+      "t": 822,
+      "lead": "No generics needed.",
+      "text": "Everything is inferred from runtime defaults, a big reason it took two years",
+      "detail": "Typing React Hook Form properly is \"an arcane wizardry thing\", he says."
+    },
+    {
+      "t": 915,
+      "lead": "Server validation is first class.",
+      "text": "Next.js App Router and TanStack Start examples share one form between client and server",
+      "detail": "In Next.js the only client binding is an optional onSubmit, and the action still works before JS loads. TanStack Start's builder-pattern createServerFn reminds him of tRPC ([17:57](https://youtu.be/aezimBnSJqY?t=1077))."
+    },
+    {
+      "t": 1259,
+      "lead": "Reusable fields keep type safety.",
+      "text": "createFormHook gives typed shared TextField and SubscribeButton components",
+      "detail": "form.Subscribe takes a selector so buttons only rerender on states like canSubmit. TanStack Store limits rerenders."
+    },
+    {
+      "t": 1444,
+      "lead": "withForm splits big forms.",
+      "text": "Child form components get full inference with zero type definitions",
+      "detail": "The example file works as plain JavaScript. Field components can also be lazy loaded with Suspense for huge codebases like Tanner's old SEO dashboard Nozzle ([26:43](https://youtu.be/aezimBnSJqY?t=1603))."
+    },
+    {
+      "t": 1762,
+      "lead": "Should be React's default.",
+      "text": "He waited two years for Corbin to say it was ready and plans to use it",
+      "detail": "He thanks the React Hook Form team for supporting the effort."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

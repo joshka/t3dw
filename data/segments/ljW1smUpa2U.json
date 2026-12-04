@@ -1,0 +1,315 @@
+{
+  "video": {
+    "id": "ljW1smUpa2U",
+    "title": "Firebase made an IDE?",
+    "url": "https://youtu.be/ljW1smUpa2U",
+    "date": "2025-04-16",
+    "duration": 1896,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Firebase Studio"
+      },
+      {
+        "start": 87,
+        "title": "Sponsor: Code Rabbit"
+      },
+      {
+        "start": 196,
+        "title": "Firebase Studio analysis"
+      },
+      {
+        "start": 451,
+        "title": "Building the party planner app"
+      },
+      {
+        "start": 1142,
+        "title": "Comparing with Bolt"
+      },
+      {
+        "start": 1298,
+        "title": "Testing V0 and Lovable"
+      },
+      {
+        "start": 1552,
+        "title": "Final verdict on AI builders"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Firebase Studio intro and IDX sponsorship disclosure",
+      "summary": "Google announced Firebase Studio, an AI app builder built around Firebase. Theo discloses Project IDX agreed to sponsor six ads last August and IDX is now Firebase Studio, but this video is not sponsored by Google.",
+      "kind": "intro",
+      "topics": [
+        "google-models",
+        "theo-channel"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Firebase",
+        "Project IDX",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Project IDX booked six sponsored ads on the channel, and IDX has now become Firebase Studio.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 189,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit review comments show up inline in his editor through the GitHub PR extension while he keeps working after pushing a PR. His team stopped counting after it caught 20 bugs they would likely have shipped.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "Cursor",
+        "VS Code",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 189,
+      "end": 389,
+      "title": "Firebase as a possible AWS for AI",
+      "summary": "Theo wants an infrastructure layer an AI agent can configure easily, since AWS setup is miserable even with Terraform. AI app builders struggle with auth, state sync and stitching Supabase, Netlify and Clerk together, leaving Convex and Firebase as candidates for an all-in-one backend.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "AWS",
+        "Firebase",
+        "Convex",
+        "Vercel",
+        "Supabase",
+        "Netlify",
+        "Clerk",
+        "WorkOS",
+        "Terraform"
+      ],
+      "claims": [
+        {
+          "t": 250,
+          "text": "Firebase does not do infrastructure as code and requires clicking through dashboards.",
+          "kind": "claim"
+        },
+        {
+          "t": 366,
+          "text": "Firebase may be the one with a chance to be the all-in-one backend for AI app builders.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 389,
+      "end": 481,
+      "title": "Firebase Studio announcement details",
+      "summary": "Firebase Studio combines Project IDX, Genkit and Gemini, generates a Next.js app from a prompt, uses a browser VS Code-based editor, and offers preview URLs for any device. Theo praises that it doesn't feel like a Google product.",
+      "kind": "reaction",
+      "topics": [
+        "google-models",
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Project IDX",
+        "Genkit",
+        "Gemini",
+        "Next.js",
+        "AI Studio",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 389,
+          "text": "Google betting on Next.js for Firebase Studio shows they know what they need to do to compete.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 481,
+      "end": 747,
+      "title": "First party planner attempt in Firebase Studio",
+      "summary": "He prompts a party planner app; Gemini generates the plan and files very fast, but the app needs a Gemini API key that took about a minute to generate, buttons are invisible and there are no loading states. In the VS Code-style editor he finds saving and reloading broken.",
+      "kind": "demo",
+      "topics": [
+        "google-models",
+        "design-and-ui",
+        "vibe-coding"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Gemini",
+        "Claude",
+        "shadcn"
+      ],
+      "claims": [
+        {
+          "t": 550,
+          "text": "Gemini is much faster than the Claude models other builders use but worse at code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 747,
+      "end": 1033,
+      "title": "Rerolls, canvas drawing and missing backend",
+      "summary": "A reroll produces better UI after forcing pink colors, and a drawing canvas lets him sketch UI changes, which he first thinks is tldraw. Internal errors and hydration failures appear, and the invitation link function is just a TODO with no backend.",
+      "kind": "demo",
+      "topics": [
+        "google-models",
+        "vibe-coding"
+      ],
+      "things": [
+        "Firebase Studio",
+        "tldraw",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 937,
+          "text": "Separating the prototyper from the editor is a good design choice.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1033,
+      "end": 1145,
+      "title": "Third try still has no backend",
+      "summary": "Even with a prompt demanding auth and persistence, Firebase Studio produces a form that posts nowhere. It skips the Firebase backend integration that is supposed to be the point.",
+      "kind": "demo",
+      "topics": [
+        "google-models",
+        "vibe-coding"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Firebase"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1145,
+      "end": 1400,
+      "title": "Comparing Bolt and v0 on the same prompt",
+      "summary": "Bolt writes real server logic and auth but requires connecting Supabase, running migrations, and fixing missing imports, then fails on row-level security and event creation. v0 is still generating.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "Bolt",
+        "v0",
+        "Supabase",
+        "Netlify",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1377,
+          "text": "AI app builders fall apart as soon as you ask for basic backend functionality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1400,
+      "end": 1646,
+      "title": "v0 and Lovable also fail at auth",
+      "summary": "Theo rates v0 most reliable but slow, Lovable slow with the best UX, Bolt most flexible. v0's confirmation link points to localhost 3000 and event creation fails; Lovable shows 'Authentication coming soon'.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "v0",
+        "Lovable",
+        "Bolt",
+        "Supabase",
+        "Firebase Studio"
+      ],
+      "claims": [
+        {
+          "t": 1646,
+          "text": "None of these tools can build a real app because none of them can make auth work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1646,
+      "end": 1833,
+      "title": "Verdict and advice to Google",
+      "summary": "Firebase Studio is best positioned but currently just replaces other builders' integrations button; Google should focus on full stack and integration. Lovable eventually signs in but events never save.",
+      "kind": "point",
+      "topics": [
+        "google-models",
+        "web-dev",
+        "vibe-coding"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Lovable",
+        "Google",
+        "Project IDX"
+      ],
+      "claims": [
+        {
+          "t": 1715,
+          "text": "Google should focus Firebase Studio on full stack integration, where it can win in ways no one else can.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1833,
+      "end": 1900,
+      "title": "Excalidraw correction and conclusion",
+      "summary": "The canvas is Excalidraw, not tldraw. He would not recommend Firebase Studio until demos show working full stack setup, though it has more promise than the other tools.",
+      "kind": "outro",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Excalidraw",
+        "tldraw",
+        "Firebase Studio"
+      ],
+      "claims": [
+        {
+          "t": 1856,
+          "text": "Don't use Firebase Studio until you see it working with full stack setup.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Review comments appear inline in his editor after pushing a PR; it caught 20+ bugs his team would likely have shipped."
+    }
+  ]
+}

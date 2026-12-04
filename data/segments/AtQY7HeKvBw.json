@@ -1,0 +1,542 @@
+{
+  "video": {
+    "id": "AtQY7HeKvBw",
+    "title": "The case against SQL",
+    "url": "https://youtu.be/AtQY7HeKvBw",
+    "date": "2025-05-03",
+    "duration": 3795,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to SQL take"
+      },
+      {
+        "start": 52,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 163,
+        "title": "Analyzing Uncle Bob's argument"
+      },
+      {
+        "start": 404,
+        "title": "Inside the database"
+      },
+      {
+        "start": 726,
+        "title": "Benefits and abstractions"
+      },
+      {
+        "start": 954,
+        "title": "Security implications"
+      },
+      {
+        "start": 1329,
+        "title": "Bugs and clean code"
+      },
+      {
+        "start": 1737,
+        "title": "Agreements and disagreements"
+      },
+      {
+        "start": 2320,
+        "title": "Database abstraction trends"
+      },
+      {
+        "start": 2804,
+        "title": "System architecture design"
+      },
+      {
+        "start": 3315,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 44,
+      "title": "Uncle Bob's anti-SQL take",
+      "summary": "Theo opens with Uncle Bob's quote that SQL was a console language for printing reports and embedding it in programs was a grave error. Bob posted it as a reply to Theo's tweet and has since filmed several videos on it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Uncle Bob"
+      ],
+      "claims": []
+    },
+    {
+      "start": 44,
+      "end": 160,
+      "title": "Lovable sponsor read",
+      "summary": "Lovable syncs projects to a real GitHub repo, connects to Supabase in one click, and Lovable 2.0 adds multiplayer, agentic chat, security scan and a dev mode for editing UI elements directly. Theo shows a job board it generated in one shot.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Lovable",
+        "GitHub",
+        "Supabase",
+        "Figma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 316,
+      "title": "Uncle Bob's talk on SQL and ORMs",
+      "summary": "Theo criticizes Clean Code for hiding bugs behind architecture, then plays Bob's talk section saying SQL is a bad programming interface, ORMs are bad, and databases should expose a function API. Bob admits the API would just issue SQL underneath.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Uncle Bob",
+        "Clean Code"
+      ],
+      "claims": [
+        {
+          "t": 177,
+          "text": "Clean Code has done irreversible damage to software development by obscuring bugs in pursuit of perfect architecture.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 316,
+      "end": 464,
+      "title": "Bob's points listed and bathrobe rant",
+      "summary": "Theo lists Bob's claims: SQL is fine for consoles, bad for apps, ORMs are bad, everything should be an abstraction, databases should be a data IO API. He gives Bob Martin's background (Agile Manifesto, SOLID) and plays his follow-up arguing programmers should call the database's internal representation directly.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Uncle Bob"
+      ],
+      "claims": []
+    },
+    {
+      "start": 464,
+      "end": 712,
+      "title": "Asking models what SQLite does internally",
+      "summary": "Using T3 Chat with Gemini 2.5 Pro and o4-mini, Theo traces how SQLite tokenizes, plans and compiles a query to VDBE bytecode, verifies that the sqlite3Select function really exists and is thousands of lines long, then repeats for Postgres exec_simple_query. He argues writing this layer yourself is miserable.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Gemini 2.5 Pro",
+        "o4-mini",
+        "SQLite",
+        "PostgreSQL"
+      ],
+      "claims": [
+        {
+          "t": 556,
+          "text": "SQL is a standard syntax that query planners turn into the most optimal path to fetch data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 712,
+      "end": 849,
+      "title": "What SQL did well as a standard",
+      "summary": "SQL is mostly standardized across SQLite, Postgres, MySQL and others, which enabled shared tooling and innovation on both sides of it, such as PlanetScale and Vitess sharding, row-level security and websocket layers. Theo argues these abstractions enabled industry-wide innovation.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Vitess",
+        "MySQL",
+        "PostgreSQL",
+        "SQLite"
+      ],
+      "claims": [
+        {
+          "t": 735,
+          "text": "SQL's standardization makes switching between database implementations relatively easy.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 849,
+      "end": 960,
+      "title": "GraphQL placement and Bob's DB class",
+      "summary": "GraphQL belongs between server and user, not between server and database. Bob's alternative of a DB manager class calling database internals would be tightly coupled to the implementation and could not be swapped out.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GraphQL",
+        "Uncle Bob"
+      ],
+      "claims": [
+        {
+          "t": 849,
+          "text": "GraphQL should sit between the server and the user, never between the server and the database.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 960,
+      "end": 1143,
+      "title": "Bob's 2017 Bobby Tables blog post",
+      "summary": "Theo reads Bob's 2017 post calling SQL demon spawn because textual queries enable SQL injection, citing the 1998 Phrack article, Equifax and Yahoo. Bob shows Rails examples where one form passes input unsafely.",
+      "kind": "reaction",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Uncle Bob",
+        "XKCD",
+        "Ruby on Rails",
+        "Equifax",
+        "Yahoo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1143,
+      "end": 1325,
+      "title": "XSS shows the same flaw in HTML",
+      "summary": "Theo argues the Rails example is a framework clarity problem, and that unsanitized HTML enables XSS that can hijack accounts via HTTP-only cookies. Nobody concludes HTML should be abandoned; React sanitizes by default.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1235,
+          "text": "The fix for injection risks is careful handling of inputs, as React does for HTML, not abandoning the language.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1325,
+      "end": 1580,
+      "title": "Internet of Bugs on Clean Code bugs",
+      "summary": "Theo plays Internet of Bugs describing a $25.13 receipt total reported as $25 because hidden per diem logic, recommended on pages 109-110 of Clean Code, concealed which amount was chosen. Bugs are unavoidable so systems should make them easy to find.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Internet of Bugs",
+        "Clean Code"
+      ],
+      "claims": [
+        {
+          "t": 1555,
+          "text": "Systems should be built to make bugs easy to find and fix rather than to abstract them away.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1580,
+      "end": 1740,
+      "title": "SQL injection is mostly solved",
+      "summary": "Theo shows the Next.js server actions example using a tagged template literal that sanitizes inputs despite looking dangerous, a meme that still circulates. He crosses out Bob's injection argument and says XSS is now the likelier exploit.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1696,
+          "text": "As long as you don't inject user input into raw SQL strings, XSS is a much likelier exploit than SQL injection.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1740,
+      "end": 1808,
+      "title": "Agreement that SQL suits data terminals",
+      "summary": "Theo agrees SQL is excellent for data teams running complex relational queries in consoles and Mode Analytics while developers write via an ORM compiling to the same SQL.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Mode Analytics"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1808,
+      "end": 1992,
+      "title": "Drizzle type safety and migrations",
+      "summary": "Raw SQL returns untyped results; Drizzle gives a SQL-like TypeScript syntax with schema-driven type inference so renaming a field errors where it is rendered. Theo calls migrations a terrible abstraction since git already holds state history.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1970,
+          "text": "Raw SQL in application code is bad, as is anything that doesn't link data structure to application types.",
+          "kind": "claim"
+        },
+        {
+          "t": 1879,
+          "text": "Migrations show application code and databases weren't built to work together.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1992,
+      "end": 2160,
+      "title": "Disagreeing that ORMs are bad",
+      "summary": "Multiple consumers like analytics and on-call dashboards need SQL as a shared layer rather than routing through one app's code. Theo admits most ORMs are bad and Active Record has issues, but SQL as a primitive makes sense.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Active Record"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2160,
+      "end": 2323,
+      "title": "Simple inputs and outputs, DB access object",
+      "summary": "Theo agrees with simple inputs and outputs and shows his pattern of a db object with query and mutate keys backed by Drizzle. He complains about SQLite's weak relations needing JSON grouping and refuses to prescribe one structure.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "SQLite"
+      ],
+      "claims": [
+        {
+          "t": 2229,
+          "text": "SQLite falls apart for meaningfully relational data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2323,
+      "end": 2439,
+      "title": "Databases need better APIs, Gel",
+      "summary": "Theo moved from Redis to PlanetScale to a SQLite provider in hours thanks to the ORM abstraction. He praises Gel (formerly EdgeDB) for nested relation queries and discloses he is an adviser with equity.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Gel",
+        "EdgeDB",
+        "Redis",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 2348,
+          "text": "Moving from PlanetScale to a SQLite provider took a few hours because of the ORM abstraction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2439,
+      "end": 2649,
+      "title": "Porting T3 Chat to Convex",
+      "summary": "Theo is rewriting T3 Chat's server code on Convex, which has no equity from him. He shows TypeScript schemas, query functions, transactions batched into one, and a live demo where editing a thread title in the dashboard updates the UI instantly.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "MySQL"
+      ],
+      "claims": [
+        {
+          "t": 2579,
+          "text": "Convex's sync removes out-of-sync data problems between client and server.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2649,
+      "end": 2807,
+      "title": "T3 Chat streaming code complexity",
+      "summary": "T3 Chat's create message file is 618 lines handling SSE stream parts for text, reasoning, metadata, rate limits, image gen and errors; Theo found a bug where errors were never JSON parsed. A higher-level database abstraction would remove this code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Vercel AI SDK",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2784,
+          "text": "We need a higher-level database abstraction, not lower-level function calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2807,
+      "end": 2992,
+      "title": "Database as center, app as function of data",
+      "summary": "Theo disagrees with Bob that databases shouldn't be the center: application equals function of data, like React's UI as function of state, makes bugs traceable. Clean Code service graphs all hitting the database become chaos.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2945,
+          "text": "Every large clean-code architected codebase ends up with every service hitting the database chaotically.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2992,
+      "end": 3314,
+      "title": "Checkout flow as a stateless pipeline",
+      "summary": "Theo remaps a checkout flow into functions updating the database followed by a fresh render. He agrees with Bob against MVC but says controllers and services shouldn't hold state.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 3172,
+          "text": "Applications should be split by features and routes rather than model, view and controller.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3314,
+      "end": 3551,
+      "title": "Functional vs OOP checkout code",
+      "summary": "Theo writes a functional checkout endpoint and render function, then has a model rewrite it in OOP clean-code style with repositories, validators and services whose hidden state obscures order of events. Every additional piece of state adds bug surface.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 3484,
+          "text": "Every additional instance of state is additional surface area for bugs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3551,
+      "end": 3662,
+      "title": "OOP for games, Convex and Bob's ideal",
+      "summary": "OOP suits long-lived games, not page renders. Convex is not what Bob wants because its logic is user-written, visible and stateless.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 3551,
+          "text": "OOP works well for games but not for request-based applications.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3662,
+      "end": 3774,
+      "title": "Where Theo and Bob agree and differ",
+      "summary": "Bob wants to go below SQL; Theo wants an abstraction above it. Both agree SQL shouldn't be written directly in application code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Uncle Bob",
+        "Convex",
+        "MySQL"
+      ],
+      "claims": [
+        {
+          "t": 3706,
+          "text": "Developers should not write SQL directly in application code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3774,
+      "end": 3790,
+      "title": "Outro",
+      "summary": "Theo thanks viewers and asks for their thoughts.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 44,
+      "name": "Lovable",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He had it generate a usable job board in one shot; read claims GitHub sync, Supabase connect, multiplayer, security scan and dev mode."
+    },
+    {
+      "t": 2416,
+      "name": "Gel",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He is an adviser to Gel, formerly EdgeDB, and holds equity."
+    }
+  ]
+}

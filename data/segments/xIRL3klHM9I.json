@@ -1,0 +1,255 @@
+{
+  "video": {
+    "id": "xIRL3klHM9I",
+    "title": "Please Stop Using Booleans.",
+    "url": "https://youtu.be/xIRL3klHM9I",
+    "date": "2025-08-27",
+    "duration": 1239,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 56,
+        "title": "Sponsor shoutout"
+      },
+      {
+        "start": 155,
+        "title": "The problem with booleans"
+      },
+      {
+        "start": 213,
+        "title": "Using datetimes instead"
+      },
+      {
+        "start": 378,
+        "title": "Enums over booleans"
+      },
+      {
+        "start": 805,
+        "title": "Logic vs data"
+      },
+      {
+        "start": 953,
+        "title": "Proper boolean usage"
+      },
+      {
+        "start": 1116,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 47,
+      "title": "Intro to moving off booleans",
+      "summary": "Theo says he keeps migrating stored data away from booleans and previews enums, database design and maintaining codebases at large team sizes.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 47,
+      "end": 159,
+      "title": "Embrace sponsor read",
+      "summary": "Sponsor read for Embrace, an observability platform from the mobile world that charts completions, errors, abandons and session volume for multi-step user flows on the web.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Embrace"
+      ],
+      "claims": []
+    },
+    {
+      "start": 159,
+      "end": 361,
+      "title": "Store timestamps instead of confirmed booleans",
+      "summary": "Reading Nicole's article, Theo argues an is_confirmed boolean plus a confirmed_at timestamp creates a split brain where the two fields drift apart. A nullable confirmed_at alone carries both facts and helps trace bugs later.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nicole"
+      ],
+      "claims": [
+        {
+          "t": 293,
+          "text": "When data can be derived it should be derived rather than stored, and caches belong as close to the consumer as possible.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 338,
+          "text": "Store confirmation as a nullable datetime instead of a boolean.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 361,
+      "end": 547,
+      "title": "Enums for status instead of multiple booleans",
+      "summary": "Rebutting a chat claim that booleans index faster, Theo says datetimes index just as well. Separate completed, failed and in_progress booleans can end up in conflicting states, such as a spinner showing on a failed job, so they should be one status enum.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 361,
+          "text": "A datetime column can be indexed as easily as a boolean and also supports sorting.",
+          "kind": "claim"
+        },
+        {
+          "t": 434,
+          "text": "States that cannot be true together should be modeled so the data cannot represent both.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 547,
+      "end": 702,
+      "title": "Deriving job data from status and timestamps",
+      "summary": "Theo proposes status plus started_at and finished_at, from which duration, failure time and average time to fail can be derived. He calls this data normalization and warns against designing tables around the specific data the UI wants.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 591,
+          "text": "Designing the schema from the data you want to display leads to bad architecture; store the key events and derive the rest.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 702,
+      "end": 836,
+      "title": "Created/updated fields, roles and string enums",
+      "summary": "Theo puts created_at and updated_at on every table and notes Convex and most ORMs add them. User roles should be one enum, and Jold from Graphite suggests string fields validated with Zod to avoid migrations, which Theo endorses given TypeScript's weak enums.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Zod",
+        "Graphite",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 702,
+          "text": "Every database table benefits from created_at and updated_at fields.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 791,
+          "text": "Strings validated with Zod work as enums, though removing a value leaves old data failing validation.",
+          "kind": "claim"
+        },
+        {
+          "t": 814,
+          "text": "Permission checks should return an enum, which can carry a reason for denial.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 836,
+      "end": 950,
+      "title": "Permissions are logic, not data",
+      "summary": "Theo explains his dislike of row level security in Firebase and Supabase because permissions are logic that should live in code. He says many recent security breaches come from misconfigured Firebase and Supabase permissions and hackers target those backends.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Firebase",
+        "Supabase",
+        "Convex",
+        "GraphQL"
+      ],
+      "claims": [
+        {
+          "t": 883,
+          "text": "GraphQL belongs between server and client, not between server and database.",
+          "kind": "claim"
+        },
+        {
+          "t": 928,
+          "text": "Groups of hackers seek out Firebase and Supabase sites because they are often misconfigured.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 950,
+      "end": 1130,
+      "title": "Booleans as named intermediate conditionals",
+      "summary": "The valid use of booleans is naming intermediate conditional results. Theo asks in code review for nested ternaries to be broken into named variables or functions like canUserDoThis, and favors long descriptive names and early returns over switch statements.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "code-review"
+      ],
+      "things": [
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 972,
+          "text": "Break complex conditionals into named variables or functions for readability.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1041,
+          "text": "Naming things is not as hard as developers pretend; just name the thing what it is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1130,
+      "end": 1243,
+      "title": "Booleans belong in logic, not data",
+      "summary": "Theo agrees with the article's conclusion that booleans fit application logic but not stored state, and storing them couples data to logic. He closes by crediting Nicole.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nicole"
+      ],
+      "claims": [
+        {
+          "t": 1175,
+          "text": "Storing booleans as data tightly couples the database to application logic.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 47,
+      "name": "Embrace",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Observability focused on user experience rather than errors, charting completions, errors, abandons and session volume across multi-step flows on web."
+    }
+  ]
+}

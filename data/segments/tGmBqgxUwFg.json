@@ -1,0 +1,270 @@
+{
+  "video": {
+    "id": "tGmBqgxUwFg",
+    "title": "There's a new best OSS model and it's...weird",
+    "url": "https://youtu.be/tGmBqgxUwFg",
+    "date": "2025-03-13",
+    "duration": 1586,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to QwQ-32B"
+      },
+      {
+        "start": 43,
+        "title": "Sponsor: Sevalla deployment"
+      },
+      {
+        "start": 146,
+        "title": "QwQ-32B capabilities"
+      },
+      {
+        "start": 335,
+        "title": "Model reasoning and limitations"
+      },
+      {
+        "start": 721,
+        "title": "Building a landing page"
+      },
+      {
+        "start": 1120,
+        "title": "Advent of Code logic test"
+      },
+      {
+        "start": 1384,
+        "title": "Strawberry counting test"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Intro to Alibaba's QwQ reasoning model",
+      "summary": "Alibaba's Qwen team released QwQ, a fully open reinforcement learning reasoning model with strong benchmarks that Theo doesn't think is actually that good.",
+      "kind": "intro",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "QwQ",
+        "Qwen",
+        "Alibaba"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 143,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla, part of Kinsta, deploys Rails, PHP, Elixir and other apps with DDoS protection, CDN and edge caching in one dashboard, plus preview deployments per PR. New signups get $50 of credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Kinsta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 143,
+      "end": 342,
+      "title": "QwQ 32B benchmarks versus R1 and distills",
+      "summary": "QwQ is a 32B Apache 2 model claiming performance comparable to the 671B DeepSeek R1 on LiveCodeBench and AIME, beating the Llama 70B and Qwen 32B R1 distills. Its small size let T3 Chat deploy it on Groq in minutes.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "QwQ",
+        "DeepSeek R1",
+        "Groq",
+        "Hugging Face",
+        "Llama",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "QwQ at 32 billion parameters claims performance comparable to DeepSeek R1 at 671 billion.",
+          "kind": "claim"
+        },
+        {
+          "t": 273,
+          "text": "QwQ is far easier to deploy than full R1, which few providers have managed to host well.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 342,
+      "end": 491,
+      "title": "QwQ says wait hundreds of times",
+      "summary": "One test prompt had QwQ say \"wait\" 262 times while the Llama R1 distill finished quickly. A simple Fibonacci prompt took QwQ 18 waits versus one for the distill.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "QwQ",
+        "DeepSeek R1",
+        "Llama",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 467,
+          "text": "QwQ needed 18 waits to solve a Fibonacci prompt where the R1 Llama distill used one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 491,
+      "end": 727,
+      "title": "Testing on official Qwen Chat site",
+      "summary": "On Qwen Chat the same looping happens, so it isn't Groq's deployment, and inference is much slower than Groq. Qwen Chat's Svelte UI lags and freezes the tab while streaming long reasoning.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local",
+        "web-dev"
+      ],
+      "things": [
+        "Qwen Chat",
+        "QwQ",
+        "Groq",
+        "Svelte",
+        "T3 Chat",
+        "o3-mini"
+      ],
+      "claims": [
+        {
+          "t": 557,
+          "text": "T3 Chat has likely spent thousands of dollars on prompts that loop for no reason.",
+          "kind": "claim"
+        },
+        {
+          "t": 580,
+          "text": "OpenAI may hide o3-mini's reasoning partly because it says wait too often.",
+          "kind": "prediction"
+        },
+        {
+          "t": 628,
+          "text": "Using Svelte doesn't automatically make a streaming chat app fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 727,
+      "end": 1107,
+      "title": "Landing page test versus Claude",
+      "summary": "QwQ generated a T3 Chat landing page with Tailwind and shadcn without looping, but it needed Tailwind v4 fixes and looked bad. Claude Sonnet's version was far more polished, with a typewriter effect.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "QwQ",
+        "Claude Sonnet",
+        "shadcn",
+        "Tailwind",
+        "Next.js",
+        "v0",
+        "Lovable"
+      ],
+      "claims": [
+        {
+          "t": 1058,
+          "text": "For mocking UIs directly, tools like v0 and Lovable are a better choice.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1107,
+      "end": 1381,
+      "title": "Advent of Code test and benchmark doubts",
+      "summary": "On an Advent of Code problem QwQ took about 10 minutes with 61 waits and 10 hmms versus 34 waits and one hmm for the Llama R1 distill, producing the same code. Theo suspects models are being tuned to benchmarks.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "QwQ",
+        "DeepSeek R1",
+        "Llama"
+      ],
+      "claims": [
+        {
+          "t": 1253,
+          "text": "QwQ produced the same Advent of Code solution as the R1 Llama distill but with roughly double the waits.",
+          "kind": "claim"
+        },
+        {
+          "t": 1358,
+          "text": "We are in an era where model benchmarks outpace real quality improvements.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1381,
+      "end": 1515,
+      "title": "Strawberry test and broken Claude UI",
+      "summary": "QwQ counts the Rs in strawberry, while Claude's site gave two and then three, and its recent chats list and date handling were broken across browsers.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "QwQ",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1451,
+          "text": "Claude's models are good but its chat UI is badly broken.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1515,
+      "end": 1590,
+      "title": "Verdict and availability in T3 Chat",
+      "summary": "QwQ is available to T3 Chat Pro users, but Theo wouldn't recommend it and says the release mainly made him more skeptical of benchmarks.",
+      "kind": "outro",
+      "topics": [
+        "open-weights-and-local",
+        "verification-and-evals"
+      ],
+      "things": [
+        "QwQ",
+        "T3 Chat",
+        "Qwen"
+      ],
+      "claims": [
+        {
+          "t": 1522,
+          "text": "Theo would not recommend QwQ in its current state for most uses.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He pointed it at a random repo and deployed in seconds, with PR preview deployments and easy database hookup; $50 free credit."
+    }
+  ]
+}

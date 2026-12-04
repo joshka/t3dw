@@ -1,0 +1,649 @@
+{
+  "video": {
+    "id": "lxslnp-ZEMw",
+    "title": "The State of Authentication",
+    "url": "https://youtu.be/lxslnp-ZEMw",
+    "date": "2025-02-03",
+    "duration": 3802,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and sponsor"
+      },
+      {
+        "start": 96,
+        "title": "Authentication basics"
+      },
+      {
+        "start": 477,
+        "title": "OpenAuth breakdown"
+      },
+      {
+        "start": 600,
+        "title": "NextAuth and data models"
+      },
+      {
+        "start": 856,
+        "title": "Better Auth deep dive"
+      },
+      {
+        "start": 1216,
+        "title": "Clerk overview"
+      },
+      {
+        "start": 2077,
+        "title": "Lucia Auth deprecation"
+      },
+      {
+        "start": 2309,
+        "title": "Stack Auth review"
+      },
+      {
+        "start": 2519,
+        "title": "Passport.js and legacy"
+      },
+      {
+        "start": 2603,
+        "title": "WorkOS for enterprise"
+      },
+      {
+        "start": 2715,
+        "title": "Firebase and Supabase auth"
+      },
+      {
+        "start": 2903,
+        "title": "Next.js auth innovations"
+      },
+      {
+        "start": 3166,
+        "title": "Passwordless future"
+      },
+      {
+        "start": 3725,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Picking an auth solution is hard",
+      "summary": "Auth options keep multiplying across web, mobile and OAuth, and migrating between providers is painful. He plans to cover Better Auth, Stack Auth, Clerk, OpenAuth and NextAuth, and notes Clerk is not this video's sponsor.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Better Auth",
+        "Stack Auth",
+        "Clerk",
+        "OpenAuth",
+        "NextAuth"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 89,
+      "title": "G2i sponsor read",
+      "summary": "G2i hiring platform read. Shop Monkey made 17 hires in 60 days, G2i has over 8,000 engineers, does video interviews, and aims for interview to PR in under 7 days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i",
+        "Shop Monkey"
+      ],
+      "claims": []
+    },
+    {
+      "start": 89,
+      "end": 223,
+      "title": "Three parts of auth and sign-in methods",
+      "summary": "Auth splits into verification, user info, and authentication UI. Google can block your app if the sign in with Google button is off-brand, and sign-in methods include user/pass, passkeys, OAuth and magic links.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 134,
+          "text": "Google can block your app from OAuth if you alter its sign-in button colors or size.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 223,
+      "end": 474,
+      "title": "Access/refresh tokens versus JWTs",
+      "summary": "Using the T3 Chat code base he shows access and refresh tokens stored as cookies, where the refresh token is consumed to mint a new pair. JWTs live in local storage (Ping, UploadThing via Clerk with one-minute expiry), are readable by the app and by extensions, and user info still needs a database somewhere.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "T3 Chat",
+        "Ping",
+        "UploadThing",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "JWTs in browser storage can be hijacked by things like Chrome extensions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 474,
+      "end": 589,
+      "title": "OpenAuth handles verification only",
+      "summary": "OpenAuth from Dax and SST is a self-hosted centralized OAuth 2 server that deliberately skips user management. It fit T3 Chat's custom needs but took him two days and made him miss Clerk.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenAuth",
+        "SST",
+        "T3 Chat",
+        "Clerk"
+      ],
+      "claims": []
+    },
+    {
+      "start": 589,
+      "end": 844,
+      "title": "NextAuth / Auth.js and database adapters",
+      "summary": "Auth.js, used for Ping, needs database adapters and schema changes, and Prisma can't run on the edge for middleware. Owning the user table enables joins like a friends list, it now supports JWT-only mode, and its big strength is a huge list of OAuth providers like Twitch.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "NextAuth",
+        "Auth.js",
+        "Prisma",
+        "Drizzle",
+        "Ping",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 774,
+          "text": "Auth.js's best feature is its large set of prebuilt OAuth provider implementations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 844,
+      "end": 1114,
+      "title": "Better Auth setup and plugin system",
+      "summary": "Better Auth is a newer TypeScript-first library with orgs, access control, and plugins for 2FA, passkeys, magic links and more. He dislikes its generate/migrate step versus giving Drizzle schema code, and mentions patching a renamed field in Ping's auth package.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Better Auth",
+        "Auth.js",
+        "Drizzle",
+        "Prisma",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 1044,
+          "text": "Better Auth reportedly has better SvelteKit support than Auth.js.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1114,
+      "end": 1204,
+      "title": "Better Auth generated sign-in components",
+      "summary": "Better Auth generates copy-paste Tailwind sign-in components in the shadcn style. Its Google logo isn't brand-compliant, which can get your app blocked for higher OAuth scopes.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Better Auth",
+        "Google",
+        "shadcn"
+      ],
+      "claims": [
+        {
+          "t": 1182,
+          "text": "Better Auth is high on his list if he didn't want an auth service.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1204,
+      "end": 1363,
+      "title": "How Clerk won him over via React Native",
+      "summary": "He used to roast Clerk's CEO, then needed auth for React Native apps. Better Auth has an Expo path with a custom fetch since mobile lacks cookies, but Swift, Kotlin and Flutter are left out.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "Clerk",
+        "Better Auth",
+        "Expo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1363,
+      "end": 1544,
+      "title": "Clerk platform support and pricing",
+      "summary": "Clerk supports Nuxt, Vue, Expo, Chrome extensions, iOS, TanStack Start and more. It's free to 10,000 MAU then $25/month plus 2 cents per user, charged per app, and users only count if they return 24+ hours after signup, which keeps UploadThing's count low.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "UploadThing",
+        "Marker Thing",
+        "TanStack Start"
+      ],
+      "claims": [
+        {
+          "t": 1478,
+          "text": "Clerk only bills users who return 24+ hours after signing up, so viral surges don't cost you.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1544,
+      "end": 1658,
+      "title": "Clerk components lack server rendering",
+      "summary": "Clerk's components don't server render, so the profile picture pops in late; UploadThing rewrote its org switcher and user card. Setup still takes minutes and the hosted auth state works across Next.js and React Native.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "UploadThing",
+        "Marker Thing",
+        "OpenAuth"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1658,
+      "end": 1772,
+      "title": "Clerk middleware route protection",
+      "summary": "Next.js middleware runs before requests, and Clerk offers route matchers to protect pages. He won't use that and keeps Marker Thing's middleware to token verification only.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Next.js",
+        "Marker Thing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1772,
+      "end": 1952,
+      "title": "Using Clerk without your own database",
+      "summary": "Clerk user data can't be joined with your tables, though webhook sync exists. Marker Thing has no database and fetches Theo's Twitch OAuth token from Clerk's SDK so teammates can access VODs, with Clerk handling refresh.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Marker Thing",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1952,
+      "end": 2062,
+      "title": "Clerk middleware slows every request",
+      "summary": "Clerk's middleware runs on every request, so even static pages wait on it. Its JWTs revalidate every minute, so the first request after a minute blocks, which is why he rolled OpenAuth for local-first T3 Chat.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "T3 Chat",
+        "OpenAuth",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 1974,
+          "text": "Putting Clerk on a blog makes it feel notably slower due to middleware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2062,
+      "end": 2173,
+      "title": "Lucia deprecation and OpenAuth's KV store",
+      "summary": "Pilcrow is deprecating Lucia, citing database adapter complexity, and recommends alternatives. OpenAuth avoids adapters with its own KV store; T3 Chat hosts auth on Cloudflare Workers and KV while the app runs on Vercel.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Lucia",
+        "Pilcrow",
+        "OpenAuth",
+        "Cloudflare",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2173,
+      "end": 2311,
+      "title": "Stop using middleware to protect routes",
+      "summary": "He reads Pilcrow's post arguing middleware reimplements routing and gets slower as role checks pile up. Authentication and authorization differ, and checks belong on the route.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Pilcrow",
+        "Lucia"
+      ],
+      "claims": [
+        {
+          "t": 2263,
+          "text": "Check auth at the route level rather than in middleware that decides what requests do.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2311,
+      "end": 2514,
+      "title": "Stack Auth as open source Clerk alternative",
+      "summary": "He discloses investing in Stack Auth and investing in and being sponsored by Clerk. Stack Auth is fully open source, earlier stage, free tier similar to Clerk, doesn't charge for orgs, and is self-hostable with Postgres, Svix and email, giving an exit path.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Stack Auth",
+        "Clerk",
+        "Svix",
+        "Prisma"
+      ],
+      "claims": [
+        {
+          "t": 2514,
+          "text": "Stack Auth is the first real competition for Clerk.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2514,
+      "end": 2606,
+      "title": "Passport is outdated",
+      "summary": "Passport's last update in 5 months was a README tweak and its lib hasn't had a commit in two years. It's verification-only Express middleware from the 2014 era and he wouldn't use it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Passport",
+        "Express"
+      ],
+      "claims": [
+        {
+          "t": 2561,
+          "text": "Don't use Passport for new projects.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2606,
+      "end": 2697,
+      "title": "WorkOS and AuthKit for enterprise",
+      "summary": "WorkOS targets enterprise needs like SAML SSO and GDPR, charging $100/month for custom domains and $125 per SSO connection per month. AuthKit, built by much of the Radix team, is open source components.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WorkOS",
+        "AuthKit",
+        "Radix",
+        "Microsoft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2697,
+      "end": 2903,
+      "title": "Firebase and Supabase auth",
+      "summary": "Firebase auth is easy to misconfigure; Eva pwned 900 sites and 125 million accounts with one vulnerability. Supabase and Convex bundle auth because their row-level permissions need it; he prefers separating auth and data and suggests running your own API instead of the client SDK.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Firebase",
+        "Supabase",
+        "Convex",
+        "Eva",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 2742,
+          "text": "He guesses about half of Firebase implementations are misconfigured.",
+          "kind": "claim"
+        },
+        {
+          "t": 2879,
+          "text": "If using Supabase, avoid its client SDK and run your own API.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2903,
+      "end": 3151,
+      "title": "Next.js unauthorized() and request interceptors",
+      "summary": "Next.js canary adds an unauthorized() function with an unauthorized.tsx page, usable in server actions, and planned per-route interceptors. In UploadThing's dashboard, layout-level team checks can be bypassed when pages are fetched directly, which interceptors would fix and might remove the need for Clerk middleware.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Next.js",
+        "UploadThing",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 3084,
+          "text": "A Next.js page can be fetched even if its layout's auth check fails, so every page needs its own check.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3151,
+      "end": 3268,
+      "title": "Avoid passwords, prefer OAuth",
+      "summary": "OAuth is his favorite, passkeys have bad UX, magic links are fine. Passwords should die; Microsoft reported losing millions a year on password support calls.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 3197,
+          "text": "Don't offer username and password sign-in if you can avoid it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3268,
+      "end": 3382,
+      "title": "JWT invalidation and Clerk's 60-second tokens",
+      "summary": "JWTs can't be revoked, so deleted or banned users keep access until expiry. Clerk sets validity to 60 seconds, letting many API calls reuse a token, and he'll pay $25/month past 10,000 users to avoid these problems.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Clerk",
+        "Stack Auth"
+      ],
+      "claims": [
+        {
+          "t": 3360,
+          "text": "At least use a library rather than rolling your own auth.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3382,
+      "end": 3524,
+      "title": "When to pick OpenAuth, Better Auth, Auth.js",
+      "summary": "OpenAuth suits standalone self-hosted simple OAuth and runs isolated in its own worker. Better Auth is for owning data in your DB, and Auth.js only if you don't want data in your DB.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenAuth",
+        "Better Auth",
+        "Auth.js",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 3500,
+          "text": "It's hard to recommend Auth.js now that Better Auth exists.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3524,
+      "end": 3660,
+      "title": "Clerk's delayed Stripe integration",
+      "summary": "Clerk demoed a Stripe billing integration in April of the prior year and it still hasn't shipped. He says he would have used Clerk over OpenAuth for T3 Chat if it existed.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Stripe",
+        "T3 Chat",
+        "OpenAuth"
+      ],
+      "claims": [
+        {
+          "t": 3569,
+          "text": "He suspects Clerk's Stripe integration is vaporware.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3660,
+      "end": 3754,
+      "title": "When to pick Clerk, Stack Auth, WorkOS",
+      "summary": "Clerk for auth that works everywhere and fast, Stack Auth for a Clerk-like setup with an exit plan, WorkOS for enterprise customers. He restates his investments and sponsorship.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Stack Auth",
+        "WorkOS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3754,
+      "end": 3805,
+      "title": "Wrap-up on auth options",
+      "summary": "Open source options got good while Auth.js, Lucia and Passport fell behind. Picking Auth.js or Auth0 needs a strong reason; the choice comes down to what you want to own and pay for.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Auth.js",
+        "Auth0",
+        "Lucia",
+        "Passport"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Shop Monkey made 17 hires in 60 days, 8,000+ vetted engineers, video interviews, and interview to PR in under 7 days."
+    },
+    {
+      "t": 2311,
+      "name": "Clerk",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He invests in and is sponsored by Clerk; it takes him under 5 minutes to add, and Marker Thing runs on it without a database."
+    },
+    {
+      "t": 2311,
+      "name": "Stack Auth",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He is an investor; open source Clerk alternative that can be self-hosted."
+    }
+  ]
+}

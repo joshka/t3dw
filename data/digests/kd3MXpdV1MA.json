@@ -1,0 +1,89 @@
+{
+  "id": "kd3MXpdV1MA",
+  "tldr": "Apple shipped real developer tools at WWDC 2025, but Theo thinks it's far too late on AI.",
+  "watch": "<b>Skim 9:45–39:30</b> for containers, Xcode and on-device AI, the first part is Liquid Glass",
+  "summary": "Apple announced Liquid Glass, a redesign across its platforms, plus Containerization, a Swift package for running Linux containers on Macs. Safari now has WebGPU on by default, Swift 6.2 adds interop with C++, Java and JavaScript and official WebAssembly support, and Xcode lets you bring your own model. Theo likes the Liquid Glass look but hates the slow animations, the new keyboard and the Safari changes, which he thinks hurt web apps. React Native apps get Liquid Glass for free and Flutter apps have to recreate it. He calls Xcode's AI support and the Foundation Models framework too little too late, and says he's never been less interested in building with Apple's toolkits.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Liquid Glass looks good, animations don't.",
+      "text": "Contrast complaints are mostly about fixed labels, the slow animations and keyboard are worse",
+      "detail": "He expects Apple to walk back the keyboard changes after beta feedback. An official Apple wallpaper does make notification text unreadable, because light or dark is picked from the top bar ([7:52](https://youtu.be/kd3MXpdV1MA?t=472))."
+    },
+    {
+      "t": 384,
+      "lead": "Safari changes hurt web apps.",
+      "text": "URL bar covers T3 Chat's input, and web shortcuts can't use the new glass icons",
+      "detail": "He reads it as Apple not wanting PWAs to win, intentionally or not. GeForce Now is stuck as a web shortcut because Apple bans game streaming in apps."
+    },
+    {
+      "t": 585,
+      "lead": "Flutter is screwed, React Native isn't.",
+      "text": "Expo apps rebuilt on the Xcode beta get Liquid Glass by default",
+      "detail": "Flutter redraws iOS UI in its own engine, so it has to copy every native change and will look dated. He thinks it won't manage to recreate Liquid Glass."
+    },
+    {
+      "t": 978,
+      "lead": "Apple made its own Docker.",
+      "text": "Containerization runs Linux containers on Apple Silicon Macs, written almost entirely in Swift",
+      "detail": "- Supports OCI images, ext4, a custom fast-boot Linux kernel, and Rosetta 2 for x86 containers\n- Communicates over gRPC and protobuf\n- He still uses OrbStack"
+    },
+    {
+      "t": 1069,
+      "lead": "Swift is spreading beyond apps.",
+      "text": "Ladybird and Apple tooling adopt Swift while SwiftUI users move back to UIKit",
+      "detail": "There are rumblings that core parts of FoundationDB will be rewritten from C++ to Swift ([20:49](https://youtu.be/kd3MXpdV1MA?t=1249))."
+    },
+    {
+      "t": 1341,
+      "lead": "WebGPU no longer needs a flag in Safari.",
+      "text": "Chrome also lifted the 4 GB WASM memory limit, pushing companies all in on WebGPU",
+      "detail": "Game Porting Toolkit 3 adds frame generation, but mostly hobbyists use it to hack games onto Macs ([21:11](https://youtu.be/kd3MXpdV1MA?t=1271))."
+    },
+    {
+      "t": 1432,
+      "lead": "Swift 6.2 adds interop and WebAssembly.",
+      "text": "Interop with C++, Java and JavaScript, plus official Swift-to-WebAssembly support",
+      "detail": "He guesses Apple saw how good React Native's JSI bridge got and wanted interop in both directions."
+    },
+    {
+      "t": 1504,
+      "lead": "Xcode is too late on AI.",
+      "text": "Bring-your-own-model means pasting a URL, and Reddit users can't find the right endpoint",
+      "detail": "Xcode descends from NeXTSTEP code and rarely changes. Being late is usually fine, \"But there is such a thing as too late.\" Trying the feature requires installing the macOS beta."
+    },
+    {
+      "t": 1755,
+      "lead": "Mobile devs adopt new tools slowest.",
+      "text": "They sit as far from front end as front end is from back end",
+      "detail": "He says engineers working at Apple are even further out on that curve."
+    },
+    {
+      "t": 1986,
+      "lead": "Apple's on-device models are too weak.",
+      "text": "Apps will bundle multi-gigabyte models or use cheap cloud models like Flash 2.0",
+      "detail": "He wants a shared model registry like Ollama on iOS, since an iPhone is often the most powerful computer people own. He doesn't expect Apple to do it."
+    },
+    {
+      "t": 2352,
+      "lead": "Siri needed a new architecture.",
+      "text": "Federighi said the first-generation design was too limited, delaying it up to a year",
+      "detail": "Inside Apple the AIML team is joked about as aimless. He says Apple has bought the AI hype without the AI."
+    },
+    {
+      "t": 2444,
+      "lead": "Rosetta 2 winds down after macOS 27.",
+      "text": "Only a subset for old games stays, and Tahoe is the last release for Intel Macs",
+      "detail": "On his Mac only some audio processes still run under Intel."
+    },
+    {
+      "t": 2621,
+      "lead": "He's never been less interested in Apple's toolkits.",
+      "text": "He still needs macOS daily but cites Xcode, AI and how Apple treats React Native",
+      "detail": "He warns mobile will die if Apple isn't careful."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

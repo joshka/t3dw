@@ -1,0 +1,563 @@
+{
+  "video": {
+    "id": "-g1yKRo5XtY",
+    "title": "How I code with AI right now",
+    "url": "https://youtu.be/-g1yKRo5XtY",
+    "date": "2025-12-05",
+    "duration": 3344,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "AI coding workflow update"
+      },
+      {
+        "start": 107,
+        "title": "Securing services with ArcJet"
+      },
+      {
+        "start": 243,
+        "title": "Project planning with AI"
+      },
+      {
+        "start": 332,
+        "title": "Cursor agent configuration"
+      },
+      {
+        "start": 476,
+        "title": "Implementing the AI pipeline"
+      },
+      {
+        "start": 785,
+        "title": "Using Git work trees"
+      },
+      {
+        "start": 1054,
+        "title": "Refining the AI-generated code"
+      },
+      {
+        "start": 1400,
+        "title": "Handling string formatting"
+      },
+      {
+        "start": 1668,
+        "title": "Git and PR workflow"
+      },
+      {
+        "start": 1940,
+        "title": "Code review with AI tools"
+      },
+      {
+        "start": 2085,
+        "title": "Tightening the feedback loop"
+      },
+      {
+        "start": 2640,
+        "title": "Advanced agentic workflow tips"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 105,
+      "title": "Intro and how his AI workflow changed",
+      "summary": "Two years after his Copilot video, Theo still uses Cursor but codes with AI very differently, covering planning, execution, reviews and worktrees. This is not a vibe coding tutorial, and he notes he has invested in many companies in the space, so viewers should account for bias.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Cursor",
+        "Copilot"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "People who don't know how to code should learn to code before using these workflows.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 105,
+      "end": 244,
+      "title": "ArcJet sponsor read",
+      "summary": "LLM-backed endpoints can cost dollars per request, so spam is expensive. ArcJet is configured in code via aj.protect, and its token bucket rate limiting would replace the complex limiter built for T3 Chat.",
+      "kind": "sponsor",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "ArcJet",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "If he built T3 Chat today he would use ArcJet's token bucket instead of a custom rate limiting service.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 244,
+      "end": 332,
+      "title": "Autodraftify project idea and manual init",
+      "summary": "He starts a new project where one model writes an essay, another critiques it, and the first revises it. He recommends initializing projects yourself with create-t3-app, create-next-app or bun init so the agent starts in a known environment.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Bun",
+        "create-t3-app"
+      ],
+      "claims": [
+        {
+          "t": 288,
+          "text": "Initialize projects yourself rather than letting the AI run setup commands.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 332,
+      "end": 490,
+      "title": "Cursor agents view and worktree setup script",
+      "summary": "He uses Cursor's agents mode via Cmd+E and wants the agent panel hidden in the editor view by default. He adds a worktree setup script that runs bun install and copies the .env file into new worktrees, and he uses no MCP servers.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Opus 4.5",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 467,
+          "text": "He keeps rules and tools minimal and finds MCP servers unnecessary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 490,
+      "end": 627,
+      "title": "Voice prompting and plan mode",
+      "summary": "He dictates the project prompt with Wispr Flow because speaking yields more context than typing. Opus plans, he still likes GPT-5.1 for planning, and he finds Anthropic models and Composer 1 call tools most reliably; plan mode asks clarifying questions and he picks a CLI.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Wispr Flow",
+        "Opus 4.5",
+        "GPT-5.1",
+        "Composer 1",
+        "AI SDK",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 490,
+          "text": "He gives more context when prompting by voice than by typing.",
+          "kind": "claim"
+        },
+        {
+          "t": 558,
+          "text": "Anthropic models and Composer 1 are the most reliable at tool calling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 627,
+      "end": 790,
+      "title": "Reading and correcting the plan",
+      "summary": "He insists you read the generated plan, then corrects it to drop the OpenAI package in favor of OpenRouter and to gitignore the runs directory. The plan covers a typed AI client, pipeline function and timestamped markdown outputs.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "OpenRouter",
+        "AI SDK"
+      ],
+      "claims": [
+        {
+          "t": 627,
+          "text": "You should read the plan the AI generates before building.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 790,
+      "end": 906,
+      "title": "What git worktrees are and parallel models",
+      "summary": "Worktrees put a branch in a separate directory so multiple agents work in parallel locally, sitting between in-editor agents and cloud background agents. He runs Composer 1, Opus and Gemini 3 Pro on the same plan to compare.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Composer 1",
+        "Opus 4.5",
+        "Gemini 3 Pro"
+      ],
+      "claims": [
+        {
+          "t": 858,
+          "text": "Composer 1 is fast and relatively cheap.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 906,
+      "end": 1045,
+      "title": "Worktree paths, Cursor bug and Composer speed",
+      "summary": "He uses the copy worktree path button he pushed Cursor to add, then hits a bug where agents can't find the plan and works around it by copying the plan into the repo. Composer finishes while other models are a few steps in.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Composer 1",
+        "Gemini 3 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1023,
+          "text": "Composer is not the smartest model but is very fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1045,
+      "end": 1226,
+      "title": "Reviewing Composer code and swapping models",
+      "summary": "He reads the Composer implementation in Cursor's review tab and runs it on an essay about explicit TypeScript return types. It had defaulted to GPT-4o mini and Claude 3.5 Sonnet, so he switches to Opus 4.5 as writer and Kimi K2 Thinking as reviewer.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Composer 1",
+        "Cursor",
+        "GPT-4o mini",
+        "Claude 3.5 Sonnet",
+        "Opus 4.5",
+        "Kimi K2 Thinking",
+        "OpenRouter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1226,
+      "end": 1404,
+      "title": "Essay, review and revision results",
+      "summary": "Cursor promises a fixed build in 45 minutes. The Opus essay beats the GPT-4o one, the Kimi review flags abrupt transitions, and the revised essay opens with a sharper hook.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 4.5",
+        "Kimi K2 Thinking",
+        "GPT-4o",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1380,
+          "text": "Coding a quick experiment to test a theory is one of his favorite uses of AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1404,
+      "end": 1637,
+      "title": "Comparing implementations and picking Composer's",
+      "summary": "He argues a fast model suffices given a good plan. He asks for dedent to clean string formatting, but the Opus and Gemini versions break markdown indentation, so he keeps the Composer version.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Composer 1",
+        "Opus 4.5",
+        "Gemini 3 Pro",
+        "Kimi K2 Thinking"
+      ],
+      "claims": [
+        {
+          "t": 1404,
+          "text": "A fast cheap model is good enough for implementation once you have a good plan.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1637,
+      "end": 1916,
+      "title": "GitHub CLI rant",
+      "summary": "Pushing the repo with gh takes 11 steps and three network blocks, including a pointless description prompt and remote confirmation. He calls the GitHub CLI one of the worst pieces of software he's used and uses git add -p to review changes.",
+      "kind": "tangent",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub CLI",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 1847,
+          "text": "Pushing a new repo with the GitHub CLI took 11 steps and three network blocks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1916,
+      "end": 2093,
+      "title": "Opening PRs with Lazygit and Greptile review",
+      "summary": "He opens PRs with Lazygit's shortcut and sets up Greptile on the repo for review, preferring reviews on a PR platform over in-editor. On a SnitchBench AI SDK v5 PR, Greptile scored 2/5 and caught tool results using result rather than output.",
+      "kind": "demo",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Lazygit",
+        "Greptile",
+        "CodeRabbit",
+        "Graphite",
+        "GitHub",
+        "SnitchBench",
+        "AI SDK"
+      ],
+      "claims": [
+        {
+          "t": 2004,
+          "text": "PRs are a good way to group work and get one last AI review before merging.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2093,
+      "end": 2465,
+      "title": "Verification harnesses for SnitchBench",
+      "summary": "Models struggled to upgrade SnitchBench because the full benchmark takes 6 to 8 hours. He added a dry run with a simple math tool-call test and a bunx tsc --noEmit type check, then rewrote the prompt to use them.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "SnitchBench",
+        "AI SDK",
+        "Zod",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 2139,
+          "text": "Giving models a fast way to verify their work massively improved reliability on this project.",
+          "kind": "claim"
+        },
+        {
+          "t": 2373,
+          "text": "When results fail, restart and update the original prompt with the learnings instead of asking the model to fix things.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2442,
+          "text": "A roughly 50-50 split between harness instructions and actual requirements is fair for complex prompts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2465,
+      "end": 2632,
+      "title": "Fixing a type error with Cmd+K and Opus",
+      "summary": "Greptile scored the PR 3/5. Cmd+K with Composer failed on an uninitialized timeoutId, and Opus fixed it by typing it as possibly undefined, letting him remove non-null assertions; Greptile then found no issues.",
+      "kind": "demo",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "Cursor",
+        "Composer 1",
+        "Opus 4.5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2632,
+      "end": 2769,
+      "title": "Why planning works and code is cheap",
+      "summary": "A smart model writes the plan and a fast model implements it. Since code is cheap, he maintains the prompt or plan between attempts, and for each big merge he makes four or five attempts.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 2700,
+          "text": "Treat the prompt or plan as the thing you maintain between attempts and throw away bad code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2747,
+          "text": "For every big change he merges, there are four or five attempts that sent him back to the plan.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2769,
+      "end": 2950,
+      "title": "Plans, verification and context for agents",
+      "summary": "He relays Ben's tip to clone dependency repos like Effect for their tests as examples, and says Context7 isn't good enough. Agents need a plan, a verification harness, and context with examples of good patterns.",
+      "kind": "point",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Effect",
+        "Context7",
+        "Ben",
+        "Open Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 2792,
+          "text": "Context7 is not good enough for docs context.",
+          "kind": "claim"
+        },
+        {
+          "t": 2882,
+          "text": "Agents get better in big codebases because they have many examples of patterns to follow.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2950,
+      "end": 3088,
+      "title": "Editor over CLI and his iteration loop",
+      "summary": "He prefers Cursor over CLI agents because they lack LSP and type awareness. He sometimes writes the API he wants with type errors left in for the agent to plan from, and loops prompt, plan, edit, run, inspect, adjust, or writes it himself.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 2950,
+          "text": "CLI agent tools lack LSP support so they don't see type errors unless given a command.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3088,
+      "end": 3157,
+      "title": "Don't build what you don't understand",
+      "summary": "Agents are for work you already know how to do. He builds more experiments, tests and plans; Autodraftify took about 10 minutes versus 30 to 60 by hand.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 3088,
+          "text": "Do not use these models to build things you don't understand.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3157,
+      "end": 3264,
+      "title": "Cursor cost and trying other tools",
+      "summary": "He is still on Cursor's $20/month tier with no overage, by planning with expensive models and implementing with cheap ones like Grok Code or Composer. Try Gemini CLI, Claude Code or Codex if curious, but you needn't learn everything.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Cursor",
+        "Composer 1",
+        "Grok Code",
+        "Gemini CLI",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 3178,
+          "text": "Using expensive models for planning and cheap fast models for implementation keeps costs low.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3242,
+          "text": "Most developers should now start figuring out their agentic workflow.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3264,
+      "end": 3332,
+      "title": "Agent skills make you a better coworker",
+      "summary": "Giving clear instructions, repro steps and harnesses to agents improves communication with coworkers or reports. He dislikes MCPs that fill context with documentation.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 3264,
+          "text": "Getting better at directing agents improves your communication skills as a coworker or manager.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3332,
+      "end": 3350,
+      "title": "Outro",
+      "summary": "He asks viewers to share their AI coding workflows in the comments.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "Arcjet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Security and rate limiting configured in code via aj.protect, with a token bucket he says would replace T3 Chat's custom limiter."
+    }
+  ]
+}

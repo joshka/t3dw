@@ -1,0 +1,248 @@
+{
+  "video": {
+    "id": "DIFPVCcolO8",
+    "title": "Skip just dropped - \"it's like React, for your Backend\"",
+    "url": "https://youtu.be/DIFPVCcolO8",
+    "date": "2025-01-16",
+    "duration": 1394,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Skip"
+      },
+      {
+        "start": 86,
+        "title": "Sponsor break: Unkey"
+      },
+      {
+        "start": 156,
+        "title": "What is Skip?"
+      },
+      {
+        "start": 343,
+        "title": "Skip runtime and model"
+      },
+      {
+        "start": 464,
+        "title": "Skip core concepts"
+      },
+      {
+        "start": 649,
+        "title": "Data updates with Skip"
+      },
+      {
+        "start": 737,
+        "title": "Technical demo and magic"
+      },
+      {
+        "start": 827,
+        "title": "Collections and mappers"
+      },
+      {
+        "start": 1000,
+        "title": "Realtime friend list"
+      },
+      {
+        "start": 1123,
+        "title": "Client side example"
+      },
+      {
+        "start": 1334,
+        "title": "Future of Skip"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 88,
+      "title": "Skip announced as React for the backend",
+      "summary": "React's component and reactivity model changed frontends, but backend to frontend data flow hasn't evolved much since GraphQL. Christopher Chedeau (creator of Excalidraw, Prettier and Recoil) announced Skip from Meta, a reactive framework that started as a programming language.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "React",
+        "GraphQL",
+        "Meta",
+        "Christopher Chedeau",
+        "Excalidraw",
+        "Prettier",
+        "Recoil",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The relationship between backend and frontend hasn't meaningfully evolved since GraphQL.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 88,
+      "end": 158,
+      "title": "Unkey sponsor read",
+      "summary": "Unkey handles API authentication, key management, rate limiting and DoS protection, with SDKs for TypeScript, Python, Rust, Go, Elixir and Java, and is fully open source.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Unkey"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 322,
+      "title": "Where Skip fits and React's reactivity model",
+      "summary": "Skip is a layer between backend services and clients, like a GraphQL service, not an Express or Next.js alternative. React's top-down state tree removed out-of-sync bugs like a cart icon showing 13 items after deleting one, at the cost of rerendering.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "React",
+        "Express",
+        "NestJS",
+        "Next.js",
+        "GraphQL",
+        "React Query",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "React's declarative model means you never have state out of sync because the graph defines the updates.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 322,
+      "end": 506,
+      "title": "Skip runtime, collections and mappers",
+      "summary": "Skip's runtime is written in the Skip language plus about 20% raw C. You import services and databases as collections and map them into new derived collections, such as a friends list from a users table, which can be eager or lazy. It is used in production at Meta, but Theo says almost nobody outside Meta should use it yet.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 344,
+          "text": "About 20% of the Skip repo is raw C.",
+          "kind": "claim"
+        },
+        {
+          "t": 436,
+          "text": "Almost no one outside Meta should use Skip yet because it isn't ready outside its intended use.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 506,
+      "end": 837,
+      "title": "Database example with streamed updates",
+      "summary": "An Express plus SQLite example redirects clients to a Skip stream UUID consumed with EventSource. After a SQL update, one service.put call propagates changes to all dependents, and in the demo the stream update arrives before a follow-up GET returns.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "Express",
+        "SQLite",
+        "EventSource",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 694,
+          "text": "A single service.put call triggers updates to everything depending on that collection, with no manual invalidation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 1112,
+      "title": "Active friends by group mapper example",
+      "summary": "Even one collection needs a typed eager collection, resource class and service setup. The groups example maps groups to active users, then filters by the current user's friends so clients get live active friends per group; Theo finds the class-heavy functional control flow hard to follow.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip"
+      ],
+      "claims": [
+        {
+          "t": 1063,
+          "text": "Skip's control flow is convoluted and hard to mentally model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1112,
+      "end": 1340,
+      "title": "Hacker News clone client and backend",
+      "summary": "The React feed uses an EventSource with init and update listeners that reset post state. The Python backend writes to the database then calls the Skip reactive service's input endpoint for posts and upvotes, which pushes updates to clients; Theo couldn't get it running.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "React",
+        "Python",
+        "Hacker News"
+      ],
+      "claims": [
+        {
+          "t": 1318,
+          "text": "With Skip you change the data then tell Skip what changed, replacing client refetches or manual cache invalidation across services.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1340,
+      "end": 1404,
+      "title": "Skip's history and final verdict",
+      "summary": "Skip was originally a new programming language; Meta switched to building the core in Skip while users write JS to lower the adoption barrier. Theo is excited by the ideas but thinks almost no one should use it.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Skip",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 1384,
+          "text": "Almost no one should use Skip, but its ideas are worth learning from.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 88,
+      "name": "Unkey",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles API auth, key management, rate limiting and DoS protection, with SDKs in many languages and a fully open source codebase."
+    }
+  ]
+}

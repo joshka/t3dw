@@ -1,0 +1,499 @@
+{
+  "video": {
+    "id": "vEQ07-p8ZDE",
+    "title": "Microsoft Cracks Down On VS Code Forks",
+    "url": "https://youtu.be/vEQ07-p8ZDE",
+    "date": "2025-04-10",
+    "duration": 2326,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The conflict begins"
+      },
+      {
+        "start": 55,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 159,
+        "title": "Analyzing the technical issue"
+      },
+      {
+        "start": 216,
+        "title": "History of extensible editors"
+      },
+      {
+        "start": 517,
+        "title": "The VS Code revolution"
+      },
+      {
+        "start": 856,
+        "title": "Cursor's path and architecture"
+      },
+      {
+        "start": 1070,
+        "title": "Timeline of marketplace changes"
+      },
+      {
+        "start": 1472,
+        "title": "Conspiracy or coincidence?"
+      },
+      {
+        "start": 1836,
+        "title": "Managing technical debt and bugs"
+      },
+      {
+        "start": 2025,
+        "title": "The future of editor forks"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 44,
+      "title": "Microsoft extensions blocked in VS Code forks",
+      "summary": "Microsoft's C++, .NET and other VS Code extensions now throw an error inside Cursor and Windsurf. Theo discloses he is an investor in Cursor and holds more money in Microsoft.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Microsoft",
+        "VS Code",
+        "Cursor",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The block covers the C++ extension plus .NET and a handful of other Microsoft extensions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 44,
+      "end": 155,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles enterprise auth, SAML and SSO, offers Radar for bot protection, and gives customers' IT teams an admin portal to configure SSO themselves.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "Cursor",
+        "Vercel",
+        "OpenAI",
+        "Carta",
+        "Plaid",
+        "Okta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 155,
+      "end": 223,
+      "title": "C++ extension breaks in Cursor",
+      "summary": "A GitHub issue on the Cursor repo shows the built-in C++ extension stopped working; older versions worked and the install-specific-version option seems gone. Cursor got C++ working again and has a long-term plan.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "GitHub",
+        "VS Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 223,
+      "end": 385,
+      "title": "Sublime Text started extensible editors",
+      "summary": "Theo argues Sublime Text started the minimal, extensible editor with a community marketplace, which was modded in by the community. It was fast and free to use but paid and closed source, nagging about every 20 saves.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sublime Text",
+        "Vim",
+        "Neovim",
+        "Emacs",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Vim's extensibility was so bad that the community moved to Neovim.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 385,
+      "end": 519,
+      "title": "GitHub's Atom and the birth of Electron",
+      "summary": "GitHub built Atom as a free, open source, JavaScript-extensible editor and invented Electron to ship it cross-platform. It was slow with bad startup times, so Theo stayed on Sublime, and Atom is now dead.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Atom",
+        "GitHub",
+        "Electron",
+        "Sublime Text"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "Electron was created because Atom's web team needed one codebase for every platform.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 519,
+      "end": 729,
+      "title": "Visual Studio and why VS Code started",
+      "summary": "Theo calls Visual Studio one of the best IDEs and IDE teams ever. Microsoft started VS Code as a lighter Visual Studio for web devs, Electron-based and free, faster than Atom though slower than Sublime.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Visual Studio",
+        "VS Code",
+        "Atom",
+        "Eclipse",
+        "Dreamweaver",
+        "FrontPage",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 708,
+          "text": "VS Code's slowness usually comes from extensions and the TypeScript server, not the editor itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 729,
+      "end": 846,
+      "title": "TypeScript carried VS Code to dominance",
+      "summary": "VS Code's early success came from being the best TypeScript editor as TypeScript took over. VS Code re-ran Atom's playbook better, Atom was deprecated, and Microsoft bought GitHub largely for developer sentiment.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "TypeScript",
+        "VS Code",
+        "Atom",
+        "GitHub",
+        "Microsoft",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 821,
+          "text": "VS Code would not have happened without Atom.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 846,
+      "end": 941,
+      "title": "Cursor does to VS Code what VS Code did to Atom",
+      "summary": "Cursor builds on VS Code the way VS Code built on Electron and Atom. Theo churned about three times before Cursor stuck, and now uses it to try several planned approaches quickly.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Cursor",
+        "VS Code",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 917,
+          "text": "Cursor raised the quality of his code because he can try more approaches, not because it codes better than him.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 941,
+      "end": 1054,
+      "title": "Cursor's extension marketplace history",
+      "summary": "Cursor started on CodeMirror, moved to VS Codium with Eclipse's Open VSX marketplace, then switched to its own Cursor marketplace. Cursor later published an article on manually installing VS Code extensions downloaded from Microsoft's marketplace.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Cursor",
+        "CodeMirror",
+        "VSCodium",
+        "Open VSX",
+        "Eclipse Theia",
+        "Eclipse"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1054,
+      "end": 1170,
+      "title": "Marketplace download button removed",
+      "summary": "Trying Cursor's guide on his Material Theme extension, Theo finds the Download Extension button is gone from Microsoft's marketplace. Most Cursor users imported extensions from VS Code, so few noticed.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "VS Code Marketplace",
+        "Material Theme",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1126,
+          "text": "The issue stayed quiet because most Cursor users imported their extensions directly from VS Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1170,
+      "end": 1327,
+      "title": "Marketplace terms of use tightened",
+      "summary": "Theo speculates the Cursor marketplace wrapped Microsoft's official marketplace. The 2021 terms only banned scraping, while January 2025 terms explicitly ban using Microsoft offerings outside in-scope products.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Cursor",
+        "Microsoft",
+        "VS Code Marketplace",
+        "Open VSX"
+      ],
+      "claims": [
+        {
+          "t": 1283,
+          "text": "Microsoft may have warned Cursor ahead of the terms change, prompting the move to Open VSX.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1327,
+      "end": 1470,
+      "title": "Timeline of marketplace changes",
+      "summary": "April 2023 Cursor moves to VS Code, September 2023 the Cursor marketplace appears, November 2024 it is based on Open VSX, January 2025 stricter terms, February 2025 download button removed. Isidor says removal was because it mishandled pre-release versions.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Cursor",
+        "Open VSX",
+        "Microsoft",
+        "Isidor",
+        "NuGet"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1470,
+      "end": 1676,
+      "title": "April restriction and confusing licenses",
+      "summary": "In April 2025 the C/C++ extension started refusing non-Microsoft editors. The extension repo is MIT but bundled runtime binaries are proprietary, and the .NET extension requires a paid Visual Studio subscription that Cursor users were paying for.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Microsoft",
+        "Cursor",
+        "Windsurf",
+        "Visual Studio",
+        "Python Debugger",
+        "Pylance"
+      ],
+      "claims": [
+        {
+          "t": 1470,
+          "text": "The restrictions are not one coordinated Microsoft decision to hurt forks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1676,
+      "end": 1813,
+      "title": "Three teams, not a coordinated plot",
+      "summary": "Microsoft shipped agent mode and MCP in VS Code around the same time. Theo thinks the download button, agent mode and extension restrictions came from three separate teams, noting the demos use Anthropic and Google models despite the OpenAI partnership.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "mcp"
+      ],
+      "things": [
+        "VS Code",
+        "Microsoft",
+        "OpenAI",
+        "Anthropic",
+        "Google",
+        "Isidor"
+      ],
+      "claims": [
+        {
+          "t": 1745,
+          "text": "Microsoft is not organized enough for this to be a planned execution path like Apple.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1813,
+      "end": 2016,
+      "title": "Fork bug reports and Theo's Brave problem",
+      "summary": "Theo suspects the .NET team got bug reports from outdated forks and blocked them. He compares it to T3 Chat, where Brave scores around 0.2 to 0.3 on reCAPTCHA and drives support load, and his Ping service blocking unsupported browsers.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "browsers"
+      ],
+      "things": [
+        "Cursor",
+        "Windsurf",
+        "VSCodium",
+        "reCAPTCHA",
+        "Cloudflare Turnstile",
+        "Brave",
+        "Ping",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1880,
+          "text": "Over half of T3 Chat's support tickets are about captchas failing, mostly from Brave.",
+          "kind": "claim"
+        },
+        {
+          "t": 1970,
+          "text": "Paid T3 Chat subscribers are not subjected to captchas.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2016,
+      "end": 2178,
+      "title": "What happens to VS Code forks next",
+      "summary": "Forks lose easy access to the extension marketplace, the problem Zed already has. Theo expects more publishing to Open VSX, open alternatives to the C++ runtime, a hit to .NET in Cursor, and no Microsoft lawsuits.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Zed",
+        "Open VSX",
+        "Cursor",
+        "Microsoft",
+        "Netscape"
+      ],
+      "claims": [
+        {
+          "t": 2109,
+          "text": "More developers will publish extensions on Open VSX and open alternatives to the C++ runtime will appear.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2132,
+          "text": "A good .NET experience in Cursor is very unlikely going forward.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2154,
+          "text": "Microsoft won't sue the forks because the damage to its developer reputation would not be worth it.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2178,
+      "end": 2312,
+      "title": "VS Code was never meant to make money",
+      "summary": "Like TypeScript, VS Code exists to win developer goodwill, not revenue. Theo thinks the agent mode work comes from excited engineers, not a plot against Cursor despite its valuation.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "VS Code",
+        "TypeScript",
+        "Microsoft",
+        "Cursor",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 2200,
+          "text": "Microsoft never planned to make money from VS Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2312,
+      "end": 2330,
+      "title": "Outro",
+      "summary": "Theo says he may be wrong and will post an update if forks get meaningfully harder to use.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 44,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles enterprise SAML and SSO, Radar bot protection, and a two-click admin portal; he says Radar could have saved him weeks on T3 Chat."
+    },
+    {
+      "t": 0,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He is an investor in Cursor, his editor of choice."
+    },
+    {
+      "t": 0,
+      "name": "Microsoft",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He holds more money in Microsoft stock than in Cursor and says it is down."
+    }
+  ]
+}

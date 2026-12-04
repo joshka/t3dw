@@ -1,0 +1,71 @@
+{
+  "id": "hZeprLzd6xM",
+  "tldr": "Chef by Convex builds working full-stack apps with auth, sync and uploads where other builders fail.",
+  "watch": "<b>Skim 9:01–15:35</b> for the party planner build and the Supabase auth failure",
+  "summary": "Convex built Chef, an AI app builder, after Theo pushed them for almost a year. They didn't pay for the video. Because a Convex backend is just a folder of TypeScript files, an LLM can generate the whole server side, so Chef one-shots a Slack clone and builds a party planner with auth, invites and banner uploads in about 3 minutes. Firebase Studio produced no working server code for him, and another builder's Supabase auth sent the confirmation link to localhost:3000. Chef's UI is ugly, it hits type errors often, and its Polar payment integration failed. Theo says Chef is what he would use to AI-generate a real application, and he wants v0, Bolt, Lovable and Firebase Studio to build backend-heavy tools too.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "App builders fail at backend.",
+      "text": "v0, Lovable, Bolt and Firebase Studio make nice UI but break on auth, uploads and databases",
+      "detail": "Theo pushed Convex to build Chef. Convex has sponsored him before but did not pay for this video."
+    },
+    {
+      "t": 72,
+      "lead": "One prompt made a Slack clone.",
+      "text": "Working auth, sync and live chat, with database edits showing instantly in the UI",
+      "detail": "The useQuery hook opens a websocket, so live updates need no extra code ([4:58](https://youtu.be/hZeprLzd6xM?t=298))."
+    },
+    {
+      "t": 152,
+      "lead": "Why he avoided Convex before.",
+      "text": "It assumes it controls your backend, and his apps already used UploadThing and PlanetScale",
+      "detail": "It is open source and self-hostable, so he doesn't call it vendor lock-in. It made the most sense for new projects."
+    },
+    {
+      "t": 321,
+      "lead": "Backend as code suits LLMs.",
+      "text": "The convex folder defines the whole backend, with no dashboards or IAM roles",
+      "detail": "Cloning a project and signing in provisions everything. \"This is what LLMs are good at, not slogging away through the AWS UI trying to click the right button.\""
+    },
+    {
+      "t": 456,
+      "lead": "Firebase Studio built nothing working.",
+      "text": "Four party planner attempts, no working server-side code, minutes just to unarchive",
+      "detail": "He has a pending sponsor deal with Firebase and calls it the hardest recommendation of the AI app builders."
+    },
+    {
+      "t": 541,
+      "lead": "Chef built the party planner in 3 minutes.",
+      "text": "Schema, auth, events and email invites, plus anonymous sign-in for dev",
+      "detail": "The UI is plain Tailwind with no homepage, but the code is readable. He finds it easier to make Chef's output pretty than to make v0's backend work."
+    },
+    {
+      "t": 794,
+      "lead": "Another builder's Supabase auth never worked.",
+      "text": "The confirmation link redirects to localhost:3000, so sign-in is impossible",
+      "detail": "In Chef, one prompt added banner image uploads. Convex is type safe from schema to component, which he compares to the T3 stack and tRPC."
+    },
+    {
+      "t": 1004,
+      "lead": "Polar payments failed.",
+      "text": "Chef got stuck on type errors with the Polar SDK",
+      "detail": "Third-party integrations are where these tools fall apart, and he expects the other builders to fail here too."
+    },
+    {
+      "t": 1072,
+      "lead": "Ugly UI and Chef tokens.",
+      "text": "Usage counts in Chef's own tokens, though he hit no limits on free or pro",
+      "detail": "Chef is days old against v0's years. He says he needs to invest in Convex but hasn't yet."
+    },
+    {
+      "t": 1140,
+      "lead": "Instagram clone beats v0's version.",
+      "text": "Chef's uploads sync live across tabs, v0's stores nothing on refresh",
+      "detail": "Chef needed rerolls for type errors and an upload button when drag and drop failed. v0 hit a sharp module error and needed Upstash Redis."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

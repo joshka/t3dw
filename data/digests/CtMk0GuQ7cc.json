@@ -1,0 +1,71 @@
+{
+  "id": "CtMk0GuQ7cc",
+  "tldr": "GPT-5.2 beats most benchmarks and follows instructions best, but it is slow and regressed on Skatebench.",
+  "watch": "<b>Skim 12:14–16:21</b> for the three-model coding test and his Opus comparison",
+  "summary": "OpenAI released GPT-5.2, and Theo had about a week of early access. It posts big gains on GDPval, SWE-bench Pro and ARC-AGI, but on his Skatebench it dropped from GPT-5's 97% to 79% while costing more. In a caching task in Cursor it was the only model to get everything right first shot, where Opus 4.5 needed two follow-ups. It is still very slow, seems worse at 3D understanding, and costs more per token than GPT-5. He calls it a very good model that does exactly what you say if you're willing to wait.",
+  "points": [
+    {
+      "t": 170,
+      "lead": "Skatebench regressed badly.",
+      "text": "GPT-5.2 extra high scored 79%, GPT-5 on default got 97%",
+      "detail": "The first run scored 4% because 5.2 defaults to no reasoning. On extra high it cost about five times more per request and used over three times the tokens ([11:27](https://youtu.be/CtMk0GuQ7cc?t=687)), tying Grok 4."
+    },
+    {
+      "t": 275,
+      "lead": "OpenAI's benchmarks jumped.",
+      "text": "GDPval 70.9% (GPT-5 had 38.8%), SWE-bench Pro 55.6%, SWE-bench Verified 80%",
+      "detail": "AIME hit 100% without tools. On GDPval, human expert judges compare output to professionals' work, and 5.2 Pro scored 74.1% ([7:18](https://youtu.be/CtMk0GuQ7cc?t=438))."
+    },
+    {
+      "t": 300,
+      "lead": "ARC-AGI results are huge.",
+      "text": "5.2 Pro extra high got 90.5% on ARC-AGI-1, a 390x cost efficiency gain over o3",
+      "detail": "A year ago a special o3 high scored 88% at thousands of dollars a task. On ARC-AGI-2, 5.2 Pro high scored 54.2% at $15.72 a task, and extra high couldn't be verified because of API timeouts."
+    },
+    {
+      "t": 556,
+      "lead": "Still painfully slow.",
+      "text": "Pro models have taken him 30 to 50 minutes to respond",
+      "detail": "On Skatebench, 5.2 Pro took up to 10 minutes per request and 5.2 extra high up to 240 seconds ([6:56](https://youtu.be/CtMk0GuQ7cc?t=416)). Ben Davis says 5.2 feels faster than 5 and 5.1 because it reasons less ([16:43](https://youtu.be/CtMk0GuQ7cc?t=1003))."
+    },
+    {
+      "t": 734,
+      "lead": "Only GPT-5.2 got it first shot.",
+      "text": "Cache tokens and durations, skip errors, show average tokens; Composer used a wrong field, Opus needed two follow-ups",
+      "detail": "Cursor's review mode showed a bogus reverted diff, which he blames on Cursor. He also complains that setting a custom OpenAI endpoint in Cursor breaks every other model ([8:47](https://youtu.be/CtMk0GuQ7cc?t=527))."
+    },
+    {
+      "t": 890,
+      "lead": "GPT follows instructions, Opus drifts.",
+      "text": "Opus is smarter at debugging and long tasks but goes off on tangents",
+      "detail": "Opus wrote code closer to what he'd write. GPT-5.2 still took longer than Opus plus his follow-ups."
+    },
+    {
+      "t": 1096,
+      "lead": "Worse at 3D understanding.",
+      "text": "Gemini 3 Pro feels ahead on 3D, and friends using three.js see the regression too",
+      "detail": "He guesses OpenAI overindexed on 2D for ARC-AGI. 2D UI output looks solid, with a recurring pink top-left, blue bottom-right gradient."
+    },
+    {
+      "t": 1163,
+      "lead": "The price went up.",
+      "text": "$1.75 in and $14 out per million, up from $1.25 and $10 for GPT-5 and 5.1",
+      "detail": "5.2 Pro costs $21 in and $168 out. OpenAI says better token efficiency makes reaching a given quality cheaper, though the best scores still cost more."
+    },
+    {
+      "t": 1233,
+      "lead": "Far fewer hallucinations.",
+      "text": "98% needle recall at 256k tokens, no malformed tool calls in Cursor so far",
+      "detail": "He says Gemini 3 Pro hallucinates like it's 2024. 5.2 Instant is 5.2 Thinking with reasoning set to none."
+    },
+    {
+      "t": 1344,
+      "lead": "Matt Shumer calls 5.2 Pro the best model.",
+      "text": "5.2 Thinking is better at code and instructions, with speed the main downside",
+      "detail": "Pro is good at inferring missing context but sometimes thinks for 30+ minutes and still fails. Pro is now available on the API."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

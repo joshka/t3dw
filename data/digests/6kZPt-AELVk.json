@@ -1,0 +1,59 @@
+{
+  "id": "6kZPt-AELVk",
+  "tldr": "Two more React CVEs landed after React2Shell; update to 19.2.3 and stop sharing the SQL snippet.",
+  "watch": "<b>Skim 2:40–14:03</b> for the CVEs and the snippet defense",
+  "summary": "Two new React vulnerabilities followed last week's React2Shell RCE. One is a denial of service scored 7.5 and the other a source code exposure scored 5.3, against React2Shell's 10. React 19 users should be on 19.2.3, and Next.js users should bump Next itself. Vercel paid about $750K for 15 bypasses of its firewall block. Theo says the server action SQL snippet going around as proof React is insecure is safe, because the sql tag function gets values as separate arguments. He also complains about Vercel deploys breaking while he patched Skate Bench, and about Vercel's logs. His view is that React is under a spotlight from researchers, and staying on the latest version keeps you safe.",
+  "points": [
+    {
+      "t": 178,
+      "lead": "Update to React 19.2.3.",
+      "text": "New CVEs score 7.5 and 5.3, React2Shell was a 10",
+      "detail": "On Next.js, bump the Next version as well, since the Next and React packages are tied together."
+    },
+    {
+      "t": 269,
+      "lead": "Vercel paid ~$750K in bounties.",
+      "text": "15 unique bypasses of its firewall block for React2Shell",
+      "detail": "Payouts were $25k for high severity and $50k for critical."
+    },
+    {
+      "t": 361,
+      "lead": "Infinite loop takes servers down.",
+      "text": "A crafted request to a server function endpoint hangs the process during deserialization",
+      "detail": "Apps using only server components can be vulnerable too. The first fix (19.2.2) wasn't enough, so 19.2.3 followed. On serverless or fluid compute it becomes a denial-of-wallet attack."
+    },
+    {
+      "t": 477,
+      "lead": "Server function source can leak.",
+      "text": "Minified source of functions that stringify an argument can be returned",
+      "detail": "Only secrets hardcoded in source are exposed. Environment variables are not affected."
+    },
+    {
+      "t": 591,
+      "lead": "The SQL snippet is safe.",
+      "text": "The sql tag gets a string array plus separate values, so nothing is interpolated",
+      "detail": "It's backend code, like defining an endpoint in PHP. If it still worries you, use an ORM or Convex. He guesses some critics run Firebase with insecure defaults."
+    },
+    {
+      "t": 843,
+      "lead": "Batterygate is a similar bad-faith argument.",
+      "text": "Apple slowed how fast degraded iPhones ramped up, not their max speed",
+      "detail": "The change stopped phones with degraded batteries shutting off under sudden load."
+    },
+    {
+      "t": 957,
+      "lead": "Patching Skate Bench broke on Vercel.",
+      "text": "Three failed deploys, billed builds, and v0's Tailwind template failing under Turbopack",
+      "detail": "Vercel ran the full build before rejecting the vulnerable Next.js version. He fixed the CSS with --webpack and plans his own shadcn template with Cursor and Opus or Gemini 3."
+    },
+    {
+      "t": 1138,
+      "lead": "React isn't inherently insecure.",
+      "text": "Researchers just found a new surface, other frameworks have unfound bugs too",
+      "detail": "He also says Vercel's logs are so unusable they hurt his business ([20:04](https://youtu.be/6kZPt-AELVk?t=1204))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

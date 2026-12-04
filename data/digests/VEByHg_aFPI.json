@@ -1,0 +1,59 @@
+{
+  "id": "VEByHg_aFPI",
+  "tldr": "Vercel released its v0 model via API, and it beat Claude 4 Sonnet on Theo's frontend test.",
+  "watch": "<b>Skim 3:31–9:14</b> for the test and why Vercel built it",
+  "summary": "Vercel released the model behind v0 through an API on the night of the 21st, just before Claude 4 launched. Theo wired it into a dev build of T3 Chat and had it build a fake T3 Chat homepage. Its page handled responsiveness better than Claude 4 Sonnet's and GPT-4.1's and ran 586 lines, double the next longest. He thinks Vercel trained it on v0's generations and thumbs up/down feedback so it understands newer Vercel tech and so Vercel depends less on Anthropic. Tools are crowded and system prompts are commoditized, so he sees the move to the model layer as a smart hedge. The price worries him.",
+  "points": [
+    {
+      "t": 46,
+      "lead": "Timed just before Claude 4.",
+      "text": "Dropped around 8pm Pacific on the 21st, the night before Claude 4",
+      "detail": "Released after Claude 4, he says, it would have made no splash. He is not paid by Vercel."
+    },
+    {
+      "t": 136,
+      "lead": "v0 beat Claude 4 Sonnet on UI.",
+      "text": "Best responsiveness on a fake T3 Chat homepage, 586 lines against 106 and 322",
+      "detail": "Claude 4 Sonnet's had been the best of his earlier tests and GPT-4.1's one of the worst. He had to use the AI SDK's OpenAI helper because there was no dedicated provider yet."
+    },
+    {
+      "t": 251,
+      "lead": "Built for modern web apps.",
+      "text": "Framework-aware for Next.js and Vercel, autofix, inline diff edits, OpenAI-compatible API",
+      "detail": "It takes text and images but says it can't generate images."
+    },
+    {
+      "t": 341,
+      "lead": "Curated data beats more data.",
+      "text": "Current models handle server components, SSE streaming and the AI SDK poorly",
+      "detail": "General models lack taste. He compares it to DeepSeek R1, which he thinks was trained on other models' outputs."
+    },
+    {
+      "t": 454,
+      "lead": "Thumbs up can now train the model.",
+      "text": "Apps on third-party models can't feed user feedback back into the weights",
+      "detail": "Vercel also doesn't want to rely on Anthropic, which shows no interest in lowering prices or adding image generation and better structured outputs ([9:03](https://youtu.be/VEByHg_aFPI?t=543))."
+    },
+    {
+      "t": 566,
+      "lead": "v0's brain in Cursor.",
+      "text": "Usable in VS Code, Cursor, Windsurf and Codex CLI, which hedges against v0 the product losing",
+      "detail": "Theo used to copy T3 Chat components into v0 for redesigns and paste them back. He says no one vibe coding tool will win."
+    },
+    {
+      "t": 856,
+      "lead": "Vercel moved down to the model.",
+      "text": "Labs and Cursor crowd the tools layer and system prompts are commoditized",
+      "detail": "Output quality flows from model, then system prompt, then tools, then user prompt. Theo is a Cursor investor and has no financial tie to Vercel."
+    },
+    {
+      "t": 967,
+      "lead": "Too expensive for T3 Chat as is.",
+      "text": "Might add it as bring-your-own-key or premium messages",
+      "detail": "The model ID ends in -md for medium, in Tailwind naming style. Anthropic opening Claude 4's launch with \"the world's best coding model\" shows how valuable the space is."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

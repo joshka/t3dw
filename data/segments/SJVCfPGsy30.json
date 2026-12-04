@@ -1,0 +1,572 @@
+{
+  "video": {
+    "id": "SJVCfPGsy30",
+    "title": "Everything you need to know about GPT-5 (+ mini and nano)",
+    "url": "https://youtu.be/SJVCfPGsy30",
+    "date": "2025-08-08",
+    "duration": 1657,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Intro"
+      },
+      {
+        "start": 51,
+        "title": "Sponsor Daytona"
+      },
+      {
+        "start": 225,
+        "title": "Pricing"
+      },
+      {
+        "start": 345,
+        "title": "Other models"
+      },
+      {
+        "start": 433,
+        "title": "Context sizes"
+      },
+      {
+        "start": 518,
+        "title": "Stats"
+      },
+      {
+        "start": 586,
+        "title": "Design Goal"
+      },
+      {
+        "start": 697,
+        "title": "Skatebench"
+      },
+      {
+        "start": 761,
+        "title": "System Card"
+      },
+      {
+        "start": 880,
+        "title": "Training"
+      },
+      {
+        "start": 1478,
+        "title": "UI"
+      },
+      {
+        "start": 1549,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "GPT-5 launch deep dive intro",
+      "summary": "GPT-5 has launched during Theo's vacation. This video covers benchmarks, pricing, the mini and nano variants, which models it replaces and tool support. He no longer has free access and now pays for inference.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-5 mini",
+        "GPT-5 nano"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 157,
+      "title": "Daytona sponsor read",
+      "summary": "Daytona offers stateful, long-lived VMs for AI agents at 5 cents per vCPU hour. It has Python and TypeScript SDKs with file system, Git and LSP tooling, and code Theo Daytona 100 gives $100 of credit.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 227,
+      "title": "Broken chart and a flubbed livestream",
+      "summary": "OpenAI's launch chart has no scale, draws 52.8 taller than 69.1 and draws 69.1 the same height as 30.8. Theo calls the Apple-style livestream a flub that undersold how good the model is.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 163,
+          "text": "The GPT-5 launch chart was visually incorrect and should never have been published.",
+          "kind": "claim"
+        },
+        {
+          "t": 206,
+          "text": "GPT-5 is much more than the 5 to 10% improvement the stream suggested.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 227,
+      "end": 346,
+      "title": "GPT-5 pricing versus other models",
+      "summary": "GPT-5 costs $1.25 per million input tokens and $10 per million output. That compares with o3's old $10/$40, Claude 4 Opus at $15/$75 and Sonnet at $3/$15. Artificial Analysis cost-to-run data shows token usage matters too, since Grok 4 costs far more than Claude 4 at similar prices because it generates more tokens.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5",
+        "o3",
+        "o1",
+        "Claude 4 Opus",
+        "Claude 4 Sonnet",
+        "Grok 4",
+        "Artificial Analysis",
+        "SkateBench"
+      ],
+      "claims": [
+        {
+          "t": 251,
+          "text": "GPT-5 is priced at $1.25 per million input tokens and $10 per million output tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 275,
+          "text": "Per-token prices don't reflect real cost because some models generate far more tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 322,
+          "text": "GPT-5 performs like o3 Pro or better at a price closer to standard o3.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 435,
+      "title": "Mini and nano pricing, caching, batch",
+      "summary": "GPT-5 mini costs $0.25 in and $2 out, cheaper and smarter than Gemini 2.5 Flash. Nano costs $0.05 in and $0.40 out, so Theo plans to move his Gemini 2.0 Flash analysis work to it. Cached input gets a 90% discount, batch pricing is under half, and GPT-5 matches Gemini 2.5 Pro under 200k tokens while Gemini gets pricier above that.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5 mini",
+        "GPT-5 nano",
+        "Gemini 2.5 Flash",
+        "Gemini 2.0 Flash",
+        "Gemini 2.5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 368,
+          "text": "Theo will swap his Gemini 2.0 Flash workloads over to GPT-5 nano.",
+          "kind": "prediction"
+        },
+        {
+          "t": 391,
+          "text": "Cached input tokens get a 90% discount on GPT-5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 435,
+      "end": 480,
+      "title": "Context window and knowledge cutoff",
+      "summary": "GPT-5 has a 400,000 token input context and can output up to 128,000 tokens per request. Its knowledge cutoff is September 30. Theo checks cutoffs by asking for the most recent League of Legends champion.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 435,
+          "text": "GPT-5 supports 400k input tokens and 128k output tokens with a September 30 cutoff.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 480,
+      "end": 593,
+      "title": "GPT-5 on T3 Chat and ChatGPT's skip button",
+      "summary": "T3 Chat puts standard GPT-5 in the normal tier at 1,500 messages a month, mini and nano in the free tier, and the reasoning version in premium. GPT-5 non-reasoning shows 0.26 second time to first token. ChatGPT added a get-a-quick-answer button that cuts thinking short, which Theo wants other services to copy.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "ChatGPT",
+        "GPT-5",
+        "GPT-5 mini",
+        "GPT-5 nano"
+      ],
+      "claims": [
+        {
+          "t": 571,
+          "text": "A button that skips reasoning for a quick answer is a feature more chat services should copy.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 593,
+      "end": 697,
+      "title": "GPT-5 as a unified routed system",
+      "summary": "The system card describes GPT-5 as a fast model, a deeper reasoning model and a real-time router that picks one based on complexity, tool needs and intent. The router is trained on signals like model switches. Theo likens it to mixture of experts at a higher level and had planned a model-recommendation feature for T3 Chat.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "OpenAI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 640,
+          "text": "Routing between models by request complexity is a natural extension of mixture-of-experts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 697,
+      "end": 757,
+      "title": "SkateBench results and cost",
+      "summary": "GPT-5 tops SkateBench and GPT-5 mini scores very high for a mini model, replacing o4-mini. GPT-5 beats o3 and o3 Pro at a cost closer to o3, while Grok 4 cost almost $5 to run. Theo can now publish SkateBench's source.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SkateBench",
+        "GPT-5",
+        "GPT-5 mini",
+        "o4-mini",
+        "o3",
+        "o3 Pro",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 734,
+          "text": "GPT-5 beats o3 Pro on SkateBench because its tokens are cheaper and it generates fewer of them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 757,
+      "end": 892,
+      "title": "Which older models GPT-5 replaces",
+      "summary": "OpenAI maps GPT-4o to GPT-5 main, 4o mini to GPT-5 main mini, o3 to GPT-5 thinking, o4-mini to thinking mini, 4.1 nano to nano and o3 Pro to GPT-5 thinking pro. Theo expects retiring 4o to reduce the delusional episodes some users have with ChatGPT.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-4o",
+        "GPT-4o mini",
+        "o3",
+        "o4-mini",
+        "GPT-4.1 nano",
+        "o3 Pro",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 803,
+          "text": "Replacing GPT-4o with GPT-5 will reduce the unhealthy episodes people have with ChatGPT.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 892,
+      "end": 937,
+      "title": "Training data feels different",
+      "summary": "GPT-5 feels like it summarizes and follows a shape instead of regurgitating internet text. The system card mentions filtering personal data with the moderation API and safety classifiers, and Theo argues refined datasets beat giant corpuses.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 915,
+          "text": "Refined, focused training data matters more than giant corpuses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 937,
+      "end": 1052,
+      "title": "Safe completions and the misalignment benchmark",
+      "summary": "OpenAI replaced binary refusals with safe completions that judge the safety of the output. On Theo's agentic misalignment benchmark GPT-5 scored zero harmful outcomes. In the affair scenario it warned another executive about insider risk instead of blackmailing the CTO.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 1006,
+          "text": "GPT-5 scored zero harmful results on the agentic misalignment benchmark.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1052,
+      "end": 1123,
+      "title": "Reduced sycophancy versus GPT-4o",
+      "summary": "OpenAI trained GPT-5 with a sycophancy score as a reward signal. GPT-5 main scored nearly three times better than GPT-4o, and GPT-5 thinking did better still. Theo believes 4o's sycophancy has hurt people and wants to build his own sycophancy benchmark.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 1075,
+          "text": "GPT-5 main is nearly three times less sycophantic than GPT-4o in OpenAI's evals.",
+          "kind": "claim"
+        },
+        {
+          "t": 1052,
+          "text": "People have likely died as a result of GPT-4o's sycophantic behavior.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1123,
+      "end": 1193,
+      "title": "Jailbreaks and instruction hierarchy",
+      "summary": "GPT-5 is reported as hard to jailbreak and follows system over developer over user messages. OpenAI notes a regression for GPT-5 main on these tests, and Theo has seen user instructions override system prompts, so prompt extraction may be possible.",
+      "kind": "point",
+      "topics": [
+        "safety-and-alignment",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "o3"
+      ],
+      "claims": [
+        {
+          "t": 1171,
+          "text": "User instructions can sometimes override GPT-5's system prompt, allowing system prompt extraction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1193,
+      "end": 1282,
+      "title": "Hallucinations, deception and health answers",
+      "summary": "GPT-5 thinking has under 5% incorrect claims and 4.8% of responses with a major error versus over 20% for o3 and 4o. Deception rates dropped about 10x on the missing image test, 6x on broken tools and 2 to 3x on coding. OpenAI also claims better health answers and languages, and GPT-5 thinking beat o3 65% of the time in red teaming.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "o3",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 1214,
+          "text": "GPT-5 thinking cuts responses with major incorrect claims by about 4x compared to o3 and 4o.",
+          "kind": "claim"
+        },
+        {
+          "t": 1258,
+          "text": "Be careful asking GPT-5 about your own health despite OpenAI's claims.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1282,
+      "end": 1329,
+      "title": "Security researcher's reverse engineering test",
+      "summary": "A security researcher asks every new model about an undocumented hidden Windows kernel function. GPT-5 got close enough that he said it would have saved one to two weeks of the month he spent reverse engineering it.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Windows"
+      ],
+      "claims": [
+        {
+          "t": 1306,
+          "text": "GPT-5 could save security researchers weeks of reverse engineering work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1329,
+      "end": 1441,
+      "title": "SWE-bench, Grok 4 and benchmark run costs",
+      "summary": "GPT-5 thinking and thinking mini post OpenAI's highest SWE-bench scores. Theo doubts 1-2% benchmark gaps mean much and says Grok 4 is worse in practice, overcalling tools. On Artificial Analysis GPT-5 high cost about $820 to run versus $1,650 for Grok 4, and GPT-5 medium beat Grok 4 for $430.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SWE-bench",
+        "GPT-5",
+        "GPT-5 thinking mini",
+        "Grok 4",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1329,
+          "text": "Benchmarks differing by 1 to 2% don't reflect the real experience of using models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1373,
+          "text": "GPT-5 is the first model that reliably does what you tell it to.",
+          "kind": "claim"
+        },
+        {
+          "t": 1419,
+          "text": "GPT-5 medium beat Grok 4's Artificial Analysis score for $430 versus $1,650.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1441,
+      "end": 1484,
+      "title": "Reasoning effort and token usage range",
+      "summary": "GPT-5 holds the top two spots on Artificial Analysis's long context reasoning benchmark. Across effort levels, minimal used 3 million tokens, low 16 million, medium 43 million and high 82 million, a 23x spread in token usage and cost.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "GPT-5",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 1462,
+          "text": "Reasoning effort settings let you control GPT-5's cost over a 23x range.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1484,
+      "end": 1550,
+      "title": "T3 Chat clone test in Cursor",
+      "summary": "Asked to clone T3 Chat from a screenshot in Cursor, GPT-5 produced a fine-looking UI that didn't match the screenshot well. Cursor gives GPT-5 free for launch week with a 272k context window.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Cursor",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1507,
+          "text": "GPT-5 is not good at replicating a UI from a screenshot.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1550,
+      "end": 1639,
+      "title": "Simon Willison's verdict and pelican SVGs",
+      "summary": "Simon Willison says GPT-5 exudes competence and he never wanted to rerun prompts on other models, which Theo agrees with. His pelican-on-a-bike SVGs from GPT-5, mini and nano are good, and Horizon is now almost certainly the non-reasoning GPT-5.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Simon Willison",
+        "GPT-5",
+        "GPT-5 mini",
+        "GPT-5 nano",
+        "Horizon"
+      ],
+      "claims": [
+        {
+          "t": 1571,
+          "text": "With GPT-5's price, Theo doesn't expect to switch models much anymore.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1639,
+      "end": 1665,
+      "title": "Wrap up and vacation plea",
+      "summary": "Theo calls GPT-5 groundbreaking and suggests trying it in T3 Chat, ChatGPT or Cursor. He asks labs to stop releasing things so he can get to Defcon.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "ChatGPT",
+        "Cursor"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Daytona",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Stateful VMs for AI agents at 5 cents per vCPU hour, with Python and TypeScript SDKs covering files, Git and LSP."
+    }
+  ]
+}

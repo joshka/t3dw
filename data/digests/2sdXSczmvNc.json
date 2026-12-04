@@ -1,0 +1,65 @@
+{
+  "id": "2sdXSczmvNc",
+  "tldr": "Theo says AbortController should replace manual listener cleanup and power cancelable fetches, streams and custom logic.",
+  "watch": "<b>Skim 3:04–14:07</b> for the use cases; the rest is setup and a sponsor",
+  "summary": "Working through Artem's blog post, Theo explains that an AbortController hands you a signal to pass into APIs and an abort method that fires the abort event. Passing one signal to several addEventListener calls lets a useEffect cleanup remove them all with a single abort, which avoids mismatched removeEventListener typos and keeping function references around. The same signal cancels fetches, uploads and Node http requests, and React Query already provides one. AbortSignal.timeout and AbortSignal.any cover timeouts and combined signals, and a small wrapper makes Drizzle transactions cancelable. He thinks library authors and app developers should both be using it.",
+  "points": [
+    {
+      "t": 114,
+      "lead": "A controller gives a signal and abort.",
+      "text": "Pass the signal to APIs like fetch; abort fires the event and the consumer defines handling",
+      "detail": ""
+    },
+    {
+      "t": 184,
+      "lead": "One signal removes many listeners.",
+      "text": "A single controller.abort in useEffect cleanup removes every listener given that signal",
+      "detail": "Separate removeEventListener calls invite typos like removing the wrong event, and force you to keep named function references, including typed event handlers, which he calls \"my least favorite thing in typescript other than enums\"."
+    },
+    {
+      "t": 346,
+      "lead": "React Query already hands you a signal.",
+      "text": "Pass React Query's built-in signal to custom fetches and it handles the abort",
+      "detail": "Theo didn't know about this until a chatter pointed it out."
+    },
+    {
+      "t": 416,
+      "lead": "Uploads can be cancelled the same way.",
+      "text": "Return a way to abort so a cancel button or navigation stops the upload",
+      "detail": "Theo would expose an abort function instead of the controller itself, so consumers don't need to know about controllers. Node's http requests also accept a signal."
+    },
+    {
+      "t": 507,
+      "lead": "AbortSignal.timeout adds timeouts.",
+      "text": "Creates a signal that aborts after a set duration, no controller needed",
+      "detail": "Axiom's JS library uses it to cap how long a log request may take before giving up."
+    },
+    {
+      "t": 556,
+      "lead": "AbortSignal.any combines signals.",
+      "text": "An internal and a public signal can both trigger the same abort",
+      "detail": "Firefox only added support for AbortSignal.any in March ([15:00](https://youtu.be/2sdXSczmvNc?t=900))."
+    },
+    {
+      "t": 620,
+      "lead": "Next.js uses it to cut streams.",
+      "text": "Prerendering with Dynamic IO and PPR aborts React's prerender stream before async code runs",
+      "detail": ""
+    },
+    {
+      "t": 689,
+      "lead": "Drizzle transactions can be made cancelable.",
+      "text": "A wrapper rejects with TransactionRollbackError on abort, cancelling several operations at once",
+      "detail": "He thinks Drizzle should build this in. He checked his Ping codebase and says AbortController would have helped there only a little."
+    },
+    {
+      "t": 853,
+      "lead": "Abort reasons can be any value.",
+      "text": "Pass a string, error or object to abort and read it from signal.reason",
+      "detail": "In his test the abort event doesn't carry the reason directly. You get it through event.target or currentTarget."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

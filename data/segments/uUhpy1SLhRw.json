@@ -1,0 +1,397 @@
+{
+  "video": {
+    "id": "uUhpy1SLhRw",
+    "title": "Civet is a beautiful attempt to fix TypeScript",
+    "url": "https://youtu.be/uUhpy1SLhRw",
+    "date": "2025-02-26",
+    "duration": 2354,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to civet"
+      },
+      {
+        "start": 20,
+        "title": "AI agents data scraping"
+      },
+      {
+        "start": 89,
+        "title": "Civet syntax and philosophy"
+      },
+      {
+        "start": 155,
+        "title": "Pattern matching in civet"
+      },
+      {
+        "start": 263,
+        "title": "Pipeline operators"
+      },
+      {
+        "start": 457,
+        "title": "Function and operator syntax"
+      },
+      {
+        "start": 523,
+        "title": "Conditional loops and expressions"
+      },
+      {
+        "start": 622,
+        "title": "Imports and functional sugar"
+      },
+      {
+        "start": 693,
+        "title": "String formatting and comparisons"
+      },
+      {
+        "start": 758,
+        "title": "Spread syntax and jsx limitations"
+      },
+      {
+        "start": 977,
+        "title": "Civet directive options"
+      },
+      {
+        "start": 1018,
+        "title": "Language inspirations"
+      },
+      {
+        "start": 1233,
+        "title": "Pragmatic design philosophy"
+      },
+      {
+        "start": 1347,
+        "title": "Stylex comparison"
+      },
+      {
+        "start": 1401,
+        "title": "Intentional deviations from JS"
+      },
+      {
+        "start": 1637,
+        "title": "Implicit returns analysis"
+      },
+      {
+        "start": 1751,
+        "title": "Overloading and spread syntax"
+      },
+      {
+        "start": 1959,
+        "title": "Whitespace and syntax rules"
+      },
+      {
+        "start": 2027,
+        "title": "The dream language spec"
+      },
+      {
+        "start": 2153,
+        "title": "Braced blocks and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Intro to Civet, a TypeScript superset",
+      "summary": "Civet is a new language that is a superset of TypeScript rather than a from-scratch language.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "TypeScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 90,
+      "title": "Bright Data sponsor read",
+      "summary": "Bright Data offers proxying, virtual browsers and captcha handling for scraping web data for AI agents. He contrasts it with OpenAI's Operator at about $200 a month, which gets stopped by captchas.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Bright Data",
+        "Operator"
+      ],
+      "claims": []
+    },
+    {
+      "start": 90,
+      "end": 251,
+      "title": "Civet homepage and pattern matching",
+      "summary": "Civet compiles to TS or JS with claimed 99% compatibility so existing tools like VS Code type checking still work. Its switch-based pattern matching on arrays and object shapes reminds him of Elixir, and he shows the much longer compiled JS output.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "TypeScript",
+        "Elixir",
+        "TC39"
+      ],
+      "claims": [
+        {
+          "t": 203,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 251,
+      "end": 458,
+      "title": "Pipe operators and fat pipes",
+      "summary": "Pipes were what made him record the video. He demos in Cursor how pipes avoid intermediate variables and let code read in execution order, using the TC39 proposal's chalk example where console.log is read first but runs last.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Cursor",
+        "TC39"
+      ],
+      "claims": [
+        {
+          "t": 436,
+          "text": "Pipes let code be written in the order things actually happen, unlike nested calls such as console.log wrapping everything.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 458,
+      "end": 551,
+      "title": "Shorthand functions, ranges, custom operators",
+      "summary": "He dislikes the single-argument function shorthand, ranges and custom infix operators because they don't map to a JS brain and would be confusing in code review. He notices he likes features that are existing JS proposals and dislikes the rest.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet"
+      ],
+      "claims": []
+    },
+    {
+      "start": 551,
+      "end": 763,
+      "title": "Loop expressions, return if, do, dedent",
+      "summary": "He likes declarations in conditions, for loops that return arrays (arguing map exists because for loops were the wrong abstraction), returning if statements, partial imports and do expressions. He says string dedent should be standard JS rather than a library.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Dent"
+      ],
+      "claims": [
+        {
+          "t": 739,
+          "text": "Dedenting multi-line template strings should be part of the JavaScript standard.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 763,
+      "end": 1015,
+      "title": "Chained comparisons, spread anywhere, JSX for",
+      "summary": "Chained comparisons and middle-position rest spreads fix things JS gets wrong; he tests that JS throws a syntax error for a non-last rest element and recommends single-object function arguments. He hates Civet's Elm-style JSX and for components.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Elixir",
+        "Elm"
+      ],
+      "claims": [
+        {
+          "t": 881,
+          "text": "Functions in JS should take a single config object because argument order makes spreading painful.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 786,
+          "text": "Half of Civet's features are how JS should work and the other half are not JS-like at all.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1015,
+      "end": 1130,
+      "title": "Civet design philosophy",
+      "summary": "Civet aims to be a large language that feels small, works with existing tools and keeps ES semantics. He worries 'less syntax' sometimes means fewer characters, like dropping const in for loops.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "CoffeeScript",
+        "Elm"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1130,
+      "end": 1289,
+      "title": "Crystal, Mint and Elixir's lineage",
+      "summary": "Crystal is a beautiful native Elixir-like language he never sees used except for the Mint frontend language. Hacker News called Civet CoffeeScript; José Valim came from Rails and built Elixir on Erlang, but pipes and pattern matching are Elixir-isms, not Ruby-isms.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Crystal",
+        "Mint",
+        "Elixir",
+        "Ruby",
+        "CoffeeScript",
+        "José Valim",
+        "Erlang",
+        "Hacker News"
+      ],
+      "claims": [
+        {
+          "t": 1242,
+          "text": "Adding Civet to a shared codebase today would likely annoy coworkers because it isn't popular.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1289,
+      "end": 1399,
+      "title": "Pragmatism, spec tracking, configurability",
+      "summary": "Civet promises to follow the evolving JS spec with migration options and to be configurable. He finds the philosophy page less specific than StyleX's, which he calls a master class.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "StyleX"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1399,
+      "end": 1604,
+      "title": "Arrow functions as implicit calls",
+      "summary": "Civet requires parentheses for single-argument arrow functions because arrows otherwise become implicit calls. He rejects reusing arrows for calling and shows how pipes keep code reading top to bottom instead.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet"
+      ],
+      "claims": [
+        {
+          "t": 1536,
+          "text": "Code should read top to bottom describing what happens, which is why he values pipes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1604,
+      "end": 1930,
+      "title": "Implicit returns and Elixir overloading",
+      "summary": "Implicit returns disabled by trailing semicolons are his breaking point; he notes Gleam also has implicit returns. He shows Elixir function overloading with guards as a cleaner alternative to ternaries or switch(true).",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Gleam",
+        "Elixir",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1675,
+          "text": "Explicit return keywords make code more readable long term.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1930,
+      "end": 2098,
+      "title": "Significant whitespace and dream language",
+      "summary": "He hates Civet's operator-spacing rules, triple-slash regex blocks and Elm-like JSX. He lists his dream language: no significant whitespace, semicolons, explicit returns, pipes, overloads with pattern matching, errors as values.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Go",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 2050,
+          "text": "TypeScript is about three features away from being his ideal language.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2098,
+      "end": 2310,
+      "title": "Braced blocks, ASI, implicit call syntax",
+      "summary": "He explains the JS arrow-returning-object pitfall, tests JS semicolon insertion and finds JS more intuitive than Civet's spacing rules. He likes distinct label syntax but hates implicit call syntax and unclosed JSX.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "CoffeeScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2310,
+      "end": 2350,
+      "title": "Disappointed verdict and outro",
+      "summary": "He went in hopeful but grew more pained the further he read, and tells viewers to use any language and try Elixir.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Civet",
+        "Elixir"
+      ],
+      "claims": [
+        {
+          "t": 2333,
+          "text": "Try Elixir, it's fun.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "Bright Data",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles proxying, virtual browsers and captchas for scraping web data for AI agents; claims it is more reliable than OpenAI's Operator."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "ftGPty-dQR8",
+  "tldr": "Google's open source Gemini CLI gives away roughly $600 a day of usage, but Open Code won Theo's test.",
+  "watch": "<b>Skim 4:31–12:30</b> for the cost math, <b>19:42–33:00</b> for the three-agent test",
+  "summary": "Google released the Gemini CLI as an Apache 2 open source TypeScript project with 1,000 free Gemini 2.5 Pro requests a day. Theo works out that this is about $620 a day at API prices, or about $300 even after Google's margin, and calls it hostile to competitors. He puts Claude Code's $200 Max plan at up to about $9,000 a month of API usage. He gave the same T3 Chat image preview task to three agents. Gemini CLI was fast but needed a follow-up and used about 400k input tokens. Claude Code took almost 5 minutes and needed correcting. Open Code got it right first try for about 5 cents. He likes that Gemini CLI lets you override the system prompt and plans to use it and Open Code more.",
+  "points": [
+    {
+      "t": 271,
+      "lead": "Free tier costs Google $620 a day.",
+      "text": "1,000 requests at 200k input and 8k output tokens on 2.5 Pro pricing",
+      "detail": "That is $500 of input and $120 of output a day. Assuming a best-case 50% margin, he still gets about $300 a day per free account, which he calls quite hostile to competition."
+    },
+    {
+      "t": 501,
+      "lead": "T3 Chat made 2.5 Pro premium.",
+      "text": "About 100 requests nearly uses up a user's $8 subscription",
+      "detail": "He sees Google's free AI Studio access as an embrace, extend, extinguish move to price out competitors."
+    },
+    {
+      "t": 544,
+      "lead": "Claude Max is worth about $9k a month.",
+      "text": "200 prompts per 5 hours is 960 a day, $288 input plus $120 output daily at API prices",
+      "detail": "Anthropic is betting fewer than 1% of $200 subscribers get close to the limits ([12:07](https://youtu.be/ftGPty-dQR8?t=727))."
+    },
+    {
+      "t": 909,
+      "lead": "Rewriting it in Rust is pointless.",
+      "text": "A CLI isn't CPU-bound, and JS has the better tooling for this",
+      "detail": "Codex maintains a parallel Rust port but still iterates in TypeScript, and it already accepts non-OpenAI models. He says slow JS CLIs should move off Ink, the React renderer Gemini CLI uses, rather than off JS ([19:20](https://youtu.be/ftGPty-dQR8?t=1160))."
+    },
+    {
+      "t": 1182,
+      "lead": "Gemini CLI was fast but sloppy.",
+      "text": "Needed a follow-up to fix stacked previews, used about 400k input tokens",
+      "detail": "The task was showing two placeholders when Imagen 4 generates two images. He estimates it would have cost about $8 at API prices for a change he could do in 25 seconds."
+    },
+    {
+      "t": 1448,
+      "lead": "Claude Code was slow but careful.",
+      "text": "Almost 5 minutes against Gemini's 90 seconds, about $1, needed one correction",
+      "detail": "It spent 19 tool calls and 50k tokens planning before showing any diff, and he had to tell it to add an image count field. It used Haiku and Sonnet with 1.2M cache-read tokens."
+    },
+    {
+      "t": 1879,
+      "lead": "Open Code won the test.",
+      "text": "Right first try with no extra prompting, about 5 cents against over $1 for the others",
+      "detail": "It hard-coded the counts but the change worked. He says its UI is the best of the three, and only the SST/open code repo is the real one ([27:55](https://youtu.be/ftGPty-dQR8?t=1675))."
+    },
+    {
+      "t": 2130,
+      "lead": "Google now has to fix tool calling.",
+      "text": "Gemini 2.5 often says it will call a tool and doesn't",
+      "detail": "Google staff asked him for repro tests. He still finds Gemini 2.0 Flash the most reliable Gemini tool caller. Google doesn't say whether the free tier trains on your code, so he assumes it does."
+    },
+    {
+      "t": 2360,
+      "lead": "You can replace the system prompt.",
+      "text": "Override it with a custom system.md that updates live, plus global or per-workspace MCP extensions",
+      "detail": "The prompt is one dynamic file that changes for sandbox and git contexts, and a debug flag writes it to disk. He hasn't seen other tools allow this."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

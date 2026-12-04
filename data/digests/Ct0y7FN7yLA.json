@@ -1,0 +1,71 @@
+{
+  "id": "Ct0y7FN7yLA",
+  "tldr": "Theo reran SSR benchmarks and found Vercel 1.5x to 5x faster than Cloudflare on CPU-bound rendering.",
+  "watch": "<b>Skim 15:07–27:04</b> for the results and the Cloudflare spikes",
+  "summary": "Another YouTuber ran a sine and cosine benchmark that showed Cloudflare about 3x faster than Vercel and accused Theo of lying about his claim that Vercel is 2 to 6x faster for CPU-heavy SSR. Theo built an open source suite covering Next.js, vanilla React SSR, SvelteKit, plain HTML and two math benches, with help from Ben and from Dane at Cloudflare. Vercel won by 5x on Next.js, 3.5x on React SSR and 2.59x on SvelteKit, and the sine bench gap was 1.5x in Vercel's favour, though Cloudflare's account tweaks reproduced the 3x Cloudflare win. Cloudflare's response times varied by seconds, with some 13-second spikes Dane traced to single-threaded workers under bursty load. Theo still says Cloudflare is cheaper and bills better for AI workloads, but Vercel is faster for real SSR work.",
+  "points": [
+    {
+      "t": 219,
+      "lead": "His claim was about CPU-bound SSR.",
+      "text": "He said Vercel is two to six times faster for CPU-intensive server-side rendering",
+      "detail": "The rival benchmark computes sine and cosine 100 million times, and its performance.now timing doesn't work on Cloudflare ([4:56](https://youtu.be/Ct0y7FN7yLA?t=296))."
+    },
+    {
+      "t": 389,
+      "lead": "Isolates make Cloudflare cheaper and smaller.",
+      "text": "workerd isolates inside a shared V8, Lambda's Firecracker virtualizes the OS",
+      "detail": "Workers are capped around 128MB of RAM, while his Vercel functions were set to 4GB. Full Node on Vercel also lets you call Go or Rust binaries, which workerd can't ([14:23](https://youtu.be/Ct0y7FN7yLA?t=863))."
+    },
+    {
+      "t": 501,
+      "lead": "Cloudflare freezes timers for Spectre.",
+      "text": "performance.now and Date.now don't advance until an IO boundary, so he measured round-trip time",
+      "detail": ""
+    },
+    {
+      "t": 634,
+      "lead": "The rival test used a standard Vercel function.",
+      "text": "Cloudflare averaged about 9.3 seconds, Vercel about 38",
+      "detail": "Vercel lets you raise function resources, unlike Cloudflare."
+    },
+    {
+      "t": 907,
+      "lead": "Vercel won every SSR bench.",
+      "text": "5x on Next.js, 3.5x on vanilla React SSR, 2.59x on SvelteKit, after Cloudflare's recommended changes",
+      "detail": "Plain HTML came out 1.06x, which he counts as a tie. Next.js on Cloudflare averaged about 1.9 seconds with a 3-second spread."
+    },
+    {
+      "t": 1042,
+      "lead": "The sine bench can favour Cloudflare.",
+      "text": "He saw 1.5x for Vercel, but 3x for Cloudflare with their account optimizations",
+      "detail": "Cloudflare's untested theory is that a newer V8 speeds up float math ([23:21](https://youtu.be/Ct0y7FN7yLA?t=1401))."
+    },
+    {
+      "t": 1132,
+      "lead": "Cloudflare was inconsistent.",
+      "text": "Seconds of variance per test on free and pro, and Ben's free-tier SvelteKit deploy kept timing out",
+      "detail": "Running Vercel on standard instead of performance machines cost only 10 to 30%."
+    },
+    {
+      "t": 1200,
+      "lead": "Cloudflare still wins on price.",
+      "text": "It bills CPU time instead of wall clock, which suits AI workloads waiting on tokens",
+      "detail": "He also credits Wrangler and Cloudflare support, and says nobody he knows has had a good experience with Cloudflare sales. Vercel's fluid compute makes Lambda cheaper there than on AWS directly."
+    },
+    {
+      "t": 1491,
+      "lead": "Spikes came from one worker per colo.",
+      "text": "Dane said bursty load from one client hit a single-threaded worker without triggering scaling",
+      "detail": "Some requests used 2.3 seconds of CPU and took 13+ seconds total. Theo says real apps are bound by distance to the database, not CPU."
+    },
+    {
+      "t": 1624,
+      "lead": "Nothing outside the ad is paid.",
+      "text": "One timed ad per video funds two full-time staff, part-timers and a business",
+      "detail": "He may stop doing joke ad transitions."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

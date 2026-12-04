@@ -1,0 +1,482 @@
+{
+  "video": {
+    "id": "3aIbkA75ltI",
+    "title": "Does Shopify Regret React Native?",
+    "url": "https://youtu.be/3aIbkA75ltI",
+    "date": "2025-04-21",
+    "duration": 2603,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to React Native"
+      },
+      {
+        "start": 50,
+        "title": "Sponsor break"
+      },
+      {
+        "start": 169,
+        "title": "Shopify's 5-year journey"
+      },
+      {
+        "start": 267,
+        "title": "Benefits of React Native"
+      },
+      {
+        "start": 431,
+        "title": "The point of sale experiment"
+      },
+      {
+        "start": 534,
+        "title": "User interface interaction tiers"
+      },
+      {
+        "start": 861,
+        "title": "Performance and migration results"
+      },
+      {
+        "start": 967,
+        "title": "Productivity and developer experience"
+      },
+      {
+        "start": 1175,
+        "title": "Mobile developer culture and roles"
+      },
+      {
+        "start": 1405,
+        "title": "Team structure and interop"
+      },
+      {
+        "start": 1617,
+        "title": "Limitations and technical trade-offs"
+      },
+      {
+        "start": 2073,
+        "title": "The role of ecosystems and libraries"
+      },
+      {
+        "start": 2280,
+        "title": "Consistency and shared foundations"
+      },
+      {
+        "start": 2376,
+        "title": "Future outlook and community"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 43,
+      "title": "React Native at 10 years and Shopify's report",
+      "summary": "React Native is 10 years old, still pre-1.0, and powers the PlayStation OS and parts of Windows like the start menu. Shopify published a report on 5 years of using it.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "Shopify",
+        "Meta",
+        "PlayStation",
+        "Windows"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "React Native powers the PlayStation operating system and parts of Windows such as the start menu.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 43,
+      "end": 166,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla deploys apps from a GitHub repo on Google Cloud servers with Cloudflare in front for DDoS protection and CDN. It also builds preview environments for every pull request, with $50 of free credit offered.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Cloudflare",
+        "Google Cloud",
+        "Laravel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 166,
+      "end": 262,
+      "title": "Toby's Airbnb meme and the old Airbnb article",
+      "summary": "Shopify CEO Toby once answered critics citing Airbnb's failed React Native attempt with a meme of Airbnb giving up just before striking diamond. Theo says his earlier video pushed Airbnb to mark its article as outdated.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Airbnb",
+        "Toby Lütke"
+      ],
+      "claims": [
+        {
+          "t": 246,
+          "text": "Airbnb updated its React Native blog post to say it is out of date after Theo's response video.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 262,
+      "end": 401,
+      "title": "Shopify's three reasons for React Native",
+      "summary": "Shopify chose React Native to write features once, make developers portable across iOS, Android and web, and stop chasing feature parity. Theo recalls Twitch needing separate iOS and Android engineers to port chat built by the web team.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Shopify",
+        "Twitch",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Companies work better when split by features rather than by tech stack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 401,
+      "end": 515,
+      "title": "Migration results and app timeline",
+      "summary": "Shopify reports 99.9% crash-free sessions and under 500ms screen loads while still using native where it fits. Shop moved in 2019, Inbox by Q2 2020, then point of sale, each team choosing its own migration timing.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Shop app",
+        "Shopify POS"
+      ],
+      "claims": [
+        {
+          "t": 425,
+          "text": "React Native is built into the native layer, with JavaScript telling native what to do.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 515,
+      "end": 784,
+      "title": "Tiers of apps by time spent",
+      "summary": "Theo ranks apps from touched-once tools, to burst use like Amazon and travel apps, to frequently checked dashboards like Stripe and PostHog, to Twitch and YouTube, up to muscle-memory tools like Neovim and Salesforce. POS retail users expected about 2x the responsiveness.",
+      "kind": "tangent",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Stripe",
+        "PostHog",
+        "Salesforce",
+        "Neovim",
+        "Photoshop",
+        "Cursor",
+        "Amazon",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 539,
+          "text": "How polished an app must be depends on how much time users spend in it, with familiarity as the key differentiator.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 784,
+      "end": 967,
+      "title": "Point of sale performance and code share",
+      "summary": "POS users navigate without looking, and Theo recalls being a Staples cashier. Shopify tested on low-power Android devices, expected 80% code sharing between iOS and Android but got 95 to 99%, and Theo recalls them saying React Native beat their native performance.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify POS",
+        "Staples",
+        "Android",
+        "iOS"
+      ],
+      "claims": [
+        {
+          "t": 899,
+          "text": "Shopify estimated 80% code share between iOS and Android but reached 95 to 99%.",
+          "kind": "claim"
+        },
+        {
+          "t": 923,
+          "text": "Shopify once stated React Native outperformed their native POS code on cheap Android phones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 967,
+      "end": 1057,
+      "title": "React Native apps are fast",
+      "summary": "Shopify hit sub-500ms screen loads in all its apps after prototyping and betting on Meta's performance work. Theo credits Shopify open source like FlashList and agrees native is not automatically fast nor React Native automatically slow.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Meta",
+        "FlashList"
+      ],
+      "claims": [
+        {
+          "t": 1034,
+          "text": "Native doesn't automatically mean fast and React Native doesn't automatically mean slow.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1057,
+      "end": 1170,
+      "title": "Hot reloading and TypeScript portability",
+      "summary": "Hot reloading removed multi-minute native compile waits, and Theo says Instagram compile times were measured in days. TypeScript lets engineers move between React web and React Native, and Theo saw iOS devs become web devs this way.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "TypeScript",
+        "Instagram",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1102,
+          "text": "Compile times for giant native apps like Instagram have been measured in days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1170,
+      "end": 1353,
+      "title": "Mobile devs on the frontend-backend spectrum",
+      "summary": "Theo argues mobile devs sit beyond frontend on the spectrum because they fear servers, which is why Firebase survives. React Native lets them cross into web, though some mobile devs dislike it because they don't want to learn new things.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "react-native"
+      ],
+      "things": [
+        "Firebase",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 1215,
+          "text": "Firebase survives mainly because mobile developers are scared of servers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1353,
+      "end": 1442,
+      "title": "Sharing logic as hooks across web and mobile",
+      "summary": "The shared value is state management, sync and data fetching rather than UI, which can live in hooks shared between web and mobile. Theo suggests starting with one folder and copy-pasting between apps. Evan Bacon from Expo shows up in chat.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Evan Bacon",
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 1374,
+          "text": "Start sharing by keeping logic hooks in one folder and copy-pasting them between web and mobile apps.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1442,
+      "end": 1621,
+      "title": "Motivated engineers and Twitch's mobile bootcamp",
+      "summary": "Theo says great engineers fix problems outside their area and burn out when stacks block them. At Twitch he rebuilt the app in a week and got an HR warning, and the mobile team's 3 to 6 month bootcamp produced only a localization sort change on Android.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "react-native"
+      ],
+      "things": [
+        "Twitch",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 1576,
+          "text": "If you don't want your best engineers to burn out, look seriously at React Native.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1621,
+      "end": 1914,
+      "title": "Native developers are still crucial",
+      "summary": "Native iOS and Android devs bring taste about navigation and platform conventions that web devs lack, plus knowledge of device and OS differences. Theo urges them to teach rather than fight, citing teaching Dan Abramov about Lambda cold starts, and says React Native version bumps are painful.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "engineering-careers"
+      ],
+      "things": [
+        "Dan Abramov",
+        "Next.js",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 1848,
+          "text": "Experienced mobile devs should teach web devs building mobile apps instead of treating it as us versus them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1914,
+      "end": 2025,
+      "title": "Training programs and where native wins",
+      "summary": "Shopify trained native devs with a self-serve course and office hours and added React devs to mobile teams. 100% React Native is an anti-goal; native fits hardware features, on-device AI, widgets, Watch apps, Siri shortcuts and long background jobs like POS offline sync.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Apple Watch",
+        "Siri"
+      ],
+      "claims": [
+        {
+          "t": 1958,
+          "text": "100% React Native should be treated as an anti-goal.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2025,
+      "end": 2254,
+      "title": "Downsides, Expo libraries and Rails contrast",
+      "summary": "Debugging is still bad with a Meta rewrite pending, upgrades are not seamless, and third-party reliance grows. Theo defends Expo's native packages like expo-av and contrasts Shopify's piecemeal React front end with its all-in-one Rails backend.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Meta",
+        "Rails",
+        "Shopify"
+      ],
+      "claims": [
+        {
+          "t": 2186,
+          "text": "Companies like Shopify can hire the authors of libraries they depend on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2254,
+      "end": 2456,
+      "title": "Shared foundations and Twitch's C++ colors",
+      "summary": "Shopify let teams build separately at first, then from late 2023 extracted identity, monitoring and performance code into shared libraries. Theo recalls Twitch writing its readable-username-color math in C++ to share it across web, iOS and Android.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Shopify",
+        "Twitch",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 2345,
+          "text": "Twitch wrote readable chat color code in C++ so it could be shared across platforms.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2456,
+      "end": 2589,
+      "title": "Future of React Native and community",
+      "summary": "Shopify calls Meta a good steward, notes Microsoft, Amazon, Tesla, SpaceX and Coinbase use it, and sponsors Skia and Reanimated while publishing FlashList, Restyle and Tophat. It is reviving the React Native working group.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Meta",
+        "Microsoft",
+        "Amazon",
+        "Tesla",
+        "SpaceX",
+        "Coinbase",
+        "React Native Skia",
+        "Reanimated",
+        "FlashList",
+        "Restyle",
+        "Tophat"
+      ],
+      "claims": [
+        {
+          "t": 2565,
+          "text": "Developers who haven't tried React Native in a while should revisit it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2589,
+      "end": 2610,
+      "title": "Closing thanks",
+      "summary": "Theo thanks Shopify and asks viewers whether they are excited to build mobile apps.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Shopify"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 43,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He shows a deployed Laravel demo and enables Cloudflare static asset hosting with one click; also auto-builds PR preview environments."
+    }
+  ]
+}

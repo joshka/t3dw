@@ -1,0 +1,580 @@
+{
+  "video": {
+    "id": "3_71Nog8JZw",
+    "title": "Reflecting on AI in 2025",
+    "url": "https://youtu.be/3_71Nog8JZw",
+    "date": "2025-12-22",
+    "duration": 2740,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The AI industry in 2025"
+      },
+      {
+        "start": 71,
+        "title": "Sponsor: Work OS"
+      },
+      {
+        "start": 156,
+        "title": "Research methodology"
+      },
+      {
+        "start": 372,
+        "title": "Open vs closed source models"
+      },
+      {
+        "start": 515,
+        "title": "Criminally underrated models"
+      },
+      {
+        "start": 737,
+        "title": "Overall token usage trends"
+      },
+      {
+        "start": 901,
+        "title": "DeepSeek dominance decline"
+      },
+      {
+        "start": 1071,
+        "title": "Model size and market fit"
+      },
+      {
+        "start": 1271,
+        "title": "Role-playing dominance"
+      },
+      {
+        "start": 1445,
+        "title": "Coding and roleplay breakdown"
+      },
+      {
+        "start": 1622,
+        "title": "Rise of agentic inference"
+      },
+      {
+        "start": 1835,
+        "title": "Open Router bias"
+      },
+      {
+        "start": 1924,
+        "title": "Tool calling adoption"
+      },
+      {
+        "start": 2077,
+        "title": "Anatomy of prompts"
+      },
+      {
+        "start": 2219,
+        "title": "Model use case breakdown"
+      },
+      {
+        "start": 2431,
+        "title": "Geography and language"
+      },
+      {
+        "start": 2453,
+        "title": "The glass slipper effect"
+      },
+      {
+        "start": 2613,
+        "title": "Cost vs usage dynamics"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "2025 AI recap and OpenRouter report intro",
+      "summary": "O1 brought reasoning models at the end of 2024 and DeepSeek R1 opened reasoning to everyone in early 2025. OpenRouter and a16z published a usage report; open weight models are now over 30% of usage at peak and programming is only the number two use case.",
+      "kind": "intro",
+      "topics": [
+        "ai-business",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "OpenRouter",
+        "o1",
+        "DeepSeek R1",
+        "a16z"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Open weight models reached over 30% of OpenRouter usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 159,
+      "title": "WorkOS sponsor read",
+      "summary": "T3 Chat's self-built auth lost business deals because it couldn't authenticate enterprise users; moving to WorkOS fixed that. Vault encrypts user API keys, the admin portal lets IT teams self-onboard SAML or Okta, and WorkOS is working on MCP auth.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "Vault",
+        "Okta"
+      ],
+      "claims": []
+    },
+    {
+      "start": 159,
+      "end": 337,
+      "title": "Report scope and anonymized classification method",
+      "summary": "The study covers over 100 trillion tokens of real inference. OpenRouter classifies a random 0.25% sample of prompts with Google's natural language classifier on the first 1,000 characters, dropping results under 0.5 confidence.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter",
+        "Google Cloud Natural Language",
+        "a16z"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "No user prompts or outputs were directly accessed; categorization used a 0.25% sample.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 337,
+      "end": 471,
+      "title": "Open versus closed weight token share",
+      "summary": "Closed weight models still serve 70%+ of OpenRouter tokens despite OpenRouter being the easiest way to use open models. T3 Chat mainly uses OpenRouter for Chinese models hosted by American providers with better data retention.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "OpenRouter",
+        "T3 Chat",
+        "Qwen 3",
+        "GPT-OSS",
+        "Kimi K2"
+      ],
+      "claims": [
+        {
+          "t": 428,
+          "text": "Open weight share peaked above 30% around Qwen 3 and GPT-OSS releases and fell back to roughly 20%.",
+          "kind": "claim"
+        },
+        {
+          "t": 450,
+          "text": "Chinese models went from very little usage to the majority of open weight usage during 2025.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 471,
+      "end": 607,
+      "title": "Kimi K2 default and GPT-OSS underrated",
+      "summary": "DeepSeek V3 and Kimi K2 drove usage spikes; Kimi K2 is now T3 Chat's default because it's the most pleasant model Theo has talked to. GPT-OSS ranks first on OpenRouter for legal, technology, finance and science, runs at 511 TPS on Groq and 2,000 on Cerebras, and he uses it for comment sentiment analysis and Snitch Bench.",
+      "kind": "point",
+      "topics": [
+        "kimi-models"
+      ],
+      "things": [
+        "Kimi K2",
+        "DeepSeek V3",
+        "GPT-OSS",
+        "T3 Chat",
+        "Groq",
+        "Cerebras",
+        "Snitch Bench"
+      ],
+      "claims": [
+        {
+          "t": 494,
+          "text": "Kimi K2 is the most pleasant model to talk to Theo has used.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 561,
+          "text": "GPT-OSS on Groq runs about 511 tokens per second, about 10x GPT-5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 607,
+      "end": 737,
+      "title": "Running GPT-OSS 120B on a MacBook",
+      "summary": "In LM Studio on an M4 Max with 128GB unified memory, the 60GB GPT-OSS 120B model ran at 71 TPS, versus about 18 TPS on his RTX 5090 desktop that can't fit it in VRAM. The 20B version runs around 90 TPS.",
+      "kind": "demo",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GPT-OSS",
+        "LM Studio",
+        "M4 Max MacBook",
+        "RTX 5090"
+      ],
+      "claims": [
+        {
+          "t": 693,
+          "text": "GPT-OSS 120B locally at 71 TPS is faster than GPT-5 over the API.",
+          "kind": "claim"
+        },
+        {
+          "t": 672,
+          "text": "Unified memory lets a MacBook beat a 5090 on models too big for its VRAM.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 737,
+      "end": 893,
+      "title": "Chinese open model growth and free model bias",
+      "summary": "Chinese open weight models went from 1.2% weekly share to nearly 30% in some weeks, averaging 13%. DeepSeek leads open players with 14.37 trillion tokens, Qwen 5.6 trillion, Moonshot 0.92 trillion; free offerings like Grok's boost usage, and free models likely trade on your data.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DeepSeek",
+        "Qwen",
+        "MiniMax",
+        "Z.ai",
+        "Moonshot",
+        "Grok",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 760,
+          "text": "The Chinese model surge came mid-2025 with Kimi, MiniMax and Qwen, not with DeepSeek R1.",
+          "kind": "claim"
+        },
+        {
+          "t": 871,
+          "text": "Free models are almost certainly logging prompts for post-training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 893,
+      "end": 1077,
+      "title": "DeepSeek's declining open weight dominance",
+      "summary": "DeepSeek ate Llama's share, then lost ground in summer to K2, MiniMax and Z.ai, recovering briefly with V3.1. No open model now exceeds 25% of open source tokens; Theo uses Kimi for chat and GPT-OSS for data.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "DeepSeek V3.1",
+        "DeepSeek V3.2",
+        "Kimi K2",
+        "MiniMax M2",
+        "GLM",
+        "GPT-OSS",
+        "Llama"
+      ],
+      "claims": [
+        {
+          "t": 962,
+          "text": "The report oddly skips Z.ai's GLM models, which outperformed Moonshot.",
+          "kind": "claim"
+        },
+        {
+          "t": 1008,
+          "text": "Different models suit different tasks and you have to try them to know.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1077,
+      "end": 1279,
+      "title": "Model size categories, medium is the new small",
+      "summary": "The report defines small under 15B, medium 15-70B, large 70B+; Theo would cut at 30B and 150B. Small model usage is declining while medium grows, a category created by Qwen 2.5 Coder 32B.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "GPT-OSS",
+        "Gemma 3",
+        "Qwen 2.5 Coder",
+        "Mistral Small",
+        "Qwen 3",
+        "Kimi K2"
+      ],
+      "claims": [
+        {
+          "t": 1211,
+          "text": "Gemma 4 will probably drop this week based on Google's teasing.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1279,
+      "end": 1461,
+      "title": "Roleplay dominates open weight usage",
+      "summary": "Roleplay is about 52% of open weight tokens on OpenRouter, programming second. Theo attributes it to price-sensitive users on free models and weaker content filtering; among Chinese models, programming is 39% versus roleplay 33%.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DeepSeek V3.2",
+        "OpenRouter",
+        "Qwen"
+      ],
+      "claims": [
+        {
+          "t": 1302,
+          "text": "Roleplay usage is driven by cost-sensitive users on free models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1370,
+          "text": "Most labs filter with a layer in front of the model, which open weight releases lack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1461,
+      "end": 1622,
+      "title": "Coding and roleplay by model origin",
+      "summary": "Summer releases like MiniMax M2, GLM 4.5 and Kimi boosted code token share, but closed models still win coding. Grok 4.1 Fast topped roleplay while free and vanished when it stopped being free in mid-December.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "MiniMax M2",
+        "GLM 4.5",
+        "Kimi K2",
+        "Qwen 3 Coder",
+        "Grok 4.1 Fast",
+        "DeepSeek V3"
+      ],
+      "claims": [
+        {
+          "t": 1577,
+          "text": "Grok 4.1 Fast's roleplay usage disappeared once it was no longer free.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1622,
+      "end": 1711,
+      "title": "Reasoning models pass half of tokens",
+      "summary": "Over 50% of tokens now go through reasoning models, up from negligible in Q1. Theo notes most generated tokens are never read by a human.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 1622,
+          "text": "The average token generated is not read by a human.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1711,
+      "end": 1916,
+      "title": "OpenRouter's traffic bias explained",
+      "summary": "Grok Code Fast 1 leads reasoning traffic and Gemini 2.5 Pro ranks high because xAI and Google APIs are miserable to use directly. GPT-OSS 120B outranks GPT-5 only because OpenAI doesn't host GPT-OSS.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Grok Code Fast 1",
+        "Gemini 2.5 Pro",
+        "GPT-OSS",
+        "GPT-5",
+        "OpenRouter",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 1755,
+          "text": "Don't use Google's SDKs or APIs directly when OpenRouter is available.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1893,
+          "text": "OpenRouter's edge is that xAI and Google have poor developer experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1916,
+      "end": 2079,
+      "title": "Tool calling adoption by model",
+      "summary": "Only about 15% of OpenRouter traffic invokes tools. Claude Sonnet 4 leads tool calls and old Anthropic model traffic collapses on each release; Gemini 2.5 Pro barely registers and GLM is the only open model holding ground.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Claude 3.7 Sonnet",
+        "Claude Sonnet 4.5",
+        "GPT-4o Mini",
+        "Gemini 2.5 Flash",
+        "Gemini 2.5 Pro",
+        "Gemini 3 Pro",
+        "GLM"
+      ],
+      "claims": [
+        {
+          "t": 2031,
+          "text": "Gemini 2.5 Pro cost T3 Chat a lot of money and support tickets.",
+          "kind": "claim"
+        },
+        {
+          "t": 2056,
+          "text": "Gemini 3 Pro won't gain ground in tool calling.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2079,
+      "end": 2215,
+      "title": "Longer prompts and agentic inference",
+      "summary": "Average prompt tokens grew 4x and completion tokens 3x, driven by programming. T3 Chat won't add codebase features because it would raise costs 4-6x on an $8/month plan; agentic loops are becoming the default request.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "Cursor",
+        "Moonshot"
+      ],
+      "claims": [
+        {
+          "t": 2124,
+          "text": "Adding coding features to T3 Chat would increase costs 4 to 6x.",
+          "kind": "claim"
+        },
+        {
+          "t": 2191,
+          "text": "Many GPU hosts don't follow tool call protocols properly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2215,
+      "end": 2440,
+      "title": "Programming growth and categories by lab",
+      "summary": "Programming on OpenRouter grew from 11% to 50%, which Theo first attributes to open models getting good at code, though Anthropic holds 60% of programming spend. Anthropic is mostly code, DeepSeek mostly roleplay, OpenAI shifted from science to code in June.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Anthropic",
+        "Google",
+        "xAI",
+        "OpenAI",
+        "DeepSeek",
+        "Qwen",
+        "MiniMax"
+      ],
+      "claims": [
+        {
+          "t": 2283,
+          "text": "Anthropic models take 60% of programming spend on OpenRouter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2440,
+      "end": 2622,
+      "title": "Regions and the glass slipper effect",
+      "summary": "North America still dominates and over 80% is English. Theo rejects the glass slipper retention theory, citing release cadence and calling the prose LLM-written, and defends Gemini 2.0 Flash.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Gemini 2.5 Pro",
+        "GPT-4o Mini",
+        "Gemini 2.0 Flash",
+        "Llama"
+      ],
+      "claims": [
+        {
+          "t": 2576,
+          "text": "Retention differences reflect how quickly labs shipped successors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2622,
+      "end": 2714,
+      "title": "Cost versus usage and conclusions",
+      "summary": "Translation and legal skew to cheaper models, roleplay to pricier ones; cost has a weak correlation with usage. Capability matters more than price.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 2666,
+          "text": "Cost is not a big driver of model usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2714,
+      "end": 2750,
+      "title": "Thanks and outro",
+      "summary": "Theo thanks OpenRouter and a16z and asks if report read-throughs are useful.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "OpenRouter",
+        "a16z"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Chat's homemade auth cost business deals; switching to WorkOS enabled enterprise auth, and they use Vault and the admin portal."
+    }
+  ]
+}

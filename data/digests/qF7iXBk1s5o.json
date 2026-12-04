@@ -1,0 +1,71 @@
+{
+  "id": "qF7iXBk1s5o",
+  "tldr": "Doug Parker's article shows HTML whitespace is ambiguous at its core, and Theo now avoids pre entirely.",
+  "watch": "<b>Skim 2:10–15:20</b> for the link and pre examples, then <b>51:00–53:40</b> for the advice",
+  "summary": "Doug Parker of the Angular team wrote a long article on how HTML whitespace works, and Theo goes through it. Spaces, tabs and newlines collapse into one space, and the surviving space goes to whichever node came first, which is why links on their own line get a trailing underlined space. CSS decides whitespace handling, so a display change alters the actual text, innerText and Windows Narrator output, and even what Google indexes. That bit UploadThing's search title the day before. Pre, nbsp, Prettier, CMS copy and minifiers all break in their own ways. Parker proposes quoted strings in HTML, or failing that a new &ncsp; entity. Theo agrees with all of it and plans to turn on lint rules that ban bare strings in JSX.",
+  "points": [
+    {
+      "t": 394,
+      "lead": "Links on their own line get underlined spaces.",
+      "text": "The newline collapses into a trailing space inside the link, so the underline runs one character too far",
+      "detail": "When spaces collapse, the surviving one goes to whichever node came first. Theo says he has hit this \"so many times\". Prettier's odd formatting exists to work around it."
+    },
+    {
+      "t": 577,
+      "lead": "CSS display changes the text itself.",
+      "text": "An aside set to display inline acts like a span, changing innerText and screen reader output",
+      "detail": "Windows Narrator read refrigerator split across block asides as four words. Theo recalls a Twitch bug where Narrator rereads all of chat on every new message ([12:46](https://youtu.be/qF7iXBk1s5o?t=766))."
+    },
+    {
+      "t": 788,
+      "lead": "Google mangled UploadThing's title.",
+      "text": "Search engines that skip CSS index different text, which caused a bug Theo heard about the day before",
+      "detail": "Whitespace handling happens in the CSS layer, so the HTML parser has to keep every space."
+    },
+    {
+      "t": 923,
+      "lead": "Pre is inconsistent too.",
+      "text": "First and last newlines are dropped, textContent and innerText disagree, and indenting changes the output",
+      "detail": "Nesting a pre deeper changes what renders. Theo says he will never use pre again and praises the dedent library for handling these edge cases."
+    },
+    {
+      "t": 1404,
+      "lead": "nbsp causes line-wrap bugs.",
+      "text": "Between blocks it isn't non-breaking, but it still takes up a space when the line wraps",
+      "detail": "Theo already uses flex gap or margins. The article's answer is margin or padding in CSS, which matches his joke of splitting text into a flex-wrapped array."
+    },
+    {
+      "t": 1825,
+      "lead": "He'll ban bare strings in JSX.",
+      "text": "Other languages quote user-visible text, and a lint rule enforcing that also helps i18n",
+      "detail": ""
+    },
+    {
+      "t": 1961,
+      "lead": "Formatters change significant whitespace.",
+      "text": "Prettier's htmlWhitespaceSensitivity has ignore, strict and css, and css breaks when display changes",
+      "detail": "Strict mode splits tags across lines to avoid adding significant spaces. Theo still calls Prettier one of the most impactful dev tools."
+    },
+    {
+      "t": 2275,
+      "lead": "CMS and minifiers suffer as well.",
+      "text": "Marketing copy loses double spaces and blank lines, and minifiers must keep leading and trailing spaces",
+      "detail": "The same CMS text renders differently in native iOS and Android apps. Theo credits React Native with solving some of this."
+    },
+    {
+      "t": 2600,
+      "lead": "Proposal: quote all text in HTML.",
+      "text": "Triple-quoted, indentation-aware strings like C#, errors for unquoted text, pre removed",
+      "detail": "Theo likes it but notes the Narrator inline-joining problem remains. Since HTML must stay backwards compatible, the fallback is an &ncsp; non-collapsing space entity ([49:03](https://youtu.be/qF7iXBk1s5o?t=2943)), filed as a CSS working group issue he upvoted."
+    },
+    {
+      "t": 3061,
+      "lead": "Practical rules to avoid bugs.",
+      "text": "No whitespace around link text, no display changes, block children in flex and grid",
+      "detail": "- Avoid the white-space CSS property\n- Avoid insignificant whitespace in pre tags, even if that means no indentation"
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,397 @@
+{
+  "video": {
+    "id": "g0wXXJ_VZlY",
+    "title": "Well that was fun",
+    "url": "https://youtu.be/g0wXXJ_VZlY",
+    "date": "2025-10-17",
+    "duration": 2832,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The benchmark drama"
+      },
+      {
+        "start": 133,
+        "title": "Sponsor: Modal"
+      },
+      {
+        "start": 207,
+        "title": "Cloudflare's response"
+      },
+      {
+        "start": 284,
+        "title": "Analyzing the findings"
+      },
+      {
+        "start": 424,
+        "title": "Routing and methodology"
+      },
+      {
+        "start": 552,
+        "title": "Benchmarking challenges"
+      },
+      {
+        "start": 680,
+        "title": "Isolate scheduling"
+      },
+      {
+        "start": 846,
+        "title": "Limits and constraints"
+      },
+      {
+        "start": 1015,
+        "title": "Scaling and improvements"
+      },
+      {
+        "start": 1277,
+        "title": "V8 garbage collection"
+      },
+      {
+        "start": 1443,
+        "title": "Tuning OpenNext"
+      },
+      {
+        "start": 1608,
+        "title": "Stream adapter efficiency"
+      },
+      {
+        "start": 1758,
+        "title": "JSON.parse optimizations"
+      },
+      {
+        "start": 1947,
+        "title": "Trigonometry math fixes"
+      },
+      {
+        "start": 2186,
+        "title": "Configuration and edge cases"
+      },
+      {
+        "start": 2672,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 136,
+      "title": "Cloudflare speeds up after Theo's benchmark",
+      "summary": "Theo's earlier benchmark showed Next.js on Cloudflare Workers up to 3.5x slower than Vercel with up to 3 seconds of variance. After a week of work prompted by the CTO texting him daily, Cloudflare improved performance by up to 3x and even upstreamed a fix that makes Vercel faster on the trig test.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "Next.js",
+        "SvelteKit",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 205,
+      "title": "Modal sponsor read",
+      "summary": "Modal provides GPUs defined in code, scales to zero so idle GPUs aren't billed, has observability on usage and cost, and gives $30 a month of free credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Modal",
+        "Scale",
+        "Lovable"
+      ],
+      "claims": []
+    },
+    {
+      "start": 205,
+      "end": 426,
+      "title": "Vercel's post, hack week, and article intro",
+      "summary": "Vercel published a post with Theo's numbers on October 9th. Cloudflare engineers spent a week fixing Workers and upstreaming improvements to Node and V8. Theo adds that much of the React gap comes from web streams performing worse than Node streams on the server.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "V8",
+        "Node.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "Web standard streams are slower than Node streams on the server, so polyfilling between them hurts performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 426,
+      "end": 561,
+      "title": "Earlier Cloudflare fixes from Theo's complaints",
+      "summary": "Theo recounts how complaints fixed Cloudflare routing that sent up to about 80% of North American traffic to Europe, now resolved on all plans including free. Updated results show Cloudflare slightly faster than Vercel except on stream-heavy workloads.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 493,
+          "text": "Publicly pressuring companies like Cloudflare leads to real fixes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 561,
+      "end": 695,
+      "title": "How Cloudflare reran the benchmark",
+      "summary": "Theo ran tests from his San Francisco laptop against Vercel SFO1; Cloudflare ran them from AWS us-east-1 next to Vercel IAD1 with 1 vCPU instead of 2. Theo recalls Rita from Cloudflare taking seven pages of notes after he criticized their TypeScript templates.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "AWS",
+        "Next.js",
+        "SvelteKit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 695,
+      "end": 1193,
+      "title": "Isolates, cold starts and request queuing",
+      "summary": "Theo explains Vercel's VM-per-request model versus Cloudflare isolates, and why Cloudflare's heuristic of queuing requests onto warm isolates hurt bursty CPU-heavy benchmarks. Workers bundle limits are 3 MB free and 10 MB paid, too small for libraries like the 22 MB js-tiktoken.",
+      "kind": "reaction",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel",
+        "AWS Lambda",
+        "Nuxt",
+        "Next.js",
+        "js-tiktoken"
+      ],
+      "claims": [
+        {
+          "t": 1012,
+          "text": "Cloudflare Workers work best as many small workers per endpoint, a 'world's greatest switch statement'.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1193,
+      "end": 1285,
+      "title": "Benchmark cost and the scheduling fix",
+      "summary": "Running all benches cost about 85 cents on Cloudflare versus $247 on Vercel, $144 of it bandwidth. Cloudflare changed its algorithm to spin up new isolates faster for sustained CPU-heavy work and now runs Theo's benchmark every minute internally.",
+      "kind": "reaction",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1193,
+          "text": "The full benchmark run cost about 85 cents on Cloudflare versus $247 on Vercel, mostly bandwidth.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1285,
+      "end": 1438,
+      "title": "V8 garbage collector young generation tuning",
+      "summary": "Kenton had set V8's young generation size in June 2017 for 512 MB environments; that setting caused excess garbage collection. Letting V8 choose freely gave about a 25% boost on the benchmark.",
+      "kind": "reaction",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Cloudflare",
+        "Kenton Varda"
+      ],
+      "claims": [
+        {
+          "t": 1417,
+          "text": "Removing the manual young-space tuning gave about a 25% benchmark boost.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1438,
+      "end": 1756,
+      "title": "OpenNext copies and stream adapter fixes",
+      "summary": "Garbage collection took 10 to 25% of request time due to needless buffer copies in OpenNext, Next and React, including concatenating a whole body just to read its length. Cloudflare filed around 10 PRs and replaced layered Node/web stream adapters with direct byte streams; React 19.2 added web stream support.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OpenNext",
+        "Next.js",
+        "React",
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1756,
+      "end": 1936,
+      "title": "JSON.parse reviver speedup in V8",
+      "summary": "JSON.parse with a reviver was called over 100,000 times per request in the benchmark. Cloudflare upstreamed a V8 patch making it up to 33% faster, landing in V8 14.3 and Chrome 143.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Chrome",
+        "Node.js",
+        "Deno",
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1914,
+          "text": "The V8 patch speeds up JSON.parse with revivers by up to 33%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1936,
+      "end": 2182,
+      "title": "The trigonometry benchmark and Node flag",
+      "summary": "Theo mocks the original benchmark that ran sin and cos 100 million times. The gap came from a V8 compile flag for faster trig enabled in Workers but off in Node for broad platform support; a one-line Node PR enables it.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "Node.js",
+        "V8",
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2182,
+      "end": 2451,
+      "title": "Why benchmarks are hard",
+      "summary": "Cloudflare notes CPU-bound tests don't represent real apps, Workers can't call performance.now to prevent side channel attacks, and hardware generations and noisy neighbors cause correlated noise. Theo praises PlanetScale's benchmarking approach.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "PlanetScale",
+        "Cloudflare",
+        "AWS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2451,
+      "end": 2679,
+      "title": "force-dynamic and time-to-first-byte mistakes",
+      "summary": "Theo had disabled force-dynamic on Cloudflare because results looked broken; OpenNext buffered cachable pages, and his client measured time to first byte. After fixes he still saw Vercel about 2.1x faster for Next while other frameworks got much closer.",
+      "kind": "reaction",
+      "topics": [
+        "verification-and-evals",
+        "web-dev"
+      ],
+      "things": [
+        "OpenNext",
+        "Next.js",
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2612,
+          "text": "After all fixes Next.js was still about 2.1x faster on Vercel than Cloudflare.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2679,
+      "end": 2767,
+      "title": "React SSR NODE_ENV bug",
+      "summary": "Theo's vanilla React SSR bench never set NODE_ENV, so React ran in development mode on Workers. Cloudflare says Workers should set it automatically and updated the test.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2767,
+      "end": 2830,
+      "title": "Remaining work and wrap-up",
+      "summary": "Cloudflare plans more scheduling, V8, Node and OpenNext improvements and invites benchmark repros. Theo thanks the team and says Cloudflare got more viable from his posting.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "OpenNext",
+        "V8",
+        "Node.js"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 136,
+      "name": "Modal",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims GPUs are specified in code, idle GPUs aren't billed, observability shows costs, and new users get $30 monthly credit."
+    }
+  ]
+}

@@ -1,0 +1,706 @@
+{
+  "video": {
+    "id": "oeymZa5TjZo",
+    "title": "AI chat apps are driving me insane",
+    "url": "https://youtu.be/oeymZa5TjZo",
+    "date": "2025-03-08",
+    "duration": 4535,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The frustration with AI UIs"
+      },
+      {
+        "start": 68,
+        "title": "Sponsor: Infinite Red"
+      },
+      {
+        "start": 182,
+        "title": "Claude UI critique"
+      },
+      {
+        "start": 400,
+        "title": "Non-deterministic behavior"
+      },
+      {
+        "start": 523,
+        "title": "Claude settings and navigation"
+      },
+      {
+        "start": 720,
+        "title": "Performance issues in AI apps"
+      },
+      {
+        "start": 860,
+        "title": "Sidebar and rendering bugs"
+      },
+      {
+        "start": 1060,
+        "title": "Memory leaks and DOM nodes"
+      },
+      {
+        "start": 1285,
+        "title": "Design flaws in Claude"
+      },
+      {
+        "start": 1413,
+        "title": "Chat GPT networking quirks"
+      },
+      {
+        "start": 1638,
+        "title": "State management chaos"
+      },
+      {
+        "start": 1838,
+        "title": "The ghost navbar and CSS hacks"
+      },
+      {
+        "start": 2118,
+        "title": "UX design inconsistencies"
+      },
+      {
+        "start": 2339,
+        "title": "Technical debt in UIs"
+      },
+      {
+        "start": 2601,
+        "title": "Comparing search features"
+      },
+      {
+        "start": 2806,
+        "title": "Stress testing AI interfaces"
+      },
+      {
+        "start": 2982,
+        "title": "Resiliency and error handling"
+      },
+      {
+        "start": 3149,
+        "title": "Focus and mission alignment"
+      },
+      {
+        "start": 3315,
+        "title": "Grok and infrastructure focus"
+      },
+      {
+        "start": 3532,
+        "title": "Streaming implementation details"
+      },
+      {
+        "start": 3660,
+        "title": "User responsibility in AI tools"
+      },
+      {
+        "start": 3860,
+        "title": "Reflections on product quality"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Intro to roasting AI chat app UIs",
+      "summary": "Theo says OpenAI and Anthropic build great models but bad apps, teases Claude's old menu with three help buttons out of five, and promises to roast T3 Chat too.",
+      "kind": "intro",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 70,
+      "end": 183,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red is a React Native consultancy that has worked with companies from Zoom to Amazon. Theo calls Jamon a close friend and says Twitch's app would have been better with their help.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "Jamon",
+        "Zoom",
+        "Amazon",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 183,
+      "end": 279,
+      "title": "Claude web UI clutter and scroll quirks",
+      "summary": "Theo switches to Chromium-based Vivaldi for fairness. Claude's UI shows integrations he never uses, its scroll area has a different background color, and the chat header turns into a sticky container.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "Vivaldi"
+      ],
+      "claims": []
+    },
+    {
+      "start": 279,
+      "end": 395,
+      "title": "Claude title delay and empty chat controls",
+      "summary": "Claude doesn't generate a thread title until the stream ends, while T3 Chat titles immediately. Artifacts break on small screens, and the chat controls button holds no actual settings now that the font option moved out of it.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 395,
+          "text": "Claude's share button is text while neighbors are icons, suggesting those features shouldn't be there.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 395,
+      "end": 633,
+      "title": "Claude rename and delete bugs",
+      "summary": "Saving an empty chat name behaves non-deterministically and titles fail to update until refresh. The only way to delete a thread is from inside it, which triggers a full browser refresh, and rename doesn't focus the input.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "Claude",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 512,
+          "text": "Theo doubts Anthropic uses Claude to write its own app because Claude wouldn't write code this bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 633,
+      "end": 724,
+      "title": "Claude settings page full reload",
+      "summary": "Opening settings does a full page refresh instead of SPA navigation. The font setting moved to appearance, with a dyslexic-friendly font Theo likes, and the profile page hides that more content is scrollable.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "Claude"
+      ],
+      "claims": []
+    },
+    {
+      "start": 724,
+      "end": 816,
+      "title": "React Scan breaks, Aiden fixes it live",
+      "summary": "The React Scan extension isn't working, so Theo calls Aiden mid-stream. Theo discloses he is an investor in Aiden's Million.js work, which helps companies like Anthropic catch up on performance.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Scan",
+        "Aiden",
+        "Million.js",
+        "Million Lint",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 816,
+      "end": 927,
+      "title": "Claude strawberry app and sidebar issues",
+      "summary": "Claude builds a little React app to count R's in strawberry. Its hover-triggered left sidebar collides with browser sidebars, the chat list doesn't paginate, and multi-select delete finally exists but is janky.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "Arc",
+        "Brave",
+        "Edge"
+      ],
+      "claims": []
+    },
+    {
+      "start": 927,
+      "end": 1092,
+      "title": "Claude rerenders vs T3 Chat performance",
+      "summary": "React Scan shows Claude rerendering thousands of times, with the sidebar rerendering on every mouse move. T3 Chat's sidebar renders three times, and Theo shows a faster beta highlighter flag, a virtualized sidebar, shift-click delete and double-click rename.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "T3 Chat",
+        "React Scan",
+        "Aiden"
+      ],
+      "claims": [
+        {
+          "t": 955,
+          "text": "Anthropic employees likely don't notice performance issues because they use M4 Max machines.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1092,
+      "end": 1303,
+      "title": "Claude CPU use and DOM node leaks",
+      "summary": "Moving the mouse uses 17 to 20% CPU on Claude versus 1 to 2% on T3 Chat. Claude threads load slowly and leak DOM nodes past 250,000, while T3 Chat stays around 10K nodes and 35 MB despite storing all history locally.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Claude",
+        "T3 Chat",
+        "Dexie",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1234,
+          "text": "T3 Chat once had a similar event listener leak caused by an outdated Dexie dependency.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1303,
+      "end": 1400,
+      "title": "Claude design is good, ownership isn't",
+      "summary": "Theo uses Claude's design as a reference for T3 Chat but says nobody owns product quality, so features get stuffed in anywhere. He finds a z-index bug where a window's X button sits over the chat box.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Claude",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1325,
+          "text": "Claude's designers are strong but the product lacks a leader owning its quality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1400,
+      "end": 1637,
+      "title": "ChatGPT sidebar shifts and pagination bugs",
+      "summary": "ChatGPT's sidebar layout shifts on refresh and the page transfers 6 MB. Conversation pagination now loads 28 at a time instead of 10, requests each page twice, hits too-many-concurrent-requests errors, and duplicates threads because it uses offsets.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "GPT-4o mini",
+        "Sora",
+        "DALL-E"
+      ],
+      "claims": [
+        {
+          "t": 1567,
+          "text": "ChatGPT paginates by offset rather than ID, so new chats from another device cause duplicates when scrolling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1637,
+      "end": 1869,
+      "title": "ChatGPT caching and haunted titles",
+      "summary": "Theo says these problems kept him up at night building T3 Chat. ChatGPT never refetches new chats, caches sidebar data it doesn't use, and thread titles randomly blank out. He offers Sam Altman his number on YC's Bookface.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "OpenAI",
+        "Sam Altman",
+        "Y Combinator",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1869,
+      "end": 2016,
+      "title": "T3 title bug and ChatGPT ghost navbar",
+      "summary": "Theo once broke T3 Chat title generation and gave three free months to everyone who reported it. He criticizes ChatGPT's borderless solid-color top bar that cuts off content, blaming designs made for static Figma screenshots.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "T3 Chat",
+        "Figma"
+      ],
+      "claims": [
+        {
+          "t": 1913,
+          "text": "If you won't put a border on a navbar, don't make it a navbar.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2016,
+      "end": 2246,
+      "title": "ChatGPT streaming, modals and scrolling",
+      "summary": "ChatGPT tries to load language highlighters for partial tokens like 'p' and 'pyth', and T3 Chat on the same model is about three times faster. Settings opens as a modal with a URL hash, and scroll-to-bottom is unreliable.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "T3 Chat",
+        "GPT-4o mini",
+        "Next.js",
+        "Remix",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 2061,
+          "text": "T3 Chat streams about three times faster than ChatGPT on the same model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2246,
+      "end": 2342,
+      "title": "Chat bubble design preferences",
+      "summary": "Theo prefers ChatGPT's pattern of plain page text for responses and a bubble only for the user, also used by T3 Chat and Cursor. He liked Claude's bubble style but not the rest, and ChatGPT's gradient ends in a hard line.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "Claude",
+        "T3 Chat",
+        "Cursor",
+        "Mark"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2342,
+      "end": 2604,
+      "title": "ChatGPT DOM and CSS hacks",
+      "summary": "Inspecting ChatGPT shows every message is a full-width article tag with max-width applied seven layers deep. A hidden overflow box plus margin-top and translateY hacks resize the scroll container at different widths.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "Firefox"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2604,
+      "end": 2794,
+      "title": "o1 Pro failures and search comparison",
+      "summary": "Theo pays $200 a month for o1 Pro. Testing Advent of Code 2023 day 9, o1 Pro and o3-mini threads fail or show no result, and citations don't match. T3 Chat search on Flash is fast, though Perplexity beats both.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "o1 Pro",
+        "o3-mini",
+        "GPT-4o",
+        "Gemini Flash",
+        "Perplexity",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2794,
+          "text": "ChatGPT search is probably better than T3 Chat's and Perplexity is better than both.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2794,
+      "end": 2967,
+      "title": "React Scan on ChatGPT",
+      "summary": "ChatGPT rerenders less than Claude but still constantly, with the share button and DALL-E button rerendering and the stop button's popper provider passing 1,300 renders. Theo hates its completion notification popup.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT",
+        "React Scan",
+        "Claude"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2967,
+      "end": 3128,
+      "title": "Refreshing mid-stream breaks every app",
+      "summary": "Refreshing during an o3-mini stream leaves ChatGPT stuck unable to send, and Claude loses the whole chat history. T3 Chat recovers, but Theo admits retrying hard-deletes instead of soft-deletes, causing a broken UI state he will fix.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "Claude",
+        "T3 Chat",
+        "o3-mini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3128,
+      "end": 3331,
+      "title": "Companies can only have one mission",
+      "summary": "Labs focus on models while T3 Chat focuses on the interface, and Theo built his own sync engine and highlighter and plans to move to TanStack or Remix. He tells startups not to start company YouTube channels and to partner with creators instead.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "theo-channel"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "T3 Chat",
+        "TanStack",
+        "Remix"
+      ],
+      "claims": [
+        {
+          "t": 3195,
+          "text": "A company can't succeed at a secondary mission against someone for whom it's the only goal.",
+          "kind": "claim"
+        },
+        {
+          "t": 3262,
+          "text": "Every company Theo spoke to that started its own YouTube channel regrets it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3331,
+      "end": 3470,
+      "title": "Groq as an aligned partner",
+      "summary": "Groq makes chips for fast inference and offers T3 Chat deals to make its models defaults, using T3 Chat as a showcase. DeepSeek R1 on Groq streams very fast. Theo jokes about training his own model to show how off-mission that would be.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Groq",
+        "DeepSeek R1",
+        "T3 Chat",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3470,
+      "end": 3584,
+      "title": "Grok app and resumable streams",
+      "summary": "xAI's Grok web app handles deep search well, and it's the only AI chat app Theo knows of that resumes a stream properly after refresh.",
+      "kind": "demo",
+      "topics": [
+        "xai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "Grok",
+        "xAI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3539,
+          "text": "Grok is the only AI chat app that properly resumes a stream after refresh.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3584,
+      "end": 3701,
+      "title": "How HTTP streaming of tokens works",
+      "summary": "Grok uses a reconnect endpoint with newline-delimited JSON. Theo shows T3 Chat's single HTTP stream with prefixed lines on DeepSeek V3 via Fireworks and explains why a single request can't resume. He compares paying for better UX to Steam reducing piracy.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Grok",
+        "T3 Chat",
+        "DeepSeek V3",
+        "Fireworks",
+        "Steam"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3701,
+      "end": 3973,
+      "title": "Epic, Fortnite and owning the ecosystem",
+      "summary": "Anthropic earns more from T3 Chat's API bill than from a $20 subscription. Theo argues Fortnite exists to showcase Unreal and that Epic sacrificed iOS revenue to fight Apple's fees, praises Anthropic's MCP as ecosystem investment, and says chat apps are the real moat.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "platforms-and-regulation",
+        "mcp"
+      ],
+      "things": [
+        "Anthropic",
+        "Epic Games",
+        "Fortnite",
+        "Unreal Engine",
+        "PUBG",
+        "Apple",
+        "Tim Sweeney",
+        "MCP",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 3951,
+          "text": "The moat is in chat apps and interfaces rather than model providers; Theo is likelier to switch models than leave Cursor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3973,
+      "end": 4136,
+      "title": "Grok errors and tier list",
+      "summary": "Grok fails to load a message, then Theo ranks the apps: ChatGPT C tier for title and persistence bugs, Claude D tier because it at least fixes things he complains about, and xAI's Grok A tier.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "xai-models"
+      ],
+      "things": [
+        "Grok",
+        "xAI",
+        "ChatGPT",
+        "Claude",
+        "Mark"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4136,
+      "end": 4425,
+      "title": "React Scan stress test on Grok",
+      "summary": "Grok's controlled input rerenders on every keystroke and lags after big pastes, CPU sits near 70% during one generation, and about 50% of his messages hit errors. Theo explains T3 Chat's no-autoscroll behavior and keeps Grok in A tier.",
+      "kind": "demo",
+      "topics": [
+        "xai-models",
+        "web-dev"
+      ],
+      "things": [
+        "Grok",
+        "React Scan",
+        "T3 Chat",
+        "Zig",
+        "Svelte",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 4262,
+          "text": "Theo has heard Grok is better than Claude at obscure languages like Zig and Svelte but wants API access to test it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4425,
+      "end": 4468,
+      "title": "Joke F tier for T3 Chat",
+      "summary": "Theo sarcastically places T3 Chat in F tier, mocking critics who complain it's $8 a month, built by two people, and has no $200 tier or light mode.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4468,
+      "end": 4540,
+      "title": "State of Web Dev AI survey and outro",
+      "summary": "Theo plugs the State of Web Dev AI survey, which takes 10 to 15 minutes and runs until March 10, then signs off.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "State of Web Dev AI"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React Native consultancy that has worked with Zoom and Amazon; Theo vouches for them as friends but describes no project with them."
+    },
+    {
+      "t": 770,
+      "name": "Million",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he is an investor in Aiden's work on Million.js and Million Lint, tools for fixing slow React sites."
+    }
+  ]
+}

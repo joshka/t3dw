@@ -1,0 +1,77 @@
+{
+  "id": "Q4aaynNs59Q",
+  "tldr": "Cursor swapped 500 requests for $20 of API-priced usage; Theo says the costs justify it but the rollout failed.",
+  "watch": "<b>Skim 2:38–27:20</b> for the pricing and cost math",
+  "summary": "Cursor's $20 Pro plan went from 500 fast requests to $20 of model usage at API prices plus unlimited Auto, and heavy agent users hit limits in one to two days and got surprise bills. Theo, a Cursor investor, says cost per message has risen at least 5x as reasoning, agent mode and tool calls arrived, so request-based pricing stopped working. A 30-line change in Claude Code cost him nearly 50 cents. He blames Cursor for calling the plan unlimited, writing a vague announcement and giving no way to see when limits hit. Cursor apologised on July 4 and offered refunds. He says cheaper alternatives won't last and Cursor should have let its top users cost it money, and he calls it a massive, unforgivable fumble.",
+  "points": [
+    {
+      "t": 181,
+      "lead": "Requests became API credit.",
+      "text": "500 fast requests for $20 became $20 of API-priced usage plus unlimited Auto",
+      "detail": "Picking models like Sonnet manually draws down the credit, and heavy agent users ran out in one to two days. A new $200 Ultra tier gives 20x Pro usage."
+    },
+    {
+      "t": 545,
+      "lead": "Reasoning models multiplied costs.",
+      "text": "Output tokens went from a fourth or fifth of T3 Chat's Anthropic bill to half",
+      "detail": "T3 Chat's Anthropic costs about 4x'd when Claude 3.7 shipped with reasoning ([11:23](https://youtu.be/Q4aaynNs59Q?t=683)). Gemini 2.5 Flash with reasoning can be up to 100x more expensive than 2.0 Flash."
+    },
+    {
+      "t": 613,
+      "lead": "Volume discounts are tiny.",
+      "text": "Anthropic offered T3 Chat up to 5% off for a $20K monthly minimum over three months",
+      "detail": "He guesses even Cursor gets maybe 20% at best."
+    },
+    {
+      "t": 728,
+      "lead": "Cost per message kept rising.",
+      "text": "Messages that cost about 3 cents grew with reasoning, agent mode, tool calls and Max mode",
+      "detail": "He estimates the average message has risen at least 5x since Cursor launched ([18:11](https://youtu.be/Q4aaynNs59Q?t=1091)). Cursor moved to cost-based billing so it wouldn't have to cap quality."
+    },
+    {
+      "t": 1091,
+      "lead": "Don't call anything unlimited.",
+      "text": "Only Auto was unlimited, but users assumed every model was",
+      "detail": "He compares it to a buffet where one table is rationed. The original post said the change made plans \"more generous\" and left out the $20 of API usage ([20:28](https://youtu.be/Q4aaynNs59Q?t=1228))."
+    },
+    {
+      "t": 1319,
+      "lead": "No way to see your limit.",
+      "text": "A hidden breakdown showed him at $22 of API cost with no hint of cutoff",
+      "detail": "Cursor says Pro covers about 225 Sonnet 4 requests, but he passed $20 after 148 mostly Sonnet requests ([42:08](https://youtu.be/Q4aaynNs59Q?t=2528)). You also pay for generations you throw away."
+    },
+    {
+      "t": 1568,
+      "lead": "One small change cost 50 cents.",
+      "text": "About 30 lines of UI in Claude Code, even with Haiku doing input parsing",
+      "detail": "At 500 such messages, a $20 Cursor plan would cost Cursor $250."
+    },
+    {
+      "t": 1638,
+      "lead": "Anthropic sets the price.",
+      "text": "Claude Max can give about $3,000 of inference for $200, while others pay API rates",
+      "detail": "Anthropic models are best at tool calls, so nearly every tool depends on them, and even AWS and GCP must charge API rates. He suspects Anthropic is squeezing Cursor because Claude Code's creators left for Cursor, like Amazon undercutting diapers.com."
+    },
+    {
+      "t": 2210,
+      "lead": "The apology offers refunds.",
+      "text": "July 4 post refunds unexpected charges from June 16 to July 4",
+      "detail": "He says the timing wasn't meant to bury it; he was talking with the team as they rushed it out. Refunds reportedly came fast, but shipping pricing before usage visibility was too little too late."
+    },
+    {
+      "t": 2665,
+      "lead": "Switching won't save money.",
+      "text": "Windsurf, Gemini CLI and Claude Code prices are subsidised and temporary",
+      "detail": "\"There is no free lunch.\""
+    },
+    {
+      "t": 2896,
+      "lead": "Let the top 1% cost money.",
+      "text": "Cursor over-corrected against power users, who bring everyone else",
+      "detail": "A $200 tier should be able to spend far more than $200 of inference. A chatter reported $3,000 of Claude Code usage in 14 days on the $200 plan."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,299 @@
+{
+  "video": {
+    "id": "3-W95H5_lX0",
+    "title": "TypeScript just changed forever",
+    "url": "https://youtu.be/3-W95H5_lX0",
+    "date": "2025-03-11",
+    "duration": 1202,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Announcement of Typescript Go"
+      },
+      {
+        "start": 55,
+        "title": "Sponsor: Convex"
+      },
+      {
+        "start": 172,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 359,
+        "title": "Technical implementation"
+      },
+      {
+        "start": 482,
+        "title": "Why not Rust"
+      },
+      {
+        "start": 783,
+        "title": "Roadmap and testing"
+      },
+      {
+        "start": 961,
+        "title": "Future of dev tools"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Microsoft announces native TypeScript type checker port",
+      "summary": "Microsoft announced TypeScript Go, a native port of the TypeScript type checker, not just the compiler. Theo got early access from the TypeScript team and says it is around 10x faster.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "TypeScript Go",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "The Go port of the TypeScript type checker is around 10x faster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 165,
+      "title": "Convex sponsor read",
+      "summary": "Convex is pitched as the missing backend half of a React app, with type-safe functions callable from the client, live sync, and an open source self-hostable option.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Convex",
+        "React",
+        "GraphQL",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 165,
+      "end": 291,
+      "title": "Benchmarks from the announcement and editor impact",
+      "summary": "The VS Code codebase went from 77 seconds to 7.5 seconds and Playwright from 11 seconds to 1.1 seconds, with tRPC 9.1x faster. The port also speeds up editor IntelliSense and moves TypeScript to a standard LSP so other editors like Neovim benefit.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript Go",
+        "Anders Hejlsberg",
+        "VS Code",
+        "Playwright",
+        "tRPC",
+        "LSP",
+        "Neovim"
+      ],
+      "claims": [
+        {
+          "t": 203,
+          "text": "Type checking the VS Code codebase dropped from 77 seconds to 7.5 seconds.",
+          "kind": "claim"
+        },
+        {
+          "t": 269,
+          "text": "Moving TypeScript to a standard LSP means the performance gains reach editors other than VS Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 291,
+      "end": 360,
+      "title": "Theo's own local benchmark runs",
+      "summary": "Compiled locally, the TypeScript codebase checked in 1.56 seconds of user time versus about 60 seconds with the old TSC, and Playwright took 0.5 seconds versus about 4. The port reported 213 errors on Playwright versus 190 from the official checker.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript Go",
+        "Playwright"
+      ],
+      "claims": [
+        {
+          "t": 338,
+          "text": "The new checker consistently hits about a 10x performance win in his tests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 360,
+      "end": 497,
+      "title": "Go code mirrors the original TypeScript",
+      "summary": "The 50,000+ line, 3 MB checker.ts file's functions like getTypeOfSymbol look nearly identical in Go. Most of the code was ported by a script and then fixed by hand, so the big win came without any perf optimization.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript Go",
+        "Go"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "The TypeScript team picked Go because it allowed a near line-for-line port with native performance and concurrency.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 497,
+      "end": 702,
+      "title": "Why Go: syntax, flexible types, parallelism",
+      "summary": "Go has JS-like syntax, flexible structures matching JS's dynamic objects, and built-in parallelism with shared memory, unlike JS web workers that serialize JSON. Over 50% of the speedup comes from parallel type checking, which rechecks files redundantly and dedupes errors yet still uses about 50% less memory than the JS version.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Go",
+        "Rust",
+        "V8",
+        "Node.js",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 497,
+          "text": "Go is probably the right language for most JavaScript build and dev tooling.",
+          "kind": "claim"
+        },
+        {
+          "t": 658,
+          "text": "More than half of the performance win comes from parallel type checking.",
+          "kind": "claim"
+        },
+        {
+          "t": 679,
+          "text": "The Go version uses about 50% less memory than the JS version without memory optimization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 702,
+      "end": 789,
+      "title": "Garbage collection suits a compiler",
+      "summary": "Rust's manual memory management and borrow checker make code harder to write, while a GC lets compiler code be simpler and greedier. GC pauses hurt web server latency but don't matter for a multi-second compile.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Go"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "Garbage collection is a good fit for compilers since latency at any given moment doesn't matter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 789,
+      "end": 923,
+      "title": "TypeScript team's reasons for not using Rust",
+      "summary": "Ryan from the TypeScript team says Rust attempts either had bad perf/ergonomics trade-offs or required custom GC with lots of unsafe code, and a Rust rewrite could take years and be incompatible versus a usable Go port in a year. Theo mocks the flood of why-not-Rust comments and says Rust concurrency would be miserable here.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Go",
+        "C#",
+        "Tokio",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 855,
+          "text": "A Go port could be usable in about a year while a Rust rewrite could take years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 923,
+      "end": 1041,
+      "title": "Release timeline and TypeScript 6 and 7 roadmap",
+      "summary": "A CLI preview of native TSC is expected by mid 2025 and full project build plus language service by end of year. JSX isn't supported yet; TypeScript 6.0 adds deprecations to align with the Go version and TypeScript 7 switches to Go by default.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript Go",
+        "TypeScript 6.0",
+        "TypeScript 7",
+        "JSX",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 923,
+          "text": "A native TSC preview should be installable by mid 2025 with full language service by end of 2025.",
+          "kind": "prediction"
+        },
+        {
+          "t": 994,
+          "text": "TypeScript 7 will be the version that moves to Go by default.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1041,
+      "end": 1205,
+      "title": "Future dev tools in the AI era",
+      "summary": "Because AI models know little about new APIs, Theo expects tools that speed up existing syntax, like the React compiler, uv and Mojo, rather than new languages. Type checks dropping from 30+ seconds to under 3 make them practical for AI agents checking their work.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "React compiler",
+        "uv",
+        "Mojo",
+        "Anders Hejlsberg",
+        "Daniel Rosenwasser"
+      ],
+      "claims": [
+        {
+          "t": 1113,
+          "text": "Future dev tools will improve existing languages and syntax rather than introduce new ones because AI is trained on existing code.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1158,
+          "text": "Faster type checking makes it practical for AI agents to verify changes in large codebases.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Backend for React apps with type-safe server functions callable from the client, live sync, and open source self-hosting to avoid lock-in."
+    }
+  ]
+}

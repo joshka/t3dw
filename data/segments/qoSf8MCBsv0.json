@@ -1,0 +1,325 @@
+{
+  "video": {
+    "id": "qoSf8MCBsv0",
+    "title": "I never thought I'd see them do this...",
+    "url": "https://youtu.be/qoSf8MCBsv0",
+    "date": "2025-02-04",
+    "duration": 1403,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to TS 5.8"
+      },
+      {
+        "start": 61,
+        "title": "Sponsor: PostHog"
+      },
+      {
+        "start": 133,
+        "title": "Conditional return type checking"
+      },
+      {
+        "start": 551,
+        "title": "Node.js module support"
+      },
+      {
+        "start": 596,
+        "title": "Erasable syntax and type stripping"
+      },
+      {
+        "start": 1187,
+        "title": "Library replacement flag"
+      },
+      {
+        "start": 1231,
+        "title": "Computed property names"
+      },
+      {
+        "start": 1292,
+        "title": "Performance and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 56,
+      "title": "TypeScript 5.8 beta announcement",
+      "summary": "TypeScript 5.8 went into beta, and one feature in it removes TypeScript-only syntax that adds behavior JS doesn't have. TypeScript is at its best when it describes what JS already does.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 43,
+          "text": "TypeScript is at its worst when it adds features that don't exist in JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 56,
+      "end": 131,
+      "title": "PostHog sponsor read",
+      "summary": "PostHog is open source and self-hostable, and 90% of companies fit its free tier. Theo has used it for over three years for analytics, feature flags and surveys.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 131,
+      "end": 314,
+      "title": "Function overloads for input-dependent return types",
+      "summary": "TypeScript skips semver, so 5.9 will be followed by 6.0. In the playground, a showQuickPick function returns string or string[] depending on selection kind, and getting precise types takes hand-written overload signatures that must stay in sync.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 153,
+          "text": "5.8 is one of the biggest TypeScript releases in a while despite the minor version number.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 314,
+      "end": 467,
+      "title": "Checked returns for conditional types",
+      "summary": "A conditional return type alone errors on each return unless you add type assertions. In 5.8 the compiler narrows generic parameters with control flow analysis, so an exhaustive conditional type with a never fallback infers Promise<string> for single selection.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 402,
+          "text": "TypeScript 5.8 supports a limited form of checking return statements against generic conditional return types.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 467,
+      "end": 556,
+      "title": "Interface-indexed return types for library authors",
+      "summary": "The feature mostly helps authors of component libraries and SDKs. The cleaner form maps selection kinds to return types in an interface and indexes into it, though narrowing several layers deep still fails.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 516,
+          "text": "The interface-lookup pattern for conditional returns is more ergonomic than chained conditional types and worth adopting.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 556,
+      "end": 597,
+      "title": "require of ESM under nodenext",
+      "summary": "--module nodenext now allows require() of ECMAScript modules, which helps people mixing import and require as Bun and Node allow. A new node18 module mode gives a stable reference for projects pinned to Node 18.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Node.js",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 597,
+      "end": 797,
+      "title": "Node type stripping fails on enums",
+      "summary": "After installing Node 23 with fnm, a .ts file runs in Node with no flags by stripping types. An enum breaks it because it can't be deleted, and enum members resolve to numbers like 0, which makes truthiness checks fail.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Node.js",
+        "fnm",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 786,
+          "text": "Generally don't use enums.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 696,
+          "text": "Node now runs plain TypeScript files without a flag by stripping types.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 797,
+      "end": 901,
+      "title": "erasableSyntaxOnly and the import alias catch",
+      "summary": "The new erasableSyntaxOnly option bans TypeScript syntax with runtime semantics, including enums, namespaces, modules and class parameter properties. Theo is sorry to lose import path aliases from tsconfig, which still need a build step for browsers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 879,
+          "text": "Theo plans to turn on erasableSyntaxOnly in many of his projects.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 901,
+      "end": 1059,
+      "title": "TS Blank Space and zero-build source maps",
+      "summary": "Bloomberg's TS Blank Space replaces type syntax with whitespace so line and column numbers match the original source. Combined with erasableSyntaxOnly, you get working error locations with no compiler and no source maps. Amaro is another tool doing similar work.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TS Blank Space",
+        "Amaro",
+        "Bloomberg",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 969,
+          "text": "Source maps get slow and buggy in large codebases, especially when mapping through both bundling and TS-to-JS.",
+          "kind": "claim"
+        },
+        {
+          "t": 1037,
+          "text": "The TypeScript team is getting ahead of ecosystem tools by adding minimal options that make them work together.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1059,
+      "end": 1175,
+      "title": "Replacing enums with as const arrays",
+      "summary": "With the flag on, the enum gets a compile error. Swapping it for a const string array with as const and a derived type gives the same type safety, and Node runs the file with no flags.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Node.js"
+      ],
+      "claims": [
+        {
+          "t": 1153,
+          "text": "Use an as const string array instead of enums for a fixed set of values.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1175,
+      "end": 1286,
+      "title": "libReplacement flag and computed property names",
+      "summary": "The libReplacement flag can be turned off so TypeScript stops looking up and watching node_modules for replacement lib packages. Computed property names in classes are now preserved in declaration files as written.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1198,
+          "text": "Turn off libReplacement if you don't use it to avoid the lookup and watch cost.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1264,
+          "text": "Much of this release makes TypeScript emit exactly what you wrote, behaving more like JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1286,
+      "end": 1353,
+      "title": "Editor and compile performance optimizations",
+      "summary": "TypeScript now avoids array allocations when normalizing paths and skips revalidating tsconfig options on edits that don't change project structure. Theo expects big wins for monorepos, though no numbers were published.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1332,
+          "text": "Skipping options revalidation should be a significant performance gain for giant codebases and monorepos.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1353,
+      "end": 1410,
+      "title": "Behavior changes, release plan and wrap-up",
+      "summary": "Updated DOM lib types may cause new type errors. A release candidate is due in a few weeks with stable soon after, and the release moves TypeScript toward minimal type definitions over special syntax.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1374,
+          "text": "A 5.8 release candidate will arrive in the next few weeks with a stable release soon after.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 56,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used it over three years for analytics, feature flags and surveys, replaced about eight tools, and adds it to all his major projects."
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "video": {
+    "id": "xFVh9beupwo",
+    "title": "I changed databases again (please learn from my mistakes)",
+    "url": "https://youtu.be/xFVh9beupwo",
+    "date": "2025-05-18",
+    "duration": 4260,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and sponsorship"
+      },
+      {
+        "start": 189,
+        "title": "Legacy database architecture"
+      },
+      {
+        "start": 690,
+        "title": "Migration goals and benefits"
+      },
+      {
+        "start": 827,
+        "title": "Technical challenges of sync"
+      },
+      {
+        "start": 1091,
+        "title": "Evaluation of database options"
+      },
+      {
+        "start": 1351,
+        "title": "Implementing Convex"
+      },
+      {
+        "start": 1838,
+        "title": "Application code rewrite"
+      },
+      {
+        "start": 2424,
+        "title": "Data migration process"
+      },
+      {
+        "start": 3032,
+        "title": "Debugging the migration"
+      },
+      {
+        "start": 3570,
+        "title": "Conclusion and reflections"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 95,
+      "title": "Intro to the fourth database migration",
+      "summary": "Theo moved T3 Chat to Convex, his fourth database change. He calls it a four-day debugging nightmare that was mostly not Convex's fault, mentions a broken 11:50 p.m. Friday ship and Brave browser patches, and says the goal was to unblock his team.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Brave"
+      ],
+      "claims": []
+    },
+    {
+      "start": 95,
+      "end": 188,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS handles enterprise SSO, SAML and Okta setup through an admin link that customers configure themselves. The link can be generated via the SDK, and the first 1 million users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "Microsoft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 188,
+      "end": 437,
+      "title": "Original local-first setup with Dexie and Redis",
+      "summary": "T3 Chat launched storing everything in IndexedDB through Dexie, then synced it as a gzipped SuperJSON blob in Upstash Redis. Users pasting huge docs broke the blob, so he split threads and messages into per-user Redis keys, which fell apart on page load queries.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dexie",
+        "IndexedDB",
+        "Upstash",
+        "Redis",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 255,
+          "text": "An IndexedDB instance allows only one connection, so other tabs must coordinate through message passing.",
+          "kind": "claim"
+        },
+        {
+          "t": 322,
+          "text": "Hundreds of threads with tens of messages each gzipped to only about 600 KB.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 437,
+      "end": 668,
+      "title": "PlanetScale schema storing opaque JSON blobs",
+      "summary": "On PlanetScale with Drizzle, messages and threads were stored as a SuperJSON data string with almost no mapped columns, since the client defined the real shape. Delete persistence was rewritten five or six times and never fully worked, and IndexedDB caused race conditions in Safari.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Drizzle",
+        "SuperJSON",
+        "Dexie",
+        "IndexedDB",
+        "Safari"
+      ],
+      "claims": [
+        {
+          "t": 486,
+          "text": "SuperJSON bloat likely meant storing about 4x more data than necessary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 668,
+      "end": 990,
+      "title": "Requirements for the new data layer",
+      "summary": "He wanted off IndexedDB, a single source of truth instead of split-brain schemas with client-side Dexie migrations, good optimistic updates, resumable streams, and a server that is the source of truth. He demos how refreshing during an R1 generation loses the message, and recalls users editing local storage to try to get Claude for free.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "IndexedDB",
+        "Dexie",
+        "DeepSeek R1",
+        "OpenRouter",
+        "Vercel",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 787,
+          "text": "Zero does not fit T3 Chat's needs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 990,
+      "end": 1100,
+      "title": "Signed-out support and unblocking the team",
+      "summary": "Most sync solutions assume a signed-in user, so good signed-out experiences became essential. A home-grown sync engine meant features like synced preferences and pinned models stalled because every data change touched the sync layer he alone maintained.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1100,
+      "end": 1330,
+      "title": "Why Zero was rejected",
+      "summary": "Zero from the Replicache team required Postgres, self-hosted websocket infrastructure, and defining schema and permissions in several places. Walking through the zbugs example, he finds it improved but still a large pile of code that would not solve split brain or unblock the team.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zero",
+        "Replicache",
+        "Postgres",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1308,
+          "text": "After moving to Convex, excluding generated code, he ended up with less and more maintainable code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1330,
+      "end": 1422,
+      "title": "Accepting the need for an application database",
+      "summary": "He compares application databases to analytics stores like ClickHouse and BigQuery: each is specialized. Convex solved his list including signed-out sessions, at the cost of harder analytics queries than MySQL.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "ClickHouse",
+        "BigQuery",
+        "MySQL",
+        "Postgres"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1422,
+      "end": 1681,
+      "title": "Streaming tokens through a sync engine",
+      "summary": "He shows SSE token chunks in the network tab, then shows Convex sending the full message and thread query state on every update. Because the sync engine reruns queries instead of diffing rows, per-token updates send quadratic amounts of data.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Zen Browser",
+        "Firefox",
+        "DeepSeek R1"
+      ],
+      "claims": [
+        {
+          "t": 1660,
+          "text": "Storing individual tokens as rows is not viable given billions of tokens generated on T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1681,
+      "end": 1841,
+      "title": "Hybrid SSE plus chunked database writes",
+      "summary": "Writing to the DB in chunks every half second makes streaming look chunky, so T3 Chat streams SSE to the client for optimistic rendering while the server writes chunked updates to Convex as the source of truth. Refreshing mid-generation now recovers the message.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Gemini 2.0 Flash",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1841,
+      "end": 2183,
+      "title": "Legacy title generation glue code",
+      "summary": "Titles come from Gemini 2.0 Flash Lite. The old flow piped title metadata through custom SSE event types into Dexie, in a 619-line create-message file and a 300-line process-request function. The new create-message file is under half the size.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Gemini 2.0 Flash Lite",
+        "Dexie",
+        "Vercel AI SDK",
+        "neverthrow",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1863,
+          "text": "Uncle Bob is wrong that making the database the source of truth is bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2183,
+      "end": 2393,
+      "title": "Server mutations and reactive Convex queries",
+      "summary": "Title updates are now a single Convex mutation from the server, and message content updates every 500 ms via a TypeScript mutation that checks user ownership through an index. Convex tracks what each query read, so clients get updates with no extra sync code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2393,
+      "end": 2596,
+      "title": "Rewrite pain, merge conflicts and fork button",
+      "summary": "The migration was effectively a rewrite of the core client code, including a four-hour merge conflict across 30-something files. Forking now runs on the server and is no longer instant. The PR had 140+ commits, 5,200 lines added and 3,300 removed.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 2551,
+          "text": "Commit Convex's generated code because it makes life easier.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2596,
+      "end": 2866,
+      "title": "New schema, IDs and migration pipeline",
+      "summary": "User-defined thread IDs are combined with user ID, sessions support signed-out users with a claim flow on sign-in. Migration pulls PlanetScale data in chunks of 500 threads or about 100 messages per Convex mutation, and access-token cookies had to become non-HttpOnly for the websocket handshake.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PlanetScale",
+        "Dexie"
+      ],
+      "claims": [
+        {
+          "t": 2755,
+          "text": "Nobody really uses HttpOnly cookies for websocket auth.",
+          "kind": "claim"
+        },
+        {
+          "t": 2777,
+          "text": "The move is not because PlanetScale is bad; he needed a websocket sync engine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2866,
+      "end": 3029,
+      "title": "Convex dashboard live sync demo",
+      "summary": "Deleting his has-migrated row in the Convex dashboard instantly re-triggers the migration modal, and editing a seals thread title in the dashboard updates the UI immediately. He shows the migration hook and the reload-on-OK button.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "tRPC",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3029,
+      "end": 3235,
+      "title": "Friday night ship and infinite migration loop",
+      "summary": "He shipped at 11:39 p.m. Friday and users got stuck seeing migration complete repeatedly, so he reverted. Friday night is the lowest-traffic time, which limited impact. He suspected cookies and found Brave turns cookies with max-age but no expires into session cookies.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Brave",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3073,
+          "text": "Shipping on Friday night was a good decision because it is T3 Chat's lowest traffic point.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3235,
+      "end": 3416,
+      "title": "Beta opt-in flow and Brave websocket fix",
+      "summary": "Users opt into beta.t3.chat from settings via an encrypted cookie bundle passed as a query param. His posting pushed Brave to fix a websocket close bug open since 2021 that Chris McCord had reported for Phoenix LiveView.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Brave",
+        "Chris McCord",
+        "Phoenix LiveView",
+        "Elixir",
+        "Brendan Eich",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3416,
+      "end": 3644,
+      "title": "Suspecting the Convex query cache",
+      "summary": "With the DB showing has-migrated true, he blamed Convex's query cache and added cache-busting random keys and heavy logging. Most users cleared cookies and lost the repro, but user Leo spent over an hour sending logs and cookies.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3644,
+      "end": 3902,
+      "title": "Root cause in OpenAuth subject IDs",
+      "summary": "Following advice to use the JWT subject, users from T3 Chat's first two weeks still had sessions where OpenAuth set subject to a user-colon ID instead of the Google ID, a behavior fixed in a later version. He now reads properties ID from the JWT, and warns against rolling your own auth.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "OpenAuth",
+        "Dax",
+        "Convex",
+        "Mark",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3880,
+          "text": "Don't roll your own auth; he would gladly have paid 8 grand a month to avoid this.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3902,
+      "end": 4085,
+      "title": "Search indexing issue and verdict on Convex",
+      "summary": "User-driven migration added about 50,000 rows per second of large messages, overwhelming Convex's full-text search index, so the index was removed temporarily. He says Convex will be cheaper and more reliable, and every original requirement is now met.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "TanStack DB",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 4017,
+          "text": "Convex will be cheaper than the current DB setup.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 4085,
+      "end": 4200,
+      "title": "Vercel resumable-stream package plan",
+      "summary": "Vercel's resumable-stream library stores streams in Redis by identifier. With Convex holding a resumable stream ID field on messages, he plans tokenized resumable streams in about 10 lines and to stop the 500 ms updates.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Redis",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 4154,
+          "text": "He plans to add a resumable stream ID to messages later this week.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 4200,
+      "end": 4270,
+      "title": "Outro and lessons learned",
+      "summary": "He would start on Convex if starting over, teases a video on giving up local-first, says Convex did not pay him and he wants to invest. Don't migrate databases four times.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 4200,
+          "text": "Starting from scratch, he would build on Convex.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 95,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Enterprise SSO, SAML and identity provider setup via a self-serve admin link generated through the SDK, free up to 1 million users."
+    }
+  ]
+}

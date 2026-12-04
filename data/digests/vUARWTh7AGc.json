@@ -1,0 +1,77 @@
+{
+  "id": "vUARWTh7AGc",
+  "tldr": "Vite+ adds paid licensing on top of free Vite tools, and Theo doubts anyone will buy it.",
+  "watch": "<b>Skim 30:47–45:40</b> for the licensing and why he thinks it won't sell",
+  "summary": "Void Zero, the VC-backed company Evan You runs, announced Vite+, a paid source-available layer that adds lint, format, test, library bundling, scaffolding, a monorepo task runner with caching, and GUI devtools on top of Vite. It will be free for individuals, open source and small businesses, with a flat fee for startups and custom enterprise pricing. Vite, Vitest, Rolldown and OXC stay MIT forever, though Theo expects the UI and monorepo parts won't be. He argues Rust tooling paid for by a company makes sense now that ESLint's decade of community work settled what a linter needs, but source-available code kills the reason to contribute. He wants it to succeed and doubts it will sell, because the pitch is a long list of paper cuts and companies with money have already solved these problems.",
+  "points": [
+    {
+      "t": 245,
+      "lead": "Vite gains many new commands.",
+      "text": "lint, fmt, test, lib, new, run, install, plus a GUI devtools layer",
+      "detail": "vite install picks the right package manager like Antfu's ni, since Corepack is being removed in Node.js 26. Theo is skeptical of GUI dev tools after failed attempts in Rails and Laravel."
+    },
+    {
+      "t": 505,
+      "lead": "Linting and formatting come from OXC.",
+      "text": "Oxlint has 600 ESLint-compatible rules and is up to 100x faster than ESLint",
+      "detail": "Type-aware linting via tsgolint runs 20 to 40 times faster than ESLint plus TypeScript. Oxfmt claims 99%+ Prettier compatibility, and Theo says he doesn't need more control than Prettier."
+    },
+    {
+      "t": 600,
+      "lead": "vite lib replaces tsup.",
+      "text": "tsdown turns out to be a TypeScript wrapper around Rolldown, which he mocks",
+      "detail": "Egoist built tsup on esbuild for himself, and it became far more essential than he intended."
+    },
+    {
+      "t": 736,
+      "lead": "vite run caches builds like Turborepo.",
+      "text": "Reportedly saved Descript $20,000 in build time",
+      "detail": "He trusts the Vite devtools more because Antfu now works on them full time, though he cares more about user bundle size than node_modules size ([18:20](https://youtu.be/vUARWTh7AGc?t=1100))."
+    },
+    {
+      "t": 1236,
+      "lead": "Rust fits when a paid team owns it.",
+      "text": "JS let outsiders like him fix Vite's URL parsing, Rust trades that for speed",
+      "detail": "ESLint's decade of iteration worked out what a linter needs, so Oxlint can skip that and be built in Rust ([27:10](https://youtu.be/vUARWTh7AGc?t=1630))."
+    },
+    {
+      "t": 1461,
+      "lead": "Source available kills contributions.",
+      "text": "If your company drops the license, you lose access to code you wrote",
+      "detail": "Egoist has about 35 sponsors despite tsup's importance. Oxlint's devs are now paid by VC money, and VCs expect around 100x returns ([30:08](https://youtu.be/vUARWTh7AGc?t=1808))."
+    },
+    {
+      "t": 1878,
+      "lead": "Core tools stay MIT forever.",
+      "text": "Free for individuals, open source and small businesses, paid for startups and enterprises",
+      "detail": "Theo expects the UI and monorepo parts probably won't be MIT. Exact tier thresholds come closer to launch."
+    },
+    {
+      "t": 1993,
+      "lead": "Open tools usually beat closed ones.",
+      "text": "Linux over Unix, Git over BitKeeper, VS Code over Sublime Text",
+      "detail": ""
+    },
+    {
+      "t": 2084,
+      "lead": "Vite+ lacks a short pitch.",
+      "text": "AG Grid's value is obvious instantly, Vite+ needs a long feature list",
+      "detail": "After 80+ sponsors, he can't explain Vite+ in one to three sentences. It's also unclear at what point a company would adopt it ([38:31](https://youtu.be/vUARWTh7AGc?t=2311))."
+    },
+    {
+      "t": 2401,
+      "lead": "The demo fixes paper cuts.",
+      "text": "Cached installs, dependency checks before commands, bundled DTS files",
+      "detail": "He calls these real improvements but too small to sell, and advises cutting the pitch to the top three hair-on-fire features."
+    },
+    {
+      "t": 2655,
+      "lead": "The buyers have already solved this.",
+      "text": "Companies with money solved it, those without lack budget",
+      "detail": "He thinks monorepos at big companies are the one real problem worth focusing on, and he hopes he's wrong."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

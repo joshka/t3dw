@@ -1,0 +1,59 @@
+{
+  "id": "JZ_P5iYhiA4",
+  "tldr": "CSS now has an if() function, which Theo loves, though he's sticking with Tailwind for now.",
+  "watch": "<b>Skim 7:37–16:06</b> for the button demo and his status/overdue edit",
+  "summary": "CSS gained an if() function, landing in Chrome 137. Una's demo casts a card's data-status attribute into a custom property with attr(), then uses if() with style queries to set border, background and grid column, working like a switch statement. A new reading-flow property keeps screen readers in grid column order when cards move. Theo prefers if() to pseudo-class rules because conditions are checked in the order written, so reordering rules can't silently break styles. He edited the demo so overdue cards get a red border unless they're complete. He's excited about it and about inline styles, but says he'll stick with Tailwind because his team and AI agents are good at it.",
+  "points": [
+    {
+      "t": 199,
+      "lead": "if() ships in Chrome 137.",
+      "text": "Custom property values and style queries decide which value a property gets",
+      "detail": "Una's cards read data-status with attr() cast to a custom identifier, then set border color, background and grid column per status. Theo says it is \"almost a switch statement\"."
+    },
+    {
+      "t": 366,
+      "lead": "reading-flow fixes screen reader order.",
+      "text": "Setting it to grid columns makes screen readers follow the visual column order",
+      "detail": "Moving cards between columns by status used to break accessibility because visual order no longer matched DOM order."
+    },
+    {
+      "t": 479,
+      "lead": "Hover and active become properties.",
+      "text": "A demo registers hover, focus-visible and active as global custom properties for if() to check",
+      "detail": "The button background picks a color with if() checks on active, focus-visible, then hover, plus a width-based size function."
+    },
+    {
+      "t": 621,
+      "lead": "Pseudo-class order breaks easily.",
+      "text": "With :hover and :active rules the last one wins, so swapping them breaks clicking",
+      "detail": "In an if() each condition is checked in order inside one rule, so a stray class elsewhere can't override it."
+    },
+    {
+      "t": 688,
+      "lead": "Less need for frameworks.",
+      "text": "if() makes browser primitives composable and works in inline styles",
+      "detail": "He says it removes trouble with class names and Tailwind merge. It can also branch on OKLCH support or pointer type instead of media query wrappers ([12:37](https://youtu.be/JZ_P5iYhiA4?t=757))."
+    },
+    {
+      "t": 805,
+      "lead": "The old way repeats the class four times.",
+      "text": "Attribute selectors need the card class once for shared styles and once per status",
+      "detail": ""
+    },
+    {
+      "t": 853,
+      "lead": "Mixing conditions in one if().",
+      "text": "Overdue cards get a red border unless complete, controlled by condition order",
+      "detail": "Checking status complete first, then overdue, then pending lets completion take priority over overdue."
+    },
+    {
+      "t": 1012,
+      "lead": "Still staying on Tailwind.",
+      "text": "His team and AI agents are good at it, though inline styles just got better",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

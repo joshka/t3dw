@@ -1,0 +1,65 @@
+{
+  "id": "mMQCLQTky34",
+  "tldr": "Slow server component apps come from missing loading states, and one loading.tsx file fixes most of it.",
+  "watch": "<b>Watch 19:35–38:52</b> for the demo and fix",
+  "summary": "Dax posted that server component apps feel slow, with page navigations near one second. Theo blames developers who don't understand servers more than the Next.js or React teams. Single page apps feel fast because the clicked element changes right away, even when full content takes seconds. With server components, any dynamic route needs a server round trip, and without a loading state the user sees nothing until it finishes. In his demo a forced-dynamic page took 576 ms with no feedback, and adding one loading.tsx file made the sidebar respond instantly. He says server components done right get SPA-speed first response with near MPA full load times, and Dax's demo could have been fixed with that one file.",
+  "points": [
+    {
+      "t": 700,
+      "lead": "Feedback beats full load time.",
+      "text": "Apps with 3 to 6 second loads felt fine because the page changed within 0.013s",
+      "detail": "The change has to show where the user clicked, or they click again. Under 50 ms feels really fast and over 150 ms feels unresponsive ([15:04](https://youtu.be/mMQCLQTky34?t=904))."
+    },
+    {
+      "t": 1039,
+      "lead": "Server components need a CDN.",
+      "text": "Hosting an RSC Next.js app on Docker without one performs worse than an SPA",
+      "detail": "Every uncached navigation goes back to the server, so instant navigations are lost on dynamic pages."
+    },
+    {
+      "t": 1175,
+      "lead": "One dynamic page took 576 ms.",
+      "text": "Static pages loaded instantly from the JS bundle with no network requests",
+      "detail": "He forced the first page dynamic and added a 400 ms wait to mimic real API and database latency. RSC acts like an SPA when it can and an MPA when it should."
+    },
+    {
+      "t": 1402,
+      "lead": "Adding loading.tsx fixes it.",
+      "text": "The sidebar highlight changes the moment he clicks",
+      "detail": "At build time Next.js walks the route tree, and when it hits dynamic children it falls back to the nearest loading file or Suspense boundary to build a static shell."
+    },
+    {
+      "t": 1864,
+      "lead": "Suspense in the layout isn't enough.",
+      "text": "Works on refresh, but client navigation still blocks since layouts don't rerun on the client",
+      "detail": "Turning on experimental PPR and dynamic IO didn't help. Moving the Suspense boundary into the page component made navigation immediate ([34:33](https://youtu.be/mMQCLQTky34?t=2073))."
+    },
+    {
+      "t": 2165,
+      "lead": "Dax's demo needed one file.",
+      "text": "TypeScript can't warn that a dynamic component lacks a loading state above it",
+      "detail": "He has considered a build or lint plugin that errors on unexpected dynamic routes, using the static/dynamic/PPR markers in Vercel's build output ([37:12](https://youtu.be/mMQCLQTky34?t=2232))."
+    },
+    {
+      "t": 2299,
+      "lead": "He expects PPR to become default.",
+      "text": "Announced about two years ago, Vercel still hesitates to recommend it",
+      "detail": "Lee says PPR waits on getting use cache and dynamic IO right ([43:10](https://youtu.be/mMQCLQTky34?t=2590))."
+    },
+    {
+      "t": 2435,
+      "lead": "MPA vs SPA vs naive RSC timings.",
+      "text": "MPA 0.7s with no early response, SPA 2.5s but responds in 0.05s, naive RSC 1.2s",
+      "detail": "An RSC app built by someone who understands the backend gets SPA-speed first response and close to MPA full content time ([45:32](https://youtu.be/mMQCLQTky34?t=2732))."
+    },
+    {
+      "t": 2937,
+      "lead": "Browser loading bars are bad UX.",
+      "text": "Disagrees with HTMX, users rage click when the browser is the only indicator",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

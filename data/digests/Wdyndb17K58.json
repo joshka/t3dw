@@ -1,0 +1,71 @@
+{
+  "id": "Wdyndb17K58",
+  "tldr": "Theo treats Stripe webhooks as a signal to refetch state into a KV store, and lists Stripe's traps.",
+  "watch": "<b>Skim 7:25–19:10</b> for the code walkthrough",
+  "summary": "Setting up Stripe was the biggest pain point in building T3 Chat, worse than auth, so Theo published a repo called my stripe recommendations. Stripe's API can't be queried by your own user ID, is rate limited to 100 reads and 100 writes a second, and takes 3 to 10 seconds per call. Its webhooks arrive out of order with partial data. His approach ignores webhook payloads and uses each event to refetch the customer's subscription into a KV store. He creates the Stripe customer before checkout and syncs again on the success page. He also warns about double subscriptions, Cash App Pay scammers and price IDs that differ between dev and prod, and he thinks Polar is a good alternative.",
+  "points": [
+    {
+      "t": 270,
+      "lead": "Stripe's API can't be your source.",
+      "text": "No lookup by your user ID, 100 reads and 100 writes per second, 3 to 10 second calls",
+      "detail": "Stripe's recommended webhooks can arrive out of order and carry partial data, and checkouts can happen before a customer exists."
+    },
+    {
+      "t": 445,
+      "lead": "Use webhooks only as triggers.",
+      "text": "Verify the signature, return 200 right away, then refetch the customer's latest subscription",
+      "detail": "He uses waitUntil to respond fast, filters to allowed events, and throws if there's no customer ID. One function, update KV with latest stripe data, does all the syncing."
+    },
+    {
+      "t": 627,
+      "lead": "Check paid status from a KV store.",
+      "text": "User ID maps to customer ID, customer ID maps to subscription state, using Upstash",
+      "detail": "A sync takes 3 to 4 seconds, so state is at most about 4 seconds behind Stripe. His getSubTier returns Pro only when the status is active."
+    },
+    {
+      "t": 831,
+      "lead": "Create the customer before checkout.",
+      "text": "Tag it with user ID and email, store it in KV, always pass it to checkout",
+      "detail": "Also put a user identifier in subscription_data metadata. Without a customer ID, Stripe makes a temporary one at checkout and one user can end up with five. The whole checkout action is 75 lines."
+    },
+    {
+      "t": 1034,
+      "lead": "Sync on the success redirect.",
+      "text": "The /success page calls the same sync function before redirecting to /chat",
+      "detail": "Otherwise users back from checkout can still look free tier because the webhooks haven't arrived."
+    },
+    {
+      "t": 1168,
+      "lead": "Limit customers to one subscription.",
+      "text": "About five T3 Chat users got two active subs, the setting is off by default",
+      "detail": "It's under settings, checkout and payment links, subscriptions. Stripe's usage endpoint also sums calls within a 5-minute window but overwrites the total outside it ([20:14](https://youtu.be/Wdyndb17K58?t=1214))."
+    },
+    {
+      "t": 1281,
+      "lead": "Turn off Cash App Pay.",
+      "text": "16 of about 17 Cash App Pay checkouts on T3 Chat were scammers",
+      "detail": "It redirects to the success URL before payment, and many services assume that means the user paid."
+    },
+    {
+      "t": 1372,
+      "lead": "Price IDs differ between dev and prod.",
+      "text": "They need environment variables and a redeploy whenever tiers change",
+      "detail": ""
+    },
+    {
+      "t": 1440,
+      "lead": "Polar is a simpler option.",
+      "text": "Open source, built on Stripe, 4% plus 40 cents against Stripe's 3% plus 30 cents",
+      "detail": "Stripe acquired Lemon Squeezy, and its founder is now working with Theo on fixing these problems. He says he'd probably have picked Polar for T3 Chat with a closer look."
+    },
+    {
+      "t": 1600,
+      "lead": "Clerk's Stripe billing is vaporware.",
+      "text": "Announced by Clerk's CEO in April of last year and still unshipped",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,332 @@
+{
+  "video": {
+    "id": "0UpMV7KWiCc",
+    "title": "JSON just got way better (yes really)",
+    "url": "https://youtu.be/0UpMV7KWiCc",
+    "date": "2025-08-16",
+    "duration": 1890,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to JSON performance"
+      },
+      {
+        "start": 82,
+        "title": "Sponsor message: Augment Code"
+      },
+      {
+        "start": 176,
+        "title": "Engineering the fast path"
+      },
+      {
+        "start": 237,
+        "title": "String representation and encoding"
+      },
+      {
+        "start": 378,
+        "title": "SIMD optimization techniques"
+      },
+      {
+        "start": 739,
+        "title": "V8 internals and architecture"
+      },
+      {
+        "start": 867,
+        "title": "Hidden classes and property maps"
+      },
+      {
+        "start": 1152,
+        "title": "Express lanes and serialization"
+      },
+      {
+        "start": 1373,
+        "title": "Dragonbox and algorithm updates"
+      },
+      {
+        "start": 1447,
+        "title": "Memory management improvements"
+      },
+      {
+        "start": 1566,
+        "title": "Constraints and limitations"
+      },
+      {
+        "start": 1654,
+        "title": "Theoretical optimization brainstorming"
+      },
+      {
+        "start": 1731,
+        "title": "Benchmarks and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "JSON.stringify got nearly 3x faster",
+      "summary": "The Chrome team made JSON.stringify in V8 more than twice as fast, close to three times in many cases. He previews the topics, including the fact that objects defined as JSON and passed to JSON.parse can load faster than object literals.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "JSON.stringify in V8 is close to three times faster in many scenarios after the Chrome team's work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 178,
+      "title": "Augment Code sponsor read",
+      "summary": "Augment Code handles large codebase context, recently added background agents that open PRs in the cloud, and claims the top SWE-bench score. He says he uses it to find how things work in big open source codebases.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Augment Code",
+        "SWE-bench",
+        "Uber",
+        "Lemonade",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 178,
+      "end": 340,
+      "title": "Side-effect-free fast path and iterative serializer",
+      "summary": "The V8 post's premise is that if serialization can't trigger side effects like user code or garbage collection, a specialized fast path can skip defensive checks. The new path is iterative instead of recursive, removing stack overflow checks and allowing deeper nesting; he winces at the JSON.parse(JSON.stringify()) deep clone pattern.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 295,
+          "text": "The new fast path is iterative rather than recursive, so it can serialize deeper nested objects than before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 476,
+      "title": "One-byte and two-byte string serializers",
+      "summary": "V8 stores ASCII-only strings as one byte per character and any string with a non-ASCII character as two bytes. The stringifier is now templated and compiled twice, one version per encoding, trading binary size for speed; cons strings can trigger garbage collection during flattening.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 386,
+          "text": "V8 now compiles two full specialized serializers, one for one-byte strings and one for two-byte strings.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 476,
+      "end": 704,
+      "title": "Demo of lazily evaluated cons strings",
+      "summary": "He writes a greet function to show that string concatenation creates a lazily evaluated rope string, which may only be flattened when JSON.stringify consumes it and can trigger garbage collection there. The same check that detects this also detects two-byte strings, making the switch to the two-byte stringifier essentially free; Oliver measured about 4,000 levels as the old stringify depth limit.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 681,
+          "text": "Oliver found JSON.stringify broke at around 4,000 levels of nesting in V8 before this change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 704,
+      "end": 885,
+      "title": "SIMD escape scanning and V8 code size",
+      "summary": "Long strings are scanned for characters needing escapes using hardware SIMD like ARM64 Neon, short strings use SWAR bit tricks in general registers. He reacts to V8 being about 1.6 million lines of code (near 3 million with tests and comments) with a 9 MB bundle, and JSC at 800K lines.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "JavaScriptCore"
+      ],
+      "claims": [
+        {
+          "t": 817,
+          "text": "Some of the most advanced low-level optimization work in software history has gone into making JSON faster in V8.",
+          "kind": "claim"
+        },
+        {
+          "t": 840,
+          "text": "V8 is about 1.6 million lines of code and its compiled bundle is about 9 MB.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 885,
+      "end": 1242,
+      "title": "Hidden classes and the fast JSON iterable flag",
+      "summary": "V8 marks an object's hidden class as fast JSON iterable when no keys are symbols, all are enumerable, and none need escaping, so later objects with the same shape copy keys straight to the buffer. He walks through the V8 hidden class map tree example with a Peak constructor and a duck analogy for appended properties.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 1198,
+          "text": "Arrays of same-shaped objects serialize faster because V8 reuses the hidden class knowledge after the first object.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1242,
+      "end": 1355,
+      "title": "JSON.parse can beat object literals",
+      "summary": "The hidden class optimization also speeds key comparisons in JSON.parse. Because JSON's grammar is simpler than JavaScript's, large config objects like an inline Redux store can load faster as a JSON.parse string than as a literal.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Redux"
+      ],
+      "claims": [
+        {
+          "t": 1265,
+          "text": "Large object literals can be faster to load by passing them as a string to JSON.parse.",
+          "kind": "claim"
+        },
+        {
+          "t": 1332,
+          "text": "If the profiler shows real time spent allocating a big value, try defining it as JSON.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1355,
+      "end": 1564,
+      "title": "Dragonbox number conversion and segmented buffer",
+      "summary": "V8 replaced Grisu3 with Dragonbox for number-to-string conversion, which also speeds up all Number.prototype.toString calls. The stringifier now writes to a list of smaller segments in V8 zone memory instead of one contiguous buffer, eliminating reallocation copies.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Dragonbox",
+        "Grisu3",
+        "asm.js",
+        "WebAssembly"
+      ],
+      "claims": [
+        {
+          "t": 1451,
+          "text": "The Dragonbox change speeds up every number-to-string conversion in V8, not only JSON serialization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1564,
+      "end": 1720,
+      "title": "Fast path limitations",
+      "summary": "He asks GPT-5 without web access how to speed up JSON.stringify. Meanwhile the fast path requires no replacer or space arguments, no custom toJSON, no indexed properties on objects, and simple sequential strings.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GPT-5",
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 1655,
+          "text": "Don't override toJSON or use objects as arrays, since both drop you off the fast path.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1720,
+      "end": 1810,
+      "title": "GPT-5 guesses the same optimizations",
+      "summary": "In T3 Chat, GPT-5 without search proposed hidden-class property plans, reusing plans across array elements, SIMD ASCII scanning and a two-tier string path, matching most of what V8 shipped.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1787,
+          "text": "GPT-5 independently proposed most of the V8 stringify optimizations without internet access.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1810,
+      "end": 1897,
+      "title": "Benchmark results and credits",
+      "summary": "The optimizations ship in V8 13.8 (Chrome 138) with more than 2x improvement on the JetStream2 JSON stringify benchmark, measured as scores. He credits author Patrick and Oliver for help.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "Chrome",
+        "JetStream2"
+      ],
+      "claims": [
+        {
+          "t": 1832,
+          "text": "The optimizations are available from V8 13.8, Chrome 138.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Augment Code",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He uses it to find how things work in big open source codebases; read claims full-codebase context, cloud background agents and top SWE-bench score."
+    }
+  ]
+}

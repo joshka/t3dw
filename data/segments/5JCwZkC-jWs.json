@@ -1,0 +1,330 @@
+{
+  "video": {
+    "id": "5JCwZkC-jWs",
+    "title": "Amazon bets big on React Native",
+    "url": "https://youtu.be/5JCwZkC-jWs",
+    "date": "2025-10-09",
+    "duration": 1752,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Amazon ships Vega OS built on React Native",
+      "summary": "React Native apps bloat because each bundles its own runtime, so a 15 MB app could be 5 MB. Amazon's new Vega OS and Vega developer tools for Fire TV Sticks build React Native into the operating system, and Amazon also works on static Hermes to compile JavaScript to assembly.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Amazon",
+        "Vega OS",
+        "React Native",
+        "Fire TV Stick",
+        "Hermes",
+        "Sony"
+      ],
+      "claims": [
+        {
+          "t": 47,
+          "text": "Amazon has invested heavily in React Native, including static Hermes which compiles JavaScript to assembly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 187,
+      "title": "Sponsor read for Rork mobile app builder",
+      "summary": "Theo prompted Rork to build a mobile AI image generation app; it used Sonnet by default, ran a cloud iOS simulator, and installed on his phone via a QR code, with code export to a normal editor.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Rork",
+        "Sonnet",
+        "GPT-5",
+        "Grok Code",
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 137,
+          "text": "GPT-5 is much better than Sonnet for UI work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 187,
+      "end": 226,
+      "title": "Shared libReactNative across apps",
+      "summary": "Amazon ships libReactNative as a shared system library inside the device, giving smaller app sizes and a single native binding kept in memory so apps boot faster.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Vega OS",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 204,
+          "text": "Sharing one React Native binary across apps reduces app size and startup time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 226,
+      "end": 506,
+      "title": "Hypothetical PlayStation bundle splitting by surface",
+      "summary": "Using the joke company Pony and its GameStation 5, Theo explains per-route JavaScript bundles and how console surfaces like home, shop, settings and quick actions share around 80% of their JS (React Native, Apollo GraphQL, input bindings), so common code gets bundled together.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Sony",
+        "PlayStation 5",
+        "Webpack Bundle Analyzer",
+        "Apollo GraphQL",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 483,
+          "text": "Console OS surfaces share roughly 80% of the same JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 506,
+      "end": 643,
+      "title": "Prewarmed V8 runtime with common modules",
+      "summary": "The console keeps a V8 instance running with React Native, Apollo and core packages loaded but no app code, then injects the small app bundle on demand, skipping startup, loading and JIT time for menus like quick actions.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "V8",
+        "React Native",
+        "Apollo GraphQL",
+        "Sony"
+      ],
+      "claims": [
+        {
+          "t": 577,
+          "text": "PlayStation keeps an idle V8 instance preloaded with React Native and common modules so menus open instantly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 643,
+      "end": 801,
+      "title": "Vega OS docs and Expo-based libraries",
+      "summary": "Vega is Linux-based and scales from Fire TV Sticks to Echo Show, supporting React Native for Vega and Vega WebView. It supports many Expo and community libraries through Amazon-flavored wrapper packages like @amazon-devices/expo application.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Vega OS",
+        "Expo",
+        "Echo Show",
+        "Sentry",
+        "Reanimated",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 778,
+          "text": "Expo isn't built into Vega but is well supported through custom Amazon wrapper packages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 801,
+      "end": 1001,
+      "title": "Vega renders React Native through Skia",
+      "summary": "React Native for Vega uses Amazon's Skia-based UI framework, the engine behind Chrome and Flutter, which suits a platform without its own system UI layer. Theo explains React Native as an abstraction with per-platform renderers and notes Vega uses the new architecture with Fabric and Turbo modules.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Skia",
+        "Flutter",
+        "Shopify",
+        "Chrome",
+        "Vega OS",
+        "Fabric",
+        "TurboModules"
+      ],
+      "claims": [
+        {
+          "t": 846,
+          "text": "Flutter apps feel off on iPhone because Skia draws UI like a game engine rather than using native system components.",
+          "kind": "claim"
+        },
+        {
+          "t": 869,
+          "text": "Skia is a good rendering choice for a platform like Vega with no built-in system UI layer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1001,
+      "end": 1156,
+      "title": "OS-delivered runtime and media playback layers",
+      "summary": "Vega delivers the React Native runtime at OS level, avoiding phones having many React Native copies, adds tvOS focus APIs, W3C-compliant media playback over GStreamer, internationalization and headless tasks. Mattis's article praises the docs and notes the Kepler code name.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Vega OS",
+        "GStreamer",
+        "Kepler",
+        "Expo AV"
+      ],
+      "claims": [
+        {
+          "t": 1046,
+          "text": "Media playback is very hard without a standard layer, so Vega's web-standard playback support is valuable for a streaming device.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1156,
+      "end": 1360,
+      "title": "Pinned React Native version and performance guide",
+      "summary": "Vega pins React Native to 0.72 with 0.76 next, which Theo accepts given his Twitch experience with Roku and the shared binding. Amazon's performance docs are standard React best practices, including React Compiler, FlashList for scroll views (citing his Arc downloads complaint) and a cached Image component.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Vega OS",
+        "Twitch",
+        "Roku",
+        "React Compiler",
+        "FlashList",
+        "Arc",
+        "The Browser Company",
+        "Expo Image",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1156,
+          "text": "React Native for Vega is pinned to version 0.72, with 0.76 as the next target.",
+          "kind": "claim"
+        },
+        {
+          "t": 1245,
+          "text": "Amazon's Vega documentation is unusually thorough and good faith.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1360,
+      "end": 1501,
+      "title": "Team size of React versus React Native",
+      "summary": "Theo estimates from conversations a year or two ago that around 15 people work on core React at Meta versus 200+ on React Native, while the Flutter team was cut by two-thirds to about 20.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Meta",
+        "React",
+        "React Native",
+        "Flutter"
+      ],
+      "claims": [
+        {
+          "t": 1453,
+          "text": "About 15 Meta engineers work on core React and 200+ on React Native.",
+          "kind": "claim"
+        },
+        {
+          "t": 1478,
+          "text": "The Flutter team lost two-thirds of its staff and has about 20 people left.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1501,
+      "end": 1734,
+      "title": "Contributor and line counts show React Native's scale",
+      "summary": "React Native has 2,779 GitHub contributors versus about 1,700 for React; the React package is 14,000 lines while the React Native core package is 472,000, including 63,000 of Kotlin. Theo argues nobody will build a Svelte or Solid native because it's too much work, and recalls Amazon's rough Linux dev images.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "open-source"
+      ],
+      "things": [
+        "React",
+        "React Native",
+        "Vjeux",
+        "Excalidraw",
+        "Prettier",
+        "Svelte",
+        "SolidJS",
+        "Amazon Linux",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 1616,
+          "text": "Core React is about 14,000 lines of code while the React Native core package is about 472,000.",
+          "kind": "claim"
+        },
+        {
+          "t": 1689,
+          "text": "There will be no Svelte or SolidJS native unless built on React Native's work, because it's too hard to make.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1734,
+      "end": 1760,
+      "title": "Wrap-up praising Amazon team",
+      "summary": "Theo thanks the Amazon team for building Vega and documenting it well.",
+      "kind": "outro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Amazon",
+        "Vega OS"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Rork",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built an AI image generation app from one prompt, tested it in a cloud iOS simulator and on his phone via QR code."
+    }
+  ]
+}

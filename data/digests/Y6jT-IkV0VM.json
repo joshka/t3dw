@@ -1,0 +1,71 @@
+{
+  "id": "Y6jT-IkV0VM",
+  "tldr": "Theo's 25-line tryCatch wrapper is the minimum, neverthrow is next, and Effect is for full buy-in.",
+  "watch": "<b>Skim 6:13–18:24</b> for the wrapper and the neverthrow code in T3 Chat",
+  "summary": "TypeScript doesn't type errors, so a function that throws half the time is still typed as returning a number. Try/catch makes things worse because variables get scoped inside blocks, code nests deeper, and rethrowing loses track of where an error came from. Theo's 25-line tryCatch gist returns data and error, and data only narrows to its real type after you check the error. For T3 Chat's layered request checks he moved to neverthrow, which returns typed errors at every layer and lets him check each failure case exhaustively, though he hates its async chaining. He sees Effect as the far end, a separate language that needs full buy-in and that he hasn't learned yet. He thinks people should move through the three as their code gets more complex.",
+  "points": [
+    {
+      "t": 228,
+      "lead": "Throwing functions lie about types.",
+      "text": "A doMath that throws half the time is still typed as returning number",
+      "detail": "Wrapping calls in try/catch traps variables inside the block, forces nesting, and rethrowing loses where the error happened."
+    },
+    {
+      "t": 373,
+      "lead": "The tryCatch wrapper is the minimum.",
+      "text": "Returns data and error, data is number or null until you check and return early",
+      "detail": "It's 25 lines in a gist he says to copy. He's seen many bugs from nested try/catch blocks \"because humans do not think that way\"."
+    },
+    {
+      "t": 610,
+      "lead": "neverthrow returns errors instead of throwing.",
+      "text": "Built on a result type of success or failure, returned at every layer",
+      "detail": ""
+    },
+    {
+      "t": 705,
+      "lead": "T3 Chat's verifyRequest uses neverthrow.",
+      "text": "Typed error union for auth, model and request-length failures, so users get the specific message",
+      "detail": "Nested calls like verifyRequestedModelAndFeatures must handle their error before the data can be used."
+    },
+    {
+      "t": 915,
+      "lead": "Typed errors beat string matching.",
+      "text": "Code that can return 40+ error types needs exhaustive checks, he says from Twitch and Electron work",
+      "detail": "tryCatch still suits one-layer cases in T3 Chat like Stripe checkout events and the IndexedDB sync shim ([17:38](https://youtu.be/Y6jT-IkV0VM?t=1058))."
+    },
+    {
+      "t": 1104,
+      "lead": "neverthrow's async handling is painful.",
+      "text": "fromPromise and andThen mean every async layer must be unwrapped, plus explicit return types",
+      "detail": ""
+    },
+    {
+      "t": 1219,
+      "lead": "Effect needs full buy-in.",
+      "text": "Like React, it works best as the root of the app",
+      "detail": "He maps tryCatch to jQuery, neverthrow to Solid and Effect to React. UploadThing's open source code has 60+ Effect imports and benefited from it. You rewire your brain first, then the codebase."
+    },
+    {
+      "t": 1428,
+      "lead": "Effect barely looks like TypeScript.",
+      "text": "Effect.fail and Effect.succeed, pipe, flatMap, tap, its own console helper",
+      "detail": "Ethan Niser's post argues Effect is a language. Theo says AI-generated code is making software quality worse and these tools are how to fight back."
+    },
+    {
+      "t": 1677,
+      "lead": "He hasn't learned Effect himself.",
+      "text": "Chose neverthrow partly to avoid weeks of nerd sniping, though he pushed Effect onto UploadThing",
+      "detail": "He frames the three as stages: tryCatch to start, neverthrow when layers get complex, Effect when you want every error case handled."
+    },
+    {
+      "t": 1885,
+      "lead": "A try keyword proposal isn't needed.",
+      "text": "He'd use Arthur's try-await syntax if built in, but a 25-line helper does it",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,436 @@
+{
+  "video": {
+    "id": "05YgaYY2V2M",
+    "title": "It's not just you (gpt-5 got dumber)",
+    "url": "https://youtu.be/05YgaYY2V2M",
+    "date": "2025-11-03",
+    "duration": 1427,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to GPT5 issues"
+      },
+      {
+        "start": 60,
+        "title": "Sponsor: Depot build speed"
+      },
+      {
+        "start": 168,
+        "title": "Investigating GPT5 Codex"
+      },
+      {
+        "start": 232,
+        "title": "Investigation report findings"
+      },
+      {
+        "start": 314,
+        "title": "Improving feedback and dogfood"
+      },
+      {
+        "start": 406,
+        "title": "Debugging process and analysis"
+      },
+      {
+        "start": 498,
+        "title": "Hardware impact on models"
+      },
+      {
+        "start": 580,
+        "title": "Fixing compaction issues"
+      },
+      {
+        "start": 660,
+        "title": "Applying patch errors"
+      },
+      {
+        "start": 779,
+        "title": "Latency and timeout analysis"
+      },
+      {
+        "start": 840,
+        "title": "Structured output bug"
+      },
+      {
+        "start": 934,
+        "title": "Responses API investigation"
+      },
+      {
+        "start": 1056,
+        "title": "CLI performance evals"
+      },
+      {
+        "start": 1163,
+        "title": "Evolving setup complexity"
+      },
+      {
+        "start": 1233,
+        "title": "Future team and hiring"
+      },
+      {
+        "start": 1303,
+        "title": "Credits, refunds, and summary"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "GPT-5 Codex degradation reports and OpenAI doc",
+      "summary": "People report GPT-5 feeling dumber, recalling the earlier Claude Opus and Sonnet degradation that Anthropic denied for a while. OpenAI shared an internal-looking doc titled Ghosts in the Codex Machine, and OpenAI is not paying for this video.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-5 Codex",
+        "OpenAI",
+        "Anthropic",
+        "Opus",
+        "Sonnet"
+      ],
+      "claims": []
+    },
+    {
+      "start": 46,
+      "end": 163,
+      "title": "Depot sponsor read",
+      "summary": "Depot CI and Docker build sponsor read citing PostHog cutting build times 55x from 2.5 hours to under 3 minutes, and Jane getting 2.5x faster builds, 25% more throughput and 55% lower costs after moving GitHub Actions to Depot.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "PostHog",
+        "Jane",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 163,
+      "end": 224,
+      "title": "First GPT-5 Codex degradation reports",
+      "summary": "Degradation complaints started around the GPT-5 Codex model launch, and Theo felt it some in the Codex CLI. A reply suggests context and instructions vary performance across workspaces, which Theo agrees with since GPT-5 does better with fewer guardrails.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "GPT-5 performs better when not given a large pile of guardrails and rules, building its own context instead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 224,
+      "end": 359,
+      "title": "Why OpenAI launched the investigation",
+      "summary": "OpenAI found no single large cause, rather behavior shifts like compaction plus smaller bugs. Theo contrasts OpenAI's responsiveness with Anthropic's months-long regression, and lists the plan of a structured /feedback command, hardware tracing, and all employees using external traffic setup.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "Codex",
+        "Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Anthropic lacking listened-to feedback channels led to the months-long Sonnet regression.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 359,
+      "end": 489,
+      "title": "Dogfooding, feature flags and feedback triage",
+      "summary": "Theo uses T3 Chat on a separate free account on his phone to see what users see. OpenAI removed over 60 feature flags with 80 more planned, began triaging over 100 feedback issues per day, and ran a dedicated Monday to Friday squad.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "T3 Chat",
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 446,
+          "text": "Codex users should send /feedback since it is one of the best ways to reach the team.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 489,
+          "text": "Anthropic should run incident investigations the way OpenAI did here.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 489,
+      "end": 577,
+      "title": "Older hardware caused worse performance",
+      "summary": "OpenAI trained a predictive model on feedback, retention and request features like hardware, CLI build and plan, and found slight performance issues on older hardware, which they removed from the fleet. Theo explains low-level processor differences can skew token resolution.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 532,
+          "text": "Small hardware differences in inference can make a model behave differently, and this is hard to measure since it is nondeterministic.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 577,
+      "end": 667,
+      "title": "Compaction degrades long sessions",
+      "summary": "More sessions hit compaction over time and evals showed performance drops with each compaction, so OpenAI stopped recursive summaries and added a warning to keep conversations small. Theo notes T3 Chat just boots users to a new thread and he starts new threads for almost every request.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 622,
+          "text": "Evals confirmed model performance degrades with the number of compactions in a session.",
+          "kind": "claim"
+        },
+        {
+          "t": 644,
+          "text": "Keep conversations small and targeted for better accuracy.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 667,
+      "end": 777,
+      "title": "Apply patch failures and tool-shaped training",
+      "summary": "GPT-5 sometimes fails to apply diffs and resorts to deleting and recreating files, which OpenAI will fix in future models plus mitigations. Theo sees labs now training models on their own tools' results, a recursive loop he finds exciting and odd.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 712,
+          "text": "Model behaviors are increasingly shaped by the tools labs want to run them in.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 777,
+      "end": 843,
+      "title": "Timeouts and GPT-5 slowness",
+      "summary": "Theo's biggest gripe is speed, with one GPT-5 run taking 22 minutes on a task the new Cursor model did in 10 seconds with similar code. OpenAI saw no latency regression but found the model retrying with escalating timeouts.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 843,
+      "end": 931,
+      "title": "Constrained sampling bug caused language switching",
+      "summary": "Structured outputs force a response shape, which Theo uses in his benchmarks; labs once threatened self-harm in prompts to get JSON. A constrained sampling bug produced out-of-distribution tokens and mid-sentence language switches like Korean in under 0.25% of sessions.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 887,
+          "text": "A constrained sampling bug affected under 0.25% of Codex sessions and caused language switching.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 931,
+      "end": 1063,
+      "title": "Responses API encoding audit",
+      "summary": "OpenAI re-reviewed over 100 PRs to the Responses API and found two extra newlines around the tools section that did not affect performance. Theo compares it to T3 Chat bugs where Gemini 2.5 models emit hundreds of spaces when generating markdown tables.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Responses API",
+        "T3 Chat",
+        "Gemini 2.5 Pro",
+        "Gemini Flash",
+        "Harmony"
+      ],
+      "claims": [
+        {
+          "t": 931,
+          "text": "The original OpenAI chat API spec that everyone copies is bad; the Responses API is better but quirky.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1063,
+      "end": 1174,
+      "title": "CLI evals, web search and latency",
+      "summary": "Evals across CLI versions 0.40 onward showed apply patch improvements in 0.45 cut token use 10%; web search and prompt changes caused no regression, and auth cache misses added 50ms. Theo wants search on by default and prefers faster tokens per second over time to first token.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1063,
+          "text": "Codex CLI 0.45 matched eval performance with 10% fewer tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 1085,
+          "text": "Web search should be on by default in Codex.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1129,
+          "text": "Time to first token matters little for agent tasks; he would take 200ms extra latency for much faster TPS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1174,
+      "end": 1240,
+      "title": "MCP bloat and task-specific tools",
+      "summary": "OpenAI sees more MCP tools in setups and recommends minimal configs. Theo says 50 MCPs bloat context since models use what they're given, and wants orchestration that auto-applies tool sets per task phase.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Codex",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1174,
+          "text": "Minimal setups with fewer MCP tools perform best.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1217,
+          "text": "Tool sets will be auto-applied per task by orchestrators without human toggling.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1240,
+      "end": 1308,
+      "title": "Permanent team and taking feedback",
+      "summary": "OpenAI is making a permanently staffed Codex real-world performance team and asks for feedback. Theo says they take harsh criticism well but asks viewers to be politer than he is.",
+      "kind": "point",
+      "topics": [
+        "be-nice",
+        "codex"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1308,
+      "end": 1398,
+      "title": "Rate limit resets and credit refunds",
+      "summary": "OpenAI reset Codex rate limits and refunded credit usage after a bug overcharged cloud tasks 2 to 5x, something Theo says Anthropic didn't do. Cloud tasks cost more per message due to VMs and bigger one-shot requests.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "codex"
+      ],
+      "things": [
+        "OpenAI",
+        "Codex",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1375,
+          "text": "Subscriptions get pricier and limits stricter because work per message keeps rising, especially with background agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1398,
+      "end": 1440,
+      "title": "Harder tasks explain perceived decline",
+      "summary": "Theo agrees with a post that people pushed Codex onto harder tasks and blamed the model, thanks Tibo and the team, and asks viewers their take.",
+      "kind": "outro",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "Tibo"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims PostHog cut builds from 2.5 hours to under 3 minutes and Jane got 2.5x faster, 55% cheaper CI."
+    }
+  ]
+}

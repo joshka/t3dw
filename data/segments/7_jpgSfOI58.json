@@ -1,0 +1,521 @@
+{
+  "video": {
+    "id": "7_jpgSfOI58",
+    "title": "I built an iPhone app with AI 👀",
+    "url": "https://youtu.be/7_jpgSfOI58",
+    "date": "2025-02-21",
+    "duration": 2485,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The difficulty of mobile apps"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor: Infinite Red"
+      },
+      {
+        "start": 159,
+        "title": "Building a mobile app with AI"
+      },
+      {
+        "start": 508,
+        "title": "Why mobile development is painful"
+      },
+      {
+        "start": 1112,
+        "title": "Bridging the web-mobile gap"
+      },
+      {
+        "start": 1503,
+        "title": "Comparing web and mobile output"
+      },
+      {
+        "start": 1734,
+        "title": "The deployment struggle"
+      },
+      {
+        "start": 2003,
+        "title": "The infrastructure gap"
+      },
+      {
+        "start": 2227,
+        "title": "The dream of an open platform"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Bolt.new adds mobile app generation",
+      "summary": "AI-generated web apps are everywhere but mobile apps have lagged because building, APIs and distribution are harder. Bolt.new just added mobile app support, which could change who can make an app.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Bolt.new",
+        "Cursor",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Bolt.new's mobile support could fundamentally change who is able to make a mobile app.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 157,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red is presented as React Native experts who spin up apps, debug edge cases and run workshops for 70+ people, with clients like Amazon, Zoom and Starbucks. Theo says their CTO Jamon is a friend and they are who he'd work with on an eventual T3 Chat mobile app.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "Expo",
+        "T3 Chat",
+        "Amazon",
+        "Zoom",
+        "Starbucks"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 251,
+      "title": "Prompting Bolt for a T3 Chat clone",
+      "summary": "He asks Bolt to build an Expo mobile AI chat app using the Vercel AI SDK and OpenAI APIs. He discloses Bolt has sponsored past videos but this one is unsponsored, and notes Bolt uses Expo Router, which makes one-shotting an app easier.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "vibe-coding"
+      ],
+      "things": [
+        "Bolt.new",
+        "Expo",
+        "Expo Router",
+        "Vercel AI SDK",
+        "OpenAI",
+        "Supabase",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 227,
+          "text": "Expo Router makes one-shotting a mobile app with AI significantly easier than before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 251,
+      "end": 386,
+      "title": "Running the generated app via Expo Go",
+      "summary": "He scans a QR code with the Expo Go app to run the app on his iPhone. The build fails because the model hallucinated an ai/react package; after correcting it to @ai-sdk/react the app loads on his phone, though without an API key.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "vibe-coding"
+      ],
+      "things": [
+        "Expo Go",
+        "Vercel AI SDK",
+        "NativeWind",
+        "Bolt.new"
+      ],
+      "claims": [
+        {
+          "t": 319,
+          "text": "AI tools don't remove the need to do some research yourself, as shown by the hallucinated package name.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 386,
+      "end": 501,
+      "title": "Errors and re-rolling the chatbot",
+      "summary": "Pasting errors back without coding knowledge leads to crashes, so he re-rolls with a generic AI chatbot prompt. On the third try it works with mock AI responses, and the same code would run on Android.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "vibe-coding"
+      ],
+      "things": [
+        "Bolt.new",
+        "Expo Router"
+      ],
+      "claims": [
+        {
+          "t": 457,
+          "text": "Bolt struggled when told to use the AI SDK but succeeded when left to choose its own approach.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 501,
+      "end": 617,
+      "title": "Why mobile platforms make apps hard",
+      "summary": "Mobile apps depend fully on the platform, unlike the web where developers reinvent missing pieces with WebAssembly or canvas. He argues Google's Play Store bans are often worse than Apple's, praises Epic's win against Google, and mocks needing a Mac to ship to iOS.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "react-native"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "Epic Games",
+        "WebAssembly"
+      ],
+      "claims": [
+        {
+          "t": 571,
+          "text": "Google is often worse than Apple at app store bans, giving less information and making more mistakes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 617,
+      "end": 806,
+      "title": "Reference material versus number of options",
+      "summary": "The biggest problem for AI is the ratio of public code to available options. Web styling has many options but each has huge amounts of reference code, especially React, Next, Tailwind and TypeScript, while React Native routers like React Navigation, React Native Navigation and Expo Router have little.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind",
+        "Bootstrap",
+        "React",
+        "Next.js",
+        "TypeScript",
+        "React Navigation",
+        "React Native Navigation",
+        "Expo Router"
+      ],
+      "claims": [
+        {
+          "t": 688,
+          "text": "What matters for AI generation is the amount of reference material for an option, not how many options exist.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 806,
+      "end": 987,
+      "title": "Converging syntax and React Compiler",
+      "summary": "Tailwind-like tools such as UnoCSS, Windi CSS and Panda CSS borrow Tailwind syntax so existing examples carry over. React Compiler lets React avoid syntax changes since AI training data locks syntax in, and Naman, StyleX's creator, is compiling Tailwind through StyleX.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UnoCSS",
+        "Windi CSS",
+        "Panda CSS",
+        "Tailwind",
+        "React Compiler",
+        "StyleX",
+        "Naman"
+      ],
+      "claims": [
+        {
+          "t": 965,
+          "text": "AI makes syntax changes in languages and tools harder to justify than ever, which may hold tooling back.",
+          "kind": "claim"
+        },
+        {
+          "t": 876,
+          "text": "React is the last framework because its syntax has too much training material to change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 987,
+      "end": 1100,
+      "title": "Thin training data for React Native and Swift",
+      "summary": "React Native has fewer open source projects and historically lacked Next-style tools or Tailwind. SwiftUI changes so much between versions that training code from 3 years ago barely works, and much iOS code isn't open source.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "SwiftUI",
+        "UIKit",
+        "Flow",
+        "Xcode"
+      ],
+      "claims": [
+        {
+          "t": 1056,
+          "text": "SwiftUI changes between versions make old example code unreliable for AI training.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1100,
+      "end": 1236,
+      "title": "Mapping the web stack to mobile",
+      "summary": "The fix is a mobile stack close enough to React, Next, Tailwind and TypeScript that web training data applies. React Navigation's stack navigators look nothing like web routers, while Expo Router resembles Next or Remix.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "React Navigation",
+        "Expo Router",
+        "Next.js",
+        "Remix"
+      ],
+      "claims": [
+        {
+          "t": 1189,
+          "text": "Expo Router inadvertently made Next.js training data useful for generating mobile routing code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1236,
+      "end": 1419,
+      "title": "Mobile devs avoid servers",
+      "summary": "On a spectrum from infra dev to JS dev, he found mobile devs sit further from servers than Next.js devs, which is why Firebase exists. Expo Router adds API routes, server rendering and web export so backend and frontend files sit together, which helps AI.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Firebase",
+        "Expo Router",
+        "UploadThing",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1327,
+          "text": "Mobile developers are more afraid of servers than typical JavaScript web developers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1396,
+          "text": "AI handles apps better when backend and frontend code live next to each other in one codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1419,
+      "end": 1508,
+      "title": "NativeWind and TypeScript complete the stack",
+      "summary": "NativeWind, built by a dev now at Expo, brings near-identical Tailwind syntax to React Native, and he'd use it despite caveats. TypeScript errors give AI feedback to fix problems.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "NativeWind",
+        "Expo",
+        "TypeScript",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1442,
+          "text": "He would use NativeWind if building a React Native app today.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1508,
+      "end": 1645,
+      "title": "Comparing Next.js and Expo outputs",
+      "summary": "He generates a Next.js version of the chatbot to compare and finds less overlap than expected; the Expo version didn't use NativeWind. Asking it to switch to NativeWind produces Metro errors and he rolls back.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Bolt.new",
+        "Next.js",
+        "NativeWind",
+        "Metro"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1645,
+      "end": 1737,
+      "title": "Sharing test builds and Expo's origins",
+      "summary": "Anyone can scan the QR code to try the app mid-development. Expo started as a mobile browser for app-like experiences that Apple banned, Apple has become more tolerant amid legal pressure, and React Native for Web was built for Twitter's website.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Expo",
+        "Apple",
+        "React Native for Web",
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 1692,
+          "text": "Apple's legal troubles have made it more tolerant of apps that let you run other app experiences.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1737,
+      "end": 1893,
+      "title": "Deploy to App Store and EAS Submit",
+      "summary": "Shipping to iOS needs a $100 a year Apple developer account, a signed binary, metadata and permission descriptions; EAS Submit automates most of it. The button fails in Bolt because it runs in a browser WebContainer that can't run native tooling, unlike esbuild which has a WASM build.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "EAS Submit",
+        "Expo",
+        "Bolt.new",
+        "StackBlitz",
+        "WebContainer",
+        "esbuild",
+        "Vite",
+        "Xcode"
+      ],
+      "claims": [
+        {
+          "t": 1804,
+          "text": "He doesn't think he could deploy an iOS app without Expo because there are so many steps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1893,
+      "end": 2168,
+      "title": "Idea-to-shipped spectrum on web vs mobile",
+      "summary": "On web the path from idea to shipped is short and AI tools like Bolt, v0 and Lovable cover it. On mobile, building, dev account approval, submission and review add steps, with review alone roughly as long as the whole web pipeline; Bolt's Next.js app deploys to Netlify with one click.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "platforms-and-regulation",
+        "vibe-coding"
+      ],
+      "things": [
+        "Bolt.new",
+        "v0",
+        "Lovable",
+        "EAS Build",
+        "EAS Submit",
+        "Netlify",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 2034,
+          "text": "The App Store review step alone takes about as long as the entire idea-to-shipped process on web.",
+          "kind": "claim"
+        },
+        {
+          "t": 2122,
+          "text": "Because shipping is so hard, it is hard to justify starting a new idea as a mobile app instead of a web app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2168,
+      "end": 2281,
+      "title": "Apple and Google must fix shipping",
+      "summary": "The remaining pain is Apple and Google's doing, and T3 Chat ships about 10 updates a day, a pace mobile can't support. He challenges both companies, predicting whichever flattens the release process first will spark an App Store-level wave of innovation.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "T3 Chat",
+        "Expo",
+        "Vercel",
+        "Netlify"
+      ],
+      "claims": [
+        {
+          "t": 2212,
+          "text": "Whichever of iOS or Android first makes shipping as easy as web will see innovation not seen since the App Store launched.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2212,
+          "text": "Mobile app platforms haven't caught up to where web dev was 5 years ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2281,
+      "end": 2468,
+      "title": "Steve Jobs' original web app pitch",
+      "summary": "He plays Steve Jobs' iPhone launch pitch for web apps with instant distribution, easy updates and no SDK, and notes Apple's App Store broke every one of those promises.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Steve Jobs",
+        "Apple",
+        "Safari",
+        "iPhone"
+      ],
+      "claims": [
+        {
+          "t": 2445,
+          "text": "Everything Jobs listed as making iPhone development great is no longer true.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2468,
+      "end": 2490,
+      "title": "Wrap-up",
+      "summary": "Making apps has gotten harder over the years while making websites got easier. He signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React Native consultancy that builds apps, debugs edge cases and trains teams of 70+; clients include Amazon, Zoom and Starbucks."
+    }
+  ]
+}

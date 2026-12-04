@@ -1,0 +1,83 @@
+{
+  "id": "d6Mk-3qh2O0",
+  "tldr": "React is aiming to make existing code run faster and simpler, with async React the only real syntax change.",
+  "watch": "<b>Skim 19:21–45:49</b> for the React Fir and data model section",
+  "summary": "React and React Native are moving from Meta to a React Foundation with Amazon, Callstack, Expo, Meta, Microsoft, Software Mansion and Vercel. Theo sees it as a hedge against Meta reorgs, but expects slower decisions. Async React with suspense and view transitions lets components skip loading states, and it's in Canary, not React 19.2. Joe's React Fir prototype showed the data model matters more than the rendering algorithm, and Fir is an exploration that may never ship. Server components in React Router, React Native 0.82's single architecture and Hermes V1 round it out, and Remix V3 has dropped React. He thinks React's direction is making existing code run faster without changing how it's written.",
+  "points": [
+    {
+      "t": 244,
+      "lead": "React moves to a foundation.",
+      "text": "Seven companies including Meta, Vercel, Microsoft and Amazon now run React and React Native",
+      "detail": "He likes it as protection against Meta reorgs, expects things to move slower, and thinks server components might not have happened under this structure ([8:13](https://youtu.be/d6Mk-3qh2O0?t=493))."
+    },
+    {
+      "t": 607,
+      "lead": "Async React needs async-first apps.",
+      "text": "These features don't drop in one at a time, the whole mental model changes",
+      "detail": ""
+    },
+    {
+      "t": 814,
+      "lead": "Components shouldn't exist without data.",
+      "text": "Suspense hoists loading state out, view transitions animate between states",
+      "detail": "He found 33 instances of isLoading in his own codebase."
+    },
+    {
+      "t": 977,
+      "lead": "React auto debounces transitions.",
+      "text": "Updates resolving close together land at once, at the cost of 100-200ms delays",
+      "detail": "View transitions are in React Canary, not React 19.2. He calls this the most opinionated React has been, and says those opinions cut boilerplate."
+    },
+    {
+      "t": 1183,
+      "lead": "Signals didn't fix React's speed.",
+      "text": "A signals-based runtime prototype was slower than React on the draw benchmark",
+      "detail": "The benchmark ran 5,000 interactions in just under 4 seconds, and React Compiler improved it a lot. A signals library using the same context data model was also slow, because one big input invalidates everything downstream ([28:00](https://youtu.be/d6Mk-3qh2O0?t=1680))."
+    },
+    {
+      "t": 1860,
+      "lead": "One big array busts everything.",
+      "text": "Changing one of 5,000 entities in a context array re-renders the whole list",
+      "detail": "Legend State's observable arrays and For component avoid this. He says the average React codebase is worse than the average Solid one ([34:33](https://youtu.be/d6Mk-3qh2O0?t=2073))."
+    },
+    {
+      "t": 2207,
+      "lead": "Fixing the data model wins most.",
+      "text": "An external store with per-entity subscriptions made React Compiler far faster",
+      "detail": "Fir plus the store was faster still. He bets Solid would be faster again with the same change."
+    },
+    {
+      "t": 2454,
+      "lead": "Fir is an exploration only.",
+      "text": "Realistic benchmarks show smaller gains, and missing features could eat them",
+      "detail": "He thinks the talk dunks on signals more than it needed to, and points to Ryan's Friday streams for more."
+    },
+    {
+      "t": 2749,
+      "lead": "Server components come to React Router.",
+      "text": "Switch to the unstable RSC plugin and mix server and client components per route",
+      "detail": "You can return rendered components from a loader, or export an async component named ServerComponent. He thinks this is the path for most apps, including Twitch, to adopt server components without Next.js app router."
+    },
+    {
+      "t": 3329,
+      "lead": "React Native drops the old bridge.",
+      "text": "It was async so JS could be debugged in Chrome, which its creators regret",
+      "detail": "From React Native 0.82 the new architecture is the only one. Bundles shrink by up to 1 MB and an iOS example build went from 300 to 140 seconds."
+    },
+    {
+      "t": 3731,
+      "lead": "Hermes V1 is faster.",
+      "text": "60% average on synthetic benchmarks, up to 9% in Expensify, 7.6% on low-end Android",
+      "detail": "It supports features natively, so polyfills can go. Static Hermes, a separate project, compiles a TypeScript subset to native for hot libraries like state, animation, or possibly React Compiler ([65:01](https://youtu.be/d6Mk-3qh2O0?t=3901))."
+    },
+    {
+      "t": 4014,
+      "lead": "Remix V3 leaves React.",
+      "text": "It keeps JSX but components call this.update to re-render",
+      "detail": "He'll wait for docs before covering it."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

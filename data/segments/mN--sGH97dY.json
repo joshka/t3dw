@@ -1,0 +1,243 @@
+{
+  "video": {
+    "id": "mN--sGH97dY",
+    "title": "I finally get how SVGs work",
+    "url": "https://youtu.be/mN--sGH97dY",
+    "date": "2025-09-03",
+    "duration": 1744,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to SVG"
+      },
+      {
+        "start": 83,
+        "title": "Mobbin sponsor segment"
+      },
+      {
+        "start": 187,
+        "title": "Understanding SVG fundamentals"
+      },
+      {
+        "start": 265,
+        "title": "Inline SVG magic"
+      },
+      {
+        "start": 422,
+        "title": "Writing SVG by hand"
+      },
+      {
+        "start": 887,
+        "title": "Mastering viewbox"
+      },
+      {
+        "start": 1228,
+        "title": "Presentational attributes"
+      },
+      {
+        "start": 1456,
+        "title": "Animating SVG strokes"
+      },
+      {
+        "start": 1688,
+        "title": "SVG course and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 81,
+      "title": "Theo admits he doesn't understand SVGs",
+      "summary": "Theo loves SVGs but can't write one by hand and notes AI is bad at them too. He introduces Josh Comeau's article explaining how SVGs work, including animation via CSS.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Josh Comeau"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "AI models are pretty bad at writing SVGs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 81,
+      "end": 189,
+      "title": "Sponsor read for Mobbin",
+      "summary": "Mobbin is a searchable library of over 500,000 screens from about 1,000 iOS, Android and web apps. Theo filters to AI paywalls while building the T3 Chat mobile app and pastes the ChatGPT Plus paywall into an AI tool as a reference.",
+      "kind": "sponsor",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Mobbin",
+        "T3 Chat",
+        "ChatGPT"
+      ],
+      "claims": []
+    },
+    {
+      "start": 189,
+      "end": 268,
+      "title": "Josh Comeau's work and why support it",
+      "summary": "Theo shows a montage of Josh's SVG work and calls him one of the best CSS and design people in the industry. He urges viewers to spend work education budgets on Josh's courses.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Josh Comeau"
+      ],
+      "claims": [
+        {
+          "t": 222,
+          "text": "If you have an education budget at work, spend some on Josh Comeau's courses to support him.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 268,
+      "end": 474,
+      "title": "Inline SVG, DOM access and hand-writing SVGs",
+      "summary": "SVGs are XML drawing instructions that can be inlined in HTML, with primitives like circle, polygon and path, and their attributes can be styled and transitioned with CSS. Josh writes SVGs by hand because design tools like Figma and Illustrator export everything as one path, which is hard to animate.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Figma",
+        "Illustrator"
+      ],
+      "claims": [
+        {
+          "t": 429,
+          "text": "Design software exports SVGs as a single mashed-together path, making individual elements hard to animate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 474,
+      "end": 592,
+      "title": "Lines and Theo's hand-drawn borders game",
+      "summary": "SVG lines make diagonal lines trivial, unlike HTML where you rotate a thin div. Theo recalls his 2021 Dogecoin Simulator game where faking hand-drawn button borders in HTML took masks and a lot of effort.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Dogecoin Simulator",
+        "Universal Paperclips"
+      ],
+      "claims": []
+    },
+    {
+      "start": 592,
+      "end": 879,
+      "title": "Rectangles, circles, ellipses and polygons",
+      "summary": "Strokes are drawn on the center of the path and this isn't configurable; shapes with zero width, height or radius are degenerate and not rendered. Rect corners use rx/ry, circles use cx/cy, polygons take a list of points, and commas and newlines in points are ignored, so Josh recommends readable formatting since gzip removes the size cost.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 856,
+          "text": "Add readable formatting to SVGs because gzip makes extra commas and newlines negligible in file size.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 879,
+      "end": 1239,
+      "title": "Scaling SVGs with the viewBox attribute",
+      "summary": "Absolute coordinates cause SVGs to crop at smaller sizes; viewBox defines an internal coordinate system with an origin pair and a width/height pair. The second pair acts like a zoom level over an infinite canvas, and vectors stay sharp at any zoom.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1127,
+          "text": "The viewBox size values control zoom level, not the rendered SVG size, which width and height control.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1239,
+      "end": 1456,
+      "title": "Stroke presentation and dash array edge cases",
+      "summary": "Stroke, stroke-width, stroke-dasharray and stroke-linecap control outline appearance; dasharray values alternate dash and gap lengths. Theo finds that zero-length dashes render as dots with round or square caps but vanish with the default butt cap, and square dots stay page-aligned.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 1456,
+      "end": 1681,
+      "title": "Animated strokes, spinners and self-drawing effect",
+      "summary": "CSS transitions on stroke properties and stroke-dashoffset create marching dashes, spinners and the self-drawing illusion using one dash as long as the shape's 763 pixel circumference. getTotalLength() measures the path, or the pathLength attribute rescales it to a value like 100.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SVG Spinners"
+      ],
+      "claims": [
+        {
+          "t": 1525,
+          "text": "For a seamless looping dash animation, the offset must equal dash length plus gap length or it flickers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1681,
+      "end": 1760,
+      "title": "Wrap-up and Josh's courses",
+      "summary": "Josh is building a course on animations that covers SVGs. Theo recommends his CSS for JS Devs and Joy of React courses and says the article made SVGs click for him.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Josh Comeau",
+        "CSS for JS Devs",
+        "Joy of React"
+      ],
+      "claims": [
+        {
+          "t": 1703,
+          "text": "Josh Comeau's courses, including CSS for JS Devs and Joy of React, are worth buying.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 81,
+      "name": "Mobbin",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He signed up during his first read and used it to find AI app paywall designs, like ChatGPT Plus, for the T3 Chat mobile app."
+    }
+  ]
+}

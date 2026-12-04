@@ -1,0 +1,65 @@
+{
+  "id": "eBXyn8SXFtU",
+  "tldr": "Zed raised $32M and is building DeltaDB, a Git-compatible VCS that Theo thinks can finally replace Git.",
+  "watch": "<b>Skim 10:13–17:30</b> for his complaints about Git, then 22:46–31:01 for DeltaDB",
+  "summary": "Zed raised $32 million from Sequoia and announced DeltaDB, an operation-based version control system that works with Git. Theo argues Git was built for Linus reviewing patches over email and doesn't fit teams working with AI agents. You can't commit part of a merge conflict, stacked PRs break after squash merges, and nothing is tracked between edits and commits. DeltaDB uses CRDTs to record every edit, keeps conversations linked to the code, and will be open sourced with optional paid services. Theo trusts Zed to pull it off because they built their own Rust editor from scratch, and the team once fixed his laptop's performance problems in person.",
+  "points": [
+    {
+      "t": 90,
+      "lead": "Zed announced DeltaDB.",
+      "text": "$32M from Sequoia, and a Git-compatible VCS to make the editor collaborative",
+      "detail": ""
+    },
+    {
+      "t": 294,
+      "lead": "Source control should be invisible.",
+      "text": "He agrees with Casey Muratori that merge-vs-rebase debates mean it failed",
+      "detail": "Casey: \"programmers are facilitating source code control. It's completely backwards.\" Theo says this as someone who really likes Git."
+    },
+    {
+      "t": 432,
+      "lead": "Git was built for Linus's needs.",
+      "text": "Emailed patches after losing BitKeeper access, GitHub added the centralized workflow",
+      "detail": "He says Git probably wouldn't have succeeded without GitHub and pull requests."
+    },
+    {
+      "t": 635,
+      "lead": "You can't commit mid-merge.",
+      "text": "Agents got half of an 8,000-line merge right, with no way to keep that half",
+      "detail": "This came from T3 Chat's Convex backend migration. Worktrees and amending the same commit don't solve it."
+    },
+    {
+      "t": 775,
+      "lead": "Stacked PRs break in Git.",
+      "text": "Squash-merging the base PR breaks the next branch's history",
+      "detail": "He loves Graphite (a sponsor, he's not an investor) and says Meta uses Mercurial with stacked diffs. He'll try JJ because conflicts can be recorded in commits."
+    },
+    {
+      "t": 914,
+      "lead": "Nothing exists between commits and PRs.",
+      "text": "Nor any tracked history before a commit besides undo",
+      "detail": "He wants pre-commit history showing which agent wrote a line and what prompt led to it, plus stackable units that are ready for review before merge."
+    },
+    {
+      "t": 1050,
+      "lead": "GitHub is bad for code review.",
+      "text": "He reviews in Graphite or the VS Code GitHub PR extension",
+      "detail": "Some of that is Git's fault, most of it is GitHub's."
+    },
+    {
+      "t": 1233,
+      "lead": "Zed fixed his laptop in person.",
+      "text": "Zed ran at about 60 fps with dips on his M2 MacBook, the team debugged it for 2 hours",
+      "detail": "He isn't a Zed investor and says some of his investments lose if Zed wins."
+    },
+    {
+      "t": 1726,
+      "lead": "Delta records every operation.",
+      "text": "CRDTs, Git interop, character-level permalinks that survive code changes",
+      "detail": "Zed is GPL3 for the editor and Apache for the framework, and plans to open source Delta with optional paid services ([30:37](https://youtu.be/eBXyn8SXFtU?t=1837))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

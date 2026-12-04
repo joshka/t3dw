@@ -1,0 +1,327 @@
+{
+  "video": {
+    "id": "jN0kB85rxGg",
+    "title": "Next.js 15.3: A Huge Change for Vercel",
+    "url": "https://youtu.be/jN0kB85rxGg",
+    "date": "2025-04-14",
+    "duration": 1618,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and context"
+      },
+      {
+        "start": 51,
+        "title": "Bolt.new demo"
+      },
+      {
+        "start": 190,
+        "title": "Turbopack build performance"
+      },
+      {
+        "start": 341,
+        "title": "Rspack ecosystem support"
+      },
+      {
+        "start": 406,
+        "title": "Deployment adapters API"
+      },
+      {
+        "start": 726,
+        "title": "Vercel infrastructure"
+      },
+      {
+        "start": 986,
+        "title": "New features and instrumentation"
+      },
+      {
+        "start": 1077,
+        "title": "Build speed benchmarking"
+      },
+      {
+        "start": 1404,
+        "title": "Future of Next.js"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 43,
+      "title": "Next.js 15.3 and Vercel's course correction",
+      "summary": "Theo says Next.js has been hard to defend for two years, including the Turbopack saga, but 15.3 shows a significant course correction by Vercel.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "Turbopack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 43,
+      "end": 193,
+      "title": "Bolt.new sponsor read",
+      "summary": "Sponsor read for Bolt.new from StackBlitz, demoed by generating a Next.js corgi fan site with shadcn that runs in a WebContainer in the browser.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Bolt.new",
+        "StackBlitz",
+        "Next.js",
+        "shadcn/ui"
+      ],
+      "claims": []
+    },
+    {
+      "start": 193,
+      "end": 338,
+      "title": "Turbopack builds in alpha",
+      "summary": "Turbopack now supports builds in alpha, with over half of Next 15 dev sessions already on it and 57 of 8,095 production tests left. Build speedups scale with cores: 28% on 4 cores, 60% on 16, 83% on 30.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Turbopack",
+        "Next.js",
+        "Vite",
+        "Webpack",
+        "Waku",
+        "Nuxt",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 226,
+          "text": "Theo couldn't work on a project the size of T3 Chat without Turbopack in dev.",
+          "kind": "claim"
+        },
+        {
+          "t": 248,
+          "text": "No full stack Vite framework yet feels as complete on server and client as Next.js.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 404,
+      "title": "Official community support for Rspack",
+      "summary": "Next.js 15.3 adds community support for Rspack as a Webpack alternative, which Theo reads as Vercel making Next more modular.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rspack",
+        "Webpack",
+        "Vercel",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 404,
+      "end": 656,
+      "title": "Deployment adapters API RFC",
+      "summary": "The deployment adapters RFC aims to let platforms like Netlify support ISR, caching and middleware for Next.js, which Vercel's infra splits across compute, CDN and edge. Theo argues Vercel is making its own build output harder to maintain to repair reputation damage.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "OpenNext",
+        "Next.js",
+        "SvelteKit",
+        "SolidStart"
+      ],
+      "claims": [
+        {
+          "t": 610,
+          "text": "Vercel did not really do anything wrong on platform support; its new features were just tied to specific infrastructure.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 656,
+      "end": 725,
+      "title": "Slowing innovation inside Next.js",
+      "summary": "Theo predicts no more server component or app router moments, with Vercel focusing on infra and AI instead; ChatGPT now refers 10% of Vercel signups.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 656,
+          "text": "Next.js will not have another server component or app router moment.",
+          "kind": "prediction"
+        },
+        {
+          "t": 702,
+          "text": "ChatGPT now refers 10% of Vercel signups.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 725,
+      "end": 976,
+      "title": "Using Next.js to test hosting providers",
+      "summary": "Theo recounts discovering Vercel's /api directory as a frontend dev, which led to T3 Stack, and how he used Vercel to test frameworks. He hopes adapters let him use Next.js to test providers like Cloudflare Workers.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js",
+        "Cloudflare Workers",
+        "Netlify",
+        "Astro",
+        "Snowpack",
+        "Vite",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 953,
+          "text": "Vercel's infra like fluid compute is far enough ahead that Next will still run better there even if deployable elsewhere.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 976,
+      "end": 1064,
+      "title": "Client instrumentation and navigation hooks",
+      "summary": "15.3 adds a single client instrumentation spot for tools like Sentry, plus onNavigate on Link and a useLinkStatus hook with a pending boolean. Theo asks someone to build a minimal AI-ready Sentry alternative.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Sentry",
+        "Highlight",
+        "React Router",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "There is an opportunity for a minimal, AI-integrated Sentry alternative.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1064,
+      "end": 1229,
+      "title": "Building T3 Chat locally with Turbopack",
+      "summary": "On his M2 Pro the Webpack build felt like about 50 seconds while the Turbopack build took 11 seconds. He also complains that gh pr create is slow and uses lazygit to open PRs.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Turbopack",
+        "Webpack",
+        "lazygit",
+        "GitHub CLI"
+      ],
+      "claims": [
+        {
+          "t": 1183,
+          "text": "A GitHub MCP server adds too many round trips to be a faster way to open PRs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1229,
+      "end": 1421,
+      "title": "Turbopack on Vercel deploys barely faster",
+      "summary": "Vercel builds still spent about 46 seconds compiling, near the usual 57-second production builds; Theo suspects single-core build boxes. Turbopack always emits production source maps for now.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Turbopack",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1351,
+          "text": "Vercel build machines are likely single core, so Turbopack gains don't show there yet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1421,
+      "end": 1554,
+      "title": "CPU usage comparison in btop",
+      "summary": "Locally compile time dropped from 15.0 to 6.3 seconds. btop shows Webpack mostly using one core while Turbopack saturates all cores.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Turbopack",
+        "Webpack",
+        "btop"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1554,
+      "end": 1620,
+      "title": "Frameworks will improve, not add features",
+      "summary": "Theo thinks this is the right call for Next.js and predicts framework releases will focus on improving existing APIs since AI is trained on current syntax.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1578,
+          "text": "Future framework releases will focus on improving existing APIs rather than new syntax, because AI is trained on current code.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 43,
+      "name": "Bolt",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Bolt runs generated code in a real in-browser Node environment, outputs real Next.js app router code, and exports or deploys in one click."
+    }
+  ]
+}

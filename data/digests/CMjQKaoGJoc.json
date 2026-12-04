@@ -1,0 +1,71 @@
+{
+  "id": "CMjQKaoGJoc",
+  "tldr": "OpenAI shipped o3 Pro and cut o3's price 80%, which Theo says puts OpenAI back in first.",
+  "watch": "<b>Skim 15:37–24:28</b> for the context cost and price charts",
+  "summary": "OpenAI released o3 Pro to ChatGPT Pro users and the API, and cut standard o3's price by 80%, below GPT-4o, the Claude models and Gemini 2.5 Pro. o3 Pro is 87% cheaper than o1 Pro and beats o3 64% of the time with human testers, but it can reason for almost 4 minutes on a simple hi. Theo argues these models work best as report generators given lots of context and tools, and that asking the user follow-up questions forces the whole context to be billed again. On Artificial Analysis cost charts, o3 now costs about the same to run as o4-mini and less than Gemini 2.5 Pro. He puts OpenAI in first place, with Gemini close but less stable.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "o3 is 80% cheaper.",
+      "text": "Now cheaper than GPT-4o, Claude models and Gemini 2.5 Pro; o3 Pro is 87% cheaper than o1 Pro",
+      "detail": "o3 Pro is in ChatGPT Pro and the API. T3 Chat's $8 plan now includes o3, and code 03-PLS gives new subscribers a $1 first month ([2:41](https://youtu.be/CMjQKaoGJoc?t=161))."
+    },
+    {
+      "t": 183,
+      "lead": "Smarter tiers mean worse UX.",
+      "text": "Mini, main and pro tiers trade speed and cost for intelligence",
+      "detail": "o1 Pro's slowness exposed many ChatGPT site bugs. GPT-4o stays the default because it answers instantly and feels personal, while Theo prefers the clinical reasoning models."
+    },
+    {
+      "t": 437,
+      "lead": "o4-mini rivals o3 Pro.",
+      "text": "Higher tiers ship so late that the next mini model already matches them",
+      "detail": "o4-mini replaced Gemini 2.5 Flash as his T3 Chat default."
+    },
+    {
+      "t": 506,
+      "lead": "o3 Pro beats o3 64% of the time.",
+      "text": "With human testers; OpenAI recommends minimal system prompts and maximum context",
+      "detail": "Suggested prompt layout is a goal, return format, warnings, a context dump, then tools. Gemini 2.5 Pro still beats it on some math benchmarks."
+    },
+    {
+      "t": 687,
+      "lead": "Treat it as a report generator.",
+      "text": "Latent Space fed it planning history and voice memos and it changed their strategy",
+      "detail": "Theo says capabilities are no longer easily benchmarkable, and evals like SnitchBench that measure behavior will matter more."
+    },
+    {
+      "t": 867,
+      "lead": "Better at knowing its tools.",
+      "text": "o3 Pro understands what it can do, where Gemini describes tool use and skips it",
+      "detail": "Smarter models seem to hallucinate more, and he thinks tools and the ability to stop and ask fix that. ChatGPT now has a tool picker button."
+    },
+    {
+      "t": 937,
+      "lead": "Follow-up questions re-bill everything.",
+      "text": "At $20/$80 per million, a 150k context costs about $3 each time you reply",
+      "detail": "Tool calls add context without rebuilding it. Caching helps only within a time window, and this is why Cursor's costs are mostly input tokens."
+    },
+    {
+      "t": 1308,
+      "lead": "Per-token price misleads.",
+      "text": "Gemini 2.5 Pro cost most to benchmark because of $852 in reasoning tokens",
+      "detail": "Gemini 2.0 Flash cost $3 against $319 for 2.5 Flash reasoning. Qwen 3 burns tokens, and Grok 3 Mini is the only model in the good-value quadrant ([23:40](https://youtu.be/CMjQKaoGJoc?t=1420))."
+    },
+    {
+      "t": 1622,
+      "lead": "His Cursor setup.",
+      "text": "Claude 4 Sonnet by default, GPT-4.1 for Command K edits, retrying o3 now it's cheaper",
+      "detail": "He dropped Gemini 2.5 Pro for not doing what it said it would."
+    },
+    {
+      "t": 1710,
+      "lead": "OpenAI is in first.",
+      "text": "Cheaper o3, o3 Pro, o4-mini, stable APIs and MCP support; Gemini close but unstable",
+      "detail": "He expects Claude's tool calling lead to close soon."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

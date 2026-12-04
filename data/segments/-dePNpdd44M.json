@@ -1,0 +1,480 @@
+{
+  "video": {
+    "id": "-dePNpdd44M",
+    "title": "React just got WAY cooler",
+    "url": "https://youtu.be/-dePNpdd44M",
+    "date": "2025-04-25",
+    "duration": 2688,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "React Labs update overview"
+      },
+      {
+        "start": 42,
+        "title": "Convex AI app builder"
+      },
+      {
+        "start": 170,
+        "title": "View transitions"
+      },
+      {
+        "start": 900,
+        "title": "Activity API"
+      },
+      {
+        "start": 1475,
+        "title": "Performance tracks"
+      },
+      {
+        "start": 1604,
+        "title": "Effect dependencies"
+      },
+      {
+        "start": 2092,
+        "title": "IDE and compiler tooling"
+      },
+      {
+        "start": 2424,
+        "title": "Gestures and concurrency"
+      },
+      {
+        "start": 2575,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 36,
+      "title": "React Labs update overview",
+      "summary": "React Labs published a new update on experimental features, covering view transitions, animations and a VS Code extension from the React team. None of it is about server components.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "VS Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 36,
+      "end": 170,
+      "title": "Sponsor read for Convex Chef",
+      "summary": "Theo says he pushed Convex into building Chef, an AI app builder, and shows a Slack clone it built in one prompt with live-syncing channels and database edits reflected in the UI. He calls it the only AI app builder he trusts to build the backend.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Chef"
+      ],
+      "claims": [
+        {
+          "t": 117,
+          "text": "Chef built a working Slack clone with backend in a single prompt in about a minute.",
+          "kind": "claim"
+        },
+        {
+          "t": 163,
+          "text": "Chef is the only AI app builder Theo recommends for building a real app.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 170,
+      "end": 344,
+      "title": "What browser view transitions are",
+      "summary": "The React experimental branch now has view transitions and Activity. Theo demos the browser View Transitions API on Nean's blog and his own zero-JS Astro blog, and shows animating removed DOM elements, noting Firefox lacks support.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Astro",
+        "Firefox",
+        "Chrome",
+        "StyleX",
+        "Meta",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 322,
+          "text": "View transitions make animating elements removed from the DOM possible, which used to be one of the hardest things in the browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 344,
+      "end": 532,
+      "title": "React ViewTransition component basics",
+      "summary": "Wrapping elements in the new ViewTransition component animates them when startTransition, useDeferredValue or Suspense triggers an update, defaulting to a crossfade customizable via CSS pseudo-selectors. Theo edits the sandbox duration from 500ms to 50ms and 150ms.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 460,
+          "text": "Theo plans to add view transitions to T3 Chat.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 532,
+      "end": 716,
+      "title": "Shared element and directional transitions",
+      "summary": "Giving ViewTransitions the same name across views moves a thumbnail between list and detail pages with no custom JS. addTransitionType lets forward and back navigation use different slide animations defined in plain CSS.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Safari",
+        "Chrome",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 693,
+          "text": "The React team leaning on browser standards instead of building its own animation system is the right call.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 716,
+      "end": 887,
+      "title": "Animating Suspense and list reordering",
+      "summary": "Wrapping Suspense in a ViewTransition animates fallback to content, with exit and enter classes for custom slides. Lists reorder with animation by adding a ViewTransition and useDeferredValue, a two-line change Theo credits to Sebastian Markbåge.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Sebastian Markbåge"
+      ],
+      "claims": [
+        {
+          "t": 863,
+          "text": "Animated list filtering is now a two-line change that previously required heavy custom code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 887,
+      "end": 1044,
+      "title": "Activity component hides UI and keeps state",
+      "summary": "Activity hides parts of the UI, unmounting them while preserving state and rendering at lower priority. Effects do not run while hidden and clean up when switched to hidden, which keeps heavy hidden trees cheap; Theo expects routers to use it for pre-rendering.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Router"
+      ],
+      "claims": [
+        {
+          "t": 977,
+          "text": "Routers will be able to pre-render React trees for upcoming routes with Activity.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1044,
+      "end": 1227,
+      "title": "Restoring state across navigation with Activity",
+      "summary": "The demo keeps a search input's text after navigating away and back. Theo contrasts Activity with CSS hiding, which still costs browser work, and says his background is backend and he wants to get viewers excited about frontend.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Router"
+      ],
+      "claims": [
+        {
+          "t": 1136,
+          "text": "Activity is cheaper than hiding with CSS because it skips browser layout work and React hooks until visible.",
+          "kind": "claim"
+        },
+        {
+          "t": 1204,
+          "text": "Other frameworks did animation better than React for a long time, but React is now leapfrogging them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1227,
+      "end": 1340,
+      "title": "Pre-rendering pages with hidden Activity",
+      "summary": "Rendering every video detail page in hidden Activities lets their Suspense data fetches resolve ahead of navigation, since suspense fetching runs while effects do not. Theo frames this as a distillation of what Relay does for Facebook.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Relay",
+        "Facebook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1340,
+      "end": 1473,
+      "title": "Activity with SSR and future modes",
+      "summary": "Hidden Activity content is left out of the SSR response and rendered on the client at lower priority, with hydration prioritized if the user interacts. React may add a mode that keeps content visible but deprioritized, for backgrounds behind modals.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Qwik"
+      ],
+      "claims": [
+        {
+          "t": 1386,
+          "text": "React moves slower than other frameworks because it searches for single primitives that solve several related problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1473,
+      "end": 1586,
+      "title": "Research problems and Activity deprioritization",
+      "summary": "Remaining features are problems the team is researching without committed APIs, to avoid another concurrent mode situation. Theo argues hidden Activities won't fire 150 fetches at once because the scheduler deprioritizes them, and React may destroy least-recently-used hidden state under memory pressure.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1473,
+          "text": "View transitions and Activity will likely ship in a main React release soon, possibly React 20.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1586,
+      "end": 1679,
+      "title": "React performance tracks in profilers",
+      "summary": "The React team is adding custom tracks to browser performance profilers in experimental builds, working with the Chrome team. Theo credits Aiden's React Scan as earlier work and says the performance tab badly needs help.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Scan",
+        "Million.js",
+        "Aiden",
+        "Chrome"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1679,
+      "end": 1903,
+      "title": "Why effects are hard to understand",
+      "summary": "Hooks succeeded at code sharing and fast refresh but not ahead-of-time compilation, and effects remain the top pain point. Theo recommends the 'You Might Not Need an Effect' guide and agrees devs should think in data lifecycles rather than component lifecycles, which the dependency array encourages.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "SolidJS"
+      ],
+      "claims": [
+        {
+          "t": 1767,
+          "text": "Every React dev should read the 'You Might Not Need an Effect' guide.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1836,
+          "text": "The biggest problem people have with React is thinking about components too much and data flow too little.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1903,
+      "end": 2083,
+      "title": "Automatic effect dependencies and useEffectEvent",
+      "summary": "The React compiler can insert effect dependencies automatically, and useEffectEvent binds a stable function so values like item count don't retrigger an effect. Theo recalls the dropped useResourceEffect from Lauren and his old thread with Dan Abramov about cleanup semantics.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Compiler",
+        "Lauren",
+        "Dan Abramov"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2083,
+      "end": 2265,
+      "title": "React Compiler RC and its IDE extension",
+      "summary": "The React Compiler is a release candidate used across Meta and in T3 Chat, with a semver-stable release planned in coming months. An experimental LSP-based IDE extension shows compiler output, and improved ESLint rules flag issues like reading ref.current during render; Theo praises Lauren.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "Meta",
+        "T3 Chat",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 2106,
+          "text": "The React Compiler will be semver stable within coming months.",
+          "kind": "prediction"
+        },
+        {
+          "t": 2172,
+          "text": "Most devs don't understand the code going into the compiler anyway, so seeing compiler output mainly helps people who teach React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2265,
+      "end": 2377,
+      "title": "IDE diagnostics and React's tooling direction",
+      "summary": "The extension may show rules-of-React diagnostics, optimization status on hover and a code lens of inserted effect dependencies, like Rust's LSP hints or GitLens. Theo says React has become a suite of tools and won't have another hooks-scale syntax change.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Rust",
+        "GitLens",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 2354,
+          "text": "React will not have another hooks moment; future changes will remove syntax rather than add new ways of writing React.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2377,
+      "end": 2510,
+      "title": "Fragment refs and gesture animations",
+      "summary": "Fragment refs would point to a group of DOM elements to avoid findDOMNode and multiple refs. Gesture animations are hard for React because they are continuous, can revert, and need the old page to stay live, so the team will revisit them after view transitions ship.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Ken Wheeler",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2443,
+          "text": "React is not good at things that change every frame, which makes gestures a hard fit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2510,
+      "end": 2582,
+      "title": "Miles the cat interrupts",
+      "summary": "Theo's cat Miles climbs onto his shoulder wanting attention after Theo's two trips.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Miles"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2582,
+      "end": 2650,
+      "title": "Concurrent stores replacing useSyncExternalStore",
+      "summary": "useSyncExternalStore forces sync renders and breaks transitions and Suspense, frustrating library authors like Tanner Linsley. React is researching a use-based store primitive that supports concurrency, which Theo expects to improve tools like React Query.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Tanner Linsley",
+        "React Query"
+      ],
+      "claims": [
+        {
+          "t": 2627,
+          "text": "Libraries like React Query will get much better once concurrent stores ship.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2650,
+      "end": 2690,
+      "title": "Closing thoughts on React Labs",
+      "summary": "Theo thanks Ricky for one day of advance notice and says the React team is bridging the gap with the community and React's future is bright.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Ricky"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 36,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He had Chef build a Slack clone with live-synced channels and working backend in one prompt in about a minute."
+    }
+  ]
+}

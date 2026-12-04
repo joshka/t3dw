@@ -1,0 +1,613 @@
+{
+  "video": {
+    "id": "bAYZjVAodoo",
+    "title": "MCP is the wrong abstraction",
+    "url": "https://youtu.be/bAYZjVAodoo",
+    "date": "2025-10-06",
+    "duration": 2697,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why I don't use MCP"
+      },
+      {
+        "start": 67,
+        "title": "Sponsor: Depot"
+      },
+      {
+        "start": 160,
+        "title": "Tool overload problem"
+      },
+      {
+        "start": 388,
+        "title": "Tool comparison in IDEs"
+      },
+      {
+        "start": 573,
+        "title": "The Cloudflare approach"
+      },
+      {
+        "start": 630,
+        "title": "Code vs tool calls"
+      },
+      {
+        "start": 683,
+        "title": "Poll: Do you use MCP?"
+      },
+      {
+        "start": 747,
+        "title": "The state of abstractions"
+      },
+      {
+        "start": 854,
+        "title": "Is MCP pickaxes or rods?"
+      },
+      {
+        "start": 962,
+        "title": "Dynamic code generation"
+      },
+      {
+        "start": 1092,
+        "title": "Cheap code production"
+      },
+      {
+        "start": 1151,
+        "title": "Creating an MCP tool"
+      },
+      {
+        "start": 1197,
+        "title": "Infrastructure as code"
+      },
+      {
+        "start": 1332,
+        "title": "MCP as Terraform 2.0"
+      },
+      {
+        "start": 1474,
+        "title": "Token waste in traditional MCP"
+      },
+      {
+        "start": 1657,
+        "title": "Dynamic tool writing"
+      },
+      {
+        "start": 1872,
+        "title": "Security and sandbox"
+      },
+      {
+        "start": 2044,
+        "title": "JSON RPC and tool protocols"
+      },
+      {
+        "start": 2155,
+        "title": "Contrived vs real data"
+      },
+      {
+        "start": 2249,
+        "title": "Uniformity vs convenience"
+      },
+      {
+        "start": 2358,
+        "title": "Code mode implementation"
+      },
+      {
+        "start": 2517,
+        "title": "Dynamic isolation"
+      },
+      {
+        "start": 2669,
+        "title": "Conclusion and spicy takes"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Why Theo rarely covers MCP",
+      "summary": "Theo says he hasn't talked about MCP because it hasn't been useful in his own work. Cloudflare's new post proposes giving the model a TypeScript API and letting it write code instead of calling MCP tools directly, work led by his friend Sunil.",
+      "kind": "intro",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "MCP",
+        "Cloudflare",
+        "Anthropic",
+        "Sunil"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "MCP has not been particularly useful for Theo's own work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 66,
+      "end": 155,
+      "title": "Depot sponsor read",
+      "summary": "Depot claims it cut PostHog builds 17x from over 90 minutes to under 6 and Mastodon builds 38x to under 3 minutes using faster runners, networking and caching. It also offers remote Claude Code sandboxes for $20 a month.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "PostHog",
+        "Mastodon",
+        "Claude Code",
+        "Docker"
+      ],
+      "claims": []
+    },
+    {
+      "start": 155,
+      "end": 382,
+      "title": "Trae exposes too many tools to its agent",
+      "summary": "After quoting Cloudflare's claim that everyone uses MCP wrong, Theo explains tool calls and lists Trae's tools, including three sub-agents and a coding agent with eight file tools plus Supabase and Stripe tools on a project that uses neither. He believes the tool overload explains Trae's weaker output, and the ByteDance team is testing fewer tools.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Trae",
+        "ByteDance",
+        "Supabase",
+        "Stripe",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 359,
+          "text": "Agents get significantly worse when given too many tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 382,
+      "end": 541,
+      "title": "Tool lists in Codex, Claude Code and Cursor",
+      "summary": "Codex has only four tools (shell, update plan, view image, apply patch) and behaves much better. Claude Code has more, with read, write, edit, Glob, Grep, bash and web tools, and Cursor's list includes memory and parallel tool use and changes per model. Theo shares Simon Willison's trick of asking for an HTML page describing the tools.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Cursor",
+        "Simon Willison",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 431,
+          "text": "Asking a tool to generate a website describing its tools reliably extracts its tool list.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 519,
+          "text": "Cursor changes which tools are available per model, such as withholding the to-do tool from GPT-5 for a while.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 541,
+      "end": 629,
+      "title": "More tools make models worse",
+      "summary": "Theo plans a benchmark that adds nonsense tools to measure degradation, noting Sonnet 4.5 handles it better than earlier models. Adding many MCP servers bloats context, while asking AI to write deterministic code, like JavaScript to parse an HTML page, gives better results.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Sonnet 4.5",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 541,
+          "text": "Theo plans to build a benchmark comparing results with extra nonsense tools versus only the right tools.",
+          "kind": "prediction"
+        },
+        {
+          "t": 564,
+          "text": "Adding many MCP servers adds tools that bloat context and distract the model.",
+          "kind": "claim"
+        },
+        {
+          "t": 608,
+          "text": "Having AI write deterministic code to get an answer works better than having it answer directly.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 629,
+      "end": 696,
+      "title": "Cloudflare's code mode findings",
+      "summary": "Cloudflare found agents handle more and more complex tools when presented as a TypeScript API, likely because training data has far more real TypeScript than contrived tool-call examples. Writing code also avoids routing each tool output back through the model between chained calls.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 674,
+          "text": "LLMs are better at writing code that calls MCP than at calling MCP directly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 696,
+      "end": 739,
+      "title": "Chat poll on MCP usage",
+      "summary": "Most of chat says they don't use MCP, with around 15% saying they use it and love it. Context7 and the Playwright MCP are the most named servers.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Context7",
+        "Playwright",
+        "Convex",
+        "Zack Jackson"
+      ],
+      "claims": []
+    },
+    {
+      "start": 739,
+      "end": 904,
+      "title": "MCP skipped the step of real usage",
+      "summary": "Theo describes platforms like AWS leading to middleware like Vercel only after many builders hit shared problems. With MCP, tooling companies formed before people actually used it, so he knows more companies building MCP observability than companies needing it.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "ai-business"
+      ],
+      "things": [
+        "AWS",
+        "Vercel",
+        "T3 Chat",
+        "PlanetScale",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 858,
+          "text": "The MCP ecosystem built tooling companies before anyone used MCP enough to hit real problems.",
+          "kind": "claim"
+        },
+        {
+          "t": 904,
+          "text": "People talk about MCP far more than they use it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 904,
+      "end": 992,
+      "title": "Chat explains how they use MCP",
+      "summary": "Viewers cite Context7 for docs, Figma MCP for scaffolds, and one-off MCP servers that read translation files without loading huge JSON to keep cost down. Theo likes having models generate code to fetch only the context they need.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Context7",
+        "Figma",
+        "Cloudflare",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 992,
+      "end": 1130,
+      "title": "Endpoints running unique generated code",
+      "summary": "Theo predicts a future where an endpoint generates and safely evaluates code per request, so two users hitting it run different code. He likes code becoming cheap enough to write once and throw away.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1086,
+          "text": "Endpoints may eventually execute unique generated code for each user's request.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1130,
+      "end": 1199,
+      "title": "Building a private journal MCP with Claude Code",
+      "summary": "After chat notes MCP quality depends on the model's tool calling, Theo uses Wispr Flow to prompt Claude Code to build an MCP where agents log how they feel about tasks into a private markdown journal, available to all his Claude Code instances.",
+      "kind": "demo",
+      "topics": [
+        "mcp",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Wispr Flow",
+        "Notion"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1199,
+      "end": 1335,
+      "title": "Configuration belongs in the codebase",
+      "summary": "Theo has long hated settings living in dashboards like Supabase, AWS or Lambda instead of code, since the code history stops describing the service. He liked Vercel and Netlify for config-as-code and Convex because a new T3 Chat instance only needs environment variables.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Supabase",
+        "AWS",
+        "Lambda",
+        "Terraform",
+        "Vercel",
+        "Netlify",
+        "Convex",
+        "T3 Chat",
+        "Figma",
+        "HashiCorp",
+        "Pulumi"
+      ],
+      "claims": [
+        {
+          "t": 1245,
+          "text": "Ideally all configuration lives as files in the codebase and updates on merge to main.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1335,
+      "end": 1470,
+      "title": "MCP is the next Terraform",
+      "summary": "Theo argues MCP is a patch that lets AI control legacy services whose state lives outside the codebase, just as Terraform did for AWS. He bets tools needing an MCP to configure won't survive against ones like Convex where config is a folder, which is what won him over and why he pushed them to make Chef.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Terraform",
+        "AWS",
+        "Supabase",
+        "Convex",
+        "Chef"
+      ],
+      "claims": [
+        {
+          "t": 1404,
+          "text": "MCP is a patch for legacy infrastructure that can't be controlled via code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1448,
+          "text": "Tools that require an MCP to configure won't survive against tools whose config lives in the codebase.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1470,
+      "end": 1755,
+      "title": "Why chained tool calls bloat context",
+      "summary": "Using a what-should-I-wear example with memory and weather tools, Theo shows each tool call ends a generation and a new run starts with all prior output. Input grows from 6 tokens to about 100 after one call and can reach tens of thousands.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "OpenAI tokenizer"
+      ],
+      "claims": [
+        {
+          "t": 1732,
+          "text": "Models don't pause for tool calls; each call ends a generation and the next one re-reads all prior context.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1755,
+      "end": 1893,
+      "title": "Writing code combines tool calls into one run",
+      "summary": "Theo rewrites the example so the model writes TypeScript that calls memory, weather and preference APIs, generated with GPT-5 mini. The model writes code once in a sandbox instead of regenerating per tool call, while Claude Code hits 404s fetching the MCP site.",
+      "kind": "demo",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "GPT-5 mini",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1846,
+          "text": "Running model-written code in a sandbox avoids a separate generation per tool call.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1893,
+      "end": 1960,
+      "title": "Making eval of AI code safe",
+      "summary": "Giving AI eval is dangerous, so code must run in a sandbox with a minimal set of tools. Theo mentions channel sponsor Daytona for secure remote environments and trusts Cloudflare's approach.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1893,
+          "text": "AI-generated code must run in a safe environment with only the tools you give it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1960,
+      "end": 2157,
+      "title": "How tool calls work under the hood",
+      "summary": "Cloudflare's explanation covers MCP tools as RPC functions and special tokens wrapping JSON that the harness parses and executes. Theo notes MCP has no auth concept and that Grok 4 on T3 Chat hallucinated tool-call XML into outputs without triggering search.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare",
+        "Grok 4",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1960,
+          "text": "MCP has no concept of auth, making many intended uses impractical.",
+          "kind": "claim"
+        },
+        {
+          "t": 2136,
+          "text": "Grok 4 would randomly output tool-call syntax inside responses without actually calling the tool.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2157,
+      "end": 2264,
+      "title": "LLMs have seen code, not tool calls",
+      "summary": "Models have seen code from millions of open source projects but only synthetic tool-call data, which Cloudflare likens to Shakespeare writing in Mandarin after a month. A viewer points out OpenAI's Harmony format defines functions in TypeScript syntax.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "OpenAI",
+        "Harmony",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2178,
+          "text": "LLMs handle full complex APIs well when writing code, so MCP's simplified interfaces are unnecessary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2264,
+      "end": 2356,
+      "title": "MCP's value is its uniformity",
+      "summary": "Most MCP servers wrap existing APIs, but MCP gives a uniform way to connect, authorize and get docs, so agents and servers work without knowing each other. Theo still calls it band-aids, preferring type definitions in the codebase, and notes auth stays non-standard.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2287,
+          "text": "Learning a service through type definitions in your codebase beats a self-describing API, but MCP beats the alternatives otherwise.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2356,
+      "end": 2510,
+      "title": "Cloudflare Agents SDK code mode",
+      "summary": "The Agents SDK wraps AI SDK tools with a code mode helper, converts MCP schemas into TypeScript APIs with docs, and gives the agent one tool that runs TypeScript in an internet-isolated sandbox. Results come back via console.log, and Theo trusts Cloudflare's V8 isolation experience.",
+      "kind": "demo",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare",
+        "Cloudflare Agents SDK",
+        "AI SDK",
+        "V8"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2510,
+      "end": 2645,
+      "title": "MCP stdout quirk and Worker Loader",
+      "summary": "Theo mocks the MCP docs warning that writing to stdout breaks JSON-RPC in stdio servers. Cloudflare's new Worker Loader API lets workers load isolates with arbitrary code on the fly, and external MCP servers keep API keys out of the sandbox.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Cloudflare",
+        "Cloudflare Workers",
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 2554,
+          "text": "V8 isolates are much more lightweight than containers for sandboxing generated code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2645,
+      "end": 2711,
+      "title": "Code over dozens of tools",
+      "summary": "Theo credits Kenton and Sunil at Cloudflare and hopes the industry moves toward writing code instead of stuffing context with tools. He asks viewers whether he's too harsh on MCP.",
+      "kind": "outro",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare",
+        "Kenton Varda",
+        "Sunil"
+      ],
+      "claims": [
+        {
+          "t": 2666,
+          "text": "Having agents write code is better than adding dozens of tools to context windows.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims 17x faster PostHog builds and 38x faster Mastodon builds, plus cached remote Claude Code sandboxes for $20 a month."
+    }
+  ]
+}

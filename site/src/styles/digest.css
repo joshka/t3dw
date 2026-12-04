@@ -11,7 +11,8 @@
   Big space plus a rule above each title separates videos. Small gaps inside a video group it.
 */
 :root{
-  --date-col:3.6rem; /* the date column in dated lists: predictions, mentions, joke and mantra lists */
+  --date-col:3.6rem; /* the date column in dated lists without a year: predictions (grouped by month) */
+  --date-col-y:6.4rem; /* the same with room for a year (Sep 22, 2025): mentions, sponsors, joke and mantra lists */
   --bg:#fbfbfc; --fg:#16181c; --fg2:#3f4550; --mut:#6b7280; --faint:#e5e7eb;
   --acc:#2557c7; --title:#1f4fb8; --hover:#f1f3f6;
 }
@@ -129,11 +130,11 @@ section.video:first-of-type h2{margin-top:1.25rem}
 .arc-gist{color:var(--fg);line-height:1.62;max-width:52rem;margin:1rem 0 1.25rem}
 /* running jokes and mantras: a dated list, each line starting with its date link */
 .arc-list ul{list-style:none;padding:0;margin:.75rem 0 0}
-.arc-list li{padding:.2rem 0 .2rem 1rem;text-indent:-1rem}
-.arc-list li > a:first-child{display:inline-block;min-width:var(--date-col);text-indent:0;font-variant-numeric:tabular-nums}
+.arc-list li{padding:.2rem 0 .2rem var(--date-col-y);text-indent:calc(-1 * var(--date-col-y))}
+.arc-list li > a:first-child{display:inline-block;min-width:var(--date-col-y);text-indent:0;font-variant-numeric:tabular-nums}
 .arc-list p{margin:0}
 .topics-jokes{margin-top:2.5rem}
-.arc-date{display:inline-block;min-width:4.5rem;font-size:.85rem;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
+.arc-date{display:inline-block;min-width:6.5rem;font-size:.85rem;font-weight:500;color:var(--mut);font-variant-numeric:tabular-nums}
 
 /* pagefind: inherit our palette */
 .pagefind-ui{--pagefind-ui-primary:var(--acc);--pagefind-ui-text:var(--fg);--pagefind-ui-background:var(--bg);--pagefind-ui-border:var(--faint);--pagefind-ui-tag:var(--hover);--pagefind-ui-font:inherit;margin-top:1rem}
@@ -206,7 +207,7 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .mention-cols .mentions .month{margin:0 0 .4rem}
 /* a mention's videos: date column then title, like the predictions list */
 .mhits{list-style:none;padding:0;margin:.2rem 0 .8rem 1.5rem;font-size:.84rem}
-.mhits li{display:grid;grid-template-columns:var(--date-col) 1fr;gap:.6rem;padding:.08rem 0}
+.mhits li{display:grid;grid-template-columns:var(--date-col-y) 1fr;gap:.6rem;padding:.08rem 0}
 /* a prediction's video: after the text, small and muted so the prediction still reads first */
 .pvideo{font-size:.8rem;color:var(--mut);margin-left:.35rem}
 .pvideo:hover{color:var(--acc)}

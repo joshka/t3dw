@@ -1,0 +1,65 @@
+{
+  "id": "ptJn3AYLixk",
+  "tldr": "Llama 4 underdelivers on its own claims, but Theo now doubts Meta trained on test sets.",
+  "watch": "<b>Skim 11:23–17:26</b> for the long-context results and the faking allegations",
+  "summary": "Meta released Llama 4 on a Saturday, April 5th, after moving the launch from the 7th. It comes in three models, Scout, Maverick and the unreleased Behemoth. Scout claims a 10 million token context window but scored 11% on a 60K token retrieval test, and Meta compared it against weak models like Gemini 2.0 Flash-Lite. Meta's LMArena score came from an unreleased version tuned for conversationality, and a purported ex-employee claimed leadership mixed test sets into post-training. Meta denied that and blamed buggy provider implementations, which Theo finds believable because MoE models are hard to deploy. He hopes Behemoth impresses, but he doesn't think Llama 4 is the future.",
+  "points": [
+    {
+      "t": 200,
+      "lead": "A rushed Saturday launch.",
+      "text": "Git commits show the date moved from Monday the 7th to Saturday the 5th",
+      "detail": "He is \"100% confident\" the anonymous Quasar Alpha model on OpenRouter is not from Meta."
+    },
+    {
+      "t": 271,
+      "lead": "Both models use 17B active parameters.",
+      "text": "Mixture of experts activates only part of the model, Scout has 16 experts, Maverick 128",
+      "detail": "He corrects himself for saying multimodal when he meant mixture of experts."
+    },
+    {
+      "t": 454,
+      "lead": "The comparisons look picked to win.",
+      "text": "Scout is compared to Flash-Lite, Gemma 3 and Mistral 3.1 instead of regular Gemini 2.0 Flash",
+      "detail": "Flash costs 10 cents per million input tokens and 40 cents output, and Flash-Lite is only about 25% cheaper. He says the only reason to cite Flash-Lite is that you lose badly to Flash."
+    },
+    {
+      "t": 616,
+      "lead": "Behemoth is unreleased and nothing reasons.",
+      "text": "Behemoth has 288B active parameters, Scout and Maverick are distilled from it",
+      "detail": "Meta claims Behemoth beats GPT-4.5, Sonnet 3.7 and Gemini 2.0 Pro. Scout and Maverick are on T3 Chat and he hasn't been impressed."
+    },
+    {
+      "t": 683,
+      "lead": "Scout fails at long context.",
+      "text": "11% at 60K tokens and 15% at 120K, Gemini 2.5 Pro gets 90%",
+      "detail": "On Browserbase's HTML retrieval test Gemini 2.0 Flash scored 90%, Maverick 82% and Scout 65% ([13:19](https://youtu.be/ptJn3AYLixk?t=799))."
+    },
+    {
+      "t": 825,
+      "lead": "LMArena used an unreleased model.",
+      "text": "The 1417 Elo came from a Maverick tuned for conversationality that Meta didn't ship",
+      "detail": "A purported ex-employee wrote on a Chinese forum that leadership suggested mixing benchmark test sets into post-training and that they resigned over it."
+    },
+    {
+      "t": 935,
+      "lead": "Meta denies training on test sets.",
+      "text": "It blames providers' implementations, which Theo finds believable",
+      "detail": "MoE models are hard to deploy and third-party DeepSeek hosts have also run slower and worse. He trusts George's view that no major lab would be that dumb."
+    },
+    {
+      "t": 1046,
+      "lead": "Fast, but Flash is better value.",
+      "text": "Scout on Groq is over twice GPT-4o mini's speed, yet scores 43 on Artificial Analysis",
+      "detail": "Scout is slightly worse and pricier than Gemini 2.0 Flash, and Maverick is slightly pricier and barely better. o3-mini and DeepSeek R1 lead on price to performance."
+    },
+    {
+      "t": 1255,
+      "lead": "The license discourages investment.",
+      "text": "700M+ MAU companies need permission, derived models must start with Llama",
+      "detail": "Products must also prominently display Built with Llama. Few companies hit the MAU limit, but he thinks it still makes heavy investment less likely."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

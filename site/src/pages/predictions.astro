@@ -27,7 +27,7 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
         <ul class="preds">
           {rs.map(({ v, s, c }) => (
             <li data-nav>
-              <span class="pdate">{shortDate(v.date)}</span>
+              <span class="pdate">{shortDate(v.date, { year: false })}</span>
               <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a></span>
               <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
             </li>

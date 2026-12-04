@@ -116,3 +116,57 @@ export function inTopic(topics: Record<string, TopicDef>, slug: string) {
   const tags = new Set([slug, ...(topics[slug]?.from ?? [])]);
   return (s: { topics: string[] }) => s.topics.some((t) => tags.has(t));
 }
+
+/**
+ * Send requests through the Message Batches API (half price, results within 24h) and hand each result to `onResult`.
+ * The batch id is kept in cache/batches/<label>.json until every result is handled, so a run that is stopped picks the
+ * same batch up again instead of paying for it twice (requests passed on a resumed run are ignored; rerun for those).
+ * A result that errored or expired is reported and skipped: a later run without --batch, or another batch, retries it.
+ */
+export async function runBatch(
+  client: import("@anthropic-ai/sdk").default,
+  label: string,
+  requests: { id: string; params: import("@anthropic-ai/sdk").default.MessageCreateParamsNonStreaming }[],
+  onResult: (id: string, message: import("@anthropic-ai/sdk").default.Message) => Promise<void> | void,
+) {
+  const { existsSync, mkdirSync, rmSync } = await import("node:fs");
+  const dir = join(ROOT, "cache", "batches");
+  mkdirSync(dir, { recursive: true });
+  const state = join(dir, `${label}.json`);
+  let batchId: string;
+  if (existsSync(state)) {
+    batchId = readJson(state).batchId;
+    console.log(`${label}: resuming batch ${batchId}`);
+  } else {
+    if (!requests.length) return;
+    // custom_id allows [a-zA-Z0-9_-]{1,64}, which video ids fit
+    const batch = await withRetry(label, () => client.messages.batches.create({ requests: requests.map((r) => ({ custom_id: r.id, params: r.params })) }));
+    batchId = batch.id;
+    writeJson(state, { batchId, created: new Date().toISOString(), ids: requests.map((r) => r.id) });
+    console.log(`${label}: batch ${batchId} with ${requests.length} requests`);
+  }
+  for (;;) {
+    const b = await withRetry(label, () => client.messages.batches.retrieve(batchId));
+    const c = b.request_counts;
+    console.log(`${label}: ${b.processing_status}, ${c.succeeded} done, ${c.processing} processing, ${c.errored + c.expired + c.canceled} failed`);
+    if (b.processing_status === "ended") break;
+    await new Promise((r) => setTimeout(r, 60_000));
+  }
+  let failed = 0;
+  for await (const r of await client.messages.batches.results(batchId)) {
+    if (r.result.type !== "succeeded") {
+      failed++;
+      const err = r.result.type === "errored" ? `: ${JSON.stringify(r.result.error.error ?? r.result.error)}` : "";
+      console.error(`${r.custom_id}: batch request ${r.result.type}${err}`);
+      continue;
+    }
+    try {
+      await onResult(r.custom_id, r.result.message);
+    } catch (e) {
+      failed++;
+      console.error(`${r.custom_id}: ${(e as Error).message.split("\n")[0]}`);
+    }
+  }
+  rmSync(state);
+  if (failed) console.error(`${label}: ${failed} requests failed; run again to retry them`);
+}

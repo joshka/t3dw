@@ -1,0 +1,59 @@
+{
+  "id": "eBy6LJvv8B0",
+  "tldr": "Theo says \"full stack\" covers too many different kinds of frameworks and wants a new term.",
+  "watch": "<b>Skim 8:39–19:33</b> for the framework diagram and coverage circles",
+  "summary": "Laravel, Rails, Next.js, Django and Flask all get called full stack, but they sit at different points on two axes. One runs from frontend to backend priority and the other from minimal to batteries included. Theo plots them, with Next.js and Flask equally minimal but opposite on frontend vs backend, and Laravel covering auth, queuing, database and payments. Minimal frameworks make you pick and wire up each piece, which means more control and more decisions, and he prefers codebases whose complexity grows with the problem. He wants to retire the term full stack and asked viewers for a better one.",
+  "points": [
+    {
+      "t": 190,
+      "lead": "Flask and Django show the split.",
+      "text": "Django's init generates a full project with database setup, Flask is a route returning HTML",
+      "detail": "Most ecosystems have one main framework, like Phoenix for Elixir or Rails for Ruby. Python having both makes the divide easy to see."
+    },
+    {
+      "t": 337,
+      "lead": "Full stack vs fuller stack.",
+      "text": "Backend plus frontend, versus that plus database, auth, middleware and API generation",
+      "detail": "He says Next.js should not have named its global redirect layer middleware. Fuller stack frameworks like NestJS also tend to imply MVC, which he dislikes."
+    },
+    {
+      "t": 519,
+      "lead": "Frameworks plotted on two axes.",
+      "text": "Frontend vs backend priority, and minimal vs batteries included",
+      "detail": "- Next.js is minimal and frontend-heavy, Flask is equally minimal but backend-heavy\n- Laravel is batteries included and pushes frontend work through Livewire and Inertia\n- Rails sits far toward backend, Phoenix has LiveView but fewer batteries than Laravel"
+    },
+    {
+      "t": 813,
+      "lead": "People argue from different axes.",
+      "text": "Saying Laravel is real full stack and Next isn't just reflects which box someone draws",
+      "detail": "Blitz.js, Epic Stack and create-t3-app add batteries around minimal frameworks without being versioned frameworks themselves."
+    },
+    {
+      "t": 972,
+      "lead": "Laravel covers more, Next lets you swap.",
+      "text": "With Next you pick auth, database, payments and queues yourself",
+      "detail": "Options he lists include Clerk, Drizzle, Prisma, Supabase, Stripe, Trigger.dev, Inngest and Kafka. More control also means more decisions and the risk of a deprecated dependency sitting in your core system."
+    },
+    {
+      "t": 1359,
+      "lead": "Complexity should scale with the problem.",
+      "text": "A fresh Laravel app has far more files than a fresh Next app",
+      "detail": "In a Laravel app, permissions for editing a tweet were spread across the routes, permissions, models and controller files. He also refused to make a T3 template repo so people wouldn't put auth and databases on their blogs ([25:37](https://youtu.be/eBy6LJvv8B0?t=1537))."
+    },
+    {
+      "t": 1628,
+      "lead": "A second spectrum from bare metal to users.",
+      "text": "Convex spans database to client APIs, Laravel part of that, Next.js only a slice",
+      "detail": "Since each tool covers a different range, he says no single term like complete stack can fit them."
+    },
+    {
+      "t": 1765,
+      "lead": "He wants to retire full stack.",
+      "text": "Ideas floated include center stack, web stack and BF stack, none settled",
+      "detail": "He has personally used full stack for anything touching both backend and frontend, and calls himself a backend dev who moved to frontend."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

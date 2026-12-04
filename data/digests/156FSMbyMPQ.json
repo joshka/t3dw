@@ -1,0 +1,71 @@
+{
+  "id": "156FSMbyMPQ",
+  "tldr": "Vercel's fluid compute bills only active CPU time, which fixes serverless costs for long AI streams.",
+  "watch": "<b>Skim 9:00–33:00</b> for the AI streaming problem and how fluid compute fixes it",
+  "summary": "Serverless functions give each request its own VM and bill for its full duration. That stopped mattering for most apps because years of colocation and caching made requests short, but T3 Chat's AI streams can run over 800 seconds while mostly idle. Vercel had already built its own Edge layer over Lambda to get streaming and waitUntil, then added in-function concurrency, and now fluid compute bills only for CPU time, the way Cloudflare Workers do. Theo saved 20% of compute with 99.8% of requests served hot, and he stayed on Vercel over Cloudflare because Workers aren't Node. He thinks it is the best compute model for Node he can imagine and plans to use it for all of his production work.",
+  "points": [
+    {
+      "t": 110,
+      "lead": "Dedicated servers waste money.",
+      "text": "Fixed-size boxes either sit idle at night or error out at peak traffic",
+      "detail": "Preview deploys also need a separate box for every branch."
+    },
+    {
+      "t": 291,
+      "lead": "Serverless bills per request.",
+      "text": "One VM per user, so the same requests bill about 6 seconds instead of 2.5",
+      "detail": "Concurrency moves out of the server and up to the VM layer, so scaling happens without any effort but each user's time is billed separately."
+    },
+    {
+      "t": 540,
+      "lead": "AI streaming broke that model.",
+      "text": "T3 Chat requests can take over 800 seconds, mostly waiting on tokens",
+      "detail": "The industry spent five years cutting request times. UploadThing's P95 is under 300ms, so per-request billing barely mattered there."
+    },
+    {
+      "t": 784,
+      "lead": "Lambda couldn't stream.",
+      "text": "The AWS Gateway killed the function after the first chunk, so Vercel built its own Edge",
+      "detail": "Vercel used Lambda's API invocation mode and has the Lambda open a live connection back to the Edge. That also enabled waitUntil, which T3 Chat uses to send PostHog analytics without blocking responses ([17:18](https://youtu.be/156FSMbyMPQ?t=1038))."
+    },
+    {
+      "t": 1171,
+      "lead": "In-function concurrency helped partly.",
+      "text": "Several requests per Lambda cut compute 20 to 50%, but idle time was still billed",
+      "detail": "A 10-second request running at 1% CPU still bills all 10 seconds."
+    },
+    {
+      "t": 1378,
+      "lead": "Cloudflare already billed CPU time.",
+      "text": "Workers run many customers in one V8 instance using isolates",
+      "detail": "UploadThing's Workers average about 8ms of CPU. T3 Chat's Vercel bill was under $100 to date, a hundredth or less of its Anthropic bill."
+    },
+    {
+      "t": 1563,
+      "lead": "Fluid compute bills active CPU only.",
+      "text": "Default max duration went from 15 to 800 seconds",
+      "detail": "Theo saved 20% compute and 99.8% of requests are served hot. One user saw an 85% cost reduction. Vercel cut its own compute income by as much as 80% ([30:21](https://youtu.be/156FSMbyMPQ?t=1821))."
+    },
+    {
+      "t": 1867,
+      "lead": "Stayed on Vercel because of Node.",
+      "text": "Workers lack things like file system access, and he had nearly finished moving T3 Chat",
+      "detail": ""
+    },
+    {
+      "t": 1935,
+      "lead": "Off by default for a reason.",
+      "text": "Functions now handle concurrent requests, which broke code for three beta customers",
+      "detail": "Malte, Vercel's CTO, says all three were easily fixed. It only supports Node and Python because it runs on a custom Rust layer ([34:32](https://youtu.be/156FSMbyMPQ?t=2072))."
+    },
+    {
+      "t": 2095,
+      "lead": "Google Cloud Run did it first.",
+      "text": "It reused running servers for other requests from day zero",
+      "detail": "He still wouldn't recommend Google Cloud, citing 30-plus setup steps and hidden rate limits."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

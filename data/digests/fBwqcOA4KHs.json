@@ -1,0 +1,59 @@
+{
+  "id": "fBwqcOA4KHs",
+  "tldr": "GPT-4.1 is a cheaper, API-only coding model with 1M context, close to Claude on code and tools.",
+  "watch": "<b>Skim 7:27–21:00</b> for pricing, Nano and tool calling",
+  "summary": "OpenAI released GPT-4.1, 4.1 Mini and its first Nano model, API only. They had already been tested on OpenRouter as Quasar Alpha and Optimus Alpha. 4.1 costs $2 in and $8 out per million tokens, has a 1 million token context window, follows diffs and instructions far better, and scores 54.6% on SWE-bench against Claude 3.7 Sonnet's 63.7%. Partners Windsurf and Qodo report it now competes with Claude, mostly because its tool calling improved. Theo thinks Nano has no use, since it costs the same as Gemini 2.0 Flash and is dumber than 4o Mini. He sees the launch as OpenAI fighting Anthropic and Google for developers.",
+  "points": [
+    {
+      "t": 156,
+      "lead": "Three models, API only.",
+      "text": "4.1, 4.1 Mini and 4.1 Nano, tested in stealth as Quasar Alpha and Optimus Alpha",
+      "detail": "On SWE-bench 4.1 scores 54.6% against Claude 3.7 Sonnet's 63.7%, which he says puts it within spitting distance of Claude 3.5."
+    },
+    {
+      "t": 268,
+      "lead": "Context goes to 1 million tokens.",
+      "text": "A 10x jump from OpenAI's roughly 100K, enough to fit most codebases",
+      "detail": "He says this is part of why it's API only, since nobody should paste millions of tokens into a chat UI. All new models hit 100% on needle-in-a-haystack, and 4.1 stays above 50% on OpenAI's harder MRCR eval up to a million tokens ([26:46](https://youtu.be/fBwqcOA4KHs?t=1606))."
+    },
+    {
+      "t": 447,
+      "lead": "4.1 is cheaper than 4o.",
+      "text": "$2 in, $8 out per million tokens, and Mini rises to 40¢ in, $1.60 out",
+      "detail": "4o Mini was 15¢ in and 60¢ out. OpenAI says 4.1 matches 4o at 83% lower cost. Prompt caching discount rises to 75%, so cached input is a quarter of the price ([31:06](https://youtu.be/fBwqcOA4KHs?t=1866))."
+    },
+    {
+      "t": 514,
+      "lead": "Nano has no use case.",
+      "text": "Same price as Gemini 2.0 Flash but dumber than 4o Mini, with similar latency",
+      "detail": "Both cost 10¢ in and 40¢ out. On OpenRouter Nano shows about 0.43s latency and 136 to 137 tokens per second, close to Flash."
+    },
+    {
+      "t": 857,
+      "lead": "Tool calling is the big win.",
+      "text": "Claude's tool calling justified its premium, and 4.1 now competes there",
+      "detail": "Reasoning models like 3.7 thinking make dozens of needless tool calls, so he uses non-reasoning models in Cursor. He says Gemini 2.5 Pro was the first model to challenge Claude on code."
+    },
+    {
+      "t": 1065,
+      "lead": "Trained to output reliable diffs.",
+      "text": "Edits changed lines instead of rewriting files, and output token limit doubled",
+      "detail": "It beats o3-mini on OpenAI's code benchmarks and passes the hexagon test. GPT-4.5 Preview leaves the API by July 2025."
+    },
+    {
+      "t": 1226,
+      "lead": "Windsurf and Qodo report real gains.",
+      "text": "Windsurf saw 60% higher than 4o, Qodo preferred it over Claude 3.7 in 55% of 200 PRs",
+      "detail": "Windsurf users found it 30% more efficient in tool calls and 50% less likely to repeat unnecessary edits. Theo says it goes \"from unusable to real competition for Claude.\""
+    },
+    {
+      "t": 1316,
+      "lead": "Better at following instructions.",
+      "text": "Custom formats like XML, negative instructions, ordering, ranking, and saying I don't know",
+      "detail": "Scores 10.5% better than 4o on Scale's MultiChallenge. Blue J saw 53% better accuracy and Hex a 2x gain on its hardest SQL eval ([26:04](https://youtu.be/fBwqcOA4KHs?t=1564))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

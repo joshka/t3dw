@@ -1,0 +1,83 @@
+{
+  "id": "gZ4Tdwz1L7k",
+  "tldr": "Theo moved T3 Chat to Convex and now uses it for everything he builds in TypeScript.",
+  "watch": "<b>Skim 31:59–48:00</b> for the core argument and live-sync demos, and 1:18:39–1:34:28 for the objections",
+  "summary": "Theo dismissed Convex in 2021 as a closed-source Blitz for side projects. Tanner Linsley's endorsement in 2024 and a sponsorship deal got him to look closer. What sold him was that a Convex app's schema, auth, file uploads and queries all live as TypeScript in one convex folder, which LLMs can edit without dashboards or IAM roles. He rewrote T3 Chat on Convex after his own local-first sync engine became something only he understood. He keeps token streams out of the database and treats them as optimistic updates over Redis. Convex costs about $600 a month and saves more than that on Vercel and PlanetScale. He says that if your app and backend are both TypeScript and nothing else touches the database, you should use Convex.",
+  "points": [
+    {
+      "t": 1068,
+      "lead": "He first saw Convex as closed Blitz.",
+      "text": "In 2021 it sounded like tRPC's best parts locked into a closed-source startup",
+      "detail": "Tanner Linsley told him around June 2024 that the Convex team \"really know what they are doing,\" which made him reconsider ([19:26](https://youtu.be/gZ4Tdwz1L7k?t=1166))."
+    },
+    {
+      "t": 1919,
+      "lead": "The convex folder is the infrastructure.",
+      "text": "Schema, auth, uploads and queries live in code that deploys elsewhere with no dashboard setup",
+      "detail": "He calls Convex the only true infrastructure-as-code platform."
+    },
+    {
+      "t": 2122,
+      "lead": "Convex is React for the backend.",
+      "text": "A different set of primitives, though it can't be adopted incrementally like React",
+      "detail": "AI app builders like Lovable, Bolt and v0 fail at adding auth about 75% of the time. With Convex an LLM changes the database by editing TypeScript files, with no MCP needed ([38:26](https://youtu.be/gZ4Tdwz1L7k?t=2306))."
+    },
+    {
+      "t": 2533,
+      "lead": "Database edits show up instantly.",
+      "text": "Editing a row in the Convex dashboard updates the Chef Slack clone and T3 Chat live",
+      "detail": "Each query compiles into a cache key over the rows it touches, and writes that affect it push updates ([1:19:18](https://youtu.be/gZ4Tdwz1L7k?t=4758))."
+    },
+    {
+      "t": 3044,
+      "lead": "Token streams stay out of the database.",
+      "text": "Sync engines resend the whole message on every update, which doesn't work at a trillion tokens a month",
+      "detail": "Completed messages go to Convex. Partial tokens stream over server-sent events as an optimistic update, and Redis pub/sub makes streams resumable ([53:52](https://youtu.be/gZ4Tdwz1L7k?t=3232))."
+    },
+    {
+      "t": 3417,
+      "lead": "He rewrote T3 Chat on Convex.",
+      "text": "Only he understood the DIY sync engine, and 98%+ of queries now hit the cache",
+      "detail": "He blamed Convex in their shared Slack at least 10 times and was wrong every time."
+    },
+    {
+      "t": 3528,
+      "lead": "Skip Convex if others share the database.",
+      "text": "Go backends or other teams needing the same database don't fit, analytics data should go to ClickHouse or similar",
+      "detail": "He now agrees with Uncle Bob: \"SQL has no place in our application code.\""
+    },
+    {
+      "t": 3898,
+      "lead": "Three client API annoyances.",
+      "text": "The clobbered useQuery name, the magic 'skip' string, and returning undefined and throwing instead of data/loading/error",
+      "detail": ""
+    },
+    {
+      "t": 4350,
+      "lead": "Naive code runs fast.",
+      "text": "A custom Rust-based V8 runtime flattens awaited DB calls into one transaction and rolls back on failure",
+      "detail": "Joins are written as a map over messages with db.get. Renaming a returned field shows type errors in the UI before saving, because codegen points to source types ([1:15:58](https://youtu.be/gZ4Tdwz1L7k?t=4558))."
+    },
+    {
+      "t": 4919,
+      "lead": "Clients can't touch tables directly.",
+      "text": "Access only goes through queries and mutations you define, unlike Firebase",
+      "detail": ""
+    },
+    {
+      "t": 5078,
+      "lead": "Scaling worried him less over time.",
+      "text": "Supabase collapsed under a T3 Chat load test, and Convex now runs on PlanetScale",
+      "detail": "PlanetScale CEO Sam Lambert said he wished he could hire the Convex team, who scaled Dropbox."
+    },
+    {
+      "t": 5396,
+      "lead": "Lock-in is partial and cheap.",
+      "text": "Convex is self-hostable and data syncs out easily, but the convex folder would be deleted",
+      "detail": "For T3 Chat it saves about $800 a month on Vercel (another $500 coming) and $800 on PlanetScale, and costs about $600. Anthropic alone costs at least $30,000 a month ([1:35:37](https://youtu.be/gZ4Tdwz1L7k?t=5737))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

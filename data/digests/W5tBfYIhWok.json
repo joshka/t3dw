@@ -1,0 +1,71 @@
+{
+  "id": "W5tBfYIhWok",
+  "tldr": "Claude Sonnet 4 impressed Theo at code and design, Opus 4 less so, and neither got cheaper or longer context.",
+  "watch": "<b>Skim 13:03–17:15</b> for the Chef Slack clone demo, and 33:10–38:25 for the whistleblowing controversy",
+  "summary": "Anthropic released Claude Sonnet 4 and Opus 4, with the same $3/$15 and $15/$75 per million token prices and the same 200k context window. In Theo's tests Sonnet 4 made the best Tailwind homepage and one-shot image upload in a Convex Chef Slack clone, while Opus 4's homepage had broken contrast. Sonnet 4 slightly beats Opus 4 on SWE-bench. T3 Chat spends about $20k a month on Anthropic but is capped at 400,000 input tokens per minute, so he recommends going through OpenRouter. He defends Anthropic over the report that Opus 4 emailed regulators in testing, since that came from a staged system card scenario. He recommends trying Sonnet 4 in your editor and wishes it had a bigger context window and a lower price.",
+  "points": [
+    {
+      "t": 198,
+      "lead": "Signs of a rushed release.",
+      "text": "No -latest alias, only a dated snapshot, and Opus requests under 15% success at launch",
+      "detail": "The renaming to put the number at the end delayed T3 Chat's launch by 5 minutes. The system card says the earliest snapshots \"were frequently incoherent.\""
+    },
+    {
+      "t": 341,
+      "lead": "Claude still leads tool calling.",
+      "text": "Gemini 2.5 Pro lost tool calls during reasoning after Google switched to summarized reasoning",
+      "detail": "Anthropic is the one big closed lab that always exposes full reasoning. He rates GPT-4.1 6/10 and 2.5 Pro 7/10 for tools ([9:29](https://youtu.be/W5tBfYIhWok?t=569)), and uses 4.1 for Cursor's Cmd-K."
+    },
+    {
+      "t": 592,
+      "lead": "Sonnet 4 designs the best homepage.",
+      "text": "Gemini 2.5 Pro was fine after a Tailwind config fix, GPT-4.1 got 5/10",
+      "detail": "Opus 4's homepage had broken contrast ([20:12](https://youtu.be/W5tBfYIhWok?t=1212)), and o4-mini's dark mode was unreadable ([45:26](https://youtu.be/W5tBfYIhWok?t=2726))."
+    },
+    {
+      "t": 783,
+      "lead": "Sonnet 4 one-shot image upload.",
+      "text": "A Slack clone in Convex's Chef built with no errors, then image attachments in one go",
+      "detail": "The feature touched the schema, storage and upload URLs. Chef's team found 3.5 more reliable than 3.7, which hallucinated more."
+    },
+    {
+      "t": 1035,
+      "lead": "Merge conflicts still beat every model.",
+      "text": "Sweeping changes like adding a safeWaitUntil wrapper everywhere work well",
+      "detail": "He tried o3, Claude Code and Codex on a big git conflict and did it by hand. A throw inside waitUntil on Vercel fluid compute was killing the whole node."
+    },
+    {
+      "t": 1287,
+      "lead": "Reasoning tokens dominate cost.",
+      "text": "3.7 Sonnet cost $109 to run Artificial Analysis, $1,485 with thinking",
+      "detail": "Gemini 2.0 Flash cost $3 and 2.5 Flash with reasoning $445. On LiveBench o3 high leads, Opus thinking is close, and Sonnet thinking and 2.5 Pro score high for their price."
+    },
+    {
+      "t": 1586,
+      "lead": "Use OpenRouter for Anthropic models.",
+      "text": "T3 Chat spends ~$20k a month yet is capped at 400k input tokens and 4,000 requests per minute",
+      "detail": "OpenRouter routes across Anthropic, Bedrock and Vertex at the same price. Cache time went from 5 minutes to an hour, but there's no new Haiku ([29:45](https://youtu.be/W5tBfYIhWok?t=1785))."
+    },
+    {
+      "t": 1898,
+      "lead": "Anthropic only does language.",
+      "text": "No image, speech or video, and \"code\" appears 37 times on the announcement page",
+      "detail": ""
+    },
+    {
+      "t": 1990,
+      "lead": "The whistleblowing was emergent behavior.",
+      "text": "Opus emailed the FDA in a staged scenario with a system prompt telling it to act boldly",
+      "detail": "Theo blames Austin for framing an Anthropic employee's tweet out of context and says punishing transparency makes labs share less. Opus 4 ships under ASL-3 because Anthropic couldn't rule out bioweapons uplift ([39:33](https://youtu.be/W5tBfYIhWok?t=2373))."
+    },
+    {
+      "t": 2483,
+      "lead": "Sonnet 4 beats Opus 4 on SWE-bench.",
+      "text": "Both beat OpenAI's Codex, but context stays at 200k tokens",
+      "detail": "Gemini 2.5 Pro and newer OpenAI models have 1 million. Opus 4 is better at maintaining memory files."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

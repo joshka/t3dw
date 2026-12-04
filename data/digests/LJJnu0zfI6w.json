@@ -1,0 +1,65 @@
+{
+  "id": "LJJnu0zfI6w",
+  "tldr": "GLM 4.6 nearly matches Claude Sonnet 4 for far less, but Theo won't use it daily yet.",
+  "watch": "<b>Skim 3:46–7:30</b> for benchmarks and win rates, <b>12:26–17:00</b> for his sub-agent idea",
+  "summary": "Z.ai released GLM 4.6 with a 200k context window, better coding, tool use during reasoning and an endpoint built to work with Claude Code. Kilo Code reports it beating Claude Sonnet 4 48.6% to 42%, and it uses fewer tokens than DeepSeek or Kimi. In Kilo Code it fixed a React Activity demo's render loop almost immediately, and in Open Code it built an image studio that looked better than Claude's usual output but took 25+ minutes. Theo wants tools where Sonnet 4.5 or GPT-5 plans and cheap GLM 4.6 sub-agents do the coding, and he can't find any that do it well. He won't use GLM 4.6 every day yet because the experience doesn't match Claude, though he would use a tool built around it.",
+  "points": [
+    {
+      "t": 24,
+      "lead": "Z.ai cares about product.",
+      "text": "Unlike DeepSeek, whose chat UI was bad enough to inspire T3 Chat",
+      "detail": "Z.ai offers an API and a $3 a month coding plan, and published its test questions and agent trajectories on Hugging Face ([10:00](https://youtu.be/LJJnu0zfI6w?t=600))."
+    },
+    {
+      "t": 226,
+      "lead": "200k context and Claude Code support.",
+      "text": "Better coding, tool use during reasoning, endpoint mimics Claude Code's",
+      "detail": "Z.ai's numbers show it beating Sonnet 4.5 on AIME and losing to it on GPQA. Anthropic is only clearly ahead on SWE-bench Verified."
+    },
+    {
+      "t": 380,
+      "lead": "Beats Sonnet 4 head to head.",
+      "text": "48.6% wins to Sonnet 4's 42%, with 9.5% draws",
+      "detail": "It also uses far fewer tokens per request than DeepSeek or Kimi, and fewer than GLM 4.5."
+    },
+    {
+      "t": 495,
+      "lead": "Z.ai's API is the fastest host.",
+      "text": "85 TPS on OpenRouter, against about 30 on DeepInfra and 20 on Parasail",
+      "detail": "In Kilo Code it called tools well, kept a to-do list and edited files in parallel. He says it \"feels like faster cloud\" (Claude)."
+    },
+    {
+      "t": 696,
+      "lead": "Fixed its own render loop fast.",
+      "text": "The React Activity demo infinite-looped, and GLM 4.6 fixed it almost immediately",
+      "detail": "The resulting UI was solid and in a different style from what other models usually produce."
+    },
+    {
+      "t": 746,
+      "lead": "Expensive planner, cheap sub-agents.",
+      "text": "Sonnet 4.5 or GPT-5 writes the to-do list, GLM 4.6 sub-agents do the tasks",
+      "detail": "Claude Code does the reverse, using Haiku for repo analysis before Sonnet. Kilo Code pitches this idea but has no setting for it ([16:37](https://youtu.be/LJJnu0zfI6w?t=997))."
+    },
+    {
+      "t": 1021,
+      "lead": "Labs own their harnesses for a reason.",
+      "text": "Swapping models into third-party tools causes bugs like invalid JSX",
+      "detail": "He sees why labs invest in Claude Code and Codex to get the experience with their model right."
+    },
+    {
+      "t": 1067,
+      "lead": "Image studio beat Claude's usual UI.",
+      "text": "Nice gradient, weak header, crash from a missing Next config image domain",
+      "detail": "The Open Code run took 25+ minutes with many issues along the way."
+    },
+    {
+      "t": 1112,
+      "lead": "Not his daily model yet.",
+      "text": "Code quality is close to Claude, the experience of using it isn't",
+      "detail": "He would use a tool that has GPT-5 spin up cheap GLM 4.6 sub-agents."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

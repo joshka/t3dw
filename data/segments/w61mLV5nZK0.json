@@ -1,0 +1,346 @@
+{
+  "video": {
+    "id": "w61mLV5nZK0",
+    "title": "Vite won.",
+    "url": "https://youtu.be/w61mLV5nZK0",
+    "date": "2025-08-09",
+    "duration": 2496,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of bundlers"
+      },
+      {
+        "start": 64,
+        "title": "Arcjet sponsorship"
+      },
+      {
+        "start": 212,
+        "title": "History of browserify"
+      },
+      {
+        "start": 471,
+        "title": "Rise of webpack"
+      },
+      {
+        "start": 733,
+        "title": "Theo's development journey"
+      },
+      {
+        "start": 1135,
+        "title": "Snowpack and ESM"
+      },
+      {
+        "start": 1289,
+        "title": "The vite revolution"
+      },
+      {
+        "start": 1787,
+        "title": "Vite wins the war"
+      },
+      {
+        "start": 2133,
+        "title": "Future of bundlers"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 65,
+      "title": "Vite passes Webpack in weekly installs",
+      "summary": "Vite has surpassed Webpack in weekly npm installs after almost a decade. Theo says the npm trends numbers hide important details and mentions his painful history with Webpack.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Webpack",
+        "Evan You",
+        "npm trends"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Vite has surpassed Webpack in weekly npm installs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 65,
+      "end": 214,
+      "title": "Arcjet sponsor read",
+      "summary": "Arcjet offers shield protection, bot detection, rate limiting and AI token quota blueprints configured in a few lines in Next.js. Free up to 500,000 requests a month.",
+      "kind": "sponsor",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Arcjet",
+        "Next.js",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 214,
+      "end": 464,
+      "title": "Browserify, npm and pre-bundler JavaScript",
+      "summary": "Webpack 1.0 shipped in February 2014. Before it, Browserify let Node's CommonJS modules and built-ins run in the browser, needed because of the six-connections-per-origin limit and because npm (over 50,000 modules by 2014) replaced script tags like jQuery.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Webpack",
+        "Browserify",
+        "npm",
+        "Node.js",
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 377,
+          "text": "Most of the most installed npm packages are now for clients rather than servers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 464,
+      "end": 730,
+      "title": "How Webpack and Create React App took over",
+      "summary": "Webpack rose in 2015 with React and Pete Hunt's promotion, introducing a dependency graph of assets, loaders, code splitting and hot module reload. Create React App hid scary Webpack configs behind an eject step.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Webpack",
+        "Pete Hunt",
+        "React",
+        "Create React App"
+      ],
+      "claims": [
+        {
+          "t": 708,
+          "text": "Webpack was as essential to how we ship web apps as React is to how we structure them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 730,
+      "end": 1138,
+      "title": "Theo's Twitch history and Webpack 2 to 4 migration",
+      "summary": "Theo joined Twitch in 2017 working in Elixir, nearly got fired after moving to the Go VOD team, then moved to React and the safety team. Three weeks into React he migrated the internal safety tools from Webpack 2 to 4, which took about 3 weeks and made him commit his career to front end.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers",
+        "web-dev"
+      ],
+      "things": [
+        "Twitch",
+        "Elixir",
+        "Go",
+        "Ember.js",
+        "React",
+        "TypeScript",
+        "Webpack",
+        "GraphQL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1138,
+      "end": 1337,
+      "title": "Snowpack at Theo's 2020 startup",
+      "summary": "In 2020 Theo avoided Create React App and used Snowpack, built by Fred K. Schott, which offered fast startup, caching and built-in fast refresh. Snowpack is no longer maintained and recommends Vite.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Snowpack",
+        "Fred K. Schott",
+        "Astro",
+        "Dan Abramov",
+        "Vite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1337,
+      "end": 1450,
+      "title": "Vite's split of esbuild for dev and Rollup for prod",
+      "summary": "Evan You extended Vite beyond Vue to React. Vite used esbuild for unbundled dev and Rollup for production bundles, cutting Theo's 2 to 3 second dev reloads to near-instant.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Evan You",
+        "Rollup",
+        "esbuild",
+        "Snowpack",
+        "Vue"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1450,
+      "end": 1790,
+      "title": "Manual bundle splitting vs Rollup automatic chunking",
+      "summary": "In Webpack Theo defined entry points by hand and lived in Webpack Bundle Analyzer. In Vite his roughly 17 manual chunks broke the build, and after commenting them out Rollup produced a better split than he ever had.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Webpack",
+        "Webpack Bundle Analyzer",
+        "Rollup",
+        "Vite",
+        "wouter",
+        "React Router",
+        "TanStack Router",
+        "Rich Harris",
+        "T3 Chat",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1746,
+          "text": "The bundler should figure out entry points and splitting, and Rollup does it better than manual configuration.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1790,
+      "end": 2060,
+      "title": "Vite's growth and what npm install numbers mean",
+      "summary": "Astro moved onto Vite and Ping was built on Vite before moving to Next.js for server bundling. create-vite has passed Create React App and create-next-app, while Webpack install counts are undercounted because enterprise builds hit caches.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Astro",
+        "Ping",
+        "Next.js",
+        "Create React App",
+        "create-vite",
+        "Webpack",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 2038,
+          "text": "Webpack is probably still used more per day because enterprise builds hit internal caches instead of npm.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2060,
+      "end": 2240,
+      "title": "Large Webpack codebases, Turbopack and Rspack",
+      "summary": "Companies with custom Webpack loaders can't easily move, and Vite's unbundled dev would load about 20,000 files for Twitch. Turbopack is about 2x faster but barely used in prod, while Rspack from ByteDance migrated incrementally and works.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Webpack",
+        "Vite",
+        "Turbopack",
+        "Rspack",
+        "Vercel",
+        "ByteDance",
+        "Zack Jackson",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 2083,
+          "text": "Don't import SVGs in a codebase; inline them or reference them as a source.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2217,
+          "text": "Twitch's best Webpack hot reloads were 8 to 10 seconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2240,
+      "end": 2357,
+      "title": "Rolldown and why Webpack counts are inflated low",
+      "summary": "Rolldown rewrites Rollup in Rust so Vite can use one bundler for dev and prod, and it is closer to ready than Turbopack despite Turbopack's four-year lead. Next.js bundles Webpack via NCC so its installs don't count as Webpack installs.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rolldown",
+        "Rollup",
+        "esbuild",
+        "Turbopack",
+        "Next.js",
+        "NCC"
+      ],
+      "claims": [
+        {
+          "t": 2288,
+          "text": "Rolldown is closer to ready than Turbopack.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2357,
+      "end": 2500,
+      "title": "Not vibe coding, Vite is the right default",
+      "summary": "Lovable, Bolt and v0 use cached templates, so vibe coding doesn't explain the install spike. Nobody chooses Webpack for new projects in 2025 and Vite is the default.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vite",
+        "Webpack",
+        "Lovable",
+        "Bolt",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 2381,
+          "text": "Vibe coding tools don't meaningfully affect npm install graphs because they use cached templates.",
+          "kind": "claim"
+        },
+        {
+          "t": 2402,
+          "text": "Most new projects should start with Vite.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 65,
+      "name": "Arcjet",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims rate limiting, bot detection, shield and AI token quotas in a few lines, free to 500,000 requests a month; wishes T3 Chat used it."
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "video": {
+    "id": "Y6jT-IkV0VM",
+    "title": "The most important function in my codebase",
+    "url": "https://youtu.be/Y6jT-IkV0VM",
+    "date": "2025-03-20",
+    "duration": 1946,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The frustration with errors"
+      },
+      {
+        "start": 85,
+        "title": "Automated documentation tool"
+      },
+      {
+        "start": 189,
+        "title": "Traditional try-catch issues"
+      },
+      {
+        "start": 381,
+        "title": "A better try-catch wrapper"
+      },
+      {
+        "start": 561,
+        "title": "Introduction to neverthrow"
+      },
+      {
+        "start": 696,
+        "title": "Implementing neverthrow"
+      },
+      {
+        "start": 926,
+        "title": "Neverthrow pitfalls"
+      },
+      {
+        "start": 1214,
+        "title": "The case for Effect"
+      },
+      {
+        "start": 1565,
+        "title": "Effect is a new language"
+      },
+      {
+        "start": 1707,
+        "title": "Error handling spectrum"
+      },
+      {
+        "start": 1888,
+        "title": "Native try operator proposal"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 72,
+      "title": "Frustration with try/catch in TypeScript",
+      "summary": "Theo says all his projects use TypeScript and try/catch is a bad pattern because errors are untyped. Go at least forces you to handle errors, and early last year he wrote a wrapper that solves this.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Go"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "TypeScript gives you no way to know if a function can error without reading all the code it calls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 72,
+      "end": 186,
+      "title": "CodeRabbit docstrings sponsor read",
+      "summary": "Commenting @coderabbit generate docstrings on a GitHub PR makes CodeRabbit open a PR adding function docs. Theo shows a random one of nearly 11,000 such PRs and notes the docs show up as hover descriptions in VS Code.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "CodeRabbit",
+        "GitHub",
+        "VS Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 186,
+      "end": 373,
+      "title": "Why try/catch breaks types and nesting",
+      "summary": "In the TS playground, a doMath function that throws half the time is still typed as returning a number. Wrapping calls in try/catch scopes variables inside blocks, forces nesting, and rethrowing loses track of where errors happened.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript",
+        "Go"
+      ],
+      "claims": [
+        {
+          "t": 206,
+          "text": "Go's error pattern forces you to deal with the error before using the data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 373,
+      "end": 563,
+      "title": "Theo's 25-line tryCatch wrapper",
+      "summary": "His tryCatch helper returns data and error, with data typed as number or null until the error is checked and returned early. He calls it a bare minimum, published as a gist, and says nested try/catch blocks caused many bugs in projects he worked on.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 540,
+          "text": "Every codebase doing async work should copy the 25-line tryCatch wrapper as a bare minimum for error handling.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 518,
+          "text": "Developers should stop writing raw try/catch blocks in almost every codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 563,
+      "end": 705,
+      "title": "Three options and the result type",
+      "summary": "Theo lays out a spectrum from his tryCatch wrapper to neverthrow to Effect. neverthrow builds on a result type of success or failure and asks you to return errors at every layer instead of throwing.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "neverthrow",
+        "Effect"
+      ],
+      "claims": []
+    },
+    {
+      "start": 705,
+      "end": 915,
+      "title": "neverthrow in T3 Chat's verifyRequest",
+      "summary": "T3 Chat's verifyRequest checks auth, subscription and reCAPTCHA and returns a Result whose error type is a strict union like authentication failed or model failed. This lets the route send a specific message to the user for each failure, and nested functions must explicitly handle errors before using data.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "neverthrow",
+        "Zod"
+      ],
+      "claims": []
+    },
+    {
+      "start": 915,
+      "end": 1104,
+      "title": "Why typed errors are worth the complexity",
+      "summary": "Responding to chat calling it over-engineered, Theo cites work on Twitch and Electron apps where code can return 40+ error types. Typed errors replace string matching with exhaustive checks, while his tryCatch wrapper still suits one-layer cases like Stripe checkout and the IndexedDB sync shim.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "neverthrow",
+        "Twitch",
+        "Electron",
+        "Stripe",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1081,
+          "text": "The tryCatch wrapper is fine for one-layer async calls, but neverthrow becomes more valuable as failures nest across layers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1104,
+      "end": 1219,
+      "title": "neverthrow's async and return-type pain",
+      "summary": "Wrapping promises with fromPromise and chaining with andThen means each async layer must be unwrapped, which Theo hates. Heavy neverthrow use also forces explicit return types, which he dislikes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "neverthrow",
+        "TypeScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1219,
+      "end": 1428,
+      "title": "Effect needs full buy-in, React analogy",
+      "summary": "UploadThing's open source code has 60+ Effect imports and benefited from it. Theo compares tryCatch to jQuery, neverthrow to Solid, and Effect to React, which works best as the root of the app, so you must rewire your brain and then your codebase to adopt it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Effect",
+        "UploadThing",
+        "Ethan Niser",
+        "Julius",
+        "Johannes",
+        "React",
+        "jQuery",
+        "SolidJS"
+      ],
+      "claims": [
+        {
+          "t": 1382,
+          "text": "You cannot just add Effect to part of a codebase; you have to change how you think first and then rewrite the codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1428,
+      "end": 1654,
+      "title": "What Effect code looks like",
+      "summary": "Effect.fail and Effect.succeed replace throwing, and code chains through pipe, flatMap and tap with its own console helper. Ethan Niser's post argues Effect is a language rather than TypeScript, and Theo says AI-generated code is making software quality worse.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Effect",
+        "Ethan Niser",
+        "Rich Harris",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 1631,
+          "text": "Software quality is dropping and AI makes it worse because it's easy to generate large code that people don't review.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1654,
+      "end": 1877,
+      "title": "Theo hasn't fully clicked with Effect",
+      "summary": "Theo admits he hasn't had his Effect click moment and picked neverthrow partly to avoid weeks of nerd sniping, despite pushing Effect onto the UploadThing team. He frames tryCatch, neverthrow and Effect as stages you move through as code gets more complex.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Effect",
+        "neverthrow",
+        "Ethan Niser",
+        "Johannes",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 1810,
+          "text": "If this feels unnecessary, start with the tryCatch wrapper and move to neverthrow and then Effect as complexity grows.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1877,
+      "end": 1950,
+      "title": "The try-await JavaScript proposal",
+      "summary": "Theo mentions Arthur's proposal for a try keyword returning error and value in JavaScript. He would use it if built in but thinks standards shouldn't add something achievable with a 25-line helper.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 1924,
+          "text": "The try-await proposal probably won't go anywhere.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 72,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Commenting to generate docstrings on a PR makes CodeRabbit open a PR documenting functions, alongside its automated code review."
+    }
+  ]
+}

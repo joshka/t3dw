@@ -1,0 +1,216 @@
+{
+  "video": {
+    "id": "V1vMaNVwTaI",
+    "title": "Zod finally has competition (...created by Zod?)",
+    "url": "https://youtu.be/V1vMaNVwTaI",
+    "date": "2025-02-05",
+    "duration": 748,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The limitations of Zod"
+      },
+      {
+        "start": 80,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 178,
+        "title": "The standard schema vision"
+      },
+      {
+        "start": 358,
+        "title": "Implementing the specification"
+      },
+      {
+        "start": 422,
+        "title": "Targeting library authors"
+      },
+      {
+        "start": 503,
+        "title": "Ecosystem and tool support"
+      },
+      {
+        "start": 537,
+        "title": "TanStack Form demonstration"
+      },
+      {
+        "start": 659,
+        "title": "The future of validation"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 71,
+      "title": "Zod's limits and the standard schema",
+      "summary": "Zod became the default TypeScript validator but is slow, has poor TypeScript performance and doesn't follow validation standards. Colin helped create Standard Schema, which works with Zod, Valibot and ArkType.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zod",
+        "Standard Schema",
+        "Valibot",
+        "ArkType",
+        "Colin"
+      ],
+      "claims": [
+        {
+          "t": 25,
+          "text": "Zod is not the fastest validator and has weak TypeScript performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 71,
+      "end": 175,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk handles auth and user management with prebuilt UI components, used on the UploadThing and PicThing sites. Free up to 10,000 MAUs counted only if users return 24 hours after signup, then $25/month plus 2 cents per extra user.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "UploadThing",
+        "PicThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 175,
+      "end": 321,
+      "title": "Valibot and ArkType backgrounds",
+      "summary": "Theo has both Zod and Valibot in T3 Chat because OpenAuth only supported Valibot. Valibot began as a bachelor's thesis advised by Miško Hevery and Ryan Carniato, and ArkType's creator built attest for benchmarking type depth and type performance.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Valibot",
+        "ArkType",
+        "Zod",
+        "OpenAuth",
+        "T3 Chat",
+        "tRPC",
+        "Miško Hevery",
+        "Ryan Carniato",
+        "attest"
+      ],
+      "claims": [
+        {
+          "t": 274,
+          "text": "ArkType's attest is the only real library for benchmarking how deep TypeScript types go.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 321,
+      "end": 436,
+      "title": "Standard Schema spec and interface",
+      "summary": "The spec was co-designed by the creators of Zod, Valibot and ArkType, with Julius among contributors. A library implements it with a validate function returning a value or issues, ideally in a handful of lines.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Standard Schema",
+        "Zod",
+        "Valibot",
+        "ArkType",
+        "Julius"
+      ],
+      "claims": []
+    },
+    {
+      "start": 436,
+      "end": 529,
+      "title": "Standard Schema is for library authors",
+      "summary": "The spec lets frameworks and libraries accept any compliant validator, so users don't install multiple validators. Supporters include T3 Env, UploadThing, tRPC, TanStack Form, TanStack Router, with Hono middleware and OpenAuth in progress.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Standard Schema",
+        "T3 Env",
+        "UploadThing",
+        "tRPC",
+        "TanStack Form",
+        "TanStack Router",
+        "Hono",
+        "OpenAuth",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 436,
+          "text": "Developers should keep using their preferred validator; the standard is meant for library and framework authors.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 505,
+          "text": "Standard Schema may help with tRPC's TypeScript server performance issues.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 529,
+      "end": 645,
+      "title": "Demo swapping validators in TanStack Form",
+      "summary": "A TanStack Form example with schemas in Zod, Valibot and ArkType swaps validators with no adapter and still gets correct type errors for invalid fields. The demo needed a Chromium browser instead of Zen to show errors.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "Zod",
+        "Valibot",
+        "ArkType",
+        "StackBlitz",
+        "Zen Browser"
+      ],
+      "claims": []
+    },
+    {
+      "start": 645,
+      "end": 755,
+      "title": "Impact on libraries and Zod itself",
+      "summary": "Library authors no longer need per-validator adapters and new validation libraries can get adoption without missing bindings. Theo may move off Zod and credits Colin for making his own project optional.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Zod",
+        "Colin",
+        "Standard Schema",
+        "Yup",
+        "React Hook Form"
+      ],
+      "claims": [
+        {
+          "t": 690,
+          "text": "More tools will adopt Standard Schema over time.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 71,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses Clerk on UploadThing and PicThing for sign-in and user menus; setup takes minutes and free tier covers 10,000 returning MAUs."
+    }
+  ]
+}

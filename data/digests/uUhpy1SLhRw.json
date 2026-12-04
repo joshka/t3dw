@@ -1,0 +1,59 @@
+{
+  "id": "uUhpy1SLhRw",
+  "tldr": "Theo loved Civet's pipes and pattern matching but its non-JS syntax put him off.",
+  "watch": "<b>Skim 4:11–13:30</b> for the features he likes, then 26:44–33:00 for why he gave up",
+  "summary": "Civet is a superset of TypeScript that compiles to TS or JS, claims 99% compatibility, and keeps working with tools like VS Code type checking. Theo liked the features that are already JS proposals, such as pipes, pattern matching, do expressions, chained comparisons, returning if statements, for loops that produce arrays and string dedent. He disliked the rest, including the single-argument function shorthand, custom infix operators, Elm-style JSX, arrows used as implicit calls and operator-spacing rules. Implicit returns that a trailing semicolon turns off were his breaking point. He went in hopeful and got more pained the further he read, and says to use whatever language you want and try Elixir.",
+  "points": [
+    {
+      "t": 90,
+      "lead": "A superset of TypeScript.",
+      "text": "Compiles to TS or JS, claims 99% compatibility so existing tooling still works",
+      "detail": "Its switch-based pattern matching on arrays and object shapes reminds him of Elixir. The compiled JS for one match case is a long chain of type and null checks."
+    },
+    {
+      "t": 251,
+      "lead": "Pipes made him record this.",
+      "text": "They drop intermediate variables and let code read in the order it runs",
+      "detail": "In the TC39 proposal's chalk example, console.log is read first but runs last. He wants pipes in TypeScript \"so badly\"."
+    },
+    {
+      "t": 458,
+      "lead": "He dislikes the non-JS extras.",
+      "text": "Single-argument shorthand, ranges and custom infix operators would confuse code review",
+      "detail": "He notices he likes the features that are already JS proposals and likes the others less."
+    },
+    {
+      "t": 551,
+      "lead": "Several features he wants in JS.",
+      "text": "Declarations in conditions, for loops returning arrays, returning if, do expressions, dedent",
+      "detail": "He argues map only exists because for loops were the wrong abstraction. He thinks string dedent should be standard rather than a library."
+    },
+    {
+      "t": 763,
+      "lead": "Chained comparisons and spread anywhere fix JS.",
+      "text": "JS throws a syntax error when a rest element isn't last",
+      "detail": "This is why he only recommends functions that take a single object argument. He hates Civet's Elm-style JSX and for components ([16:33](https://youtu.be/uUhpy1SLhRw?t=993))."
+    },
+    {
+      "t": 1399,
+      "lead": "Arrows as implicit calls confuse.",
+      "text": "An arrow should only define functions, and pipes already keep code reading top to bottom",
+      "detail": ""
+    },
+    {
+      "t": 1604,
+      "lead": "Implicit returns are the breaking point.",
+      "text": "A trailing semicolon disables the return, which he calls cursed",
+      "detail": "He shows Elixir function overloading with guards as a cleaner way to handle early returns than ternaries or switch(true) ([30:15](https://youtu.be/uUhpy1SLhRw?t=1815))."
+    },
+    {
+      "t": 1975,
+      "lead": "Significant whitespace upsets him.",
+      "text": "Operator-spacing rules and space-dependent statement breaks feel less intuitive than JS",
+      "detail": "His dream language has no significant whitespace, semicolons, explicit returns, pipes, overloads with pattern matching and errors as values ([33:44](https://youtu.be/uUhpy1SLhRw?t=2024)). He does like Civet's separate label syntax."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

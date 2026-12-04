@@ -1,0 +1,280 @@
+{
+  "video": {
+    "id": "oL0_PITvFto",
+    "title": "Is Tailwind really the right default?",
+    "url": "https://youtu.be/oL0_PITvFto",
+    "date": "2025-03-03",
+    "duration": 1346,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of Tailwind"
+      },
+      {
+        "start": 97,
+        "title": "Sponsor: Convex"
+      },
+      {
+        "start": 220,
+        "title": "Analyzing the Twitter discourse"
+      },
+      {
+        "start": 505,
+        "title": "Why Tailwind works as a default"
+      },
+      {
+        "start": 853,
+        "title": "Tailwind vs. competitors"
+      },
+      {
+        "start": 1222,
+        "title": "The future of styling"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Is Tailwind the new default like React",
+      "summary": "Opens on a tweet conceding that every AI tool leans on Tailwind. Theo argues Tailwind is like React, better for 95% of people, while the remaining 5% who need custom classes, state-driven styles or style systems feel more pain than ever.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Tailwind is the new React: for 95% of people it is as good or better than what they used before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 90,
+      "end": 224,
+      "title": "Convex sponsor read",
+      "summary": "Convex is pitched as the backend half of a React app, now fully open source with self-hosting guides, cheap pricing, schema and mutations defined in code, and live sync across users. Demo flips a to-do mutation to make checkboxes work.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Convex",
+        "React",
+        "GraphQL",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 340,
+      "title": "Tamagui vs Guillermo Rauch beef",
+      "summary": "Tamagui's Nate accused Vercel CEO Guillermo Rauch of pushing Tailwind to sell server components and Turbopack. Theo calls it conspiratorial and notes Tailwind adoption across Phoenix, Rails, Laravel, NativeWind at Expo, and Resend for email.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tamagui",
+        "Vercel",
+        "Guillermo Rauch",
+        "Tailwind",
+        "NativeWind",
+        "Expo",
+        "Resend",
+        "Phoenix",
+        "Rails",
+        "Laravel"
+      ],
+      "claims": [
+        {
+          "t": 292,
+          "text": "Tailwind is now used in Elixir Phoenix, Rails and Laravel communities, not just React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 340,
+      "end": 476,
+      "title": "Tailwind's non-React origins and CSS-in-JS alternatives",
+      "summary": "Introduces Naman, creator of StyleX. Tailwind's early success came from Laravel and Vue, and its sites run on PHP on VPSs. Theo weighs Panda (too many options), StyleX (promising) and Vanilla Extract.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "StyleX",
+        "Naman",
+        "Tailwind",
+        "Laravel",
+        "Vue",
+        "Panda CSS",
+        "Vanilla Extract",
+        "Mark Dalgleish",
+        "Turbopack"
+      ],
+      "claims": [
+        {
+          "t": 385,
+          "text": "Tailwind's early success came from Vue and Laravel, and React adopted it late.",
+          "kind": "claim"
+        },
+        {
+          "t": 431,
+          "text": "Panda offers too many options, which is as bad as too few.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 476,
+      "end": 662,
+      "title": "Tailwind performance and minification argument",
+      "summary": "Rauch says Next first shipped Glamor and that Tailwind is performant and composes well. Theo explains reused utility classes compress well under minification and that optimizing CSS bundles leads devs to reinvent a worse Tailwind.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Guillermo Rauch",
+        "Glamor",
+        "Sunil Pai",
+        "Next.js",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 616,
+          "text": "Developers optimizing CSS and HTML for minification end up reinventing a worse Tailwind.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 662,
+      "end": 807,
+      "title": "Composition, declaration order, and naming",
+      "summary": "Dynamic styling needs class swapping via clsx, CVA or tailwind-merge. Tailwind removes declaration-order bugs Theo fought at Twitch where CSS loaded differently in dev and prod, and removes the burden of naming things like BEM.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "clsx",
+        "class-variance-authority",
+        "tailwind-merge",
+        "Twitch",
+        "BEM"
+      ],
+      "claims": [
+        {
+          "t": 712,
+          "text": "CSS declaration order, not class order, decides precedence, causing dev/prod bugs that Tailwind's sort plugin removes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 807,
+      "end": 1030,
+      "title": "Why Tailwind haters become lovers",
+      "summary": "Tailwind is a 90% solution, less useful for detailed component libraries. Sunil now recommends Tailwind for the social problem; Naman disagrees. Theo compares Naman to Ryan Carniato and argues Tailwind haters convert after use while his 5 years of CSS-in-JS confirmed his dislike.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sunil Pai",
+        "Glamor",
+        "Naman",
+        "Ryan Carniato",
+        "Solid",
+        "Meta",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 919,
+          "text": "Most Tailwind haters just haven't used it enough and may become lovers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1030,
+      "end": 1190,
+      "title": "StyleX response and Tailwind as stable default",
+      "summary": "StyleX notes Next still ships CSS modules by default and aims to change opinions. Rauch wants composition, productivity and React Native support. Theo says Tailwind has been his styling since 2020 so he stopped switching.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "StyleX",
+        "Next.js",
+        "Guillermo Rauch",
+        "React Strict DOM",
+        "NativeWind",
+        "shadcn/ui",
+        "tailwind-merge",
+        "CVA"
+      ],
+      "claims": [
+        {
+          "t": 1145,
+          "text": "Theo has used Tailwind for styles since 2020 without switching.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1190,
+      "end": 1329,
+      "title": "What a good default is and Tailwind to StyleX",
+      "summary": "A good default meets needs well enough to not get bitten. Naman is building a Tailwind-to-StyleX compiler, so starting with Tailwind can still lead to StyleX later. StyleX works universally like React Strict DOM.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "StyleX",
+        "Naman",
+        "Tailwind",
+        "React Strict DOM"
+      ],
+      "claims": [
+        {
+          "t": 1284,
+          "text": "Tailwind remains a good starting point because tools like Tailwind-to-StyleX allow migrating later.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1329,
+      "end": 1340,
+      "title": "Outro",
+      "summary": "Offers a future video on Naman's list of things Tailwind does wrong, then signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Backend defined in code with schemas and mutations, live sync to all users, now open source and self-hostable, with cheap pricing."
+    }
+  ]
+}

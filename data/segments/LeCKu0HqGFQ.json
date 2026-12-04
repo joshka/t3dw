@@ -1,0 +1,233 @@
+{
+  "video": {
+    "id": "LeCKu0HqGFQ",
+    "title": "The case against toasts",
+    "url": "https://youtu.be/LeCKu0HqGFQ",
+    "date": "2025-05-22",
+    "duration": 535,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why toasts are bad UX"
+      },
+      {
+        "start": 24,
+        "title": "The problem with locality"
+      },
+      {
+        "start": 101,
+        "title": "Analyzing YouTube toasts"
+      },
+      {
+        "start": 175,
+        "title": "Sonner and promise handling"
+      },
+      {
+        "start": 223,
+        "title": "Delayed actions and undo"
+      },
+      {
+        "start": 260,
+        "title": "Designing better interactions"
+      },
+      {
+        "start": 288,
+        "title": "Examples of bad toast use"
+      },
+      {
+        "start": 372,
+        "title": "Toasts vs no feedback"
+      },
+      {
+        "start": 404,
+        "title": "Improving user workflows"
+      },
+      {
+        "start": 513,
+        "title": "Rethinking toast usage"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Reacting to Max's toasts article",
+      "summary": "Theo likes toasts, citing the ones in T3 Chat, but has had issues with them as core UX and opens Max's article arguing toasts are bad UX.",
+      "kind": "intro",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "T3 Chat",
+        "Max"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 110,
+      "title": "Toasts appear far from the user's attention",
+      "summary": "The article's core point is that toasts show up away from where the user clicked. Theo shows PickThing's new copy toast in the corner versus the old version that showed a loading state under the click, which felt more reliable despite looking uglier.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "YouTube",
+        "PickThing"
+      ],
+      "claims": [
+        {
+          "t": 89,
+          "text": "The problem with toasts is that the location of the action differs from the location of the feedback.",
+          "kind": "claim"
+        },
+        {
+          "t": 67,
+          "text": "PickThing's old in-place loading state made it clearer the copy worked than the new corner toast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 110,
+      "end": 245,
+      "title": "YouTube save-to-playlist toasts and Sonner",
+      "summary": "YouTube's save flow opens a modal in the middle and a delayed toast in the bottom left, and toggling checkboxes forces waiting for each toast to clear, which Theo demos live. His own apps use Sonner's stackable toasts and toast.promise everywhere because it's easy and demos well, though the focus shift still bothers him.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "web-dev"
+      ],
+      "things": [
+        "YouTube",
+        "Sonner",
+        "PickThing"
+      ],
+      "claims": [
+        {
+          "t": 133,
+          "text": "YouTube's toasts are delayed without a loading indicator and queue up so you must wait seconds to confirm each action.",
+          "kind": "claim"
+        },
+        {
+          "t": 178,
+          "text": "Theo's small team's stacked toasts beat YouTube's because of the Sonner library.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 245,
+      "end": 290,
+      "title": "Redesigning the save flow without toasts",
+      "summary": "The undo button in YouTube's toast is pointless since the user can recheck the box. Max's redesign shows playlists right under the button with inline loading spinners, so the spinner disappearing implies success.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "YouTube",
+        "Max"
+      ],
+      "claims": [
+        {
+          "t": 268,
+          "text": "An inline loading indicator next to the clicked control makes a confirmation toast unnecessary.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 290,
+      "end": 358,
+      "title": "Gmail archive toasts and Superhuman gripe",
+      "summary": "Archiving in Gmail already removes the email, so the toast is redundant. Theo's gripe with Superhuman is that its undo-send toast can't be clicked to open the auto-archived email, and he plugs his Superhuman affiliate link for a free month.",
+      "kind": "tangent",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Gmail",
+        "Superhuman"
+      ],
+      "claims": [
+        {
+          "t": 334,
+          "text": "Superhuman is worth subscribing to if you spend your life in email.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 358,
+      "end": 402,
+      "title": "Redundant confirmation toasts, Theo called out",
+      "summary": "The article flags toasts on buttons that already show confirmation, exactly what Theo built. Max concedes a toast is still better than no feedback at all.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Max"
+      ],
+      "claims": [
+        {
+          "t": 379,
+          "text": "A toast is better than no feedback when there's no time to build something better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 402,
+      "end": 496,
+      "title": "YouTube bulk spam comment reporting win",
+      "summary": "Reporting a spam comment on YouTube took nine clicks each; after Theo complained publicly, YouTube added checkbox multi-select and one-click flag and remove about 3 months later. Small UX fixes made him much happier as a creator.",
+      "kind": "tangent",
+      "topics": [
+        "design-and-ui",
+        "theo-channel"
+      ],
+      "things": [
+        "YouTube",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 402,
+          "text": "Reporting a single spam comment on YouTube used to take nine clicks.",
+          "kind": "claim"
+        },
+        {
+          "t": 472,
+          "text": "Tiny UX improvements at large scale have outsized impact on users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 540,
+      "title": "Toasts are overused, wrap-up",
+      "summary": "Max's redesign drops the private lock icon to make room, but is still better. Theo says relying on toasts and pretty stacks doesn't fix the problem and he may gut the toasts in his apps.",
+      "kind": "outro",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "YouTube"
+      ],
+      "claims": [
+        {
+          "t": 496,
+          "text": "Relying on toasts for everything is bad, and making them stack prettily doesn't solve it.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": []
+}

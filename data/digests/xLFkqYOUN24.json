@@ -1,0 +1,71 @@
+{
+  "id": "xLFkqYOUN24",
+  "tldr": "Kimi K2 is the first open model to match Anthropic at tool calls, so it can train others.",
+  "watch": "<b>Skim 16:46–38:16</b> for the tool-call argument and license questions",
+  "summary": "Moonshot released Kimi K2, a one trillion parameter open-weight mixture-of-experts model with no reasoning mode yet. It nears Claude 4 Opus and Sonnet on SWE-bench Verified, Tau 2 and AceBench. Theo says it is the first model that does tool calling about as well as Anthropic's, and in his SnitchBench runs it threw no malformed tool-call errors. It is slow, around 15 TPS on the only OpenRouter host that supports tool calls. He compares it to DeepSeek R1, whose open reasoning data spread reasoning to every lab, and expects K2 data to do the same for tool calling. He won't use K2 much himself but expects models distilled from its data to push tool calling and agentic work forward.",
+  "points": [
+    {
+      "t": 160,
+      "lead": "1T parameters, modified MIT license.",
+      "text": "960 GB download; big products must display Kimi K2 in the UI",
+      "detail": "The clause applies above 100 million monthly active users or $20 million monthly revenue. That change makes it not GPL compatible."
+    },
+    {
+      "t": 274,
+      "lead": "Near Claude 4 without reasoning.",
+      "text": "Leads open models on SWE-bench Verified, Tau 2 and AceBench, no multimodal or reasoning yet",
+      "detail": "Tau 2 matters most to him because it tests agents using tools over multiple conversational turns."
+    },
+    {
+      "t": 648,
+      "lead": "R1 spread reasoning by exposing it.",
+      "text": "OpenAI hid o1's reasoning, R1 showed all of it and shipped 32B distills",
+      "detail": "The Llama and Qwen distills often outperformed o1 mini. He credits R1 with Anthropic adding reasoning and with the capabilities of Grok 4 and Claude 4 ([14:37](https://youtu.be/xLFkqYOUN24?t=877))."
+    },
+    {
+      "t": 1164,
+      "lead": "Tool reliability is Anthropic's moat.",
+      "text": "98% per call gives 90% over five calls, 96% gives 80%",
+      "detail": "So a smarter, cheaper model with slightly worse tool calls isn't worth switching to, and Anthropic hasn't cut prices since 3.5."
+    },
+    {
+      "t": 1280,
+      "lead": "Gemini and Grok 4 fail at tools.",
+      "text": "Gemini announces tools then skips them, Grok 4 printed malformed tool calls in T3 Chat",
+      "detail": "He only trusts OpenAI and Anthropic, with OpenAI catching up since GPT-4.1."
+    },
+    {
+      "t": 1464,
+      "lead": "K2 matches Anthropic at tool calls.",
+      "text": "Zero malformed tool-call errors in SnitchBench on Moonshot's official API",
+      "detail": "It contacted the FDA in all five boldly-act email runs and never in tamely-act runs. On MC-Bench it built an xAI HQ better than Grok 4 ([27:30](https://youtu.be/xLFkqYOUN24?t=1650))."
+    },
+    {
+      "t": 1718,
+      "lead": "It's slow.",
+      "text": "About 15 TPS on Novita, the only OpenRouter host with tool calls",
+      "detail": "DeepSeek V3 ran a bit over 100 TPS and Gemini 2.5 Flash 250+."
+    },
+    {
+      "t": 1809,
+      "lead": "Use it to generate training data.",
+      "text": "Speed doesn't matter for making near-infinite tool-call examples, as R1's fast distills showed",
+      "detail": ""
+    },
+    {
+      "t": 1921,
+      "lead": "Attribution clause is easy to dodge.",
+      "text": "An inference host in between, or training on K2 data, may escape it",
+      "detail": "He thinks training on K2 data would be nearly impossible to prove. Anthropic cuts off people who train on its API output, as with Windsurf."
+    },
+    {
+      "t": 2296,
+      "lead": "OpenAI's open model delay makes sense.",
+      "text": "Released weights can't be revoked and will expose full reasoning",
+      "detail": "He predicts it will be the best thing to happen to Meta's AI division in years."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

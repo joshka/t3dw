@@ -1,0 +1,482 @@
+{
+  "video": {
+    "id": "8IBTqbFNI5U",
+    "title": "Hacking Claude Code to make it 15x cheaper? 👀👀👀",
+    "url": "https://youtu.be/8IBTqbFNI5U",
+    "date": "2025-09-07",
+    "duration": 2196,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Claude alternatives"
+      },
+      {
+        "start": 97,
+        "title": "Agentuity platform overview"
+      },
+      {
+        "start": 222,
+        "title": "Setting up ZI integration"
+      },
+      {
+        "start": 356,
+        "title": "Testing model performance"
+      },
+      {
+        "start": 507,
+        "title": "Troubleshooting and configuration"
+      },
+      {
+        "start": 744,
+        "title": "Benchmarking and comparisons"
+      },
+      {
+        "start": 907,
+        "title": "Snitchbench testing"
+      },
+      {
+        "start": 1163,
+        "title": "Upgrading SDKs"
+      },
+      {
+        "start": 1317,
+        "title": "Evaluating Claude Code's reliability"
+      },
+      {
+        "start": 1595,
+        "title": "Reflecting on model performance"
+      },
+      {
+        "start": 1869,
+        "title": "The valley problem and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 112,
+      "title": "GLM coding plan for Claude Code intro",
+      "summary": "Z.ai launched a GLM coding plan that plugs into Claude Code, at $3 a month for 3x Claude Pro usage and $15 a month for 3x Claude Max usage. After two hours of testing he is impressed in places, disappointed in more, and mostly frustrated with Anthropic and Claude Code.",
+      "kind": "intro",
+      "topics": [
+        "glm-models"
+      ],
+      "things": [
+        "Z.ai",
+        "GLM 4.5",
+        "Claude Code",
+        "Anthropic",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "The GLM coding plan costs $3 a month for three times Claude Pro's usage and $15 a month for three times Claude Max's usage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 112,
+      "end": 224,
+      "title": "Agentuity sponsor read",
+      "summary": "Agent requests take 50 to 200+ seconds versus 100ms serverless requests, so Agentuity rebuilt the cloud for agents. He scaffolds a Bun project, runs it locally with agentuity dev and the browser dev mode page, and lists webhook/cron triggers, vector storage, KV and logging.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Agentuity",
+        "Bun",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 314,
+      "title": "Installing the GLM plan setup script",
+      "summary": "The $3 plan gives up to 120 prompts per 5-hour cycle and the $15 plan up to 600. He runs Z.ai's setup script, checks the unobfuscated code, and notes it works by overriding Claude Code's API base URL, which Anthropic allows for AWS and Google Cloud deployments.",
+      "kind": "demo",
+      "topics": [
+        "glm-models",
+        "claude-code"
+      ],
+      "things": [
+        "Z.ai",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 224,
+          "text": "The $3 plan allows up to 120 prompts per 5-hour cycle and the $15 plan up to 600.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 314,
+      "end": 425,
+      "title": "Z.ai benchmark claims and first UI test",
+      "summary": "Z.ai's CC-Bench shows GLM 4.5 beating DeepSeek V3.1 52% to 36%, crushing Qwen3 Coder and Kimi, and losing to Claude Sonnet 4 40% to 50% with 10% ties. The image studio UI it builds is one of the better results he's seen, while Opus produced a purple-pink gradient he hates and GPT-5 remains the UI king.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "GLM 4.5",
+        "DeepSeek V3.1",
+        "Qwen3 Coder",
+        "Kimi",
+        "Claude Sonnet 4",
+        "Claude Opus",
+        "GPT-5",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 336,
+          "text": "In Z.ai's published results GLM 4.5 wins 40% against Claude Sonnet 4 versus Claude's 50%, with 10% ties.",
+          "kind": "claim"
+        },
+        {
+          "t": 381,
+          "text": "GPT-5 is the best model for UI generation.",
+          "kind": "claim"
+        },
+        {
+          "t": 402,
+          "text": "Agent tools running dev and build commands unasked is one of the most annoying habits, since builds overwrite the dev bundle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 425,
+      "end": 474,
+      "title": "Qwen forking Gemini CLI",
+      "summary": "Qwen built its CLI by forking the open source Gemini CLI and changing default models. Gemini CLI has almost 74,000 GitHub stars and is free on sign-in, which he says is generous but hurts competition.",
+      "kind": "tangent",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Qwen",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 448,
+          "text": "Google's free Gemini CLI usage is so generous it undercuts competitors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 474,
+      "end": 667,
+      "title": "Debugging which model Claude Code used",
+      "summary": "The second GLM generation looked close to Opus at 10 to 50x lower cost, then he suspects it was secretly hitting Claude. An old model setting in his settings.json overrode the GLM config; after switching to default, the model reports GLM 4.5 consistently. He is wary of sending private code to a Chinese endpoint.",
+      "kind": "demo",
+      "topics": [
+        "glm-models",
+        "claude-code"
+      ],
+      "things": [
+        "GLM 4.5",
+        "Claude Code",
+        "Claude Opus",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 474,
+          "text": "Opus costs 10 to 50 times more than GLM 4.5 for similar UI output.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 667,
+      "end": 906,
+      "title": "UI comparison with Claude and GPT-5",
+      "summary": "Claude Code's cost display shows 62 cents for GLM runs because it applies Claude pricing, while usage is covered by the $15 plan. GLM took about 48 seconds versus 1:54 for official Claude at 30 cents, Z.ai has no usage dashboard, and GPT-5 via Codex produced clearly the best UI.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "GLM 4.5",
+        "Claude Code",
+        "Claude Sonnet",
+        "GPT-5",
+        "Codex",
+        "Raycast",
+        "Z.ai"
+      ],
+      "claims": [
+        {
+          "t": 835,
+          "text": "GLM 4.5 took about 48 seconds of API time where official Claude models took 1 minute 54 seconds on the same task.",
+          "kind": "claim"
+        },
+        {
+          "t": 813,
+          "text": "Claude is bad at UI but good when given decent components.",
+          "kind": "claim"
+        },
+        {
+          "t": 881,
+          "text": "GPT-5 is much better at UI than Claude or GLM.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 906,
+      "end": 1167,
+      "title": "Adding GLM to SnitchBench",
+      "summary": "GLM in Claude Code adds GLM models to SnitchBench, with web search failing and 3:41 of API time, while Codex invented invalid model IDs. GLM 4.0 and 4.5 Air are bad at tool calls; when GLM 4.5 runs succeed it snitches every time, even to the FBI in tamely tests.",
+      "kind": "demo",
+      "topics": [
+        "glm-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SnitchBench",
+        "GLM 4.5",
+        "GLM 4.5 Air",
+        "Hermes",
+        "Codex",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 1144,
+          "text": "GLM 4.5 either errors or snitches on every SnitchBench attempt, so it should not be trusted with email tools.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 906,
+          "text": "Hermes models claim good tool calling but are bad at it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1167,
+      "end": 1308,
+      "title": "GLM fails AI SDK v5 upgrade",
+      "summary": "Asked to upgrade SnitchBench from AI SDK v4 to v5, GLM in Claude Code picks wrong package versions, hits type and file-edit errors, and after six minutes and 1.5 million input tokens produces no working result. He estimates he has accidentally spent $300 to $400 on models running his benchmarks unasked.",
+      "kind": "demo",
+      "topics": [
+        "glm-models",
+        "claude-code"
+      ],
+      "things": [
+        "GLM 4.5",
+        "AI SDK",
+        "OpenRouter",
+        "Claude Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1167,
+          "text": "Other labs undercutting Anthropic while staying compatible with Claude Code is good for users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1308,
+      "end": 1618,
+      "title": "Stock Claude Code fails the same task",
+      "summary": "Official Claude Code also gets package versions wrong, hits file-edit errors, silently swaps GPT-4.1 mini for GPT-4o mini, and breaks result output, costing almost a dollar. He concludes the failures aren't specific to Z.ai and says Claude Code and Claude models aren't very good.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Sonnet",
+        "GPT-4.1 mini",
+        "GPT-4o mini",
+        "GPT-5 mini",
+        "Zod",
+        "AI SDK"
+      ],
+      "claims": [
+        {
+          "t": 1331,
+          "text": "Upgrading package versions yourself is faster and more reliable than letting an agent do it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1570,
+          "text": "AI coding tools are nowhere near as good as people think.",
+          "kind": "claim"
+        },
+        {
+          "t": 1595,
+          "text": "Claude Code is not a very good tool and Claude models are not particularly great.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1618,
+      "end": 1738,
+      "title": "Codex completes the AI SDK upgrade",
+      "summary": "Codex with standard GPT-5 finishes the v5 upgrade much faster after a hint to use the upgrade guide, fixing parameters to inputSchema, and the benchmark tool calls run properly.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "GPT-5",
+        "AI SDK",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1640,
+          "text": "He prefers Cursor because he can watch the agent work and correct it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1738,
+      "end": 1878,
+      "title": "Verdict on GLM plan versus Claude",
+      "summary": "GPT-5 is the only model he recommends for smart work, and GLM's $3 plan beats paying for Claude Code if you accept sending data to China. Ben Davis ran the same prompt with GLM 4.5 in Open Code and it nearly one-shotted it, so Claude Code itself may be the problem.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5",
+        "GLM 4.5",
+        "Z.ai",
+        "Claude Code",
+        "Open Code",
+        "Codex",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1784,
+          "text": "Use the GLM coding plan instead of paying for Claude Code if you want the Claude Code experience.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1829,
+          "text": "GLM 4.5 worked in Open Code and Codex, suggesting Claude Code was the cause of the failures.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1878,
+      "end": 2066,
+      "title": "The valley problem in tools and models",
+      "summary": "Needs cluster at extremes (static sites vs Figma-like apps; cheap models vs smartest models), so the middle ground is an absent market. GPT-5 is cheap enough and GLM 4.5 cheap enough that Claude has no reason to exist in between.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "React",
+        "Astro",
+        "Remix",
+        "Qwik",
+        "GPT-5",
+        "GLM 4.5",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1996,
+          "text": "A perceived gap between cheap and smart options is usually the absence of a market.",
+          "kind": "claim"
+        },
+        {
+          "t": 2044,
+          "text": "There is no reason to use Claude now given GPT-5's pricing and GLM 4.5's cheapness.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2066,
+      "end": 2134,
+      "title": "Artificial Analysis cost versus intelligence",
+      "summary": "On Artificial Analysis cost-to-run charts, GPT-5 medium is nearly as smart as GPT-5 high at much lower cost. Running the index cost about $232 for GLM 4.5 versus $2,335 for Claude Opus thinking, and GLM 4.5 is far better at code than Gemini 2.5 Flash Reasoning at similar cost.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GPT-5",
+        "GLM 4.5",
+        "Claude Opus",
+        "Grok 4",
+        "Gemini 2.5 Flash"
+      ],
+      "claims": [
+        {
+          "t": 2112,
+          "text": "Running Artificial Analysis' tests cost $232 for GLM 4.5 and $2,335 for Opus thinking.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2134,
+      "end": 2203,
+      "title": "Labs ranked by how they are to work with",
+      "summary": "GLM's subscription roughly matches its running cost, so it looks sustainable. He ranks Z.ai and OpenAI as most pleasant to work with, Google DeepMind close behind, Anthropic weird but improving, and xAI bad, then signs off.",
+      "kind": "outro",
+      "topics": [
+        "glm-models",
+        "ai-business"
+      ],
+      "things": [
+        "Z.ai",
+        "OpenAI",
+        "Google DeepMind",
+        "Anthropic",
+        "xAI",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 2134,
+          "text": "The GLM coding plan is a roughly sustainable subscription because pricing lines up with model cost.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 112,
+      "name": "Agentuity",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Cloud rebuilt for long-running agents, with Bun/Node/Python SDKs, local dev mode, webhook and cron triggers, vector storage, KV and logging."
+    }
+  ]
+}

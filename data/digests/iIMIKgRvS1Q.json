@@ -1,0 +1,71 @@
+{
+  "id": "iIMIKgRvS1Q",
+  "tldr": "PlanetScale launched Postgres with Convex as a launch partner, so T3 Chat is back on Postgres.",
+  "watch": "<b>Skim 5:15–17:05</b> for how Metal works and the benchmarks",
+  "summary": "PlanetScale launched PlanetScale for Postgres, and Convex, which hosts T3 Chat, moved its storage from AWS Aurora onto it. PlanetScale has no Vitess layer for Postgres yet. The speed comes from Metal, which puts local NVMe drives in each node and relies on replication so a dead node doesn't lose data. In PlanetScale's benchmarks it beats Neon, Aurora, Supabase and Heroku on queries per second and latency while costing less. T3 Chat's message writes dropped from 100 to 180ms at P99.9 to 20 to 40ms, though reads got slightly worse at first. Theo recommends PlanetScale for raw speed and Convex for building apps.",
+  "points": [
+    {
+      "t": 222,
+      "lead": "PlanetScale bet on Vitess.",
+      "text": "Vitess shards MySQL, built at YouTube and rebuilt at GitHub; MySQL's parts are easier to swap",
+      "detail": "Postgres is more tightly bound internally, which made it harder to build around."
+    },
+    {
+      "t": 315,
+      "lead": "No Vitess for Postgres yet.",
+      "text": "PlanetScale is working on it, and Supabase's equivalent repo is only a readme",
+      "detail": "A PlanetScale co-founder left and is now at Supabase doing the same thing."
+    },
+    {
+      "t": 360,
+      "lead": "Speed comes from local NVMe drives.",
+      "text": "Metal puts storage on the compute nodes instead of network storage like EBS",
+      "detail": "Most clouds separate storage because any node can die and take unshared data with it."
+    },
+    {
+      "t": 495,
+      "lead": "Replication makes local storage safe.",
+      "text": "Every database is under 30 days old, and each primary replicates to two boxes",
+      "detail": "If the primary fails a replica takes over automatically. PlanetScale shipped servers with NVMe drives to AWS zones, and Postgres runs on that existing infrastructure without special hacks ([10:11](https://youtu.be/iIMIKgRvS1Q?t=611))."
+    },
+    {
+      "t": 634,
+      "lead": "Beats Neon at an eighth of the cost.",
+      "text": "4 vCPU PlanetScale beats an 8 vCPU Neon instance by about 50% on QPS",
+      "detail": "P99 latency stays flat near 50ms while Neon spikes to five or six times that. PlanetScale costs $400 a month against over $3,000 for Neon."
+    },
+    {
+      "t": 769,
+      "lead": "Aurora, Supabase and Heroku also lose.",
+      "text": "About 50% more QPS and nearly 3x better latency than Aurora, at $1,400 vs $1,800",
+      "detail": "- Supabase costs about $2,100 a month and performs far worse\n- Heroku manages 1,000 QPS against 18,000, at $2,250 a month, with some queries taking 21 seconds"
+    },
+    {
+      "t": 912,
+      "lead": "T3 Chat writes got about 5x faster.",
+      "text": "Add-message P99.9 fell from 100-180ms to 20-40ms after Convex migrated",
+      "detail": "Reads were slightly worse at first. When Theo showed Convex the P99 read going from about 90 to 112-120ms, they wrote Rust data-layer changes to fix it ([22:45](https://youtu.be/iIMIKgRvS1Q?t=1365))."
+    },
+    {
+      "t": 1027,
+      "lead": "Convex picked Postgres for multi-tenancy.",
+      "text": "PlanetScale MySQL allows one database per instance, Postgres allows several",
+      "detail": "T3 Chat used table prefixes to work around the limit. Metal starts at $600 a month, so Convex needs to share instances among free users, and Theo says Convex is now PlanetScale's free tier ([26:08](https://youtu.be/iIMIKgRvS1Q?t=1568))."
+    },
+    {
+      "t": 1230,
+      "lead": "Convex's P50 is the new P99.",
+      "text": "Convex's post says Aurora was okay, and all new Convex projects now run on PlanetScale",
+      "detail": "Convex says PlanetScale was the only team they trusted enough to leave Aurora. Theo apologises for the recent T3 Chat outage tied to the migration."
+    },
+    {
+      "t": 1435,
+      "lead": "Convex stops at the storage layer.",
+      "text": "Convex replaces the query engine and schema, PlanetScale handles storage",
+      "detail": "Postgres's query planner has caused Convex latency issues. Theo says Supabase builds everything itself so some parts are weak, and Convex's own auth is weak for the same reason."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

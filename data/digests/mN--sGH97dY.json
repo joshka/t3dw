@@ -1,0 +1,59 @@
+{
+  "id": "mN--sGH97dY",
+  "tldr": "Josh Comeau's SVG intro made viewBox, strokes and SVG animation click for Theo.",
+  "watch": "<b>Skim 14:39–28:00</b> for viewBox and the stroke animation tricks",
+  "summary": "Theo admits he loves SVGs but can't write one by hand, and works through Josh Comeau's article on how they work. SVGs are XML drawing instructions that live in the DOM, so CSS can style and transition their attributes. Josh writes them by hand because Figma and Illustrator export everything as one path, which is hard to animate. The article covers the basic shapes, the viewBox coordinate system that lets an SVG scale without cropping, and stroke properties like dasharray and dashoffset that drive spinners and the self-drawing effect. Theo says he now understands SVGs a lot better and recommends Josh's courses.",
+  "points": [
+    {
+      "t": 268,
+      "lead": "SVGs are part of the DOM.",
+      "text": "Inline SVG attributes like fill and radius work as CSS properties and can transition",
+      "detail": "Theo put a 1500ms transition on a circle's fill. \"Show me a gif that could do that.\""
+    },
+    {
+      "t": 429,
+      "lead": "Josh writes SVGs by hand.",
+      "text": "Design tools export one mashed-together path, which is hard to animate piece by piece",
+      "detail": "Past a certain complexity Josh says specialized software is more practical."
+    },
+    {
+      "t": 496,
+      "lead": "Diagonal lines are trivial in SVG.",
+      "text": "In HTML you rotate a thin div; his 2021 Dogecoin Simulator faked hand-drawn borders with masks",
+      "detail": ""
+    },
+    {
+      "t": 614,
+      "lead": "Strokes sit on the path's center.",
+      "text": "Not configurable; zero-width, height or radius shapes are degenerate and don't render",
+      "detail": "Commas and newlines in polygon points are ignored, and Josh recommends readable formatting since gzip removes the size cost ([13:54](https://youtu.be/mN--sGH97dY?t=834))."
+    },
+    {
+      "t": 944,
+      "lead": "viewBox stops SVGs cropping.",
+      "text": "It sets an internal coordinate system, an origin pair plus a width/height pair",
+      "detail": "The second pair works like a zoom level over an infinite canvas. With a 300 by 300 SVG, a viewBox of 0 0 150 150 shows the content at 2x."
+    },
+    {
+      "t": 1331,
+      "lead": "Zero-length dashes are dots.",
+      "text": "They show with round or square caps and vanish with the default butt cap",
+      "detail": "Theo found square dots stay aligned to the page rather than the stroke, an edge case the article doesn't cover."
+    },
+    {
+      "t": 1456,
+      "lead": "Dash offset powers SVG animation.",
+      "text": "Transitioning stroke-dashoffset makes marching dashes and spinners",
+      "detail": "The loop offset must equal dash plus gap or it flickers. CSS can be inlined in the SVG file so the animation travels with it."
+    },
+    {
+      "t": 1590,
+      "lead": "Self-drawing uses one long dash.",
+      "text": "A dash as long as the 763px circumference slides into place via dashoffset",
+      "detail": "getTotalLength() measures the path, or the pathLength attribute rescales it to something like 100."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

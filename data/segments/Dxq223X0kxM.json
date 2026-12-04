@@ -1,0 +1,397 @@
+{
+  "video": {
+    "id": "Dxq223X0kxM",
+    "title": "OpenAI’s new API is 200x more expensive than competition",
+    "url": "https://youtu.be/Dxq223X0kxM",
+    "date": "2025-03-21",
+    "duration": 1562,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "OpenAI makes me look wrong"
+      },
+      {
+        "start": 65,
+        "title": "Sponsor: Sevalla"
+      },
+      {
+        "start": 164,
+        "title": "The state of AI pricing"
+      },
+      {
+        "start": 419,
+        "title": "01 Pro experience"
+      },
+      {
+        "start": 776,
+        "title": "03 Mini high is better"
+      },
+      {
+        "start": 1006,
+        "title": "Unpacking the price gap"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 48,
+      "title": "OpenAI o1 Pro API pricing intro",
+      "summary": "Theo admits OpenAI keeps proving him wrong, first on the capability wall and now on his race-to-the-bottom pricing thesis. The o1 Pro API launched at $150 per million input tokens and $600 per million output.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "ai-business"
+      ],
+      "things": [
+        "o1 Pro",
+        "OpenAI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "o1 Pro's API costs $150 per million input tokens and $600 per million output tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 48,
+      "end": 165,
+      "title": "Sevalla sponsor read",
+      "summary": "Sponsor read for Sevalla covering GitHub-linked auto deploys, preview builds per pull request, Cloudflare DDoS protection, CDN, object storage and databases. The read mentions $50 of free credit.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Sevalla",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 165,
+      "end": 275,
+      "title": "What tokens are and reasoning token costs",
+      "summary": "Tokens are 4 to 8 character chunks that LLMs predict one after another, and they are the unit of pricing. Reasoning models like Claude 3.7 thinking and o1 generate extra hidden thinking tokens that are billed even when OpenAI doesn't show them.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Claude 3.7",
+        "o1",
+        "o3"
+      ],
+      "claims": [
+        {
+          "t": 252,
+          "text": "OpenAI hides o1 and o3 thinking tokens but still bills for them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 275,
+      "end": 386,
+      "title": "Gemini Flash and DeepSeek driving prices down",
+      "summary": "Gemini 2.0 Flash matches GPT-4o quality at over 20x less cost because Google owns data, researchers, infra and its own chips. DeepSeek V3 inspired T3 Chat, later roughly doubled input and nearly quadrupled output prices, then R1 arrived cheap and strong.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "ai-business"
+      ],
+      "things": [
+        "Gemini 2.0 Flash",
+        "GPT-4o",
+        "Google",
+        "DeepSeek V3",
+        "DeepSeek R1",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 275,
+          "text": "Gemini 2.0 Flash is comparable in quality to GPT-4o at more than 20x lower price.",
+          "kind": "claim"
+        },
+        {
+          "t": 342,
+          "text": "Theo built T3 Chat largely because DeepSeek V3 was fun and its UI was bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 386,
+      "end": 499,
+      "title": "Claude 3.7 verbosity and GPT-4.5 margins",
+      "summary": "Theo was wrong that Claude needed a cheaper model; 3.7 kept the price but generates more tokens with slightly worse code answers for him. GPT-4.5 is a huge non-reasoning model that feels a bit more human, and OpenAI lost money on o1 Pro users of the $200 ChatGPT tier.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "openai-models",
+        "ai-business"
+      ],
+      "things": [
+        "Claude 3.5",
+        "Claude 3.7",
+        "GPT-4.5",
+        "o1 Pro",
+        "ChatGPT Pro"
+      ],
+      "claims": [
+        {
+          "t": 408,
+          "text": "Moving from Claude 3.5 to 3.7 raised token output a lot while response quality went slightly down for Theo.",
+          "kind": "claim"
+        },
+        {
+          "t": 476,
+          "text": "The average ChatGPT Pro subscriber cost OpenAI money because of heavy o1 Pro use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 499,
+      "end": 640,
+      "title": "Testing o1 Pro on Advent of Code in ChatGPT",
+      "summary": "Theo gives o1 Pro an Advent of Code problem in ChatGPT and hits missing titles, no copy button, lost sidebar and a failed request. The answer is wrong, and on mobile switching apps fails o1 Pro requests over half the time.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o1 Pro",
+        "ChatGPT",
+        "Advent of Code"
+      ],
+      "claims": [
+        {
+          "t": 617,
+          "text": "Switching apps on mobile during an o1 Pro request causes it to fail more than 50% of the time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 640,
+      "end": 706,
+      "title": "Resumable streams and durable objects",
+      "summary": "T3 Chat also loses generations on refresh, and Theo is working with several companies on a fix. Grok is the only service that resumes well, and Cloudflare durable objects could work but are hard to implement.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Chat",
+        "Grok",
+        "Cloudflare",
+        "Durable Objects"
+      ],
+      "claims": [
+        {
+          "t": 663,
+          "text": "Grok is the only chat service that handles resuming mid-generation on refresh.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 706,
+      "end": 887,
+      "title": "ChatGPT UI frustrations and o3-mini attempt",
+      "summary": "o1 Pro's two-minute answer is wrong even for the example input. Theo struggles to copy the prompt out of ChatGPT, runs o3-mini high on T3 Chat, and notes the API gives no reasoning info to show users.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o1 Pro",
+        "o3-mini",
+        "ChatGPT",
+        "T3 Chat",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 777,
+          "text": "o3-mini runs at the same speed on T3 Chat as on the ChatGPT site.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 887,
+      "end": 1004,
+      "title": "o3-mini praise and thinking UI",
+      "summary": "o3-mini solves an easier Advent of Code problem quickly and is Theo's favorite model. He mocks ChatGPT's thinking animation and shows T3 Chat's collapsible raw reasoning using R1 on Qwen.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "o3-mini",
+        "ChatGPT",
+        "T3 Chat",
+        "DeepSeek R1",
+        "Qwen",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 887,
+          "text": "o3-mini has become Theo's favorite model for most things.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1004,
+      "end": 1164,
+      "title": "Price charts and reasoning effort tiers",
+      "summary": "GPT-4.5 and o1 are so expensive they break Artificial Analysis charts. o3-mini is exactly double DeepSeek R1's price, beats GPT-4o on value, and high effort costs more only by generating more reasoning tokens.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "ai-business"
+      ],
+      "things": [
+        "Artificial Analysis",
+        "GPT-4.5",
+        "o1",
+        "o3-mini",
+        "DeepSeek R1",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 1028,
+          "text": "o3-mini is priced exactly double DeepSeek R1, deliberately in response to R1.",
+          "kind": "claim"
+        },
+        {
+          "t": 1052,
+          "text": "Theo sees no reason to use GPT-4o over o3-mini except needing an instant first token.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1164,
+      "end": 1306,
+      "title": "o3-mini high beats o1 Pro at 136x less",
+      "summary": "o1 Pro gave about 20 lines of code for a problem needing roughly 500, while o3-mini high came much closer. o1 Pro is 136 times more expensive on input and output, and Theo calls the release a parity move for an old model.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o1 Pro",
+        "o3-mini high"
+      ],
+      "claims": [
+        {
+          "t": 1234,
+          "text": "o1 Pro is about 136 times more expensive than o3-mini high for both input and output tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 1210,
+          "text": "o3-mini gives better answers than o1 Pro in Theo's experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1306,
+      "end": 1420,
+      "title": "o1 Pro on T3 Chat and industry pricing",
+      "summary": "T3 Chat may add o1 Pro only via bring-your-own-key, since GPT-4.5 BYOK saw about 30 messages total. o1 Pro is roughly 200x pricier than R1, while Mistral Small 3.1 undercut Gemini 2.0 Flash the same week.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "model-comparisons"
+      ],
+      "things": [
+        "T3 Chat",
+        "o1 Pro",
+        "GPT-4.5",
+        "DeepSeek R1",
+        "Mistral Small 3.1",
+        "Gemini 2.0 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1306,
+          "text": "Only about 30 messages were generated on GPT-4.5 via T3 Chat's bring-your-own-key.",
+          "kind": "claim"
+        },
+        {
+          "t": 1329,
+          "text": "o1 Pro is roughly 200 times more expensive than it should be compared to R1.",
+          "kind": "claim"
+        },
+        {
+          "t": 1396,
+          "text": "GPT-4.5 may become the core of future OpenAI models.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1420,
+      "end": 1534,
+      "title": "What o3-mini high actually means",
+      "summary": "Low, medium and high are reasoning effort settings on one model, not separate models. T3 Chat may split o3-mini high out and move it to the premium tier because users burn too many tokens.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "t3-code"
+      ],
+      "things": [
+        "o3-mini",
+        "ChatGPT",
+        "T3 Chat",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 1467,
+          "text": "T3 Chat might move o3-mini high to the premium model tier due to cost.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1534,
+      "end": 1570,
+      "title": "Confusion over the o1 Pro release",
+      "summary": "OpenAI has twice shipped models more expensive and worse than o3-mini high. Theo guesses o1 Pro's API is feature parity for a model over a year old.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o1 Pro",
+        "o3-mini high"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 48,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "His linked repo auto-deploys on push to main with PR previews and Cloudflare protection, costing $0.92 so far this billing period. "
+    }
+  ]
+}

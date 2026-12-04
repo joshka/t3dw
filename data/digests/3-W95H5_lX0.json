@@ -1,0 +1,65 @@
+{
+  "id": "3-W95H5_lX0",
+  "tldr": "Microsoft ported the TypeScript type checker to Go, and it runs about 10x faster.",
+  "watch": "<b>Watch 2:45–17:21</b>, the benchmarks, why Go, and the roadmap",
+  "summary": "Microsoft announced TypeScript Go, a native port of the full type checker, and Theo got early access from the TypeScript team. Their benchmarks show the VS Code codebase checking in 7.5 seconds instead of 77, and his own local runs matched the roughly 10x gain. The Go code is a near line-for-line port of the TypeScript source, done mostly by script, and over half the speedup comes from parallel type checking. The team rejected Rust because it would have meant years of rewriting or custom garbage collection with lots of unsafe code. A command line preview is due mid 2025, and TypeScript 7 will switch to Go by default. Theo thinks Go was the right call even though he dislikes the language.",
+  "points": [
+    {
+      "t": 165,
+      "lead": "About 10x faster.",
+      "text": "VS Code went from 77s to 7.5s, Playwright from 11s to 1.1s",
+      "detail": "The tRPC client checks 9.1x faster."
+    },
+    {
+      "t": 226,
+      "lead": "Editors get faster too.",
+      "text": "IntelliSense runs on TSC, and TypeScript moves to a standard LSP",
+      "detail": "TypeScript predated LSP and had special treatment in VS Code. With a standard LSP, editors like Neovim get the same gains."
+    },
+    {
+      "t": 291,
+      "lead": "His local runs matched.",
+      "text": "TypeScript repo checked in 1.56s of user time versus about 60s with old TSC",
+      "detail": "Playwright took 0.5s versus about 4s. The port reported 213 errors where the official checker found 190."
+    },
+    {
+      "t": 360,
+      "lead": "The Go code mirrors the original.",
+      "text": "Functions in the 50,000+ line checker.ts look nearly identical in Go",
+      "detail": "A script ported most of the code, then the team fixed behaviour by hand. The 10x came with no performance optimization."
+    },
+    {
+      "t": 497,
+      "lead": "Parallelism gives most of the win.",
+      "text": "Over 50% of the speedup comes from type checking files in parallel",
+      "detail": "- Threads recheck the same files and dedupe errors at the end\n- Still about 50% less memory than the JS version\n- JS web workers can't share memory and have to serialize JSON"
+    },
+    {
+      "t": 702,
+      "lead": "Garbage collection suits a compiler.",
+      "text": "GC pauses don't matter for a multi-second compile, and the code stays simpler",
+      "detail": "Rust's manual memory management and borrow checker make code harder to write. GC hurts web servers through latency spikes."
+    },
+    {
+      "t": 789,
+      "lead": "Rust was ruled out.",
+      "text": "Attempts had bad perf trade-offs or needed custom GC with lots of unsafe code",
+      "detail": "Ryan from the TypeScript team framed it as a Rust rewrite that could take years and be incompatible, versus a usable Go port in a year. Theo adds that parallelism in Rust would be \"miserable\"."
+    },
+    {
+      "t": 923,
+      "lead": "CLI preview by mid 2025.",
+      "text": "Full build and language service by end of year, JSX not supported yet",
+      "detail": "TypeScript 6.0 adds deprecations to align with the Go version, and TypeScript 7 moves to Go by default."
+    },
+    {
+      "t": 1041,
+      "lead": "Faster type checks help AI agents.",
+      "text": "Waiting under 3 seconds instead of 30+ makes type checking useful mid-task",
+      "detail": "He expects new tools to speed up existing syntax, like the React compiler, uv and Mojo, because AI models know little about new APIs."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

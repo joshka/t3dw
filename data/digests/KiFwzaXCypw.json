@@ -1,0 +1,65 @@
+{
+  "id": "KiFwzaXCypw",
+  "tldr": "Theo found GitHub Spark slow, buggy and locked in, with no router and a broken data model.",
+  "watch": "<b>Skim 9:44–26:30</b> for the failed Slack clone and his feedback list",
+  "summary": "GitHub Spark, GitHub's vibe coding app for personal micro apps, is now publicly available. Theo built a to-do app and a Slack clone in Spark, Bolt, Lovable and Convex's Chef. Bolt finished in seconds while Spark was still generating after 10 minutes, and Spark's chat app wasn't real-time and stored all messages in one JSON object. The exported code depends on a @github/spark package that isn't on npm, so it can't run locally, and Spark apps have no router. Only Chef got real-time chat working. He thinks Spark was designed by committee from a spec sheet and needs a redesign that cuts features.",
+  "points": [
+    {
+      "t": 379,
+      "lead": "Spark writes a PRD first.",
+      "text": "It added search he never asked for and calls a Slack clone a light application",
+      "detail": "This puts Spark on the corporate tech-spec side of his vibe coding spectrum with Replit. He prefers tools in the middle like Bolt, Lovable and v0. He discloses investments in Bolt, Lovable, Microsoft and Cursor."
+    },
+    {
+      "t": 584,
+      "lead": "Bolt finished, Spark kept generating.",
+      "text": "Bolt built the to-do app and applied a layout change in about 20 seconds",
+      "detail": "Spark was still writing type definitions after more than 10 minutes. He says Satya Nadella's demo video is obviously sped up. Running two Sparks at once seemed to break it ([12:03](https://youtu.be/KiFwzaXCypw?t=723))."
+    },
+    {
+      "t": 816,
+      "lead": "Spark's code can't run locally.",
+      "text": "The repo imports @github/spark, which isn't in the npm registry",
+      "detail": "The retried Slack clone worked but messages weren't real-time. The in-browser editor is a full TypeScript environment, which he likes."
+    },
+    {
+      "t": 905,
+      "lead": "Messages stored as one JSON object.",
+      "text": "Spark's fix claimed all errors were fixed, then messages arrived out of order and froze the browser",
+      "detail": "Lovable's version didn't persist messages either ([17:19](https://youtu.be/KiFwzaXCypw?t=1039))."
+    },
+    {
+      "t": 1061,
+      "lead": "Chef got real-time chat working.",
+      "text": "Channels and messages synced across two previews and a deployed version viewers joined",
+      "detail": "Editing a row in the Convex dashboard updated the UI instantly."
+    },
+    {
+      "t": 1178,
+      "lead": "Feedback for GitHub.",
+      "text": "Let users run code locally, drop the big-object data model, fix UI bugs and deploy state",
+      "detail": "He refuses to use Codespaces as the workaround and believes nobody at GitHub uses Spark for things they use regularly. \"This feels like it was designed by committee.\""
+    },
+    {
+      "t": 1409,
+      "lead": "Buggier than ship-fast startups.",
+      "text": "A year of early access implies polish, yet he has less confidence bugs get fixed",
+      "detail": "He thinks GitHub's real opportunity is integrating auth, data, deployment and code in one place, and suggests buying an editor company and building the infra."
+    },
+    {
+      "t": 1589,
+      "lead": "Simon Willison reverse-engineered Spark.",
+      "text": "Its key-value store can be read, updated and deleted by anyone with app access",
+      "detail": "Apps only get GPT-4o and 4o mini, and the system prompt mandates shadcn. useKV turns arrays into rows and objects into nested data. Theo disagrees with Simon's positive verdict ([33:34](https://youtu.be/KiFwzaXCypw?t=2014))."
+    },
+    {
+      "t": 2035,
+      "lead": "Spark has no router.",
+      "text": "Good auth through GitHub, but a broken database and unusable source control",
+      "detail": "Lovable covers most app parts through Supabase, Netlify and GitHub but has weak auth. He guesses Spark's team swapped Next.js for Vite thinking they were equivalent, though Vite is only a bundler ([37:20](https://youtu.be/KiFwzaXCypw?t=2240))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

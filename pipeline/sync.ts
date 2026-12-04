@@ -3,6 +3,7 @@
 //
 //   pnpm sync                 the normal run (twice a day on the VM)
 //   pnpm sync --no-push       commit locally, don't push
+//   pnpm sync --batch         new videos through the Message Batches API (half price; can take hours), e.g. a backfill
 //   pnpm sync --dry           show what would run, no API calls, no commits
 //   pnpm sync --release <id>  publish a held video as it stands in cache/held/<id>/ (after you've read or fixed it)
 //                             (held before its digest was written: writes the digest and checks it like a new one)
@@ -41,6 +42,7 @@ const { values: opts } = parseArgs({
     report: { type: "boolean" },
     days: { type: "string", default: "7" },
     limit: { type: "string", default: "30" },
+    batch: { type: "boolean" }, // segment and digest the new videos through the Message Batches API first (half price, slower)
     since: { type: "string" }, // with a large --limit, a backfill: older listed uploads are left out
   },
 });
@@ -303,6 +305,14 @@ const fresh = readdirSync(VIDEOS)
   .sort((a, b) => readJson(join(VIDEOS, `${a}.json`)).date.localeCompare(readJson(join(VIDEOS, `${b}.json`)).date));
 console.log(fresh.length ? `new videos: ${fresh.join(" ")}` : "no new videos");
 if (held.size) console.log(`held, skipped: ${[...held].join(" ")} (pnpm sync --report)`);
+
+// --batch: one batch of segmentations, then one of digests for those whose segments pass; the loop below then finds the
+// files in place, checks and commits them, and makes live calls only for requests the batch failed
+if (opts.batch && fresh.length && !opts.dry) {
+  node("segment.ts", ["--batch", "--", ...fresh]);
+  const passing = fresh.filter((id) => existsSync(join(SEGMENTS, `${id}.json`)) && !check([id]).problems(id).length);
+  if (passing.length) node("digest.ts", ["--batch", "--", ...passing]);
+}
 
 for (const id of opts.dry ? [] : fresh) {
   const holdHere = (step: string, reasons: string[]) => (hold(id, step, reasons), newlyHeld.push(id));

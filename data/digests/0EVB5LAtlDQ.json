@@ -1,0 +1,83 @@
+{
+  "id": "0EVB5LAtlDQ",
+  "tldr": "The Next.js middleware bypass CVE barely affects real apps, but Vercel's naming and docs invited it.",
+  "watch": "<b>Skim 7:07–14:30</b> for why middleware isn't auth, then <b>40:04–46:30</b> for his requests to Vercel",
+  "summary": "A header, x-middleware-subrequest with \"middleware\" repeated, lets anyone skip Next.js middleware entirely, and the CVE was rated 9.1. Theo has audited hundreds of Next.js apps and never seen one vulnerable, because middleware in Next is a routing layer that runs outside Node, and real auth checks belong in a data access layer or tRPC. He blames Vercel for naming it middleware, for docs that listed auth as a use case, and for a delayed triage. The changelog also reused a template with an ad for its firewall. He says auth checks in layouts aren't safe either. He thinks the outrage came mostly from people who don't use Next, and that Cloudflare's patch broke more apps than the bug did.",
+  "points": [
+    {
+      "t": 334,
+      "lead": "One header skips middleware.",
+      "text": "x-middleware-subrequest with \"middleware\" repeated returns the protected /admin page",
+      "detail": ""
+    },
+    {
+      "t": 427,
+      "lead": "Middleware is terribly named.",
+      "text": "In Next it's a glorified switch statement for routing, not Express-style middleware",
+      "detail": "It runs before the Node server spins up, isolated from the codebase, and is best for things like localization rewrites. He would call it a route interceptor."
+    },
+    {
+      "t": 701,
+      "lead": "Check auth where the data is read.",
+      "text": "T3 Chat has no middleware, Pick Thing's Clerk middleware only attaches headers",
+      "detail": "Real checks live in the tRPC context. \"Permissions are not a route level problem. Permissions are an access level problem.\""
+    },
+    {
+      "t": 817,
+      "lead": "The docs listed auth as a use case.",
+      "text": "Aaron (Replicache, Zero) found it, Theo tagged Lee, a PR removed it within minutes",
+      "detail": ""
+    },
+    {
+      "t": 910,
+      "lead": "Private data shouldn't be static.",
+      "text": "Clerk's Colin says gated static content is most at risk, Theo says never cache private pages",
+      "detail": "Clerk's default middleware broke UploadThing, webhooks and Stripe for over a year, and Clerk first said it was unaffected ([29:20](https://youtu.be/0EVB5LAtlDQ?t=1760))."
+    },
+    {
+      "t": 1208,
+      "lead": "Almost nobody is exploitable.",
+      "text": "Skipping middleware leaves no user in context, so any later auth check fails safely",
+      "detail": "tRPC protected procedures and likely NextAuth are unaffected. The only case he can imagine is a public internal tool that relies only on middleware."
+    },
+    {
+      "t": 1345,
+      "lead": "Loud critics don't use Next.",
+      "text": "Every post over 1,000 likes in the first 24 hours came from non-Next users",
+      "detail": "Most of Vercel was at a company offsite, many on planes, which slowed the response ([18:35](https://youtu.be/0EVB5LAtlDQ?t=1115))."
+    },
+    {
+      "t": 1441,
+      "lead": "Triage was delayed, the patch was fast.",
+      "text": "The report first targeted unmaintained Next 12, then was patched within 24 hours of being understood",
+      "detail": "The changelog reused a template with a firewall ad that looked like an upsell. The header exists to stop recursion and redirect loops that caused big Vercel bills ([27:26](https://youtu.be/0EVB5LAtlDQ?t=1646))."
+    },
+    {
+      "t": 1782,
+      "lead": "Vercel's fixes.",
+      "text": "A partner mailing list for Next hosts, GitHub private vulnerability reporting, better runbooks, an LTS policy",
+      "detail": ""
+    },
+    {
+      "t": 1869,
+      "lead": "Layout auth checks are unsafe too.",
+      "text": "Layouts and pages can desync, someone edited files in his app at UploadThing's launch",
+      "detail": "He recommends a data access layer with DTO functions that check the current user, as in Sebastian's Vercel article, or an API layer like tRPC or GraphQL ([34:44](https://youtu.be/0EVB5LAtlDQ?t=2084))."
+    },
+    {
+      "t": 2404,
+      "lead": "Fix names and docs lists.",
+      "text": "Respond to CVEs early, stop names like use server, audit docs bullet lists",
+      "detail": "Server actions were listed for data fetching even though they run sequentially. He wants Next marketed as primitives instead of a Laravel or Rails rival ([43:56](https://youtu.be/0EVB5LAtlDQ?t=2636))."
+    },
+    {
+      "t": 2791,
+      "lead": "Free audit for any vulnerable app.",
+      "text": "He says Cloudflare's patch broke more apps than the CVE made insecure",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

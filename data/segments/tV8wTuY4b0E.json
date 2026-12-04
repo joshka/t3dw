@@ -1,0 +1,503 @@
+{
+  "video": {
+    "id": "tV8wTuY4b0E",
+    "title": "This is good, actually",
+    "url": "https://youtu.be/tV8wTuY4b0E",
+    "date": "2025-10-27",
+    "duration": 3900,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The workflow SDK controversy"
+      },
+      {
+        "start": 161,
+        "title": "Understanding workflows"
+      },
+      {
+        "start": 272,
+        "title": "The problem with traditional servers"
+      },
+      {
+        "start": 438,
+        "title": "Existing workflow solutions"
+      },
+      {
+        "start": 583,
+        "title": "Reliability and complexity"
+      },
+      {
+        "start": 714,
+        "title": "The error spectrum"
+      },
+      {
+        "start": 839,
+        "title": "Error handling strategies"
+      },
+      {
+        "start": 1052,
+        "title": "The framework tool spectrum"
+      },
+      {
+        "start": 1255,
+        "title": "Why directives work"
+      },
+      {
+        "start": 1471,
+        "title": "Handling state and determinism"
+      },
+      {
+        "start": 1787,
+        "title": "The case against directives"
+      },
+      {
+        "start": 2017,
+        "title": "The directive vs. function debate"
+      },
+      {
+        "start": 2519,
+        "title": "Final thoughts on directives"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Vercel workflows SDK and new directives",
+      "summary": "Vercel announced a workflows SDK using 'use workflow' and 'use step' directives, which upset people. Directives began with 'use strict' and were adopted by React and Vercel for 'use client' and 'use server'.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 69,
+      "end": 156,
+      "title": "G2i sponsor read",
+      "summary": "G2i offers a network of over 8,000 engineers, filtering by stack, recorded video answers to custom interview questions, and a goal of first merged PR within a week. Customers named include Webflow, 1Password and Meta, and Shop Monkey reports 17 hires in 60 days.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i"
+      ],
+      "claims": []
+    },
+    {
+      "start": 156,
+      "end": 272,
+      "title": "What durable workflows solve",
+      "summary": "A workflow function breaks into pieces that can rerun over time. A function that gets a user, generates an email with an LLM and sends it through Resend must rerun entirely if any step fails.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "Resend"
+      ],
+      "claims": []
+    },
+    {
+      "start": 272,
+      "end": 361,
+      "title": "Long-running code breaks on serverless and redeploys",
+      "summary": "Waiting 7 days to send a check-in email cannot work on Vercel functions, which are capped at around 800 seconds. Even on a real server, redeploys, restarts and crashes kill code that is waiting.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 317,
+          "text": "Vercel functions with fluid compute can run up to around 800 seconds, so they cannot wait 7 days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 361,
+      "end": 523,
+      "title": "Temporal and moving logic out into infra",
+      "summary": "Workflow providers like Temporal pull function logic and state out of the codebase into separate infrastructure that calls your code over HTTP, turning simple sequential code into an infra orchestration problem.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Temporal"
+      ],
+      "claims": [
+        {
+          "t": 361,
+          "text": "Temporal raised a huge amount of money but few people actually use it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 523,
+      "end": 614,
+      "title": "Inngest and Trigger.dev step models",
+      "summary": "Inngest, which Theo has used most, defines steps and step.sleep, and values above a sleep must stay stable. Trigger.dev uses tasks, waits and schedules; all aim for fail-proof execution.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Inngest",
+        "Trigger.dev",
+        "Temporal"
+      ],
+      "claims": []
+    },
+    {
+      "start": 614,
+      "end": 749,
+      "title": "Compounding failure rates and readable code",
+      "summary": "With 0.5%, 1% and 1% failure rates on three steps, reliability drops to about 97.5%, and retries cut that sharply. Handling retries and scheduling usually makes code less readable; Vercel uses directives and compiler work so code can read as intent.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 614,
+          "text": "Three steps with 0.5%, 1% and 1% failure rates leave about 97.5% overall reliability.",
+          "kind": "claim"
+        },
+        {
+          "t": 728,
+          "text": "Vercel is not paying Theo and he had no advance notice of the workflows launch.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 749,
+      "end": 1062,
+      "title": "Error-importance spectrum, neverthrow and Effect",
+      "summary": "How much errors matter determines tooling, from vanilla JS to Rust. Theo's try-catch wrapper, then neverthrow, then Effect, which T3 Chat and UploadThing use because of failures at high throughput.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "neverthrow",
+        "Effect",
+        "T3 Chat",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 951,
+          "text": "Neverthrow is not enough for T3 Chat's error handling, so it uses Effect.",
+          "kind": "claim"
+        },
+        {
+          "t": 1017,
+          "text": "Theo expects to become a big Effect user once he digs in deeper.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1062,
+      "end": 1245,
+      "title": "Web tooling spectrum and HTMX analogy",
+      "summary": "Sites range from static blogs to Figma. HTMX extends how far plain HTML goes before React is needed, covering things like comment sections and carts, which Theo values despite leaning toward React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTMX",
+        "React",
+        "Figma",
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 1154,
+          "text": "HTMX meaningfully increases how far a site can go before needing React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1245,
+      "end": 1469,
+      "title": "Vercel workflows extend the plain-code range",
+      "summary": "Durability and scheduling are two axes; Effect handles durability but not surviving server restarts. Vercel workflows let plain JS/TS with one string go further before needing Inngest or Trigger, which would help T3 Chat support slow models like GPT-5 Pro.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Effect",
+        "Inngest",
+        "Trigger.dev",
+        "T3 Chat",
+        "GPT-5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1355,
+          "text": "GPT-5 Pro can take 10 to 30 minutes to respond.",
+          "kind": "claim"
+        },
+        {
+          "t": 1447,
+          "text": "Workflows would let T3 Chat support GPT-5 Pro and other slow models.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1469,
+      "end": 1649,
+      "title": "Determinism, step caching and patched Date",
+      "summary": "Rerunning a function after a 7-day sleep would change values like new Date. Vercel retries use-step calls up to three times, caches results, and fixes Math.random and Date in the sandbox, as Cloudflare and Convex also patch Date.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1562,
+          "text": "Vercel's use step retries a step up to three times by default and caches results for replay.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1649,
+      "end": 1784,
+      "title": "Agents, Convex workflows and fluid compute",
+      "summary": "Agents calling many tools benefit from retryable steps, including variable step counts. Convex has workflows Theo used for T3 Chat migrations, but Vercel's fluid compute billing on active CPU plus full Node makes this compelling.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Vercel",
+        "T3 Chat",
+        "Effect",
+        "Exa"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1784,
+      "end": 2013,
+      "title": "Tanner Linsley's case against directives",
+      "summary": "Tanner argues directives are untyped, unextensible strings that look like language features. Theo doubts people think 'use client' is native JS, but agrees 'use server' was misnamed since it defines callable server functions, not server components.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1944,
+          "text": "'use server' was named wrong and causes confusion with server components.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2192,
+      "title": "Directive limits and options like use cache",
+      "summary": "Tanner says use server and use client are narrow pragmatic shims but lack room for HTTP methods, middleware, auth, tracing and caching. Theo thinks those problems exist across any network boundary, and he prefers Tanner's explicit cache API over 'use cache'.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2192,
+      "end": 2466,
+      "title": "Sebastian Markbage's inline server function example",
+      "summary": "Inline 'use server' in a table row component captures surrounding context for a delete action, which a server() wrapper is also compiler magic for. The model breaks because use client components with hooks cannot contain use server functions.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sebastian Markbage",
+        "React",
+        "Tanner Linsley"
+      ],
+      "claims": [
+        {
+          "t": 2372,
+          "text": "Closure capture in use server is not a security risk.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2466,
+      "end": 2733,
+      "title": "The multiple-computers problem and Terraform",
+      "summary": "Same codebase with same syntax (TanStack Start server wrappers) versus same codebase with different syntax (directives) versus separate codebases with Terraform. Theo wants code that runs elsewhere to look different from a function.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "TanStack Start",
+        "Terraform",
+        "tRPC",
+        "Relay",
+        "Axiom"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2733,
+      "end": 2978,
+      "title": "Tanner's explicit workflow API and retry errors",
+      "summary": "Tanner proposes workflow() and step() wrappers with retries, timeout and cache options. Theo rejects global magic variables and prefers throwing retryable errors inside steps, since retry policy varies by error, like rate limits.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2978,
+      "end": 3254,
+      "title": "Composability and why infra is not importable",
+      "summary": "Directives stand out to beginners but confuse people who know JS. Theo concedes directives compose badly across packages since bundlers strip them, but argues you cannot import a server, and likes Bun-style import attributes despite forcing separate files.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tanner Linsley",
+        "Bun",
+        "Naman"
+      ],
+      "claims": [
+        {
+          "t": 3095,
+          "text": "Directives in published packages compose poorly because bundlers strip them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3254,
+      "end": 3579,
+      "title": "Wrappers should not change a function's insides",
+      "summary": "Theo's core objection is that a wrapper changing how each inner line runs crosses a line, while use workflow is co-located inside the function. He likes TanStack server functions but says Inngest and Trigger force restructuring, while Vercel converts existing code with a few strings.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Start",
+        "Inngest",
+        "Trigger.dev",
+        "Vercel",
+        "Naman"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3579,
+      "end": 3712,
+      "title": "Lock-in, open SDK and skew protection",
+      "summary": "Lock-in is a real risk here, but Vercel made the SDK open source and not tied to its platform, and Theo hopes Convex adopts the syntax. Skew protection for queued jobs when code changes is a built-in benefit.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 3601,
+          "text": "Other platforms will adopt the open workflow SDK standard.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3712,
+      "end": 3875,
+      "title": "Chat poll and Theo's final position",
+      "summary": "A chat poll on directives leans mostly bad but not by much. Theo accepts type inference concerns and says he likes this syntax more than alternatives, will try it, and dislikes defending a company he doesn't like against people he respects.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Tanner Linsley",
+        "Naman"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3875,
+      "end": 3900,
+      "title": "Asking for civil comments",
+      "summary": "He asks viewers to be civil in comments and says he should have built something with workflows first.",
+      "kind": "outro",
+      "topics": [
+        "be-nice"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Network of 8,000+ engineers, stack filtering, recorded video interview answers, and a goal of first merged PR within one week."
+    }
+  ]
+}

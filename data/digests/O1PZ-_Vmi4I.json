@@ -1,0 +1,53 @@
+{
+  "id": "O1PZ-_Vmi4I",
+  "tldr": "A UK consultant named his company with an XSS script tag, and Companies House turned out to be vulnerable.",
+  "watch": "<b>Skim 3:04–10:11</b> for the company name and the NULL license plate story",
+  "summary": "A British software engineer registered a consulting company at Companies House with a name containing a closing tag and a script tag pointing at an XSS Hunter subdomain. The UK government site rendered it unescaped, so the script ran. Companies House forced a name change, scrubbed the old name from its data feeds, and says it has put measures in place. The founder says he reported it to Companies House and the National Cyber Security Centre and told no one else. Security researcher Joseph Tartaro had a similar problem with the California plate NULL, which got him $12,000 in other people's tickets. Theo says government developers are lucky hobbyists keep finding these bugs before attackers do, and asks everyone to sanitize their inputs.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Bobby Tables, but a company.",
+      "text": "The XKCD joke about a name that drops the students table, done with a real company name",
+      "detail": ""
+    },
+    {
+      "t": 207,
+      "lead": "The name was a script tag.",
+      "text": "A closing tag and a script tag pointing at an XSS Hunter subdomain",
+      "detail": "The company is now legally called \"that companies whose name used to contain HTML script tags limited\". Theo guesses the founder works in pen testing."
+    },
+    {
+      "t": 319,
+      "lead": "Companies House was vulnerable.",
+      "text": "The gov.uk site loaded the script, which only showed a harmless alert",
+      "detail": "The original name was removed from data feeds and now reads \"company name available on request\". Theo finds the GDS frontend uses Nunjucks ([6:27](https://youtu.be/O1PZ-_Vmi4I?t=387))."
+    },
+    {
+      "t": 410,
+      "lead": "He reported it privately.",
+      "text": "Told Companies House and the National Cyber Security Centre, disclosed it to nobody else",
+      "detail": "He assumed it was safe because quote marks and angle brackets are explicitly allowed in company names."
+    },
+    {
+      "t": 453,
+      "lead": "React escapes HTML by default.",
+      "text": "You have to use dangerouslySetInnerHTML to make this mistake in React",
+      "detail": "Companies House says it took immediate steps and the service remains secure."
+    },
+    {
+      "t": 496,
+      "lead": "A NULL plate drew $12,000 in tickets.",
+      "text": "Joseph Tartaro's California vanity plate received every ticket written without a plate",
+      "detail": "He registered it in 2016, and paying a $35 sticker ticket seems to have linked NULL to his details. Some tickets dated from 2014, before he had the plate, and he got the total down to $6,200."
+    },
+    {
+      "t": 611,
+      "lead": "Speed camera injection meme.",
+      "text": "A Polish plate tries a drop database command, nobody knows if it worked",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

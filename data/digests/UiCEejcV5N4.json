@@ -1,0 +1,59 @@
+{
+  "id": "UiCEejcV5N4",
+  "tldr": "A severity-10 React server components flaw allows remote code execution; update to the patched version now.",
+  "watch": "<b>Skim 13:56–30:14</b> for the exploit, affected versions and fallout",
+  "summary": "A CVE published December 3 lets attackers abuse React's flight protocol for remote code execution on the server, and it scored 10 for severity. It affects React 19, 19.1, 19.1.1 and 19.2 and any framework using server components, including Next.js and React Router. Lachlan Davidson found it and reported it through Meta's bug bounty, and it was fixed and disclosed about five days later. Hosts added firewall rules, but Eduardo's self-hosted Next.js server on Hetzner was taken over to mine crypto, and Cloudflare's mitigation caused another outage. Theo says everyone should patch now and that the React team handled it very well.",
+  "points": [
+    {
+      "t": 189,
+      "lead": "The payload looks like normal RSC data.",
+      "text": "React2Shell, found by Lachlan Davidson, uses a then field that marks a serialized promise",
+      "detail": "He demos why the protocol exists at [4:30](https://youtu.be/UiCEejcV5N4?t=270). Server components pass promises to client components, and forms carry hidden action IDs and encrypted closure values."
+    },
+    {
+      "t": 836,
+      "lead": "Fake internal state reaches eval.",
+      "text": "The payload fakes resolved_model, plants a then, and reaches the Function constructor via the blob reference",
+      "detail": "A trailing comment swallows the ID React appends to the prefix. The fix added hasOwnProperty checks, and he compares the missing check to an out-of-bounds memory access in C."
+    },
+    {
+      "t": 1158,
+      "lead": "Firewalls only block known shapes.",
+      "text": "Host rules match known payloads, so a new shape can bypass them",
+      "detail": "Update to the latest patch, such as 19.1.2 or 19.2.1. React 18 is not affected."
+    },
+    {
+      "t": 1227,
+      "lead": "Every RSC framework is affected.",
+      "text": "Next.js, React Router, Waku, Parcel RSC, Vite RSC plugin, RWSDK; TanStack Start isn't",
+      "detail": "Apps that don't use server components can still be hit through the flight endpoint if they run a vulnerable version ([21:56](https://youtu.be/UiCEejcV5N4?t=1316))."
+    },
+    {
+      "t": 1341,
+      "lead": "Disclosure was fast and handled well.",
+      "text": "Reported November 29, confirmed the 30th, public about five days later",
+      "detail": "Aiden called it world-class handling. Vercel CTO Malte opened a HackerOne program for firewall bypasses that pays $50k."
+    },
+    {
+      "t": 1454,
+      "lead": "Eduardo's server was hijacked to mine crypto.",
+      "text": "Next.js 15.5.4 on Hetzner, run as root through Coolify and Nixpacks",
+      "detail": "The miner disguised itself as nginx and Apache, used cron for persistence and killed rival miners. The attacker's wallet makes about $4.26 a day, against the $50k bounty for reporting a bypass."
+    },
+    {
+      "t": 1634,
+      "lead": "Cloudflare's mitigation took it down.",
+      "text": "About 25 minutes by their count, 35 to 40 by his, from a Lua nil index error",
+      "detail": "They raised the WAF body buffer from 128KB to 1MB. They then used the global kill switch on a rule with an execute action, which caused 500s across the network."
+    },
+    {
+      "t": 1881,
+      "lead": "Every complex stack has bugs like this.",
+      "text": "PHP, Rails and client-side critics have their own, and handling is what matters",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

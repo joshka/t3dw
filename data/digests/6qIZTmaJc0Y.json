@@ -1,0 +1,59 @@
+{
+  "id": "6qIZTmaJc0Y",
+  "tldr": "Anthropic admitted three infra bugs made Claude dumber for weeks; Theo praises the postmortem but wants refunds.",
+  "watch": "<b>Skim 8:10–16:57</b> for the three bugs and his GPU theory",
+  "summary": "Anthropic published a postmortem on three overlapping infrastructure bugs that degraded Claude from early August into September. A routing bug sent Sonnet 4 requests to 1M-context servers, peaking at 16% of requests on August 31st. A TPU misconfiguration put Thai or Chinese characters in English answers, and an XLA compiler bug in approximate top-k sometimes dropped the most likely token. Theo believes the changes came from Anthropic trying to cut compute per request so its research teams get more GPUs. Anthropic dismissed early reports as normal variation and missed the link to an August 29th load balancer change. He calls the transparency unprecedented for Anthropic and still faults it for not refunding anyone or extending subscriptions.",
+  "points": [
+    {
+      "t": 220,
+      "lead": "Reports were dismissed for weeks.",
+      "text": "Bugs began in early August, investigation only started in late August",
+      "detail": "Theo asks why no internal benchmarks caught the drop. He also retracts his earlier claim that their fixes caused more bugs ([5:09](https://youtu.be/6qIZTmaJc0Y?t=309))."
+    },
+    {
+      "t": 400,
+      "lead": "Other providers serve Claude better.",
+      "text": "On OpenRouter, Bedrock is faster and Anthropic's own endpoint is slowest",
+      "detail": "Anthropic's uptime was 99.6% two days earlier. OpenRouter routes traffic between providers at the same price."
+    },
+    {
+      "t": 490,
+      "lead": "Bug one misrouted to 1M-context servers.",
+      "text": "1% of Sonnet 4 requests from August 5th, 16% at peak on August 31st",
+      "detail": "About 30% of Claude Code users got at least one bad response. Sticky routing for caching kept affected users on the bad servers. Fixes rolled out September 4th to 18th."
+    },
+    {
+      "t": 695,
+      "lead": "Bug two corrupted output tokens.",
+      "text": "A TPU misconfiguration boosted rare tokens, causing Thai or Chinese characters and syntax errors",
+      "detail": "Hit Opus 4 and 4.1 from August 25th to 28th and Sonnet 4 until September 2nd. Third-party platforms were not affected."
+    },
+    {
+      "t": 925,
+      "lead": "The goal was freeing GPUs for research.",
+      "text": "Theo's theory is the changes cut compute per request, and the pressure led to rushed changes",
+      "detail": "He says Anthropic's research teams compete with API customers for GPUs, and a 1% compute win frees a lot of capacity."
+    },
+    {
+      "t": 1017,
+      "lead": "Bug three was an XLA top-k miscompile.",
+      "text": "BF16 versus FP32 precision mismatches could drop the top token entirely",
+      "detail": "Removing a December 2024 workaround exposed a wrong approximate top-k. Anthropic switched to exact top-k and accepted the efficiency cost. Confirmed on Haiku 3.5, possibly Sonnet 4 and Opus 3."
+    },
+    {
+      "t": 1332,
+      "lead": "Detection failed on several fronts.",
+      "text": "Claude recovers from isolated mistakes, privacy limits access, symptoms differed by platform",
+      "detail": "Anthropic didn't connect the August 29th report spike to the load balancer change, which Theo calls \"a little harder to forgive.\""
+    },
+    {
+      "t": 1424,
+      "lead": "Better evals, no refunds.",
+      "text": "More sensitive evals, continuous evals on production, better debugging tools",
+      "detail": "Users can report with /bug in Claude Code or thumbs down. Theo wanted refunds or a two-week subscription extension."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

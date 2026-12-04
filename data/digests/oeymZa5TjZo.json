@@ -1,0 +1,77 @@
+{
+  "id": "oeymZa5TjZo",
+  "tldr": "Theo finds ChatGPT and Claude's chat UIs full of bugs and slow renders, and ranks Grok's above both.",
+  "watch": "<b>Skim 15:27–21:40</b> for the Claude vs T3 Chat performance comparison",
+  "summary": "Theo pokes at Claude, ChatGPT and xAI's Grok in a Chromium browser and compares them to T3 Chat. Claude rerenders its sidebar on every mouse move, uses 17 to 20% CPU while the mouse moves, and leaks DOM nodes past 200,000. Deleting a thread there refreshes the whole browser. ChatGPT duplicates threads when paginating, loses and blanks out titles, and gets stuck if you refresh mid-stream. Grok is the only app he knows that resumes a stream after refresh, though about half his messages hit errors. He argues the labs can't do great UI because a company can only have one mission, and he ranks Grok A tier, ChatGPT C and Claude D.",
+  "points": [
+    {
+      "t": 279,
+      "lead": "Claude titles chats late.",
+      "text": "No thread title until the stream ends, where T3 Chat titles almost immediately",
+      "detail": "The chat controls button now holds no settings at all since the font option moved to appearance."
+    },
+    {
+      "t": 395,
+      "lead": "Claude's rename and delete are buggy.",
+      "text": "Empty names behave differently each time, and delete refreshes the browser",
+      "detail": "The only way to delete a thread is from inside it. Rename doesn't focus the input, so pressing delete navigates out of the thread ([9:15](https://youtu.be/oeymZa5TjZo?t=555))."
+    },
+    {
+      "t": 927,
+      "lead": "Claude rerenders constantly.",
+      "text": "React Scan shows thousands of rerenders, with the sidebar rendering on every mouse move",
+      "detail": "T3 Chat's sidebar renders three times for the same message. He shows a faster beta highlighter flag, a virtualized sidebar, shift-click delete and double-click rename."
+    },
+    {
+      "t": 1092,
+      "lead": "Claude eats CPU and leaks memory.",
+      "text": "17 to 20% CPU moving the mouse versus 1 to 2% on T3 Chat",
+      "detail": "Switching Claude threads pushed DOM nodes past 250,000 and kept climbing. T3 Chat stays around 10K nodes and 35 MB while storing all history locally."
+    },
+    {
+      "t": 1400,
+      "lead": "ChatGPT duplicates threads on scroll.",
+      "text": "Offset pagination, 28 per page, each page requested twice, plus too-many-requests errors",
+      "detail": "New chats from another device make the bottom threads repeat. The page transfers 6 MB on refresh and the sidebar layout shifts."
+    },
+    {
+      "t": 1637,
+      "lead": "ChatGPT titles randomly blank out.",
+      "text": "It never refetches new chats, and thread names reset to New chat on their own",
+      "detail": "He tells Sam Altman his number is in YC's Bookface if OpenAI wants to fix it."
+    },
+    {
+      "t": 2016,
+      "lead": "T3 Chat streams about three times faster.",
+      "text": "Same 4o mini model, while ChatGPT fetches highlighters for partial tokens like 'p' and 'pyth'",
+      "detail": ""
+    },
+    {
+      "t": 2967,
+      "lead": "Refreshing mid-stream breaks every app.",
+      "text": "ChatGPT gets stuck unable to send, Claude loses the whole chat history",
+      "detail": "T3 Chat recovers, but he admits retrying hard-deletes messages instead of soft-deleting, which causes a broken UI state he plans to fix."
+    },
+    {
+      "t": 3128,
+      "lead": "A company can only have one mission.",
+      "text": "Labs focus on models, T3 Chat on the interface, so the labs won't win at UI",
+      "detail": "He gives startups the same advice about company YouTube channels and says to partner with creators instead. Groq, which makes inference chips, offers T3 Chat deals to showcase its speed ([55:31](https://youtu.be/oeymZa5TjZo?t=3331))."
+    },
+    {
+      "t": 3470,
+      "lead": "Grok resumes streams after refresh.",
+      "text": "The only AI chat app he knows of that does, via a reconnect endpoint",
+      "detail": "T3 Chat streams over a single HTTP request, so a refresh can't resume it ([59:44](https://youtu.be/oeymZa5TjZo?t=3584))."
+    },
+    {
+      "t": 3973,
+      "lead": "Grok A, ChatGPT C, Claude D.",
+      "text": "Claude avoids F because it fixes things he complains about publicly",
+      "detail": "Grok keeps A tier despite a controlled input that lags on big pastes, near 70% CPU in one generation, and errors on about 50% of his messages ([69:56](https://youtu.be/oeymZa5TjZo?t=4196))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,367 @@
+{
+  "video": {
+    "id": "aezimBnSJqY",
+    "title": "Tanner just fixed forms (I'm so hyped)",
+    "url": "https://youtu.be/aezimBnSJqY",
+    "date": "2025-03-15",
+    "duration": 1906,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 64,
+        "title": "CodeRabbit sponsor spot"
+      },
+      {
+        "start": 133,
+        "title": "TanStack Form overview"
+      },
+      {
+        "start": 204,
+        "title": "History and team"
+      },
+      {
+        "start": 252,
+        "title": "Core features"
+      },
+      {
+        "start": 380,
+        "title": "Philosophy and design"
+      },
+      {
+        "start": 643,
+        "title": "Controlled vs uncontrolled"
+      },
+      {
+        "start": 828,
+        "title": "Type inference in action"
+      },
+      {
+        "start": 924,
+        "title": "Server and client integration"
+      },
+      {
+        "start": 1180,
+        "title": "Building custom components"
+      },
+      {
+        "start": 1405,
+        "title": "Performance considerations"
+      },
+      {
+        "start": 1450,
+        "title": "Large form management"
+      },
+      {
+        "start": 1603,
+        "title": "Lazy loading and composability"
+      },
+      {
+        "start": 1722,
+        "title": "API usage guidance"
+      },
+      {
+        "start": 1754,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 64,
+      "title": "TanStack Form V1 release intro",
+      "summary": "TanStack Form V1 ships after about two years of work, with Corbin Crutchley helping lead it. React Hook Form is credited as great but nearly four years old and not modern.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "React Hook Form",
+        "Tanner Linsley",
+        "Corbin Crutchley"
+      ],
+      "claims": []
+    },
+    {
+      "start": 64,
+      "end": 134,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit reviewed a T3 Chat PR changing rate limits, writing per-file summaries and a sequence diagram. It caught a regression in how paid versus free users were rate limited.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "CodeRabbit",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 134,
+      "end": 245,
+      "title": "TanStack Form pitch and history",
+      "summary": "The launch post pitches a headless, zero-dependency, framework-agnostic form library for React, Vue, Angular, Solid and Lit. Theo calls it the first form library of the inference-heavy TypeScript era, and Corbin dropped his HouseForm library to join Tanner.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "HouseForm",
+        "Corbin Crutchley",
+        "Tanner Linsley",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 174,
+          "text": "TanStack Form is the first form library built for the current TypeScript era of inference and validation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 245,
+      "end": 409,
+      "title": "Type safety, validators and async validation",
+      "summary": "Field names and value types are inferred from default values, field-level validators are typed, and it works with standard-schema libraries like Zod, Valibot and ArkType. Async validation has built-in abort signals and debouncing, and Theo pushes back that controlled inputs are rough in React Native.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "TanStack Form",
+        "Zod",
+        "Valibot",
+        "ArkType",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 386,
+          "text": "Controlled inputs perform badly in React Native.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 409,
+      "end": 568,
+      "title": "Philosophy page and unified APIs",
+      "summary": "Theo praises the philosophy doc and agrees with unified APIs, warning that useEffect shows how one API can do too much since it behaves differently with no array, an empty array, or values. Corbin clarifies they mean avoiding split APIs like React Hook Form's register versus Controller.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "React",
+        "React Hook Form",
+        "StyleX"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "useEffect probably should have been three separate APIs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 568,
+      "end": 660,
+      "title": "Flexible forms and validation options",
+      "summary": "Theo says Formik was the wrong abstraction because it owned your components. TanStack Form validates on blur, change, submit or mount, per field or whole form, with custom and async logic.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Formik",
+        "TanStack Form"
+      ],
+      "claims": [
+        {
+          "t": 591,
+          "text": "Formik was not the right abstraction and its creator no longer recommends it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 660,
+      "end": 846,
+      "title": "Controlled versus uncontrolled inputs explained",
+      "summary": "Using a T3 Chat-generated example, a controlled input stores every keystroke in React state while an uncontrolled one reads the DOM ref on submit. Controlled is predictable, testable and DOM-free, but can cause lag where typed letters don't appear, especially in React Native.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "React",
+        "React Native",
+        "T3 Chat",
+        "Dan Abramov"
+      ],
+      "claims": [
+        {
+          "t": 798,
+          "text": "In the browser, controlled TanStack Form is probably better than any alternative.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 846,
+      "end": 915,
+      "title": "No generics and custom form hooks",
+      "summary": "TanStack Form infers everything from runtime defaults so users never pass generics, which the team says is a big reason it took two years. createFormHook lets teams wrap it in their own design system components.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "React Hook Form"
+      ],
+      "claims": [
+        {
+          "t": 846,
+          "text": "Typing React Hook Form properly is arcane, though it remains a phenomenal library.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 915,
+      "end": 1054,
+      "title": "Next.js App Router server validation",
+      "summary": "The Next.js integration creates server validators in a use server file and binds them with useActionState, so client and server validation share one form. The only client binding is an optional onSubmit, with the action working before JS loads.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "Next.js",
+        "React 19"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1054,
+      "end": 1213,
+      "title": "TanStack Start server functions example",
+      "summary": "The TanStack Start example uses a builder-pattern createServerFn with a validator, which Theo likens to tRPC, and needs no onSubmit. He then walks a simple form with first and last name validators.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Start",
+        "TanStack Form",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 1168,
+          "text": "This allows maintainable form code for the first time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1213,
+      "end": 1444,
+      "title": "Render props, subscribe and reusable fields",
+      "summary": "form.Subscribe takes a selector so buttons only rerender on canSubmit and isSubmitting. createFormHook with field and form contexts enables reusable typed TextField and SubscribeButton components, with TanStack Store limiting rerenders.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "TanStack Store"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1444,
+      "end": 1603,
+      "title": "Splitting big forms with withForm",
+      "summary": "The withForm higher-order component splits large forms into child components with full inference and zero type definitions, so the example works as plain JavaScript. Docs explain ESLint hook warnings in render.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Form",
+        "React Hook Form",
+        "ESLint"
+      ],
+      "claims": [
+        {
+          "t": 1511,
+          "text": "Doing this in React Hook Form would need a hellish amount of type definitions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1603,
+      "end": 1762,
+      "title": "Nozzle origins and lazy field components",
+      "summary": "Tanner built his tools for Nozzle, a complex SEO dashboard, which explains React Query, TanStack Router and TanStack Form. Field components can be lazy loaded with Suspense, and a flowchart picks between formOptions, createFormHook and withForm.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Nozzle",
+        "React Query",
+        "TanStack Router",
+        "Tanner Linsley"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1762,
+      "end": 1906,
+      "title": "Verdict and thanks to both teams",
+      "summary": "Theo says TanStack Form should be the default React form library going forward and he waited two years for Corbin's go-ahead. He thanks the React Hook Form team for supporting the effort.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "be-nice"
+      ],
+      "things": [
+        "TanStack Form",
+        "React Hook Form",
+        "Corbin Crutchley",
+        "Tanner Linsley"
+      ],
+      "claims": [
+        {
+          "t": 1762,
+          "text": "TanStack Form should be the default form library in React going forward.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 64,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "On a T3 Chat rate-limit PR it summarized files, drew a sequence diagram, and caught a paid-versus-free regression, for $15 a month."
+    }
+  ]
+}

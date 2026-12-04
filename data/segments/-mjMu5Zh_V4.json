@@ -1,0 +1,266 @@
+{
+  "video": {
+    "id": "-mjMu5Zh_V4",
+    "title": "JavaScript might get compiler hints?",
+    "url": "https://youtu.be/-mjMu5Zh_V4",
+    "date": "2025-05-12",
+    "duration": 1516,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to compile hints"
+      },
+      {
+        "start": 67,
+        "title": "Chef and backend development"
+      },
+      {
+        "start": 200,
+        "title": "Deep dive into V8 optimizations"
+      },
+      {
+        "start": 425,
+        "title": "Resumability and Qwik framework"
+      },
+      {
+        "start": 728,
+        "title": "Frameworks and browser standards"
+      },
+      {
+        "start": 855,
+        "title": "Compiler hints in practice"
+      },
+      {
+        "start": 1159,
+        "title": "Scheduler.yield and the future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "V8 announces explicit compile hints",
+      "summary": "The V8 team announced a magic comment that can make JavaScript load up to 10 times faster. The feature targets framework and tool authors more than app developers, following collaboration between V8 and teams like React.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Compile hints are meant for frameworks and tools that understand the browser deeply, not individual app developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 203,
+      "title": "Sponsor read for Convex Chef",
+      "summary": "Chef is Convex's AI app builder that handles backend pieces like data storage, sync, file upload and auth. He demos a party planner app he one-shotted, with database edits live-syncing to the UI.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Chef"
+      ],
+      "claims": []
+    },
+    {
+      "start": 203,
+      "end": 335,
+      "title": "Why eager vs lazy compilation matters",
+      "summary": "V8 must at least lightly parse every function to find where it ends, and functions compiled lazily on call block the main thread instead of compiling in parallel on a background thread. In V8's test, 17 of 20 popular sites improved, cutting foreground parse and compile time by about 630 ms on average.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 312,
+          "text": "Explicit compile hints improved 17 of 20 popular web pages and reduced foreground parse and compile time by about 630 ms on average.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 427,
+      "title": "The all-functions-called-on-load comment",
+      "summary": "Chrome 136 ships file-level compile hints via a magic comment at the top of a file. V8's example logs show a hinted function skipping pre-parse and going straight to full parse and interpretation.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome",
+        "V8"
+      ],
+      "claims": []
+    },
+    {
+      "start": 427,
+      "end": 727,
+      "title": "Qwik, resumability and time to interactive",
+      "summary": "He diagrams a page load where HTML shows content but clicks do nothing until scripts are fetched, parsed, compiled, run and bound to the DOM. Qwik, built by Angular's creator, embeds state in HTML to resume quickly, React queues and replays events, and compile hints let any framework DIY Qwik-like fast interactivity with one eagerly compiled file.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Qwik",
+        "Angular",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 703,
+          "text": "A single file marked with the compile hint comment lets any framework replicate Qwik-style fast interactivity.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 727,
+      "end": 860,
+      "title": "React waits for browser primitives",
+      "summary": "React pushes problems that live in the browser to browser standards, such as using view transitions for exit animations instead of hacks. He suspects the React team nudged V8 and Chrome toward compile hints rather than building resumability themselves, and expects Next.js to use them.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "browsers"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Chrome",
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 815,
+          "text": "The React team likely nudged V8 and Chrome to build script prioritization instead of implementing resumability in React.",
+          "kind": "claim"
+        },
+        {
+          "t": 837,
+          "text": "Frameworks like Next.js will use compile hints to reach time to interactive faster.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 860,
+      "end": 996,
+      "title": "Compiler hints in CPUs and branch prediction",
+      "summary": "Referencing his video with Casey Muratori, he explains CPUs guess likely branches and developers can hint which switch case is likely. Everyone advises against these hints unless you know what you're doing, and he will probably never write the V8 comment himself.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Casey Muratori",
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 951,
+          "text": "App developers should not use compiler hints; frameworks like Next.js, React, Remix and Svelte might.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 996,
+      "end": 1156,
+      "title": "AI freezes the app layer, innovation moves down",
+      "summary": "New syntax features make less sense because AI tools won't know them and other browsers lag. He draws a stack of app code, framework, compiler and runtime, arguing AI has cemented everything above the framework so change will happen in compilers and runtimes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 1111,
+          "text": "Because AI tools are tuned to current frameworks, developers are reluctant to change anything at the framework level or above.",
+          "kind": "claim"
+        },
+        {
+          "t": 1134,
+          "text": "Chrome and web standards bodies will focus on runtime and compiler primitives rather than developer-facing syntax.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1156,
+      "end": 1453,
+      "title": "scheduler.yield as a framework-level primitive",
+      "summary": "Chrome added scheduler.yield largely because React wanted it, letting a task pause between a 1 ms spinner and an 800 ms paint to check for more important work without losing its queue position. setTimeout polyfills push work to the end of the queue; Chrome and Firefox Nightly support yield but Safari does not.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Chrome",
+        "Firefox",
+        "Safari"
+      ],
+      "claims": [
+        {
+          "t": 1156,
+          "text": "Chrome was effectively pressured into adding scheduler.yield by the React team.",
+          "kind": "claim"
+        },
+        {
+          "t": 1385,
+          "text": "Over three years later, scheduler.yield is in Chrome and Firefox Nightly but not Safari.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1453,
+      "end": 1520,
+      "title": "Wrap-up on compile hints",
+      "summary": "Innovation above the framework line is largely over, like roads constrained by cars, so improvements like compile hints happen under the hood. App developers shouldn't use them directly.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1453,
+          "text": "Innovation in app code and frameworks is mostly over because tools have cemented current patterns.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 68,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built a party planner app with Chef in one prompt, with auth and live database sync working, after other builders failed for hours."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "K1qvTYJccP8",
+  "tldr": "Nobody cracked Theo's $1,000 random-UUID challenge, and the man who said UUIDs were easy to brute force backed out.",
+  "watch": "<b>Skip</b>, it's mostly a Twitter argument. The <b>15:42–16:49</b> reveal on every-uuid.com is the fun part",
+  "summary": "Theo asked on Twitter whether a URL containing a random UUID counts as private, and a user named Charlie replied that you can easily brute force all UUID variations. UUID v4 has 2^128 values, about 5.3 x 10^36. Charlie claimed it was 2^32 and cited a nearly 10-year-old article about a weak Math.random in Chrome that was fixed within weeks. Theo encrypted a text file with a UUID from crypto.randomUUID and offered $1,000 to crack it. Charlie declined, citing $2,000 in server and proxy costs, though the challenge needed no network requests at all. Nolan added a /theo mode to every-uuid.com that tries each UUID as you scroll past, nobody found the key, and Theo revealed it after 48 hours.",
+  "points": [
+    {
+      "t": 224,
+      "lead": "There are 2^128 UUIDs.",
+      "text": "About 5.3 x 10^36 v4 values, so duplicates from a good random source are effectively impossible",
+      "detail": "Weak random generators can still repeat, but he says nearly all implementations in use today are properly random."
+    },
+    {
+      "t": 314,
+      "lead": "The 2^32 claim came from an old bug.",
+      "text": "A nearly 10-year-old Math.random weakness in Chrome, patched within a couple of weeks",
+      "detail": "Charlie said 100k requests a second would crack it in 12 hours. crypto.randomUUID and crypto.getRandomValues never had the problem."
+    },
+    {
+      "t": 497,
+      "lead": "$1,000 to crack one UUID.",
+      "text": "He ran crypto.randomUUID twice in Node and encrypted a file with the second ID using AES-256",
+      "detail": "He admits AES-256 was a poor choice, since it decrypts successfully on nonsense keys about one in 2,000 tries."
+    },
+    {
+      "t": 554,
+      "lead": "Charlie backed out over server costs.",
+      "text": "He said servers and proxies would cost $2,000 and asked for a $100,000 prize",
+      "detail": "The challenge is to download the file and decrypt it locally, so proxies are irrelevant. Theo's reply got a 13 to 1k ratio ([10:13](https://youtu.be/K1qvTYJccP8?t=613))."
+    },
+    {
+      "t": 682,
+      "lead": "He shames people who keep asserting falsehoods.",
+      "text": "Innocent questions get help, people lying publicly about what they don't understand don't",
+      "detail": ""
+    },
+    {
+      "t": 796,
+      "lead": "Nolan added a /theo mode to every-uuid.com.",
+      "text": "It tries to decrypt the payload with each UUID you scroll past, using AES-256 he wrote for the browser",
+      "detail": "Charlie claimed he'd cracked it, but his key only produced garbage. Theo's non-dev friend Bonesy asked ChatGPT, which hallucinated answers like \"The cake is a lie\"."
+    },
+    {
+      "t": 942,
+      "lead": "Nobody found the key.",
+      "text": "The text was \"There's a literal 0% chance you are able to get into this file\"",
+      "detail": "Pasting the real UUID into every-uuid.com decrypts the file. Scrolling past every UUID would take about 17 trillion years, a figure someone in chat offered."
+    },
+    {
+      "t": 1009,
+      "lead": "Serverless doesn't make URLs easier.",
+      "text": "Both approaches need the same coordination, and a file can't be rate limited",
+      "detail": "Theo and chat conclude Charlie probably wasn't trolling."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
