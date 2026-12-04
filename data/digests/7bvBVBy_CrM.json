@@ -1,0 +1,59 @@
+{
+  "id": "7bvBVBy_CrM",
+  "tldr": "JavaScript's Date parser accepts almost anything, and browsers can't fix it without breaking old sites.",
+  "watch": "<b>Skim 3:24–12:43</b> for the quiz answers, or <b>Skip</b> if you just want the advice to use Day.js or date-fns",
+  "summary": "Theo takes Sam's JavaScript Date quiz and scores almost 50%, with some cheating. single digits parse as years this century, 13 through 31 fail to parse, 49 becomes 2049 and 50 becomes 1950. Words like 'perhaps' are ignored, 'maybe' is read as May, and anything in parentheses is dropped. Firefox rejects many of these inputs because Date is provided by the runtime, not V8. Brendan Eich says JS 1.0 copied JDK 1.0's java.util.Date, which Java later deprecated and JavaScript can't. Theo uses Day.js or date-fns instead of new Date and is waiting for the Temporal API.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Single digits parse inconsistently.",
+      "text": "new Date('0') gives 2000, while '1' and '2' give 2001",
+      "detail": "Date.parse only works on strings. An invalid date is still a Date object: toISOString throws, but toTimeString returns 'Invalid Date' ([5:22](https://youtu.be/7bvBVBy_CrM?t=322))."
+    },
+    {
+      "t": 418,
+      "lead": "Two-digit years flip at 50.",
+      "text": "13 through 31 fail to parse, 49 is 2049, 50 is 1950, 100 is year 0100",
+      "detail": "'12.1' acts like 12. Theo noticed the hour also changes between results."
+    },
+    {
+      "t": 557,
+      "lead": "The dumbest guess wins.",
+      "text": "Unknown words like 'perhaps' are ignored and the number is parsed alone",
+      "detail": "\"If you just do the dumb thing, you'll get it right.\""
+    },
+    {
+      "t": 604,
+      "lead": "'maybe 1' is read as May.",
+      "text": "'UTC' and arbitrary offsets are honored, a trailing 60 becomes 1960, text in parentheses is ignored",
+      "detail": ""
+    },
+    {
+      "t": 763,
+      "lead": "Use a library instead of new Date.",
+      "text": "He prefers Day.js, likes date-fns, and is excited for the Temporal API",
+      "detail": ""
+    },
+    {
+      "t": 837,
+      "lead": "Browsers can't fix this.",
+      "text": "Unmaintained sites rely on current behavior, so changes would break them",
+      "detail": "He cites the XKCD spacebar heating comic and says a stricter mode wouldn't get buy-in. He tells anyone pushing vanilla JS that they'd better not need dates."
+    },
+    {
+      "t": 906,
+      "lead": "Firefox parses differently.",
+      "text": "Date comes from the runtime, and Firefox rejects decimals, negatives, 'maybe 1' and May 4th",
+      "detail": "Theo says it's the first time he's been glad Firefox breaks. He compares the rabbit hole to Spinda's spot placement in Pokémon ([17:04](https://youtu.be/7bvBVBy_CrM?t=1024))."
+    },
+    {
+      "t": 1096,
+      "lead": "JS copied Java's old Date.",
+      "text": "Brendan Eich says JS 1.0 Date came from JDK 1.0's java.util.Date",
+      "detail": "Java deprecated it for Calendar in a later version. JavaScript has to stay backward compatible with old websites."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
