@@ -1,0 +1,323 @@
+{
+  "video": {
+    "id": "jCv0KSxMqlo",
+    "title": "Killer OSS LLM dominating leaderboards, why isn’t anyone talking about Qwen??",
+    "url": "https://youtu.be/jCv0KSxMqlo",
+    "date": "2025-02-18",
+    "duration": 1304,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The open source revolution"
+      },
+      {
+        "start": 55,
+        "title": "Data connection solutions"
+      },
+      {
+        "start": 123,
+        "title": "Understanding model weights"
+      },
+      {
+        "start": 371,
+        "title": "Distillation versus tuning"
+      },
+      {
+        "start": 574,
+        "title": "Why Qwen is dominating"
+      },
+      {
+        "start": 713,
+        "title": "Leaderboard analysis"
+      },
+      {
+        "start": 846,
+        "title": "AI improving AI"
+      },
+      {
+        "start": 1008,
+        "title": "Future AI roadmaps"
+      },
+      {
+        "start": 1158,
+        "title": "Licensing considerations"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 52,
+      "title": "Qwen overlooked after DeepSeek R1",
+      "summary": "DeepSeek V3 ended 2024 and R1 arrived early 2025 as one of the first fully open reasoning models, while Alibaba's Qwen launched around the same time and got little attention. Qwen is closer to Llama than R1, and Theo plans to test it in T3 Chat.",
+      "kind": "intro",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Qwen",
+        "DeepSeek V3",
+        "DeepSeek R1",
+        "Llama",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Qwen is quietly winning in many places and is under-discussed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 52,
+      "end": 121,
+      "title": "Ragie sponsor read",
+      "summary": "Ragie connects data sources like Google Drive, Notion and Confluence to AI apps through a curl request, indexing files and resources for retrieval.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Ragie",
+        "Plaid"
+      ],
+      "claims": []
+    },
+    {
+      "start": 121,
+      "end": 251,
+      "title": "Qwen derivatives top Hugging Face leaderboard",
+      "summary": "All top 10 models on the Hugging Face Open LLM leaderboard are Qwen derivatives. Theo explains LLMs as collections of weights predicting the next word, using hello world as the most likely completion of hello.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Qwen",
+        "Hugging Face",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 121,
+          "text": "All top 10 models on the Hugging Face open LLM leaderboard are Qwen derivatives.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 251,
+      "end": 385,
+      "title": "Fine-tuning versus distillation explained",
+      "summary": "Using a hypothetical model Glenn, fine-tuning shifts weights with your own examples, while distillation mass-generates outputs from a bigger, costlier model to train a smaller one to mimic it.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 341,
+          "text": "Derivative models are made either by fine-tuning on your own inputs or by distilling outputs from a larger model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 385,
+      "end": 571,
+      "title": "Comparing R1, Llama and Qwen distills in T3 Chat",
+      "summary": "Theo asks the same question to full R1 on OpenRouter, the Llama 70B R1 distill on Groq, and a new Qwen 32B R1 distill, which is fastest with near-identical answers. Plain Qwen 2.5 answers very differently and without reasoning, showing distillation teaches a model to reason.",
+      "kind": "demo",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "DeepSeek R1",
+        "Llama",
+        "Qwen",
+        "OpenRouter",
+        "Groq",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 480,
+          "text": "Qwen seems to handle distillation even better than Llama, even at 32B parameters.",
+          "kind": "claim"
+        },
+        {
+          "t": 549,
+          "text": "Distilling R1 outputs into a normal LLM makes it behave like a reasoning model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 571,
+      "end": 757,
+      "title": "Why Qwen derivatives score so high",
+      "summary": "Qwen is easy to train on and openly licensed, so people release their own fine-tunes; one top model uses 13 kg CO2 despite a high score. The Qwen distill loops more than other R1 distills on Advent of Code 2021 day 6 but breaks out fast, and the leaderboard winner is Qwen 2.5 72B merged with itself then fine-tuned.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Qwen",
+        "Alibaba",
+        "DeepSeek R1",
+        "Hugging Face"
+      ],
+      "claims": [
+        {
+          "t": 571,
+          "text": "Qwen tops leaderboards because it is easy to fine-tune and distill and derivatives can be released openly.",
+          "kind": "claim"
+        },
+        {
+          "t": 686,
+          "text": "The Qwen R1 distill gets into reasoning loops more often than other R1 distills but exits them quickly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 757,
+      "end": 944,
+      "title": "Qwen 2.5 release and DeepSeek's distilled models",
+      "summary": "Qwen 2.5 was pretrained on 18 trillion tokens with better instruction following and system prompt resilience. DeepSeek shipped six dense distills on Llama and Qwen, and the R1 Qwen 32B distill beats o1-mini on benchmarks while running at 1,000+ tokens per second versus roughly 70-180 for OpenAI.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models"
+      ],
+      "things": [
+        "Qwen 2.5",
+        "DeepSeek R1",
+        "o1-mini",
+        "o1",
+        "Llama"
+      ],
+      "claims": [
+        {
+          "t": 827,
+          "text": "DeepSeek R1 Distill Qwen 32B outperforms o1-mini across various benchmarks.",
+          "kind": "claim"
+        },
+        {
+          "t": 850,
+          "text": "The distilled dense models run 10x faster with much less energy than OpenAI's best models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 944,
+      "end": 1109,
+      "title": "AI improving AI and OpenAI's GPT-4.5 roadmap",
+      "summary": "Hobbyists get top scores training open models on data from other open models, so AI now makes smaller AI nearly as smart. Sam Altman's roadmap calls GPT-4.5 the last non-chain-of-thought model, which Theo reads as OpenAI catching up on distilling reasoning into cheaper models.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Sam Altman",
+        "GPT-4.5",
+        "GPT-5",
+        "o3",
+        "DeepSeek R1",
+        "Qwen",
+        "Llama",
+        "GPT-4o mini"
+      ],
+      "claims": [
+        {
+          "t": 1017,
+          "text": "OpenAI concluded reasoning improves results enough that all future models will use chain of thought.",
+          "kind": "claim"
+        },
+        {
+          "t": 1085,
+          "text": "Cheap models as cheap as 4o-mini now perform about as well as o3 within months of new quality barriers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1109,
+      "end": 1156,
+      "title": "Qwen as an implementation detail",
+      "summary": "Theo expects few users to pick Qwen directly; they will pick R1 distills or get routed automatically, so Qwen will stay underrated as a foundation others build on.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "Qwen",
+        "DeepSeek R1"
+      ],
+      "claims": [
+        {
+          "t": 1134,
+          "text": "Qwen will remain an implementation detail rather than a model people choose directly.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1156,
+      "end": 1287,
+      "title": "Licensing of DeepSeek, Qwen and Llama",
+      "summary": "DeepSeek uses MIT and Qwen uses Apache with patent and attribution terms, while Llama 3.1 and 3.3 require a Built with Llama label and a Meta license above 700 million monthly users. Theo calls Chinese models the most open and Qwen the safer business bet.",
+      "kind": "point",
+      "topics": [
+        "open-weights-and-local"
+      ],
+      "things": [
+        "DeepSeek",
+        "Qwen",
+        "Llama",
+        "Meta",
+        "Mistral"
+      ],
+      "claims": [
+        {
+          "t": 1221,
+          "text": "Llama requires requesting a license from Meta above 700 million monthly active users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1244,
+          "text": "For businesses, Qwen is a safer bet than Llama because of its Apache license.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1266,
+          "text": "The most open-source-like open models right now come from China.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1287,
+      "end": 1320,
+      "title": "Outro asking for opinions on Qwen",
+      "summary": "Theo asks viewers whether Qwen is overhyped or worth using and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Qwen"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 52,
+      "name": "Ragie",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Connects data sources like Google Drive, Notion and Confluence via a curl request, indexing them so AI tools can retrieve the data."
+    }
+  ]
+}
