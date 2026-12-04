@@ -1,0 +1,65 @@
+{
+  "id": "4AyM_3SK31w",
+  "tldr": "Theo says Opus 4.5 got him shipping T3 Chat features again, about seven mostly-Opus PRs in two days.",
+  "watch": "<b>Skim 4:05–28:00</b> for the T3 Chat feature builds",
+  "summary": "Theo went from filing no T3 Chat PRs since October to about seven in two days, most of the code written by Opus 4.5 in Cursor. Opus built a legacy models section, chat archiving, a coordinated fade-in for loading and a full profiles feature that GPT-5 had failed at with about 72 type errors. It got the legacy tags on models almost all wrong and proposed some bad plans, but once he fixed the plan it built things nearly perfectly. Cursor's plan mode kept losing or breaking plans, though he still prefers it to Claude Code. He thinks 10x productivity claims are still stupid, but says these features only exist in T3 Chat because of this model.",
+  "points": [
+    {
+      "t": 23,
+      "lead": "Seven PRs in a day.",
+      "text": "No T3 Chat PRs since October, then about seven, mostly written by Opus",
+      "detail": "He dropped a planned Opus vs GPT-5.2 vs Gemini 3 Pro comparison because he would rather just build with Opus."
+    },
+    {
+      "t": 245,
+      "lead": "Kimi is the new default for chat.",
+      "text": "Opus is a workhorse that needs a harness, Kimi is better to talk to",
+      "detail": "\"Opus is useless without something riding it or controlling it.\""
+    },
+    {
+      "t": 291,
+      "lead": "Legacy models built in one shot.",
+      "text": "55 of T3 Chat's 80 to 90 models now sit under a legacy fold",
+      "detail": "Opus built the UI, sorting and state and ran type check and lint, but tagged almost every model wrong, so Theo tagged them by hand ([6:22](https://youtu.be/4AyM_3SK31w?t=382))."
+    },
+    {
+      "t": 657,
+      "lead": "Chat archiving worked from a plan.",
+      "text": "Convex index, mutation hook and context menu items, later moved to a query param",
+      "detail": "Cursor lost the saved plan. He hated Claude Code even more and says Cursor is still his favorite way to use Opus ([11:42](https://youtu.be/4AyM_3SK31w?t=702))."
+    },
+    {
+      "t": 840,
+      "lead": "Loading fade-in needed steering.",
+      "text": "Fade-in clashed with the virtualizer, and the spinner delay went into JavaScript",
+      "detail": "He had it animate the container instead of each item and swap the JS delay for a 2-second CSS animation delay."
+    },
+    {
+      "t": 1088,
+      "lead": "Fix the plan before the code.",
+      "text": "Opus planned to sync loading through atoms, so he had it write one hook",
+      "detail": "Reading a bad plan is much cheaper than reading bad code. With a good plan, he says Opus performs nearly perfectly and he rarely needs follow-ups."
+    },
+    {
+      "t": 1271,
+      "lead": "Opus built profiles.",
+      "text": "Chrome or Arc style profiles, backend plan then separate UI plan, working after one edge case",
+      "detail": "GPT-5 had added about 72 type errors trying the same feature. After a rebase the PR was about 1,000 lines of mostly real code, which Greptile and CodeRabbit both roasted."
+    },
+    {
+      "t": 1638,
+      "lead": "Prototypes now take 20 minutes.",
+      "text": "He builds ideas with Opus before planning them with the team",
+      "detail": "He still calls 10x productivity claims stupid and says AI won't replace engineers, but these features exist only because of the model."
+    },
+    {
+      "t": 1755,
+      "lead": "Debugging is the weak spot.",
+      "text": "Opus often created as many bugs as it fixed, GPT-5 handled two CSS bugs",
+      "detail": "He now rarely leaves Cursor's agent mode and steers the model toward solutions instead of files. T3 Chat is about 60,000 lines of TypeScript and Opus navigates it consistently."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
