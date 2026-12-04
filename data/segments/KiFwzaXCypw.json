@@ -1,0 +1,465 @@
+{
+  "video": {
+    "id": "KiFwzaXCypw",
+    "title": "So I tried the GitHub \"Vibe Coder\"...",
+    "url": "https://youtu.be/KiFwzaXCypw",
+    "date": "2025-07-28",
+    "duration": 2347,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to GitHub Spark"
+      },
+      {
+        "start": 82,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 187,
+        "title": "The vision for personal apps"
+      },
+      {
+        "start": 353,
+        "title": "Hands-on: Building with Spark and Bolt"
+      },
+      {
+        "start": 584,
+        "title": "Performance testing and frustrations"
+      },
+      {
+        "start": 747,
+        "title": "Comparison with alternative tools"
+      },
+      {
+        "start": 1056,
+        "title": "Constructive feedback for GitHub"
+      },
+      {
+        "start": 1180,
+        "title": "Structural critiques and product design"
+      },
+      {
+        "start": 1476,
+        "title": "Potential of the GitHub platform"
+      },
+      {
+        "start": 1612,
+        "title": "Reverse engineering Spark"
+      },
+      {
+        "start": 1817,
+        "title": "Diving into technical specifics"
+      },
+      {
+        "start": 2025,
+        "title": "Summary and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "GitHub Spark launch and first impressions",
+      "summary": "GitHub Spark, a vibe coding app GitHub announced earlier, is now publicly available. Theo hoped GitHub would do it well but found it buggy and full of odd decisions.",
+      "kind": "intro",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The current GitHub Spark experience is atrocious, with many bugs and odd design decisions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 200,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla hosts apps on Google Cloud servers behind Cloudflare's CDN and firewall, hosts MySQL, Postgres and Redis with a database studio, and one-click deploys tools like Firecrawl. Sign-ups get $50 of credit.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Sevalla",
+        "Cloudflare",
+        "Google Cloud",
+        "Firecrawl",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 200,
+      "end": 355,
+      "title": "GitHub's audience and the micro-app pitch",
+      "summary": "Theo doubts GitHub can serve non-developers, citing complaints about GitHub lacking a download button. He reads GitHub's post on personalized micro apps, agrees with the thesis of apps serving a slice of users better, and discloses investments in two competitors and Microsoft.",
+      "kind": "point",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "GitHub",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 312,
+          "text": "More apps will serve 10% of an existing user base slightly better as switching costs fall.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 355,
+      "end": 494,
+      "title": "First prompts and the vibe coding spectrum",
+      "summary": "Theo prompts Spark for a to-do app and a Slack clone and runs the same prompt in Convex's Chef. Spark writes a PRD first, which leads him to draw a spectrum from child-friendly tools to corporate tech-spec tools, with Replit and Spark on the corporate side and Bolt, Lovable and v0 in the middle.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "Chef",
+        "Convex",
+        "Replit",
+        "Bolt",
+        "Lovable",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 449,
+          "text": "Spark leans toward the corporate tech-spec end of vibe coding tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 494,
+      "end": 584,
+      "title": "Spark's PRD and generated code, Bolt started",
+      "summary": "Spark's Slack clone PRD added search he never asked for and labels both apps a light application. The generated React code reminds him of Amazon code. He starts the same to-do prompt in Bolt and lists his investments in Bolt, Lovable, Microsoft and Cursor.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "Bolt",
+        "Lovable",
+        "Microsoft",
+        "Cursor",
+        "shadcn/ui"
+      ],
+      "claims": []
+    },
+    {
+      "start": 584,
+      "end": 723,
+      "title": "Bolt finishes while Spark keeps generating",
+      "summary": "Bolt produced a working to-do list and applied a layout change in about 20 seconds, while Spark was still generating type definitions after more than 10 minutes. Theo notes Satya Nadella's demo video is sped up, likes Spark's inline editing, and wishes these editors had autocomplete.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "Bolt",
+        "GitHub Spark",
+        "Satya Nadella",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 649,
+          "text": "The more corporate the tool, the more unnecessary overhead and the longer generation takes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 723,
+      "end": 883,
+      "title": "Spark stalls, real-time fails, code can't run locally",
+      "summary": "Network logs show many cancelled requests; running two Sparks at once appears to break it. The retried Slack clone works but messages are not real-time, and the exported repo depends on a @github/spark package that isn't on npm, so it can't be installed locally.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 861,
+          "text": "The @github/spark package is not in the npm registry, so exported Spark code can't be run.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 883,
+      "end": 1061,
+      "title": "Asking Spark to fix real-time, Lovable comparison",
+      "summary": "The in-browser editor is a full TypeScript environment, but the data view shows messages stored as one big JSON object. Spark's fix claims all errors are fixed yet messages arrive out of order and freeze the browser, and the Lovable version doesn't persist messages either.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "Lovable"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1061,
+      "end": 1178,
+      "title": "Chef on Convex gets real-time chat working",
+      "summary": "Chef's Slack clone works on the first try, syncing new channels and messages across two previews and a deployed version that viewers joined. Editing a row in the Convex dashboard updates the UI instantly.",
+      "kind": "demo",
+      "topics": [
+        "vibe-coding",
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "GitHub Spark"
+      ],
+      "claims": [
+        {
+          "t": 1061,
+          "text": "Chef has built this chat app with nearly the same prompt many times and it just works.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1178,
+      "end": 1409,
+      "title": "Feedback list for GitHub Spark",
+      "summary": "Theo asks GitHub to let users run code locally, drop the big-object-as-table data model where concurrent writes overwrite each other, and fix UI bugs and the unclear deploy state. He calls it designed by committee and refuses to use Codespaces as the workaround.",
+      "kind": "point",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark",
+        "GitHub Codespaces",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1178,
+          "text": "Spark needs to let users run their code locally to be taken seriously.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1386,
+          "text": "Nobody at GitHub is actively using Spark to build things they use regularly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1409,
+      "end": 1589,
+      "title": "Ship-fast vs plan-first expectations and infra opportunity",
+      "summary": "A year-long early access process implies a polished product, yet Spark is buggier than ship-fast startups with less confidence fixes will come. Theo sees GitHub's real opportunity in integrated auth, data, deployment and code, and suggests buying an editor company and building the infra.",
+      "kind": "point",
+      "topics": [
+        "vibe-coding",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub Spark",
+        "Satya Nadella",
+        "Bolt",
+        "Lovable",
+        "Clerk",
+        "Supabase",
+        "Netlify",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "claims": [
+        {
+          "t": 1566,
+          "text": "There are enough vibe coding apps; the missing piece is infrastructure for them.",
+          "kind": "claim"
+        },
+        {
+          "t": 1545,
+          "text": "GitHub should buy a company with the editor experience figured out and build the infra side.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1589,
+      "end": 1811,
+      "title": "Simon Willison's reverse-engineered Spark docs",
+      "summary": "Simon Willison had Spark build a site documenting its own system prompt. Spark apps use GitHub auth and a server-side key-value store that anyone with app access can read, update and delete, and useKV turns arrays into rows and objects into nested data.",
+      "kind": "reaction",
+      "topics": [
+        "vibe-coding",
+        "security"
+      ],
+      "things": [
+        "Simon Willison",
+        "GitHub Spark",
+        "Clerk",
+        "Roblox"
+      ],
+      "claims": [
+        {
+          "t": 1701,
+          "text": "Spark's published key-value store can be read, updated and deleted by anyone with access to the app.",
+          "kind": "claim"
+        },
+        {
+          "t": 1789,
+          "text": "useKV likely uses stale closure values, causing the message overwrite bug.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1811,
+      "end": 2035,
+      "title": "Spark's LLM API, system prompt and missing router",
+      "summary": "Spark apps can only call GPT-4o and 4o mini, and the system prompt mandates shadcn and includes CSS. Simon's site hand-codes hash navigation with a timeout because Spark has no router, and Theo disagrees with Simon's positive verdict.",
+      "kind": "reaction",
+      "topics": [
+        "vibe-coding",
+        "web-dev"
+      ],
+      "things": [
+        "Simon Willison",
+        "GitHub Spark",
+        "GPT-4o",
+        "shadcn/ui"
+      ],
+      "claims": [
+        {
+          "t": 1969,
+          "text": "Spark apps lack a router and hard-code route management in huge files.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2035,
+      "end": 2240,
+      "title": "Parts of an app: Lovable vs Spark",
+      "summary": "Theo lists the parts an app needs: styles, app code, router, database, auth, servers and source control. Lovable covers most via Supabase, Netlify and GitHub, but auth is weak; Spark handles auth well through GitHub but has a broken database, unusable source and no router.",
+      "kind": "point",
+      "topics": [
+        "vibe-coding",
+        "web-dev"
+      ],
+      "things": [
+        "Lovable",
+        "GitHub Spark",
+        "Supabase",
+        "Netlify",
+        "Tailwind",
+        "shadcn/ui"
+      ],
+      "claims": [
+        {
+          "t": 2102,
+          "text": "Spark is the first AI app builder not to solve routing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2240,
+      "end": 2308,
+      "title": "Why Spark has no router",
+      "summary": "Theo guesses the team swapped Next.js for Vite thinking they were equivalent, but Vite is a bundler without routing or server features. He says Spark was built from a spec sheet and needs a redesign willing to cut features.",
+      "kind": "point",
+      "topics": [
+        "vibe-coding",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vite",
+        "v0",
+        "GitHub Spark"
+      ],
+      "claims": [
+        {
+          "t": 2286,
+          "text": "Spark needs to be redesigned from the core, cutting parts.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2308,
+      "end": 2350,
+      "title": "Wrap-up",
+      "summary": "Theo plans a vibe coding spectrum video and asks viewers whether he was too harsh on GitHub Spark.",
+      "kind": "outro",
+      "topics": [
+        "vibe-coding"
+      ],
+      "things": [
+        "GitHub Spark"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts apps on Google Cloud with Cloudflare CDN and DDoS protection, managed databases with a studio, one-click deploys, and $50 sign-up credit."
+    },
+    {
+      "t": 284,
+      "name": "Microsoft",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he holds a lot of Microsoft stock, GitHub's parent."
+    },
+    {
+      "t": 556,
+      "name": "Bolt",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he is an investor in Bolt, a Spark competitor."
+    },
+    {
+      "t": 562,
+      "name": "Lovable",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he is an investor in Lovable, a Spark competitor."
+    },
+    {
+      "t": 562,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he is an investor in and adviser to Cursor."
+    }
+  ]
+}
