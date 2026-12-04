@@ -1,0 +1,71 @@
+{
+  "id": "KAmQTmooLGQ",
+  "tldr": "Chinese labs lead open-weight models because they must; Theo thinks the US can only win small local models.",
+  "watch": "<b>Skim 14:20–31:27</b> for GPT-OSS, the local demo and his prediction",
+  "summary": "Kimi, DeepSeek and MiniMax M2 top the open-weight charts, and the first US entry is GPT-OSS-120B. Theo argues Chinese labs have to release weights because no US security team would approve a Chinese model on Chinese infrastructure, even though open weights let hosts like Groq undercut them. OpenAI went another way and sized GPT-OSS-120B for one GPU and 20B for laptops. On his 128GB M4 Max MacBook Pro the 120B model runs at almost 80 tokens per second. He doesn't expect a US model to top the open-weight chart again, but thinks the US can win small models people run on their own machines.",
+  "points": [
+    {
+      "t": 24,
+      "lead": "China leads open weights.",
+      "text": "Kimi, DeepSeek and MiniMax M2 top the chart, GPT-OSS-120B is the first US model",
+      "detail": "He finds GPT-OSS-120B far worse at tool calls than Kimi, MiniMax or DeepSeek V3.2. Mistral Large 3 barely registers and Llama 4 sits at the bottom."
+    },
+    {
+      "t": 249,
+      "lead": "Open weights deserve credit.",
+      "text": "He treats training data like the engineers rather than the source code",
+      "detail": "The Allen Institute is the one lab he knows of that releases its data, and its models score near Llama."
+    },
+    {
+      "t": 504,
+      "lead": "Hosts beat the labs on their own models.",
+      "text": "Kimi K2 has many hosts, and Moonshot is the eighth option",
+      "detail": "Moonshot charges $0.60/$2.50 per million tokens for under 20 tokens per second. Groq charges $1/$3 for 356 tokens per second."
+    },
+    {
+      "t": 663,
+      "lead": "Chinese labs are the best to work with.",
+      "text": "Moonshot offers him free inference and early access, and praises competitors",
+      "detail": "He says he wouldn't have built T3 Chat without DeepSeek V3, and credits DeepSeek's FP8 training research with changing how every lab trains."
+    },
+    {
+      "t": 798,
+      "lead": "Moonshot ranks its hosts.",
+      "text": "A vendor verifier scores hosts on tool-call reliability and ships an eval script",
+      "detail": "Bad hosting lowers tool-call quality and hurts the model's reputation."
+    },
+    {
+      "t": 868,
+      "lead": "Open weights are China's only way in.",
+      "text": "No US security team would approve a Chinese model on Chinese infrastructure",
+      "detail": "After DeepSeek R1 the US considered making the weights illegal to download. GPU import restrictions also limit Chinese inference capacity."
+    },
+    {
+      "t": 1205,
+      "lead": "He says China can't build software.",
+      "text": "The DeepSeek app was unusable, which is part of why he built T3 Chat",
+      "detail": "He cites TikTok and Sony moving software work to the US. Most users pick apps, and most Chinese models are too big to run at home."
+    },
+    {
+      "t": 1360,
+      "lead": "GPT-OSS was sized for your hardware.",
+      "text": "120B fits one big GPU, 20B a laptop, and MiniMax M2 needs about twice the parameters for the same score",
+      "detail": "DeepSeek 3.2 is 685B and Kimi K2 Thinking is 1T. Sam Altman told developers the reason to want open weights is to run them on hardware you own."
+    },
+    {
+      "t": 1690,
+      "lead": "120B runs at almost 80 tok/s locally.",
+      "text": "On a 128GB M4 Max MacBook Pro in LM Studio, using about 59GB",
+      "detail": "GPT-OSS-20B used 12GB and ran at 117 tokens per second. Apple Silicon's shared memory makes this possible."
+    },
+    {
+      "t": 1872,
+      "lead": "No US model will top the chart again.",
+      "text": "US labs have little incentive, and Meta is far behind",
+      "detail": "Released weights can't be recalled or filtered like an API, so US labs carry liability Chinese labs ignore. He thinks the US can still win small local models as Apple and Chrome ship on-device models ([35:00](https://youtu.be/KAmQTmooLGQ?t=2100))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
