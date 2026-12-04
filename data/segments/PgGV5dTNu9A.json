@@ -1,0 +1,425 @@
+{
+  "video": {
+    "id": "PgGV5dTNu9A",
+    "title": "How AI Killed \"Database Startups\"",
+    "url": "https://youtu.be/PgGV5dTNu9A",
+    "date": "2025-05-16",
+    "duration": 2181,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of databases"
+      },
+      {
+        "start": 62,
+        "title": "Browserbase sponsor break"
+      },
+      {
+        "start": 177,
+        "title": "Understanding Neon"
+      },
+      {
+        "start": 379,
+        "title": "Modern database DX"
+      },
+      {
+        "start": 547,
+        "title": "Neon's massive overhiring"
+      },
+      {
+        "start": 685,
+        "title": "Comparing market players"
+      },
+      {
+        "start": 819,
+        "title": "Cost and profit models"
+      },
+      {
+        "start": 981,
+        "title": "The reality of fundraising"
+      },
+      {
+        "start": 1177,
+        "title": "Why Neon sold to Databricks"
+      },
+      {
+        "start": 1371,
+        "title": "AI agents and databases"
+      },
+      {
+        "start": 1779,
+        "title": "Backend choices for AI"
+      },
+      {
+        "start": 1999,
+        "title": "The future of DB startups"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Neon acquired by Databricks",
+      "summary": "Database startup options are shrinking: PlanetScale killed its free tier, Fauna shut down, and Neon has been acquired by Databricks.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Neon",
+        "Databricks",
+        "PlanetScale",
+        "Fauna",
+        "Turso",
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 178,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase runs Chrome in the cloud for AI agents and supports OpenAI's computer use model. A demo has it find a recent Stagehand PR on GitHub and check its evals, solving captchas along the way.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "OpenAI",
+        "Stagehand",
+        "Puppeteer"
+      ],
+      "claims": []
+    },
+    {
+      "start": 178,
+      "end": 383,
+      "title": "Why Postgres struggles with serverless",
+      "summary": "Neon's founder came from SingleStore and built serverless Postgres. Postgres connections are expensive, and serverless functions open one per request, so pool limits get hit fast. Theo hit them on Heroku's free tier with Vercel and was pointed to a $400/month pooling add-on. PlanetScale solves this with an HTTP layer.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Neon",
+        "SingleStore",
+        "Heroku",
+        "Vercel",
+        "Supabase",
+        "PlanetScale",
+        "Postgres",
+        "MySQL"
+      ],
+      "claims": [
+        {
+          "t": 248,
+          "text": "Postgres is a poor fit for serverless because every request needs its own connection and instances cap the connection count.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 383,
+      "end": 546,
+      "title": "Preview environments and Neon branching",
+      "summary": "Theo shows a T3 Chat PR preview environment. Neon's rewrite of Postgres internals makes individual databases cheap enough to branch per PR. Its pricing runs from a free plan with 10 projects to $20/month for 100 projects with autoscaling, and its uptime has been poor.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Neon",
+        "T3 Chat",
+        "Aurora Postgres",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 523,
+          "text": "Neon's uptime has been bad and it doesn't report uptime in a respectable way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 546,
+      "end": 690,
+      "title": "Neon's overhiring at 130 employees",
+      "summary": "Neon deploys 3,000 databases a day, manages 750,000, and has 130 employees. T3 Chat has 2 employees and PlanetScale under 40. At an assumed $90k salary that is $11.7M a year in payroll. PlanetScale cut its free tier and staff to become profitable after Fauna-style failures.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Neon",
+        "PlanetScale",
+        "T3 Chat",
+        "Fauna"
+      ],
+      "claims": [
+        {
+          "t": 597,
+          "text": "Neon massively overhired relative to its traffic.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 690,
+      "end": 876,
+      "title": "PlanetScale vs Turso vs Neon tradeoffs",
+      "summary": "PlanetScale is expensive per database but scales best, especially with Metal. Turso stores SQLite in S3 so idle databases cost nothing, with 500 free databases, but it loses data, exposed other users' data, and buckles under load. Neon sits between them with branching and improving reliability.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Turso",
+        "Neon",
+        "AWS",
+        "Fly.io"
+      ],
+      "claims": [
+        {
+          "t": 781,
+          "text": "Turso lost all data on its new default AWS deployment and once restored the wrong user's database on requests.",
+          "kind": "claim"
+        },
+        {
+          "t": 805,
+          "text": "Turso is not a realistic option for reliable production apps.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 876,
+      "end": 993,
+      "title": "Unit economics of database providers",
+      "summary": "Every PlanetScale user pays more than they cost. The average Neon customer pays $0, and Turso has few paying users. From UploadThing, Theo argues you can't build a profitable business charging devs $10 a month.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "PlanetScale",
+        "Neon",
+        "Turso",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 948,
+          "text": "You will never make a successful business charging devs $10 a month.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 993,
+      "end": 1178,
+      "title": "Fundraising, down rounds and PlanetScale profitability",
+      "summary": "CEO Sam Lambert, a former Sequoia partner, saw in 2023 that another higher round was unlikely. Theo explains with fake numbers how down rounds dilute founders. PlanetScale cut costs to become profitable and now serves T3 Chat, Square and Cash App.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "PlanetScale",
+        "Sam Lambert",
+        "Sequoia",
+        "T3 Chat",
+        "Square",
+        "Cash App"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1178,
+      "end": 1385,
+      "title": "Neon's finances and AI app builders",
+      "summary": "Neon likely spends over $12M on payroll. AI builders like v0, Lovable, Bolt and Replit default to Neon's free tier, which creates 4x more databases than humans do with little revenue. It has raised $129.6M, and Theo guesses Nikita couldn't raise at a high valuation.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Neon",
+        "v0",
+        "Lovable",
+        "Bolt",
+        "Replit",
+        "Nikita Shamgunov"
+      ],
+      "claims": [
+        {
+          "t": 1247,
+          "text": "Few of the AI-generated apps on Neon become paying customers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1385,
+      "end": 1478,
+      "title": "What Databricks is and why it fits",
+      "summary": "Databricks is an enterprise data analytics platform pushing into AI with no small-company foothold. Neon has small-team growth but no money or enterprise customers, so the two complement each other.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "web-dev"
+      ],
+      "things": [
+        "Databricks",
+        "Neon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1478,
+      "end": 1635,
+      "title": "Nikita and cosplaying a big company",
+      "summary": "Neon's posts avoid the word acquisition. Theo calls hiring like a big company before having big-company problems cargo culting, and says he makes startups he invests in promise to stay under 10 employees by year end.",
+      "kind": "tangent",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Nikita Shamgunov",
+        "Neon",
+        "Databricks"
+      ],
+      "claims": [
+        {
+          "t": 1568,
+          "text": "Successful businesses hire because they have problems, not as a path to success.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1635,
+      "end": 1770,
+      "title": "Databricks vision: agents and small teams",
+      "summary": "Databricks' post says AI agents create 4x more databases than humans on Neon. Theo argues big companies are becoming many small vibe-coding teams, and Neon lets Databricks get in with them.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "web-dev"
+      ],
+      "things": [
+        "Databricks",
+        "Neon",
+        "Microsoft",
+        "Facebook"
+      ],
+      "claims": [
+        {
+          "t": 1724,
+          "text": "Big companies are turning into many small startup-like teams using AI tools.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1770,
+      "end": 1882,
+      "title": "Convex as infrastructure-as-code for AI",
+      "summary": "Convex keeps the whole backend, schema included, as typed files in a directory, and npm run dev provisions it. AI handles text changes well but navigates dashboards like AWS badly, so Convex suits AI app builders.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Terraform",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 1860,
+          "text": "Convex is close to the perfect backend for AI because the whole deployment lives as type-safe code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1882,
+      "end": 2036,
+      "title": "Cloudflare Workers billing for AI inference",
+      "summary": "Workers bill CPU time, not wall clock, so a 70-second DeepSeek stream costs a tiny fraction of what Vercel charges. The low CPU makes them bad for SSR; a chatter reported 3-second time to first byte.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Workers",
+        "Vercel",
+        "DeepSeek"
+      ],
+      "claims": [
+        {
+          "t": 1949,
+          "text": "Vercel's fluid compute still bills wall clock and can't match Cloudflare's cost for streaming AI responses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2036,
+      "end": 2126,
+      "title": "Niche tools that AI made valuable",
+      "summary": "Neon, Convex and Cloudflare built for juniors and simple workloads, which turns out ideal for AI agents that spin up databases in seconds. Neon's costs still left no path forward, so Databricks bought it for those benefits.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Neon",
+        "Convex",
+        "Cloudflare",
+        "Databricks"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2126,
+      "end": 2186,
+      "title": "End of the database startup era",
+      "summary": "Theo says the acquisition protects Neon users, but the 2020s wave of database startups may be over.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "ai-business"
+      ],
+      "things": [
+        "Neon",
+        "Fauna"
+      ],
+      "claims": [
+        {
+          "t": 2149,
+          "text": "The era of database startups rethinking data is likely over.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts cloud Chrome for AI, supports OpenAI computer use, and can operate any website without an API; free to start."
+    }
+  ]
+}
