@@ -4,7 +4,7 @@ This file provides guidance to coding agents (Claude Code, Codex and others) wor
 
 ## What this is
 
-"t3;dw" (too long; didn't watch): an unofficial digest site for Theo's (t3.gg) YouTube videos. Transcripts are indexed once (segmented, labelled, embedded), and a static Astro site renders digests, per-video segment outlines, topic story arcs, related-moment crosslinks and Pagefind search. Planned deploy: Cloudflare static assets on a joshka.net subdomain (or subfolder).
+"t3;dw" (too long; didn't watch): an unofficial digest site for Theo's (t3.gg) YouTube videos. Transcripts are indexed once (segmented, labelled, embedded), and a static Astro site renders digests, per-video segment outlines, topic story arcs, related-moment crosslinks and Pagefind search. Deployed as Cloudflare Workers static assets at `t3dw.joshka.net` (a subfolder deploy also works, via `BASE_PATH`).
 
 `docs/HOW-IT-WORKS.md` is the primer on how the pipeline fits together; `PLAN.md` has decisions, status and the roadmap.
 
