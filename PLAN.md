@@ -26,7 +26,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 ## Done
 
 - **Pipeline:** pull, segment, digest, check, arcs, retag, embed, phrases, and sync with its hold, release, retry and report flow.
-- **Backfill:** 2026 back to January 2. It ran without the Batch API.
+- **Backfill:** January 2025 to now, about 515 videos. 2026 ran without the Batch API; 2025 (290 videos, December 2026) ran through it with `pnpm sync --batch`. 56 were held: 30 for proposed topics (three became topics: browsers, vibe-coding, media-generation; the rest were mapped to existing topics or dropped, since a one-video topic gets no arc) and 26 for figures or quotes the captions don't back, fixed by hand.
 - **Site:**
   - feed with month rail
   - video pages with sponsor line and credits
@@ -91,8 +91,8 @@ Done (2026-11-20):
 ### Later, or only if needed
 
 - **Verify step:** a second model checks each digest statement against the transcript. It's worth building if a wrong figure ever gets past `check`. It should cover arcs too (about $1.50 for all arcs, estimated).
-- **Pre-2026 backfill:** about $0.50 per video, estimated. Use the Batch API for half price.
-- **Batch API for `--force` reruns** after a prompt or model change. Before any such change, rerun 3 reviewed digests into `cache/compare/` and compare.
+- **Pre-2025 backfill:** `pnpm sync --limit N --since <date> --skip-arcs --batch`, then arcs once at the end.
+- **`--force --batch` reruns** after a prompt or model change (segment and digest take `--batch`). Before any such change, rerun 3 reviewed digests into `cache/compare/` and compare.
 
 ### Cut
 
