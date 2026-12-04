@@ -1,0 +1,71 @@
+{
+  "id": "BZ0qajzteqA",
+  "tldr": "OpenAI's gpt-oss 120B and 20B are cheap, small and capable, but weak at front end and aren't Horizon.",
+  "watch": "<b>Skim 13:39–26:15</b> for the benchmarks",
+  "summary": "OpenAI released open-weight gpt-oss models at 120B and 20B, under Apache 2. The 20B runs on almost anything including phones, and the 120B ran all day on Theo's 5090 but crawled on his MacBook. Providers charge 15 to 25 cents per million input tokens, and Cerebras hits thousands of tokens per second. Tool calling varies by provider because each has to implement OpenAI's new Harmony format, and front-end output was poor, so he concludes these are not the Horizon models. Artificial Analysis rates the 120B the most intelligent American open-weight model, and Theo thinks the delay came from safety training needed without OpenAI's moderation layer in front.",
+  "points": [
+    {
+      "t": 226,
+      "lead": "Small enough for home hardware.",
+      "text": "120B is about 60 GB, 20B about 11 GB, both mixture of experts",
+      "detail": "The 120B has 117 billion parameters but only 5.1 billion active per request."
+    },
+    {
+      "t": 315,
+      "lead": "20B runs offline on a laptop.",
+      "text": "He asked it private questions about his hand surgery on an M2 Max MacBook Pro",
+      "detail": "The 120B filled over 30 GB of RAM on the laptop, once took 143 seconds for a paragraph, and another run passed 30 minutes. Both models put tables in almost every answer."
+    },
+    {
+      "t": 519,
+      "lead": "Speed depends on provider.",
+      "text": "Cerebras averages about 2,300 TPS and Groq about 810 on OpenRouter",
+      "detail": "Cerebras has higher first-token latency and was less reliable with tool calls. On T3 Chat the 120B ran at 215 TPS, the 20B is free and the 120B is on the $8 plan."
+    },
+    {
+      "t": 563,
+      "lead": "No moderation layer means more safety training.",
+      "text": "Open weights can't be patched or recalled, which he says explains the delay",
+      "detail": "OpenAI normally filters requests in front of its models. Each provider also has to build its own tool-call translation to the new Harmony format, and quality varies."
+    },
+    {
+      "t": 762,
+      "lead": "These are not the Horizon models.",
+      "text": "gpt-oss made a poor image studio UI even after repeated prompts",
+      "detail": "In Kilo Code it threw errors until he switched to Groq. He found Groq and Fireworks best for tool calling."
+    },
+    {
+      "t": 943,
+      "lead": "Tool calls mostly work, with errors.",
+      "text": "Unterminated strings, leaked Harmony syntax, 20B drops a required field about half the time",
+      "detail": "In SnitchBench's boldly-act email test it snitched to government 20% of the time and to media 0%. Grok 4 snitches no matter what."
+    },
+    {
+      "t": 1099,
+      "lead": "Weak at skate trick names.",
+      "text": "Better than any Chinese model on SkateBench, worse than GPT-4o and Claude 4 Sonnet",
+      "detail": "He puts it down to model size. It cost more than o3's 5 cents because it reasoned more."
+    },
+    {
+      "t": 1211,
+      "lead": "20B rivals o3-mini.",
+      "text": "He calls a phone-sized model near o3-mini the coolest part of the release",
+      "detail": "OpenAI's charts put the 120B with tools near o3 and o4-mini, and near o3 on HealthBench hard. He doubts the TauBench tool-calling scores given his own experience."
+    },
+    {
+      "t": 1396,
+      "lead": "Cheapest for its intelligence.",
+      "text": "Only green model on Artificial Analysis's intelligence versus cost chart",
+      "detail": "Gemini 2.5 Flash costs over twice as much. Instruction following scores well ahead of Qwen 3, the next best open model."
+    },
+    {
+      "t": 1575,
+      "lead": "Smartest model on one H100.",
+      "text": "Artificial Analysis also calls the 20B the smartest on a consumer GPU",
+      "detail": "DeepSeek R1 has 671B params with 37B active. The 120B activates 4.4% of params and the 20B 17.2%, and full raw reasoning is exposed."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
