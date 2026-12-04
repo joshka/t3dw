@@ -1,0 +1,65 @@
+{
+  "id": "ZP9lqjNa_BQ",
+  "tldr": "Kimi K2 Thinking is the strongest open-weight model yet, great at writing and tools but weak at code.",
+  "watch": "<b>Skim 3:03–12:30</b> for the benchmarks and his tests",
+  "summary": "Moonshot released Kimi K2 Thinking, a trillion-parameter INT4 model that is the largest open-weight model ever and can run 200 to 300 tool calls in a row. On Artificial Analysis it is second only to OpenAI, but it used a record 140 million tokens and runs slowly. In Theo's tests it failed to render the UI it built in Kilo Code, and it wrote a more convincing defense of Java than GPT-5 or Sonnet 4.5. Its license is MIT with one added clause requiring very large products to display Kimi K2 in their UI. Theo is making it his default chat model in T3 Chat even though its code output has been weak.",
+  "points": [
+    {
+      "t": 183,
+      "lead": "Largest open-weight model ever.",
+      "text": "594 GB, a trillion parameters in INT4, only Moonshot hosts it on OpenRouter",
+      "detail": "Standard costs $0.60 in and $2.50 out per million at about 18 TPS. Turbo costs $1.15 in and $8 out at 85 TPS, a split he says is reminiscent of OpenAI."
+    },
+    {
+      "t": 294,
+      "lead": "Second on Artificial Analysis, very token hungry.",
+      "text": "Used 140 million tokens, 130 million of them reasoning, the most ever on the index",
+      "detail": "GPT-5 on high used 82 million and Sonnet 4.5 used 34 million. The run cost about $380, comparable to Claude 4.5 Haiku."
+    },
+    {
+      "t": 433,
+      "lead": "Weak at implementing code.",
+      "text": "In Kilo Code it made components for his image studio but never rendered them",
+      "detail": "The first request took about 10 minutes and cost 0.5 cents. After a reminder the UI still looked bad, so he calls people who said Kimi is good at UI \"liars\" ([11:01](https://youtu.be/ZP9lqjNa_BQ?t=661)). AI Code King found it can replace GPT-5 Codex as a planning model ([11:24](https://youtu.be/ZP9lqjNa_BQ?t=684))."
+    },
+    {
+      "t": 503,
+      "lead": "Writes better than GPT-5 and Sonnet.",
+      "text": "Its defense of Java read well, the others gave bullet lists and weak arguments",
+      "detail": "Moonshot used reinforcement learning on qualitative data to improve writing ([17:30](https://youtu.be/ZP9lqjNa_BQ?t=1050)). The final training run reportedly cost $4.6 million."
+    },
+    {
+      "t": 752,
+      "lead": "60% on Skatebench.",
+      "text": "Best open-weight score, but it cost more than GPT-5 because of heavy reasoning",
+      "detail": "Researchers used Skatebench to show the gap between Qwen and GLM's benchmark scores and how they feel to use."
+    },
+    {
+      "t": 867,
+      "lead": "Supports interleaved thinking.",
+      "text": "Only Claude, MiniMax and Kimi do it, OpenRouter, Open Code and Kilo Code don't pass it through",
+      "detail": "It lets the model go back to reasoning mid-reply instead of starting a new reply."
+    },
+    {
+      "t": 959,
+      "lead": "Third-party hosts are unreliable for now.",
+      "text": "Moonshot's verifier shows tool-call consistency varies, Groq at about 68%",
+      "detail": "Several providers are above 80%, and DeepInfra slightly beats Moonshot. He expects it to take a month or two to settle."
+    },
+    {
+      "t": 1096,
+      "lead": "License adds one attribution clause.",
+      "text": "Products over 100M MAU or $20M monthly revenue must display Kimi K2 in the UI",
+      "detail": "He finds it reasonable but wishes it said how fine-tunes and distillations are treated."
+    },
+    {
+      "t": 1315,
+      "lead": "Hundreds of tool calls come from costly RL.",
+      "text": "He disputes the claim that Grok 4 does this well and says it pressures American labs",
+      "detail": "Only OpenAI has a model scoring above Kimi K2 Thinking on Artificial Analysis ([23:29](https://youtu.be/ZP9lqjNa_BQ?t=1409))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
