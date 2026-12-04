@@ -1,0 +1,259 @@
+{
+  "video": {
+    "id": "tMmBo-8PlhY",
+    "title": "Microsoft’s new vim alternative is written in Rust???",
+    "url": "https://youtu.be/tMmBo-8PlhY",
+    "date": "2025-05-27",
+    "duration": 863,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Intro"
+      },
+      {
+        "start": 22,
+        "title": "Microsoft Edit"
+      },
+      {
+        "start": 65,
+        "title": "Code Review"
+      },
+      {
+        "start": 165,
+        "title": "Code Rabbit"
+      },
+      {
+        "start": 258,
+        "title": "Dev insights"
+      },
+      {
+        "start": 453,
+        "title": "My thoughts"
+      },
+      {
+        "start": 540,
+        "title": "Edit"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Joke intro to Microsoft Edit",
+      "summary": "Theo jokes about wanting a Vim written in Rust, backed by a big company, styled like MS DOS, then introduces Microsoft/Edit on GitHub, a simple MS DOS style editor written in Rust.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Microsoft",
+        "Vim",
+        "Neovim"
+      ],
+      "claims": []
+    },
+    {
+      "start": 46,
+      "end": 68,
+      "title": "Install options and sponsor transition",
+      "summary": "Edit officially installs only on Windows, though a Rust build can run on Mac and other platforms.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Windows"
+      ],
+      "claims": []
+    },
+    {
+      "start": 68,
+      "end": 170,
+      "title": "CodeRabbit VS Code extension read",
+      "summary": "Theo tries CodeRabbit's VS Code extension live on a small effect change for a one-time migration; it flags using a defined constant and not setting the migration flag before the migration runs.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "VS Code",
+        "Cursor",
+        "Windsurf"
+      ],
+      "claims": []
+    },
+    {
+      "start": 170,
+      "end": 249,
+      "title": "Compiling and using Edit on Mac",
+      "summary": "Theo builds the Rust project on his Mac and runs it, showing Control S save, Control O open, menus, undo, cut and paste, and no syntax highlighting or plugins.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Rust"
+      ],
+      "claims": []
+    },
+    {
+      "start": 249,
+      "end": 341,
+      "title": "Lead dev on custom TUI and language choice",
+      "summary": "The lead dev built a custom terminal UI library to support a plugin model over a C ABI and keep the binary small, and prototyped in C, C++, Zig and Rust, liking Zig most, then C, Rust, C++.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Rust",
+        "Zig",
+        "Hacker News"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "Zig is not internally supported at Microsoft, so the dev ported the C prototype to Rust, which is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 341,
+      "end": 453,
+      "title": "Why Microsoft built its own editor",
+      "summary": "Theo praises Microsoft letting engineers open source work MIT licensed; the team rejected Nano, Kilo, Micro and Yori for size, Unicode, VT output for SSH and Windows support, and the editor took about 4 months plus weekends.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Microsoft",
+        "Nano",
+        "Micro",
+        "Kilo",
+        "Yori"
+      ],
+      "claims": [
+        {
+          "t": 409,
+          "text": "Micro was the editor they most wanted to use but it was too large to bundle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 453,
+      "end": 570,
+      "title": "Windows Terminal and Microsoft open source",
+      "summary": "Theo credits Microsoft's open source record, including VS Code and Windows Terminal, and argues Windows Terminal mattered more to Windows devs than WSL; he guesses Edit is the Terminal team's Rust exploration.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Windows Terminal",
+        "VS Code",
+        "WSL",
+        "PowerShell",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 523,
+          "text": "Windows Terminal was a bigger ship for Windows developers than Windows Subsystem for Linux in many ways.",
+          "kind": "claim"
+        },
+        {
+          "t": 546,
+          "text": "Edit may be the Windows Terminal team's way of exploring Rust after mostly using C++.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 570,
+      "end": 711,
+      "title": "Shipping in Windows 11 and size",
+      "summary": "Edit will preview in Windows Insider and ship in Windows 11, replacing the MS DOS editor absent from 64-bit Windows; it is under 250K, supports mouse selection, and is about 16k lines of Rust.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Windows 11",
+        "Notepad",
+        "MS-DOS Editor"
+      ],
+      "claims": [
+        {
+          "t": 640,
+          "text": "A 250K binary is far more likely to get approved into the Windows image, which Microsoft keeps small.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 711,
+      "end": 802,
+      "title": "Modeless design and avoiding Vim exit meme",
+      "summary": "Microsoft wanted a modeless editor like Nano to avoid the how-do-I-exit-Vim problem, limiting options to editors lacking Windows support or too large; Windows now ships C, C++, assembly, Rust and React Native code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vim",
+        "Nano",
+        "React Native",
+        "Windows"
+      ],
+      "claims": [
+        {
+          "t": 779,
+          "text": "Windows is likely the only OS shipping C++, C, assembly, Rust and React Native code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 802,
+      "end": 870,
+      "title": "Verdict on Microsoft Edit",
+      "summary": "Theo came to mock it but is impressed; it won't replace Neovim, yet it is a useful reference codebase and may signal heavier Rust adoption at Microsoft.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Microsoft Edit",
+        "Neovim",
+        "Microsoft"
+      ],
+      "claims": [
+        {
+          "t": 826,
+          "text": "Edit will not become an editor people use to write code or replace Neovim.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 63,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "First try of the VS Code extension's review-all-changes caught a wrong constant and a migration flag set too early in his effect change."
+    }
+  ]
+}
