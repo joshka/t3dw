@@ -1,0 +1,339 @@
+{
+  "video": {
+    "id": "6qIZTmaJc0Y",
+    "title": "The real reason Claude got dumber",
+    "url": "https://youtu.be/6qIZTmaJc0Y",
+    "date": "2025-09-26",
+    "duration": 1612,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Claude's recent outages"
+      },
+      {
+        "start": 85,
+        "title": "Introduction to Warp"
+      },
+      {
+        "start": 200,
+        "title": "Analyzing Anthropic's report"
+      },
+      {
+        "start": 368,
+        "title": "Scaling and infrastructure"
+      },
+      {
+        "start": 462,
+        "title": "Timeline of technical issues"
+      },
+      {
+        "start": 575,
+        "title": "The context window bug"
+      },
+      {
+        "start": 690,
+        "title": "Output corruption issues"
+      },
+      {
+        "start": 924,
+        "title": "Root causes of the bugs"
+      },
+      {
+        "start": 1035,
+        "title": "TPU compiler investigation"
+      },
+      {
+        "start": 1289,
+        "title": "Detection and debugging"
+      },
+      {
+        "start": 1424,
+        "title": "Fixes and future improvements"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 76,
+      "title": "Anthropic admits three bugs degraded Claude",
+      "summary": "Anthropic published a postmortem admitting three overlapping infrastructure bugs made Claude models dumber for weeks, after Theo complained about it the previous week. He calls the transparency unprecedented for Anthropic but notes nobody is getting a refund.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Anthropic has never before gone this in depth on its own infrastructure problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 76,
+      "end": 198,
+      "title": "Warp sponsor read",
+      "summary": "Warp is pitched as an agentic development environment built from the terminal outward, with hotkey context, access to major models including GPT-5, 150 free requests, and global rules and MCP servers. Code theo gives 70% off the first month.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Warp",
+        "GPT-5",
+        "Cursor",
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 198,
+      "end": 355,
+      "title": "Postmortem intro and late detection",
+      "summary": "The bugs began in early August but Anthropic dismissed reports as normal variation until late August. Theo questions why no internal benchmarks caught the degradation, notes Anthropic says it never reduces quality for load, and retracts his earlier claim that their fixes caused more bugs.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 265,
+          "text": "Anthropic should run regular background checks to detect drops in correct responses.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 309,
+          "text": "Theo's earlier assertion that Anthropic's fix attempts caused more bugs was wrong.",
+          "kind": "claim"
+        },
+        {
+          "t": 355,
+          "text": "It feels like Anthropic waited until its investment round closed to share these details.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 355,
+      "end": 490,
+      "title": "Serving Claude across platforms and OpenRouter",
+      "summary": "Claude runs on Anthropic's API, Amazon Bedrock and Google Vertex AI across Trainium, Nvidia GPUs and TPUs. On OpenRouter, Bedrock is faster and Anthropic's own endpoint is the slowest, with uptime recently at 99.6%, so routing between providers helps.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "anthropic-models"
+      ],
+      "things": [
+        "OpenRouter",
+        "Amazon Bedrock",
+        "Google Vertex AI",
+        "AWS Trainium",
+        "Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 421,
+          "text": "Anthropic's first-party API has the slowest speeds of any Claude provider on OpenRouter.",
+          "kind": "claim"
+        },
+        {
+          "t": 444,
+          "text": "Use OpenRouter to fall back to other providers when Anthropic has issues.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 490,
+      "end": 695,
+      "title": "Bug one, context window routing error",
+      "summary": "From August 5th, about 1% of Sonnet 4 requests were misrouted to 1M-context servers; an August 29th load balancer change raised this to 16% at peak on August 31st, and about 30% of Claude Code users hit at least one bad response. Sticky routing for caching kept affected users on bad servers; fixes rolled out September 4th to 18th.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Sonnet 4",
+        "Claude Code",
+        "Amazon Bedrock",
+        "Google Vertex AI"
+      ],
+      "claims": [
+        {
+          "t": 513,
+          "text": "Model output quality drops as context size grows, so the 1M-token Sonnet 4 variant is likely dumber in general.",
+          "kind": "claim"
+        },
+        {
+          "t": 627,
+          "text": "About 30% of Claude Code users had at least one message routed to the wrong server type.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 695,
+      "end": 925,
+      "title": "Bug two, output corruption and how tokens work",
+      "summary": "An August 25th TPU misconfiguration gave high probability to rare tokens, producing Thai or Chinese characters and syntax errors, affecting Opus 4 and 4.1 through August 28th and Sonnet 4 until September 2nd. Theo demos tokenization and explains next-token probability selection.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4.1",
+        "Opus 4",
+        "Sonnet 4",
+        "Grok 4 Fast"
+      ],
+      "claims": [
+        {
+          "t": 903,
+          "text": "Third-party platforms were not affected by the output corruption bug.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 925,
+      "end": 1017,
+      "title": "Theory that Anthropic cuts compute for research GPUs",
+      "summary": "Theo argues the changes aimed to reduce compute per request so Anthropic could free GPUs for its research teams, which compete with API customers, and that this pressure led to rushed changes.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 949,
+          "text": "Anthropic's research teams compete with API developers for GPUs, so it pushes to cut compute per request.",
+          "kind": "claim"
+        },
+        {
+          "t": 995,
+          "text": "Many of these changes were rushed out to free GPU allocation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1017,
+      "end": 1332,
+      "title": "Bug three, XLA TPU top-k miscompilation",
+      "summary": "A sampling change exposed an XLA compiler bug affecting Haiku 3.5 and possibly Sonnet 4 and Opus 3, rooted in BF16 versus FP32 mixed precision that could drop the top token. Removing a December 2024 workaround exposed a wrong approximate top-k, so Anthropic switched to exact top-k; Theo explains temperature and top-p along the way.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Haiku 3.5",
+        "Sonnet 4",
+        "Opus 3",
+        "XLA",
+        "Google TPU"
+      ],
+      "claims": [
+        {
+          "t": 1309,
+          "text": "Anthropic switched to exact top-k and accepted a minor efficiency hit, saying model quality is non-negotiable.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1332,
+      "end": 1424,
+      "title": "Why detection took so long",
+      "summary": "Anthropic says its evals missed the degradation because Claude recovers from isolated mistakes, privacy controls limited engineers' access to conversations, and symptoms varied by platform. Theo finds missing the August 29th load balancer link hard to forgive.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1377,
+          "text": "Privacy and reliability are often at odds, but Anthropic should still have caught this internally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1424,
+      "end": 1535,
+      "title": "Anthropic's fixes and missing refunds",
+      "summary": "Anthropic commits to more sensitive evals, continuous evals on production, and better debugging tools for community feedback, and asks users to report via /bug or thumbs down. Theo notes none of the 30%-plus affected Claude Code users got refunds.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1467,
+          "text": "Over 30% of Claude Code users were affected and essentially none received compensation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1535,
+      "end": 1622,
+      "title": "Theo's verdict on Anthropic transparency",
+      "summary": "Theo wishes Anthropic had been transparent during the incident and offered refunds or a two-week subscription extension, calling it as much an optics company as a tool. He still praises the post and says labs serving nondeterministic LLMs must overcommunicate.",
+      "kind": "outro",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1535,
+          "text": "Anthropic should have extended Claude Code subscriptions by two weeks as an apology.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1580,
+          "text": "Anthropic is still a research company at heart and must act like an infra company people rely on.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 76,
+      "name": "Warp",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Agentic development environment built around the terminal with hotkey context, all major models, 150 free requests, and global rules and MCP servers."
+    }
+  ]
+}
