@@ -1,0 +1,65 @@
+{
+  "id": "wOHqwYtZ_90",
+  "tldr": "An article says React sabotages startups; Theo says framework choice never decides early-stage success.",
+  "watch": "<b>Skim 7:51–11:15</b> for the Meta server components history, then <b>21:06–25:16</b> for his advice to founders",
+  "summary": "An article told founders to avoid React and Angular, claiming devs secretly dislike React and that it makes startup apps slow and forces rewrites before a Series A. It suggested Lit, HTMX and web components instead. Theo says from auditing startups that slowness comes from data waterfalls, Rails, bloated serverless setups and bad databases, all visible in the network tab. Of over 100 early-stage startups he has advised or invested in, four failed and three of those were Flutter. He thinks founders should use whatever tech they know and are excited about, since no early-stage business is bottlenecked by its framework.",
+  "points": [
+    {
+      "t": 294,
+      "lead": "No startup is slow because of React.",
+      "text": "Slowness comes from Rails, oversized serverless binaries, wrong databases and client waterfalls",
+      "detail": "He says these happen in every framework, and React's ecosystem has solutions to them that don't exist elsewhere."
+    },
+    {
+      "t": 471,
+      "lead": "Meta doesn't need server components.",
+      "text": "Relay compiles each route's GraphQL queries into one request at build time",
+      "detail": "Server components were Meta's attempt to give everyone else that performance. Google's Angular offers no server-driven UI even though YouTube and Gmail need it ([10:27](https://youtu.be/wOHqwYtZ_90?t=627))."
+    },
+    {
+      "t": 674,
+      "lead": "Sluggish apps come from data waterfalls.",
+      "text": "Components fetching data that mount more components fetching data, in any framework",
+      "detail": "He compares it to Rails code doing five database calls instead of a join, with 10 to 20 second page loads. Citing Ryan Carniato, he says a rewrite is faster because you learned the first time, whatever the framework."
+    },
+    {
+      "t": 879,
+      "lead": "Three of four failed startups used Flutter.",
+      "text": "Of 100+ startups he advised or invested in, none died from their React code",
+      "detail": "He has seen terrible React codebases at these companies, all from bad design decisions."
+    },
+    {
+      "t": 947,
+      "lead": "HTMX and Lit don't fix this.",
+      "text": "HTMX suits backend devs but he can't see it past about five people",
+      "detail": "Lit makes web components usable but they are client-only and not faster. React is easy enough that bad code still works, while Lit won't load if done wrong."
+    },
+    {
+      "t": 1175,
+      "lead": "The author hates React for being popular.",
+      "text": "o4-mini's list of the article's fallacies was longer than the article",
+      "detail": "He compares it to music fans who can't admit Rihanna is talented, a mistake he made at 15."
+    },
+    {
+      "t": 1311,
+      "lead": "Use the tech that excites you.",
+      "text": "No early-stage business is meaningfully bottlenecked by framework or language choice",
+      "detail": "If React performance hurts before 20 engineers, he says the code and product are bad. He tells a Python dev not to learn React first ([25:16](https://youtu.be/wOHqwYtZ_90?t=1516))."
+    },
+    {
+      "t": 1651,
+      "lead": "The network tab explains slow apps.",
+      "text": "Solid being up to 1.8x faster in benchmarks doesn't matter, data fetching does",
+      "detail": ""
+    },
+    {
+      "t": 1785,
+      "lead": "Lit and Marko were built for eBay.",
+      "text": "For teams where 5% faster pages lift conversion 1% and earn millions",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

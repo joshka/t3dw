@@ -1,0 +1,358 @@
+{
+  "video": {
+    "id": "wOHqwYtZ_90",
+    "title": "Why every dev should avoid React",
+    "url": "https://youtu.be/wOHqwYtZ_90",
+    "date": "2025-08-23",
+    "duration": 1884,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why react is often criticized"
+      },
+      {
+        "start": 86,
+        "title": "Augment code sponsored ad"
+      },
+      {
+        "start": 201,
+        "title": "Psychological traps of react"
+      },
+      {
+        "start": 403,
+        "title": "Facebook vs startup needs"
+      },
+      {
+        "start": 626,
+        "title": "React components and performance"
+      },
+      {
+        "start": 789,
+        "title": "Cost of tech stack mistakes"
+      },
+      {
+        "start": 943,
+        "title": "React alternatives for startups"
+      },
+      {
+        "start": 1272,
+        "title": "Importance of tech ownership"
+      },
+      {
+        "start": 1423,
+        "title": "Frameworks and startup failure"
+      },
+      {
+        "start": 1625,
+        "title": "Final advice on tech choices"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Intro to the anti-React founder article",
+      "summary": "Theo introduces an article claiming React sabotages early-stage products, recounts his path through backend, React, Svelte, Solid, Astro and Next.js, and cites his experience helping startups grow to millions in revenue.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 90,
+      "end": 204,
+      "title": "Augment Code sponsor read",
+      "summary": "Theo demos Augment Code indexing the 1.6 million line Next.js codebase and answering how use server differs between file and function declarations in about 5 seconds, linking to the Rust server action code.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Augment Code",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 381,
+      "title": "Pluralistic ignorance and slow startups",
+      "summary": "The article claims devs privately dislike React but go along with it. Theo says from auditing startups that slow products come from Rails, oversized serverless binaries, bad databases and client waterfalls, never from picking React.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Rails"
+      ],
+      "claims": [
+        {
+          "t": 294,
+          "text": "No startup's product is slow because it picked React; slowness comes from architecture, databases and data waterfalls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 381,
+      "end": 471,
+      "title": "Don't harass the author, bubble claims",
+      "summary": "Theo asks viewers not to harass the author, runs a poll expecting his audience to rate React around six out of ten, and mocks the claim that Next.js is designed for Vercel's monetization.",
+      "kind": "reaction",
+      "topics": [
+        "be-nice",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "Angular"
+      ],
+      "claims": []
+    },
+    {
+      "start": 471,
+      "end": 674,
+      "title": "Why Meta didn't need server components",
+      "summary": "Meta compiles all GraphQL queries per route at build time via Relay and Hack, sending one request and streaming deferred data, so server components were built to give that benefit to everyone else, not for Facebook's needs. Angular offers no server-driven UI despite Google using it internally.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Relay",
+        "Hack",
+        "GraphQL",
+        "Angular",
+        "Meta",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 560,
+          "text": "Facebook does not need server components because its Relay and Hack setup already combines all page queries into one request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 674,
+      "end": 834,
+      "title": "Sluggish apps come from data waterfalls",
+      "summary": "Theo blames sluggish apps on nested components each fetching data, compares it to Rails code making five database calls instead of a join, and cites Ryan Carniato's point that rewrites are faster because of lessons learned. He rejects the idea that suspense and server components patch React-made problems.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Rails",
+        "Solid",
+        "Ryan Carniato",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 743,
+          "text": "A second rewrite performs better because of lessons learned, not because of the new framework.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 947,
+      "title": "Founder cost claims and Flutter failures",
+      "summary": "The article lists boilerplate, maintenance and rewrites as costs before a Series A. Theo says of 100+ early-stage startups he advised or invested in, four failed and three of those used Flutter, and none died from React code.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Flutter"
+      ],
+      "claims": [
+        {
+          "t": 879,
+          "text": "Of the four failed startups Theo knows of among 100+ he invested in, three were built on Flutter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 947,
+      "end": 1130,
+      "title": "HTMX and Lit as suggested alternatives",
+      "summary": "Theo defends HTMX for backend devs with light interactivity but can't see it scaling past about five people. Lit makes web components usable but is client-only and not faster; React is easy enough that bad code still works, Lit breaks if done wrong.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTMX",
+        "Lit",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 991,
+          "text": "HTMX is good for apps needing only light interaction but would not work for teams larger than about five people.",
+          "kind": "claim"
+        },
+        {
+          "t": 1083,
+          "text": "React's ease lets bad code still work, whereas Lit fails outright when architected badly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1130,
+      "end": 1266,
+      "title": "Conclusion, fallacies and hating popular things",
+      "summary": "The article tells founders to avoid React and Angular. Theo runs it through o4-mini, which lists more fallacies than the article has words, and compares the author to music fans who can't admit Rihanna is talented.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "o4-mini",
+        "React",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 1198,
+          "text": "Authors should ask an AI to find the flaws in their article before publishing.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1266,
+      "end": 1516,
+      "title": "Use the tech that keeps you excited",
+      "summary": "Theo argues founders must own their product and should use whatever tech excites them, since no early-stage business is bottlenecked by framework or language choice. If React performance hurts before 20 engineers, the code and product are bad.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Solid",
+        "HTMX",
+        "Rails",
+        "Bun",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1357,
+          "text": "No early-stage business is meaningfully bottlenecked by its framework or language choice.",
+          "kind": "claim"
+        },
+        {
+          "t": 1334,
+          "text": "Use the tech that makes you most excited to contribute to your codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1516,
+      "end": 1630,
+      "title": "Build with what you know",
+      "summary": "Theo tells a Python dev not to learn React first, and recounts his own 2019 stack of Elixir plus GraphQL with a hacked Create React App and styled-components, none of which he uses now. Tech decisions should come from experience, not blogs or videos.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Elixir",
+        "GraphQL",
+        "Create React App",
+        "styled-components",
+        "Webpack"
+      ],
+      "claims": [
+        {
+          "t": 1516,
+          "text": "Build with what you know until you hit real problems, then add specific solutions.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1630,
+      "end": 1785,
+      "title": "Network tab explains slow apps",
+      "summary": "Theo's version of the article would be why you don't have to pick React. He says Solid being 1.8x faster in benchmarks is irrelevant because data fetching causes slowness, visible in the network tab, and points to his video on how HTML gets to the browser.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 1675,
+          "text": "Slow React apps are almost always explained by the network tab, not the profiler.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1785,
+      "end": 1854,
+      "title": "Lit and Marko built for eBay scale",
+      "summary": "Theo notes Lit's ecosystem and Marko come from eBay's need to micro-optimize load times, for teams where 5% faster pages lift conversion 1% and earn millions.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lit",
+        "Marko",
+        "eBay"
+      ],
+      "claims": [
+        {
+          "t": 1832,
+          "text": "If a 1% conversion difference isn't a million-dollar problem for you, framework performance isn't worth debating.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1854,
+      "end": 1890,
+      "title": "Outro, just go ship",
+      "summary": "Theo tells early-stage founders to build with what they want and ship, since niche benchmarks won't make or break them.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Augment Code",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He indexed the 1.6M-line Next.js codebase and got an answer about use server handling in about 5 seconds with file links."
+    }
+  ]
+}
