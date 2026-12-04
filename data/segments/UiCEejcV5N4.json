@@ -1,0 +1,351 @@
+{
+  "video": {
+    "id": "UiCEejcV5N4",
+    "title": "React got hacked. It's really, really bad.",
+    "url": "https://youtu.be/UiCEejcV5N4",
+    "date": "2025-12-08",
+    "duration": 1974,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The react vulnerability"
+      },
+      {
+        "start": 101,
+        "title": "Enterprise ready sponsor"
+      },
+      {
+        "start": 187,
+        "title": "Technical deep dive"
+      },
+      {
+        "start": 601,
+        "title": "Exploring the exploit"
+      },
+      {
+        "start": 845,
+        "title": "Vulnerability mechanics"
+      },
+      {
+        "start": 1152,
+        "title": "Industry response"
+      },
+      {
+        "start": 1227,
+        "title": "Affected systems"
+      },
+      {
+        "start": 1417,
+        "title": "Hacker one bounty"
+      },
+      {
+        "start": 1467,
+        "title": "Real world attack"
+      },
+      {
+        "start": 1613,
+        "title": "Cloudflare outage"
+      },
+      {
+        "start": 1817,
+        "title": "Final conclusions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "React server components RCE exploit overview",
+      "summary": "A CVE published December 3 affects React 19, 19.1, 19.1.1 and 19.2, letting the server component flight protocol be hijacked for remote code execution, scored 10 for severity. Hosts like Cloudflare, Vercel and Netlify have firewall mitigations, but Eduardo on Hetzner got hacked.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React",
+        "Cloudflare",
+        "Vercel",
+        "Netlify",
+        "Hetzner"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The React server components exploit received the maximum severity score of 10.",
+          "kind": "claim"
+        },
+        {
+          "t": 69,
+          "text": "Update to the latest patch of your React minor version even if your host has firewall mitigations.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 189,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS for enterprise SSO with an admin portal where customers configure their identity provider from a link. T3 Chat moved off its rolled-own auth to WorkOS; first million users free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 189,
+      "end": 270,
+      "title": "The React2Shell payload found by Lachlan Davidson",
+      "summary": "The exploit is nicknamed React2Shell and the payload was discovered by Lachlan Davidson, who disclosed it responsibly. The payload resembles normal server component data, using a then field that marks a serialized promise.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React",
+        "Lachlan Davidson"
+      ],
+      "claims": []
+    },
+    {
+      "start": 270,
+      "end": 582,
+      "title": "Demo of streaming and passing promises in RSC",
+      "summary": "In a Next.js app he shows suspense boundaries streaming a slow component, then passes a promise from a server component to a client component and resolves it with use, which requires serializing promises.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 560,
+          "text": "Serializing promises from server to client requires a custom protocol because web standards and JSON can't represent them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 582,
+      "end": 836,
+      "title": "Demo of server actions and form encoding",
+      "summary": "Forms with inline server actions submit a hidden action ID field so the server knows which function to run, and closure values are encrypted and embedded in the form so the server can recreate the state. This works without JavaScript and in serverless.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "Server actions work without client JavaScript because they use plain form data.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 836,
+      "end": 1135,
+      "title": "How the flight protocol exploit works",
+      "summary": "The payload marks chunk 0 as a promise, fakes React's internal resolved_model state, plants a custom then, hijacks a fake _response, and uses the blob reference plus a function constructor reached via then to evaluate arbitrary code, with a trailing comment to swallow the appended ID. The fix added hasOwnProperty checks.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React",
+        "Lachlan Davidson"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "The patch adds a hasOwnProperty check so decoded values cannot reach prototype or internal properties.",
+          "kind": "claim"
+        },
+        {
+          "t": 1113,
+          "text": "The bug is a failure to treat user input as untrusted at every layer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1135,
+      "end": 1227,
+      "title": "Disclosure process and firewall mitigations",
+      "summary": "Lachlan reported privately and the React team worked with hosting vendors on firewall rules that match known payload shapes, which new shapes could bypass. Update to patched versions like 19.1.2 or 19.2.1.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React",
+        "Lachlan Davidson"
+      ],
+      "claims": [
+        {
+          "t": 1180,
+          "text": "Firewall rules can only block known payload shapes, so a new shape would bypass them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1227,
+      "end": 1364,
+      "title": "Which frameworks and versions are affected",
+      "summary": "Anything using react-server-dom-webpack, parcel or turbopack is affected, including Next.js, React Router, Waku, Parcel RSC, the Vite RSC plugin and RWSDK; TanStack Start isn't since it lacks server components. Apps not using server components on a vulnerable version can still be hit via the flight endpoint.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React Router",
+        "Waku",
+        "TanStack Start",
+        "Parcel",
+        "Vite",
+        "RWSDK"
+      ],
+      "claims": [
+        {
+          "t": 1296,
+          "text": "Apps that use only client components can still be vulnerable if their framework version supports server components.",
+          "kind": "claim"
+        },
+        {
+          "t": 1318,
+          "text": "Nag anyone on an affected version until they update.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1364,
+      "end": 1454,
+      "title": "Disclosure timeline and Vercel bounty",
+      "summary": "Lachlan reported via Meta's bug bounty on November 29, Meta confirmed on the 30th, and it went public about five days later. Aiden called it a world-class handling, and Vercel CTO Malte announced a HackerOne program for firewall bypasses.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Meta",
+        "Vercel",
+        "HackerOne",
+        "Malte Ubl"
+      ],
+      "claims": [
+        {
+          "t": 1364,
+          "text": "Going from report to fix with all providers and public disclosure in about five days is an exceptional turnaround.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1454,
+      "end": 1634,
+      "title": "Eduardo's server hacked to mine crypto",
+      "summary": "Eduardo's Next.js 15.5.4 container on Hetzner, deployed via Coolify with Nixpacks as root, was exploited to install a disguised crypto miner with cron persistence that killed rival miners. The attacker's wallet earned about $4.26 a day versus a $50,000 Vercel bounty for reporting a bypass.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Hetzner",
+        "Coolify",
+        "Nixpacks",
+        "Next.js",
+        "Docker",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1565,
+          "text": "Do not run Next.js Docker containers as root; create a custom user.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1587,
+          "text": "The miner exploiting this made about $4.26 a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1634,
+      "end": 1814,
+      "title": "Cloudflare outage from its mitigation",
+      "summary": "Cloudflare went down again, about 25 minutes by their account and 35 to 40 by his, after raising the WAF body buffer from 128KB to 1MB and then using a global kill switch on a rule with an execute action, causing a Lua nil index error and 500s.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Lua"
+      ],
+      "claims": [
+        {
+          "t": 1746,
+          "text": "Cloudflare's global config system needs a rewrite after causing two major outages in under a month.",
+          "kind": "claim"
+        },
+        {
+          "t": 1790,
+          "text": "The Lua nil index crash is another reason to use type-safe languages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1814,
+      "end": 1971,
+      "title": "Recap and responsible discussion",
+      "summary": "Everyone using React server components should patch now. Complex systems produce complex vulnerabilities, critics in PHP, Rails or client-side stacks have their own, and what matters is that this was handled well.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1858,
+          "text": "If your employer blocks the patch, do it anyway.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1904,
+          "text": "Almost every complex enough codebase has an exploit like this waiting to be found.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He regretted rolling his own auth for T3 Chat for a year and completed the move to WorkOS; admin portal makes enterprise SSO onboarding a link."
+    }
+  ]
+}
