@@ -1,0 +1,281 @@
+{
+  "video": {
+    "id": "2sdXSczmvNc",
+    "title": "Abort Controller is criminally underrated (every react dev should use this)",
+    "url": "https://youtu.be/2sdXSczmvNc",
+    "date": "2025-01-19",
+    "duration": 975,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the topic"
+      },
+      {
+        "start": 31,
+        "title": "Sponsor segment: Notion"
+      },
+      {
+        "start": 117,
+        "title": "What is AbortController"
+      },
+      {
+        "start": 194,
+        "title": "Using abort for events"
+      },
+      {
+        "start": 335,
+        "title": "Handling fetch and uploads"
+      },
+      {
+        "start": 431,
+        "title": "Advanced controller features"
+      },
+      {
+        "start": 502,
+        "title": "Signal grouping and streams"
+      },
+      {
+        "start": 626,
+        "title": "Next.js and pre-rendering"
+      },
+      {
+        "start": 674,
+        "title": "Making custom logic abortable"
+      },
+      {
+        "start": 854,
+        "title": "Error handling and conclusion"
+      },
+      {
+        "start": 942,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 23,
+      "title": "Intro to AbortController video",
+      "summary": "Theo admits he slept on AbortController for too long and says React devs using useEffect should almost certainly be using it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortController",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 23,
+      "end": 114,
+      "title": "Notion sponsor read",
+      "summary": "Theo shows the Notion database he runs his channel with: a kanban of topics, a release calendar, and relations linking sponsors to videos.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Notion",
+        "OBS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 114,
+      "end": 184,
+      "title": "How AbortController and AbortSignal work",
+      "summary": "Reading Artem's post, Theo explains that a controller gives you a signal to pass to APIs like fetch and an abort method that fires the abort event, with abort handling defined by the consumer.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortController",
+        "AbortSignal"
+      ],
+      "claims": []
+    },
+    {
+      "start": 184,
+      "end": 346,
+      "title": "Removing event listeners with one signal",
+      "summary": "Passing one signal to several addEventListener calls removes them all with one abort. This avoids typos in mismatched removeEventListener calls, avoids keeping function references around, and gives a one-line useEffect cleanup.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortController",
+        "React",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 208,
+          "text": "Duplicating addEventListener and removeEventListener calls doubles the surface area for mistakes like removing the wrong event.",
+          "kind": "claim"
+        },
+        {
+          "t": 279,
+          "text": "Typing event handlers correctly is his least favorite thing in TypeScript after enums.",
+          "kind": "claim"
+        },
+        {
+          "t": 323,
+          "text": "In a useEffect cleanup, a single controller.abort() removes every listener added with that signal.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 507,
+      "title": "Aborting fetches and file uploads",
+      "summary": "React Query provides its own abort signal for custom fetches. An upload function can return a controller so a cancel button can abort the upload, though Theo would expose an abort function rather than the controller. Node's http requests also accept signals.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "UploadThing",
+        "Node.js",
+        "fetch"
+      ],
+      "claims": [
+        {
+          "t": 346,
+          "text": "If you make fetch calls in React components you should probably be using React Query.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 369,
+          "text": "React Query passes a built-in abort signal you can hand to custom fetch calls so it handles aborts for you.",
+          "kind": "claim"
+        },
+        {
+          "t": 439,
+          "text": "Upload helpers should expose an abort function instead of the controller so consumers don't need to know about controllers.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 507,
+      "end": 620,
+      "title": "AbortSignal.timeout and AbortSignal.any",
+      "summary": "AbortSignal.timeout creates a signal that aborts after a set duration, which Axiom's JS library uses to time out log requests. AbortSignal.any combines an internal and a public signal so either one can trigger the abort.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortSignal",
+        "Axiom"
+      ],
+      "claims": [
+        {
+          "t": 530,
+          "text": "Axiom added fetch timeouts to its JS library just by passing AbortSignal.timeout as the signal.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 620,
+      "end": 689,
+      "title": "Cancelling streams, Next.js prerendering example",
+      "summary": "Next.js prerendering with Dynamic IO and PPR uses an AbortController to kill React's prerender stream after the synchronous code runs and before the async code executes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 620,
+          "text": "Next.js uses an abort controller to stop React's prerender stream once the synchronous work is done, which powers PPR with Dynamic IO.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 689,
+      "end": 853,
+      "title": "Making Drizzle transactions cancelable",
+      "summary": "A wrapper around Drizzle's db.transaction listens for the signal's abort event and rejects with a TransactionRollbackError, so one signal cancels several database operations. Theo adds that this pattern would have only modestly helped his Ping codebase.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Drizzle",
+        "Ping",
+        "ThePrimeagen",
+        "Linus Tech Tips"
+      ],
+      "claims": [
+        {
+          "t": 829,
+          "text": "Drizzle should probably add abort support to transactions natively.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 853,
+      "end": 947,
+      "title": "Abort reasons and error handling",
+      "summary": "controller.abort accepts a reason of any type (string, error or object), readable from signal.reason. Theo tests it and finds the abort event exposes the reason only via target or currentTarget. He also notes Firefox added AbortSignal.any only in March.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortController",
+        "Firefox"
+      ],
+      "claims": [
+        {
+          "t": 900,
+          "text": "Firefox only added support for AbortSignal.any in March of this year.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 947,
+      "end": 980,
+      "title": "Conclusion and credit to Artem",
+      "summary": "Library authors and app developers should use AbortController for cancelling requests, removing listeners, aborting streams and making custom logic abortable. Theo credits Artem's blog post.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AbortController"
+      ],
+      "claims": [
+        {
+          "t": 947,
+          "text": "Library authors where cancellation makes sense should build on the AbortController API.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 23,
+      "name": "Notion",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He runs his channel in Notion databases, with a topic kanban, a release calendar, and relations linking sponsors to videos."
+    }
+  ]
+}
