@@ -1,0 +1,537 @@
+{
+  "video": {
+    "id": "No0k-TMRuMA",
+    "title": "Lynx is incredible (deep dive into Tiktok's React Native killer)",
+    "url": "https://youtu.be/No0k-TMRuMA",
+    "date": "2025-03-10",
+    "duration": 3659,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and Sponsor"
+      },
+      {
+        "start": 158,
+        "title": "Why Lynx?"
+      },
+      {
+        "start": 437,
+        "title": "Native UI Primitives"
+      },
+      {
+        "start": 602,
+        "title": "Setting Up Lynx"
+      },
+      {
+        "start": 918,
+        "title": "Interactivity and JS Threads"
+      },
+      {
+        "start": 1240,
+        "title": "Thread Communication"
+      },
+      {
+        "start": 1569,
+        "title": "Types and Optimization"
+      },
+      {
+        "start": 1799,
+        "title": "Performance at Scale"
+      },
+      {
+        "start": 1947,
+        "title": "Distribution and Updates"
+      },
+      {
+        "start": 2213,
+        "title": "Micro-Frontends"
+      },
+      {
+        "start": 2405,
+        "title": "Architectural Benefits"
+      },
+      {
+        "start": 2635,
+        "title": "Tooling and Open Source"
+      },
+      {
+        "start": 2825,
+        "title": "Competition with React Native"
+      },
+      {
+        "start": 3031,
+        "title": "Framework Agnosticism"
+      },
+      {
+        "start": 3341,
+        "title": "Conclusion and Final Thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Intro to ByteDance's Lynx",
+      "summary": "ByteDance released Lynx, a React Native alternative with its own build tool, runtime and ecosystem growing out of the Rsbuild world. Theo says he hasn't played with it yet and isn't paid by TikTok.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "ByteDance",
+        "TikTok",
+        "React Native",
+        "Rsbuild"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 153,
+      "title": "Zephyr micro-frontends sponsor read",
+      "summary": "Zephyr offers micro-frontends where each team's package deploys separately, works with React Native, Lynx and web frameworks, and contributes to Rspack and Module Federation. The read claims a 3 second average deploy time to AWS, Vercel, Cloudflare and other clouds.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Zephyr",
+        "Rspack",
+        "Module Federation",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 153,
+      "end": 313,
+      "title": "React Native's single-threaded JS queue problem",
+      "summary": "In React Native every touch or keypress goes onto one JS queue that must process it and send UI updates back to the native layer. JSI shares memory to speed this up, but on weak Android phones text input can still lag into a sticky-keys experience.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "JSI"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "On older Android phones, React Native input events competing on the single JS thread can cause laggy typing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 313,
+      "end": 447,
+      "title": "Lynx's dual-threaded runtime",
+      "summary": "Lynx runs a framework/UI thread separate from the thread running developer code, so heavy data work doesn't block 60 FPS updates. React can't copy this in browsers because workers must cross a bridge to touch the UI; Lynx owns its embedded runtime.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "React",
+        "ByteDance"
+      ],
+      "claims": [
+        {
+          "t": 359,
+          "text": "React can't adopt this threading model in the browser because workers cannot update the UI directly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 605,
+      "title": "Why Flutter isn't native and Lynx is",
+      "summary": "Flutter renders its own engine like a canvas, causing uncanny scrolling, broken font kerning and accessibility gaps. ByteDance tried Flutter heavily and dropped it for Lynx, which, like React Native, renders real platform UI elements without relying on React Native's bindings.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Flutter",
+        "Lynx",
+        "React Native",
+        "ByteDance"
+      ],
+      "claims": [
+        {
+          "t": 492,
+          "text": "Flutter is a game engine disguised as a mobile app platform, which is why its apps feel uncanny.",
+          "kind": "claim"
+        },
+        {
+          "t": 583,
+          "text": "Facebook has had roughly 10x more engineers on React Native than on React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 605,
+      "end": 746,
+      "title": "Setting up the Lynx demo project",
+      "summary": "The template is Rspack based, recommends Biome, supports CSS and a 'background only' directive. Running it needs the Lynx Explorer app, which isn't on the App Store, so Theo builds it in Xcode and mocks iOS tooling.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "Rspack",
+        "Biome",
+        "Xcode",
+        "ESLint",
+        "Prettier"
+      ],
+      "claims": []
+    },
+    {
+      "start": 746,
+      "end": 906,
+      "title": "Lynx element tags versus React DOM",
+      "summary": "JSX lowercase tags like div are function calls bound by react-dom, while React Native makes you import View and friends. Lynx makes view, text and image globals, a hybrid that feels like normal React.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "React DOM",
+        "React Native"
+      ],
+      "claims": []
+    },
+    {
+      "start": 906,
+      "end": 1138,
+      "title": "Hot reload and main-thread ref updates",
+      "summary": "CSS edits reload effectively instantly, faster than Expo. The swiper demo uses main-thread touch handlers that mutate element refs directly, closer to react-three-fiber's useFrame or jQuery than React's state-driven rerenders.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "Expo",
+        "react-three-fiber"
+      ],
+      "claims": [
+        {
+          "t": 1092,
+          "text": "Updating refs on the main thread avoids rerendering the component on every touch movement frame.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1138,
+      "end": 1365,
+      "title": "Main thread scripting versus Reanimated",
+      "summary": "React Native has setNativeProps and Reanimated for similar tricks, but Lynx makes it a recommended primitive. Touch handlers can be bound on the main thread to avoid delayed responses, while everything defaults to the background thread.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "React Native Reanimated",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 1319,
+          "text": "Defaulting code off the main thread and opting into it is the right model, similar to server components shipping no JS by default.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1365,
+      "end": 1603,
+      "title": "Calling between threads and serialization",
+      "summary": "Lynx needs runOnMainThread and runOnBackground helpers, and background values passed to main thread must be serializable. Theo explains browser web workers and postMessage using T3 Chat, noting Gemini Flash broke the formatting.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "T3 Chat",
+        "Gemini Flash",
+        "React Native Reanimated"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1603,
+      "end": 1806,
+      "title": "Passing main-thread functions breaks type safety",
+      "summary": "Main-thread functions can be passed through background code but not called there. Theo warns this is confusing, errors only at runtime and gives no type error, a brutal onboarding combo justified only by performance needs.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx"
+      ],
+      "claims": [
+        {
+          "t": 1716,
+          "text": "Lynx allows optimizing performance later, which React Native doesn't if you didn't start with Reanimated.",
+          "kind": "claim"
+        },
+        {
+          "t": 1782,
+          "text": "Being confusing, runtime-erroring and not type-erroring at once makes Lynx hard to onboard onto.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1806,
+      "end": 1936,
+      "title": "Lynx blog post and native as necessity",
+      "summary": "Xuan, who gave the original React compiler talk, leads Lynx architecture. The post says non-native feel is a red flag to app-centric users, and Theo agrees since TikTok users can leave for Instagram or YouTube at any frustration.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 1871,
+          "text": "Users can tell when an app isn't using native tech, and it lowers engagement.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1936,
+      "end": 2211,
+      "title": "App Store distribution and over-the-air updates",
+      "summary": "App review and auto-update settings mean 20 to 40% of users can stay on old versions for weeks or months. Over-the-air updates and server-driven UI let teams ship fixes without review, which TikTok needs for scale and velocity.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "App Store",
+        "Expo",
+        "TikTok"
+      ],
+      "claims": [
+        {
+          "t": 2027,
+          "text": "After a major app update, 20 to 40% of users can stay on the old version for weeks or months.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2211,
+      "end": 2417,
+      "title": "Module Federation bundles and TikTok surfaces",
+      "summary": "An app bundle split into separately owned modules can update only what changed; Theo wants this for T3 Chat's half-megabyte math renderer. Lynx powers TikTok search, Studio, Shop and Live, and enables event views like the Met Gala without App Store waits.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Module Federation",
+        "Rspack",
+        "T3 Chat",
+        "TikTok",
+        "TikTok Studio",
+        "TikTok Shop"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2417,
+      "end": 2550,
+      "title": "Cross-platform history and Lynx CSS support",
+      "summary": "The post traces PhoneGap/Cordova in 2008 and React Native and Flutter in 2015, positioning Lynx as an alternative web for app dev. Lynx natively supports CSS animations, selectors, variables, gradients, clipping and masking.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Cordova",
+        "PhoneGap",
+        "React Native",
+        "Flutter",
+        "Lynx"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2550,
+      "end": 2709,
+      "title": "Instant first frame and PrimJS",
+      "summary": "The main thread runtime renders the first frame instantly versus React Native's loading screen, which Hermes only partly fixes. PrimJS is built on QuickJS (210KB of x86 code) with an optimized interpreter, object model integration and its own garbage collector.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "PrimJS",
+        "QuickJS",
+        "Hermes",
+        "React Native",
+        "Lynx"
+      ],
+      "claims": [
+        {
+          "t": 2596,
+          "text": "Lynx apps launch effectively instantly while React Native apps sit on a loading screen longer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2709,
+      "end": 2823,
+      "title": "Chrome DevTools debugging and the Lynx family",
+      "summary": "Lynx implements the Chrome DevTools protocol with a desktop app that inspects elements on a device, fixing React Native's Flipper-era debugging pain. ByteDance released ReactLynx, Rspeedy, DevTool, Lynx for Web and PrimJS together.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Chrome DevTools",
+        "Flipper",
+        "Expo",
+        "ReactLynx",
+        "Rspeedy",
+        "PrimJS",
+        "Lynx"
+      ],
+      "claims": [
+        {
+          "t": 2731,
+          "text": "Debugging is one of the biggest arguments against React Native, and Lynx's DevTools solve it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2823,
+      "end": 3033,
+      "title": "Scoring Lynx against the dream mobile stack",
+      "summary": "Migrating from web views to Lynx gave 2 to 4x faster launches internally, and TikTok will fund the open source effort. Theo's six criteria are native UI, distribution without App Store, web DX, ecosystem, devtools and open source; Flutter fails three, React Native and Lynx pass all.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "TikTok",
+        "Flutter",
+        "React Native",
+        "Shorebird"
+      ],
+      "claims": [
+        {
+          "t": 2823,
+          "text": "ByteDance saw 2 to 4x launch time reductions migrating services from web to Lynx.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3033,
+      "end": 3232,
+      "title": "Framework-agnostic meta infrastructure release",
+      "summary": "ReactLynx is the first flavor, but other frameworks already make up roughly half of Lynx usage. Rspeedy enables micro-frontends, a custom renderer can do Flutter-style pixel-perfect output, and the release starts at 3.x because it's the production version.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "open-source"
+      ],
+      "things": [
+        "ReactLynx",
+        "Rspeedy",
+        "Rspack",
+        "React Native Skia",
+        "Lynx"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3232,
+      "end": 3574,
+      "title": "Package concerns and ReactLynx thread rules",
+      "summary": "Main-thread directives may not bundle well in packages, making libraries Lynx-specific. The docs describe main thread rendering first and background hydrating like on-device SSR, and rules for background-only code that resemble server components.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "ReactLynx",
+        "React Server Components",
+        "Lynx"
+      ],
+      "claims": [
+        {
+          "t": 3278,
+          "text": "Lynx apps will likely need more hand-written update code because directives are awkward in external packages.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3574,
+      "end": 3670,
+      "title": "Verdict and anti-Flutter outro",
+      "summary": "Theo calls Lynx the strongest React Native competitor he's seen, early in ecosystem but mature in implementation. He asks viewers if they'll try ReactLynx and pleads with them not to ship Flutter.",
+      "kind": "outro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Lynx",
+        "ReactLynx",
+        "Flutter",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 3574,
+          "text": "Lynx is the strongest competition React Native has ever had.",
+          "kind": "claim"
+        },
+        {
+          "t": 3642,
+          "text": "Don't ship Flutter apps.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 33,
+      "name": "Zephyr",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Micro-frontend platform letting teams deploy parts of web or React Native apps separately, averaging 3 second deploys to many clouds."
+    }
+  ]
+}
