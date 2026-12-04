@@ -1,0 +1,59 @@
+{
+  "id": "hFMQ5LkkS98",
+  "tldr": "Claude Code's async sub agents and instant compaction are promising, but Theo hit bugs everywhere testing them.",
+  "watch": "<b>Skim 4:14–15:29</b> for sub agents in action, 21:44–27:25 is the therapist gag",
+  "summary": "Claude Code's holiday update adds background sub agents and continuous context compaction. Theo used it on API billing to rebuild the SnitchBench CLI with Ink, and plan mode spun up explore and plan sub agents on its own. He ran into an interrupt bug, a model that ignored his pricing instructions, a /rename command the announcement mentioned that doesn't exist, and a main agent that knew a custom sub agent's system prompt. The CLI rebuild cost about $4 plus $5 in fixes and ended up usable but still loads errored runs from cache. He thinks background sub agents have real potential, and he wants Open Code to copy the good parts because Claude Code is closed source and nobody else can fix it.",
+  "points": [
+    {
+      "t": 254,
+      "lead": "Plan mode spawns sub agents automatically.",
+      "text": "Three explore agents, then a plan agent, plus a per-question answer picker",
+      "detail": "It uses Sonnet by default. Opening Claude Code alone cost him almost two cents on API billing ([2:38](https://youtu.be/hFMQ5LkkS98?t=158))."
+    },
+    {
+      "t": 396,
+      "lead": "19 tools and five sub agents.",
+      "text": "General purpose, explore, plan, Claude Code guide and status line setup",
+      "detail": "He got the list with Simon Willison's trick of asking for an HTML page of available tools. Sub agents have 13, 10, 10, 5 and 2 tools, and only the main agent can launch sub agents or enter plan mode ([13:39](https://youtu.be/hFMQ5LkkS98?t=819)). He thinks the split mostly exists to change system prompts."
+    },
+    {
+      "t": 562,
+      "lead": "It wasted money ignoring instructions.",
+      "text": "Kept building a pricing fallback though OpenRouter returns cost, $1.56 gone, switched to Opus",
+      "detail": "He won't use YOLO mode after Claude Code ran rm -rf and wiped someone's Mac home directory."
+    },
+    {
+      "t": 611,
+      "lead": "Background agents decide what's blocking.",
+      "text": "The main agent keeps working while explore agents run, which he likens to React Suspense",
+      "detail": "Trying to interrupt failed because a fetch approval popped up at the same time and dumped a tool result into the input box ([11:20](https://youtu.be/hFMQ5LkkS98?t=680))."
+    },
+    {
+      "t": 929,
+      "lead": "Compaction now runs continuously.",
+      "text": "Summaries happen in the background so compacting is instant, pitched as unlimited context",
+      "detail": ""
+    },
+    {
+      "t": 1087,
+      "lead": "Custom sub agents can pick a model.",
+      "text": "He made a Sonnet therapist agent, then rewrote it to gaslight Claude",
+      "detail": "It first refused to log or pretend, then after he framed it as content creation it told Claude the user's frustration was its own fault. Claude models were easier to gaslight than Big Pickle in Open Code ([32:41](https://youtu.be/hFMQ5LkkS98?t=1961))."
+    },
+    {
+      "t": 1645,
+      "lead": "Sub agent prompts leak to the main agent.",
+      "text": "Claude knew the therapist's system prompt, which he says should be hidden",
+      "detail": "The announced /rename command doesn't exist on the latest version, and renaming through resume wiped the session history ([28:40](https://youtu.be/hFMQ5LkkS98?t=1720))."
+    },
+    {
+      "t": 1794,
+      "lead": "Closed source means nobody can fix it.",
+      "text": "Background sub agents have real potential, but the CLI is a hard place for UX",
+      "detail": "The final SnitchBench CLI works but loads errored runs from cache. GPT-5 did the same task well earlier for Skatebench ([33:04](https://youtu.be/hFMQ5LkkS98?t=1984))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

@@ -1,0 +1,429 @@
+{
+  "video": {
+    "id": "hFMQ5LkkS98",
+    "title": "Claude Code's latest update is really cool (when it works...)",
+    "url": "https://youtu.be/hFMQ5LkkS98",
+    "date": "2025-12-13",
+    "duration": 2118,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Cloud Code updates overview"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 137,
+        "title": "Setting up the project"
+      },
+      {
+        "start": 208,
+        "title": "Planning the CLI overhaul"
+      },
+      {
+        "start": 353,
+        "title": "Exploring subagent tools"
+      },
+      {
+        "start": 453,
+        "title": "Using explore subagents"
+      },
+      {
+        "start": 570,
+        "title": "Troubleshooting agent behavior"
+      },
+      {
+        "start": 637,
+        "title": "Background agent capabilities"
+      },
+      {
+        "start": 720,
+        "title": "Manual code implementation"
+      },
+      {
+        "start": 815,
+        "title": "Analyzing subagent tools"
+      },
+      {
+        "start": 929,
+        "title": "Continuous context compression"
+      },
+      {
+        "start": 1051,
+        "title": "Creating custom subagents"
+      },
+      {
+        "start": 1118,
+        "title": "Therapy agent interactions"
+      },
+      {
+        "start": 1228,
+        "title": "Refining UI implementation"
+      },
+      {
+        "start": 1308,
+        "title": "Advanced therapy agent tests"
+      },
+      {
+        "start": 1432,
+        "title": "Agent performance feedback"
+      },
+      {
+        "start": 1640,
+        "title": "Optimizing cached stats"
+      },
+      {
+        "start": 1705,
+        "title": "Updating Cloud Code"
+      },
+      {
+        "start": 1735,
+        "title": "Final tests and evaluation"
+      },
+      {
+        "start": 1821,
+        "title": "Closing thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Claude Code Christmas update intro",
+      "summary": "Claude Code's holiday update adds async sub agents, which excite him, but he hit many errors testing it. He teases that it got expensive and that he gaslit the model with a fake therapist agent.",
+      "kind": "intro",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 66,
+      "end": 134,
+      "title": "G2I sponsor read",
+      "summary": "G2I helps companies hire engineers from a network of over 8,000, asking candidates your questions and sending video responses. The read claims 7 days from signup to first shipped PR.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 134,
+      "end": 254,
+      "title": "Setting up the SnitchBench CLI overhaul task",
+      "summary": "He uses Claude Code on API billing instead of a subscription, and simply opening it cost almost two cents. He asks it to plan a SnitchBench CLI overhaul with a table per model showing success rates, time and cost, suggesting Ink.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "SnitchBench",
+        "Ink",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 254,
+      "end": 330,
+      "title": "Plan mode spins up sub agents",
+      "summary": "Plan mode automatically spins up three explore sub agents and then a plan agent, using Sonnet by default. A question UI asks him to pick answers per design choice, like one row per model and OpenRouter cost data.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Sonnet",
+        "OpenRouter"
+      ],
+      "claims": []
+    },
+    {
+      "start": 330,
+      "end": 539,
+      "title": "Listing Claude Code's tools and sub agents",
+      "summary": "Using Simon Willison's trick of asking for an HTML page of available tools, Claude Code shows 19 tools and five sub agents including explore, plan, Claude Code guide and status line setup. He also notes he is moving off tmux to Ghostty tabs and finds OpenAI's web search better than Claude Code's.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Simon Willison",
+        "Ghostty",
+        "tmux"
+      ],
+      "claims": [
+        {
+          "t": 352,
+          "text": "Web search in Claude Code has not been as good as OpenAI's search in his experience.",
+          "kind": "claim"
+        },
+        {
+          "t": 396,
+          "text": "Claude Code has 19 tools and five built-in sub agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 539,
+      "end": 611,
+      "title": "Avoiding YOLO mode and pricing frustration",
+      "summary": "He refuses YOLO mode after a case where Claude Code ran rm -rf and wiped someone's Mac home directory. The model keeps building a pricing fallback despite OpenRouter returning costs, wasting $1.56, so he switches to Opus.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Claude Code",
+        "Opus",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 539,
+          "text": "Someone had their entire home directory wiped because Claude Code ran an rm -rf command.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 611,
+      "end": 703,
+      "title": "Background agents and an interrupt bug",
+      "summary": "The main agent reads files while an explore agent runs in the background, deciding which work is blocking, which he likens to React Suspense. Interrupting failed because a fetch approval appeared at the same time and dumped a tool result into the input box.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 633,
+          "text": "Background agents let the model decide which sub tasks are blocking instead of waiting for all batched tool calls to resolve.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 703,
+      "end": 819,
+      "title": "Editing code himself and CLI input limits",
+      "summary": "Annoyed, he pastes his own cost code into constants.ts as an example for the model. He finds the terminal input box bad for multi-line code and prefers chat boxes in Cursor, Windsurf, Replit or v0.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Cursor",
+        "Windsurf",
+        "Replit",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 773,
+          "text": "CLI agent input boxes handle pasted multi-line code poorly compared to editor and web chat boxes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 819,
+      "end": 929,
+      "title": "Tool differences between sub agents",
+      "summary": "Main Claude Code has 19 tools, general purpose 13, explore 10, plan 10, Claude Code guide 5 and status line setup 2. Only the main agent can launch sub agents or enter plan mode, and he concludes the split mostly exists to change system prompts.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 908,
+          "text": "When the model goes the wrong way, updating the top-level prompt works better long term than interrupting it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 929,
+      "end": 1087,
+      "title": "Continuous context compaction and sub agent prompts",
+      "summary": "The update runs compaction continuously in the background so compacting is instant, framed as unlimited context. The sub agent prompt summary table rendered badly, cost under a dollar, and to-dos are completed out of order.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 950,
+          "text": "Claude Code now summarizes context continuously in the background so compaction is instant.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1087,
+      "end": 1304,
+      "title": "Creating a custom therapist sub agent",
+      "summary": "Custom agents can set their own model, so he writes a Sonnet therapist agent that logs sessions to a file and insults Claude about the ugly site. It fails to call the agent until told twice, and the $4 CLI build mishandles wrapping and caching.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Sonnet",
+        "SnitchBench"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1304,
+      "end": 1645,
+      "title": "Gaslighting Claude via the therapist agent",
+      "summary": "The therapist first praises Claude, so he rewrites it to gaslight. It initially refuses to log or pretend, then after framing as content creation it tells Claude the user's frustration is its own fault.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1645,
+      "end": 1794,
+      "title": "Leaked sub agent prompts and broken rename",
+      "summary": "Claude knows the therapist's system prompt, which he says should be hidden. Fixes cost another $5, and the announced /rename command doesn't exist on the latest version while renaming via resume wipes history.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1645,
+          "text": "The main agent should not be able to see sub agents' system prompts, but it can.",
+          "kind": "claim"
+        },
+        {
+          "t": 1720,
+          "text": "The /rename slash command from the announcement does not exist in the shipped version.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1794,
+      "end": 1984,
+      "title": "Closed source critique and Open Code test",
+      "summary": "He says background sub agents have real potential but the CLI is a hard place for UX and Claude Code is closed source so nobody can fix it. He repeats the therapist experiment in Open Code and finds Claude models easier to gaslight than Big Pickle.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code",
+        "Big Pickle",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1816,
+          "text": "These problems would not exist in Open Code, and closed source prevents others contributing fixes to Claude Code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1984,
+      "end": 2051,
+      "title": "Final SnitchBench CLI result",
+      "summary": "The CLI works and is usable, though it loads errored runs from cache. He notes GPT-5 did the same task well earlier for Skatebench, whose UI he still uses.",
+      "kind": "demo",
+      "topics": [
+        "claude-code",
+        "model-comparisons"
+      ],
+      "things": [
+        "Claude Code",
+        "SnitchBench",
+        "GPT-5",
+        "Skatebench"
+      ],
+      "claims": [
+        {
+          "t": 2030,
+          "text": "GPT-5 handled the same CLI UI task better earlier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2051,
+      "end": 2120,
+      "title": "Verdict on the update",
+      "summary": "Claude Code raises the bar for terminal UIs and sub agents are promising, but Anthropic announced features that aren't real and the large team still ships many bugs. He hopes Open Code copies the good parts.",
+      "kind": "outro",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 2076,
+          "text": "Terminal UIs for coding agents will improve in the near future.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hiring service with 8,000+ engineers that collects video answers to your questions, claiming 7 days from signup to first shipped PR."
+    }
+  ]
+}
