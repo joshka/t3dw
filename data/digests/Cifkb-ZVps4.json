@@ -1,0 +1,77 @@
+{
+  "id": "Cifkb-ZVps4",
+  "tldr": "Theo walks through four rendering models and wants static first loads, instant navigation, and server-rendered dynamic parts.",
+  "watch": "<b>Watch 16:49–47:40</b>, the isomorphic and server island sections; skip the sponsor",
+  "summary": "A classic SPA like Twitch sends about 70 lines of skeleton HTML for every URL, then needs dozens of requests before showing content. After that first load, navigation is instant, while an MPA leaves you on the old page until the server answers. SSR SPAs send full HTML and hydrate it, but buttons are dead until JS loads and content like Ping's privacy policy gets sent twice. Isomorphic SSR with Suspense and server components shows loading states instantly and streams HTML, but needs React on the server for every request, plus an edge worker like Vercel's to serve cached HTML. Astro-style server islands serve a static page from S3 and fetch dynamic HTML after load, which is slower to start but much simpler to host.",
+  "points": [
+    {
+      "t": 172,
+      "lead": "MPAs send full HTML per page.",
+      "text": "From static files like about.html or a function generating HTML per request",
+      "detail": "Either way the server has to produce the entire page at once."
+    },
+    {
+      "t": 387,
+      "lead": "Twitch is 70 lines of HTML.",
+      "text": "Every URL gets the same skeleton with the title \"Twitch\", then JS does everything",
+      "detail": "The browser fetches JS, parses it, fetches more JS, then calls APIs. Dozens of XHR requests happen before the page shows content ([11:04](https://youtu.be/Cifkb-ZVps4?t=664))."
+    },
+    {
+      "t": 710,
+      "lead": "SPA navigation is instant.",
+      "text": "New UI renders locally, only data is fetched and may already be cached",
+      "detail": "With an MPA you keep watching the old page with only Chrome's loading bar until the server responds."
+    },
+    {
+      "t": 1009,
+      "lead": "SSR SPAs render React twice.",
+      "text": "Server sends complete HTML with embedded data, client reruns React to hydrate",
+      "detail": "Ping's HTML includes the Next.js data the server used to render the page."
+    },
+    {
+      "t": 1195,
+      "lead": "Hydration has costs.",
+      "text": "Buttons don't work until JS loads, and content ships twice",
+      "detail": "Most frameworks queue clicks and replay them after load. Ping's privacy policy text is in the HTML and again in the JS bundle ([22:13](https://youtu.be/Cifkb-ZVps4?t=1333)). Theo thinks Qwik overreacts in calling hydration the root of all evil."
+    },
+    {
+      "t": 1536,
+      "lead": "Next's pages router blocks navigation.",
+      "text": "It waits for the page's data blob, so Ping fetches data client-side instead",
+      "detail": "That gives Ping instant clicks with loading states, which Theo calls the worst of both models when used for everything."
+    },
+    {
+      "t": 1672,
+      "lead": "Isomorphic SSR streams HTML.",
+      "text": "Suspense shows loading instantly on navigation while the server sends new HTML chunks",
+      "detail": "Server components keep big render logic on the server and send only HTML, which he compares to htmx."
+    },
+    {
+      "t": 2087,
+      "lead": "Isomorphic loses static CDN HTML.",
+      "text": "Every request runs server-side React unless an edge worker serves cached HTML",
+      "detail": "Vercel's edge worker and partial pre-rendering cover this, but some companies won't let frontend teams run JS servers."
+    },
+    {
+      "t": 2224,
+      "lead": "Server islands keep pages static.",
+      "text": "Static page from S3, a tiny script fetches HTML for dynamic parts like a cart",
+      "detail": "Astro's server runtime renders the island HTML and sends it with no JSON back and forth."
+    },
+    {
+      "t": 2526,
+      "lead": "His goals for rendering.",
+      "text": "Instant link clicks, no server wait on first load, dynamic parts rendered on server",
+      "detail": "Partial pre-rendering meets all three but needs smart edge infrastructure that few hosts besides Vercel have built."
+    },
+    {
+      "t": 2757,
+      "lead": "Islands move the edge worker to the client.",
+      "text": "Dynamic requests start only after load, but hosting is just S3 plus Node or Lambda",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
