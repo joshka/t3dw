@@ -1,0 +1,431 @@
+{
+  "video": {
+    "id": "hZeprLzd6xM",
+    "title": "Don’t sleep on Chef (I can’t believe it works this well)",
+    "url": "https://youtu.be/hZeprLzd6xM",
+    "date": "2025-04-18",
+    "duration": 1502,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with app builders"
+      },
+      {
+        "start": 46,
+        "title": "Introducing Convex Chef"
+      },
+      {
+        "start": 71,
+        "title": "Building a Slack clone"
+      },
+      {
+        "start": 113,
+        "title": "Sponsor: Agentuity"
+      },
+      {
+        "start": 154,
+        "title": "Convex functionality overview"
+      },
+      {
+        "start": 237,
+        "title": "Exploring the code"
+      },
+      {
+        "start": 322,
+        "title": "Backend as code concept"
+      },
+      {
+        "start": 451,
+        "title": "Firebase Studio frustration"
+      },
+      {
+        "start": 531,
+        "title": "Creating a party planner"
+      },
+      {
+        "start": 655,
+        "title": "UI and developer experience"
+      },
+      {
+        "start": 770,
+        "title": "Comparison with V0"
+      },
+      {
+        "start": 855,
+        "title": "Type safety and file upload"
+      },
+      {
+        "start": 940,
+        "title": "Polar integration struggles"
+      },
+      {
+        "start": 1035,
+        "title": "Abstraction and limitations"
+      },
+      {
+        "start": 1105,
+        "title": "Instagram clone challenge"
+      },
+      {
+        "start": 1226,
+        "title": "Image processing in V0"
+      },
+      {
+        "start": 1306,
+        "title": "Adding upload functionality"
+      },
+      {
+        "start": 1386,
+        "title": "Final V0 vs Chef verdict"
+      },
+      {
+        "start": 1446,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 72,
+      "title": "App builders fail at backend, Chef by Convex",
+      "summary": "Tools like v0, Lovable, Bolt and Firebase Studio produce good UI but fall apart on auth, file uploads, databases and user management. Theo says he pushed Convex to build Chef, and Convex did not pay for this video, though they have sponsored him before.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "v0",
+        "Lovable",
+        "Bolt",
+        "Firebase Studio"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "AI app builders all share the same weakness of not handling the backend for real apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 49,
+          "text": "Convex did not pay for this video and Theo bullied them into building Chef.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 72,
+      "end": 106,
+      "title": "One-shot Slack clone built in Chef",
+      "summary": "Theo shows a Slack clone made from a single prompt in Chef with working auth, sync and live chat. Editing a message in the database tab updates the UI instantly.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 95,
+          "text": "The Slack clone with auth, sync and live chat was built from one prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 106,
+      "end": 152,
+      "title": "Agentuity sponsor read",
+      "summary": "Recorded at React Miami, the read pitches Agentuity as Vercel or Heroku for AI agents, deploying in about 3 minutes with whatever SDKs you use, including the AI SDK and Crew.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Agentuity"
+      ],
+      "claims": []
+    },
+    {
+      "start": 152,
+      "end": 321,
+      "title": "Why Theo avoided Convex and how its code works",
+      "summary": "Convex covers auth, file upload, database and sync, but Theo held back because it is all-in-one and his apps already used UploadThing and PlanetScale. He walks through the Slack clone's query and mutation code and the useQuery hook that opens a websocket for live updates.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "UploadThing",
+        "PlanetScale",
+        "Dropbox",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 186,
+          "text": "Convex's team helped build Dropbox and the platform scales well.",
+          "kind": "claim"
+        },
+        {
+          "t": 208,
+          "text": "Convex is fully open source and can be self-hosted, so it is not vendor lock-in.",
+          "kind": "claim"
+        },
+        {
+          "t": 298,
+          "text": "The useQuery hook is all you need for live updates because it subscribes over a websocket.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 321,
+      "end": 456,
+      "title": "Convex as backend-as-code suits LLMs",
+      "summary": "The convex folder defines the whole backend, unlike dashboards in Supabase and Firebase or IAM in AWS, and cloning a project provisions everything on sign-in. Theo argues a TypeScript schema file is what LLMs are good at, which made Convex the right base for an AI app builder.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Supabase",
+        "Firebase",
+        "AWS",
+        "Terraform",
+        "Ruby on Rails",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 343,
+          "text": "Terraform patches problems with other cloud hosts rather than being built from scratch as a folder in your codebase.",
+          "kind": "claim"
+        },
+        {
+          "t": 435,
+          "text": "LLMs are good at writing a TypeScript schema file and bad at clicking through the AWS UI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 456,
+      "end": 541,
+      "title": "Firebase Studio failed to build a working app",
+      "summary": "Theo could not get Firebase Studio to produce any working server-side code despite its polished UI, which complicates a pending sponsor deal with them. It took minutes just to unarchive his old party planner attempt.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Firebase Studio",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 477,
+          "text": "Firebase Studio is the hardest recommendation of all the AI app builders even though it looks great.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 541,
+      "end": 794,
+      "title": "Party planner app built in Chef",
+      "summary": "The same party planner prompt builds schema, auth tables, events and invites in Chef in about 3 minutes, with anonymous sign-in for dev. Database edits show instantly in the UI; the UI is plain Tailwind and not pretty but the code is readable.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Firebase Studio",
+        "Tailwind",
+        "shadcn/ui",
+        "Cursor",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 585,
+          "text": "Chef built the party planner faster than Firebase Studio took to open.",
+          "kind": "claim"
+        },
+        {
+          "t": 675,
+          "text": "Having no split between UI state and database state removes a lot of complexity, especially for non-developers.",
+          "kind": "claim"
+        },
+        {
+          "t": 745,
+          "text": "It is easier to make a Chef backend pretty in Cursor than to make a v0 frontend's backend work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 794,
+      "end": 935,
+      "title": "Supabase auth breaks elsewhere, Chef adds uploads",
+      "summary": "In another builder, the Supabase sign-up confirmation link redirects to localhost:3000 so sign-in never works. In Chef, one prompt adds banner image uploads, and Convex's end-to-end type safety mirrors the T3 stack and tRPC; Theo then prompts a Polar ticket payment integration.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Supabase",
+        "Resend",
+        "T3 stack",
+        "tRPC",
+        "UploadThing",
+        "Polar",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 865,
+          "text": "Convex is type safe from schema to component and was heavily inspired by tRPC.",
+          "kind": "claim"
+        },
+        {
+          "t": 889,
+          "text": "If Chef had existed earlier, Theo would not have started UploadThing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 935,
+      "end": 1072,
+      "title": "Convex as new primitives; Polar integration fails",
+      "summary": "Theo compares Convex to Vercel, whose edge layer and fluid compute go beyond reselling Lambda and CloudFront, calling Convex a reset rather than a rewrap. The Polar payment attempt gets stuck on type errors and he calls it failed, noting third-party integrations are where these tools break.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Vercel",
+        "AWS Lambda",
+        "CloudFront",
+        "Polar",
+        "v0",
+        "shadcn"
+      ],
+      "claims": [
+        {
+          "t": 981,
+          "text": "Convex is not a Postgres or Lambda wrapper but a different set of primitives.",
+          "kind": "claim"
+        },
+        {
+          "t": 1027,
+          "text": "AI app builders tend to fall apart when integrating third-party services.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1072,
+      "end": 1140,
+      "title": "Complaints about Chef and wanting equity",
+      "summary": "Chef's UI output is ugly and it measures usage in its own Chef tokens, which some users complain about, though Theo has hit no limits on free or pro tiers. He says Chef is days old against v0's years and he wants to invest in Convex but hasn't yet.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Claude",
+        "v0"
+      ],
+      "claims": [
+        {
+          "t": 1094,
+          "text": "Theo hit no usage limits on Chef's free or pro tier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1140,
+      "end": 1460,
+      "title": "Instagram clone in Chef versus v0",
+      "summary": "Chef builds a photo sharing app after some type error rerolls, adds an upload button when drag and drop fails, and syncs uploads live across two deployed tabs. The v0 version hits a sharp module runtime error, needs Upstash Redis, and stores nothing on refresh.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "v0",
+        "Upstash",
+        "Redis",
+        "Supabase",
+        "NextAuth"
+      ],
+      "claims": [
+        {
+          "t": 1276,
+          "text": "The v0 version is client mocked and persists no data across refreshes.",
+          "kind": "claim"
+        },
+        {
+          "t": 1343,
+          "text": "v0 requires integrating each service separately, while Chef has everything in one place.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1460,
+      "end": 1508,
+      "title": "Other builders should go backend-heavy",
+      "summary": "Theo says he would use Chef to generate a real application and hopes Bolt, Lovable, v0 and Firebase Studio follow with backend-heavy tools. He thanks Convex for building it after nearly a year of his pushing.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chef",
+        "Convex",
+        "Bolt",
+        "Lovable",
+        "v0",
+        "Firebase Studio"
+      ],
+      "claims": [
+        {
+          "t": 1438,
+          "text": "Chef is the tool to use for AI-generating an actual application.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 106,
+      "name": "Agentuity",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Deploys AI agents in about 3 minutes using existing SDKs like the AI SDK or Crew, with no custom infrastructure."
+    }
+  ]
+}
