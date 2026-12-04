@@ -1,0 +1,83 @@
+{
+  "id": "-dePNpdd44M",
+  "tldr": "React's experimental branch now has ViewTransition and Activity, and Theo loves both.",
+  "watch": "<b>Watch 2:50–22:30</b> for the ViewTransition and Activity demos",
+  "summary": "A React Labs update put ViewTransition and Activity in React's experimental branch. ViewTransition builds on the browser View Transitions API to animate navigation, shared elements, Suspense fallbacks and list reordering with wrapper components and CSS. Activity hides parts of the UI while keeping their state, skips their effects, and lets hidden pages fetch data ahead of time. The team also previewed automatic effect dependencies, an LSP-based IDE extension for the React Compiler (now a release candidate), profiler tracks, fragment refs, gestures and concurrent stores. Theo thinks React is becoming a suite of tools and its future is bright.",
+  "points": [
+    {
+      "t": 170,
+      "lead": "View transitions are a browser API.",
+      "text": "Elements that exist on both pages animate between them, unsupported in Firefox",
+      "detail": "He shows it on Nean's blog and on his own zero-JS Astro blog. It can also animate elements being removed from the DOM."
+    },
+    {
+      "t": 344,
+      "lead": "Wrap elements in ViewTransition.",
+      "text": "startTransition, useDeferredValue or Suspense trigger it, with a crossfade by default",
+      "detail": "Animations are customized with view transition CSS pseudo-selectors. He says React leaned on browser standards instead of building its own animation system."
+    },
+    {
+      "t": 532,
+      "lead": "Shared elements need only a name.",
+      "text": "Same name across views moves a thumbnail from list to detail page with no custom JS",
+      "detail": "addTransitionType lets forward and back navigation slide in different directions, defined in plain CSS ([10:49](https://youtu.be/-dePNpdd44M?t=649))."
+    },
+    {
+      "t": 716,
+      "lead": "Suspense and lists animate too.",
+      "text": "Wrap Suspense for fallback-to-content animations, lists reorder with a two-line change",
+      "detail": "List reordering uses a ViewTransition on each item plus useDeferredValue. He credits the feature to Sebastian Markbåge ([14:47](https://youtu.be/-dePNpdd44M?t=887))."
+    },
+    {
+      "t": 887,
+      "lead": "Activity hides UI and keeps state.",
+      "text": "Hidden trees unmount, keep state, render at low priority and don't run effects",
+      "detail": "A search input keeps its text after navigating away and back. Unlike CSS hiding, the browser doesn't do layout work for hidden content."
+    },
+    {
+      "t": 1227,
+      "lead": "Hidden Activity can pre-render pages.",
+      "text": "Suspense data fetches run while hidden, so detail pages load instantly on navigation",
+      "detail": "He calls it a distillation of what Relay does for Facebook. With SSR, hidden content is left out of the response and rendered on the client at lower priority ([22:20](https://youtu.be/-dePNpdd44M?t=1340))."
+    },
+    {
+      "t": 1586,
+      "lead": "React tracks in browser profilers.",
+      "text": "Custom performance tracks in experimental builds, built with the Chrome team",
+      "detail": "He credits Aiden's React Scan as earlier work and says the performance tab needs the help."
+    },
+    {
+      "t": 1679,
+      "lead": "Effects are the top pain point.",
+      "text": "He agrees devs should think in data lifecycles, which the dependency array works against",
+      "detail": "He recommends the \"You Might Not Need an Effect\" guide."
+    },
+    {
+      "t": 1903,
+      "lead": "The compiler can insert effect dependencies.",
+      "text": "useEffectEvent keeps values like item count from retriggering an effect",
+      "detail": "He recalls Lauren's dropped useResourceEffect and his old thread with Dan Abramov about cleanup semantics."
+    },
+    {
+      "t": 2083,
+      "lead": "React Compiler is a release candidate.",
+      "text": "Used across Meta and in T3 Chat, semver-stable release planned in coming months",
+      "detail": "An experimental LSP-based IDE extension shows compiler output, rules-of-React diagnostics and inserted dependencies as a code lens. He doesn't expect another hooks-scale syntax change ([38:51](https://youtu.be/-dePNpdd44M?t=2331))."
+    },
+    {
+      "t": 2377,
+      "lead": "Fragment refs and gestures are research.",
+      "text": "Gestures are continuous and can revert, so they come after view transitions ship",
+      "detail": "Fragment refs would point to a group of DOM elements, replacing findDOMNode and multiple refs."
+    },
+    {
+      "t": 2582,
+      "lead": "Concurrent stores to replace useSyncExternalStore.",
+      "text": "A use-based store primitive that works with transitions and Suspense",
+      "detail": "useSyncExternalStore forces sync renders, which frustrates library authors like Tanner Linsley. He expects React Query to improve."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
