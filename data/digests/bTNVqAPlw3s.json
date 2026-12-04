@@ -1,0 +1,65 @@
+{
+  "id": "bTNVqAPlw3s",
+  "tldr": "GPT-4o's new image generation renders text and reflections well, and Theo calls the text the real shift.",
+  "watch": "<b>Skim 2:52–6:07</b> for the DALL-E comparison, the rest is demos",
+  "summary": "OpenAI shipped image generation built into GPT-4o, in ChatGPT and Sora, replacing DALL-E. Theo's same prompt went from DALL-E's blurry figure with garbled text to realistic skin and a correct JS logo, though the laptop came out backwards. OpenAI says the model is autoregressive and native to GPT-4o, unlike diffusion-based DALL-E, which explains why it draws top to bottom. It handles reflections, 10 to 20 objects, real transparent backgrounds and political figures, but couldn't upscale and failed at meme edits. Theo thinks good text rendering is the real change, since he used to add text in Photoshop by hand, and expects a wave of misleading AI slop.",
+  "points": [
+    {
+      "t": 178,
+      "lead": "DALL-E versus 4o.",
+      "text": "Same mustached JS programmer prompt, 4o gives realistic skin and a correct JS logo",
+      "detail": "DALL-E put the text on the wrong side of the screen in a Comic Sans-like font. 4o is slow, renders top to bottom, and still drew the laptop backwards."
+    },
+    {
+      "t": 367,
+      "lead": "Diffusion struggles with text.",
+      "text": "Diffusion refines noise over many passes, so text comes out garbled",
+      "detail": "LLMs predict the next token like autocomplete. He shows Midjourney's noisy early frames in relaxed mode ([10:29](https://youtu.be/bTNVqAPlw3s?t=629))."
+    },
+    {
+      "t": 722,
+      "lead": "Meme edits mostly fail.",
+      "text": "4o added text but ignored the request, Gemini 2 Flash did worse",
+      "detail": "His Fibonacci laptop text edit half worked, with odd sizing. He wants image generation in T3 Chat, which can read images but not create them."
+    },
+    {
+      "t": 868,
+      "lead": "Reflections and whiteboard text work.",
+      "text": "His developer beside a whiteboard with a reflection and a joke list rendered well",
+      "detail": "Hands are still bad, as in OpenAI's high-five example."
+    },
+    {
+      "t": 1002,
+      "lead": "Political figures are allowed.",
+      "text": "Trump eating ice cream works, harmful actions with real people are rejected",
+      "detail": "Mike Tyson and Kamala Harris embracing worked, making them fight was rejected and the app UI got stuck loading ([25:22](https://youtu.be/bTNVqAPlw3s?t=1522)). He says Midjourney's Trump images from end of 2023 were still better."
+    },
+    {
+      "t": 1225,
+      "lead": "Handles 10 to 20 objects.",
+      "text": "Other systems manage five to eight, character consistency drifts slightly",
+      "detail": "API access is coming in the next few weeks. OpenAI's limitations list includes tight cropping, hallucinated map countries, non-Latin characters and dense small text ([22:44](https://youtu.be/bTNVqAPlw3s?t=1364))."
+    },
+    {
+      "t": 1567,
+      "lead": "Real transparency, no upscaling.",
+      "text": "Transparent backgrounds checked out in Affinity, the upscale returned the same 1024px image",
+      "detail": "It didn't say it couldn't upscale. Midjourney has real upscale, aspect ratio and stylization controls."
+    },
+    {
+      "t": 1732,
+      "lead": "Autoregressive and native to 4o.",
+      "text": "OpenAI's diagram hints at a transformer feeding diffusion, Sora uses the same model",
+      "detail": "Sora generates two images at a time to ChatGPT's one and can turn an image into a video."
+    },
+    {
+      "t": 1841,
+      "lead": "Text rendering is the shift.",
+      "text": "He used to add text in Photoshop himself, now he might not have to",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
