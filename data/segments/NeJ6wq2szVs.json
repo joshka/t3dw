@@ -1,0 +1,286 @@
+{
+  "video": {
+    "id": "NeJ6wq2szVs",
+    "title": "Ripple: a new framework that takes the best of everything",
+    "url": "https://youtu.be/NeJ6wq2szVs",
+    "date": "2025-09-10",
+    "duration": 1807,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Ripple"
+      },
+      {
+        "start": 61,
+        "title": "Sponsor: Clerk"
+      },
+      {
+        "start": 188,
+        "title": "Ripple origin story"
+      },
+      {
+        "start": 246,
+        "title": "Legacy of Inferno"
+      },
+      {
+        "start": 304,
+        "title": "Ripple features and design"
+      },
+      {
+        "start": 557,
+        "title": "First steps with Ripple"
+      },
+      {
+        "start": 732,
+        "title": "Framework comparisons"
+      },
+      {
+        "start": 960,
+        "title": "Deep dive into reactivity"
+      },
+      {
+        "start": 1251,
+        "title": "Control flow and components"
+      },
+      {
+        "start": 1414,
+        "title": "Advanced Ripple features"
+      },
+      {
+        "start": 1584,
+        "title": "Closing thoughts and context"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 66,
+      "title": "Ripple announced by Dominic Gannaway",
+      "summary": "New web frameworks have slowed down as React won, but Ripple is a new framework from Dominic Gannaway, who worked on React, Inferno and Svelte 5 alongside Rich Harris. Theo jokes his injured hand came from a fight with a Vue dev.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "Dominic Gannaway",
+        "React",
+        "Svelte",
+        "Rich Harris"
+      ],
+      "claims": []
+    },
+    {
+      "start": 66,
+      "end": 186,
+      "title": "Clerk auth and billing sponsor read",
+      "summary": "Clerk handles auth and now billing on top of Stripe, with a pricing table component, a protect component for gating features and a has check on the backend. Billing costs the same as Stripe directly.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Clerk",
+        "Stripe"
+      ],
+      "claims": []
+    },
+    {
+      "start": 186,
+      "end": 290,
+      "title": "Dominic's thread and Inferno background",
+      "summary": "Dominic built Ripple in under a week as the ideal Inferno-style framework, and it doesn't use signals. Inferno, his earlier React-like framework, still tops the js-framework-benchmark table-row test, beaten only by blockdom and Malina and slightly ahead of Solid.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "Inferno",
+        "SolidJS",
+        "Dominic Gannaway"
+      ],
+      "claims": [
+        {
+          "t": 242,
+          "text": "Dominic is one of about five people who could credibly make a new framework that shakes up the space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 290,
+      "end": 515,
+      "title": "Ripple as a TypeScript-first superset language",
+      "summary": "Ripple combines ideas from React, Solid and Svelte, putting JS/TS before HTML so state drives UI and components can be defined anywhere. Its .ripple extension adds a component keyword similar to the component and hook keywords React tested in Flow, and Dominic says this helps both humans and LLMs.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "React",
+        "SolidJS",
+        "Svelte",
+        "Vue",
+        "Lexical",
+        "Flow",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 381,
+          "text": "JS-first frameworks make it easier to break components out than HTML-first frameworks like Svelte and Vue, which tie components to files.",
+          "kind": "claim"
+        },
+        {
+          "t": 425,
+          "text": "Frameworks that are their own languages carry a big weakness compared with TypeScript-leaning ones like Solid and React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 515,
+      "end": 702,
+      "title": "Ripple features and first hands-on test",
+      "summary": "Ripple ships dollar-sign reactivity, JSX-like syntax, full TypeScript, a VS Code extension and Prettier support from day one, but has no SSR and its codebase is JavaScript. The extension isn't on Cursor's Open VSX yet; in the demo class replaces className, export component is a new keyword, and moving state outside a component fails.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "VS Code",
+        "Cursor",
+        "Prettier"
+      ],
+      "claims": []
+    },
+    {
+      "start": 702,
+      "end": 983,
+      "title": "Where markup and TypeScript nest across frameworks",
+      "summary": "In React markup sits inside TypeScript, while in Vue and Svelte TypeScript sits inside markup. Using Component Party, Theo compares state and counters in React, Svelte and Vue, criticizing Vue's JavaScript-as-strings in templates and praising React for computing derived state in plain JS.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Vue",
+        "Svelte",
+        "Component Party"
+      ],
+      "claims": [
+        {
+          "t": 915,
+          "text": "Vue's habit of putting JavaScript as strings inside markup is its worst trait.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 983,
+      "end": 1186,
+      "title": "Solid signals versus Ripple's hybrid layering",
+      "summary": "Solid stays TypeScript-first but reads state by calling signals. In Ripple TypeScript can hold markup that holds more TypeScript; Theo derives a doubled count, hits a paragraph-tag bug, and finds it needs a dollar sign to update. He places Ripple at the most permissive end of a scale from 'do what you want' to 'use our file structure or else'.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SolidJS",
+        "Ripple",
+        "React",
+        "Next.js",
+        "Vue",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 1141,
+          "text": "React alone is flexible about structure, but Next.js pulls it toward enforced conventions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1186,
+      "end": 1443,
+      "title": "Reactivity rules, arrays, effects and control flow",
+      "summary": "Ripple has shorthand props, dollar-prefixed reactive variables and properties, untrack, a reactive array type, and effects without dependency arrays. JSX must live inside component bodies, but native if/else and for...of in markup plus inline debugger statements are Theo's favorite parts.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "SolidJS",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1349,
+          "text": "Using native JavaScript if/else inside markup beats ternaries and && chains.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1443,
+      "end": 1674,
+      "title": "Dollar sign props, element hooks, styles and context",
+      "summary": "Props, class and children need a dollar sign to be dynamic, so non-reactive markup skips work on the happy path. Ripple has React-style event names, @use element hooks like Svelte 5's attach, scoped style tags, and newly added context that resolves top to bottom.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "Svelte",
+        "React",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1443,
+          "text": "Requiring explicit opt-in to reactive updates is probably the right call.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1674,
+      "end": 1806,
+      "title": "Await support, no global state, and verdict",
+      "summary": "Dominic messaged that await already works in markup inside a try block and that global state won't be allowed, with compiler errors coming. Theo says Ripple gives him the same feeling Solid did, understanding React's strengths and weaknesses, and plans to join its Discord.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "Dominic Gannaway",
+        "SolidJS",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1744,
+          "text": "Ripple understands what React is good and bad at and takes the best parts of React, Solid and Svelte.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 66,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Clerk's auth is easiest to set up and its billing adds pricing tables and plan checks for the same cost as Stripe."
+    }
+  ]
+}
