@@ -1,0 +1,59 @@
+{
+  "id": "7Lf0jEgz9BA",
+  "tldr": "Microsoft is open sourcing Copilot chat in VS Code, which undercuts forks like Cursor and Windsurf.",
+  "watch": "<b>Skim 4:57–14:53</b> for what changes and why Microsoft is doing it",
+  "summary": "Microsoft announced it will open source the GitHub Copilot chat extension in VS Code under MIT and move its special integrations into VS Code core. It also announced it is open sourcing WSL. Until now, matching Copilot's inline diffs and tab-jump completions meant forking VS Code, which is how Void, PearAI, Windsurf and Cursor came about. Theo has invested in three of those four. The Copilot server backend stays closed, and this is a plan with the work still to come. Theo thinks Microsoft wants extensions like Cline and Augment Code to win over the forks, and that this is the logical way to make that happen.",
+  "points": [
+    {
+      "t": 184,
+      "lead": "Extensions couldn't match Copilot.",
+      "text": "The extension API is mostly a sidebar iframe, and Copilot got special hooks in VS Code",
+      "detail": "Deep features like jumping with tab to the next change or inline diffs needed integration that other extensions didn't have."
+    },
+    {
+      "t": 297,
+      "lead": "The backend stays closed.",
+      "text": "Copilot's servers stay closed, and so far this is only an announced plan",
+      "detail": "The aim is to open the APIs Copilot uses, so a third party running its own inference can match Copilot's experience in VS Code."
+    },
+    {
+      "t": 363,
+      "lead": "Forks lose their advantage.",
+      "text": "Forking was the only way to match Copilot, and Theo invested in three of four forks",
+      "detail": "Maintaining a fork means giving up the marketplace, handling security incidents and pulling in upstream changes by hand. Extensions should reach Copilot's level over time, though probably not as far as a fork can go ([9:00](https://youtu.be/7Lf0jEgz9BA?t=540))."
+    },
+    {
+      "t": 582,
+      "lead": "MIT license, refactored into core.",
+      "text": "No non-compete license, so building your own Cursor gets easier",
+      "detail": "Microsoft plans to move the components behind Copilot's custom integrations into VS Code core so any extension can use them."
+    },
+    {
+      "t": 647,
+      "lead": "The secret sauce stopped mattering.",
+      "text": "Models improved, prompts matter less, and AI UX is now standard across editors",
+      "detail": "Early Copilot used a custom model derived from GPT-3 with heavy system prompts. GPT-4.1 is trained on git diffs. Cursor is raising, Windsurf is probably being bought, and Theo hasn't heard much from PearAI or Void lately."
+    },
+    {
+      "t": 781,
+      "lead": "Microsoft wants extensions to win.",
+      "text": "Cline and Augment Code over Cursor and Windsurf, which win only because they forked",
+      "detail": "Theo had said in his Windsurf video that OpenAI should open source it because no big open source AI editor existed. \"Now the biggest open- source editor is also the biggest open- source AI editor.\""
+    },
+    {
+      "t": 893,
+      "lead": "One shared VS Code.",
+      "text": "Open code shows what data gets sent and makes exploits easier to find",
+      "detail": "Forks break things like Microsoft's C++ extension. Theo compares this to Linux and to his grudge against Android for hard forking the kernel. Microsoft will also open source its prompt testing infrastructure."
+    },
+    {
+      "t": 1029,
+      "lead": "Microsoft also shipped Edit.",
+      "text": "An open source terminal editor written in Rust, modeled on the MS-DOS editor",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
