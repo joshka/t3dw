@@ -1,0 +1,325 @@
+{
+  "video": {
+    "id": "j9wvCrON3XA",
+    "title": "OpenAI dropped a new model built for developers",
+    "url": "https://youtu.be/j9wvCrON3XA",
+    "date": "2025-09-15",
+    "duration": 1461,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introducing the new model"
+      },
+      {
+        "start": 108,
+        "title": "Sponsor: Browserbase"
+      },
+      {
+        "start": 214,
+        "title": "Token efficiency and benchmarks"
+      },
+      {
+        "start": 452,
+        "title": "Building a UI demo"
+      },
+      {
+        "start": 748,
+        "title": "UX frustrations and challenges"
+      },
+      {
+        "start": 1011,
+        "title": "Agentic coding capabilities"
+      },
+      {
+        "start": 1221,
+        "title": "Final verdict on the ecosystem"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "GPT-5 Codex announced, another Codex name",
+      "summary": "OpenAI gave Theo early access to GPT-5 Codex, a model tuned for coding. He mocks OpenAI for reusing the Codex name for the 2023 model, CLI, web app, extension and now a model, and notes better refactoring and SWE-bench numbers with API access coming later.",
+      "kind": "intro",
+      "topics": [
+        "openai-models",
+        "codex"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "GPT-5",
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 69,
+          "text": "GPT-5 Codex scores meaningfully better than GPT-5 on code refactoring tests and SWE-bench.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 207,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase runs cloud browsers controllable via Playwright over CDP. The read says Vercel moved to it for v0 web search because previous tooling was unreliable, blocked, and hard to parallelize.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "Vercel",
+        "v0",
+        "Perplexity",
+        "Playwright"
+      ],
+      "claims": []
+    },
+    {
+      "start": 207,
+      "end": 455,
+      "title": "Token efficiency scaling with task difficulty",
+      "summary": "Theo's biggest GPT-5 complaint was slowness and token hunger. GPT-5 Codex uses 93.7% fewer tokens than GPT-5 on the bottom 10% of tasks by tokens and spends about twice as long on the hardest 10%; he has hit 628k tokens on one task while vibe coding after his hand surgery.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "GPT-5",
+        "Claude",
+        "Gemini 2.5 Pro",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 407,
+          "text": "On OpenAI employee traffic, GPT-5 Codex uses 93.7% fewer tokens than GPT-5 on the simplest 10% of turns.",
+          "kind": "claim"
+        },
+        {
+          "t": 433,
+          "text": "On the hardest 10% of tasks GPT-5 Codex spends about twice as long reasoning, editing and testing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 455,
+      "end": 634,
+      "title": "Image studio build and bad web search",
+      "summary": "Theo runs the same image studio prompt on GPT-5 and GPT-5 Codex, then shows a Convex plus fal project where Codex imported from convex/schema instead of convex/server and overused Next.js. With the --search flag enabled, it made junk search queries.",
+      "kind": "demo",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "Convex",
+        "fal",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "Codex CLI needs a --search command line flag to search the web.",
+          "kind": "claim"
+        },
+        {
+          "t": 569,
+          "text": "GPT-5 Codex is bad at web search, generating unhelpful queries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 745,
+      "title": "UI quality: GPT-5 vs GPT-5 Codex",
+      "summary": "The image studio run used 23.6K tokens on GPT-5 medium and 27.8K on GPT-5 Codex. The Codex UIs show more clipping and layering bugs than GPT-5, though still better than Claude's from-scratch UI; he recommends starting from a screenshot.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "GPT-5",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 724,
+          "text": "Even the worst Codex UI output looks better than Claude's best from-scratch UI.",
+          "kind": "claim"
+        },
+        {
+          "t": 724,
+          "text": "Give models a screenshot of a design you like as the starting point for UI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 745,
+      "end": 904,
+      "title": "Coworker pitch and Codex UX problems",
+      "summary": "OpenAI pitched the model as a coworker you instruct, and it feels more like one, but it still commits hard to wrong approaches. The cloud environment setup requires manually enabling internet access, the extension's environment picker is confusing, and it defaulted to npm.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 880,
+          "text": "Theo mostly uses the Codex CLI or web interface because the extension's UX is broken.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 904,
+      "end": 1020,
+      "title": "Open source Codex and the Microsoft deal",
+      "summary": "OpenAI is standardizing Codex across surfaces, plans an SDK, and open sources the CLI under Apache 2.0, merging PRs at 9pm on a Sunday. Theo speculates open sourcing could work around Microsoft's IP rights under their AGI agreement.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "open-source"
+      ],
+      "things": [
+        "Codex",
+        "OpenAI",
+        "Microsoft",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 928,
+          "text": "OpenAI wants its models and protocols to power agentic coding rather than lock others out.",
+          "kind": "claim"
+        },
+        {
+          "t": 973,
+          "text": "Open sourcing Codex may be a workaround so Microsoft does not get exclusive access to the IP.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1020,
+      "end": 1179,
+      "title": "Code review training and new CLI features",
+      "summary": "OpenAI compared medium settings: 93.7% fewer tokens at the 10th percentile, over double at the 90th. GPT-5 Codex was trained for code review, running code in cloud containers, with about a third as many incorrect comments; Theo still uses CodeRabbit but would consider it. CLI adds images, to-do lists and screenshots.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "codex"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "CodeRabbit",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1134,
+          "text": "GPT-5 Codex reviews produce about a third as many incorrect comments.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1179,
+      "end": 1223,
+      "title": "Codex limits on the $20 plan",
+      "summary": "Theo used the $20 ChatGPT tier heavily without hitting limits and calls Codex allowances on the $20 and $200 plans generous. He plugs code COEX for a $1 first month of T3 Chat.",
+      "kind": "tangent",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "ChatGPT",
+        "T3 Chat",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1201,
+          "text": "Codex usage on the $20 and $200 ChatGPT plans is generous.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1223,
+      "end": 1339,
+      "title": "Cloud agent hallucinates fal model names",
+      "summary": "The Codex cloud task hallucinated Gemini model names on fal instead of checking the web, ripgrepping node_modules. The phone live notification stayed stuck for 90 minutes after the task finished.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "fal",
+        "Gemini 2.5 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1317,
+          "text": "The Codex ecosystem's pieces break when used together and lack cohesion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1339,
+      "end": 1470,
+      "title": "Verdict and feedback to OpenAI",
+      "summary": "GPT-5 models are Theo's best agentic coding experience, but he prefers Open Code and Kilo Code over Codex's web app and extension. One name for every surface confuses users; he tells OpenAI to fix the web and extension and rename things.",
+      "kind": "outro",
+      "topics": [
+        "codex",
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5 Codex",
+        "Open Code",
+        "Kilo Code",
+        "Codex",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1339,
+          "text": "Theo prefers Open Code and Kilo Code with GPT models over the Codex web and extension.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1405,
+          "text": "OpenAI should rename the model or surfaces because one Codex name will confuse people.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Cloud browsers controlled via Playwright over CDP; Vercel switched for v0 web search after reliability, blocking and parallelization problems."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "j9wvCrON3XA",
+  "tldr": "GPT-5 Codex scales effort to the task, but Theo finds the Codex web app and extension clunky.",
+  "watch": "<b>Skim 3:27–12:25</b> for the token numbers and UI tests",
+  "summary": "OpenAI gave Theo early access to GPT-5 Codex, a GPT-5 variant tuned for coding and named after its CLI, web app and extension. On OpenAI's internal traffic it uses 93.7% fewer tokens than GPT-5 on the easiest 10% of tasks and over twice as many on the hardest 10%. In his tests it made UIs with more clipping bugs than GPT-5, searched the web badly, and hallucinated fal model names in the cloud. OpenAI open sourced the CLI under Apache 2.0 and trained the model for code review. Theo calls GPT-5 his best agentic coding experience but prefers Open Code and Kilo Code to Codex's web app and extension, and wants OpenAI to rename things.",
+  "points": [
+    {
+      "t": 46,
+      "lead": "Yet another thing called Codex.",
+      "text": "The 2023 model, CLI, web app, extension and now a GPT-5 model share the name",
+      "detail": "Refactoring and SWE-bench scores are better. API access is coming later."
+    },
+    {
+      "t": 407,
+      "lead": "Effort scales with task difficulty.",
+      "text": "93.7% fewer tokens than GPT-5 on the easiest 10%, about twice as much on the hardest",
+      "detail": "Numbers are from OpenAI employee traffic, comparing medium settings ([17:23](https://youtu.be/j9wvCrON3XA?t=1043)). Theo has hit 628k tokens on one task while vibe coding after his hand surgery."
+    },
+    {
+      "t": 545,
+      "lead": "Bad at web search.",
+      "text": "With --search on, it made junk queries and imported from convex/schema instead of convex/server",
+      "detail": "It also leaned too hard on Next.js in his Convex plus fal project."
+    },
+    {
+      "t": 634,
+      "lead": "UI got worse than GPT-5.",
+      "text": "More clipping and layering bugs, though still better than Claude's from-scratch UI",
+      "detail": "The image studio run used 23.6K tokens on GPT-5 medium and 27.8K on GPT-5 Codex. He still recommends starting from a screenshot."
+    },
+    {
+      "t": 745,
+      "lead": "More like a coworker, still stubborn.",
+      "text": "Follows instructions better but commits hard to wrong approaches",
+      "detail": "Cloud environments need internet access turned on manually, the extension's environment picker is confusing, and it defaulted to npm."
+    },
+    {
+      "t": 904,
+      "lead": "The CLI is open source.",
+      "text": "Apache 2.0, with an SDK planned, and PRs merged at 9pm on a Sunday",
+      "detail": "He speculates open sourcing could work around Microsoft's IP rights under their AGI agreement, and says it's pure speculation."
+    },
+    {
+      "t": 1067,
+      "lead": "Trained for code review.",
+      "text": "Runs code in cloud containers, about a third as many incorrect comments",
+      "detail": "He still uses CodeRabbit but would consider it. The CLI also gained image input and to-do lists."
+    },
+    {
+      "t": 1223,
+      "lead": "Cloud agent hallucinated model names.",
+      "text": "Guessed fal's Gemini model names and ripgrepped node_modules instead of searching",
+      "detail": "The phone live notification stayed stuck for 90 minutes after the task finished."
+    },
+    {
+      "t": 1339,
+      "lead": "Good model, clunky tools.",
+      "text": "Prefers Open Code and Kilo Code over Codex's web app and extension",
+      "detail": "He tells OpenAI to fix the web interface and extension and to name the model or the surfaces something else."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
