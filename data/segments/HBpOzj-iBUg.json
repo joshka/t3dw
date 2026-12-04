@@ -1,0 +1,686 @@
+{
+  "video": {
+    "id": "HBpOzj-iBUg",
+    "title": "Why Tech Companies Are Moving Off React",
+    "url": "https://youtu.be/HBpOzj-iBUg",
+    "date": "2025-06-10",
+    "duration": 5312,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the trend"
+      },
+      {
+        "start": 62,
+        "title": "Sponsor segment"
+      },
+      {
+        "start": 167,
+        "title": "React's recent evolution"
+      },
+      {
+        "start": 303,
+        "title": "The power of hooks"
+      },
+      {
+        "start": 750,
+        "title": "State management at scale"
+      },
+      {
+        "start": 1005,
+        "title": "Concurrent mode benefits"
+      },
+      {
+        "start": 1234,
+        "title": "The case for server components"
+      },
+      {
+        "start": 2152,
+        "title": "React compiler efficiency"
+      },
+      {
+        "start": 2491,
+        "title": "Performance and complexity"
+      },
+      {
+        "start": 3326,
+        "title": "Onboarding and talent challenges"
+      },
+      {
+        "start": 3573,
+        "title": "Addressing framework churn"
+      },
+      {
+        "start": 4877,
+        "title": "Final thoughts on dependencies"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 50,
+      "title": "Article claiming CTOs are leaving React",
+      "summary": "Theo introduces a Medium article claiming Silicon Valley CTOs are quietly moving off React. He says the companies have real problems but many of their moves seem misinformed, and the cause may be weaker developers React enables more than React itself.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 50,
+      "end": 163,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red is the firm Theo picked to build the T3 Chat mobile app. They build React Native apps from scratch, fix or modernize old native and React Native apps, and run bootcamps to onboard engineers to React Native.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "T3 Chat",
+        "React Native"
+      ],
+      "claims": []
+    },
+    {
+      "start": 163,
+      "end": 292,
+      "title": "Paywall note and the 200-dev scaling claim",
+      "summary": "The article is members-only, so Theo skips sections and links it. He disputes a fintech VP's claim that 200 devs on React caused scaling problems, saying Twitch had over 600 devs and the bottleneck was TypeScript, not React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Twitch",
+        "TypeScript",
+        "Medium"
+      ],
+      "claims": [
+        {
+          "t": 246,
+          "text": "At Twitch with over 600 devs, the scaling problems came from TypeScript struggling with the codebase size, while React was fine.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 292,
+      "end": 363,
+      "title": "React's big bets and why hooks won",
+      "summary": "Theo lists the React team's major bets: hooks, server components, concurrent mode and the compiler. He says hooks have been great for large apps because they standardize adding reusable state.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 315,
+          "text": "Hooks have been awesome for large-scale applications despite allowing foot guns.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 363,
+      "end": 639,
+      "title": "Higher order components and render props",
+      "summary": "Theo walks through pre-hooks state patterns with code: higher order components wrapping components to inject props, and render props via context consumers. Using an Apollo GraphQL query example, he shows how data had to come through wrappers, losing types and composability.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Apollo",
+        "GraphQL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 639,
+      "end": 749,
+      "title": "useQuery and custom hooks",
+      "summary": "The same query becomes a single useQuery call with loading, error and data, and can be wrapped in a reusable custom hook like useUserData. Theo says people nostalgic for class components aren't building serious apps.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Redux",
+        "Zustand"
+      ],
+      "claims": [
+        {
+          "t": 660,
+          "text": "Hooks are a huge win for large codebases because reusable state no longer has to be split through components.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 749,
+      "end": 1001,
+      "title": "Easier state means more bad state",
+      "summary": "Because hooks made adding state easy, many more less-experienced devs now write stateful code, so total bad decisions rise even if the rate falls. Theo compares it to cars versus horses and flying, where raw accident counts mislead.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 976,
+          "text": "More bad stateful code after hooks is a sign hooks succeeded, since those devs couldn't add state at all before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1001,
+      "end": 1222,
+      "title": "Concurrent mode helps big apps",
+      "summary": "A clip explains concurrent React pausing renders to handle user input without blocking the main thread, with a demo of typing lag in synchronous rendering. Theo says most apps got faster by bumping versions and the change mainly served large apps like Facebook.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Facebook"
+      ],
+      "claims": [
+        {
+          "t": 1176,
+          "text": "Many React apps got much faster from concurrent rendering improvements just by upgrading.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1222,
+      "end": 1455,
+      "title": "What server components are",
+      "summary": "Theo explains that client-side apps must ship code for every UI state the server might return, keeping client and server in sync. Server components let the server send rendered UI instead of JSON.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Server Components"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1455,
+      "end": 1736,
+      "title": "Server-driven UI at large companies",
+      "summary": "Big feeds like YouTube or Facebook need server-driven UI so new post types render without updating every client, since many mobile users run old versions. Every company built its own version, like Messenger's Project Lightspeed, which drives UI through SQLite migrations.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "YouTube",
+        "Facebook",
+        "Instagram",
+        "Snapchat",
+        "Messenger",
+        "SQLite"
+      ],
+      "claims": [
+        {
+          "t": 1639,
+          "text": "Every large content platform has built its own server-driven UI system.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1736,
+      "end": 2013,
+      "title": "Big companies benefit most from server components",
+      "summary": "Server components are server-driven UI for normal companies, giving less client logic, less version drift, lighter bundles and smaller payloads. Theo argues big companies gain most while small companies and early-career devs see little benefit, explaining the pushback.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Server Components",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 1827,
+          "text": "Sending rendered markup is usually a smaller payload than JSON because most apps overfetch.",
+          "kind": "claim"
+        },
+        {
+          "t": 1897,
+          "text": "Big companies are the biggest winners from server components.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2013,
+      "end": 2153,
+      "title": "When to adopt server components",
+      "summary": "Theo says server components are only urgent if you have version drift, oversized bundles, or would benefit from cutting 15 to 20% off API payloads. If savings would be $10 to $8, ignore them for now.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Server Components"
+      ],
+      "claims": [
+        {
+          "t": 2036,
+          "text": "Teams that don't see an immediate benefit should wait on server components until they're better explained.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2153,
+      "end": 2476,
+      "title": "React Compiler results at Meta",
+      "summary": "A talk clip shows a hand-memoized Quest Store component and results of rolling React Compiler onto Quest Store and instagram.com. Some click and scroll interactions got over twice as fast, loads and navigations improved up to 12%, Quest Store by at least 4% and Instagram by an average 3% per route.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "Meta",
+        "Instagram",
+        "Quest Store"
+      ],
+      "claims": [
+        {
+          "t": 2430,
+          "text": "All the React team's recent bets were made to help big apps scale and most have paid off.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2476,
+      "end": 2659,
+      "title": "Performance ceiling versus native apps",
+      "summary": "Theo mocks a complaint that React hits limits at 60% of native app complexity, since browsers are inherently slower than native. He recommends stepping outside React when simpler, citing a querySelectorAll audio fix, and says T3 Chat's state lives in Dexie, moving toward Convex.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "T3 Chat",
+        "Dexie",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2590,
+          "text": "Don't be afraid to use non-React code inside a React codebase when it solves the problem more simply.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2613,
+          "text": "Less than half of the code in Theo's React codebases is React-specific.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2659,
+      "end": 2863,
+      "title": "Memory, mobile load and debugging",
+      "summary": "Theo says memory problems come from devs who can't use Chrome performance tools, and compiler memoization has no memory hit. Slow mobile loads come from big JS payloads and round trips, which server components address; React Native perf tooling is a fairer complaint.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "React",
+        "React Compiler",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 2702,
+          "text": "Switching frameworks won't fix memory problems once the app reaches similar complexity.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2863,
+      "end": 3091,
+      "title": "T3 Chat PRs versus the 67% React time claim",
+      "summary": "Against the claim that devs spend 67% of time on React-specific work, Theo reviews merged T3 Chat PRs and finds almost none fight React, estimating about 10%. He mentions a Svelte chat app that crashed his Chrome tab twice.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "React",
+        "Svelte",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 2976,
+          "text": "Theo spends roughly 10% of his time on React-specific work, not 70%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3091,
+      "end": 3319,
+      "title": "The list of React things to learn",
+      "summary": "Theo maps the article's list: lifecycles become data lifecycles, state management becomes React Query, memoization goes away with the compiler, server components can be skipped, suspense takes 30 seconds, and build config is solved by Next.js. He parodies it with a Python list.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "React Compiler",
+        "Next.js",
+        "Python"
+      ],
+      "claims": [
+        {
+          "t": 3114,
+          "text": "React Query is probably all most apps need for state management.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3319,
+      "end": 3569,
+      "title": "Hiring and onboarding complaints",
+      "summary": "Theo argues moving off React shrinks the talent pool further, and that onboarding going from two weeks in 2018 to two to three months in 2022 reflects app growth. Tools made complex apps easier, so app complexity and user expectations rose.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 3474,
+          "text": "Codebases get harder to onboard because they grow, not because React got harder.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3569,
+      "end": 3710,
+      "title": "Class components and state library churn",
+      "summary": "Class to function components happened around 2018 and both interoperate, so Theo says it isn't churn compared to AngularJS to Angular 2. He notes the article ignores React Query, which he's used as main state tool since 2018.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Redux",
+        "React Query",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 3664,
+          "text": "React Query is used in a majority of React apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3710,
+      "end": 3985,
+      "title": "Redux, context, Zustand and React Query code",
+      "summary": "Theo has AI generate the same cart state in Redux, context with hooks and Zustand, with Zustand cutting the code by two thirds, then a React Query version handling server sync. Old Redux code still works alongside, as at Twitch.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Redux",
+        "Zustand",
+        "React Query",
+        "Jotai",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3985,
+      "end": 4216,
+      "title": "CRA to Next.js and CSR to SSR",
+      "summary": "Theo calls the create-react-app to Next.js to Remix to Vite churn claim absurd, says vanilla CRA ports to Next.js in two hours with AI, and recalls a painful Webpack migration at Twitch. Adding SSR and server components are additions, not migrations.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Create React App",
+        "Next.js",
+        "Remix",
+        "Vite",
+        "Webpack",
+        "Twitch",
+        "Turbopack"
+      ],
+      "claims": [
+        {
+          "t": 4121,
+          "text": "A vanilla create-react-app project can be ported to Next.js in about two hours with AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4216,
+      "end": 4413,
+      "title": "Traversy apology and React Router 7",
+      "summary": "Theo credits Traversy Media's Brad for retracting a rant about React Router and Tailwind updates. T3 Chat uses React Router 7 the same way he used it in 2017, and the jQuery creator now builds with modern React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Traversy Media",
+        "React Router",
+        "Tailwind",
+        "T3 Chat",
+        "jQuery"
+      ],
+      "claims": []
+    },
+    {
+      "start": 4413,
+      "end": 4527,
+      "title": "Migration advice and adopting late",
+      "summary": "A chatter's strategy: start a fresh project, copy source over, fix errors until it works. Theo says it's often better to adopt tech late and admits context-for-everything was the one real churn.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 4459,
+          "text": "It is often better to get into a technology late than early.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4527,
+      "end": 4642,
+      "title": "Picking old tech like Dexie",
+      "summary": "Startups fear not using the newest tech. Theo says T3 Chat's state runs on Dexie, first committed in February 2014, chosen because it solved his problem.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dexie",
+        "T3 Chat",
+        "Jotai"
+      ],
+      "claims": [
+        {
+          "t": 4619,
+          "text": "If you want stability, pick older tools that solve your problem rather than the newest.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4642,
+      "end": 4870,
+      "title": "Simple model-paging app and simplicity scales",
+      "summary": "Theo shows a small Next.js service that pages him when a new model drops, using a KV store, a server action and suspense. He argues simplicity scales and large codebases should keep each feature simple.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 4779,
+          "text": "Simplicity scales; strive for simple pieces at every codebase size.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4870,
+      "end": 5082,
+      "title": "npm dependency count complaint",
+      "summary": "The article says React apps have 1,500 to 2,000 npm dependencies. Theo says that isn't React-specific, recommends copy-pasting simple code like shadcn does, and notes Radix is consolidating into one package.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "npm",
+        "shadcn",
+        "Radix",
+        "Sonner"
+      ],
+      "claims": [
+        {
+          "t": 5036,
+          "text": "Simple dependencies should be copied into your codebase and complex ones are worth not maintaining.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 5082,
+      "end": 5173,
+      "title": "Island architecture doesn't fix it",
+      "summary": "Theo argues islands like Astro give each interactive element its own dependency chain, making churn and dependency counts worse as apps grow. TikTok loads thousands of packages per page.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Astro",
+        "TikTok"
+      ],
+      "claims": [
+        {
+          "t": 5151,
+          "text": "Island architecture apps reaching the same complexity end up with more dependencies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5173,
+      "end": 5268,
+      "title": "Custom framework 20% of React's size",
+      "summary": "Theo mocks a streaming company bragging its framework is 20% of React's size, noting React is about 130 KB while T3 Chat loads 3.6 to 4 MB of JavaScript.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "T3 Chat",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 5221,
+          "text": "React's bundle size is a negligible part of a real app's JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5268,
+      "end": 5340,
+      "title": "Don't move off React",
+      "summary": "Theo concludes everyone quoted should have stayed on React and urges teams to fix performance problems instead of switching.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 5290,
+          "text": "Don't move off React without a good reason; fix performance problems instead.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 50,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo hired them to build the T3 Chat mobile app in React Native; they also modernize apps and run React Native bootcamps."
+    }
+  ]
+}
