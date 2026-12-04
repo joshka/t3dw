@@ -1,0 +1,508 @@
+{
+  "video": {
+    "id": "fIzJ9B938G8",
+    "title": "Stop pretending mobile is the web (and vice versa)",
+    "url": "https://youtu.be/fIzJ9B938G8",
+    "date": "2025-05-05",
+    "duration": 4317,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Web versus app philosophy"
+      },
+      {
+        "start": 140,
+        "title": "Key areas of difference"
+      },
+      {
+        "start": 186,
+        "title": "Deployment complexity gap"
+      },
+      {
+        "start": 366,
+        "title": "Ecosystem and tooling"
+      },
+      {
+        "start": 523,
+        "title": "Platform regulations and future"
+      },
+      {
+        "start": 740,
+        "title": "The \"magic platform\" dream"
+      },
+      {
+        "start": 881,
+        "title": "Managing app versions"
+      },
+      {
+        "start": 1264,
+        "title": "Platform differences in depth"
+      },
+      {
+        "start": 1451,
+        "title": "Accessibility and expectations"
+      },
+      {
+        "start": 1700,
+        "title": "Android versus iOS ecosystem"
+      },
+      {
+        "start": 1831,
+        "title": "Web standards and legacy"
+      },
+      {
+        "start": 2058,
+        "title": "Native abstractions on mobile"
+      },
+      {
+        "start": 2206,
+        "title": "The case for React Native"
+      },
+      {
+        "start": 2313,
+        "title": "Device capabilities and limitations"
+      },
+      {
+        "start": 2660,
+        "title": "Platform monetization and cuts"
+      },
+      {
+        "start": 3241,
+        "title": "Routing and web history"
+      },
+      {
+        "start": 3745,
+        "title": "Mobile navigation stack"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 44,
+      "title": "Intro to web versus mobile differences",
+      "summary": "Theo sets up a deep dive on how app platforms and the web differ, aimed at web devs building for mobile and mobile devs building for the web. It is not a Flutter versus React Native versus native comparison.",
+      "kind": "intro",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 44,
+      "end": 136,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red helps companies build, polish or migrate React Native apps, with clients like Amazon, Expensify and Starbucks. Theo says he will likely use them for the T3 Chat mobile app.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Infinite Red",
+        "Jamon",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 136,
+      "end": 362,
+      "title": "Deployment complexity on web vs mobile",
+      "summary": "After listing routing, platform, capabilities and deployment as the big differences, Theo deploys an index.html to Vercel in seconds. Mobile deployment starts at a much higher complexity floor, so sharing a quick build with his mom needs TestFlight while the web needs only a link.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "TestFlight",
+        "Apple",
+        "Android"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "The high starting cost of mobile deployment is one of the biggest misses of iOS and Android, especially with AI app builders.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 362,
+      "end": 592,
+      "title": "Why web hosting is easier than Expo",
+      "summary": "Web deployment is a free market with Vercel, Netlify, Cloudflare and Heroku, while mobile has only Apple, Google and helpers like Expo. Theo says he could build an MVP of Vercel in a week but not Expo, and Jamon notes Apple killed Expo Go's ability to load apps from a URL.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "Cloudflare",
+        "Heroku",
+        "Expo",
+        "Expo Go",
+        "EAS",
+        "Jamon",
+        "Infinite Red"
+      ],
+      "claims": [
+        {
+          "t": 430,
+          "text": "Theo could build an MVP of Vercel in about a week but could not build Expo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 592,
+      "end": 866,
+      "title": "Google antitrust ruling and app sideloading",
+      "summary": "Theo describes the Google ruling forcing five years of catalog access for rival stores, distribution of other stores through Google Play, and no paid exclusive bundling. He pitches an Expo Go 3.0 style app that loads AI-built apps from screenshotted QR codes, which he thinks Apple would struggle to block legally.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Google",
+        "Apple",
+        "Epic Games",
+        "Google Play",
+        "Tim Sweeney",
+        "Bolt",
+        "v0",
+        "Expo Go"
+      ],
+      "claims": [
+        {
+          "t": 754,
+          "text": "The Google ruling makes Apple's earlier court wins more fragile and future challenges more likely to succeed.",
+          "kind": "prediction"
+        },
+        {
+          "t": 844,
+          "text": "Someone without concerns about Apple standing should build a platform that loads shared apps from links or QR codes.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 866,
+      "end": 1256,
+      "title": "Stale app versions and server-driven UI",
+      "summary": "At Twitch a layout bug on a smaller phone was fixed in 2 days but reported for a year and a half because up to 50% of users stayed on old versions a week after release. Companies like Facebook, Google, YouTube and Slack moved to server-driven UI so new post types render regardless of app version.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Twitch",
+        "Facebook",
+        "Google",
+        "YouTube",
+        "Slack",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 979,
+          "text": "Twitch once had as much as 50% of mobile users on an old version a week after a release.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1256,
+      "end": 1489,
+      "title": "Web as open standard vs iOS walled garden",
+      "summary": "The web has many compatible implementations and options at every layer. iOS has two blessed UI options, UIKit and SwiftUI; SwiftUI shipped in June 2019, six years after React in May 2013, and many devs still consider it unstable.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Zen",
+        "Swift",
+        "SwiftUI",
+        "UIKit",
+        "Objective-C",
+        "React",
+        "Arc"
+      ],
+      "claims": [
+        {
+          "t": 1441,
+          "text": "It took Apple six years to learn the lessons React taught and it is still applying them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1489,
+      "end": 1693,
+      "title": "Flutter's uncanny valley and iOS accessibility",
+      "summary": "Theo mocks a misaligned search bar in Flutter's 3.29 blog post that was later removed, and says even his mom noticed the eBay Motors app felt off. Apple's native elements give strong accessibility for free, so skipping them hurts disabled users.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Flutter",
+        "eBay Motors",
+        "Apple",
+        "SwiftUI",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 1672,
+          "text": "The web will never be as accessible a platform as iOS because iOS was built with accessibility from the ground up.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1693,
+      "end": 1838,
+      "title": "Android platform and Jetpack Compose",
+      "summary": "Android is technically open source Linux but feels like a jankier iOS; Theo used to contribute to CyanogenMod. Flutter fits Android better, Flutter web text selection overlays fail often, and Jetpack Compose has reportedly made Android dev arguably slightly better than iOS.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Android",
+        "Kotlin",
+        "Java",
+        "Flutter",
+        "Jetpack Compose",
+        "CyanogenMod"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1838,
+      "end": 1986,
+      "title": "Web can never deprecate, SmooshGate",
+      "summary": "Because old sites must keep working, the web cannot remove APIs. SmooshGate forced Array.flatten to be named flat because MooTools overrode the array prototype.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "MooTools",
+        "jQuery"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1986,
+      "end": 2306,
+      "title": "Abstractions on top of platforms",
+      "summary": "Flash, Java applets and Flutter web tried to build beyond web standards and faded; Theo misses the Flash game era. On mobile, two consistent closed platforms make abstractions like React Native viable, backed by 300+ Meta engineers.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Flash",
+        "Java",
+        "Flutter",
+        "Cordova",
+        "Ionic",
+        "Xamarin",
+        "React Native",
+        "Meta",
+        "Microsoft",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 2257,
+          "text": "Building one abstraction over two consistent mobile platforms is easier than over the web's many varied implementations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2306,
+      "end": 2652,
+      "title": "Device capabilities and Apple's PWA limits",
+      "summary": "Native platforms get new capabilities first, and Apple and Google are incentivized to keep the mobile web weak. PWAs struggle with backgrounding, fullscreen and performance, though Theo credits iOS's strict control for its strong security record.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "web-dev"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "Safari",
+        "PWA",
+        "Jamon"
+      ],
+      "claims": [
+        {
+          "t": 2560,
+          "text": "Apple wants the web for browsing and apps for experiences and does not want the web to be an app platform.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2652,
+      "end": 2792,
+      "title": "App store 30% cut vs Stripe and Epic",
+      "summary": "The App Store launched in 2008 before Stripe in 2011, when a 30% cut was defensible. Epic takes 12% with Unreal fees waived, Stripe charges 2.9% plus 30 cents, yet mobile apps cannot opt out of Apple and Google's cut.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "Stripe",
+        "Epic Games Store",
+        "Steam",
+        "Xbox",
+        "PlayStation",
+        "Nintendo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2792,
+      "end": 3057,
+      "title": "Twitch sub splits and Apple's cut",
+      "summary": "A $5 Twitch sub splits 50/50 or 70/30, which Theo partly defends due to card fraud and $15 chargebacks. On mobile, Apple's cut left creators about $1, so Twitch raised mobile subs to $6 to absorb it.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Twitch",
+        "Apple",
+        "YouTube",
+        "Patreon",
+        "Amazon Prime",
+        "Stripe"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3057,
+      "end": 3236,
+      "title": "Apple's digital vs physical goods rule",
+      "summary": "Apple takes no cut on physical goods and services, so a bank pays $100 a year while indie game devs pay 30%. Netflix disallows in-app subs, and Apple created a 15% video partner program to keep Prime Video.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Apple",
+        "Amazon",
+        "Netflix",
+        "Prime Video",
+        "Bank of America",
+        "Uber",
+        "Epic Games"
+      ],
+      "claims": [
+        {
+          "t": 3192,
+          "text": "Apple's payment rules are objectively monopolistic and should be illegal.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3236,
+      "end": 3748,
+      "title": "Web routing as vertical and horizontal stacks",
+      "summary": "Web navigation adds URLs to a vertical history stack, while path segments like /dashboard/1/analytics form a horizontal axis describing content. Theo shows GitHub profile tabs and X photo modals that render differently on click versus direct load.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GitHub",
+        "X",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3748,
+      "end": 4123,
+      "title": "Mobile navigation stacks in Twitter app",
+      "summary": "Mobile apps have no URLs by default and use navigation stacks. In the Twitter app, opening a profile or post pushes a layer while switching profile tabs replaces in place, and devs must choose this for each navigation because gestures and accessibility depend on it.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "X",
+        "Bluesky"
+      ],
+      "claims": [
+        {
+          "t": 4033,
+          "text": "Porting every web URL to a pushed mobile view creates deep stacks that feel jank, as early Bluesky did.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4123,
+      "end": 4280,
+      "title": "Why one routing paradigm fails both",
+      "summary": "Many React Native devs are web devs who force URL navigation into apps, and Flutter web devs ignore the web. Theo dislikes universal web and mobile projects because one routing paradigm makes both suboptimal.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "React Native",
+        "Flutter"
+      ],
+      "claims": [
+        {
+          "t": 4234,
+          "text": "Tools that build one project for both web and mobile produce apps optimal for neither because navigation differs fundamentally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4280,
+      "end": 4320,
+      "title": "Outro and T3 Chat mobile app",
+      "summary": "Theo hopes mobile shipping becomes as easy as web, and says he wants a T3 Chat app but it will take a lot of work.",
+      "kind": "outro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 44,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React Native consultancy offering bootcamps through full builds for clients like Amazon and Starbucks; Theo plans to likely use them for T3 Chat mobile."
+    }
+  ]
+}
