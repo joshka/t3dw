@@ -21,14 +21,15 @@ Read `DIGEST-RULES.md` before writing or changing any digest text, prompts or st
 
 ```sh
 pnpm pull [--limit N] [--refresh]   # yt-dlp: latest 30 uploads; new ones -> cache/subs, metadata (re-fetched for a week) -> data/videos/<id>.json
-pnpm segment [--force] [<id>...]   # transcripts -> data/segments/<id>.json (model via --model; Opus 5.5 is the agreed default)
-pnpm digest [--force] [<id>...]    # segments + transcript -> data/digests/<id>.json, newest first (Opus 5.5)
+pnpm segment [--force] [--batch] [<id>...]   # --batch: Message Batches API, half price; transcripts -> data/segments/<id>.json (model via --model; Opus 5.5 is the agreed default)
+pnpm digest [--force] [--batch] [<id>...]    # --batch as for segment; segments + transcript -> data/digests/<id>.json, newest first (Opus 5.5)
 pnpm arcs [--force] [--dry] [<slug>...]  # topic segments, oldest first -> data/arcs/<slug>.json "where things stand" (Opus 5.5)
 pnpm retag <slug>... [--dry] [-- <id>...]   # tag existing segments with topics added later (reads segment summaries, not transcripts)
 pnpm phrases                       # catchphrases (data/phrases.yaml) found in captions -> data/phrases.json, no model
 pnpm embed                         # segments -> embeddings in cache/index.db -> data/related.json (OpenAI)
 pnpm check [<id>...]               # free checks: schemas, segment coverage, digest shape, style rules, numbers/quotes vs captions, arc links/figures/staleness
 pnpm sync [--no-push] [--dry]      # the scheduled run: pull, segment, digest, check, commit each passing video, arcs, embed, build, push
+pnpm sync --limit 530 --since 2025-01-01 --skip-arcs --batch   # a backfill: segments and digests go through the Batch API (half price, results within 24h)
 pnpm sync --report                 # held videos and arcs, proposed topics, names the glossary lacks (--days N, default 7)
 pnpm sync --release <id> | --retry <id>   # publish a held video as it stands in cache/held/<id>/, or regenerate it
 pnpm build                         # Astro static build + Pagefind index into site/dist
