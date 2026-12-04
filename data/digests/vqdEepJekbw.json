@@ -1,0 +1,59 @@
+{
+  "id": "vqdEepJekbw",
+  "tldr": "Threat-analysis vendors blocked UploadThing and T3 Chat, and only Theo's fame got them unblocked.",
+  "watch": "<b>Skim 6:28–15:30</b> for the broken appeal forms and the Malwarebytes forum saga",
+  "summary": "Quad9 DNS blocked UploadThing's utfs CDN domain, and Quad9 support explained why within about 20 minutes on New Year's Eve. The VirusTotal list they pointed him to showed ThreatStop and G Data also flagged it, and both had appeal forms that couldn't be submitted on desktop. Weeks later Malwarebytes silently blocked the domain over one bad zip file and broke a customer's launch, and the only appeal route was a public phpBB forum thread. Akamai then flagged T3 Chat as malware because its domain was recently registered. Theo says these vendors never block popular services but freely block startups, so only 20-year incumbents or famous founders can get fixes, and he thinks they should go out of business.",
+  "points": [
+    {
+      "t": 166,
+      "lead": "Quad9 blocked UploadThing's CDN.",
+      "text": "File links failed until a VPN showed his new DNS was blocking the utfs domain",
+      "detail": "He'd switched to Quad9 because it had the lowest latency from SF. Quad9 lets you look up whether a domain is blocked and by which sources."
+    },
+    {
+      "t": 270,
+      "lead": "Quad9 support was excellent.",
+      "text": "Reply in about 20 minutes on New Year's Eve, explaining the public suffix list",
+      "detail": "UploadThing couldn't qualify for the list because it uses paths per user instead of per-user subdomains. Support also linked the threat identifier and VirusTotal's vendor list."
+    },
+    {
+      "t": 388,
+      "lead": "ThreatStop's appeal form never worked.",
+      "text": "Errored on every browser, OS, ISP and VPN he tried",
+      "detail": "A viewer finally submitted it via Firefox mobile on an old phone on AT&T."
+    },
+    {
+      "t": 444,
+      "lead": "G Data's form only works on mobile.",
+      "text": "The desktop form kept skipping steps, so he reached them via LinkedIn",
+      "detail": "The mobile viewport renders a different form that works. He emailed them posing as press, and the fix still took 3 days."
+    },
+    {
+      "t": 607,
+      "lead": "Malwarebytes silently blocked UploadThing.",
+      "text": "A customer's launch broke, despite executables already being blocked on the free tier",
+      "detail": "Seeing block info requires installing the app and a subscription. False positives can only be reported in a public forum thread."
+    },
+    {
+      "t": 760,
+      "lead": "Tagging staff got it unblocked.",
+      "text": "He found online staff on the phpBB forum and mentioned his 200,000 Twitter followers",
+      "detail": "The cause was one zip file nobody had reported to them. The unblock came over two hours after his post, and the client manifest update took another day ([14:40](https://youtu.be/vqdEepJekbw?t=880))."
+    },
+    {
+      "t": 930,
+      "lead": "Akamai flagged T3 Chat as malware.",
+      "text": "Only because the domain was recently registered, found out via a follower's Slack contact",
+      "detail": "T3 Chat hosts no user content at all."
+    },
+    {
+      "t": 1019,
+      "lead": "Vendors only punish small companies.",
+      "text": "Blocking S3 would anger customers, so startups take the blame instead",
+      "detail": "He takes full ownership toward UploadThing customers and says the team is rebuilding file resolution so this can't happen. Without his audience, \"we would have just been screwed\"."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
