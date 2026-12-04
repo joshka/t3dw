@@ -1,0 +1,300 @@
+{
+  "video": {
+    "id": "VEByHg_aFPI",
+    "title": "Vercel put out a model (it's really good at frontend)",
+    "url": "https://youtu.be/VEByHg_aFPI",
+    "date": "2025-05-25",
+    "duration": 1040,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The V0 model launch"
+      },
+      {
+        "start": 107,
+        "title": "Testing V0 in T3 Chat"
+      },
+      {
+        "start": 258,
+        "title": "Features and capabilities"
+      },
+      {
+        "start": 326,
+        "title": "Strategic motivation"
+      },
+      {
+        "start": 681,
+        "title": "The hierarchy of AI output"
+      },
+      {
+        "start": 973,
+        "title": "Market context and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Vercel releases its own v0 model",
+      "summary": "v0 by Vercel released its own model via API on the night of the 21st, likely refined on v0's code outputs and thumbs up/down feedback. Theo thinks the late-night drop was timed to land just before Claude 4. He notes he is not paid by Vercel.",
+      "kind": "intro",
+      "topics": [
+        "other-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "v0",
+        "Vercel",
+        "Claude 4"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "The v0 model drop was timed to land right before the Claude 4 release so it would still get attention.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 251,
+      "title": "Testing v0 model against Claude 4 and GPT-4.1",
+      "summary": "Theo wired the model into a dev build of T3 Chat using Vercel's OpenAI helper from the AI SDK, since there was no dedicated provider yet. Claude 4 Sonnet had produced the best fake T3 Chat homepage among earlier tests and GPT-4.1 one of the worst; v0's output handled responsiveness best and was 586 lines against 106 and 322 for others.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "v0",
+        "T3 Chat",
+        "AI SDK",
+        "Claude 4 Sonnet",
+        "Claude 4 Opus",
+        "o4-mini",
+        "GPT-4.1",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 160,
+          "text": "Claude 4 Sonnet produced the best-looking homepage in his earlier model tests.",
+          "kind": "claim"
+        },
+        {
+          "t": 204,
+          "text": "v0's model handled responsive layout better than all the other models tested by a wide margin.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 251,
+      "end": 341,
+      "title": "v0 model's stated features",
+      "summary": "Vercel lists framework-aware completions for Next.js and Vercel, autofix of common issues during generation, quick edit that streams inline diffs, text and image input, and OpenAI chat completions compatibility. Asked to generate an image, it says it cannot.",
+      "kind": "demo",
+      "topics": [
+        "other-models",
+        "web-dev"
+      ],
+      "things": [
+        "v0",
+        "Vercel",
+        "Next.js",
+        "Svelte"
+      ],
+      "claims": [
+        {
+          "t": 319,
+          "text": "Despite being labeled multimodal, the v0 model cannot generate images.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 341,
+      "end": 454,
+      "title": "Curated data and Vercel's newer features",
+      "summary": "General models lack taste, and curated data is becoming more valuable than more data, as with DeepSeek R1 training on other models' outputs. Theo guesses Vercel wants a model that understands server components, SSE streaming and the AI SDK, which current models handle poorly.",
+      "kind": "point",
+      "topics": [
+        "other-models",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "DeepSeek R1",
+        "AI SDK",
+        "React",
+        "Tailwind",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 362,
+          "text": "DeepSeek R1 was almost certainly trained on outputs of other models.",
+          "kind": "claim"
+        },
+        {
+          "t": 410,
+          "text": "Current models don't know how to use Vercel's newer features like server components and the AI SDK well.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 454,
+      "end": 566,
+      "title": "Feedback data and independence from Anthropic",
+      "summary": "Apps built on third-party models can't feed thumbs up/down back into the model, while OpenAI can. Vercel has generation and feedback data, and wants to avoid relying on Anthropic, which won't lower prices or add image generation and better structured outputs.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "anthropic-models"
+      ],
+      "things": [
+        "Vercel",
+        "v0",
+        "Anthropic",
+        "OpenAI",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 543,
+          "text": "Anthropic shows no interest in lowering prices or adding features like image generation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 566,
+      "end": 675,
+      "title": "Using v0's model inside Cursor and other editors",
+      "summary": "Guillermo pitched bringing v0's brain to VS Code, Cursor, Windsurf and Codex CLI. Theo used to copy T3 Chat components into v0 for redesigns and paste them back, and sees the model as Vercel's hedge since no single vibe coding tool will win.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "ai-business"
+      ],
+      "things": [
+        "v0",
+        "Cursor",
+        "VS Code",
+        "Windsurf",
+        "Codex CLI",
+        "Bolt",
+        "shadcn/ui",
+        "Tailwind",
+        "Guillermo Rauch"
+      ],
+      "claims": [
+        {
+          "t": 632,
+          "text": "No one vibe coding tool will win, so Vercel needs its model usable elsewhere.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 675,
+      "end": 834,
+      "title": "Model, system prompt, tools, user prompt pipeline",
+      "summary": "Output quality flows from the model, then the system prompt (T3 Chat's is shown and not hidden), then tools, then the user prompt. Tool calls drove Claude 3.5's success and are how OpenAI's image gen fixes lighting, hands and text.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "model-comparisons"
+      ],
+      "things": [
+        "T3 Chat",
+        "Cursor",
+        "Claude 3.5 Sonnet",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 698,
+          "text": "System prompts are no longer secret sauce and many companies now publish them.",
+          "kind": "claim"
+        },
+        {
+          "t": 788,
+          "text": "Claude 3.5's big win was being great at tool calls.",
+          "kind": "claim"
+        },
+        {
+          "t": 810,
+          "text": "OpenAI's image generation relies heavily on tool calls rather than pure diffusion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 967,
+      "title": "Cursor investment and why Vercel moved to models",
+      "summary": "Theo discloses he is an investor in Cursor and has no financial tie to Vercel. Tool calling is now crowded by labs and Cursor, and system prompts are commoditized, so Vercel moved down to the model layer where it has data.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Vercel",
+        "v0",
+        "OpenAI",
+        "Anthropic",
+        "Aider",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 901,
+          "text": "A good system prompt alone won't make a business successful anymore.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 967,
+      "end": 1050,
+      "title": "Model name, Claude 4 context and price",
+      "summary": "The model identifier ends in -md for medium, Tailwind-style. Anthropic opened its Claude 4 launch calling Opus 4 the world's best coding model, showing the space's value. Theo is worried by the price and may add it to T3 Chat as bring-your-own-key or premium.",
+      "kind": "outro",
+      "topics": [
+        "other-models",
+        "t3-code"
+      ],
+      "things": [
+        "v0",
+        "Claude Opus 4",
+        "Anthropic",
+        "T3 Chat",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1014,
+          "text": "If added to T3 Chat it would likely require bring your own key or premium messages due to cost.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 834,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo states he is an investor in Cursor while discussing tool calls in AI editors."
+    }
+  ]
+}
