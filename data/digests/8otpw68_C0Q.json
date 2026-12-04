@@ -1,0 +1,65 @@
+{
+  "id": "8otpw68_C0Q",
+  "tldr": "Gemini 2.0 Flash matches Claude-level quality at a fraction of the price, so Theo made it free in T3 Chat.",
+  "watch": "<b>Skim 5:22–12:30</b> for the pricing, context and search",
+  "summary": "Google released Gemini 2.0 Flash at 10 cents per million input tokens and 40 cents out, plus Flash-Lite at 7 cents in and 30 cents out. Both are cheaper than 4o mini and DeepSeek, while quality approaches Claude 3.5 Sonnet and the reasoning models. Gemini 2.0 also has a 1 million token context, takes images, video and audio, and can run Google search itself without custom tools. Theo credits Google's own TPUs and says owning data, models and chips makes Google the Apple of AI, though Vertex is miserable to use. He made Flash free in T3 Chat and hopes OpenAI and Anthropic cut prices in response.",
+  "points": [
+    {
+      "t": 228,
+      "lead": "Most other models cost far more.",
+      "text": "4o is $2.50 in and $10 out, Claude 3.5 Sonnet $3 in and $15 out",
+      "detail": "4o mini is 15 cents in and 60 cents out, DeepSeek V3 27 cents and $1.10, R1 55 cents in. o1 is about 100 times the cost of 4o mini."
+    },
+    {
+      "t": 322,
+      "lead": "Flash is the new cheapest quality model.",
+      "text": "10 cents in, 40 cents out, and Flash-Lite at 7 cents in, 30 cents out",
+      "detail": "He says Flash meets or beats Claude while costing almost a 40th as much for output tokens, and the worry about DeepSeek \"is kind of gone now\" ([8:24](https://youtu.be/8otpw68_C0Q?t=504))."
+    },
+    {
+      "t": 368,
+      "lead": "A million tokens of context.",
+      "text": "Most models have 128k, Claude, o1 and o3-mini 200k, so a whole codebase fits",
+      "detail": "With a million tokens you can skip building a RAG layer. Pro is in early access with 2 million."
+    },
+    {
+      "t": 525,
+      "lead": "Flash Thinking is fast.",
+      "text": "Solved Advent of Code 2021 day 5 in Python in about 8 seconds including reasoning",
+      "detail": "It's free but limited to 10 requests a minute in AI Studio, and can't go in T3 Chat until pricing is known. DeepSeek's official API had been down for eight days."
+    },
+    {
+      "t": 639,
+      "lead": "Search is built in.",
+      "text": "Flash can run Google search itself, other models need tools built on services like Browserbase",
+      "detail": "This was the main reason he looked at Gemini, since T3 Chat users want search. Flash-Lite also takes text, images, video and audio."
+    },
+    {
+      "t": 751,
+      "lead": "Google's own chips explain the price.",
+      "text": "New TPUs give 3x faster inference throughput and 4x better training performance",
+      "detail": "Groq is faster at over 3,000 tokens per second versus about 70 for GPT-4o, but has 32k context or less and depends on other labs' models ([13:39](https://youtu.be/8otpw68_C0Q?t=819))."
+    },
+    {
+      "t": 937,
+      "lead": "Google is the Apple of AI.",
+      "text": "It owns the data, model development and chips, but has terrible dashboards",
+      "detail": "He wants Google to sunset Vertex. AI Studio is decent."
+    },
+    {
+      "t": 1005,
+      "lead": "Skip Vertex, use AI Studio.",
+      "text": "With an AI Studio key, Vercel's AI SDK adds Gemini in a few lines",
+      "detail": "Vertex needs client credentials and a private key JSON, and getting its auth working took him a day."
+    },
+    {
+      "t": 1141,
+      "lead": "He hopes rivals cut prices.",
+      "text": "OpenAI and Anthropic charge 10 to 100 times more than Google",
+      "detail": "Flash is free in T3 Chat, Flash-Lite is under experimental models, and more messages cost $8 a month."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
