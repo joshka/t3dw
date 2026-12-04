@@ -1,0 +1,71 @@
+{
+  "id": "xFVh9beupwo",
+  "tldr": "Theo moved T3 Chat to Convex, his fourth database, and says it met every requirement he had.",
+  "watch": "<b>Skim 23:42–30:41</b> for the streaming design, <b>60:44–65:02</b> for the bug's root cause",
+  "summary": "T3 Chat started local-first on IndexedDB via Dexie, synced through Upstash Redis and then PlanetScale as opaque SuperJSON blobs, and Theo kept fighting deletes, Safari race conditions and client-side migrations. He wanted one schema, the server as source of truth, good signed-out support, and a data layer his team could change without him. He rejected Zero as too much code and picked Convex. The server now streams SSE to the client for display while writing chunked updates to Convex every 500 ms. His Friday 11:39 p.m. launch trapped users in a migration loop, which he traced after four days to old OpenAuth sessions from T3 Chat's first two weeks with a different subject ID format. He says Convex will be cheaper and more reliable, and he would start on it if starting over.",
+  "points": [
+    {
+      "t": 437,
+      "lead": "The old schema was blobs.",
+      "text": "PlanetScale rows held a SuperJSON string, the real shape lived in client Dexie code",
+      "detail": "Delete persistence was rewritten five or six times and deleted threads still came back. SuperJSON probably meant storing 4x more data than needed."
+    },
+    {
+      "t": 668,
+      "lead": "He wanted the server in charge.",
+      "text": "Off IndexedDB, one schema, optimistic updates, signed-out support, resumable streams, an unblocked team",
+      "detail": "Refreshing during an R1 generation lost the message because the client wrote it to the DB. Users also edited local storage hoping to get Claude for free."
+    },
+    {
+      "t": 1100,
+      "lead": "Zero was rejected.",
+      "text": "Needed Postgres, self-hosted websockets, and schema and permissions defined in several places",
+      "detail": "Looking at the zbugs example, he says it has improved but would still be another giant pile of code to maintain."
+    },
+    {
+      "t": 1590,
+      "lead": "Per-token sync sends quadratic data.",
+      "text": "Convex resends the whole query result on each update, so he streams SSE and writes chunks",
+      "detail": "The client renders tokens from SSE optimistically, while the server writes to Convex every half second. Refreshing mid-generation now recovers the message ([28:01](https://youtu.be/xFVh9beupwo?t=1681))."
+    },
+    {
+      "t": 1841,
+      "lead": "Glue code got deleted.",
+      "text": "Title updates went from custom SSE events into Dexie to one server-side Convex mutation",
+      "detail": "The old create-message file was 619 lines and the new one is under half that. Queries track what they read, so clients update with no extra sync code ([39:07](https://youtu.be/xFVh9beupwo?t=2347))."
+    },
+    {
+      "t": 2393,
+      "lead": "It was really a rewrite.",
+      "text": "140+ commits, 5,200 lines added, 3,300 removed, one four-hour merge conflict across 30-something files",
+      "detail": "Forking now runs on the server and is no longer instant."
+    },
+    {
+      "t": 3029,
+      "lead": "Friday night launch looped users.",
+      "text": "Users saw migration complete over and over, so he reverted",
+      "detail": "Friday night is T3 Chat's lowest traffic, which limited the damage. Along the way he found Brave turns cookies with max-age but no expires into session cookies, and his posting got a Brave websocket bug open since 2021 fixed."
+    },
+    {
+      "t": 3644,
+      "lead": "The bug was in OpenAuth.",
+      "text": "Sessions from the first two weeks had a user-colon subject instead of the Google ID",
+      "detail": "A later OpenAuth version had fixed it, so no dev environment could reproduce it. User Leo spent over an hour sending logs. \"When I tell you guys to not roll your own off, I hope you [ __ ] listen.\""
+    },
+    {
+      "t": 3924,
+      "lead": "Search indexing buckled.",
+      "text": "About 50,000 rows a second of large messages overwhelmed Convex's full-text index, removed temporarily",
+      "detail": ""
+    },
+    {
+      "t": 4085,
+      "lead": "Resumable streams come next.",
+      "text": "A stream ID field on messages plus Vercel's resumable-stream package, about 10 lines",
+      "detail": "That would let him drop the 500 ms updates."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
