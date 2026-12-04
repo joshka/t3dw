@@ -1,0 +1,491 @@
+{
+  "video": {
+    "id": "hPPTrsUzLA8",
+    "title": "Anthropic is trying SO hard to fix MCP...",
+    "url": "https://youtu.be/hPPTrsUzLA8",
+    "date": "2025-12-02",
+    "duration": 2329,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why I dislike MCP"
+      },
+      {
+        "start": 75,
+        "title": "Sponsor: Graptile"
+      },
+      {
+        "start": 211,
+        "title": "The problem with MCP bloat"
+      },
+      {
+        "start": 328,
+        "title": "Anthropic's new features"
+      },
+      {
+        "start": 505,
+        "title": "Tool discovery and code use"
+      },
+      {
+        "start": 737,
+        "title": "New beta feature overview"
+      },
+      {
+        "start": 817,
+        "title": "Solving context pollution"
+      },
+      {
+        "start": 974,
+        "title": "Tool search implementation"
+      },
+      {
+        "start": 1076,
+        "title": "Prompt caching and discovery"
+      },
+      {
+        "start": 1218,
+        "title": "Deep dive into tool search"
+      },
+      {
+        "start": 1390,
+        "title": "Programmatic tool calling"
+      },
+      {
+        "start": 1558,
+        "title": "Efficiency of code execution"
+      },
+      {
+        "start": 1768,
+        "title": "Tool use examples"
+      },
+      {
+        "start": 1899,
+        "title": "Strategic feature layering"
+      },
+      {
+        "start": 2040,
+        "title": "The complexity of agentic AI"
+      },
+      {
+        "start": 2233,
+        "title": "Conclusion and Zed praise"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Intro to Anthropic's advanced tool use",
+      "summary": "Theo recalls his earlier video on why MCP sucks and introduces Anthropic's new advanced tool use features on the Claude developer platform, mocking Anthropic's engineering record like sending errors as status 200.",
+      "kind": "intro",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic",
+        "MCP",
+        "Claude developer platform"
+      ],
+      "claims": []
+    },
+    {
+      "start": 69,
+      "end": 207,
+      "title": "Greptile sponsor read",
+      "summary": "Sponsor read for Greptile AI code review. Theo uses it on all his open source repos, including a SnitchBench AI SDK upgrade PR, and won't merge below a confidence score of four.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "SnitchBench"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "Theo won't merge a PR if Greptile's confidence score is below four.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 207,
+      "end": 383,
+      "title": "MCP tool definitions bloat context",
+      "summary": "Every MCP tool definition sits in context on every step, so a Supabase MCP with tens of thousands of tokens rides along on unrelated front-end edits. Theo compares it to reading an entire dictionary for every lookup, making agents more expensive, slower and dumber.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "MCP",
+        "Supabase",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 314,
+          "text": "Bloating an agent with unused MCP context makes it more expensive, slower and dumber.",
+          "kind": "claim"
+        },
+        {
+          "t": 360,
+          "text": "Anthropic says tool definitions can consume 50,000+ tokens before the agent reads the request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 383,
+      "end": 521,
+      "title": "How tool calling turns resend history",
+      "summary": "Each tool call ends a model turn and the full history, including all tool definitions, is resent, so one user message can trigger many full requests. Theo describes an alternative some people use where a small cheap model picks the tools for each step.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 475,
+          "text": "Large tool definitions get included in every subsequent request, sometimes hundreds or thousands per user prompt.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 521,
+      "end": 723,
+      "title": "Code execution beats chained tool calls",
+      "summary": "Letting the agent write code against an SDK lets it chain lookups and filter results in one pass instead of multiple full inference turns. Theo uses a boiled-eggs kitchen analogy and notes Anthropic, Cloudflare and he agree on calling tools from code.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic",
+        "Cloudflare",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 677,
+          "text": "Filtering data with an LLM is wasteful when two lines of code would do it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 723,
+      "end": 835,
+      "title": "Three new features and Daytona aside",
+      "summary": "Anthropic releases a tool search tool, programmatic tool calling and tool use examples. Theo recommends Daytona for running code sandboxes yourself, mocks Anthropic's universal standards record including MCP's auth standard, and calls the features duct tape on a bad standard.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Daytona",
+        "Anthropic",
+        "Claude for Excel",
+        "Ben"
+      ],
+      "claims": [
+        {
+          "t": 745,
+          "text": "Daytona is the easiest and most reliable way to set up code execution sandboxes for agents.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 791,
+          "text": "MCP's auth standard was never used in production and Anthropic is moving off it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 835,
+      "end": 988,
+      "title": "MCP needs servers and token overhead numbers",
+      "summary": "Theo complains MCP assumes stateful long connections and is hard to run serverless. Anthropic's example of GitHub, Slack, Sentry, Grafana and Splunk servers uses 58 tools and 55,000 tokens, Jira adds 17,000, and they've seen up to 134K; similar names cause wrong tool selection.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "GitHub",
+        "Slack",
+        "Sentry",
+        "Grafana",
+        "Splunk",
+        "Jira",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 900,
+          "text": "58 tools across five MCP servers consume 55,000 tokens before the conversation starts.",
+          "kind": "claim"
+        },
+        {
+          "t": 856,
+          "text": "MCP is very hard to implement on the server side and unsuited to serverless.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 988,
+      "end": 1077,
+      "title": "Tool search tool results and mechanics",
+      "summary": "Tool search gives an 85% token reduction; Opus 4 rose from 49% to 74% and Opus 4.5 from 79.5% to 88.1% on MCP evals. Tools marked defer loading are found via search and expanded into context on demand.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 4",
+        "Opus 4.5"
+      ],
+      "claims": [
+        {
+          "t": 1011,
+          "text": "Removing tool bloat made Opus 4 roughly as good as Opus 4.5 at tool calling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1077,
+      "end": 1258,
+      "title": "Prompt caching and injection concerns",
+      "summary": "Theo explains prompt caching: any change near the top of context invalidates the cache, which is why per-step system prompt edits fail. Anthropic adds discovered tools into message history instead, which Theo thinks opens room for prompt injection of fake tool definitions.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "security"
+      ],
+      "things": [
+        "OpenAI",
+        "Gemini",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1165,
+          "text": "OpenAI and Gemini cache automatically while Anthropic makes you do it manually.",
+          "kind": "claim"
+        },
+        {
+          "t": 1235,
+          "text": "Putting tool definitions in message history creates prompt injection risk.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1258,
+      "end": 1391,
+      "title": "Tool search implementation and when to use it",
+      "summary": "Anthropic provides regex and BM25 search tools plus custom ones; Theo jokes the word tool appears 196 times on the page. Use it when definitions exceed 10k tokens or there are more than 10 tools; it adds one extra turn.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1391,
+      "end": 1506,
+      "title": "Programmatic tool calling and context pollution",
+      "summary": "Traditional tool calls dump full results like a 10MB log or every user record into context; code can filter to the five admin users. Theo notes Kent C. Dodds wrote about dynamic tool discovery before July.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Kent C. Dodds"
+      ],
+      "claims": [
+        {
+          "t": 1460,
+          "text": "Anthropic is slow; MCP-savvy people recognized this problem long ago.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1506,
+      "end": 1688,
+      "title": "TOON benchmark shows lookup failure rates",
+      "summary": "In the TOON per-model accuracy benchmark, GPT-5 Nano hits 90.9% on large data lookups while Haiku 4.5 peaks at 59.8%. Theo argues code filters have zero failure rate, so letting models write code is far more reliable.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "TOON",
+        "GPT-5 Nano",
+        "Haiku 4.5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1553,
+          "text": "Haiku 4.5 has about a 40% lookup failure rate on large data sets.",
+          "kind": "claim"
+        },
+        {
+          "t": 1666,
+          "text": "Models are much smarter when allowed to write and execute code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1688,
+      "end": 1780,
+      "title": "Python versus TypeScript for tool code",
+      "summary": "Theo criticizes Anthropic switching to Python from Cloudflare's TypeScript approach, citing Tencent's AutoCode Benchmark where Opus 4.1 scored 42.3 on Python, 42.9 on JavaScript and 47.7 on TypeScript. He lists the when-to-use guidance.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "anthropic-models"
+      ],
+      "things": [
+        "Tencent",
+        "AutoCode Benchmark",
+        "Opus 4.1",
+        "Cloudflare",
+        "Python",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1734,
+          "text": "Anthropic should stop doing everything in Python to make its models better at code.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1780,
+      "end": 1897,
+      "title": "Tool use examples for JSON schemas",
+      "summary": "Schemas can't express formats or conventions, like date formats or ID prefixes in a support ticket API, so Anthropic adds input examples. They raised accuracy from 72% to 90% on complex parameters; Theo finds the examples thin and suggests going back to code.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "JSON Schema"
+      ],
+      "claims": [
+        {
+          "t": 1874,
+          "text": "Tool use examples improved accuracy from 72% to 90% on complex parameter handling.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1897,
+      "end": 2079,
+      "title": "Best practices critique and engineers writing",
+      "summary": "Theo argues programmatic tool calling contradicts tool search and examples rather than complementing them, says AI tooling is getting more complex than writing code, and mocks the idea that engineers will write good concise tool descriptions instead of LLM-generated ones.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "engineering-careers"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1964,
+          "text": "Programmatic tool calling is an alternative to tool search and tool use examples, not complementary.",
+          "kind": "claim"
+        },
+        {
+          "t": 2056,
+          "text": "Developers will let LLMs write tool descriptions, making things worse.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2079,
+      "end": 2238,
+      "title": "Diagramming all the MCP layers",
+      "summary": "Theo diagrams data, MCP server, definition, examples, tool search, sandbox VM, Python code and system prompt hints, saying it has more layers than TypeScript to JavaScript to V8 to C++. MCP lacks a used output schema, so return types must be written by hand.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "TypeScript",
+        "V8"
+      ],
+      "claims": [
+        {
+          "t": 2192,
+          "text": "MCP's optional output schema is rarely used, so programmatic calls need manually written return types.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2238,
+      "end": 2306,
+      "title": "LLMVM, ACP and Anthropic buying Zed",
+      "summary": "Theo notes LLMVM as another layer, and after a chatter says ACP beats MCP, he suggests Anthropic should acquire Zed, praising the Zed team's understanding of developer experience.",
+      "kind": "tangent",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "LLMVM",
+        "ACP",
+        "Zed",
+        "AI Code King"
+      ],
+      "claims": [
+        {
+          "t": 2260,
+          "text": "Anthropic should acquire Zed.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2306,
+      "end": 2335,
+      "title": "Outro",
+      "summary": "The article ends by introducing agent skills and Theo ends the video before going further.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Agent Skills"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Uses it on all his open source repos; won't merge below confidence score four, and it caught an issue on his SnitchBench PR he learned from."
+    }
+  ]
+}
