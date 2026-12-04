@@ -1,0 +1,65 @@
+{
+  "id": "2r8xT1ORZ5k",
+  "tldr": "After a week of early access, Theo finds GPT-5.1 about as good as GPT-5 and oddly inconsistent for code.",
+  "watch": "<b>Skim 9:49–26:15</b> for the coding tests",
+  "summary": "Others praised GPT-5.1, citing 5.1 Codex edging Sonnet 4.5 on SWE-bench at a fraction of the cost. After a week of early API access, Theo found it about as good as GPT-5, sometimes faster and sometimes worse. In the Codex CLI it used npm despite a bun lockfile and made edits by running Perl regexes, with runs of 12 to 30 minutes. In Cursor it hung on dev servers, and in side-by-side tests most models failed while Haiku 4.5 got the token highlighting task right once. 5.1 high did complete his AI SDK v5 migration of SnitchBench using a plan-then-implement flow. He'll keep 5.1 high as his planning model but calls it a small, inconsistent upgrade.",
+  "points": [
+    {
+      "t": 226,
+      "lead": "Benchmark gain is tiny, cost drop is big.",
+      "text": "5.1 Codex scores 70.4 vs Sonnet's 69.8 on SWE-bench, far cheaper but over twice as slow",
+      "detail": "Reasoning effort now scales with task difficulty, so simple tasks use few tokens. Codex Mini reaches 71 TPS ([5:42](https://youtu.be/2r8xT1ORZ5k?t=342))."
+    },
+    {
+      "t": 387,
+      "lead": "No-reasoning mode and 24-hour caching.",
+      "text": "5.1 with reasoning off might replace GPT-4.1 for his Cmd+K edits",
+      "detail": "OpenAI's prompt cache now lasts 24 hours, which he plans to turn on for T3 Chat. He ranks Anthropic last among major labs for API caching."
+    },
+    {
+      "t": 463,
+      "lead": "Writing is better over the API.",
+      "text": "Fewer bullet points and simpler answers in T3 Chat than on chatgpt.com",
+      "detail": "He tested the Java defense and spilled-coffee prompts and suspects the ChatGPT system prompt is the cause."
+    },
+    {
+      "t": 589,
+      "lead": "Skatebench dropped to 81%.",
+      "text": "Down from 99%, from a single run",
+      "detail": ""
+    },
+    {
+      "t": 702,
+      "lead": "Codex CLI edits via Perl regexes.",
+      "text": "Used npm despite a bun lockfile, wrote Tailwind v3 configs, runs took 12 to 30 minutes",
+      "detail": "5.1 Codex initially wasn't available on his Pro account; OpenAI fixed it after recording. The image gen studio test finished in 1:25 and looked slightly better than GPT-5, but back to overusing cards ([12:49](https://youtu.be/2r8xT1ORZ5k?t=769))."
+    },
+    {
+      "t": 837,
+      "lead": "Odd command behavior in Cursor.",
+      "text": "Echoed noop into /dev/null and twice hung on a non-terminating dev server",
+      "detail": "The other models running in parallel worktrees all finished."
+    },
+    {
+      "t": 948,
+      "lead": "5.1 high did the AI SDK v5 migration.",
+      "text": "5.1 Codex's three-step plan failed repeatedly, 5.1 high fast's seven-step plan worked",
+      "detail": "It's the first time any model finished this upgrade with plan-then-implement. He stresses a reroll could go either way."
+    },
+    {
+      "t": 1151,
+      "lead": "Only Haiku 4.5 got token highlighting right.",
+      "text": "Seven models in Cursor worktrees, most crashed or broke formatting",
+      "detail": "\"I've never been so anti-benchmark pilled.\" On a Tailwind v4 fix, no model added the Vite plugin until he specified v4, and then only 5.1 Codex got it, once ([22:19](https://youtu.be/2r8xT1ORZ5k?t=1339))."
+    },
+    {
+      "t": 1575,
+      "lead": "5.1 high is his planning model.",
+      "text": "Plans with 5.1 high, executes with fast models like Composer 1 or 5.1 Codex Mini",
+      "detail": "He was hoping for a bigger jump and finds the inconsistency frustrating."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
