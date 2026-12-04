@@ -1,0 +1,71 @@
+{
+  "id": "eoqpXbe8dyA",
+  "tldr": "Theo and tRPC's Alex paid for an audit that led to a TypeScript 5.9 caching fix for deep inference.",
+  "watch": "<b>Skim 12:24–20:50</b> for the cache bug and benchmarks",
+  "summary": "Big Zod and tRPC codebases make the TypeScript server lag or crash, so Theo and Alex, tRPC's creator, paid ArkType's David to audit tRPC performance. David found little wrong in tRPC and instead found TypeScript's cache breaking on deeply nested mapped types. Andarist wrote a PR adding a mapper cache, which halved check time in tRPC repos and cut instantiations by 78%, and Anders Hejlsberg accepted it. It shipped in the TypeScript 5.9 beta alongside expandable hovers, a configurable hover length and a minimal tsc --init. Theo sent $3,000 to ArkType and extra money to Andarist, and calls 5.9 an underrated release.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "The TS server keeps falling over.",
+      "text": "In big Zod and tRPC codebases he restarts it constantly because of heavy inference",
+      "detail": ""
+    },
+    {
+      "t": 447,
+      "lead": "Nested tRPC routers force full reinference.",
+      "text": "Every change reinfers the whole router chain, an n×n style problem",
+      "detail": "T3 Chat's router has sub-routers for billing, account services and auth, with no type annotations anywhere. Inputs come from validators and return types are inferred."
+    },
+    {
+      "t": 744,
+      "lead": "The bug was in TypeScript's cache.",
+      "text": "Project references didn't help, and caching broke on deeply nested mapped types",
+      "detail": "David found only small tRPC issues, then showed the cache problem to Andarist, who opened two PRs. Building the cache key required running the instantiation, so the cache could never skip the work ([14:40](https://youtu.be/eoqpXbe8dyA?t=880))."
+    },
+    {
+      "t": 925,
+      "lead": "Check time halved in tRPC repos.",
+      "text": "Merge chains 50 deep now type check, where 15 to 25 was the limit before",
+      "detail": "Most of the PR's diff is tests. The real change adds an active mapper cache in the giant checker file."
+    },
+    {
+      "t": 1059,
+      "lead": "Instantiations cut by 78%.",
+      "text": "In a tRPC repo the branch brought instantiations down to 817K, about half",
+      "detail": "In the attest benchmark, adding one value to a merge took instantiations from 59,000 to 177,000, then 531,000. Hejlsberg called the approach hacky but agreed after seeing the microbenchmarks ([19:13](https://youtu.be/eoqpXbe8dyA?t=1153))."
+    },
+    {
+      "t": 1250,
+      "lead": "He paid the maintainers.",
+      "text": "$3,000 to ArkType and an extra payment to Andarist on top of $50 a month",
+      "detail": ""
+    },
+    {
+      "t": 1295,
+      "lead": "The 5.9 beta is safe to use.",
+      "text": "Minimal tsc --init with noUncheckedIndexedAccess on, import defer, node20 mode, DOM API summaries",
+      "detail": "He says to avoid the nightlies. The DOM hover summaries came from Adam Nagy, a non-Microsoft contributor."
+    },
+    {
+      "t": 1456,
+      "lead": "Expandable hovers are the best change.",
+      "text": "Hover types like options expand in place, though it didn't work in his VS Code",
+      "detail": "It's in preview and probably needs VS Code Insiders. He plans to push Cursor to adopt it."
+    },
+    {
+      "t": 1576,
+      "lead": "Hover truncation is now configurable.",
+      "text": "Max hover length can be raised or disabled; he also recommends Pretty TypeScript Errors",
+      "detail": "That extension renders errors as an SVG icon to get around VS Code limits and links to Matt Pocock's TS Error Translator."
+    },
+    {
+      "t": 1711,
+      "lead": "Fewer closures, up to 11% faster.",
+      "text": "Avoiding closure creation in file existence checks sped up some large projects",
+      "detail": "The Go port will become TypeScript 7. He praises the team for merging the cache change during that rewrite."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
