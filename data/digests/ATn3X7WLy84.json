@@ -1,0 +1,65 @@
+{
+  "id": "ATn3X7WLy84",
+  "tldr": "Theo likes Josh Tried Coding's JStack but is sticking with T3 Stack and tRPC.",
+  "watch": "<b>Skim 12:40–28:00</b> for the JStack walkthrough and verdict",
+  "summary": "Josh Tried Coding released JStack, a Next.js stack inspired by T3 Stack that runs a Hono router inside a Next.js catch-all API route. Josh wanted state management independent of React Query, which tRPC couples to tightly. Theo disagrees, and shows that a bespoke backend procedure beats merging two queries in React. JStack's router code is nearly identical to Create T3 App's tRPC setup. Julius points out its client is effectively tRPC's vanilla client. Theo finds it loses typed invalidation, command-click to the backend and request batching. He calls it a good minimal option but will keep using tRPC.",
+  "points": [
+    {
+      "t": 176,
+      "lead": "Scaffolding has rough edges.",
+      "text": "No git init, a yarn lock and a Wrangler file included by default",
+      "detail": "The homepage promises end-to-end type-safe Next.js apps, had 1,318 stars and offers an llms.txt for editors like Cursor."
+    },
+    {
+      "t": 366,
+      "lead": "Josh wanted to drop React Query coupling.",
+      "text": "Theo prefers tRPC's React Query binding as a dumb mirror of server state",
+      "detail": ""
+    },
+    {
+      "t": 692,
+      "lead": "Combine data on the server.",
+      "text": "A single 'hello plus latest' procedure removes all front-end merging code",
+      "detail": "Merging two useQuery calls in React means managing state in React, and a manual async version loses parallel fetching and batching ([7:14](https://youtu.be/ATn3X7WLy84?t=434))."
+    },
+    {
+      "t": 831,
+      "lead": "JStack is a tribute to tRPC.",
+      "text": "Routers, procedures and Zod input look almost identical to Create T3 App",
+      "detail": "Responses must go through c.superjson so dates and BigInts survive. Theo calls it \"Josh RPC\" and says he'd wanted a more minimal tRPC alternative."
+    },
+    {
+      "t": 1150,
+      "lead": "It's effectively tRPC's vanilla client.",
+      "text": "Julius notes the client lacks React Query bindings, which tRPC can also expose",
+      "detail": "Theo says the package with middleware, Zod validation and websockets is simpler to set up than tRPC was before Create T3 App. Having both C and CTX contexts is confusing."
+    },
+    {
+      "t": 1314,
+      "lead": "Manual query keys can silently break.",
+      "text": "A mistyped key on invalidation gives no type error, tRPC's typed invalidate avoids this",
+      "detail": ""
+    },
+    {
+      "t": 1424,
+      "lead": "No command-click to the backend.",
+      "text": "Theo calls jumping from frontend call to procedure a table-stakes feature",
+      "detail": ""
+    },
+    {
+      "t": 1540,
+      "lead": "No request batching.",
+      "text": "Each query fires a separate GET because the client doesn't own resolution",
+      "detail": "He accepts batching is a band-aid, but says codebases with more than five people need it unless they use Relay-style compiled fetching."
+    },
+    {
+      "t": 1677,
+      "lead": "He's staying with tRPC.",
+      "text": "JStack suits people who want a vanilla client and can lose command-click",
+      "detail": "He's waiting on the next tRPC release with server component support."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
