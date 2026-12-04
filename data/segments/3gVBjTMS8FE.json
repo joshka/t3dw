@@ -1,0 +1,503 @@
+{
+  "video": {
+    "id": "3gVBjTMS8FE",
+    "title": "My chaotic journey to find the right database",
+    "url": "https://youtu.be/3gVBjTMS8FE",
+    "date": "2025-02-19",
+    "duration": 3231,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The database dilemma"
+      },
+      {
+        "start": 176,
+        "title": "Local-first architecture"
+      },
+      {
+        "start": 643,
+        "title": "Exploring sync solutions"
+      },
+      {
+        "start": 1038,
+        "title": "Dexie and local sync"
+      },
+      {
+        "start": 1338,
+        "title": "Redis synchronization"
+      },
+      {
+        "start": 1956,
+        "title": "Migrating to PlanetScale"
+      },
+      {
+        "start": 2410,
+        "title": "The final database architecture"
+      },
+      {
+        "start": 2854,
+        "title": "Final conclusions"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Switching databases three times for T3 Chat",
+      "summary": "Theo says building a cohesive data model for a fast-changing, fast-growing app is hard, and that he effectively switched T3 Chat's database three times in 24 hours.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 177,
+      "title": "Clerk sponsor read",
+      "summary": "Clerk handles auth, sign-in, user profile and button components, account switching, organizations, MFA and SSO. It is free up to 10,000 users, counting only users who return 24 hours after signup.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk"
+      ],
+      "claims": []
+    },
+    {
+      "start": 177,
+      "end": 316,
+      "title": "ChatGPT's network-fetched sidebar",
+      "summary": "T3 Chat's data lives in a local Dexie file on the frontend. On chatgpt.com, scrolling the sidebar fetches more conversations with spinners up to 7 seconds, and a refresh shows five or six pop-in states.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "ChatGPT",
+        "Dexie"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "Other AI chat apps do too much on the server and too much on the client, producing a bad experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 316,
+      "end": 569,
+      "title": "Demo of T3 Chat's local IndexedDB data",
+      "summary": "In T3 Chat the sidebar fires no data requests; threads, messages, projects and search tokens live in IndexedDB and are exposed in the console. Deleted threads are marked status deleted, and signing in triggers one sync request returning about 90 KB, after which navigation and search work offline.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Dexie",
+        "IndexedDB",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 545,
+          "text": "With all data local, T3 Chat navigation and search work even with networking turned off.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 569,
+      "end": 707,
+      "title": "Local first vs real-time vs collaboration",
+      "summary": "T3 Chat needs a local in-browser database plus a server database for backup and multi-device sync. Theo argues local first, real-time sync and collaboration are three distinct specs that sync tools wrongly bundle together.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Replicache"
+      ],
+      "claims": [
+        {
+          "t": 661,
+          "text": "Tools marketed as local first usually imply real-time and collaboration, which are separate things.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 707,
+      "end": 913,
+      "title": "Trying Zero and its split schema",
+      "summary": "Zero from Rocicorp offers client-side queries over synced Postgres data with full-stack type safety. Theo found it required defining the schema separately in code, in handwritten SQL and in a permissions model, with matching migrations, and deploys could not avoid downtime.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zero",
+        "Rocicorp",
+        "Replicache",
+        "Postgres",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 754,
+          "text": "Zero forces you to split-brain your data definitions between client schema and SQL.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 913,
+      "end": 1027,
+      "title": "Zero's open source status corrected",
+      "summary": "Theo left Zero partly because he believed it was closed source and he wants to be able to fix his tools. Chat then showed parts of Zero and Replicache are Apache-licensed in a monorepo, which he admits he got wrong.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Zero",
+        "Rocicorp",
+        "Replicache"
+      ],
+      "claims": [
+        {
+          "t": 982,
+          "text": "Zero has open source parts that Rocicorp does not make easy to find.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1027,
+      "end": 1237,
+      "title": "Dexie as a wrapper over IndexedDB",
+      "summary": "Dexie is a minimal IndexedDB library around since about 2012 with old IE8-era support, defining tables and indexes over a key-value store. T3 Chat streams tokens by appending to a message row and letting useLiveQuery rerender, which needed heavy memoization and React Scan to avoid app-wide rerenders.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dexie",
+        "IndexedDB",
+        "React",
+        "React Scan",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1053,
+          "text": "IndexedDB's APIs are bad enough that you should not use them directly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1237,
+      "end": 1307,
+      "title": "Dexie Cloud pricing problems",
+      "summary": "Dexie Cloud is closed source; free tier allows 3 users and 100 MB, production costs 12 cents per user per month which would bankrupt T3 Chat at 300,000 users, on-prem is $3,500 and source code $8,000. It also leans on websockets.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dexie Cloud",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1307,
+      "end": 1445,
+      "title": "Redis v0 sync as one gzipped blob",
+      "summary": "The original sync superjson-encoded and gzipped the whole local database and stored it in a KV keyed by user ID. A test with 1,000 threads was about 200 KB, but users pasting 100,000-word messages hit 800 KB to 3 MB and broke it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Redis",
+        "SuperJSON",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1445,
+      "end": 1604,
+      "title": "TinyBase and Jazz rejected",
+      "summary": "TinyBase looked good but its sync is websockets or build-it-yourself. Theo tried rebuilding T3 Chat with Jazz the night before launch, but its CoValue model assumes a signed-in user root object and had no path for signed-out use, so he rage quit back to Dexie.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TinyBase",
+        "Jazz",
+        "Expo",
+        "Dexie"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1604,
+      "end": 1723,
+      "title": "Legend State prototype",
+      "summary": "Legend State from Jay Meistrich is a fast React-focused observable state library. Theo got a prototype working, but its sync was either tied to Keel/Supabase plugins or a rough CRUD plugin, and creators of TinyBase and Legend told him to build it himself.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "Legend State",
+        "TinyBase",
+        "Supabase"
+      ],
+      "claims": [
+        {
+          "t": 1699,
+          "text": "Every sync engine requires the same workarounds, like soft deletes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1723,
+      "end": 1885,
+      "title": "Why sync needs soft deletes",
+      "summary": "With two clients syncing the full dataset, a thread deleted on one gets synced back up by the other, so deletes must null the values and mark status deleted. Pulling whole tables also cost about 400 GB of traffic from 2 to 3 MB payloads.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1885,
+      "end": 2093,
+      "title": "Redis V1 with per-message keys",
+      "summary": "Sync V4 gave every message and thread its own Redis key via Next.js API routes and MSET, later chunked. Keys are prefixed with the user ID so client-generated thread IDs cannot overwrite another user's data.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Redis",
+        "Next.js",
+        "Legend State",
+        "Dexie"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2093,
+      "end": 2252,
+      "title": "Redis key explosion on Upstash",
+      "summary": "T3 Chat did about 70 GB of bandwidth in its first 3 weeks and another 40 GB in a day after the change, and keys jumped from 50,000 to almost a million in hours. Exported histories from heavy users showed Redis was wrong for fetching thousands of keys.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Upstash",
+        "Redis",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2183,
+          "text": "Redis is the wrong place if you need to select thousands of keys at a time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2252,
+      "end": 2416,
+      "title": "Moving to PlanetScale, with equity disclosed",
+      "summary": "Theo discloses a small equity stake in PlanetScale, a former sponsor built on Vitess. On the $30 per month base tier it handles up to 200 row reads per second with p50 at 7 ms and p95 under 50 ms.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Vitess",
+        "MySQL",
+        "YouTube",
+        "Slack",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2416,
+      "end": 2646,
+      "title": "KV-to-SQL migration with zero client changes",
+      "summary": "The new SQL schema stores messages and threads as rows with a JSON data column; images stay on UploadThing and Redis remains for rate limiting. The roughly 200-line PR backfills old KV data lazily with waitUntil and did not touch a single frontend file.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Drizzle",
+        "UploadThing",
+        "Vercel",
+        "Redis"
+      ],
+      "claims": [
+        {
+          "t": 2600,
+          "text": "Moving T3 Chat to SQL required no client changes because the client-server sync contract was already right.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2646,
+      "end": 2837,
+      "title": "Why not Turso, Supabase, Neon",
+      "summary": "Theo says Turso, Neon and Vercel Postgres don't handle this scale, SQLite-as-a-service doesn't scale, and Supabase hits connection limits with many lambdas. SingleStore scales but starts at $50 a month, leaving PlanetScale as his only confident choice.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Turso",
+        "Neon",
+        "Supabase",
+        "Vercel",
+        "SingleStore",
+        "PlanetScale",
+        "Drizzle"
+      ],
+      "claims": [
+        {
+          "t": 2721,
+          "text": "Supabase falls over quickly when many serverless functions connect to it.",
+          "kind": "claim"
+        },
+        {
+          "t": 2812,
+          "text": "PlanetScale is the only database that responds faster than Redis in serverless and scales better than self-hosted RDS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2837,
+      "end": 3024,
+      "title": "Conclusion: don't build local first",
+      "summary": "Theo says local first is rarely worth it since caching and prefetching gets 95% of the speed. He frames local first as a spectrum from T3 Chat through Linear to Figma, with needs too different for one tool.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Linear",
+        "Figma",
+        "Next.js",
+        "Dexie Cloud"
+      ],
+      "claims": [
+        {
+          "t": 2862,
+          "text": "Unless local first is a key differentiator, don't do it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3024,
+          "text": "UI is best driven by the server, so make servers faster.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3024,
+      "end": 3139,
+      "title": "Ranked local-first picks and ElectricSQL stake",
+      "summary": "If you must, he suggests Dexie, Jazz, Zero, Legend State, TinyBase, and ElectricSQL for Postgres, disclosing he invested in ElectricSQL. He mentions PGlite as Postgres in the browser via WASM.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Dexie",
+        "Jazz",
+        "Zero",
+        "Legend State",
+        "TinyBase",
+        "ElectricSQL",
+        "PGlite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3139,
+      "end": 3240,
+      "title": "Local-cached server-first and React Query persistence",
+      "summary": "T3 Chat only writes to the server when the local instance pushes after streaming. He notes many tools are local-cached server-first and suggests caching React Query results with a local storage persister instead.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 3208,
+          "text": "For fast page loads, cache queries and call them earlier rather than storing everything locally.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Clerk handles auth, profile button, account switching, orgs and SSO, free to 10,000 returning users."
+    },
+    {
+      "t": 2274,
+      "name": "PlanetScale",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "Small equity stake; T3 Chat runs on the $30 tier with p50 7 ms and p95 under 50 ms."
+    },
+    {
+      "t": 3049,
+      "name": "ElectricSQL",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He invested in ElectricSQL, a Postgres sync engine, and lists it for people who can't give up Postgres."
+    }
+  ]
+}
