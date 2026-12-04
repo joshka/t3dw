@@ -1,0 +1,59 @@
+{
+  "id": "oL0_PITvFto",
+  "tldr": "Theo says Tailwind is a good default like React, and a Tailwind-to-StyleX compiler keeps that true later.",
+  "watch": "<b>Skim 8:23–14:00</b> for the case for Tailwind's design",
+  "summary": "Tamagui's Nate accused Vercel CEO Guillermo Rauch of pushing Tailwind to sell server components and Turbopack. Theo calls that conspiratorial and points out Tailwind took off in Laravel, Vue, Phoenix and Rails before React. He credits Tailwind with small minified output, no CSS declaration-order bugs and no need to name classes. Sunil, who made Glamor, now recommends Tailwind, while StyleX creator Naman still has reservations and is building a Tailwind-to-StyleX compiler. Theo concludes that Tailwind fits most people well enough to lean on without getting bitten, which makes it a good default even for teams that later move to StyleX.",
+  "points": [
+    {
+      "t": 23,
+      "lead": "Tailwind is the new React.",
+      "text": "Better for 95% of people, while the other 5% feel more pain than ever",
+      "detail": "For custom classes, state-driven styles or a style system, Tailwind's answer is to write CSS, swap class names or build it yourself."
+    },
+    {
+      "t": 224,
+      "lead": "The Vercel conspiracy claim is absurd.",
+      "text": "Tamagui's Nate said Rauch pushed Tailwind to sell server components and Turbopack",
+      "detail": "Theo notes adoption in Phoenix, Rails and Laravel, NativeWind at Expo, and Resend for email. Tailwind's own sites run PHP on VPSs ([6:03](https://youtu.be/oL0_PITvFto?t=363))."
+    },
+    {
+      "t": 431,
+      "lead": "Panda has too many options.",
+      "text": "StyleX is promising, Vanilla Extract invented great things",
+      "detail": ""
+    },
+    {
+      "t": 498,
+      "lead": "Utility classes minify well.",
+      "text": "Repeated short class strings compress better than rewritten CSS rules",
+      "detail": "Optimizing your own CSS for size tends to reinvent \"a worse tailwind\", which he has seen many good developers do."
+    },
+    {
+      "t": 662,
+      "lead": "No declaration-order bugs.",
+      "text": "CSS order decides precedence, which broke Twitch when dev and prod loaded files differently",
+      "detail": "Dynamic styling still means swapping classes with clsx, CVA or tailwind-merge. He adds that not having to name things (BEM) is a big win ([12:39](https://youtu.be/oL0_PITvFto?t=759))."
+    },
+    {
+      "t": 853,
+      "lead": "Tailwind haters tend to convert.",
+      "text": "He hated it for a week, while 5 years of CSS-in-JS confirmed his dislike",
+      "detail": "Sunil, Glamor's creator, now recommends Tailwind for solving the social problem. Theo compares Naman to Ryan Carniato with React, seeing only the edge cases at Meta's scale."
+    },
+    {
+      "t": 1122,
+      "lead": "He hasn't switched since 2020.",
+      "text": "Tailwind was the first styling tool good enough that he stopped trying others",
+      "detail": "Rauch wants composition, productivity and React Native support, and Theo says React Strict DOM and NativeWind could get there."
+    },
+    {
+      "t": 1190,
+      "lead": "Tailwind can lead to StyleX later.",
+      "text": "Naman is building a Tailwind-to-StyleX compiler for codebases that outgrow Tailwind",
+      "detail": "A good default \"meets your needs well enough that you can lean on it for most things and not get bit\"."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
