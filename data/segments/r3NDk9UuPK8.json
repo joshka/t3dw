@@ -1,0 +1,305 @@
+{
+  "video": {
+    "id": "r3NDk9UuPK8",
+    "title": "There's a startup making botnets using Chrome extensions?",
+    "url": "https://youtu.be/r3NDk9UuPK8",
+    "date": "2025-07-14",
+    "duration": 1424,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The browser extension crisis"
+      },
+      {
+        "start": 97,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 205,
+        "title": "Understanding Mellowtel"
+      },
+      {
+        "start": 404,
+        "title": "How the library operates"
+      },
+      {
+        "start": 583,
+        "title": "Scraping behavior in action"
+      },
+      {
+        "start": 831,
+        "title": "Security risks and exploits"
+      },
+      {
+        "start": 939,
+        "title": "The shadow organization"
+      },
+      {
+        "start": 1054,
+        "title": "Corporate and user threats"
+      },
+      {
+        "start": 1243,
+        "title": "Current landscape and scope"
+      },
+      {
+        "start": 1348,
+        "title": "Safety precautions for users"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Chrome extensions turned into scraping botnets",
+      "summary": "A report says browser extensions turned nearly 1 million browsers into scraping bots. Theo ties it to rising demand for AI training data while Twitter and Reddit lock down their APIs, making scraping more valuable.",
+      "kind": "intro",
+      "topics": [
+        "security",
+        "ai-business"
+      ],
+      "things": [
+        "Twitter",
+        "Reddit",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Twitter and Reddit locked down their APIs because AI companies need their data and will pay for it.",
+          "kind": "claim"
+        },
+        {
+          "t": 69,
+          "text": "Scraping and botnet schemes like this will happen much more often.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 202,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS offers an admin portal for enterprise SSO setup, Radar for bot detection, and detailed event logging for compliance, with customers like OpenAI, Cursor, Vercel and Perplexity.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 202,
+      "end": 352,
+      "title": "Extension monetization offers and sketchy ad blockers",
+      "summary": "Secure Annex's report on the MellowTel library. Theo recalls constant emails from people wanting to buy his Chrome extension to push malware, explains clickstream monetization libraries, and warns against AdBlock and Adblock Plus while endorsing uBlock Origin and Lite.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Secure Annex",
+        "MellowTel",
+        "uBlock Origin",
+        "AdBlock",
+        "Adblock Plus",
+        "Ars Technica"
+      ],
+      "claims": [
+        {
+          "t": 245,
+          "text": "Theo used to get many emails daily from people trying to buy his extension to distribute malware to its users.",
+          "kind": "claim"
+        },
+        {
+          "t": 330,
+          "text": "Use only a browser-built-in ad blocker or uBlock Origin/Lite; AdBlock and Adblock Plus are sketchy.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 352,
+      "end": 598,
+      "title": "How MellowTel gets into extensions",
+      "summary": "MellowTel is a GPL open source npm library that pays devs for users' unused bandwidth. It needs declarativeNetRequest and all-URLs permissions, so extensions that already have them can add it silently via auto-update, and user opt-in is left to the developer.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "MellowTel",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 419,
+          "text": "Being open source and GPL licensed does not make code trustworthy.",
+          "kind": "claim"
+        },
+        {
+          "t": 463,
+          "text": "Be very careful with any extension that has all-URLs permission since it can read pages like your bank.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 598,
+      "end": 821,
+      "title": "Idle Forest and hidden iframe scraping",
+      "summary": "Idle Forest delays activation to evade review, then opens a WebSocket to an AWS Lambda, receives URLs, and loads them in invisible iframes to send HTML back. Theo explains distributed residential IPs are the point since sites like Reddit block AWS, and mentions Bright Data's captcha-solving schemes.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Idle Forest",
+        "MellowTel",
+        "AWS Lambda",
+        "Bright Data",
+        "Reddit"
+      ],
+      "claims": [
+        {
+          "t": 620,
+          "text": "Delayed activation likely helps extensions pass Chrome Web Store review.",
+          "kind": "claim"
+        },
+        {
+          "t": 707,
+          "text": "You cannot scrape Reddit from AWS IPs without being blocked almost immediately.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 821,
+      "end": 933,
+      "title": "Stripping CSP and X-Frame-Options headers",
+      "summary": "The library uses declarativeNetRequest to remove content security policy and X-Frame-Options headers so pages load in iframes, weakening protection against cross-site scripting. Theo says Manifest V3 was a cleanup effort that did not go far enough.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Manifest V3",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 865,
+          "text": "Manifest V3 was an attempt to clean up abuse like this rather than just kill ad blockers, and it didn't go far enough.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 933,
+      "end": 1046,
+      "title": "Who is behind MellowTel",
+      "summary": "A MellowTel employee who founded Idle Forest proposed adding it to Plasmo; the founder's edited GitHub comment linked to Arsen Ali, whose company Olostep sells a scraping API with country-selectable origins.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "Plasmo",
+        "MellowTel",
+        "Idle Forest",
+        "Olostep",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1046,
+      "end": 1251,
+      "title": "Security risks of extension proxies",
+      "summary": "Requests made with users' cookies can trigger actions like bank transactions, traffic looks legitimate, users become proxies into sensitive networks, and header stripping amounts to a man-in-the-middle in the browser.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Olostep",
+        "MellowTel"
+      ],
+      "claims": [
+        {
+          "t": 1094,
+          "text": "Sites receiving this traffic have almost no way to identify it as suspicious.",
+          "kind": "claim"
+        },
+        {
+          "t": 1184,
+          "text": "An extension removing security headers is effectively a man-in-the-middle attack inside the browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1251,
+      "end": 1342,
+      "title": "MellowTel spread and removals",
+      "summary": "Plasmo rejected the integration after devs called it malware. MellowTel was found in Chrome, Edge and Firefox extensions; 121 of 129 Edge and 69 of 71 Firefox extensions are still active, covering at least 1 million users.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Plasmo",
+        "MellowTel",
+        "Secure Annex",
+        "Edge",
+        "Firefox",
+        "Electron",
+        "Flutter"
+      ],
+      "claims": [
+        {
+          "t": 1296,
+          "text": "121 of 129 identified Edge extensions and 69 of 71 Firefox extensions using MellowTel are still active.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1342,
+      "end": 1440,
+      "title": "Audit your browser extensions",
+      "summary": "Chrome extensions often have more access than phone apps, so treat installing one like installing software. Theo expects more of this as demand for data rises and sites restrict scraping.",
+      "kind": "outro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 1342,
+          "text": "Audit every installed extension and avoid ones from people whose browser you wouldn't use.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1387,
+          "text": "There will be many more of these schemes as demand for data grows.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims an admin portal handles enterprise SSO setup, Radar detects bots, and event logs support compliance, used by OpenAI, Cursor and Vercel."
+    }
+  ]
+}

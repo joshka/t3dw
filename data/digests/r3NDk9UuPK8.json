@@ -1,0 +1,71 @@
+{
+  "id": "r3NDk9UuPK8",
+  "tldr": "MellowTel pays extension devs to turn users' browsers into hidden scraping bots for about 1M users.",
+  "watch": "<b>Skim 5:52–22:30</b> for how the library works and who runs it",
+  "summary": "Secure Annex found that MellowTel, a GPL open source library, pays browser extension developers for their users' \"unused bandwidth\". In practice it loads sites in hidden iframes on users' machines and sends the HTML back to an AWS Lambda, so scrapers get residential IPs that sites like Reddit don't block. To make that work it strips CSP and X-Frame-Options headers, which Theo calls a man-in-the-middle inside the browser. The founder's GitHub edit history links MellowTel to Arsen Ali, whose company Olostep sells a scraping API with selectable origin countries. Theo says to audit every extension you have, because they get more access than phone apps and demand for scraped data keeps rising.",
+  "points": [
+    {
+      "t": 245,
+      "lead": "People wanted to buy his extension.",
+      "text": "He got daily emails from buyers wanting to push malware to its million users",
+      "detail": "Most wanted an extension transfer or his whole Google account. As a broke college kid, a pay-per-use library would have tempted him."
+    },
+    {
+      "t": 330,
+      "lead": "Only use uBlock Origin or Lite.",
+      "text": "AdBlock and Adblock Plus are sketchy and give away your data",
+      "detail": "Browser-built-in blockers are also fine. He makes people uninstall the sketchy ones on the spot when they screen share."
+    },
+    {
+      "t": 441,
+      "lead": "It can install without a prompt.",
+      "text": "Extensions that already have all-URLs and declarativeNetRequest permissions can add MellowTel silently via auto-update",
+      "detail": "Ad blockers, autocomplete and page customizers already have these permissions. User opt-in is left to the developer, and nothing checks it."
+    },
+    {
+      "t": 598,
+      "lead": "Idle Forest delays activation to pass review.",
+      "text": "Then it opens a WebSocket to AWS Lambda and loads given URLs in invisible iframes",
+      "detail": "The iframes are set to display none and zero opacity, and the page HTML goes back through a save HTML endpoint."
+    },
+    {
+      "t": 685,
+      "lead": "The point is residential IPs.",
+      "text": "Scraping Reddit from AWS gets blocked almost immediately, spread-out user IPs don't",
+      "detail": "Bright Data does similar tricks, such as paying mobile gamers in-game credit to solve captchas for bots elsewhere."
+    },
+    {
+      "t": 843,
+      "lead": "It strips browser security headers.",
+      "text": "Removes CSP and X-Frame-Options so pages load in iframes, opening users to XSS",
+      "detail": "Theo says Manifest V3 was an attempt to clean up things like this and didn't go far enough."
+    },
+    {
+      "t": 933,
+      "lead": "A scraping company is behind it.",
+      "text": "MellowTel's founder linked to Arsen Ali, whose Olostep sells scraping with country-selectable origins",
+      "detail": "The link came from an edited comment on a proposal to add MellowTel to Plasmo. The Idle Forest founder also works at MellowTel."
+    },
+    {
+      "t": 1046,
+      "lead": "Requests run with your cookies.",
+      "text": "A hidden request to a bank endpoint could trigger a transaction, and traffic looks legitimate",
+      "detail": "Users also become proxies into networks that block VPNs. MellowTel tries to block cookies in the iframe, but he says that code can break or miss cases."
+    },
+    {
+      "t": 1296,
+      "lead": "Most infected extensions are still live.",
+      "text": "121 of 129 Edge and 69 of 71 Firefox extensions remain, covering at least 1 million users",
+      "detail": "Plasmo rejected the integration after developers called it malware ([20:51](https://youtu.be/r3NDk9UuPK8?t=1251)). Google has started removing some Chrome extensions."
+    },
+    {
+      "t": 1342,
+      "lead": "Audit every extension.",
+      "text": "Extensions get more access than phone apps, so treat installs like installing software",
+      "detail": "\"If you wouldn't switch to a browser made by those people, you shouldn't use their browser extension\" unless you've checked its permissions."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
