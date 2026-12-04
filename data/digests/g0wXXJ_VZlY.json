@@ -1,0 +1,71 @@
+{
+  "id": "g0wXXJ_VZlY",
+  "tldr": "Cloudflare spent a week fixing what Theo's benchmark exposed and made Workers up to 3x faster.",
+  "watch": "<b>Skim 11:35–29:10</b> for the scheduling, garbage collector and OpenNext fixes",
+  "summary": "Theo's benchmark showed Next.js on Cloudflare Workers up to 3.5x slower than on Vercel, with up to 3 seconds of variance. Cloudflare's Workers team spent a week on it and published a post on what they found. The main cause was a scheduler that queued bursty CPU-heavy requests onto warm isolates. They also found a 2017 garbage collector setting, wasteful buffer copies in OpenNext, Next and React, and a slow JSON.parse path in V8. A few bugs were in Theo's test itself. Cloudflare now beats Vercel slightly except on stream-heavy work, and Theo still saw Vercel about 2.1x faster for Next.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Workers got up to 3x faster.",
+      "text": "Cloudflare's team worked for a week after the CTO texted Theo daily about the benchmark",
+      "detail": "Cloudflare is now slightly faster than Vercel on workloads that don't lean on Node streams and still slightly slower on those that do ([8:13](https://youtu.be/g0wXXJ_VZlY?t=493))."
+    },
+    {
+      "t": 314,
+      "lead": "Web streams cost React a lot.",
+      "text": "He says web streams perform worse than Node streams on the server, so polyfilled streams hurt",
+      "detail": ""
+    },
+    {
+      "t": 900,
+      "lead": "Request queuing caused the variance.",
+      "text": "Cloudflare queued requests onto warm isolates, which hurt bursts of CPU-heavy traffic",
+      "detail": "The change now spins up new isolates sooner for sustained CPU-heavy work and is live for everyone. Cloudflare runs Theo's benchmark internally every minute ([20:37](https://youtu.be/g0wXXJ_VZlY?t=1237))."
+    },
+    {
+      "t": 967,
+      "lead": "Workers bundle limits are small.",
+      "text": "3 MB on free, 10 MB on paid; js-tiktoken alone is 22 MB",
+      "detail": ""
+    },
+    {
+      "t": 1193,
+      "lead": "The bench cost 85 cents on Cloudflare.",
+      "text": "The same runs cost $247 on Vercel, $144 of it bandwidth",
+      "detail": "Waiting time on Cloudflare isn't billed because pricing is based on CPU time."
+    },
+    {
+      "t": 1329,
+      "lead": "A 2017 GC setting slowed everything.",
+      "text": "Kenton tuned V8's young generation for 512 MB machines; dropping it gave about 25%",
+      "detail": ""
+    },
+    {
+      "t": 1509,
+      "lead": "OpenNext copied buffers needlessly.",
+      "text": "Garbage collection took 10 to 25% of request time; Cloudflare filed about 10 PRs",
+      "detail": "One path concatenated a whole response body only to read its length. Layered Node-to-web stream adapters were replaced with direct byte streams."
+    },
+    {
+      "t": 1803,
+      "lead": "JSON.parse with a reviver is 33% faster.",
+      "text": "The reviver ran over 100,000 times per request; the V8 patch lands in V8 14.3 and Chrome 143",
+      "detail": ""
+    },
+    {
+      "t": 1959,
+      "lead": "Trig gap was a Node build flag.",
+      "text": "V8's faster trig flag is on in Workers, off in Node for broad platform support",
+      "detail": "A one-line Node PR enables it, so Vercel should get faster on that test."
+    },
+    {
+      "t": 2451,
+      "lead": "Theo's test had its own bugs.",
+      "text": "force-dynamic was off on Cloudflare, timing stopped at first byte, React SSR lacked NODE_ENV",
+      "detail": "With these fixed he still measured Vercel about 2.1x faster for Next, while other frameworks got much closer ([43:32](https://youtu.be/g0wXXJ_VZlY?t=2612))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
