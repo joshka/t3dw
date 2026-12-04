@@ -1,0 +1,363 @@
+{
+  "video": {
+    "id": "QLvIoi2s1zY",
+    "title": "How I Built T3 Chat in 5 Days",
+    "url": "https://youtu.be/QLvIoi2s1zY",
+    "date": "2025-01-21",
+    "duration": 1741,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and goals"
+      },
+      {
+        "start": 38,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 131,
+        "title": "Initial research and setup"
+      },
+      {
+        "start": 208,
+        "title": "Building the core UI"
+      },
+      {
+        "start": 353,
+        "title": "Data layer development"
+      },
+      {
+        "start": 575,
+        "title": "Vercel visit and malware issues"
+      },
+      {
+        "start": 678,
+        "title": "Auth and backend polish"
+      },
+      {
+        "start": 803,
+        "title": "Experimenting with sync layers"
+      },
+      {
+        "start": 924,
+        "title": "Model performance testing"
+      },
+      {
+        "start": 1212,
+        "title": "Final UI polish and Stripe"
+      },
+      {
+        "start": 1293,
+        "title": "React performance optimizations"
+      },
+      {
+        "start": 1480,
+        "title": "The final product"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 36,
+      "title": "Intro to the T3 Chat build devlog",
+      "summary": "Theo introduces T3 Chat as the fastest AI chat app he has used and frames the video as a day-by-day devlog of how he and Mark built it in 5 days.",
+      "kind": "intro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "Mark"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "T3 Chat is the fastest AI chat app that currently exists as far as Theo knows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 36,
+      "end": 131,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit does a first pass on PRs, summarizing changes and leaving comments. On an UploadThing PR blocking exe uploads it flagged a partial error and file sizes shown in bytes instead of megabytes.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "UploadThing"
+      ],
+      "claims": []
+    },
+    {
+      "start": 131,
+      "end": 202,
+      "title": "DeepSeek V3 and why build a chat app",
+      "summary": "DeepSeek V3 impressed Theo with speed, price and Claude-like quality, but its chat app was bad and open-source AI chat starter kits were too. He decided a chat app benefits from being local first, unlike UploadThing.",
+      "kind": "point",
+      "topics": [
+        "deepseek-models",
+        "web-dev"
+      ],
+      "things": [
+        "DeepSeek V3",
+        "Claude",
+        "ChatGPT",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 179,
+          "text": "An AI chat app benefits a lot from being local first, unlike an app like UploadThing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 202,
+      "end": 365,
+      "title": "Day one: v0 scaffold and client routing",
+      "summary": "He scaffolded with v0 and the Vercel AI SDK, moved all routing from Next.js to React Router with a catch-all route, and built a rough sync layer in React context that lost data on refresh. He tried Neon, settled on Upstash Redis KV with SuperJSON, and stopped at 5am.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "v0",
+        "Vercel AI SDK",
+        "Next.js",
+        "React Router",
+        "Neon",
+        "Upstash",
+        "SuperJSON"
+      ],
+      "claims": []
+    },
+    {
+      "start": 365,
+      "end": 574,
+      "title": "Day two: Mark joins, move to Dexie",
+      "summary": "Mark joined, the UI got tabs and a better chat box, and Theo replaced the context sync with Dexie over IndexedDB using live queries, gutting the Vercel AI SDK client side. That night he started using T3 Chat for all dev questions and picked the name at 5am because he had the domain.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Mark",
+        "Dexie",
+        "IndexedDB",
+        "Vercel AI SDK",
+        "React Compiler",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 413,
+          "text": "Dexie, a library from around 2011 with IE10 support, made the local data layer much easier.",
+          "kind": "claim"
+        },
+        {
+          "t": 484,
+          "text": "The Vercel AI SDK backend is good but its client side is limited for local sync and custom IDs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 574,
+      "end": 706,
+      "title": "Day three: Vercel feedback and Malwarebytes block",
+      "summary": "He spent half the day at Vercel's office, which took about six pages of notes on the AI SDK, then lost 4 to 5 hours fighting Malwarebytes for blocking UploadThing domains over already-deleted malicious files. He finished the local Dexie layer and got Anthropic startup credits.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Vercel",
+        "Vercel AI SDK",
+        "Malwarebytes",
+        "UploadThing",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 640,
+          "text": "Antivirus companies blocked UploadThing domains weeks after files were deleted without notifying them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 706,
+      "end": 863,
+      "title": "Rolling his own auth and day four",
+      "summary": "Wanting no server round trips, he rolled his own auth with cookies and local storage instead of Clerk and regretted it. Day four was stream day, a Vercel meetup, a failed move to Vite, React and Hono on Cloudflare due to streaming hacks, setting up Linear, and finishing Google auth via OpenAuth.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Vite",
+        "Hono",
+        "Cloudflare",
+        "Next.js",
+        "Linear",
+        "OpenAuth",
+        "Laravel"
+      ],
+      "claims": [
+        {
+          "t": 728,
+          "text": "Rolling his own auth instead of figuring out Clerk cost most of a day and was a mistake.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 863,
+      "end": 1181,
+      "title": "Day five: Zero and Jazz sync attempts",
+      "summary": "Mark explored Zero and found it hard to set up, inflexible and requiring downtime on upgrades. Theo spent 3 to 4 hours on Jazz, whose provider won't render without an authenticated user and whose me-object class hierarchy forced passing me into create message.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zero",
+        "Replicache",
+        "Jazz",
+        "Dexie"
+      ],
+      "claims": [
+        {
+          "t": 955,
+          "text": "Zero was not ready due to difficult setup, duplicated code and mandatory downtime on upgrades.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1181,
+      "end": 1315,
+      "title": "Custom Dexie sync and choosing GPT-4o mini",
+      "summary": "Generic local-first sync tools don't fit because app needs vary, so he rolled his own Dexie sync. DeepSeek V3 output dropped from about 90 tokens per second to about half and other providers were slower, so he set up GPT-4o mini on Azure, checked via Artificial Analysis.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "web-dev"
+      ],
+      "things": [
+        "Dexie",
+        "DeepSeek V3",
+        "GPT-4o mini",
+        "Azure",
+        "Artificial Analysis",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 1181,
+          "text": "Generic local-first sync solutions end up being something no app actually wants to use.",
+          "kind": "claim"
+        },
+        {
+          "t": 1292,
+          "text": "DeepSeek is the cheapest high-quality option, while GPT-4o mini is cheap and fast.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1315,
+      "end": 1406,
+      "title": "Grind day: UI overhaul, Stripe, onboarding",
+      "summary": "The day before launch Mark and Theo reworked the input box to look like Claude's, rebuilt the sidebar, and set up Stripe, which had cases of payments not flagging accounts as paid. He built an onboarding flow that creates three explanatory messages instead of a homepage.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "Mark",
+        "Groq"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1406,
+      "end": 1614,
+      "title": "Markdown chunk memoization with React Scan",
+      "summary": "With Aiden from Million he used the marked lexer to split messages into blocks and memoize them, so only the active block re-renders. A React Scan demo shows locked 60 FPS, with CPU spikes only in code blocks, and Prism highlighting next to optimize.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Aiden",
+        "Million",
+        "React Scan",
+        "marked",
+        "Prism"
+      ],
+      "claims": [
+        {
+          "t": 1452,
+          "text": "Memoizing markdown blocks took performance on multi-code-block messages from bad to pretty good.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1614,
+      "end": 1705,
+      "title": "Local-cached queries and no loading states",
+      "summary": "A query helper stores server action results like subscription status in local storage so default state shows instantly instead of a spinner. His stances are to avoid animations and react to input early like on mouse down; React isn't slow, just easy to use slowly.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1683,
+          "text": "React isn't slow; it's just easy to use it in a slow way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1705,
+      "end": 1745,
+      "title": "Outro and feedback request",
+      "summary": "He asks viewers to try T3 Chat and report performance issues in the Discord feedback channel.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "Mark"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 36,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "On a real UploadThing PR it summarized files, flagged a partial error and byte-based size messages, fixed before anyone reviewed."
+    }
+  ]
+}

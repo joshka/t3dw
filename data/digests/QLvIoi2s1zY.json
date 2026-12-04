@@ -1,0 +1,71 @@
+{
+  "id": "QLvIoi2s1zY",
+  "tldr": "Theo and Mark built T3 Chat in about five days around a local-first Dexie layer and heavy render optimization.",
+  "watch": "<b>Skim 23:26–27:15</b> for the markdown memoization demo and React Scan",
+  "summary": "Theo was impressed by DeepSeek V3 but hated its chat app and the open-source chat starter kits, and decided a chat app benefits from being local first. He scaffolded with v0 and the Vercel AI SDK, moved routing to React Router, then replaced the client side with Dexie over IndexedDB. Days three and four were mostly lost to Vercel feedback sessions, a Malwarebytes false-positive fight over UploadThing, a failed move off Next.js, and rolling his own auth, which made him wish he'd used Clerk. After trying Zero and Jazz, he wrote his own Dexie sync and switched from DeepSeek to GPT-4o mini on Azure for speed. He says the app is fast because of local data, memoized markdown blocks and no loading states, and that React isn't slow, just easy to use slowly.",
+  "points": [
+    {
+      "t": 131,
+      "lead": "Chat apps should be local first.",
+      "text": "DeepSeek V3 was fast, cheap and Claude-like, but its app and starter kits were bad",
+      "detail": "He says UploadThing gets nothing out of being local first, while an AI chat app benefits a lot."
+    },
+    {
+      "t": 202,
+      "lead": "Day one moved routing to the client.",
+      "text": "v0 scaffold, React Router catch-all route inside Next, context-based sync that lost data on refresh",
+      "detail": "He tried Neon, then used Upstash Redis KV with SuperJSON, and stopped at 5am."
+    },
+    {
+      "t": 389,
+      "lead": "Dexie replaced the AI SDK client.",
+      "text": "Messages stream straight into IndexedDB and render through live queries",
+      "detail": "Dexie started around 2011 and supports Internet Explorer 10. The Vercel AI SDK is still used server side for streaming. By that night he used T3 Chat for all his dev questions and named it at 5am because he had the domain."
+    },
+    {
+      "t": 574,
+      "lead": "Day three went to other problems.",
+      "text": "Six pages of AI SDK notes at Vercel, then 4 to 5 hours fighting Malwarebytes",
+      "detail": "Malwarebytes blocked UploadThing domains over malicious files deleted weeks earlier, and its forum is the only place to report false positives."
+    },
+    {
+      "t": 706,
+      "lead": "Rolling his own auth was a mistake.",
+      "text": "He skipped Clerk to avoid middleware round trips and lost most of two days",
+      "detail": "Day four also included a Vite, React and Hono on Cloudflare prototype he abandoned because of streaming hacks. Google auth came through OpenAuth."
+    },
+    {
+      "t": 908,
+      "lead": "Zero and Jazz didn't fit.",
+      "text": "Zero was hard to set up with mandatory upgrade downtime, Jazz needed auth and a me-object hierarchy",
+      "detail": "Jazz's provider won't render children without a signed-in user, and he spent 3 to 4 hours on it before writing his own Dexie sync. He concluded local-first apps vary too much for generic sync tools ([19:41](https://youtu.be/QLvIoi2s1zY?t=1181))."
+    },
+    {
+      "t": 1249,
+      "lead": "Switched to GPT-4o mini for speed.",
+      "text": "DeepSeek V3 fell from about 90 tokens per second to about half, other hosts were slower",
+      "detail": "He tracked speeds on Artificial Analysis and runs 4o mini on Azure. Model selection is planned."
+    },
+    {
+      "t": 1338,
+      "lead": "Launch eve was UI, Stripe and onboarding.",
+      "text": "Claude-style input box, new sidebar, and three generated messages instead of a homepage",
+      "detail": "Some users paid without their account being flagged as paid."
+    },
+    {
+      "t": 1429,
+      "lead": "Only the active markdown block re-renders.",
+      "text": "Marked lexer splits messages into memoized blocks, holding 60 FPS in React Scan",
+      "detail": "Built with Aiden from Million. CPU only spikes inside code blocks, so Prism highlighting is next to fix."
+    },
+    {
+      "t": 1614,
+      "lead": "No loading states or animations.",
+      "text": "Server action results are cached in local storage and shown instantly",
+      "detail": "He also reacts to input early, such as on mouse down. \"react isn't slow it's just easy to use it in a slow way\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
