@@ -1,0 +1,65 @@
+{
+  "id": "JMTSX7GdDxk",
+  "tldr": "React 19.2 shipped a week before React Conf with Activity, useEffectEvent, cacheSignal and built-in PPR.",
+  "watch": "<b>Skim 3:43–20:00</b> for Activity, useEffectEvent and the DevTools tracks",
+  "summary": "React 19.2 came out a week ahead of React Conf, the third release in a year after 19 in December and 19.1 in June. Activity lets hidden parts of an app pre-render and keep state at low priority. useEffectEvent splits event logic out of effects so values like theme don't trigger reconnects. cacheSignal, new Chrome DevTools performance tracks, and partial pre-rendering built into React DOM round out the features, plus SSR suspense batching and web streams in Node. Theo is glad the team still adds small APIs and thinks this release makes React 20 more interesting.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Activity pre-renders hidden UI.",
+      "text": "Mode hidden deprioritizes children, unmounts effects and defers updates until React is idle",
+      "detail": "Useful for pages a user will likely visit next and for keeping state like input fields on back navigation. In the docs tabs demo the posts tab loads in the background, so switching after a moment is instant ([5:13](https://youtu.be/JMTSX7GdDxk?t=313))."
+    },
+    {
+      "t": 382,
+      "lead": "useEffectEvent replaces ref workarounds.",
+      "text": "A theme change no longer forces a chat room reconnect, no lint-rule disabling needed",
+      "detail": "It must be declared in the same component or hook as its effect. He reads that as a compiler constraint, since the React Compiler works component by component."
+    },
+    {
+      "t": 607,
+      "lead": "Prefer user events over effects.",
+      "text": "Put behavior in onClick where possible, use effect events for non-user triggers like URL changes",
+      "detail": "The onVisit example logs page visits with the cart item count without firing on every cart change ([11:36](https://youtu.be/JMTSX7GdDxk?t=696))."
+    },
+    {
+      "t": 812,
+      "lead": "cacheSignal cancels server work.",
+      "text": "Fires when a server component render completes, aborts or fails, so fetches or DB connections can stop",
+      "detail": "He finds the naming confusing because cache is a per-render dedupe, and says calling it dedupe would solve a lot of problems."
+    },
+    {
+      "t": 1014,
+      "lead": "React tracks in Chrome DevTools.",
+      "text": "Scheduler and Components tracks show priorities, renders, commits, blocking and effects",
+      "detail": "In Helium the conditional demo blocks render for 1 second while the Activity version renders without blocking. He says this might be the biggest change for his profiling work."
+    },
+    {
+      "t": 1200,
+      "lead": "Partial pre-rendering is in React DOM.",
+      "text": "A prelude for the static shell, a postponed state to resume async parts later",
+      "detail": "Previously hacked into Next.js. A static shell like Amazon's nav can be served from a CDN while user-specific parts stream in."
+    },
+    {
+      "t": 1338,
+      "lead": "SSR suspense reveals are batched.",
+      "text": "Server-streamed boundaries now wait briefly and reveal together, matching client behavior",
+      "detail": "This prepares for view transitions during SSR."
+    },
+    {
+      "t": 1447,
+      "lead": "Web streams now work in Node.",
+      "text": "Helps runtimes like Cloudflare Workers, but Node streams are faster and should stay the default",
+      "detail": ""
+    },
+    {
+      "t": 1539,
+      "lead": "ESLint plugin enforces compiler rules.",
+      "text": "Updated React Hooks plugin, with a recommended-legacy config for those not ready",
+      "detail": "The useId prefix also changed ahead of view transition support."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
