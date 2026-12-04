@@ -1,0 +1,393 @@
+{
+  "video": {
+    "id": "156FSMbyMPQ",
+    "title": "A cool new way to think about servers",
+    "url": "https://youtu.be/156FSMbyMPQ",
+    "date": "2025-02-13",
+    "duration": 2228,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Fluid Compute"
+      },
+      {
+        "start": 35,
+        "title": "Blacksmith sponsorship"
+      },
+      {
+        "start": 111,
+        "title": "Evolution of compute models"
+      },
+      {
+        "start": 240,
+        "title": "Serverless concurrency limitations"
+      },
+      {
+        "start": 474,
+        "title": "The cost of serverless compute"
+      },
+      {
+        "start": 632,
+        "title": "AI streaming challenges"
+      },
+      {
+        "start": 736,
+        "title": "Vercel's streaming architecture"
+      },
+      {
+        "start": 938,
+        "title": "The role of 'wait until'"
+      },
+      {
+        "start": 1159,
+        "title": "In-function concurrency"
+      },
+      {
+        "start": 1377,
+        "title": "Cloudflare Workers model"
+      },
+      {
+        "start": 1558,
+        "title": "The Fluid Compute solution"
+      },
+      {
+        "start": 1647,
+        "title": "Benefits of Fluid Compute"
+      },
+      {
+        "start": 1850,
+        "title": "Why not switch to Cloudflare?"
+      },
+      {
+        "start": 2068,
+        "title": "Final thoughts on compute"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 21,
+      "title": "Intro to Vercel fluid compute",
+      "summary": "Theo says Vercel's new fluid compute is a real advance in servers and that AI streaming is a big reason the new compute primitive was needed.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "fluid compute"
+      ],
+      "claims": []
+    },
+    {
+      "start": 21,
+      "end": 110,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith CI runners use gaming CPUs for single-threaded performance. PostHog Docker builds dropped from 8 minutes to 1:27, Node builds from 3 hours to under 2, with a 25GB cache versus GitHub's 10GB and 3,000 free minutes.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "PostHog",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 110,
+      "end": 244,
+      "title": "Dedicated servers and fixed cost",
+      "summary": "Dedicated servers are always on, handle traffic in parallel and scale manually. Preview deploys per branch and day/night traffic swings make fixed-size boxes either wasteful or prone to errors.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 244,
+      "end": 540,
+      "title": "Serverless concurrency and billing per request",
+      "summary": "Serverless functions are stateless, spin up on demand and serve one user per instance, so concurrency moves to the VM layer. In his diagram a shared server bills about 2.5 seconds while per-request Lambdas bill about 6 seconds for the same requests.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "AWS Lambda",
+        "Kubernetes",
+        "Terraform"
+      ],
+      "claims": [
+        {
+          "t": 517,
+          "text": "Serverless bills each user's VM time separately, which costs much more than a shared server for the same concurrent requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 540,
+      "end": 740,
+      "title": "Why AI streaming breaks the serverless model",
+      "summary": "The industry spent five years shrinking request times through colocation and caching; UploadThing's P95 is under 300ms. AI chat streams in T3 Chat can take over 800 seconds, mostly idle waiting on tokens, which per-request billing handles badly.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "T3 Chat",
+        "Prisma",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 607,
+          "text": "95% of UploadThing requests finish in under 300 milliseconds.",
+          "kind": "claim"
+        },
+        {
+          "t": 629,
+          "text": "Some models on T3 Chat can take over 800 seconds to respond.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 740,
+      "end": 947,
+      "title": "Lambda streaming limits and Vercel's workaround",
+      "summary": "Vercel wanted streaming for server components, but AWS Lambda's request-response mode through the API Gateway killed the function after the first chunk. Vercel used API invocation mode and built its own layer in front.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "AWS Lambda",
+        "AWS API Gateway",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 947,
+      "end": 1171,
+      "title": "Vercel Edge connections and waitUntil",
+      "summary": "Vercel's Edge tells a Lambda to spin up, the Lambda opens a live connection back, and responses stream in chunks. This enables waitUntil, which T3 Chat uses to send PostHog analytics without blocking the response.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "AWS Lambda",
+        "PostHog",
+        "Cloudflare",
+        "Netlify",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 947,
+          "text": "Vercel's Edge is thicker and somewhat slower than AWS's Gateway or Netlify's setup.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1171,
+      "end": 1378,
+      "title": "In-function concurrency and idle billing",
+      "summary": "Vercel's in-function concurrency routed multiple requests to one live Lambda, giving customers 20 to 50% compute reductions. Billing still covered full duration even when the CPU sat near 1% utilization.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 1283,
+          "text": "Customers testing in-function concurrency saw 20 to 50% compute reductions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1378,
+      "end": 1563,
+      "title": "Cloudflare Workers and V8 isolates",
+      "summary": "Cloudflare Workers run many customers in one V8 instance via isolates and bill only CPU time. UploadThing's Workers average about 8ms CPU, and T3 Chat's Vercel bill was under $100 total, a hundredth of its Anthropic bill.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Workers",
+        "V8",
+        "UploadThing",
+        "T3 Chat",
+        "Vercel",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1494,
+          "text": "UploadThing's Workers average about 8 milliseconds of CPU time per request.",
+          "kind": "claim"
+        },
+        {
+          "t": 1541,
+          "text": "T3 Chat's Vercel compute bill was under $100 to date, a hundredth or less of its Anthropic bill.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1563,
+      "end": 1797,
+      "title": "Fluid compute bills only CPU time",
+      "summary": "Fluid compute charges for active CPU only and raised the default max duration from 15 to 800 seconds. Theo saved 20% compute with 99.8% of requests served hot, and one user saw 85% cost reduction.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "fluid compute",
+        "Node.js"
+      ],
+      "claims": [
+        {
+          "t": 1678,
+          "text": "Fluid compute's default max duration is 800 seconds.",
+          "kind": "claim"
+        },
+        {
+          "t": 1750,
+          "text": "Theo has saved 20% compute with 99.8% of requests served hot.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1797,
+      "end": 1935,
+      "title": "Why Vercel over Cloudflare for T3 Chat",
+      "summary": "Vercel cut its own compute income by up to 80% to pass savings along. Theo nearly moved T3 Chat to Cloudflare but stayed because Workers aren't Node and lack things like file system access.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Cloudflare",
+        "Node.js",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1821,
+          "text": "Vercel effectively cut its compute income by as much as 80% with fluid compute.",
+          "kind": "claim"
+        },
+        {
+          "t": 1911,
+          "text": "Deploying long Node AI requests on Vercel is cheaper than building the same setup yourself on AWS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1935,
+      "end": 2095,
+      "title": "Opt-in default and live demo",
+      "summary": "Malte, Vercel's CTO, says it's off by default since functions now handle concurrent requests, with three beta customers needing easy fixes. A demo shows requests sharing one box with fluid on versus new boxes per request; it works only for Node and Python via a custom Rust layer.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Malte Ubl",
+        "Lee Robinson",
+        "Node.js",
+        "Python",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 1957,
+          "text": "Among thousands of beta customers, three hit easily fixable concurrency problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2095,
+      "end": 2209,
+      "title": "Google Cloud Run had the idea first",
+      "summary": "Google Cloud Run reused running servers for other requests from day zero. Theo credits the idea but would not recommend deploying on Google Cloud given 30-plus setup steps and hidden rate limits.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Google Cloud Run",
+        "Google Cloud",
+        "AI Studio"
+      ],
+      "claims": [
+        {
+          "t": 2119,
+          "text": "Theo would not deploy or recommend deploying on Google Cloud in its current state.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2209,
+      "end": 2230,
+      "title": "Outro",
+      "summary": "Theo calls fluid compute the final frontier of server concurrency and asks viewers whether it's an ad or an impressive product.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vercel"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 21,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Gaming CPUs make builds about 2x faster; PostHog Docker builds went from 8 minutes to 1:27, with a 25GB cache and 3,000 free minutes."
+    }
+  ]
+}
