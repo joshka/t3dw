@@ -1,0 +1,53 @@
+{
+  "id": "OpXLWJd2iO0",
+  "tldr": "Theo says Inertia 2.0 makes Laravel one of the best React frameworks.",
+  "watch": "<b>Skim 7:07–18:15</b> for the 2.0 features, the start explains how Inertia works",
+  "summary": "Inertia is a router that lets PHP controllers on Laravel pass props straight to React, Vue or Svelte components, with no API in between. After a form post, the server validates, saves and redirects, so the client needs no navigation code. Version 1 handled live chat, polling and infinite scroll badly because the server redirected the whole page. Version 2.0 adds usePoll, configurable prefetching, deferred props, merge props for infinite scroll and a WhenVisible component. Theo says he told the Next.js team to study it and that any backend community that wants React devs should copy it.",
+  "points": [
+    {
+      "t": 124,
+      "lead": "PHP passes props to React.",
+      "text": "A controller queries the ORM and calls inertia render with a component and props",
+      "detail": "The component can be server or client rendered. Theo says this cuts the need for a separate TypeScript backend, and asks why anyone would still build a REST API."
+    },
+    {
+      "t": 269,
+      "lead": "The server decides where to go next.",
+      "text": "A form posts to users.store, the controller saves and redirects, the client just follows",
+      "detail": "\"The front end should be told by the back end what to do after a change occurs.\""
+    },
+    {
+      "t": 407,
+      "lead": "usePoll fixes Inertia 1's gap.",
+      "text": "Stops on unmount, returns start and stop, takes router reload options",
+      "detail": "Router reload options let you pick which props get revalidated. Inertia 1 couldn't handle live chat, polling or infinite scroll well."
+    },
+    {
+      "t": 475,
+      "lead": "Prefetching is very configurable.",
+      "text": "Hover after 75ms with a 30 second cache by default, plus click, mount and combined strategies",
+      "detail": "- cacheFor per link, programmatic router.prefetch, flush all for logout, and stale-while-revalidate\n- He tells Next.js to take notes on combining strategies"
+    },
+    {
+      "t": 588,
+      "lead": "Deferred props stream slow data later.",
+      "text": "Fast data like users arrives first, slow permissions come in with a fallback",
+      "detail": "It works like Suspense but uses string keys, so there's no type safety. Remix had defer, and he thinks Inertia beat Phoenix LiveView to it."
+    },
+    {
+      "t": 770,
+      "lead": "Without defer, the slowest fetch blocks the page.",
+      "text": "A 5 second fetch held up his mock app until he wrapped it in Suspense",
+      "detail": "With Suspense the page returned instantly and each piece streamed in when ready."
+    },
+    {
+      "t": 1004,
+      "lead": "Merge props power infinite scroll.",
+      "text": "Arrays append and objects merge across responses, WhenVisible loads sections on scroll",
+      "detail": "WhenVisible fires expensive queries only when a section comes into view, with an optional buffer to load early."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
