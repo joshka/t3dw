@@ -1,0 +1,323 @@
+{
+  "video": {
+    "id": "vheU9UtM6XE",
+    "title": "I was wrong (OpenAI's image gen is a game changer)",
+    "url": "https://youtu.be/vheU9UtM6XE",
+    "date": "2025-04-03",
+    "duration": 2023,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to AI image gen"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor: Code Rabbit"
+      },
+      {
+        "start": 145,
+        "title": "Exploring AI comic generation"
+      },
+      {
+        "start": 301,
+        "title": "Use cases and workflow"
+      },
+      {
+        "start": 657,
+        "title": "How the technology works"
+      },
+      {
+        "start": 925,
+        "title": "The role of tool calling"
+      },
+      {
+        "start": 1581,
+        "title": "AI as an iteration engine"
+      },
+      {
+        "start": 1798,
+        "title": "Practical tools and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Admitting he underestimated GPT-4o image gen",
+      "summary": "Theo says OpenAI's new image generation is far better than he credited in his last video, citing the Ghibli trend, generated comics, UI edits and photo edits. He found a ByteDance paper explaining that it isn't diffusion and plans to cover use cases and then how it works.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "ChatGPT",
+        "OpenAI",
+        "ByteDance"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "OpenAI's new image generation does not use diffusion.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 145,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit reviews every PR Theo's team makes, is free to start and about $15 a month. He shows a random PR where it wrote a walkthrough, drew a flow diagram, suggested a loading state, flagged an unused console log and spotted duplicated logic.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 145,
+      "end": 292,
+      "title": "Generating an existential ChatGPT comic",
+      "summary": "He writes a four-panel comic script with o3-mini in T3 Chat, then has ChatGPT render it as a square comic. The result is close to perfect, with a few typos, ellipsized text and a J in place of an I.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "o3-mini",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 202,
+          "text": "T3 Chat does not have image generation yet but it is coming soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 292,
+      "end": 477,
+      "title": "Image gen for thumbnails and Ghibli edits",
+      "summary": "Theo makes thumbnails in Affinity Photo, and the new model is specific enough to generate a fake Microsoft and OpenAI chat with logos for a thumbnail, consistently across rolls. He Ghibli-fies a photo of himself, which kept his earring, and recounts his viral meme of posting the Howl's Moving Castle trailer as an AI-made movie.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "theo-channel"
+      ],
+      "things": [
+        "Affinity Photo",
+        "Microsoft",
+        "OpenAI",
+        "Studio Ghibli",
+        "GitHub Copilot",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 338,
+          "text": "Image gen used to be useful only for generic stock images, but it is now good enough for very specific thumbnail assets.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 477,
+      "end": 659,
+      "title": "Photo edits, UI restyles and ChatGPT's buggy app",
+      "summary": "Removing logos from a cup and laptop works but subtly changes other details, like his mic position and the cup's handle. A UI screenshot restyle of T3 Chat works too, while ChatGPT's chat list loses new chats and reorders them, which he contrasts with T3 Chat.",
+      "kind": "demo",
+      "topics": [
+        "openai-models",
+        "design-and-ui"
+      ],
+      "things": [
+        "ChatGPT",
+        "T3 Chat",
+        "Midjourney"
+      ],
+      "claims": [
+        {
+          "t": 549,
+          "text": "You can't restrict ChatGPT image edits to one region the way Midjourney allows, so it makes subtle extra changes.",
+          "kind": "claim"
+        },
+        {
+          "t": 571,
+          "text": "A keen eye matters more than ever to catch subtle regressions in AI edits.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 659,
+      "end": 912,
+      "title": "Visual autoregressive modeling paper from ByteDance",
+      "summary": "Theo recaps diffusion as repeated denoising, then reads the ByteDance VAR paper that replaces it with coarse-to-fine next-scale prediction. The paper claims GPT-style autoregressive models beat diffusion transformers for the first time, with 20x faster inference and LLM-like power-law scaling.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "ByteDance",
+        "VAR",
+        "Midjourney"
+      ],
+      "claims": [
+        {
+          "t": 773,
+          "text": "VAR gives 20x faster inference than prior approaches.",
+          "kind": "claim"
+        },
+        {
+          "t": 843,
+          "text": "With autoregressive image models, more compute now produces better images, unlike diffusion.",
+          "kind": "claim"
+        },
+        {
+          "t": 889,
+          "text": "OpenAI almost certainly used ideas from the VAR paper for 4o image generation but went further.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 912,
+      "end": 1271,
+      "title": "Tool calls as the key to 4o image gen",
+      "summary": "He explains tool calling with a weather example, then speculates that 4o image gen has internal tools for text placement, reflection, finding matching chunks and scaffolding panels. The model reasons over the image step by step like the o-series models.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "OpenAI",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 1104,
+          "text": "4o image gen almost certainly has a text-application tool and likely reflection and analysis tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1271,
+      "end": 1560,
+      "title": "Perspective text and filter artifacts explained",
+      "summary": "Using Imgflip and Affinity's perspective tool, he shows how placing skewed text is a pixel-coordinate transform a tool could do. He attributes the whole-image yellow filter and duplicated tweet elements in his last thumbnail to tools applied at the end or called twice, and guesses at correction tools for hands and anatomy.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "Imgflip",
+        "Affinity Photo",
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 1489,
+          "text": "OpenAI likely runs correction tools at the end, such as checking hands have five fingers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1560,
+      "end": 1692,
+      "title": "AI mocks for designers and developers",
+      "summary": "The Ghibli-style T3 Chat UI came out well, and he argues AI mocks work in both directions. Developers can show design a rough idea early, and designers can build throwaway mocks for user testing, like a Twitch designer he worked with who knew just enough HTML and CSS.",
+      "kind": "point",
+      "topics": [
+        "design-and-ui",
+        "engineering-careers"
+      ],
+      "things": [
+        "T3 Chat",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1606,
+          "text": "AI will not make programmers unnecessary in favor of designers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1692,
+      "end": 1850,
+      "title": "Thumbnail A/B tests and cheap experimentation",
+      "summary": "His AI-made Microsoft/OpenAI chat thumbnail lost its A/B test to Ben's split-heart logo version by a gap larger than the usual 2% or less. He says AI's value for a small team is making five variants cheaply and refining the one that resonates.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Ben",
+        "Microsoft",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 1715,
+          "text": "Thumbnail variants usually differ by about 2% or less in A/B tests.",
+          "kind": "claim"
+        },
+        {
+          "t": 1760,
+          "text": "A/B testing will become one of the main reasons AI is useful.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1850,
+      "end": 1989,
+      "title": "Quick Pick, Pick Thing and whiteboard compositing",
+      "summary": "He shows his own tools, Quick Pick for SVG to PNG conversion and Pick Thing for background removal and thumbnail faces. Then he has ChatGPT place him inside a whiteboard photo, which works but mangles his look, and notes its transparent backgrounds are still imperfect.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui",
+        "openai-models"
+      ],
+      "things": [
+        "Quick Pick",
+        "Pick Thing",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1989,
+      "end": 2034,
+      "title": "Why a follow-up video",
+      "summary": "Theo rarely makes quick follow-ups but felt the image gen deserved more nuance. He has been using it a lot and wants it in T3 Chat.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviews every PR he makes and has caught more bugs than any engineer; shown suggesting a loading state, removing a console log, reusing logic."
+    }
+  ]
+}
