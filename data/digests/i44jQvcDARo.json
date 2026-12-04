@@ -1,0 +1,59 @@
+{
+  "id": "i44jQvcDARo",
+  "tldr": "Theo says code was never the bottleneck, and AI pays off when it's used to prototype before writing specs.",
+  "watch": "<b>Skim 11:16–16:17</b> for his prototype-first process at Twitch",
+  "summary": "Pedro's article argues that review, mentoring, testing, debugging and coordination slow teams down more than writing code does. Theo agrees. At Twitch, a feature went through eight steps from PM research to engineering spec, which took 6 to 18 months, and bad ideas regularly survived the whole pipeline. He got around this by building a rough version in days, showing it to users, and then writing a better proposal or killing the idea. He thinks tools like Kiro and GitHub Spark that generate long specs and hand agents Jira tickets make the worst parts of the process bigger. AI tools are most useful for throwaway prototypes that shorten the time from an assumption to a learning.",
+  "points": [
+    {
+      "t": 181,
+      "lead": "Code was never the bottleneck.",
+      "text": "Review, mentoring, testing, debugging and coordination are what slow teams down",
+      "detail": "LLMs push the cost of new code toward zero, while the cost of understanding and trusting it goes up."
+    },
+    {
+      "t": 401,
+      "lead": "Twitch's process took 6 to 18 months.",
+      "text": "PM research, design, a 5 to 30 page spec, presentations, then an engineering spec",
+      "detail": "The safety org skipped most of it, and ModView still took 7 months from decision to ship. Projects that were bad ideas often got through the whole pipeline, shipped, and were reverted ([9:41](https://youtu.be/i44jQvcDARo?t=581))."
+    },
+    {
+      "t": 676,
+      "lead": "Prototype before the spec.",
+      "text": "Theo built rough versions in 3 days to 2 weeks for PMs to show users",
+      "detail": "Feedback from users led to a better proposal or the idea being dropped. The demo replaced the design handoff, spec presentations and dev handoff. His preferred loop is to identify, prototype, collect feedback and repeat, then spec and beta ([13:58](https://youtu.be/i44jQvcDARo?t=838))."
+    },
+    {
+      "t": 999,
+      "lead": "Prototype code isn't meant to merge.",
+      "text": "Unfamiliar patterns and missed edge cases are fine when the code is for learning",
+      "detail": "He says agents built to take a Jira or Linear ticket and implement it make no sense, \"because code review is a bigger burden than writing the code half the time.\""
+    },
+    {
+      "t": 1265,
+      "lead": "Spec-generating tools make things worse.",
+      "text": "GitHub Spark writes PRDs, Kiro wrote thousands of lines of markdown spec",
+      "detail": "In his view Kiro cuts coding, conversation and experimenting, and adds code review, spec reading and meetings. He compares it to laws that got longer with the typewriter, then word processors, then AI, without getting any better ([25:32](https://youtu.be/i44jQvcDARo?t=1532))."
+    },
+    {
+      "t": 1688,
+      "lead": "Throwaway code and production code differ.",
+      "text": "Lovable and most agent tools belong on the throwaway side",
+      "detail": "Throwaway code means benchmark scripts, sandboxes and prototypes. Production code means core infra, libraries, and features built by 12 devs. Judging prototyping tools as production tools misses what they're good for."
+    },
+    {
+      "t": 1984,
+      "lead": "Prototypes take days.",
+      "text": "Twitch teammates estimated 2 to 3 months for demos he could build in 2 to 3 days",
+      "detail": "If a prototype takes 6 months, he says it isn't a prototype, because nobody will want to throw that much work away."
+    },
+    {
+      "t": 2239,
+      "lead": "Optimize time to the next insight.",
+      "text": "The aim is to get from an assumption to a learning faster, not to replace devs",
+      "detail": "His Twitch designer Iris built a non-functional HTML mock of ModView to show moderators. He says AI tools give more teams \"their theo\" to prototype before the traditional process ([42:12](https://youtu.be/i44jQvcDARo?t=2532))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
