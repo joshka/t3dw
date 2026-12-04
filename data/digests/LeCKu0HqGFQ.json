@@ -1,0 +1,59 @@
+{
+  "id": "LeCKu0HqGFQ",
+  "tldr": "Theo agrees with Max that toasts are overused and may gut the ones in his own apps.",
+  "watch": "<b>Skim 0:22–4:50</b> for the YouTube save demo and redesign",
+  "summary": "Max's article argues toasts are bad UX because they appear far from where the user clicked. Theo sees it in his own app, PickThing, where the new corner \"copied\" toast feels less reliable than the old inline loading state. YouTube's save-to-playlist flow puts a modal in the middle and delayed toasts in the corner, and Max's redesign replaces them with inline spinners. The article also calls out toasts on buttons that already confirm, which is exactly what Theo built with Sonner's toast.promise. He says a pretty toast stack doesn't fix the problem and he might remove the toasts from his apps, though he admits he's lazy.",
+  "points": [
+    {
+      "t": 22,
+      "lead": "Toasts appear away from the click.",
+      "text": "The action happens in one place and the feedback shows up in a corner",
+      "detail": "In PickThing he often wasn't sure an image copied until he checked the corner. The old version showed a loading state right where he clicked, which was uglier but felt like it worked."
+    },
+    {
+      "t": 110,
+      "lead": "YouTube's save flow is bad.",
+      "text": "Modal in the middle, delayed toast bottom left, each toast must clear before the next",
+      "detail": "He demos toggling playlists live and has to wait for a queue of toasts to know whether his changes committed."
+    },
+    {
+      "t": 178,
+      "lead": "He uses Sonner toasts everywhere.",
+      "text": "toast.promise is easy and demos well, but the focus shift still bothers him",
+      "detail": "Sonner's stackable toasts make T3 Chat's experience better than YouTube's, yet he still misses showing loading state on the thing being clicked."
+    },
+    {
+      "t": 245,
+      "lead": "Inline spinners replace the toast.",
+      "text": "Max shows playlists under the button, a spinner disappearing implies success",
+      "detail": "The toast's undo button is pointless since you can just recheck the box. Theo says he has never clicked it. Max's redesign does drop the private lock icon to make room ([8:16](https://youtu.be/LeCKu0HqGFQ?t=496))."
+    },
+    {
+      "t": 290,
+      "lead": "Gmail's archive toast is redundant.",
+      "text": "The email disappearing from the list already confirms the action",
+      "detail": "His one Superhuman gripe is that the undo-send toast can't be clicked to open the auto-archived email."
+    },
+    {
+      "t": 358,
+      "lead": "He built the exact bad case.",
+      "text": "Toasts on buttons that already show confirmation, though a toast beats no feedback",
+      "detail": ""
+    },
+    {
+      "t": 402,
+      "lead": "YouTube fixed spam reporting.",
+      "text": "Nine clicks per comment became checkbox multi-select and one-click flag and remove",
+      "detail": "It shipped about 3 months after he complained publicly, and it made him much happier as a creator."
+    },
+    {
+      "t": 496,
+      "lead": "Pretty stacks don't fix toasts.",
+      "text": "Relying on toasts for everything sucks, he may gut his own",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
