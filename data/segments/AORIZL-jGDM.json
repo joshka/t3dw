@@ -1,0 +1,290 @@
+{
+  "video": {
+    "id": "AORIZL-jGDM",
+    "title": "Should we break up AWS over the us-east-1 outage?",
+    "url": "https://youtu.be/AORIZL-jGDM",
+    "date": "2025-10-22",
+    "duration": 1360,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The AWS outage overview"
+      },
+      {
+        "start": 78,
+        "title": "Sponsor: Blacksmith CI"
+      },
+      {
+        "start": 160,
+        "title": "Why the outage happened"
+      },
+      {
+        "start": 346,
+        "title": "The reality of cloud infrastructure"
+      },
+      {
+        "start": 887,
+        "title": "Why breaking up Amazon is a bad idea"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "us-east-1 outage took down the web",
+      "summary": "An AWS us-east-1 outage took down Snapchat, Netflix, DoorDash and McDonald's at once. Theo says he will argue against Elizabeth Warren's post calling to break up big tech over it.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "AWS",
+        "Elizabeth Warren",
+        "Snapchat",
+        "Netflix",
+        "DoorDash"
+      ],
+      "claims": []
+    },
+    {
+      "start": 67,
+      "end": 157,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith replaces GitHub Actions runners with one line of code and adds CI observability: failure rates, where pipelines fail, log search. The read says it is free to start, faster and cheaper than GitHub.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 313,
+      "title": "Why the AWS outage happened",
+      "summary": "A DNS resolution failure for regional DynamoDB endpoints in us-east-1 ran from 11:49 p.m. to 2:24 a.m., with full recovery only by 3:01 p.m. as queued work likely caused a thundering herd. Theo's Eight Sleep bed app broke during it, and some blame AWS brain drain.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "AWS",
+        "DynamoDB",
+        "The Register",
+        "Eight Sleep",
+        "SQS",
+        "Lambda"
+      ],
+      "claims": [
+        {
+          "t": 266,
+          "text": "The prolonged second wave of failures was probably queued Lambda and SQS work causing a thundering herd.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 313,
+      "end": 450,
+      "title": "T3 Chat went down via Convex",
+      "summary": "T3 Chat was down because Convex runs in us-east-1, though Theo says Convex made the right choice. Each layer in his stack (AWS, Convex, PlanetScale Metal) adds risk, though PlanetScale Metal runs its own hardware and its users mostly stayed up.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "PlanetScale Metal",
+        "Hetzner",
+        "Vercel",
+        "Sam Rose"
+      ],
+      "claims": [
+        {
+          "t": 402,
+          "text": "PlanetScale Metal racks its own hardware in AWS regions and many of its customers had no issues during the outage.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 450,
+      "end": 660,
+      "title": "VPS hosting is not safer than AWS",
+      "summary": "Theo argues only hobbyists claim cheap VPS hosts like Hetzner are safer, while Netflix and even Amazon competitors build on AWS. Railway's abstraction, Cloudflare's dependence on GCP for KV storage, and DDoS needs mean every real service has a failure point in its chain.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Hetzner",
+        "Netflix",
+        "Railway",
+        "Cloudflare",
+        "GCP",
+        "Azure",
+        "DHH",
+        "Kubernetes"
+      ],
+      "claims": [
+        {
+          "t": 636,
+          "text": "Parts of Cloudflare such as KV storage still rely on GCP.",
+          "kind": "claim"
+        },
+        {
+          "t": 636,
+          "text": "Any service not vulnerable to an outage like this is either not real or wrong about its dependencies.",
+          "kind": "claim"
+        },
+        {
+          "t": 522,
+          "text": "Everyone working on servers should know how to spin up and run code on a Linux server.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 660,
+      "end": 776,
+      "title": "Outage will make AWS more resilient",
+      "summary": "The failure was in the DNS routing layer above multiple data centers, and Theo finds it impressive it stayed confined to one region. Since Amazon lost billions, he predicts heavy investment in resilience.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "AWS",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 731,
+          "text": "AWS will invest more heavily than ever in resilience after this outage.",
+          "kind": "prediction"
+        },
+        {
+          "t": 660,
+          "text": "Apps should stop running everything in a single region.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 776,
+      "end": 895,
+      "title": "Everything in software is a wrapper",
+      "summary": "Quoting Cathode Ray Dude on DIY replacements, Theo rejects calling Vercel or Netflix AWS wrappers since all tech is abstraction, like C++ compiling to assembly. Building on AWS means a company solves a different problem.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Netflix",
+        "Cathode Ray Dude",
+        "AWS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 895,
+      "end": 1097,
+      "title": "Breaking up AWS would hurt everyone",
+      "summary": "A community note says AWS is about 30% of the web, not a monopoly. Theo credits Amazon's mandate to sell shared internal services and examples like turning Twitch's video infra into a product sold to Kick for letting anyone use Netflix-grade infra.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Elizabeth Warren",
+        "AWS",
+        "Twitch",
+        "Kick",
+        "Jeff Bezos",
+        "Replit"
+      ],
+      "claims": [
+        {
+          "t": 895,
+          "text": "AWS represents about 30% of the web and is not a monopoly.",
+          "kind": "claim"
+        },
+        {
+          "t": 984,
+          "text": "Forcing AWS to keep services internal would make every company reinvent things like file uploading.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1097,
+      "end": 1299,
+      "title": "Cloud as a commodity like the iPhone",
+      "summary": "Alternatives include GCP, Azure (which T3 Chat uses for inference) and Railway. Theo compares AWS to the iPhone 17 Pro Max, where the best phone costs about $1,600 and everyone gets near-identical hardware, letting a 100-person team compete with a 100,000-person company.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "iPhone 17 Pro Max",
+        "Azure",
+        "Google Cloud",
+        "Railway",
+        "Vercel",
+        "T3 Chat",
+        "Netflix"
+      ],
+      "claims": [
+        {
+          "t": 1076,
+          "text": "T3 Chat uses Azure for some of its inference.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1299,
+      "end": 1366,
+      "title": "Real antitrust issue and closing",
+      "summary": "Theo says Amazon using AWS profits to subsidize Amazon.com, as with diapers.com, is a real monopoly concern but unrelated to AWS. He closes with Gergely Orosz's point that companies relying on one region broke themselves.",
+      "kind": "outro",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Elizabeth Warren",
+        "diapers.com",
+        "Gergely Orosz",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 1322,
+          "text": "Warren should consult a technical person before calling to break up AWS.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-line switch from GitHub Actions runners with CI observability into failure rates and logs; claimed faster and cheaper, free to start."
+    }
+  ]
+}

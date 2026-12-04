@@ -1,0 +1,65 @@
+{
+  "id": "AORIZL-jGDM",
+  "tldr": "Theo argues the us-east-1 outage is no reason to break up AWS or move to cheap VPS hosting.",
+  "watch": "<b>Skim 7:30–21:40</b> for the VPS and breakup arguments",
+  "summary": "A DNS failure for DynamoDB endpoints in AWS us-east-1 took down Snapchat, Netflix, DoorDash, McDonald's and T3 Chat, which runs on Convex in that region. Elizabeth Warren posted that a company that can break the internet is too big and should be broken up. Theo says the people pushing cheap VPS hosts like Hetzner aren't running real production apps, and that every real service has some failure point in its chain. He credits Amazon's mandate to sell shared internal services for giving small teams the same infrastructure as Netflix, and notes AWS is about 30% of the web. He thinks breaking up AWS would solve nothing, and that the companies relying on one region broke themselves.",
+  "points": [
+    {
+      "t": 157,
+      "lead": "It was DNS.",
+      "text": "DNS for regional DynamoDB endpoints failed from 11:49 p.m. to 2:24 a.m., full recovery by 3:01 p.m.",
+      "detail": "The routing layer above us-east-1's data centers failed. He guesses queued Lambdas and SQS work caused a thundering herd that dragged out recovery. Some blame brain drain at AWS."
+    },
+    {
+      "t": 313,
+      "lead": "T3 Chat went down through Convex.",
+      "text": "Convex runs in us-east-1, which he still calls the right choice",
+      "detail": "His stack is AWS, then Convex, then PlanetScale Metal. Metal runs its own hardware in racks next to AWS, and he says many PlanetScale users had no issues."
+    },
+    {
+      "t": 450,
+      "lead": "VPS hosting isn't safer.",
+      "text": "Only hobbyists claim Hetzner-style servers beat AWS, while Netflix and Amazon competitors build on AWS",
+      "detail": "A VPS still needs DDoS protection like Cloudflare, and parts of Cloudflare such as KV storage still run on GCP. \"If your service is not vulnerable to outages like this... your service isn't real or you're just wrong.\""
+    },
+    {
+      "t": 684,
+      "lead": "The outage will make AWS sturdier.",
+      "text": "A DNS failure confined to one region is impressive, and Amazon lost billions",
+      "detail": "He expects AWS to invest more in resilience than ever because customers would otherwise leave."
+    },
+    {
+      "t": 801,
+      "lead": "Everything is a wrapper.",
+      "text": "Calling Vercel or Netflix AWS wrappers is like saying C++ wraps assembly",
+      "detail": "Building on AWS tells him a company is solving a different problem than AWS."
+    },
+    {
+      "t": 895,
+      "lead": "AWS isn't a monopoly.",
+      "text": "A community note on Warren's post says AWS is about 30% of the web",
+      "detail": "Alternatives he lists are GCP, Azure (which T3 Chat uses for inference) and Railway."
+    },
+    {
+      "t": 940,
+      "lead": "Selling shared services helps everyone.",
+      "text": "Amazon's mandate to sell internal tools gives anyone Netflix-grade infrastructure",
+      "detail": "Amazon turned Twitch's video infrastructure into a service and sold it to competitors like Kick. Without that, every company would have to reinvent file uploading."
+    },
+    {
+      "t": 1097,
+      "lead": "Cloud is a commodity like the iPhone.",
+      "text": "The best iPhone is about $1,600, and everyone uses near-identical AWS servers",
+      "detail": "He says this is why a 100-person team can threaten a 100,000-person company ([21:16](https://youtu.be/AORIZL-jGDM?t=1276))."
+    },
+    {
+      "t": 1299,
+      "lead": "The real antitrust issue is elsewhere.",
+      "text": "AWS profits subsidizing Amazon.com, as with diapers.com, is monopolistic but unrelated to AWS",
+      "detail": "He closes with Gergely Orosz's point that X, Google, Meta and Shopify stayed up, and companies depending on one region broke themselves."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
