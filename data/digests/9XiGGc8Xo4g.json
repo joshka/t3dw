@@ -1,0 +1,59 @@
+{
+  "id": "9XiGGc8Xo4g",
+  "tldr": "A useEffect bug helped take down Cloudflare's dashboard, and Theo says React Query would have prevented it.",
+  "watch": "<b>Skim 4:52–14:28</b> for the timeline and the useEffect demo",
+  "summary": "On September 12, 2025 Cloudflare's dashboard and many APIs went down after the tenant service API, which handles request authorization, got overloaded. The postmortem blames a useEffect whose dependency array held an object recreated every render, so the dashboard called the API over and over. Theo reads the timeline as pointing at a tenant service deploy, which came 7 minutes before impact, while the dashboard change shipped over an hour earlier with no issues. He still calls the React code bad and says employees pushed for React Query years ago and had their changes gutted. He thinks fetching in useEffect is always wrong and Cloudflare should move its dashboard to React Query.",
+  "points": [
+    {
+      "t": 160,
+      "lead": "A useEffect loop overloaded auth.",
+      "text": "An object recreated every render made the dashboard call the tenant service repeatedly",
+      "detail": "Tenant service is part of API request authorization, so when it failed, API requests returned 500s."
+    },
+    {
+      "t": 292,
+      "lead": "The timeline blames the tenant service.",
+      "text": "Dashboard change at 16:32 caused no issues, tenant deploy at 17:50, impact at 17:57",
+      "detail": "Availability returned to 100% when the tenant service changes were reverted, and nothing says the effect was reverted. He says the post \"is bad and shouldn't be trusted.\""
+    },
+    {
+      "t": 432,
+      "lead": "A patch made the outage worse.",
+      "text": "Rate limits and more Kubernetes pods helped, then a tenant service patch caused a second outage",
+      "detail": "The data plane was unaffected, so most users only noticed if they used the dashboard or changed config."
+    },
+    {
+      "t": 522,
+      "lead": "Restarts caused a thundering herd.",
+      "text": "Every dashboard reauthenticated at once, amplified by the dashboard bug",
+      "detail": "Fixes include Argo Rollouts for automatic rollback, a hotfix for the dashboard and more tenant service capacity."
+    },
+    {
+      "t": 567,
+      "lead": "How the infinite loop happens.",
+      "text": "An inline object in the dependency array is new each render, so the fetch reruns forever",
+      "detail": "Defining it outside the component or memoizing it would avoid this. In React Query the query key decides when it reruns ([11:28](https://youtu.be/9XiGGc8Xo4g?t=688))."
+    },
+    {
+      "t": 732,
+      "lead": "Never fetch data in useEffect.",
+      "text": "Wrong 100% of the time, React Query handles retries, errors, loading, suspense and shared data",
+      "detail": "He recommends TkDodo's 30-post Practical React Query series and says whoever high up blocked React Query at Cloudflare should be let go ([14:04](https://youtu.be/9XiGGc8Xo4g?t=844))."
+    },
+    {
+      "t": 868,
+      "lead": "The ecosystem uses React Query.",
+      "text": "About 60% of React devs use it, others use SWR",
+      "detail": "Dominik pointed out the postmortem misses the obvious fix of refactoring dashboard data fetching to React Query."
+    },
+    {
+      "t": 914,
+      "lead": "Cloudflare's dashboard is bad.",
+      "text": "Answering the CTO's jab at Guillermo Rauch, he calls it one of the worst tools he uses",
+      "detail": "He tells front-end devs considering Cloudflare to demand fixes before taking the role."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
