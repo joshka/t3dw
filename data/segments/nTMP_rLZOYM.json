@@ -1,0 +1,308 @@
+{
+  "video": {
+    "id": "nTMP_rLZOYM",
+    "title": "TOON: “JSON for AI” (is it any good?)",
+    "url": "https://youtu.be/nTMP_rLZOYM",
+    "date": "2025-11-18",
+    "duration": 860,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with JSON"
+      },
+      {
+        "start": 26,
+        "title": "Token cost comparison"
+      },
+      {
+        "start": 76,
+        "title": "Introducing TOON format"
+      },
+      {
+        "start": 116,
+        "title": "G2I sponsor message"
+      },
+      {
+        "start": 201,
+        "title": "TOON specification"
+      },
+      {
+        "start": 239,
+        "title": "Tokenization playground"
+      },
+      {
+        "start": 369,
+        "title": "Data structure analysis"
+      },
+      {
+        "start": 403,
+        "title": "JSON prompting controversy"
+      },
+      {
+        "start": 501,
+        "title": "Benchmarks and results"
+      },
+      {
+        "start": 583,
+        "title": "Real-world performance"
+      },
+      {
+        "start": 748,
+        "title": "Implementation and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 72,
+      "title": "JSON prompting and its token cost",
+      "summary": "JSON prompting rewrites instructions as JSON in hopes of better model output. In the ChatGPT tokenizer the same instruction costs 55 tokens as a paragraph, 88 as YAML and 115 as JSON.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "ChatGPT"
+      ],
+      "claims": [
+        {
+          "t": 48,
+          "text": "Rewriting a 55-token prose instruction as JSON more than doubles it to 115 tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 72,
+      "end": 117,
+      "title": "What TOON is",
+      "summary": "TOON (token-oriented object notation) is a lossless drop-in replacement for JSON meant for LLM inputs. A sample users list drops from 51 tokens in JSON to 24 in TOON.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 94,
+          "text": "A small users array takes 51 tokens as JSON and 24 as TOON.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 117,
+      "end": 200,
+      "title": "G2I sponsor read",
+      "summary": "G2I hiring network with over 8,000 engineers, first interview to merged PR in under 7 days, and runs React Miami.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2I",
+        "React Miami"
+      ],
+      "claims": []
+    },
+    {
+      "start": 200,
+      "end": 299,
+      "title": "TOON announcement and tokenization playground",
+      "summary": "Creator Johan claims 40 to 60% fewer tokens than JSON. In the playground pretty JSON is 77 tokens, flattened JSON 38, YAML 50 and TOON 32, so TOON beats flat JSON by only a few tokens.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 299,
+          "text": "Compared with flattened JSON, TOON saves only about four tokens in the playground example.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 299,
+      "end": 369,
+      "title": "Vibe coding a token comparison tool",
+      "summary": "The playground fails on his own JSON, so he prompts an agent to build a tool comparing pretty JSON, collapsed JSON, YAML and TOON token counts using official tokenizer packages.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "GPT-5"
+      ],
+      "claims": []
+    },
+    {
+      "start": 369,
+      "end": 415,
+      "title": "TOON loses on nested data",
+      "summary": "On non-uniform complex data pretty JSON is 371 tokens, flat JSON 199, YAML 250 and TOON 257. On uniform nested data YAML also beats TOON.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 369,
+          "text": "For non-uniform nested data, flattened JSON uses fewer tokens than TOON.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 415,
+      "end": 551,
+      "title": "TOON wins on flat uniform arrays",
+      "summary": "Search results on JSON prompting contradict each other. On a flat uniform array TOON hits 318 tokens versus 484 for flat JSON and 612 for YAML, and the project positions it as a translation layer claiming 30 to 60% savings and about 4% better retrieval.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 462,
+          "text": "TOON compresses best when data is one uniform array of objects and falls apart when nested.",
+          "kind": "claim"
+        },
+        {
+          "t": 529,
+          "text": "Passing hundreds of rows of data to an LLM is better done in TOON than JSON.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 551,
+      "end": 596,
+      "title": "JSON prompting is a bad idea",
+      "summary": "He calls JSON prompting a superstition born of non-deterministic models and says better evals are needed. A chat-made converter takes his JSON prompt from 115 to 81 tokens.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 551,
+          "text": "People should not do JSON prompting at all.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 596,
+      "end": 668,
+      "title": "TOON benchmark accuracy versus tokens",
+      "summary": "TOON's benchmarks have mixed-structure and flat-only tracks. Compact JSON is more accurate than pretty JSON, and XML is the worst format.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "verification-and-evals"
+      ],
+      "things": [
+        "TOON"
+      ],
+      "claims": [
+        {
+          "t": 644,
+          "text": "Compacted JSON scored more accurate than pretty-printed JSON in the benchmark.",
+          "kind": "claim"
+        },
+        {
+          "t": 668,
+          "text": "Don't use XML to pass data to LLMs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 668,
+      "end": 758,
+      "title": "Per-model retrieval results",
+      "summary": "Gemini 2.5 Flash and GPT-5 Nano lead at data retrieval; Gemini's worst case hit 77% while Haiku 4.5 at best stayed under 60%, and Grok 4 Fast non-reasoning did poorly. He asks T3 Chat users to stop sending 100,000-token queries.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Gemini 2.5 Flash",
+        "GPT-5 Nano",
+        "Haiku 4.5",
+        "Grok 4 Fast",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 691,
+          "text": "Gemini 2.5 Flash's worst format scored 77% retrieval accuracy while Haiku 4.5's best with TOON stayed under 60%.",
+          "kind": "claim"
+        },
+        {
+          "t": 712,
+          "text": "Very long contexts cost money and give worse answers, especially with Claude.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 758,
+      "end": 849,
+      "title": "Coming around to TOON and its CLI",
+      "summary": "Nested benchmarks show XML at 122,000 tokens versus 72K for TOON. He recommends wrapping JSON arrays with TOON's encode call, tries the CLI, and notes GPT-5 built his comparison tool from a plan plus two error pastes.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "TOON",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 758,
+          "text": "If you pass JSON arrays to models, try encoding them with TOON to save tokens.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 849,
+      "end": 860,
+      "title": "Wrap-up",
+      "summary": "He says he came around to TOON and asks viewers whether it is useful.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "TOON"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 117,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He has referred many people to G2I and seen candidates go from first interview to merged PR in under 7 days."
+    }
+  ]
+}
