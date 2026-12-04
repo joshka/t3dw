@@ -1,0 +1,59 @@
+{
+  "id": "-mjMu5Zh_V4",
+  "tldr": "V8 added a magic comment for eager compilation, meant for framework authors, not app developers.",
+  "watch": "<b>Skim 3:23–14:20</b> for how the hint works and why frameworks want it",
+  "summary": "Chrome 136 ships explicit compile hints. A //all functions called on load comment at the top of a file makes V8 compile all of its functions eagerly. In V8's test, 17 of 20 popular sites improved and foreground parse and compile time dropped by 630 ms on average. Theo thinks the React team nudged Chrome toward this so frameworks can get pages interactive faster without building Qwik-style resumability. He argues AI tools have frozen app code and frameworks in place, so browser work now goes into compilers and runtimes, with scheduler.yield as another example. App developers shouldn't use the hint themselves, and he says he will probably never write it.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Lazy compilation blocks the main thread.",
+      "text": "V8 must parse every function anyway, and compiling on call can't be parallelized",
+      "detail": "In JS, finding where a function ends requires a full syntax parse. Eagerly compiled functions can be compiled on a background thread while the script loads."
+    },
+    {
+      "t": 312,
+      "lead": "17 of 20 sites got faster.",
+      "text": "Average foreground parse and compile time fell by 630 ms in V8's test",
+      "detail": ""
+    },
+    {
+      "t": 335,
+      "lead": "One comment per file in Chrome 136.",
+      "text": "Add //all functions called on load at the top to compile that file eagerly",
+      "detail": "In V8's example logs, the hinted function skips pre-parse and goes straight to full parse and interpretation."
+    },
+    {
+      "t": 427,
+      "lead": "Frameworks can DIY Qwik's quick interactivity.",
+      "text": "One eagerly compiled file can make events work right after the HTML loads",
+      "detail": "Until scripts are fetched, parsed, compiled, run and bound to the DOM, clicks do nothing. Qwik embeds state in HTML to resume fast, and React queues events and replays them once JS arrives."
+    },
+    {
+      "t": 727,
+      "lead": "React waits for browser primitives.",
+      "text": "He's almost positive React nudged V8 and Chrome toward this instead of building resumability",
+      "detail": "React used view transitions for exit animations rather than hacking around them. He expects Next.js to use compile hints."
+    },
+    {
+      "t": 860,
+      "lead": "Don't use the hint yourself.",
+      "text": "Like CPU branch hints, everyone says to avoid them unless you really know what you're doing",
+      "detail": "\"I will probably never write that line.\" He expects Next.js, React, Remix or Svelte might."
+    },
+    {
+      "t": 996,
+      "lead": "AI has frozen the app layer.",
+      "text": "New syntax makes less sense, so change moves to compilers and runtimes",
+      "detail": "AI tools won't know new syntax and other browsers lag behind. Swapping frameworks means rewriting all app code above it."
+    },
+    {
+      "t": 1156,
+      "lead": "scheduler.yield is the same pattern.",
+      "text": "Chrome added it because React wanted it, Safari still lacks it",
+      "detail": "Yield lets a task pause between a 1 ms spinner and an 800 ms paint to check for more important work without losing its queue position. A setTimeout polyfill sends the work to the end of the queue. Firefox Nightly now has it."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
