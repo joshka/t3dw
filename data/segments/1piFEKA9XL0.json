@@ -1,0 +1,352 @@
+{
+  "video": {
+    "id": "1piFEKA9XL0",
+    "title": "Anthropic admits that MCP sucks",
+    "url": "https://youtu.be/1piFEKA9XL0",
+    "date": "2025-11-14",
+    "duration": 1716,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why MCP is a bubble"
+      },
+      {
+        "start": 95,
+        "title": "Efficient cloud deployment"
+      },
+      {
+        "start": 183,
+        "title": "Anthropic's admission"
+      },
+      {
+        "start": 359,
+        "title": "Context window overloading"
+      },
+      {
+        "start": 561,
+        "title": "Code execution approach"
+      },
+      {
+        "start": 763,
+        "title": "TypeScript over Python"
+      },
+      {
+        "start": 869,
+        "title": "Benefits of code mode"
+      },
+      {
+        "start": 1006,
+        "title": "The problem with Trae"
+      },
+      {
+        "start": 1117,
+        "title": "Token cost savings"
+      },
+      {
+        "start": 1271,
+        "title": "Security and privacy"
+      },
+      {
+        "start": 1398,
+        "title": "State and persistence"
+      },
+      {
+        "start": 1555,
+        "title": "Reinventing the wheel"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "MCP as an AI bubble indicator",
+      "summary": "Theo says more companies build MCP observability tooling than useful MCP products, compares it to Web3 auth startups, and frames Anthropic's new code execution post as an admission that loading many tools into context makes models dumber.",
+      "kind": "intro",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "MCP",
+        "Anthropic",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 68,
+          "text": "Models get smarter with a small subset of good tools, not more tools, and MCP encourages adding 500+ tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 184,
+      "title": "Sevalla hosting sponsor read",
+      "summary": "Sponsor read for Sevalla hosting, quoting a customer who saved 78% versus their previous stack and showing one-click databases, GitHub-linked deploys and a Cloudflare CDN toggle. Offers $50 free credit.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sevalla",
+        "Cloudflare",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 184,
+      "end": 338,
+      "title": "Anthropic post intro and MCP auth gaps",
+      "summary": "Theo starts reading Anthropic's 'Code execution with MCP' post, celebrates its line that agents scale better by writing code, and complains MCP has no concept of auth, leading to many ad hoc implementations.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "MCP has no concept of auth, so there are many incompatible implementations of it.",
+          "kind": "claim"
+        },
+        {
+          "t": 315,
+          "text": "MCP adoption has come from people selling things rather than people making useful things.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 541,
+      "title": "Tool definition overload and chained calls",
+      "summary": "The post names two costs, tool definitions loaded upfront and intermediate results in context. Theo adds that a get-document tool needs a separate find-document tool first, multiplying round trips.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Google Drive",
+        "Salesforce"
+      ],
+      "claims": [
+        {
+          "t": 451,
+          "text": "Agents connected to thousands of tools must process hundreds of thousands of tokens before reading a request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 541,
+      "end": 657,
+      "title": "Every tool call resends full context",
+      "summary": "Theo explains that each tool call resends the whole history as input tokens, so cost grows with each step, and cites Anthropic's example that a 2-hour meeting transcript adds about 50,000 tokens.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 541,
+          "text": "Every additional tool call re-sends the entire previous context as input tokens, burning money without proper caching.",
+          "kind": "claim"
+        },
+        {
+          "t": 586,
+          "text": "Passing a 2-hour sales meeting transcript through tool calls can add about 50,000 tokens.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 657,
+      "end": 862,
+      "title": "Presenting MCP servers as TypeScript APIs",
+      "summary": "Anthropic's fix generates a file tree of TypeScript files per tool that the agent explores on demand, cutting token use from 150,000 to 2,000 (98.7%). Theo calls MCP a Python-minded spec and mocks the unhighlighted blog code.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Anthropic",
+        "TypeScript",
+        "Python"
+      ],
+      "claims": [
+        {
+          "t": 815,
+          "text": "Code execution reduced token usage from 150,000 to 2,000 tokens, a 98.7% saving.",
+          "kind": "claim"
+        },
+        {
+          "t": 770,
+          "text": "MCP is a Python-style spec that tried so hard to be simple it left out essentials.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 862,
+      "end": 995,
+      "title": "Code mode keeps data out of context",
+      "summary": "Citing Cloudflare's code mode, Theo highlights that data stays in the sandbox so documents never reach the model, and that progressive disclosure replaces orchestration layers people built to pick tool subsets.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Cloudflare",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 929,
+          "text": "The model needs to know what to do with a document, not what is in it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 995,
+      "end": 1109,
+      "title": "Trae agent's 23 tools including Supabase",
+      "summary": "Theo shows Trae's Solo coding agent exposes 23 tools, including three Supabase tools sent with every request though he has never used Supabase, and credits Cloudflare's engineering for pushing Anthropic.",
+      "kind": "tangent",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Trae",
+        "Supabase",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 1041,
+          "text": "Trae's Solo coding agent includes 23 tools, three for Supabase, in every request.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1109,
+      "end": 1269,
+      "title": "Filtering data and control flow in code",
+      "summary": "Filtering a 10,000 row sheet in code leaves the model five rows, joins across sources avoid needle-in-haystack errors, and loops and conditionals run deterministically without model latency. Theo mocks the sample code quality.",
+      "kind": "reaction",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Slack",
+        "Salesforce",
+        "Google Drive"
+      ],
+      "claims": [
+        {
+          "t": 1247,
+          "text": "Code is deterministic, while more tokens in context produce more hallucinations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1269,
+      "end": 1447,
+      "title": "PII tokenization and state persistence",
+      "summary": "The MCP client can tokenize PII so real emails and phone numbers flow between Sheets and Salesforce without reaching the model host, and agents can write state to files instead of context.",
+      "kind": "reaction",
+      "topics": [
+        "mcp",
+        "safety-and-alignment"
+      ],
+      "things": [
+        "Salesforce",
+        "Google Sheets"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1447,
+      "end": 1566,
+      "title": "Skills reinvent MCP in a loop",
+      "summary": "Theo sketches the cycle from API to MCP tool to SDK code to saved function to skill.md documentation, ending where it started, and calls it the real agentic loop.",
+      "kind": "point",
+      "topics": [
+        "mcp",
+        "agent-skills"
+      ],
+      "things": [
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 1544,
+          "text": "The AI world keeps reinventing the same 15 things in a loop.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1566,
+      "end": 1654,
+      "title": "Sandboxing costs and Daytona",
+      "summary": "On the post's warning that code execution needs sandboxing, Theo recommends Daytona unpaid and rejects the claim that direct tool calls are more secure, since MCP has no auth.",
+      "kind": "reaction",
+      "topics": [
+        "mcp",
+        "security",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona"
+      ],
+      "claims": [
+        {
+          "t": 1566,
+          "text": "Daytona is the only sane way he knows to safely run AI-generated code.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1610,
+          "text": "Every capable MCP implementation is less secure than a basic sandbox with environment variables.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1654,
+      "end": 1719,
+      "title": "Devs should design dev tools",
+      "summary": "Theo concludes engineers, not LLM people, should define developer APIs, says this shows developers are not being replaced, and says he will keep avoiding MCP.",
+      "kind": "outro",
+      "topics": [
+        "mcp",
+        "engineering-careers"
+      ],
+      "things": [
+        "MCP"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "A customer saved 78% switching to it; one-click databases, GitHub deploys and a Cloudflare CDN toggle, with $50 free credit."
+    }
+  ]
+}

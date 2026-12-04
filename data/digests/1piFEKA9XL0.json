@@ -1,0 +1,83 @@
+{
+  "id": "1piFEKA9XL0",
+  "tldr": "Anthropic now recommends agents write code to call MCP tools, which Theo reads as admitting MCP is bad.",
+  "watch": "<b>Skim 6:57–15:00</b> for the code execution approach and token savings",
+  "summary": "Anthropic published \"Code execution with MCP\", which says agents scale better by writing code to call tools than by loading tool definitions into context. Loading every definition upfront and passing each intermediate result through the model wastes tokens, since every tool call resends the whole history. Anthropic's fix presents MCP servers as a file tree of TypeScript APIs the agent reads on demand, which cut one example from 150,000 tokens to 2,000. Data can stay in the sandbox, be filtered in code, and have PII tokenized before it reaches the model. Theo agrees with almost all of it, rejects the claim that direct tool calls are more secure since MCP has no auth, and says he will keep avoiding MCP.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "MCP signals an AI bubble.",
+      "text": "More companies build MCP observability tools than useful MCP products",
+      "detail": "He compares it to Web3, when he knew six companies doing auth for Web3 and one that could use it."
+    },
+    {
+      "t": 269,
+      "lead": "MCP has no auth.",
+      "text": "So there are many ad hoc implementations, often a hardcoded signed URL",
+      "detail": ""
+    },
+    {
+      "t": 338,
+      "lead": "Tool definitions and results bloat context.",
+      "text": "Anthropic names upfront definitions and intermediate results as the two costs",
+      "detail": "Theo adds that a get-document tool needs a find-document tool first, so tasks take extra round trips. Anthropic says a 2-hour sales meeting transcript could add about 50,000 tokens ([9:46](https://youtu.be/1piFEKA9XL0?t=586))."
+    },
+    {
+      "t": 541,
+      "lead": "Every tool call resends everything.",
+      "text": "The whole history is re-sent as input tokens on each call, so cost keeps stacking",
+      "detail": ""
+    },
+    {
+      "t": 657,
+      "lead": "MCP servers become TypeScript files.",
+      "text": "The agent browses a /servers file tree and loads only the tools it needs",
+      "detail": "Anthropic says this cut token use from 150,000 to 2,000, a 98.7% saving. Theo calls MCP \"such a Python spec\" and notes the examples use TypeScript."
+    },
+    {
+      "t": 884,
+      "lead": "Data stays in the sandbox.",
+      "text": "Documents pass between tools in code and never reach the model host",
+      "detail": "Progressive disclosure also replaces orchestration layers people built to pick tool subsets ([15:51](https://youtu.be/1piFEKA9XL0?t=951))."
+    },
+    {
+      "t": 1000,
+      "lead": "Trae sends 23 tools per request.",
+      "text": "Including three Supabase tools, though Theo has never used Supabase",
+      "detail": "He credits Cloudflare's code mode for pushing Anthropic to this, and Anthropic's post links to it."
+    },
+    {
+      "t": 1109,
+      "lead": "Filtering and logic run in code.",
+      "text": "A 10,000 row sheet filters to five rows, and loops run without model latency",
+      "detail": "Joins across Google Drive and Salesforce in code avoid needle-in-a-haystack errors. He mocks the quality of the sample TypeScript."
+    },
+    {
+      "t": 1292,
+      "lead": "PII can be tokenized.",
+      "text": "The MCP client swaps emails and phones for placeholders so real data skips the model",
+      "detail": "Agents can also write state to files instead of keeping it in context."
+    },
+    {
+      "t": 1447,
+      "lead": "Skills reinvent MCP.",
+      "text": "API to MCP tool to SDK code to saved function to skill.md, back where it started",
+      "detail": "He calls this \"the real agentic loop.\""
+    },
+    {
+      "t": 1566,
+      "lead": "Sandboxing is solved, MCP security isn't.",
+      "text": "He recommends Daytona unpaid and rejects that direct tool calls are more secure",
+      "detail": ""
+    },
+    {
+      "t": 1654,
+      "lead": "Devs should design dev tools.",
+      "text": "He says this shows developers aren't being replaced, and he'll keep avoiding MCP",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
