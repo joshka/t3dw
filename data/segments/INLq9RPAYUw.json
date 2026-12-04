@@ -1,0 +1,271 @@
+{
+  "video": {
+    "id": "INLq9RPAYUw",
+    "title": "Why is every React site so slow?",
+    "url": "https://youtu.be/INLq9RPAYUw",
+    "date": "2025-01-27",
+    "duration": 832,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The react rendering problem"
+      },
+      {
+        "start": 36,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 99,
+        "title": "Understanding rendering"
+      },
+      {
+        "start": 133,
+        "title": "How the virtual dom works"
+      },
+      {
+        "start": 252,
+        "title": "Demonstration of lag"
+      },
+      {
+        "start": 319,
+        "title": "Manual optimization"
+      },
+      {
+        "start": 435,
+        "title": "The react compiler solution"
+      },
+      {
+        "start": 561,
+        "title": "Real world examples"
+      },
+      {
+        "start": 663,
+        "title": "Tooling and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 23,
+      "title": "GitHub re-render flicker demo",
+      "summary": "A video by Aiden shows GitHub's components flickering with re-renders as you scroll, which Theo calls a real problem in React.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "GitHub",
+        "Aiden"
+      ],
+      "claims": []
+    },
+    {
+      "start": 23,
+      "end": 95,
+      "title": "PostHog sponsor read",
+      "summary": "PostHog sells an all-in-one suite of product tools including analytics, feature flags, surveys and AI engineering. Over 90% of companies using it pay nothing, it is open source and self-hostable, and Theo says he has used it for years on all his products.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "PostHog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 95,
+      "end": 137,
+      "title": "Investment disclosure in Million",
+      "summary": "Theo discloses he is an investor in Million, Aiden's company that makes React apps faster. He places himself between people who call renders terrible and those like Kitze who say 99.9% of users won't notice.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Million",
+        "Aiden",
+        "Kitze"
+      ],
+      "claims": []
+    },
+    {
+      "start": 137,
+      "end": 249,
+      "title": "What a React render actually is",
+      "summary": "Using Million's blog post, Theo explains the virtual DOM, diffing and reconciliation. A render usually means unnecessary comparisons between the old and new virtual DOM, not unnecessary DOM updates.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Million"
+      ],
+      "claims": [
+        {
+          "t": 227,
+          "text": "When people complain about renders they mean unnecessary virtual DOM checks, not unnecessary DOM changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 249,
+      "end": 362,
+      "title": "Demo app showing state cascading renders",
+      "summary": "A demo repo with a color picker, counter and slow component shows that state held at the top re-renders every child. React re-renders by default even when props are unchanged unless you memoize, which Theo admits he rarely does.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "React does not skip children with unchanged props by default; it re-renders unless told otherwise via memoization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 362,
+      "end": 437,
+      "title": "Slow component lags the color picker",
+      "summary": "Dragging the color picker lags because a slow component maps a 10,000-element array into divs on every input change. Commenting it out removes the lag, and React.memo would fix it.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 437,
+      "end": 506,
+      "title": "React Compiler removes unnecessary renders",
+      "summary": "Turning on React Compiler with no code changes stops every unnecessary render in the demo. Theo says the goal is that useMemo and React.memo disappear from codebases.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 483,
+          "text": "With React Compiler you no longer need to add memo to your code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 506,
+      "end": 640,
+      "title": "Manual memoization is tedious and fragile",
+      "summary": "Theo manually wraps components in React.memo and handlers in useCallback, making mistakes three times. One inline object prop brings back all the lag, while the compiler handles it automatically.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 573,
+          "text": "Passing a single inline object as a prop breaks memoization and brings back all the re-renders.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 640,
+      "end": 730,
+      "title": "Real sites with render problems",
+      "summary": "Compiler benchmarks look unimpressive because benchmark code is already hand-optimized. Pinterest drops to 60fps on a high-end MacBook, DoorDash drops to 1 FPS toggling delivery and pickup, and Twitch's scrolling also re-renders heavily.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "Pinterest",
+        "DoorDash",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 640,
+          "text": "React Compiler looks weak in benchmarks because those benchmarks were already optimized, while real-world code is not.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 730,
+      "end": 775,
+      "title": "React Scan for visualizing renders",
+      "summary": "The render visualizations come from React Scan, added via an unpkg script tag, easy in dev and fairly easy in production. React DevTools is better for digging into causes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Scan",
+        "React DevTools"
+      ],
+      "claims": [
+        {
+          "t": 753,
+          "text": "Use React Scan to quickly see what is re-rendering.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 775,
+      "end": 840,
+      "title": "Million plug and turn on the compiler",
+      "summary": "Theo plugs Million as an investor; it started as an alternative React runtime and now flags slow elements and slow paints in your editor. He closes telling viewers to turn on React Compiler.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Million",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 821,
+          "text": "You should probably just turn on React Compiler.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 23,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Over 90% of companies use it free; open source, self-hostable, covers analytics, feature flags, surveys; he says he's used it for years on all products."
+    },
+    {
+      "t": 95,
+      "name": "Million",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo is an investor in Aiden's company, which shows slow React elements and renders in your editor."
+    }
+  ]
+}
