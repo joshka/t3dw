@@ -36,3 +36,34 @@ export async function ogCard({ kicker, title, body }: { kicker: string; title: s
   const png = new Resvg(svg).render().asPng();
   return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 }
+
+// The site mark, "t3;" over "dw" on the dark background: favicon.svg, favicon.ico and apple-touch-icon.png.
+// `round` is off for the touch icon, since iOS rounds the corners itself.
+export async function iconSvg(size: number, round = true, layout: "stack" | "line" = "stack") {
+  const fs = size * (layout === "stack" ? 0.4 : 0.27);
+  const span = (text: string, color: string) => h("span", { color }, text);
+  const line = (...parts: El[]) => h("div", { display: "flex", fontSize: fs, lineHeight: 0.92 }, ...parts);
+  const tree = h(
+    "div",
+    { width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", background: C.bg, borderRadius: round ? size / 5 : 0, fontFamily: "Inter", fontWeight: 700, letterSpacing: "-0.04em" },
+    ...(layout === "stack"
+      ? [line(span("t3", C.fg), span(";", C.acc)), line(span("dw", C.fg))]
+      : [line(span("t3", C.fg), span(";", C.acc), span("dw", C.fg))]),
+  );
+  return satori(tree as never, { width: size, height: size, fonts });
+}
+export const iconPng = async (size: number, round = true, layout?: "stack" | "line") => new Resvg(await iconSvg(size, round, layout)).render().asPng();
+
+// An .ico holding one PNG image (valid since Windows Vista; every current browser reads it).
+export function pngToIco(png: Uint8Array, size: number) {
+  const head = Buffer.alloc(22);
+  head.writeUInt16LE(1, 2); // type: icon
+  head.writeUInt16LE(1, 4); // one image
+  head.writeUInt8(size, 6);
+  head.writeUInt8(size, 7);
+  head.writeUInt16LE(1, 10); // colour planes
+  head.writeUInt16LE(32, 12); // bits per pixel
+  head.writeUInt32LE(png.length, 14);
+  head.writeUInt32LE(22, 18); // image offset
+  return Buffer.concat([head, png]);
+}
