@@ -1,0 +1,59 @@
+{
+  "id": "Vd98UhPGVfY",
+  "tldr": "Vercel's new active CPU pricing brings it to about 2x Cloudflare's cost, down from up to 100x.",
+  "watch": "<b>Skim 22:00–32:00</b> for the pricing math, and 51:26–56:20 for BotID",
+  "summary": "Vercel shipped active CPU pricing, Vercel Sandbox, Queues, BotID and its AI Gateway on the same day. Active CPU only bills while code runs, much like Cloudflare's net CPU billing, which matters for LLM requests that run long but barely use the CPU. Theo works out that Vercel is now about 2x Cloudflare at worst, where the gap used to be as much as 100x. T3 Chat's inference bill is far bigger than its compute bill, so he thinks that premium is fair for Node compatibility and faster CPUs. BotID's free basic tier replaces Turnstile for him, but he expects OpenRouter to beat the AI Gateway and plans to move T3 Chat there. He calls it a very good day to be a Vercel customer.",
+  "points": [
+    {
+      "t": 382,
+      "lead": "LLM requests are long and cheap on CPU.",
+      "text": "Streaming an OpenAI response turns a 100 ms request into 20 seconds of mostly waiting",
+      "detail": "Platforms spent years cutting request duration. The proxy endpoint that streams model output sits in the rare high-duration, low-CPU corner, and only Cloudflare was built for it."
+    },
+    {
+      "t": 1110,
+      "lead": "Net CPU billing can be 100x cheaper.",
+      "text": "Cloudflare charges 2 cents per million CPU ms and has no duration limit",
+      "detail": "For 100 requests of 80 seconds using 5 ms CPU each, he works out 8,000 s on serverless, 80 s on fluid and 500 ms on net CPU. Cloudflare can do this because V8 isolates run many developers' code on one instance ([14:41](https://youtu.be/Vd98UhPGVfY?t=881))."
+    },
+    {
+      "t": 1320,
+      "lead": "Vercel now bills active CPU only.",
+      "text": "You pay CPU rates only while code is running, not while waiting on the network",
+      "detail": "Vercel says fluid compute already cut costs by up to 85 to 90%, which matches T3 Chat's dashboards. Image conversion that used to ride along for free on idle CPU will now cost real money."
+    },
+    {
+      "t": 1500,
+      "lead": "Vercel is about 2x Cloudflare at worst.",
+      "text": "$0.128 per CPU hour versus about 7.2 cents on Cloudflare",
+      "detail": "Vercel adds memory at 1 cent per GB-hour and charges 60 cents per million requests, where Cloudflare charges 30 cents. T3 Chat's Gemini bill is 40x its Vercel compute bill and all inference is about 180x, so he finds a 2x premium for Node, faster CPUs and DX reasonable ([28:53](https://youtu.be/Vd98UhPGVfY?t=1733))."
+    },
+    {
+      "t": 1923,
+      "lead": "Sandbox runs untrusted code in VMs.",
+      "text": "Standalone SDK for AI-generated code that works from any platform, including off Vercel",
+      "detail": "The example sets up 4 vCPUs, Node 22 and a 5 minute timeout. Cloudflare published its own sandbox post within hours, and Theo leans toward Cloudflare here because of its zero-trust work ([35:32](https://youtu.be/Vd98UhPGVfY?t=2132))."
+    },
+    {
+      "t": 2291,
+      "lead": "Queues would fix o3 Pro timeouts.",
+      "text": "T3 Chat functions cap at 800 seconds, so some o3 Pro requests fail",
+      "detail": "Vercel Queues is a limited beta with pub/sub, streaming and a typed SDK. He wants to see more first and recommends Trigger.dev for now."
+    },
+    {
+      "t": 3086,
+      "lead": "Free BotID beats Turnstile.",
+      "text": "Basic is free on all plans, deep analysis is $1 per 1,000 requests like hCaptcha",
+      "detail": "Turnstile failed about 15% of real users in invisible mode. He wants Vercel to let you choose deep analysis per route, and notes Resend halved its login time after dropping Turnstile."
+    },
+    {
+      "t": 3380,
+      "lead": "Don't use Anthropic's API directly.",
+      "text": "Rate limits are unusable and OpenRouter routes Sonnet through Vertex at nearly 2x speed",
+      "detail": "Claude Sonnet 4 on the base tier allows 20k input tokens per minute, and committing to $20K a month only earns a 5% discount. He plans to move T3 Chat to OpenRouter and expects it to beat Vercel's AI Gateway, the way UploadThing beat Vercel Blob ([60:34](https://youtu.be/Vd98UhPGVfY?t=3634))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
