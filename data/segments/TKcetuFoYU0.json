@@ -1,0 +1,545 @@
+{
+  "video": {
+    "id": "TKcetuFoYU0",
+    "title": "JavaScript Frameworks in 2025",
+    "url": "https://youtu.be/TKcetuFoYU0",
+    "date": "2025-01-14",
+    "duration": 3288,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to 2025"
+      },
+      {
+        "start": 84,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 159,
+        "title": "Reflecting on 2024"
+      },
+      {
+        "start": 269,
+        "title": "The server-first promise"
+      },
+      {
+        "start": 401,
+        "title": "Routing and server patterns"
+      },
+      {
+        "start": 632,
+        "title": "BFF pattern discussion"
+      },
+      {
+        "start": 840,
+        "title": "GraphQL vs tRPC complexity"
+      },
+      {
+        "start": 1031,
+        "title": "Frontend vs backend roles"
+      },
+      {
+        "start": 1282,
+        "title": "Tooling and build complexity"
+      },
+      {
+        "start": 1404,
+        "title": "Benchmarking and performance"
+      },
+      {
+        "start": 1591,
+        "title": "Compilation to the rescue"
+      },
+      {
+        "start": 1749,
+        "title": "React and Svelte compiler developments"
+      },
+      {
+        "start": 2069,
+        "title": "Compiler-driven intent"
+      },
+      {
+        "start": 2677,
+        "title": "AI's impact on web development"
+      },
+      {
+        "start": 2839,
+        "title": "Looking forward to 2025"
+      },
+      {
+        "start": 2999,
+        "title": "Signal hype and growing pains"
+      },
+      {
+        "start": 3110,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 70,
+      "title": "Intro to Ryan Carniato's 2025 frameworks article",
+      "summary": "Theo says 2024 brought no new paradigm and Angular changed the most. He introduces Ryan Carniato's article on JS frameworks in 2025 and points to a separate diagram video on rendering strategies he made while recording.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ryan Carniato",
+        "SolidJS",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "The JavaScript framework that changed the most in 2024 was Angular.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 70,
+      "end": 157,
+      "title": "Prisma Postgres sponsor read",
+      "summary": "Sponsor read for Prisma's database covering three-click deploys, a free tier, connection pooling, realtime streaming and edge caching through the Prisma ORM.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Prisma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 157,
+      "end": 268,
+      "title": "Web dev hasn't gotten simpler",
+      "summary": "The article says the quest for simplicity didn't make web dev simpler and 2024 acknowledged there are no silver bullets. Theo adds that solutions for hard problems got used for easy ones, like Rust for REST APIs or React for a blog.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ryan Carniato"
+      ],
+      "claims": [
+        {
+          "t": 226,
+          "text": "The size of a solution should roughly match the size of the problem it solves.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 268,
+      "end": 405,
+      "title": "Server-first shift and VC-funded meta-frameworks",
+      "summary": "The pendulum swung back to the server after a decade of client SPAs. Theo notes most new meta-frameworks are VC-backed (SvelteKit via Vercel, Astro, Remix via Shopify, Qwik via Builder.io, Fresh via Deno), leaving only SolidStart and Analog without VC money.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "SvelteKit",
+        "Vercel",
+        "Astro",
+        "Remix",
+        "Shopify",
+        "SolidStart",
+        "Qwik",
+        "Builder.io",
+        "Fresh",
+        "Deno",
+        "Analog"
+      ],
+      "claims": [
+        {
+          "t": 312,
+          "text": "Of the major meta-frameworks only SolidStart and Analog lack venture capital backing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 405,
+      "end": 498,
+      "title": "Routing advances and out-of-order streaming",
+      "summary": "The article lists routing developments like the Next.js app router, view transitions, server functions and server islands. Theo argues out-of-order streaming belongs on the list, citing explaining it to the Laravel Inertia team and José Valim at ElixirConf.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Laravel",
+        "Inertia",
+        "Phoenix",
+        "José Valim",
+        "Marko"
+      ],
+      "claims": [
+        {
+          "t": 474,
+          "text": "Most web developers will first encounter out-of-order streaming through Next.js app router suspense boundaries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 498,
+      "end": 704,
+      "title": "Server functions, optimistic updates, islands explained",
+      "summary": "Theo defines server functions, optimistic updates, server islands and single flight mutations, then answers a chat question on what 'server' means: the developer-owned box that resolves a URL to a response.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 704,
+      "end": 840,
+      "title": "Every website benefits from a BFF",
+      "summary": "Theo argues every site benefits from a backend-for-frontend layer even if the main APIs are in Go, Python or Rust, a take he credits to Ryan. He says sites with no JS on the server have a hard cap on user experience.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ryan Carniato",
+        "HTMX"
+      ],
+      "claims": [
+        {
+          "t": 817,
+          "text": "If you don't run some JavaScript on the server you are almost certainly building a worse website.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 840,
+      "end": 1110,
+      "title": "GraphQL vs tRPC complexity accounting",
+      "summary": "Theo recounts fighting a GraphQL company CEO whose article compared GraphQL client code to tRPC client plus server code. He says his five-stack video showed full-stack tRPC had less code than GraphQL client alone, and that ignoring adjacent boxes hides complexity.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "GraphQL",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 997,
+          "text": "A full-stack tRPC app had less TypeScript than just the client side of the GraphQL version in Theo's comparison.",
+          "kind": "claim"
+        },
+        {
+          "t": 1043,
+          "text": "An article calling tRPC more complex than GraphQL without mentioning resolvers is dishonest.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1110,
+      "end": 1339,
+      "title": "Frontend devs ignoring the server",
+      "summary": "React, webpack and TypeScript let thousands work in one frontend codebase and created client-only careers. Theo, a former backend dev, says new tools feel complex because frontend devs ignored the server, citing teaching Dan Abramov what a cold start is in a 2022 Twitter space.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "React",
+        "webpack",
+        "TypeScript",
+        "Dan Abramov",
+        "ThePrimeagen",
+        "Josh Comeau"
+      ],
+      "claims": [
+        {
+          "t": 1339,
+          "text": "Complexity hasn't gone up so much as it is no longer hidden or running in the browser.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1339,
+      "end": 1407,
+      "title": "Build process complexity from webpack",
+      "summary": "Ryan notes code and build processes also got more complex. Theo agrees webpack made build steps default, enabling tooling growth and edge-worker setups.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "webpack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1407,
+      "end": 1627,
+      "title": "Benchmarks, PPR and edge rendering",
+      "summary": "Ryan's SolidStart test showed Vercel partial prerendering roughly matches Netlify Edge, and image preloading mattered more. Theo recalls Remix borrowing Next's optimized images in a speed demo and suspects Vercel's edge has gateway overhead.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "Next.js",
+        "Remix",
+        "SolidStart",
+        "Astro",
+        "Deno",
+        "Matt Biilmann"
+      ],
+      "claims": [
+        {
+          "t": 1450,
+          "text": "Optimizing image preloads makes a bigger difference than partial prerendering or edge rendering.",
+          "kind": "claim"
+        },
+        {
+          "t": 1559,
+          "text": "Vercel's partial prerendering isn't meaningfully faster than Netlify's edge rendering.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1627,
+      "end": 1738,
+      "title": "Compilation as the core of JS",
+      "summary": "Compilers fix JS shortcomings and standards bodies are considering the JS0 idea of a minimal core plus compiled sugar, which Theo calls terrible. He says web dev is far better than before despite tooling complexity.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Babel",
+        "webpack"
+      ],
+      "claims": [
+        {
+          "t": 1672,
+          "text": "Making JS a minimal core with features added by compilers is a terrible idea.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1738,
+      "end": 2037,
+      "title": "React Compiler vs Svelte 5 runes",
+      "summary": "React Compiler auto-memoizes like Svelte 3 did while Svelte 5 runes moved to explicit signals like Solid, each reversing its original pitch. Theo frames it as a spiral staircase rising in quality, citing building Ping solo with Ironmouse using it within 5 days.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "Svelte",
+        "SolidJS",
+        "Ping",
+        "Ironmouse"
+      ],
+      "claims": [
+        {
+          "t": 1805,
+          "text": "React Compiler memoizes about as well as or better than the best React engineers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1922,
+          "text": "Framework evolution is a spiral staircase of improving quality rather than a pendulum.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2037,
+      "end": 2265,
+      "title": "Who owns complexity, React as final framework",
+      "summary": "Theo says enabling React Compiler was one flag and the complexity shifts to the React team. He predicts compilers and server components cement React as the last framework since AI has decades of React code to learn from.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "React Scan",
+        "Million Lint"
+      ],
+      "claims": [
+        {
+          "t": 2037,
+          "text": "React Compiler was the easiest technology Theo adopted in a long time.",
+          "kind": "claim"
+        },
+        {
+          "t": 2198,
+          "text": "React will become the last framework because compiler improvements need no syntax change.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2265,
+      "end": 2659,
+      "title": "Memoization demo shows compiler matches intent",
+      "summary": "Theo demos 10,000 boxes rerendering on every color change, then shows inline objects and callbacks silently breaking React.memo. With React Compiler the plain code renders only affected parts, which he argues better encodes developer intent.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "React Scan"
+      ],
+      "claims": [
+        {
+          "t": 2447,
+          "text": "Even writing everything memoized carefully, Theo hit about 12 cases that broke memoization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2659,
+      "end": 2839,
+      "title": "AI's impact on frameworks and tooling",
+      "summary": "Devin built a client-rendered todo app in about 130 KB of JS scoring 79 in Lighthouse. Theo teases his upcoming AI chat app focused on local-first quality, and the article highlights React Scan, Biome and VoidZero.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Devin",
+        "T3 Chat",
+        "v0",
+        "React Scan",
+        "Aiden Bai",
+        "Biome",
+        "VoidZero",
+        "Evan You",
+        "Slack"
+      ],
+      "claims": [
+        {
+          "t": 2703,
+          "text": "Theo can build a better AI chat app than OpenAI or Anthropic because they focus on models, not applications.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2839,
+      "end": 2977,
+      "title": "Swing back to SPAs and TanStack Start",
+      "summary": "Theo shows his chat app is a React Router SPA inside Next.js via a rewrite to a static app shell. He praises Tanner Linsley, Ryan and Fred from Astro for boosting his career as TanStack Start brings Solid ideas to React.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Router",
+        "Next.js",
+        "Remix",
+        "TanStack Start",
+        "Tanner Linsley",
+        "SolidStart",
+        "Astro",
+        "Vite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2977,
+      "end": 3047,
+      "title": "Local-first and falling framework sentiment",
+      "summary": "Local-first and sync engines grew but needs vary per app. Satisfaction is falling for most tools, and Ryan suggests Vue, Angular and classic React shine when budgets are tight.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Preact",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3047,
+      "end": 3114,
+      "title": "Signals growing pains",
+      "summary": "Nearly all non-React frameworks use signals and devs now see the tradeoffs. Theo says writing Solid gave him new appreciation for React, and Ryan expects smaller signal innovations next year.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SolidJS",
+        "Angular",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3114,
+      "end": 3270,
+      "title": "Conclusion and a quieter 2025",
+      "summary": "Ryan predicts no big leap, saying HTMX won't take over and compilers solve a lot. Theo agrees React Compiler makes unoptimized code faster and expects a boring year of JavaScript that sets up an exciting future.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTMX",
+        "React Compiler"
+      ],
+      "claims": [
+        {
+          "t": 3247,
+          "text": "2025 will probably be a boring year for JavaScript.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3270,
+      "end": 3290,
+      "title": "Outro",
+      "summary": "Theo signs off and teases his React is the last framework video.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 70,
+      "name": "Prisma",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims three-click deploys, a free tier of five projects with two environments each, built-in connection pooling, realtime streaming and edge caching."
+    }
+  ]
+}
