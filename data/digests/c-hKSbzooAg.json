@@ -1,0 +1,77 @@
+{
+  "id": "c-hKSbzooAg",
+  "tldr": "Theo builds a working Google Drive clone with Next.js, Drizzle, SingleStore, Clerk, UploadThing and PostHog.",
+  "watch": "<b>Skim 1:51–3:24:06</b> for the parts you need, it's a 3.5 hour build",
+  "summary": "Theo builds a Google Drive clone from scratch and keeps his real debugging and AI tool use in the video. The stack is create-t3-app with Next.js app router, Tailwind and shadcn UI generated in v0. Data lives in SingleStore through Drizzle, with auth from Clerk, uploads from UploadThing and analytics from PostHog, deployed on Netlify. He deploys early, runs type checks and lint in GitHub Actions, and keeps all database calls in one queries file. By the end users can sign in, get a starter drive, upload any file into folders they own and delete their files, and he leaves folder creation, deletion and access checks as homework.",
+  "points": [
+    {
+      "t": 111,
+      "lead": "Deploy before building features.",
+      "text": "He scaffolds with create-t3-app and gets it live on Netlify in the first minutes",
+      "detail": "Netlify then deploys every push and builds a preview for each pull request. T3 Env makes missing environment variables fail at build time."
+    },
+    {
+      "t": 916,
+      "lead": "Lint and type errors don't block builds.",
+      "text": "He turns them off in next.config and checks them in a GitHub Actions workflow instead",
+      "detail": "The CI job installs pnpm, copies .env.example, then runs typecheck and lint ([16:54](https://youtu.be/c-hKSbzooAg?t=1014))."
+    },
+    {
+      "t": 1672,
+      "lead": "SingleStore needs a few config tweaks.",
+      "text": "Pool the connection on globalThis, pass an empty ssl object, set maxIdle to 0",
+      "detail": "A tablesFilter prefix lets several projects share one free database ([29:24](https://youtu.be/c-hKSbzooAg?t=1764)). IDs must be bigint, since int fails on push ([58:41](https://youtu.be/c-hKSbzooAg?t=3521))."
+    },
+    {
+      "t": 2154,
+      "lead": "Files and folders get separate types.",
+      "text": "Files are real things and folders are a mental model, so they get their own tables",
+      "detail": "Both tables are indexed on parent so loading a folder's contents stays fast."
+    },
+    {
+      "t": 3757,
+      "lead": "use server exposes a function to the client.",
+      "text": "It doesn't mark code as server-only, it makes a function callable as a POST",
+      "detail": "He uses this in a /sandbox page to seed mock data. Later he warns that every export from a use server file is an endpoint anyone can hit, so delete checks session and owner ID ([1:47:39](https://youtu.be/c-hKSbzooAg?t=10859))."
+    },
+    {
+      "t": 5477,
+      "lead": "Fetch folder data in parallel.",
+      "text": "Folders, files and parent chain load together with Promise.all",
+      "detail": "He fixes reversed breadcrumbs with unshift because reverse mutates the array. All queries then move to server/db/queries.ts under a QUERIES object, cutting the page to 26 lines ([1:39:49](https://youtu.be/c-hKSbzooAg?t=5989))."
+    },
+    {
+      "t": 6595,
+      "lead": "Clerk auth took under 8 minutes.",
+      "text": "Google sign-in, middleware and nav buttons, with access checks done server-side",
+      "detail": "A missing Clerk secret key on Netlify failed the build with a clear error. Fixing his expired four-year-old GPG key took longer."
+    },
+    {
+      "t": 7402,
+      "lead": "UploadThing uploads go to folders users own.",
+      "text": "Middleware checks Clerk auth and folder ownership, then onUploadComplete writes the DB row",
+      "detail": "router.refresh shows new files right away. Switching to blob with a 1GB limit allows any file type ([2:38:34](https://youtu.be/c-hKSbzooAg?t=9514))."
+    },
+    {
+      "t": 9898,
+      "lead": "Proxy PostHog through your own domain.",
+      "text": "Ad blockers block analytics requests, and rewrites route them through your site",
+      "detail": "The Next.js rewrites didn't work on Netlify, and moving them to netlify.toml fixed production ([2:54:06](https://youtu.be/c-hKSbzooAg?t=10446))."
+    },
+    {
+      "t": 11328,
+      "lead": "Setting a cookie refreshes the page.",
+      "text": "A random cookie in the delete action makes Next.js send updated content in the same request",
+      "detail": ""
+    },
+    {
+      "t": 11903,
+      "lead": "Onboarding creates each user's drive.",
+      "text": "A button creates root plus Trash, Shared and Documents, then /drive redirects there",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
