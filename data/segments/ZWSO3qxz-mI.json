@@ -1,0 +1,304 @@
+{
+  "video": {
+    "id": "ZWSO3qxz-mI",
+    "title": "The Fastest SQL Database Ever Made",
+    "url": "https://youtu.be/ZWSO3qxz-mI",
+    "date": "2025-03-11",
+    "duration": 1178,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to PlanetScale"
+      },
+      {
+        "start": 55,
+        "title": "Sponsored hiring platform"
+      },
+      {
+        "start": 175,
+        "title": "Performance benchmarks"
+      },
+      {
+        "start": 280,
+        "title": "Technical architecture"
+      },
+      {
+        "start": 517,
+        "title": "Vitess and database scaling"
+      },
+      {
+        "start": 607,
+        "title": "Production use case"
+      },
+      {
+        "start": 731,
+        "title": "Comparative analysis"
+      },
+      {
+        "start": 822,
+        "title": "Scaling and latency analysis"
+      },
+      {
+        "start": 967,
+        "title": "Database future and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "T3 Chat latency drop with PlanetScale Metal",
+      "summary": "T3 Chat's P99 chart improved sharply after moving to PlanetScale's new Metal product, which Theo says is faster than anything you can run on AWS, including Aurora. PlanetScale is not paying him and the database costs T3 Chat $600 a month.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "PlanetScale",
+        "T3 Chat",
+        "Aurora",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 170,
+      "title": "G2i sponsor read",
+      "summary": "Read for G2i, a hiring platform with a vetted pool of over 8,000 engineers answering interview questions by video, covering the US, Canada, Latin America and Europe.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "G2i"
+      ],
+      "claims": []
+    },
+    {
+      "start": 170,
+      "end": 270,
+      "title": "T3 Chat P99 results after the switch",
+      "summary": "Since the February 28 switch, T3 Chat's P99 dropped from about 300 ms to 45 ms and P999 went from multiple seconds to under 100 ms, with no changes to queries, indexes, schema or caching. Only the hardware changed, and it still runs on AWS.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Chat",
+        "PlanetScale",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 180,
+          "text": "T3 Chat's P99 database latency dropped from around 300 ms to 45 ms after moving to PlanetScale Metal.",
+          "kind": "claim"
+        },
+        {
+          "t": 270,
+          "text": "PlanetScale Metal is 2 to 6x cheaper than comparable AWS options.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 270,
+      "end": 386,
+      "title": "NVMe drives instead of network storage",
+      "summary": "Metal runs on machines with local NVMe SSDs, removing the network hop that AWS databases use between compute and storage, since a PCIe lane beats any network link. Cash App has used it for three months, and Intercom, Depot and Block are moving to it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "PlanetScale",
+        "AWS",
+        "Cash App",
+        "Intercom",
+        "Depot",
+        "Block",
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 342,
+          "text": "Local NVMe storage over PCIe is faster than any network-attached storage AWS databases rely on.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 386,
+      "end": 526,
+      "title": "Aurora architecture versus Metal diagram",
+      "summary": "Theo draws Aurora as ephemeral CPU nodes all hitting a shared network store, so every query crosses a network gap. In Metal each node holds its own storage and replicates writes to the other nodes.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Aurora",
+        "MySQL",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 386,
+          "text": "If $600 a month for a database scares you, this product is not for you.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 526,
+      "end": 686,
+      "title": "Vitess makes node loss safe",
+      "summary": "Vitess was built at YouTube on Herd, a less reliable Kubernetes precursor, so it assumes nodes die and replicates data to survive that. PlanetScale cycles nodes so all are under 28 days old, which is why they could drop separate storage and get effectively unlimited IOPS.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vitess",
+        "YouTube",
+        "GitHub",
+        "PlanetScale",
+        "Kubernetes",
+        "Slack",
+        "Cash App"
+      ],
+      "claims": [
+        {
+          "t": 639,
+          "text": "All nodes in a PlanetScale database are less than 28 days old because they are constantly replaced.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 686,
+      "end": 823,
+      "title": "Benchmarks against Amazon Aurora",
+      "summary": "On a 4 vCPU, 32 GB box with 500 GB of data (T3 Chat has 26 GB), proxied Aurora shows throughput dips roughly every 75 seconds and Metal's P99 is up to 2x better at 100 connections. Theo cites Aurora at $6,500 a month against PlanetScale at $400, and a P99 jump from 700 ms to 2,400 ms during Aurora's spikes.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Aurora",
+        "PlanetScale",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 755,
+          "text": "PlanetScale Metal's P99 latency is as much as 2x better than non-proxied Aurora at 100 connections.",
+          "kind": "claim"
+        },
+        {
+          "t": 777,
+          "text": "The compared Aurora setup costs $6,500 a month versus $400 for PlanetScale.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 823,
+      "end": 961,
+      "title": "Google Cloud SQL spikiness",
+      "summary": "Google Cloud SQL drops to nearly zero queries per second at times, degrades after 200 to 300 seconds and doesn't recover on the default config. It's cheaper with less storage, but Theo says the latency spikes are unacceptable at this tier.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Google Cloud SQL",
+        "Aurora",
+        "PlanetScale"
+      ],
+      "claims": [
+        {
+          "t": 916,
+          "text": "Only non-proxied Aurora and PlanetScale Metal show consistent performance in the benchmarks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 961,
+      "end": 1099,
+      "title": "A better option on AWS than AWS",
+      "summary": "Previously you chose between PlanetScale's DX and Aurora's performance; now PlanetScale is cheaper, faster and has branching, rollbacks and dual writes, which kept Theo's old DB version live for 30 minutes during a migration. He compares it to Vercel Fluid Compute as providers building better AWS within AWS.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "PlanetScale",
+        "AWS",
+        "Aurora",
+        "Vercel Fluid Compute",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 984,
+          "text": "This is the first time there is a better database option on AWS than AWS's own offerings.",
+          "kind": "claim"
+        },
+        {
+          "t": 1054,
+          "text": "Cloud providers are entering an era of building better-than-AWS products colocated inside AWS.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1099,
+      "end": 1190,
+      "title": "When Metal isn't faster, and wrap-up",
+      "summary": "If your data fits in memory, in-memory solutions win and IO stops being the bottleneck, though Metal still avoids spikes. Theo calls $600 a month for faster sync a no-brainer for T3 Chat.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "PlanetScale",
+        "T3 Chat",
+        "Aurora"
+      ],
+      "claims": [
+        {
+          "t": 1099,
+          "text": "Metal loses its advantage when the dataset fits in memory and IO isn't a bottleneck.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims a vetted pool of over 8,000 engineers with video-based interviews, shared Slack onboarding, and a 7-day interview-to-PR goal."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "ZWSO3qxz-mI",
+  "tldr": "PlanetScale Metal cut T3 Chat's P99 from about 300 ms to 45 ms with no query changes.",
+  "watch": "<b>Skim 4:30–16:40</b> for the architecture and benchmarks",
+  "summary": "T3 Chat moved to PlanetScale Metal on February 28. Its P99 fell from about 300 ms to 45 ms and P999 went from multiple seconds to under 100 ms, with no changes to queries, indexes or schema. Metal still runs on AWS, but each node keeps data on local NVMe drives and skips the network hop to shared storage that Aurora uses. Vitess was built to survive nodes dying, so PlanetScale can replicate between nodes and treat any single disk as disposable. In PlanetScale's benchmarks Metal beat Aurora and Google Cloud SQL on latency consistency for a fraction of the price. Theo says it's the first time there's a better database option on AWS than AWS itself, and $600 a month is a no-brainer for T3 Chat.",
+  "points": [
+    {
+      "t": 180,
+      "lead": "P99 fell to 45 ms.",
+      "text": "From about 300 ms, P999 from multiple seconds to under 100 ms, only the hardware changed",
+      "detail": "No indexes, schema changes, query changes or caching were added. The switch happened February 28 and it still runs on AWS."
+    },
+    {
+      "t": 270,
+      "lead": "Local NVMe replaces network storage.",
+      "text": "AWS databases write over the network, Metal writes straight to drives over PCIe",
+      "detail": "He says it's 2 to 6x cheaper. Cash App has used it for three months, and Intercom, Depot and Block are moving to it."
+    },
+    {
+      "t": 386,
+      "lead": "Aurora puts a network gap in every query.",
+      "text": "Ephemeral CPU nodes all hit one shared network store",
+      "detail": "In Metal each node holds its own storage and replicates writes to the other nodes, so the source of truth is whichever node just took the write."
+    },
+    {
+      "t": 526,
+      "lead": "Vitess assumes nodes die.",
+      "text": "Built at YouTube on Herd, a worse Kubernetes precursor, so it replicates to survive node loss",
+      "detail": "PlanetScale cycles nodes so all are under 28 days old. That made separate storage unnecessary and gives what they call unlimited IOPS."
+    },
+    {
+      "t": 686,
+      "lead": "Metal beats Aurora on P99.",
+      "text": "Up to 2x better at 100 connections, $400 a month against Aurora's $6,500",
+      "detail": "The test box had 4 vCPUs, 32 GB memory and 500 GB of data (T3 Chat has 26 GB). Proxied Aurora dips roughly every 75 seconds, with P99 jumping from 700 ms to 2,400 ms."
+    },
+    {
+      "t": 823,
+      "lead": "Google Cloud SQL is too spiky.",
+      "text": "Drops to near zero QPS, degrades after 200 to 300 seconds and doesn't recover",
+      "detail": "It's cheaper with less storage, but he says those latency spikes are unacceptable at this tier."
+    },
+    {
+      "t": 961,
+      "lead": "A better option on AWS than AWS.",
+      "text": "Cheaper and faster than Aurora, plus branching, rollbacks and dual writes",
+      "detail": "A migration he ran kept the old database live and written to for 30 minutes in case he needed to roll back. He compares it to Vercel Fluid Compute building a better AWS inside AWS."
+    },
+    {
+      "t": 1099,
+      "lead": "Small datasets don't gain much.",
+      "text": "If data fits in memory, in-memory setups win, though Metal still avoids the spikes",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
