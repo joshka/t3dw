@@ -1,0 +1,59 @@
+{
+  "id": "npfUPhu2aZg",
+  "tldr": "Theo blames Tea's leak on Firebase exposing data by default, and says vibe coding wasn't the cause.",
+  "watch": "<b>Skim 11:39–21:29</b> for the Firebase explanation and T3 Chat comparison",
+  "summary": "Tea, an app where women share information about men they dated, kept verification selfies and ID photos in a public Firebase bucket, and every file in it was scraped. The bucket hadn't been used since 2024, so newer users were spared. A second breach exposed in-app messages, and Tea shut messaging down. Theo calls it a hack because the attackers needed an exposed Firebase endpoint that listed every file. He says vibe coding is unlikely since the bucket predates mid 2024, and blames Firebase for letting clients query the database without an API layer where permission checks naturally get written. He wants every bit of data access written as server code, and he tells people to stop using Firebase.",
+  "points": [
+    {
+      "t": 201,
+      "lead": "Verification photos leaked.",
+      "text": "Hundreds of thousands of face scans and IDs from a public Firebase bucket",
+      "detail": "The bucket was unused since 2024, so only older users were hit. Many photos still had iPhone metadata. A second breach exposed messages and messaging was shut down ([4:29](https://youtu.be/npfUPhu2aZg?t=269))."
+    },
+    {
+      "t": 315,
+      "lead": "It still counts as a hack.",
+      "text": "Taking things through an unlocked door is still stealing",
+      "detail": "Public URLs are safe when they're unguessable, as with old Google Photos links. The attackers got an index of every file from an exposed Firebase endpoint on Tea's appspot domain ([7:52](https://youtu.be/npfUPhu2aZg?t=472))."
+    },
+    {
+      "t": 517,
+      "lead": "Vibe coding is unlikely.",
+      "text": "The leaked bucket stopped being used in mid 2024",
+      "detail": "Eva and friends have compromised over 900 sites and 125 million accounts through one common Firebase misconfiguration."
+    },
+    {
+      "t": 584,
+      "lead": "Mobile devs are far from servers.",
+      "text": "As far past frontend devs as frontend devs are from infra people",
+      "detail": "He expected mobile devs to understand server components better than frontend devs and found he was wrong."
+    },
+    {
+      "t": 817,
+      "lead": "Firebase removes the API layer.",
+      "text": "Clients query the database directly, so nobody writes the permission checks",
+      "detail": "In a normal API endpoint, checking the auth cookie against the requested ID is an obvious step. Rules stapled onto a database are easy to get wrong, and he sees the same mistake when GraphQL is used to define roles."
+    },
+    {
+      "t": 1046,
+      "lead": "Convex forces you to write access code.",
+      "text": "T3 Chat's queries authenticate the user and filter by thread and user ID",
+      "detail": "There's no attachments endpoint that returns every file, only a get my attachments function scoped by user ID ([19:41](https://youtu.be/npfUPhu2aZg?t=1181)). \"All data access should be shown in your source code.\""
+    },
+    {
+      "t": 1333,
+      "lead": "Fast food chains fell the same way.",
+      "text": "Almost all major US fast food companies were pwned through Firebase",
+      "detail": "Eva's Firepwn tool found a super admin's ID and reused it to reach all the admin data. He says the average mobile dev is no better about servers than a full-stack vibe coder."
+    },
+    {
+      "t": 1403,
+      "lead": "Write your own data code.",
+      "text": "Put data access on a server, skip Firebase, build outside your bubble",
+      "detail": "He suggests mobile devs build a real server and web devs try a Go backend or a SwiftUI app."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

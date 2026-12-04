@@ -1,0 +1,318 @@
+{
+  "video": {
+    "id": "npfUPhu2aZg",
+    "title": "The real reason Tea got hacked (it's NOT vibe coding)",
+    "url": "https://youtu.be/npfUPhu2aZg",
+    "date": "2025-07-31",
+    "duration": 1489,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the tea hack"
+      },
+      {
+        "start": 75,
+        "title": "Design reference sponsorship"
+      },
+      {
+        "start": 184,
+        "title": "Breaking down the breach"
+      },
+      {
+        "start": 314,
+        "title": "Misconceptions about the hack"
+      },
+      {
+        "start": 519,
+        "title": "The problem with Firebase"
+      },
+      {
+        "start": 722,
+        "title": "API design and security"
+      },
+      {
+        "start": 1165,
+        "title": "Lessons and takeaways"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 67,
+      "title": "Tea app hack overview and his stance",
+      "summary": "Tea, an app where women share information about men they dated, leaked huge amounts of user data. He insists it counts as a hack, says vibe coding didn't cause it, and blames the founder's bootcamp background and Firebase.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Tea",
+        "Firebase"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "The Tea leak was caused by bad design decisions, not vibe coding.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 67,
+      "end": 181,
+      "title": "Mobbin sponsor read",
+      "summary": "Mobbin offers over 400,000 screens from about a thousand iOS, Android and web apps as design reference, filterable by screen type like paywalls or password resets and by category. It costs $10 a month.",
+      "kind": "sponsor",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Mobbin"
+      ],
+      "claims": []
+    },
+    {
+      "start": 181,
+      "end": 315,
+      "title": "What leaked from Tea",
+      "summary": "Verification selfies and ID photos were stored in a public Firebase bucket and every file was scraped, though the bucket was unused since 2024 so newer signups were spared. Many images kept iPhone metadata, and a second breach exposed in-app messages, which shut messaging down.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Tea",
+        "Firebase"
+      ],
+      "claims": [
+        {
+          "t": 269,
+          "text": "Tea did not strip metadata from uploaded photos, so location and device data leaked with them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 315,
+      "end": 517,
+      "title": "Why a public bucket leak is still a hack",
+      "summary": "Taking data through an unlocked door is still stealing, and public URLs like old Google Photos links are safe because they're unguessable. The attackers needed an index, which they got from an exposed Firebase endpoint on the appspot domain that listed every file in the bucket.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Firebase",
+        "Google Photos",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 427,
+          "text": "Getting the list of all file URLs from an exposed endpoint is what makes this a hack.",
+          "kind": "claim"
+        },
+        {
+          "t": 493,
+          "text": "Public file URLs alone are not enough to cause a leak like this.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 517,
+      "end": 584,
+      "title": "Not vibe coding, Firebase is the problem",
+      "summary": "The leaked bucket stopped being used in mid 2024, making vibe coding unlikely. Eva and friends have compromised over 900 sites and 125 million accounts through one common Firebase misconfiguration.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Firebase",
+        "Eva"
+      ],
+      "claims": [
+        {
+          "t": 539,
+          "text": "Researchers pwned over 900 sites and 125 million accounts using one Firebase vulnerability.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 584,
+      "end": 699,
+      "title": "Mobile devs are far from server thinking",
+      "summary": "On a spectrum from infra engineers to frontend devs, mobile devs sit beyond frontend, as far from server work as frontend is from infra. He expected mobile devs to grasp server components better than frontend devs and was wrong.",
+      "kind": "tangent",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "React Server Components"
+      ],
+      "claims": []
+    },
+    {
+      "start": 699,
+      "end": 934,
+      "title": "Firebase removes the API layer",
+      "summary": "Normally users hit API endpoints that check auth cookies before querying the database. Firebase, a Google-owned backend-as-a-service aimed at mobile, lets clients query the database directly, dropping the place where permission checks naturally get written.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Firebase",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 866,
+          "text": "Writing API endpoints makes missing authentication checks obvious to the developer.",
+          "kind": "claim"
+        },
+        {
+          "t": 889,
+          "text": "Build an API yourself to understand how the internet works.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 934,
+      "end": 1046,
+      "title": "Exposed-by-default permission systems",
+      "summary": "Row-level permissions stapled onto a database are easy to get wrong, so many sites get hacked the same way, as do GraphQL setups that define roles between database and user. Each new feature needing data should get its own server endpoint.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "GraphQL",
+        "T3 Stack"
+      ],
+      "claims": [
+        {
+          "t": 1000,
+          "text": "Every new feature needing new data should define a new server-side way to access it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1046,
+      "end": 1158,
+      "title": "Convex data access in T3 Chat",
+      "summary": "In the T3 Chat codebase, Convex's database can't be reached from the client; a getByThreadId query authenticates the user and returns only messages matching both thread and user ID. All data access should be visible in source code, and Convex differs fundamentally from Supabase.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Supabase",
+        "Firebase"
+      ],
+      "claims": [
+        {
+          "t": 1114,
+          "text": "All data access should be shown in your source code; a database cannot be your API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1158,
+      "end": 1289,
+      "title": "Where the Tea hack happened",
+      "summary": "Tea's Firebase storage endpoint dumped every stored item on request. T3 Chat keeps an attachments table with URLs to UploadThing files and only exposes a get-my-attachments function scoped by user ID, so there's no endpoint to dump all files.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Firebase",
+        "T3 Chat",
+        "UploadThing",
+        "Convex",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1245,
+          "text": "If a platform doesn't require code to expose data, it isn't leading you to good security.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1289,
+      "end": 1421,
+      "title": "Mobile devs, Firebase and fast food hacks",
+      "summary": "The average mobile dev is no better than a full-stack vibe coder about servers, which is why Firebase keeps users. Almost all major US fast food companies were pwned via Firebase, with Eva's Firepwn tool and a super-admin ID trick exposing admin data.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "engineering-careers"
+      ],
+      "things": [
+        "Firebase",
+        "Firepwn",
+        "Eva"
+      ],
+      "claims": [
+        {
+          "t": 1333,
+          "text": "The average mobile dev is indistinguishable from a full-stack vibe coder when talking about servers.",
+          "kind": "claim"
+        },
+        {
+          "t": 1355,
+          "text": "Almost all of America's fast food companies were compromised through Firebase misconfigurations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1421,
+      "end": 1489,
+      "title": "Takeaways and sign-off",
+      "summary": "Write your own data access code on a server, don't use Firebase, and build outside your bubble, such as a Go backend or a SwiftUI app. Firebase sells the promise of not thinking about infra.",
+      "kind": "outro",
+      "topics": [
+        "security",
+        "engineering-careers"
+      ],
+      "things": [
+        "Firebase",
+        "Go",
+        "SwiftUI"
+      ],
+      "claims": [
+        {
+          "t": 1421,
+          "text": "Don't use Firebase; write data access code yourself on a server.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 67,
+      "name": "Mobbin",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Library of over 400,000 screens from about 1,000 apps, filterable by screen type and category, for $10 a month."
+    }
+  ]
+}
