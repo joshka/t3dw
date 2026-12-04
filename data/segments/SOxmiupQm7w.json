@@ -1,0 +1,463 @@
+{
+  "video": {
+    "id": "SOxmiupQm7w",
+    "title": "The current state of gpt-5",
+    "url": "https://youtu.be/SOxmiupQm7w",
+    "date": "2025-08-22",
+    "duration": 2804,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and context"
+      },
+      {
+        "start": 94,
+        "title": "Sponsor segment: Kilo Code"
+      },
+      {
+        "start": 184,
+        "title": "Analyzing GPT-5 model versions"
+      },
+      {
+        "start": 330,
+        "title": "Misconceptions and model parity"
+      },
+      {
+        "start": 568,
+        "title": "Comparing model behavior"
+      },
+      {
+        "start": 719,
+        "title": "UX and platform limitations"
+      },
+      {
+        "start": 940,
+        "title": "The impact of auto-routing"
+      },
+      {
+        "start": 1051,
+        "title": "UX failures in development tools"
+      },
+      {
+        "start": 1245,
+        "title": "The strength of GPT-5 reasoning"
+      },
+      {
+        "start": 1472,
+        "title": "Testing via GoldBug puzzles"
+      },
+      {
+        "start": 2084,
+        "title": "Analyzing the LessWrong report"
+      },
+      {
+        "start": 2284,
+        "title": "Efficiency and task duration"
+      },
+      {
+        "start": 2513,
+        "title": "Conclusion and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "Why GPT-5 feels worse than early access",
+      "summary": "Theo says GPT-5 is still the model he uses daily but the public experience is worse than his early access weeks. He lists the speculation (special checkpoint, boosted version, secret GPT-5 Pro) and introduces the LessWrong post on the reverse DeepSeek moment.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "LessWrong"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "GPT-5 is still the model Theo uses for his work every day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 185,
+      "title": "Kilo Code sponsor read",
+      "summary": "Kilo Code is an open source VS Code agent supporting every model with no token markup, bring-your-own keys, and per-request cost and context display. Theo used it to test OpenRouter drops and built an image studio demo with GPT-5 in it.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Kilo Code",
+        "OpenRouter",
+        "GPT-5",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 185,
+      "end": 499,
+      "title": "The early access GPT-5 snapshots explained",
+      "summary": "Theo shows the snapshots he tested, including GPT-5 reasoning alpha 2025-07-25 and a sys-prompt variant with a custom system prompt OpenAI wrote for Cursor, plus the codename Nectarine. All are the same model as released GPT-5, which he verified by retesting the reopened endpoint for a week.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Cursor",
+        "OpenAI",
+        "Nectarine"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "The sys-prompt endpoint and the general reasoning endpoint are the exact same model, differing only by an injected system prompt.",
+          "kind": "claim"
+        },
+        {
+          "t": 475,
+          "text": "The early snapshots behave almost identically to the released GPT-5 over the API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 499,
+      "end": 570,
+      "title": "He was never using GPT-5 high",
+      "summary": "OpenAI told Theo his testing snapshot was equivalent to standard medium-reasoning GPT-5, served on a separate fast queue. He first tried GPT-5 high on launch day.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 522,
+          "text": "Theo's early testing used medium reasoning GPT-5, not the high reasoning version.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 570,
+      "end": 708,
+      "title": "Grok 4 smart but bad to work with",
+      "summary": "Grok 4 tops benchmarks yet Theo avoids it because it overthinks, spending 10,000 tokens naming a skateboard trick, and hallucinates tool call syntax. GPT-5 has the opposite issue: it does exactly what it's told, so tooling built around Claude and the new Harmony format works poorly with it.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "harnesses"
+      ],
+      "things": [
+        "Grok 4",
+        "GPT-5",
+        "Claude",
+        "Harmony"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "Grok 4 generates around 10,000 tokens to name a skateboard trick where other models use about 15.",
+          "kind": "claim"
+        },
+        {
+          "t": 683,
+          "text": "Existing AI tools were built around Claude's behavior and work worse with GPT-5.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 708,
+      "end": 1042,
+      "title": "The layers people use GPT-5 through",
+      "summary": "Most people use GPT-5 through ChatGPT, T3 Chat or Cursor rather than the API, and a chain is only as strong as its weakest link. The ChatGPT auto router broke during launch, which Sam Altman admitted made GPT-5 seem dumber, while T3 Chat hit the API directly.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "ChatGPT",
+        "T3 Chat",
+        "Cursor",
+        "OpenRouter",
+        "Sam Altman",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 931,
+          "text": "GPT-5's rough rollout was caused mostly by the ChatGPT site and auto router, not the model.",
+          "kind": "claim"
+        },
+        {
+          "t": 864,
+          "text": "T3 Chat is one of the top users of Grok 4 on OpenRouter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1042,
+      "end": 1247,
+      "title": "Cursor's UX problems with GPT-5",
+      "summary": "In Cursor GPT-5 appears frozen while it writes tool calls because there is no loading state, unlike Sonnet or the stealth model Sonic. GPT-5 also failed the edit tool repeatedly, and Theo sent traces to Cursor.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "GPT-5",
+        "Claude Sonnet",
+        "Sonic"
+      ],
+      "claims": [
+        {
+          "t": 1113,
+          "text": "Cursor could fix much of GPT-5's bad feel by showing a reasoning or generating indicator.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1247,
+      "end": 1473,
+      "title": "GPT-5 follows instructions and beats Claude",
+      "summary": "GPT-5 does only what it's told, shown in SnitchBench, and often edits five lines after thinking 5 minutes. Theo calls it the best UI model, says the Cursor team still daily-drives it, and has not found a problem Opus solved that GPT-5 couldn't.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "design-and-ui"
+      ],
+      "things": [
+        "GPT-5",
+        "Claude Opus",
+        "Claude Sonnet",
+        "SnitchBench",
+        "Cursor",
+        "Horizon"
+      ],
+      "claims": [
+        {
+          "t": 1336,
+          "text": "GPT-5 is the best UI design model Theo has used.",
+          "kind": "claim"
+        },
+        {
+          "t": 1358,
+          "text": "The Horizon stealth models are likely GPT-5 non-reasoning versions.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1449,
+          "text": "Opus never answered a problem that GPT-5 couldn't in Theo's testing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1473,
+      "end": 1699,
+      "title": "DEF CON Gold Bug puzzle with GPT-5 and Opus",
+      "summary": "At DEF CON Theo worked the Smuggler's Manifest puzzle, an ADFGX cipher hidden in shipping IDs. GPT-5 spotted the 2.5 vs 2.6 oz weight discrepancy while Claude Opus insisted the weights were pounds and ran out of thinking budget.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5",
+        "Claude Opus",
+        "DEF CON",
+        "Gold Bug"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1699,
+      "end": 1976,
+      "title": "Claude hallucinates answers, ChatGPT gives clues",
+      "summary": "Claude Sonnet and Opus jumped to invented answers like secret locket and emerald stone, even writing code and not running it. GPT-5 Pro reasoned 15 minutes and offered observations like the Josephus problem; neither solved it, but GPT-5 helped. Theo still prefers Claude for personal conversations.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-5 Pro",
+        "Claude Opus",
+        "Claude Sonnet",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1913,
+          "text": "Anthropic models are nicer for personal conversations, while GPT-5 gets work done.",
+          "kind": "claim"
+        },
+        {
+          "t": 1934,
+          "text": "No previous OpenAI model was useful for Theo's work in this way.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1976,
+      "end": 2088,
+      "title": "Vibe coding the gold coin viewer",
+      "summary": "Theo wrote about 5,000 lines in Cursor during DEF CON, including a React Three Fiber coin viewer vibe coded with GPT-5 in 20 to 30 minutes that became the official Crypto Village viewer. GPT-5 felt like a pairing coworker.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "Cursor",
+        "React Three Fiber",
+        "Three.js",
+        "Crypto Village"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2088,
+      "end": 2310,
+      "title": "LessWrong reverse DeepSeek moment",
+      "summary": "Theo reads the post arguing GPT-5's botched launch caused underestimation the way R1 caused overestimation. He disagrees the jump from 4o was small, calling 4o garbage, and agrees GPT-5 is a refinement that behaves better.",
+      "kind": "reaction",
+      "topics": [
+        "openai-models",
+        "ai-business"
+      ],
+      "things": [
+        "LessWrong",
+        "GPT-5",
+        "GPT-4o",
+        "o3",
+        "DeepSeek R1",
+        "DeepSeek V3"
+      ],
+      "claims": [
+        {
+          "t": 2088,
+          "text": "GPT-4o was a garbage model and the jump from it to GPT-5 is large.",
+          "kind": "claim"
+        },
+        {
+          "t": 2287,
+          "text": "The next lab to release a model will get huge positive press even if it's slightly worse than GPT-5.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2310,
+      "end": 2515,
+      "title": "Task length as the real progress metric",
+      "summary": "On METR's time-horizon chart GPT-5 works over two hours before passing 50% failure, and the doubling time is seven months. GPT-5 finished Pokémon Red in 6,500 steps versus 18,000 for o3.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "long-running-agents"
+      ],
+      "things": [
+        "GPT-5",
+        "Gemini 2.5 Pro",
+        "o3",
+        "METR"
+      ],
+      "claims": [
+        {
+          "t": 2334,
+          "text": "GPT-5 can work over two hours before its failure rate exceeds 50%.",
+          "kind": "claim"
+        },
+        {
+          "t": 2378,
+          "text": "GPT-5 completed Pokémon Red in 6,500 steps compared with 18,000 for o3.",
+          "kind": "claim"
+        },
+        {
+          "t": 2403,
+          "text": "How long a model can work independently matters more than raw intelligence.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2515,
+      "end": 2695,
+      "title": "AI labs are building infra for products",
+      "summary": "OpenAI is a lab, consumer company and enterprise company optimizing the router for cost. Theo says chat apps have little room left to improve, and the fight is now tooling like Google's URL context, with a risk DC drops AGI concerns.",
+      "kind": "reaction",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenAI",
+        "Google",
+        "T3 Chat",
+        "ChatGPT",
+        "Hugging Face",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 2605,
+          "text": "Smarter models no longer meaningfully improve chat apps like T3 Chat or ChatGPT.",
+          "kind": "claim"
+        },
+        {
+          "t": 2650,
+          "text": "The real battlefront is the layer between the model and the rest of the world.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2695,
+      "end": 2810,
+      "title": "Recap and GPT-5 Mini and Nano",
+      "summary": "The model Theo tested is medium-reasoning GPT-5 as on the API today; OpenAI botched ChatGPT and the router and Cursor's implementation has UX failures. He uses GPT-5 Mini heavily and calls Mini and Nano underrated.",
+      "kind": "outro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5",
+        "GPT-5 Mini",
+        "GPT-5 Nano",
+        "Cursor",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2765,
+          "text": "GPT-5 Mini and Nano are criminally underrated for the money.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "Kilo Code",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He used it to test new OpenRouter models and built a Next.js image studio demo with GPT-5; it shows per-request cost with no token markup."
+    }
+  ]
+}
