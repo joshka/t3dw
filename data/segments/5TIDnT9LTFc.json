@@ -1,0 +1,266 @@
+{
+  "video": {
+    "id": "5TIDnT9LTFc",
+    "title": "It's time to fix semantic versioning",
+    "url": "https://youtu.be/5TIDnT9LTFc",
+    "date": "2025-02-09",
+    "duration": 1312,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of semantic versioning"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor shoutout"
+      },
+      {
+        "start": 128,
+        "title": "Why zero major versions exist"
+      },
+      {
+        "start": 353,
+        "title": "Human perception and versions"
+      },
+      {
+        "start": 537,
+        "title": "Progressive versioning principles"
+      },
+      {
+        "start": 832,
+        "title": "Abusing zero-major versioning"
+      },
+      {
+        "start": 950,
+        "title": "Proposing epoch semantic versioning"
+      },
+      {
+        "start": 1104,
+        "title": "Implementation and feedback"
+      },
+      {
+        "start": 1238,
+        "title": "Final thoughts on adoption"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 60,
+      "title": "Semver problems and Anthony Fu's proposal",
+      "summary": "Theo says semantic versioning is the best standard available but flawed, notes UploadThing gets mocked for being on version 7, and introduces Anthony Fu's epoch semantic versioning proposal.",
+      "kind": "intro",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Anthony Fu"
+      ],
+      "claims": []
+    },
+    {
+      "start": 60,
+      "end": 128,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red is a React Native consultancy whose clients include Zoom and Domino's; co-owner Gant wrote the O'Reilly Learning TensorFlow book and CTO Jamon was an early community member of Theo's.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "React Native"
+      ],
+      "claims": []
+    },
+    {
+      "start": 128,
+      "end": 344,
+      "title": "Zero major versions and versions as contracts",
+      "summary": "UnoCSS is on 0.65.3, Slidev 0.50, React Native 0.76 and Sharp 0.33 despite being production ready. Versions are a contract telling users how much to check before upgrading, and changelogs should carry the detail rather than commit messages.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "UnoCSS",
+        "Slidev",
+        "React Native",
+        "Sharp",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 206,
+          "text": "Public projects should write real changelogs instead of relying on commit messages for context.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 254,
+          "text": "Upgrading an UploadThing codebase from v0 to v7 would be a smooth migration for most users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 344,
+      "end": 527,
+      "title": "Semver rules and logarithmic perception of majors",
+      "summary": "Semver ranges like ^1.2.3 let package managers upgrade within a major. People perceive 2 to 3 as huge and 125 to 126 as trivial; UploadThing v6 to v7 made uploads 10 to 50 times faster but looked like a one-number bump, and fear of majors makes Theo batch breaking changes.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "npm",
+        "pnpm",
+        "yarn"
+      ],
+      "claims": [
+        {
+          "t": 436,
+          "text": "UploadThing v7 changed server-client interaction and made uploads 10 to 50 times faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 482,
+          "text": "Hesitating to bump majors makes maintainers batch breaking changes and delays improvements for users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 527,
+      "end": 665,
+      "title": "Progressive releases and progressive deploys",
+      "summary": "Dominik's talk says breaking changes are not marketing events. Theo connects Anthony Fu's progressiveness to his advice to deploy every part of a new project early so breakage can be traced to a specific step, then covers spreading breaking changes across smaller majors.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Query",
+        "Dominik"
+      ],
+      "claims": [
+        {
+          "t": 551,
+          "text": "When building a new project, deploy and connect all parts publicly before iterating so you can locate what broke.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 665,
+      "end": 826,
+      "title": "Users tie version numbers to features",
+      "summary": "People still think Next 13 means moving to the app router and were surprised Theo upgraded to Next 15 without issues. Theo's average-person thought experiment and the xkcd spacebar-heating comic illustrate that every change breaks someone.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "xkcd"
+      ],
+      "claims": [
+        {
+          "t": 689,
+          "text": "Next 13 introduced the app router as an option and upgrading did not require rewriting apps.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 826,
+      "end": 943,
+      "title": "The zero-major rule and scheduled releases",
+      "summary": "Semver treats every minor bump as breaking when major is zero, which Theo didn't know and can't use since UploadThing accidentally shipped 1.0. Anthony Fu admits abusing the rule; Node, Vite and Vitest use scheduled yearly majors instead.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Node.js",
+        "Vite",
+        "Vitest",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 850,
+          "text": "Once a package publishes 1.0 on npm it can never return to zero-major versioning.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 943,
+      "end": 1155,
+      "title": "Epoch semver and Tom Preston-Werner",
+      "summary": "Epoch semver makes the first number epoch times 100 plus major, so UnoCSS 0.65.3 becomes 65.3.0 and its next epoch 100. Semver creator Tom Preston-Werner says major versions are not sacred; Theo suggests multiplying by 1000 since AWS packages already exceed 100.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "Epoch Semantic Versioning",
+        "Tom Preston-Werner",
+        "GitHub",
+        "UnoCSS",
+        "AWS",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 1131,
+          "text": "Epoch semver should use a multiplier of 1000 so it's distinguishable from packages already above version 100.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1155,
+      "end": 1312,
+      "title": "Theo endorses epoch semver",
+      "summary": "Code names for epochs help referencing; Theo realizes UploadThing's V7 marketing push fell into the trap and says he'll adopt epoch semver if it works for Anthony Fu's packages. He asks viewers for their view.",
+      "kind": "outro",
+      "topics": [
+        "open-source",
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Anthony Fu",
+        "Windows"
+      ],
+      "claims": [
+        {
+          "t": 1245,
+          "text": "Theo plans to adopt epoch semver for UploadThing if it works well for Anthony Fu's packages.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 60,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "React Native consultancy serving clients like Zoom and Domino's that can build your mobile app or advise your team."
+    }
+  ]
+}
