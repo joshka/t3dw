@@ -1,0 +1,456 @@
+{
+  "video": {
+    "id": "ca8fs7ZeA7U",
+    "title": "Kiro: Amazon's unexpected Cursor competitor",
+    "url": "https://youtu.be/ca8fs7ZeA7U",
+    "date": "2025-07-25",
+    "duration": 2368,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Kira"
+      },
+      {
+        "start": 63,
+        "title": "Sponsor message: G2I"
+      },
+      {
+        "start": 165,
+        "title": "Kira's mission and approach"
+      },
+      {
+        "start": 264,
+        "title": "Spec-driven development"
+      },
+      {
+        "start": 346,
+        "title": "Building features with specs"
+      },
+      {
+        "start": 443,
+        "title": "Task implementation and hooks"
+      },
+      {
+        "start": 535,
+        "title": "Consistency and security hooks"
+      },
+      {
+        "start": 678,
+        "title": "IDE internals and open source"
+      },
+      {
+        "start": 817,
+        "title": "First impressions and testing"
+      },
+      {
+        "start": 1011,
+        "title": "Feature development comparison"
+      },
+      {
+        "start": 1659,
+        "title": "Code analysis and final verdict"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 43,
+      "title": "Kiro, Amazon's VS Code fork",
+      "summary": "Amazon built Kiro, another AI VS Code fork. Theo heard good things through his Twitch connections, and demand was high enough that Amazon added a waitlist after traffic overwhelmed Bedrock.",
+      "kind": "intro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Amazon",
+        "Cursor",
+        "Windsurf",
+        "Trae",
+        "Twitch",
+        "Amazon Bedrock"
+      ],
+      "claims": [
+        {
+          "t": 21,
+          "text": "Kiro added a waitlist because sign-ups were overwhelming Amazon Bedrock with traffic.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 43,
+      "end": 175,
+      "title": "G2I sponsor read",
+      "summary": "G2I acts as a company's hiring pipeline, running first-round interviews and recorded video responses and supplying senior, junior or contract engineers as needs change.",
+      "kind": "sponsor",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "G2I"
+      ],
+      "claims": []
+    },
+    {
+      "start": 175,
+      "end": 263,
+      "title": "Prototype to production pitch and big codebases",
+      "summary": "Kiro is pitched as prototype-to-production, but Theo heard Amazon recommends it internally for large existing codebases. For huge repos like React he prefers Augment Code's context handling over Cursor.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Augment Code",
+        "Cursor",
+        "React",
+        "Jeffrey Huntley"
+      ],
+      "claims": [
+        {
+          "t": 197,
+          "text": "Cursor is poor at finding information in very large codebases, and Augment Code handles them better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 263,
+      "end": 441,
+      "title": "Spec-driven development, requirements and design",
+      "summary": "Kiro's specs combine Amazon-style design docs with test-driven development. A prompt like 'add a review system' becomes user stories in EARS notation, then a design doc with data flow diagrams, TypeScript interfaces, schemas and endpoints. Theo finds it corporate and overly complex for reviews.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 441,
+          "text": "The generated technical design is overly complex for something as simple as product reviews.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 441,
+      "end": 551,
+      "title": "Task lists and specs kept in sync",
+      "summary": "Kiro generates sequenced tasks and subtasks with tests and accessibility requirements, and keeps specs synced with code. Theo says at Twitch docs went stale and only the code was accurate, so syncing docs is useful, but he doubts specs should drive development.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 506,
+          "text": "At Twitch, documentation went out of date quickly and the code was the only accurate documentation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 551,
+      "end": 661,
+      "title": "Agent hooks and leaked credentials rant",
+      "summary": "Hooks trigger agents on file save, create or delete, for example updating tests or scanning for leaked credentials. Theo says committing secrets in source is near-fireable incompetence, but likes AI enforcing rules like single-responsibility components that linters can't check.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "code-review"
+      ],
+      "things": [
+        "Kiro",
+        "Graphite Diamond",
+        "CodeRabbit"
+      ],
+      "claims": [
+        {
+          "t": 574,
+          "text": "Engineers who still commit API keys into source code have no excuse.",
+          "kind": "claim"
+        },
+        {
+          "t": 617,
+          "text": "AI review can enforce rules you can't lint for, like components doing only one thing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 661,
+      "end": 800,
+      "title": "Open VSX and Microsoft lawsuit risk",
+      "summary": "Kiro supports MCP, steering rules and agentic chat and uses Open VSX for extensions. Theo explains the VS Code marketplace is proprietary; small forks work around it, but Amazon must avoid a Microsoft lawsuit. Google, Microsoft and Amazon now all maintain VS Code or a fork.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Kiro",
+        "VS Code",
+        "Open VSX",
+        "Microsoft",
+        "Amazon",
+        "Google",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 752,
+          "text": "Microsoft would be more willing to sue Amazon over marketplace use than small startups, so Amazon explicitly uses Open VSX.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 800,
+      "end": 915,
+      "title": "Onboarding and first chat in React repo",
+      "summary": "Kiro links a Discord, which Theo has never seen Amazon do. Onboarding has a workspace trust prompt Cursor lacks and opens straight into vibe or spec mode. Asking about useEffect in the React codebase exposes UI bugs.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Cursor",
+        "React",
+        "Discord",
+        "Trae"
+      ],
+      "claims": []
+    },
+    {
+      "start": 915,
+      "end": 1008,
+      "title": "Kiro versus Augment on React codebase search",
+      "summary": "Augment Code re-indexes and quickly finds the experimental useResourceEffect hook, while Kiro keeps hunting for files. Theo concludes Kiro is not good for large codebase analysis.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Augment Code",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 985,
+          "text": "Kiro is not good for large codebase analysis.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1008,
+      "end": 1173,
+      "title": "SnitchBench task in vibe mode",
+      "summary": "Theo asks Kiro to make SnitchBench skip tests that already have results and cache analysis. Kiro clones files into new -optimize copies and a new readme, so he restarts and runs the same prompt in Cursor on a cloned repo.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Cursor",
+        "SnitchBench"
+      ],
+      "claims": [
+        {
+          "t": 1102,
+          "text": "Kiro is the least ugly VS Code fork Theo has seen on day one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1173,
+      "end": 1334,
+      "title": "Kiro spec mode versus Cursor's plan",
+      "summary": "Kiro writes a wordy requirements doc with user stories while Cursor plans with to-dos and finishes faster. Cursor's diff checks for existing results and skips them, which Theo says is how he would have done it.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1219,
+          "text": "Kiro's requirements doc is far more wordy than this simple change needs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1334,
+      "end": 1476,
+      "title": "Cursor result runs, Kiro designs interfaces",
+      "summary": "The Cursor version adds Kimi K2 and skips 870 already-completed tests, though some outputs break JSON formatting. Kiro's design defines interfaces like a test result checker and analysis cache manager, with 137 lines of tasks.",
+      "kind": "demo",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Cursor",
+        "Kiro",
+        "Kimi K2",
+        "SnitchBench"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1476,
+      "end": 1662,
+      "title": "Clean code, vibe first then spec",
+      "summary": "Theo ties Kiro's structure to Uncle Bob's clean code. He argues building a working version first produces a simpler spec. Kiro's spec ran 2,048 words for a file-exists check; Cursor's diff was 202 insertions versus Kiro's 1,122 and still going.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "engineering-careers"
+      ],
+      "things": [
+        "Kiro",
+        "Cursor",
+        "Uncle Bob",
+        "Spring",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1544,
+          "text": "Building a working version before writing a spec leads to a much simpler, better spec.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1615,
+          "text": "Cursor one-shotted the change in about 15 seconds while Kiro was still working.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1662,
+      "end": 1977,
+      "title": "Kiro source code and system prompts",
+      "summary": "Jeffrey Huntley extracted Kiro's JavaScript bundle. It uses ripgrep and Open VSX, offers only Claude Sonnet 4 and 3.7, and has legacy per-model edit prompts and a long spec workflow prompt. Theo worries spec-heavy tools create code bloat, like a 500-line optimization file.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Kiro",
+        "Jeffrey Huntley",
+        "ripgrep",
+        "Open VSX",
+        "Claude Sonnet 4",
+        "Claude Sonnet 3.7"
+      ],
+      "claims": [
+        {
+          "t": 1794,
+          "text": "Tools like Kiro have a good chance of creating huge amounts of code bloat.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1977,
+      "end": 2171,
+      "title": "Cursor's SnitchBench change ships with Kimi results",
+      "summary": "Jeffrey Huntley works on Amp, which Theo rates highly. With Cursor's change Theo reruns only missing tests and caches analysis, adding Kimi K2 results that sit near Gemini 2.5 Pro on email snitching. The small PR follows the codebase style.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "kimi-models"
+      ],
+      "things": [
+        "Amp",
+        "Sourcegraph",
+        "Cursor",
+        "Kimi K2",
+        "Gemini 2.5 Pro",
+        "SnitchBench",
+        "Kiro"
+      ],
+      "claims": [
+        {
+          "t": 2070,
+          "text": "Cursor solved a real SnitchBench burden with code close to what Theo would have written.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2171,
+      "end": 2287,
+      "title": "Kiro finishes with 1,652 added lines",
+      "summary": "Kiro's result adds 1,652 lines, mostly markdown, plus a 500-line test file and 500 lines of interfaces and classes. It left type errors and reruns errored tests he didn't ask for. Theo dislikes tools that impose their own style.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Kiro"
+      ],
+      "claims": [
+        {
+          "t": 2218,
+          "text": "AI coding tools should follow the existing style of a codebase rather than prescribe their own.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2287,
+      "end": 2370,
+      "title": "Verdict on Kiro",
+      "summary": "Theo is as annoyed as impressed. Kiro might suit strict codebases, like heavy Effect ones, and feels like it turns every codebase into an Amazon codebase. He wouldn't use it in its current state.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Kiro",
+        "Effect",
+        "Cursor",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 2311,
+          "text": "Kiro could be useful in codebases with strict defined patterns, like heavy Effect codebases.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 43,
+      "name": "G2I",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims G2I runs your hiring pipeline, doing first interviews and recorded candidate responses, and scales senior, junior or contract hires to need."
+    }
+  ]
+}

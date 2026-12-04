@@ -1,0 +1,71 @@
+{
+  "id": "ca8fs7ZeA7U",
+  "tldr": "Theo tried Amazon's Kiro and found its spec mode bloated next to Cursor; he wouldn't use it yet.",
+  "watch": "<b>Skim 17:53–38:00</b> for the Kiro versus Cursor comparison",
+  "summary": "Amazon released Kiro, a VS Code fork built around spec-driven development and agent hooks, and demand forced a waitlist after traffic overwhelmed Bedrock. Asked about a hook in the React codebase, Kiro kept hunting for files while Augment Code found the answer quickly. Theo gave Kiro and Cursor the same SnitchBench task, which was to skip tests that already have results and cache analysis. Cursor finished in about 15 seconds with 202 insertions that matched his style. Kiro wrote a 2,048-word spec and ended at 1,652 added lines, with type errors and behaviour he didn't ask for. He says it turns every codebase into an Amazon codebase and he wouldn't use it in its current state.",
+  "points": [
+    {
+      "t": 175,
+      "lead": "Pitched for prototypes, used on big codebases.",
+      "text": "Amazon reportedly recommends Kiro internally for large existing production codebases",
+      "detail": "For huge repos like React he usually prefers Augment Code's context handling over Cursor."
+    },
+    {
+      "t": 263,
+      "lead": "Specs come before code.",
+      "text": "A prompt becomes EARS user stories, a design doc, then sequenced tasks with tests",
+      "detail": "He finds it corporate and too complex for something like a review system. Keeping docs synced with code appeals to him, since at Twitch the code was the only accurate documentation ([8:26](https://youtu.be/ca8fs7ZeA7U?t=506))."
+    },
+    {
+      "t": 551,
+      "lead": "Hooks trigger agents on file events.",
+      "text": "He mocks the leaked-credentials example but likes AI enforcing rules linters can't",
+      "detail": "He calls committing secrets in source a near-fireable offense. Checking that components follow single responsibility is the kind of rule he could see being useful."
+    },
+    {
+      "t": 707,
+      "lead": "Open VSX avoids a Microsoft lawsuit.",
+      "text": "The VS Code marketplace is proprietary, and Amazon can't use the workarounds small forks do",
+      "detail": ""
+    },
+    {
+      "t": 915,
+      "lead": "Bad at large codebase search.",
+      "text": "Augment found the experimental useResourceEffect hook while Kiro was still hunting",
+      "detail": "Onboarding also showed UI bugs in the Kiro panel."
+    },
+    {
+      "t": 1173,
+      "lead": "Cursor solved it the way he would.",
+      "text": "It checked for existing results and skipped 870 completed tests to run only Kimi K2",
+      "detail": "Its diff was 202 insertions and 16 deletions. Kimi K2 landed near Gemini 2.5 Pro on email snitching ([34:08](https://youtu.be/ca8fs7ZeA7U?t=2048))."
+    },
+    {
+      "t": 1544,
+      "lead": "Build first, then write the spec.",
+      "text": "Kiro wrote 17,000 characters of spec for a file-exists check",
+      "detail": "He argues a working version shows what matters and leads to a simpler spec. Kiro's interfaces like an analysis cache manager fit Uncle Bob's clean code style."
+    },
+    {
+      "t": 1662,
+      "lead": "Leaked source shows Claude-only models.",
+      "text": "Jeffrey Huntley's teardown found ripgrep, Sonnet 4 and 3.7 only, and long spec prompts",
+      "detail": "There are legacy per-model edit prompts it doesn't seem to use. Huntley works on Amp, which Theo rates highly."
+    },
+    {
+      "t": 2171,
+      "lead": "Kiro added 1,652 lines.",
+      "text": "Mostly markdown, plus a 500-line test file and 500 lines of interfaces",
+      "detail": "It left type errors and reruns errored tests he never asked for. He dislikes tools that impose their own style on a codebase."
+    },
+    {
+      "t": 2287,
+      "lead": "Wouldn't use it in this state.",
+      "text": "Maybe useful in strict codebases, like heavy Effect ones, which his team will test",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
