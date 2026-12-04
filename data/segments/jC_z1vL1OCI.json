@@ -1,0 +1,951 @@
+{
+  "video": {
+    "id": "jC_z1vL1OCI",
+    "title": "I finally know how CPUs work (w/ Casey Muratori)",
+    "url": "https://youtu.be/jC_z1vL1OCI",
+    "date": "2025-01-17",
+    "duration": 12001,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 106,
+        "title": "Industry secrecy"
+      },
+      {
+        "start": 633,
+        "title": "CPU architecture basics"
+      },
+      {
+        "start": 1419,
+        "title": "Micro ops and decoding"
+      },
+      {
+        "start": 2047,
+        "title": "Instruction set efficiency"
+      },
+      {
+        "start": 2555,
+        "title": "Software and hardware"
+      },
+      {
+        "start": 2960,
+        "title": "Understanding clock cycles"
+      },
+      {
+        "start": 3669,
+        "title": "RISC vs CISC explained"
+      },
+      {
+        "start": 4473,
+        "title": "Decoding bottlenecks"
+      },
+      {
+        "start": 5831,
+        "title": "Memory models and emulations"
+      },
+      {
+        "start": 6638,
+        "title": "x86 consortiums"
+      },
+      {
+        "start": 7123,
+        "title": "Speculative execution"
+      },
+      {
+        "start": 8289,
+        "title": "Media engines and APUs"
+      },
+      {
+        "start": 9015,
+        "title": "Q&A and closing"
+      },
+      {
+        "start": 9741,
+        "title": "Final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Why Casey Muratori is correcting Theo",
+      "summary": "Theo says his video on the x86 working group got most of the hardware details wrong. Casey Muratori offered to come on stream and correct it, and pointed out that chip makers don't publish this information.",
+      "kind": "intro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Casey Muratori",
+        "Computer Enhance"
+      ],
+      "claims": []
+    },
+    {
+      "start": 92,
+      "end": 276,
+      "title": "Casey's background and the Anand Lal Shimpi story",
+      "summary": "Casey has programmed since 1995, mostly game engine tech at RAD Game Tools, and now makes educational material on low-level programming. Theo recounts that Apple hired AnandTech's Anand Lal Shimpi after he reverse engineered the iPhone 5s chip, and that he has led storage work there for about 10 years.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Casey Muratori",
+        "RAD Game Tools",
+        "AnandTech",
+        "Anand Lal Shimpi",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 232,
+          "text": "Apple hired Anand Lal Shimpi after his iPhone 5s architecture article and he has led storage at Apple for about 10 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 276,
+      "end": 571,
+      "title": "Hardware companies keep chip designs secret",
+      "summary": "Casey says it is hard to be right about hardware because vendors won't explain their designs, unlike open source software. Engineers he knows can't even say where a CUDA core sits on a 4090 die, so people rely on reverse-engineered and often wrong die shot markups.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "NVIDIA",
+        "RTX 4090",
+        "Intel Arc",
+        "AMD"
+      ],
+      "claims": [
+        {
+          "t": 479,
+          "text": "Engineers at NVIDIA are not allowed to say where CUDA cores are located on a 4090 die.",
+          "kind": "claim"
+        },
+        {
+          "t": 547,
+          "text": "Public die shot annotations are usually community guesses that are likely wrong or slightly wrong.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 571,
+      "end": 685,
+      "title": "PS5 interface is a React Native app",
+      "summary": "Theo says the entire PlayStation 5 interface, from home screen to store, is a React Native app, but he can't share more without getting friends at Sony in trouble. Casey sets the caveat that much of what follows is conjecture.",
+      "kind": "tangent",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Sony",
+        "PlayStation 5",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "The PlayStation 5's whole operating system UI is built as a React Native app.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 685,
+      "end": 871,
+      "title": "Instructions do not map to ALUs",
+      "summary": "Casey explains that arithmetic logic units are multi-purpose execution units and a CPU has roughly 20 of them, regardless of whether the ISA has 1,500 instructions. Instructions describe sequences of micro-operations that those units perform.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "x86",
+        "ARM"
+      ],
+      "claims": [
+        {
+          "t": 823,
+          "text": "A CPU core has on the order of 20 execution units, not one per instruction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 871,
+      "end": 1265,
+      "title": "Zen 4 block diagram and the front end",
+      "summary": "Using AMD's Zen 4 slide, Casey counts 14 execution units (AGUs, ALUs, branch, vector units). The front end decodes instructions into micro-ops, and instruction count has little to do with die area or power efficiency; variable length decoding matters more.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "AMD",
+        "Zen 4"
+      ],
+      "claims": [
+        {
+          "t": 895,
+          "text": "The 'x86 needs to die' blog post is basically not true.",
+          "kind": "claim"
+        },
+        {
+          "t": 1197,
+          "text": "You can build quite small x86 chips because most die area is not spent translating instructions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1265,
+      "end": 1424,
+      "title": "Community diagrams of Zen 4 versus Apple Firestorm",
+      "summary": "Casey shows Cardyak's community-maintained block diagrams; the M1's Firestorm core has a similar or somewhat larger number of execution units than Zen 4 because Apple chose to spend die area on power.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Cardyak",
+        "Zen 4",
+        "Firestorm",
+        "Apple M1"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1424,
+      "end": 1724,
+      "title": "How one instruction becomes several micro-ops",
+      "summary": "A register-to-register add is one micro-op, while adding from memory becomes a load plus an add. Using nanoBench, Casey shows MPSADBW takes 2 micro-ops on Skylake and Alder Lake P-cores and 3 on E-cores.",
+      "kind": "demo",
+      "topics": [],
+      "things": [
+        "nanoBench",
+        "Skylake",
+        "Alder Lake"
+      ],
+      "claims": [
+        {
+          "t": 1654,
+          "text": "MPSADBW decodes to 2 micro-ops on Alder Lake P-cores and 3 on its E-cores.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1724,
+      "end": 2047,
+      "title": "Micro-op counts change per core and generation",
+      "summary": "Micro-op breakdowns differ between Zen 4 and Zen 5 and between P and E cores, based on designers' die area trade-offs. Theo notes the base M4 MacBook Pro shifted toward efficiency cores and handles fewer Logic Pro tracks than a base M1 Pro.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Zen 5",
+        "Apple M4",
+        "MacBook Pro",
+        "Logic Pro"
+      ],
+      "claims": [
+        {
+          "t": 1959,
+          "text": "A base M4 MacBook Pro can run fewer Logic Pro tracks than a base M1 MacBook Pro because Apple added more efficiency cores.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2047,
+      "end": 2346,
+      "title": "Why programmers don't write micro-ops directly",
+      "summary": "Writing micro-ops would need separate binaries per core type, even for P and E cores on one chip. Casey frames ISAs as a compression format for micro-ops that avoids redundant information and saves front-end bandwidth.",
+      "kind": "point",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 2186,
+          "text": "ISAs like ARM and x64 act as a compressed encoding of micro-ops that the core expands.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2346,
+      "end": 2482,
+      "title": "Advent of Code memoization analogy",
+      "summary": "Theo relates the compression idea to an Advent of Code rock-splitting puzzle where mapping each number to its outputs made 75 iterations tractable.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Advent of Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2482,
+      "end": 2665,
+      "title": "ISAs matter some and language choice matters less",
+      "summary": "Casey says encoding choices affect program size and parallel decode, so ISAs matter somewhat. Language choice matters less than checking whether your language, even Java's JIT, produces sensible instructions.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Java"
+      ],
+      "claims": [
+        {
+          "t": 2598,
+          "text": "Programmers should look at the instructions their high-level code generates rather than obsess over language choice.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2665,
+      "end": 2957,
+      "title": "Hermes, Static Hermes and JIT caching",
+      "summary": "Theo describes Meta's Hermes caching JIT state for about 3x faster React Native startup, Static Hermes compiling typed JavaScript to native code with Amazon's help, and Node's compile cache flag making spin-up 10 to 100x faster, which Vercel is automating.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "Hermes",
+        "Static Hermes",
+        "Meta",
+        "Amazon",
+        "V8",
+        "Node.js",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2756,
+          "text": "Hermes made React Native startup about three times faster at a 5 to 10 percent cost elsewhere.",
+          "kind": "claim"
+        },
+        {
+          "t": 2845,
+          "text": "Caching jitted output in Node can make spin-up 10 to 100x faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 2890,
+          "text": "A niche discipline of web devs who make core dependencies 100x faster will emerge.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2957,
+      "end": 3280,
+      "title": "What a CPU clock cycle is",
+      "summary": "Casey explains cycles as ticks that hand work between pipeline stages, like an assembly line, with per-core clocks that boost. He says the electrical reason belongs to hardware engineers.",
+      "kind": "point",
+      "topics": [],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 3280,
+      "end": 3672,
+      "title": "Latency versus throughput in the pipeline",
+      "summary": "Using network round trips as an analogy, Casey explains that an instruction may take about 14 cycles start to finish but pipelining issues about one micro-op per cycle per unit, so a core can run six to eight per cycle. Theo adds orchestra and air traffic control analogies.",
+      "kind": "point",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 3490,
+          "text": "Even a simple instruction can take around 14 cycles from start to finish but pipelining hides this.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3672,
+      "end": 4061,
+      "title": "ARM and RISC-V do have divide instructions",
+      "summary": "Casey uses Compiler Explorer to compile 1/x, showing idiv on x64, sdiv on ARM64 and divw on RISC-V. Theo notes the myth came from a LowLevelLearning video thumbnail.",
+      "kind": "demo",
+      "topics": [],
+      "things": [
+        "Compiler Explorer",
+        "Matt Godbolt",
+        "LowLevelLearning",
+        "RISC-V",
+        "ARM",
+        "Clang"
+      ],
+      "claims": [
+        {
+          "t": 3943,
+          "text": "Every modern desktop or laptop CPU, ARM, RISC-V or x64, has a native divide instruction.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4061,
+      "end": 4470,
+      "title": "Optional ISA extensions explain the divide myth",
+      "summary": "ARM and RISC-V define a minimal base ISA with extensions; RISC-V's M extension for multiply and divide is technically optional, so embedded chips can skip it. Compilers assume it by default (RV64GC), and arch flags handle cases like AVX-512.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "RISC-V",
+        "AVX-512"
+      ],
+      "claims": [
+        {
+          "t": 4223,
+          "text": "A RISC-V chip without the M extension can lack a divider and still be compliant.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4470,
+      "end": 4748,
+      "title": "Business history matters more than the ISA",
+      "summary": "Casey says ARM's long low-power focus and open licensing explain its position more than ISA details, while AMD and Intel competed at the high end. Theo ties Apple Silicon to Intel failing to deliver low-power chips for the 12-inch MacBook; Casey tells the story of an early ARM chip running on leakage power.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "ARM",
+        "Intel",
+        "AMD",
+        "Apple",
+        "Acorn"
+      ],
+      "claims": [
+        {
+          "t": 4585,
+          "text": "Competition and openness explain ARM versus x64 today more than ISA design.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4748,
+      "end": 5289,
+      "title": "RISC versus CISC is a red herring",
+      "summary": "Casey walks through Patterson's original RISC paper and a contemporary rebuttal, arguing the terms were never well defined. Modern RISC-V's vector LMUL setting shows today's RISC ISAs are complex too, and all designs now decode to micro-ops.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "David Patterson",
+        "RISC-V"
+      ],
+      "claims": [
+        {
+          "t": 5176,
+          "text": "Chip designers no longer think in terms of CISC versus RISC.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5289,
+      "end": 5650,
+      "title": "Fixed-length instructions make wide decode easy",
+      "summary": "Firestorm has eight simple decoders because ARM instructions are fixed width, while Zen 4 has four complex decoders since x86 is variable length and the next instruction's start is unknown. That limits guaranteed micro-op throughput on x86.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Firestorm",
+        "Zen 4",
+        "Cardyak"
+      ],
+      "claims": [
+        {
+          "t": 5401,
+          "text": "Firestorm can decode eight instructions per cycle because ARM instructions have fixed width.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 5650,
+      "end": 5877,
+      "title": "Decode is where ARM has a real edge",
+      "summary": "Speculative execution is deferred. Theo offers a bread-slicing analogy; Casey agrees that only the front-end decode section of the diagram is where ARM has an advantage, and future ISAs might want smarter variable-length encodings.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "ARM",
+        "x86"
+      ],
+      "claims": []
+    },
+    {
+      "start": 5877,
+      "end": 6063,
+      "title": "Memory ordering and Apple's TSO mode for Rosetta",
+      "summary": "x86 has stricter memory ordering than ARM. Apple M-series chips can switch to the x86 memory model to make Rosetta emulation fast, and tests suggested about a 9% performance difference between the models.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Apple M1",
+        "Rosetta",
+        "Snapdragon"
+      ],
+      "claims": [
+        {
+          "t": 5946,
+          "text": "Benchmarks on M-series chips showed roughly a 9% performance difference when switching memory models.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 6063,
+      "end": 6245,
+      "title": "Flags registers added for x86 emulation",
+      "summary": "Casey explains carry flags and cites Dougall Johnson's reverse engineering showing Apple added x86-style flag handling to the M series. He expects Apple may remove these once nobody runs x64 code.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Dougall Johnson",
+        "Apple",
+        "Rosetta"
+      ],
+      "claims": [
+        {
+          "t": 6176,
+          "text": "Apple will probably remove the x86 emulation helpers from its microarchitecture eventually.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 6245,
+      "end": 6471,
+      "title": "Apple's big cores and Rosetta's future",
+      "summary": "Apple made everything in Firestorm big so no part limits throughput, which wins in single-threaded work. Theo has only installed Rosetta for iZotope audio tools, but agrees gaming on Mac means Rosetta 2 will stay.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Apple",
+        "Rosetta 2",
+        "iZotope"
+      ],
+      "claims": [
+        {
+          "t": 6450,
+          "text": "Rosetta 2 will stick around because Apple's Mac gaming push depends on it.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 6471,
+      "end": 6656,
+      "title": "Is ARM's memory model faster long term",
+      "summary": "Casey says the 9% figure may only reflect Apple's less-preferred path, so it's unclear whether ARM's weaker ordering is inherently better. Theo declines to go into Windows memory isolation.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Apple"
+      ],
+      "claims": []
+    },
+    {
+      "start": 6656,
+      "end": 7024,
+      "title": "What the x86 advisory group actually fixes",
+      "summary": "The Intel and AMD consortium is about cleaning up legacy behavior, like unifying FRED and AMD's supervisor entry extensions for interrupt handling and adding shift instructions that don't set flags.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Intel",
+        "AMD",
+        "FRED"
+      ],
+      "claims": [
+        {
+          "t": 6797,
+          "text": "x86 shift instructions update flags in ways nobody uses, creating needless dependencies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 7024,
+      "end": 7135,
+      "title": "Microsoft, Carmack and Theo's Intel stake",
+      "summary": "Theo welcomes Microsoft and John Carmack in the group. Casey notes Intel proposed the shift fix years earlier, and Theo says he invested a lot of money in Intel this year and hopes it survives.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Microsoft",
+        "John Carmack",
+        "Intel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 7135,
+      "end": 7531,
+      "title": "Out-of-order pipeline basics",
+      "summary": "Casey explains that an add takes about 14 cycles, so decoding, register renaming and schedulers queue micro-ops before their inputs are known, using a function that adds two numbers and squares the result.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Zen 4"
+      ],
+      "claims": []
+    },
+    {
+      "start": 7531,
+      "end": 7919,
+      "title": "Branch prediction and misprediction penalties",
+      "summary": "With an if statement, the branch predictor guesses a path; the retirement buffer checks and flushes in-flight micro-ops if wrong, which is the misprediction penalty. Observable effects of speculation enable side-channel attacks like Spectre and Meltdown.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Spectre",
+        "Meltdown"
+      ],
+      "claims": [
+        {
+          "t": 7806,
+          "text": "A correctly predicted branch is basically free while a mispredicted one is very costly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 7919,
+      "end": 8100,
+      "title": "CPUs predict one path and hints faded",
+      "summary": "Mainstream CPUs speculate down only one branch, not both. Branch prediction hints still exist but predictors are now pattern-based and good enough that hints add little.",
+      "kind": "point",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 8056,
+          "text": "Modern branch predictors beat what programmer hints could provide.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 8100,
+      "end": 8394,
+      "title": "React Compiler parallel and branch counters",
+      "summary": "Theo compares dropping branch hints to React Compiler auto-memoizing so devs stop writing useMemo. Casey notes hardware counters show branch mispredictions at runtime.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Compiler",
+        "Compiler Explorer",
+        "llvm-mca"
+      ],
+      "claims": [
+        {
+          "t": 8145,
+          "text": "Manual memoization hints make React code worse now that the compiler does it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 8394,
+      "end": 8809,
+      "title": "Media engines on Apple and AMD dies",
+      "summary": "Casey shows AnandTech's M1 die shot and a community-labeled Zen 4 APU die shot; both have big cores, small cores, cache, GPU and a media engine. On desktops the video encoder normally sits on the discrete GPU.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Apple M1",
+        "AnandTech",
+        "Zen 4",
+        "AMD"
+      ],
+      "claims": [
+        {
+          "t": 8739,
+          "text": "Zen 4 APUs have dedicated video encode and decode just like Apple's M series.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 8809,
+      "end": 9105,
+      "title": "Why Apple's media engine stands out",
+      "summary": "Theo praises a MacBook Air encoding two 4K streams at 10 to 15 watts. Casey says Apple had to put encoders on its only chip, and a single platform lets software use it fully, while Blackmagic charges $200 for GPU encoding in DaVinci Resolve on Windows.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Apple",
+        "MacBook Air",
+        "Blackmagic",
+        "DaVinci Resolve"
+      ],
+      "claims": [
+        {
+          "t": 8966,
+          "text": "A MacBook Air at 10 to 15 watts can encode two 4K streams in real time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 9105,
+      "end": 9497,
+      "title": "Intel 13th and 14th gen instability",
+      "summary": "Casey explains Intel lost its fab lead after 10nm while AMD used TSMC, so Intel pushed power to compete and likely overloaded parts like the ring bus. Theo says his 125W TDP 14th gen chip drew 350W by default.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Intel",
+        "AMD",
+        "TSMC",
+        "GlobalFoundries",
+        "Computer Enhance"
+      ],
+      "claims": [
+        {
+          "t": 9383,
+          "text": "Theo's 14th gen Intel chip rated at 125W TDP ran at 350W by default.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 9497,
+      "end": 9681,
+      "title": "Oxidation defect and microcode fix",
+      "summary": "Theo recalls Gamers Nexus's corrosion report; Casey says Intel confirmed a limited manufacturing defect but failures continued. Theo got a Dell 4090 desktop cheaply during Black Friday whose update pushed the microcode patch; the patch doesn't undo damage and Intel extended warranties.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Intel",
+        "Gamers Nexus",
+        "Dell",
+        "RTX 4090"
+      ],
+      "claims": []
+    },
+    {
+      "start": 9681,
+      "end": 9817,
+      "title": "LTT intro offer and W3C standards",
+      "summary": "Theo offers to introduce Casey to Linus Tech Tips via Luke. Casey calls W3C standards poor, producing volume while missing basic capabilities.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Linus Tech Tips",
+        "Luke",
+        "W3C"
+      ],
+      "claims": []
+    },
+    {
+      "start": 9817,
+      "end": 10187,
+      "title": "WebGPU and its new shading language",
+      "summary": "Casey predicts graphics APIs matter less as GPUs become programmable like CPUs, and says nobody wanted WebGPU's new shading language WGSL. Apple blocked adopting SPIR-V, which he confirmed in meeting minutes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WebGPU",
+        "WGSL",
+        "SPIR-V",
+        "OpenGL",
+        "Apple",
+        "Vulkan",
+        "HLSL"
+      ],
+      "claims": [
+        {
+          "t": 9817,
+          "text": "The era of graphics APIs won't last forever as programmers just ship code to GPUs.",
+          "kind": "prediction"
+        },
+        {
+          "t": 10141,
+          "text": "Apple's representative blocked WebGPU from adopting SPIR-V.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 10187,
+      "end": 10438,
+      "title": "Intel versus TSMC and the leadership change",
+      "summary": "Casey thought Pat Gelsinger was right to focus on fabs and worries the replacement leaders de-emphasize them. Theo says Intel has no edge unless its fab investments pay off and its GPU effort largely failed.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Intel",
+        "TSMC",
+        "Pat Gelsinger",
+        "AMD",
+        "Apple",
+        "Nintendo"
+      ],
+      "claims": [
+        {
+          "t": 10324,
+          "text": "Without a leading-edge foundry Intel has little value add over AMD.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 10438,
+      "end": 10621,
+      "title": "Lisa Su's AMD and Theo's AMD stock",
+      "summary": "Theo says he is up 250% on AMD stock, buying it whenever he buys an Intel chip. Casey credits Lisa Su for chiplets, Infinity Fabric and external fabs, and says data centers now pick AMD.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "AMD",
+        "Lisa Su",
+        "Intel",
+        "Steam Deck"
+      ],
+      "claims": [
+        {
+          "t": 10576,
+          "text": "Data center build-outs this year are largely AMD.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 10621,
+      "end": 10919,
+      "title": "Programmers are the processor bottleneck",
+      "summary": "Casey says serial dependency chains force CPUs to mine parallelism with wide decode and speculation; GPUs are efficient because their workloads are explicitly parallel. Generational gains mostly paper over poor programs.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "NVIDIA",
+        "AMD"
+      ],
+      "claims": [
+        {
+          "t": 10644,
+          "text": "The main bottleneck for CPUs today is programmers writing serial code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 10919,
+      "end": 11193,
+      "title": "Batch-oriented JavaScript and workers",
+      "summary": "Casey imagines JavaScript written with a shader mentality so V8 could use SIMD and threads. Theo praises JS async but calls workers garbage, mentions his worker-based SSR framework and the shared structs proposal.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "V8",
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 11126,
+          "text": "Computers are far faster than most people experience because of waste in software.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 11193,
+      "end": 11500,
+      "title": "Quantum computing and cryptography",
+      "summary": "Casey knows little about quantum but worries post-quantum crypto is slower. Theo cites Google's chip doing a random circuit sampling benchmark in 5 minutes that would take supercomputers 10 septillion years, and they wonder about Bitcoin.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Google",
+        "Bitcoin",
+        "Ethereum",
+        "DJ Bernstein"
+      ],
+      "claims": [
+        {
+          "t": 11405,
+          "text": "Google's quantum chip did a benchmark in 5 minutes that would take supercomputers 10 septillion years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 11500,
+      "end": 11791,
+      "title": "Computer Enhance course plug",
+      "summary": "Casey points to computerenhance.com, with free and paid material; part 3 covers memory, part 4 covers computation with micro-benchmarks. Theo recommends it to web devs and notes 38k Substack subscribers.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "Computer Enhance",
+        "Casey Muratori",
+        "Substack"
+      ],
+      "claims": [
+        {
+          "t": 11567,
+          "text": "Web devs should learn lower-level material like Computer Enhance.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 11791,
+      "end": 12010,
+      "title": "Ping origin story and sign-off",
+      "summary": "Casey learns Theo built Ping, a tool for live collabs used by top streamers, started after five years at Twitch before pivoting to dev tools. They sign off.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Ping",
+        "Twitch",
+        "ThePrimeagen",
+        "OBS",
+        "vMix"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 7090,
+      "name": "Intel",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he invested a lot of money in Intel this year and hopes it doesn't die."
+    },
+    {
+      "t": 10462,
+      "name": "AMD",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He is up 250% on AMD stock, having bought AMD shares each time he bought an Intel chip."
+    }
+  ]
+}

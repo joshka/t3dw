@@ -1,0 +1,83 @@
+{
+  "id": "jC_z1vL1OCI",
+  "tldr": "Casey Muratori says x86 versus ARM barely matters, except that ARM's fixed-length instructions decode easier.",
+  "watch": "<b>Skim 11:25–1:38:00</b> for the corrections, the rest is branch prediction and Q&A",
+  "summary": "Casey Muratori came on to correct Theo's video on the Intel and AMD x86 working group. He says the number of instructions in an ISA has nothing to do with the hardware, because instructions are decoded into micro-ops that run on about 14 to 20 execution units. ARM and RISC-V chips do have divide instructions, and he calls RISC versus CISC a red herring since every modern design decodes to micro-ops. The working group is cleaning up legacy behavior like interrupt handling and shifts that set flags. Casey's conclusion is that ARM's one real advantage is fixed-length instructions, which make wide decode easy.",
+  "points": [
+    {
+      "t": 276,
+      "lead": "Chip makers keep designs secret.",
+      "text": "Nobody can check how a Zen 4 works the way you'd read React's source",
+      "detail": "Engineers he knows at Nvidia can't even say where a CUDA core sits on a 4090 die, so people rely on community die shot markups that are often wrong."
+    },
+    {
+      "t": 685,
+      "lead": "Instruction count doesn't mean more ALUs.",
+      "text": "x64 has over 1,500 instructions, but a Zen 4 core has 14 execution units",
+      "detail": "The front end decodes instructions into micro-ops for those units. Apple's Firestorm core has a similar or slightly larger number because Apple spent die area on power ([21:05](https://youtu.be/jC_z1vL1OCI?t=1265))."
+    },
+    {
+      "t": 1424,
+      "lead": "One instruction can be several micro-ops.",
+      "text": "A register add is one micro-op, adding from memory is a load plus an add",
+      "detail": "MPSADBW takes 2 micro-ops on Skylake and Alder Lake P-cores and 3 on E-cores. Counts change between generations and between core types on the same chip."
+    },
+    {
+      "t": 2047,
+      "lead": "ISAs work like compression for micro-ops.",
+      "text": "Writing micro-ops directly would need a binary per core type and more front-end bandwidth",
+      "detail": ""
+    },
+    {
+      "t": 3672,
+      "lead": "ARM and RISC-V can divide.",
+      "text": "Compiling 1/x gives idiv on x64, sdiv on ARM64 and divw on RISC-V",
+      "detail": "The myth likely comes from RISC-V's M extension for multiply and divide being technically optional, so tiny embedded chips can skip it. Compilers assume it by default ([1:07:41](https://youtu.be/jC_z1vL1OCI?t=4061))."
+    },
+    {
+      "t": 4748,
+      "lead": "RISC versus CISC is a red herring.",
+      "text": "The terms were never well defined and modern RISC-V vector extensions are complex",
+      "detail": "He says ARM's long low-power focus and open licensing explain its position more than ISA details ([1:14:30](https://youtu.be/jC_z1vL1OCI?t=4470))."
+    },
+    {
+      "t": 5289,
+      "lead": "Decode is ARM's real edge.",
+      "text": "Firestorm has eight simple decoders, Zen 4 has four complex ones for variable-length x86",
+      "detail": "x86 decoders don't know where the next instruction starts, which limits guaranteed micro-op throughput. Casey says this is the only part of the block diagram where ARM has an advantage."
+    },
+    {
+      "t": 5877,
+      "lead": "Apple added x86 behavior for Rosetta.",
+      "text": "M-series chips can switch to x86 memory ordering and track x86-style flags",
+      "detail": "Tests suggested about a 9% performance difference between the memory models, though that may only reflect Apple's less-preferred path. Casey expects Apple may remove these once nobody runs x64 code."
+    },
+    {
+      "t": 6656,
+      "lead": "The x86 group cleans up legacy behavior.",
+      "text": "Unifying FRED with AMD's supervisor entry extensions and adding shifts that don't set flags",
+      "detail": "Intel had proposed the shift fix two or three years earlier."
+    },
+    {
+      "t": 7531,
+      "lead": "CPUs guess one branch path.",
+      "text": "A misprediction flushes in-flight micro-ops, and observable speculation enables Spectre and Meltdown",
+      "detail": "Theo had assumed CPUs ran both branches. Branch hints still exist but pattern-based predictors make them add little ([2:11:59](https://youtu.be/jC_z1vL1OCI?t=7919))."
+    },
+    {
+      "t": 8394,
+      "lead": "AMD APUs have media engines too.",
+      "text": "Apple put encoders on its only chip, desktops normally put them on the GPU",
+      "detail": "A single platform lets Apple's software use the encoder fully. Theo notes Blackmagic charges $200 for GPU encoding in DaVinci Resolve on Windows."
+    },
+    {
+      "t": 10621,
+      "lead": "Programmers are the bottleneck.",
+      "text": "Serial code forces CPUs to mine parallelism, GPUs win because their work is explicitly parallel",
+      "detail": "He says most generational gains paper over badly written programs."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
