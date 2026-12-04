@@ -1,0 +1,257 @@
+{
+  "video": {
+    "id": "_DnNzRaBWUU",
+    "title": "i made my own search engine (kind of)",
+    "url": "https://youtu.be/_DnNzRaBWUU",
+    "date": "2025-02-27",
+    "duration": 1038,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with bangs"
+      },
+      {
+        "start": 64,
+        "title": "Introducing unduck"
+      },
+      {
+        "start": 102,
+        "title": "Sponsor: Agora"
+      },
+      {
+        "start": 204,
+        "title": "Why I built unduck"
+      },
+      {
+        "start": 396,
+        "title": "Inside the code"
+      },
+      {
+        "start": 530,
+        "title": "PWA and tracking"
+      },
+      {
+        "start": 635,
+        "title": "How to use unduck"
+      },
+      {
+        "start": 699,
+        "title": "Unduck and T3 Chat"
+      },
+      {
+        "start": 857,
+        "title": "Open source future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 93,
+      "title": "DuckDuckGo bangs and their slowness",
+      "summary": "Theo uses DuckDuckGo bangs like !gi for Google Images, !yt for YouTube and !gh for GitHub from one search bar, but searches keep hanging, and a stream clip shows him vowing to leave DuckDuckGo.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "DuckDuckGo",
+        "Google Images",
+        "YouTube",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 93,
+      "end": 209,
+      "title": "Unduck announcement and Agora sponsor read",
+      "summary": "Theo announces unduck, a free open source bang redirector, then reads an Agora sponsor spot covering real-time audio and video, which he has shipped in Ping for almost five years, and its new conversational AI integration with OpenAI realtime models.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "unduck",
+        "Agora",
+        "Ping",
+        "OpenAI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 209,
+      "end": 301,
+      "title": "Why DuckDuckGo bangs hang",
+      "summary": "DuckDuckGo resolves bangs on its server, so DNS failures make searches hang 20 to 40 seconds about half the time. Unduck does the redirect locally so searches are instant; he has used DuckDuckGo as default for about eight years for bangs, not privacy.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "DuckDuckGo",
+        "unduck"
+      ],
+      "claims": [
+        {
+          "t": 231,
+          "text": "DuckDuckGo bang searches sometimes hang 20 to 40 seconds because the redirect happens on their server.",
+          "kind": "claim"
+        },
+        {
+          "t": 255,
+          "text": "Bang parsing has no reason to happen on a server and should run locally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 301,
+      "end": 392,
+      "title": "Chromtana extension history",
+      "summary": "Over 10 years ago Theo built Chromtana to redirect Windows 10 Bing searches to any search engine so bangs worked from the Windows search bar. Microsoft blocked Chrome from Windows search, filed copyright claims forcing three logo changes, and attackers phished his Google account and pushed malware as an update.",
+      "kind": "tangent",
+      "topics": [
+        "platforms-and-regulation",
+        "security"
+      ],
+      "things": [
+        "Chromtana",
+        "Microsoft",
+        "Bing",
+        "Windows 10",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 323,
+          "text": "Microsoft changed Windows so Chrome could never open from Windows search in response to tools like Chromtana.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 392,
+      "end": 585,
+      "title": "How unduck is built",
+      "summary": "Unduck copies DuckDuckGo's public bang.js list of about 13,500 bangs into a 12,000-line file, about 400 KB gzipped, parses the q param in vanilla JS and defaults to !g via a local storage setting. The Vite PWA plugin's service worker serves everything offline, with only Plausible analytics added.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "unduck",
+        "DuckDuckGo",
+        "Vite",
+        "Plausible",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 561,
+          "text": "Unduck makes no network calls for searches because a service worker serves a cached JS file.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 585,
+      "end": 697,
+      "title": "Building quick fixes is now easy",
+      "summary": "Theo built unduck in about an hour using DuckDuckGo's public data, Vite and AI for the regex. He argues current tools let anyone build their own alternative instead of waiting on a company to fix software.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Vite",
+        "T3 Chat",
+        "DuckDuckGo"
+      ],
+      "claims": [
+        {
+          "t": 629,
+          "text": "He built the whole of unduck in about an hour with help from AI.",
+          "kind": "claim"
+        },
+        {
+          "t": 674,
+          "text": "When software frustrates you, you can now build your own alternative instead of waiting for the vendor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 697,
+      "end": 855,
+      "title": "The !t3 bang for T3 Chat",
+      "summary": "A custom !t3 bang opens a T3 Chat conversation instantly, and Theo now uses it for queries like making a shell file executable or running Prettier on a directory. He says AI chat as a default search works because it is fast, with Gemini as the default model.",
+      "kind": "demo",
+      "topics": [],
+      "things": [
+        "T3 Chat",
+        "Gemini",
+        "unduck"
+      ],
+      "claims": [
+        {
+          "t": 834,
+          "text": "He underestimated AI chat as a default search engine and now prefers it for many queries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 855,
+      "end": 1013,
+      "title": "Installing unduck and open source plans",
+      "summary": "Users add unduck as a custom search engine in browser settings, though iPhone hardcodes search engines. It is MIT licensed, already gets PRs, has a fix for !ghr repo slashes, and he may add custom bangs or local search history but expects forks to go further.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "unduck",
+        "GitHub",
+        "Apple",
+        "UploadThing",
+        "DuckDuckGo"
+      ],
+      "claims": [
+        {
+          "t": 877,
+          "text": "Apple hardcodes iPhone search engines so unduck cannot be added there.",
+          "kind": "claim"
+        },
+        {
+          "t": 944,
+          "text": "Forks of unduck will appear quickly and likely go further than his version.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1013,
+      "end": 1046,
+      "title": "Outro on personal software",
+      "summary": "Theo says unduck is the best search engine for him and recommends viewers build personal software like this themselves.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "unduck"
+      ],
+      "claims": [
+        {
+          "t": 1013,
+          "text": "Viewers should try building small personal software for their own problems.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "Agora",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He has shipped Agora in Ping for almost five years after trying other WebRTC options, finding better quality and lower latency."
+    }
+  ]
+}
