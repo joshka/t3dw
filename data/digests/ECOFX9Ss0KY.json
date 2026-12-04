@@ -1,0 +1,65 @@
+{
+  "id": "ECOFX9Ss0KY",
+  "tldr": "A Google Cloud failure took down Workers KV, and with it much of Cloudflare, for 2 hours 28 minutes.",
+  "watch": "<b>Skim 9:21–28:00</b> for the cause, the impact and the timeline",
+  "summary": "On June 12, 2025, Cloudflare's Workers KV failed because its cold storage source of truth sat on Google Cloud, which almost nobody knew. Many Cloudflare products are built on KV, so Access, WARP, Gateway, Images, Stream, Workers AI, Turnstile and the dashboard went down too, for 2 hours 28 minutes. T3 Chat's auth layer runs through OpenAuth on Workers KV, so T3 Chat broke even though most of it is on AWS. Cloudflare plans to move KV's central store to R2 and cut single-provider storage dependencies. Theo praises Cloudflare for owning the outage within 4 hours without blaming Google, and admits T3 Chat didn't take its own share seriously enough.",
+  "points": [
+    {
+      "t": 155,
+      "lead": "Google and Cloudflare were the real story.",
+      "text": "Azure was unaffected, AWS issues unconfirmed, Twitch caused its own separate outage",
+      "detail": ""
+    },
+    {
+      "t": 400,
+      "lead": "KV took down T3 Chat's auth.",
+      "text": "Auth runs through OpenAuth on Workers KV, so signed-in users broke despite AWS hosting",
+      "detail": "He rates the CDN and KV as rock solid, Workers close behind. D1 is too limited, Turnstile is near D1, and R2 has weird edges compared to S3."
+    },
+    {
+      "t": 561,
+      "lead": "Workers KV depends on Google Cloud.",
+      "text": "Google Cloud is the cold storage source of truth, and much of Cloudflare relies on KV",
+      "detail": "Cloudflare's CTO Dane publicly took full ownership. Spokespeople later confirmed the Google link to BleepingComputer and TechCrunch ([22:42](https://youtu.be/ECOFX9Ss0KY?t=1362))."
+    },
+    {
+      "t": 836,
+      "lead": "\"No data lost\" is misleading.",
+      "text": "Writes attempted during the outage, like analytics, never persisted",
+      "detail": ""
+    },
+    {
+      "t": 931,
+      "lead": "Most of Cloudflare's products broke.",
+      "text": "Over 90% of KV requests failed, Access fully down, image uploads hit 100% failure",
+      "detail": "Stream and Workers AI were effectively down. Standard login failed because of Turnstile, Google login because of KV, SSO because of Access."
+    },
+    {
+      "t": 1156,
+      "lead": "KV's cold store is moving to R2.",
+      "text": "A central data store caused the failure, though Theo thought R2 was built on KV",
+      "detail": ""
+    },
+    {
+      "t": 1271,
+      "lead": "Google doesn't use its own cloud.",
+      "text": "Google.com stayed up while GCP failed, which Theo sees as a bad sign",
+      "detail": "Internal Spanner and GCP Spanner are entirely different products, he says."
+    },
+    {
+      "t": 1406,
+      "lead": "Root cause found in about 16 minutes.",
+      "text": "Started 17:52 UTC, then P0, with parallel work to move Access and Gateway off KV",
+      "detail": "They also tried standing up KV on an alternate backing store. Services recovered on their own once Google's storage came back."
+    },
+    {
+      "t": 1793,
+      "lead": "Losing a cache can DDoS yourself.",
+      "text": "Cloudflare wants to re-enable namespaces gradually so cold-storage reads don't overwhelm it",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
