@@ -1,0 +1,349 @@
+{
+  "video": {
+    "id": "vcfISXg--R0",
+    "title": "How I parsed billions of rows for every user in 2 seconds",
+    "url": "https://youtu.be/vcfISXg--R0",
+    "date": "2025-12-30",
+    "duration": 1819,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The T3 chat rewind"
+      },
+      {
+        "start": 135,
+        "title": "Work OS sponsorship"
+      },
+      {
+        "start": 201,
+        "title": "Initial generation approach"
+      },
+      {
+        "start": 461,
+        "title": "PostHog performance issues"
+      },
+      {
+        "start": 514,
+        "title": "Crisis management and support"
+      },
+      {
+        "start": 637,
+        "title": "Rewriting in browser"
+      },
+      {
+        "start": 837,
+        "title": "Materialized views"
+      },
+      {
+        "start": 1003,
+        "title": "Production performance results"
+      },
+      {
+        "start": 1147,
+        "title": "Over-optimization phase"
+      },
+      {
+        "start": 1382,
+        "title": "PostHog beta endpoints"
+      },
+      {
+        "start": 1456,
+        "title": "Final single-shot query"
+      },
+      {
+        "start": 1607,
+        "title": "Conclusion and recap"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 135,
+      "title": "T3 Chat Rewind and the billions-of-rows problem",
+      "summary": "T3 Chat shipped a Rewind (wrapped) feature for hundreds of thousands of users, built on Convex for app data and PostHog for analytics. The first version took 10 to 20 minutes per user with only three running concurrently, leaving 3,000 generations queued, and he got it under 2 seconds.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 46,
+          "text": "Convex is not built for analytical queries that scan every row, and deleted messages vanish from history.",
+          "kind": "claim"
+        },
+        {
+          "t": 91,
+          "text": "The initial wrapped generation took 10 to 20 minutes per user and could run only three at a time.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 135,
+      "end": 203,
+      "title": "WorkOS sponsor read",
+      "summary": "WorkOS read arguing against rolling your own auth, listing OpenAI, Anthropic, Vercel, T3 Chat and Carta as customers and quoting Guillermo regretting self-rolled auth.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Vercel",
+        "OpenAI",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 203,
+      "end": 338,
+      "title": "Convex workflow for generating wrapped",
+      "summary": "He deletes his wrapped in Convex and regenerates it, showing the Convex workflow with retrying action steps and the missing max parallelism of three. PostHog runs on ClickHouse, which is meant to answer in seconds to minutes for dashboards, not inside apps.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PostHog",
+        "ClickHouse"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "ClickHouse is designed to respond in seconds to minutes over large data, not milliseconds for app requests.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 338,
+      "end": 541,
+      "title": "Original queries and PostHog rate limits",
+      "summary": "Queries used prewhere, filtered out DeepSeek error spam, and did three full scans for date stats plus expensive percentile queries, with steps taking 15.5, 20, 10 and 30 seconds. PostHog limits of 3 concurrent, 240 per minute and 2400 per hour collided with 10 queries per user.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "ClickHouse",
+        "DeepSeek",
+        "OpenRouter"
+      ],
+      "claims": [
+        {
+          "t": 338,
+          "text": "Using prewhere to read only timestamp, event name and user ID first improved performance considerably.",
+          "kind": "claim"
+        },
+        {
+          "t": 498,
+          "text": "When using a database for something it isn't meant for, check its limitations first.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 541,
+      "end": 651,
+      "title": "PostHog's help and $1 T3 Chat offer",
+      "summary": "PostHog shipped a change to its open source code hardcoding T3 Chat's team ID for a higher rate limit days before Christmas, which he says proper techniques would have made unnecessary. He plugs code wrapped for a $1 first month of T3 Chat, $8 after.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "PostHog",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 607,
+          "text": "He recommends PostHog as an analytics provider because the team cares and is easy to work with.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 651,
+      "end": 834,
+      "title": "Union queries and split steps still slow",
+      "summary": "Fixes included a feature flag, logging, a 100-row default limit bug, rewriting the image generation in browser, and combining queries with UNION ALL with Opus to cut query counts. Steps still took 41.7 and 51 seconds, and percentile steps were split so failures retry independently, but some timed out at 141 seconds.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Opus 5.5",
+        "Mode Analytics"
+      ],
+      "claims": [
+        {
+          "t": 787,
+          "text": "A Mode Analytics report accidentally auto-generated every 10 minutes cost about $200,000 in a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 834,
+      "end": 1023,
+      "title": "Materialized views in PostHog",
+      "summary": "Materialized views cache a subquery result as a table stored in S3, like usage by user 2025 with 107,000 rows. Queries for features, date stats and percentiles became a few lines selecting from these views; the old run took over 6 minutes.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "ClickHouse"
+      ],
+      "claims": [
+        {
+          "t": 858,
+          "text": "Materialized views act as a cache of a subquery that can be queried like a table.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1023,
+      "end": 1157,
+      "title": "Sub-second steps and 10-second production gens",
+      "summary": "With materialized views each step takes 400 to 700 milliseconds, and PostHog doesn't bill for queries or views. Production has run 16,700 generations, now around 10 seconds each, live updating through Convex.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 1045,
+          "text": "PostHog bills only on events sent, not on queries or materialized views.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1157,
+      "end": 1385,
+      "title": "Over-optimized single action version",
+      "summary": "One Convex action with two unioned stages now computes in about 3 seconds, parsed with an Effect schema and squashed into unions by Opus. He documents materialized view queries as comments so coworkers and agents know the fake tables, and uses a static cutoff date instead of live data.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Convex",
+        "Effect",
+        "Opus 5.5",
+        "Claude",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 1294,
+          "text": "Putting the materialized view definitions as comments in the file lets agents and coworkers understand them.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1341,
+          "text": "Computing against static data rather than live data preserves most of the optimization.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1385,
+      "end": 1494,
+      "title": "PostHog Endpoints beta",
+      "summary": "PostHog's beta Endpoints expose dashboard queries over an API with no rate limits currently. Switching to them took about 4 seconds total, with two HTTP round trips.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 1406,
+          "text": "PostHog Endpoints currently have no rate limits during early access.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1494,
+      "end": 1657,
+      "title": "Single-query version under 200 ms",
+      "summary": "Calculating percentiles for all models lets everything fit one query; generation is so fast Convex couldn't redeploy schema changes. Warm reruns take 157 to 185 milliseconds.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 1608,
+          "text": "Cached reruns of the single query complete in under 200 milliseconds.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1657,
+      "end": 1767,
+      "title": "Why the 10-second version shipped",
+      "summary": "10 seconds was fast enough, so the three over-optimization PRs weren't merged while Mark slept; he may ship parts including per-model percentiles.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1767,
+      "end": 1830,
+      "title": "Team credits and outro",
+      "summary": "Credits Mark, Julius, Dom and Lucia for the wrapped feature, and repeats the $1 first month with code wrapped.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "T3 Chat",
+        "Julius"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 135,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Argues rolling your own auth wastes engineering time and risks security; OpenAI, Anthropic, Vercel and T3 Chat use WorkOS."
+    }
+  ]
+}
