@@ -6,7 +6,9 @@
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./site/dist",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    // Serve site/dist/404.html (with a 404 status) for missing paths, not Cloudflare's blank page.
+    "not_found_handling": "404-page"
   },
   // PR branches deploy as Workers previews (npx wrangler preview). Everything else stays top level.
   "previews": {},
