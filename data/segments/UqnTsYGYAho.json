@@ -1,0 +1,610 @@
+{
+  "video": {
+    "id": "UqnTsYGYAho",
+    "title": "The talk that changed the web",
+    "url": "https://youtu.be/UqnTsYGYAho",
+    "date": "2025-04-29",
+    "duration": 3449,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The evolution of tech reveals"
+      },
+      {
+        "start": 126,
+        "title": "The state of the web in 2013"
+      },
+      {
+        "start": 426,
+        "title": "Reframing best practices"
+      },
+      {
+        "start": 625,
+        "title": "React's core philosophy"
+      },
+      {
+        "start": 811,
+        "title": "Separation of concerns"
+      },
+      {
+        "start": 1044,
+        "title": "The flaw of traditional separation"
+      },
+      {
+        "start": 1453,
+        "title": "Components vs. templates"
+      },
+      {
+        "start": 1821,
+        "title": "Composition and power"
+      },
+      {
+        "start": 2099,
+        "title": "Safety and JSX"
+      },
+      {
+        "start": 2331,
+        "title": "Working with designers"
+      },
+      {
+        "start": 2476,
+        "title": "The power of rerendering"
+      },
+      {
+        "start": 2965,
+        "title": "The virtual DOM and performance"
+      },
+      {
+        "start": 3327,
+        "title": "Legacy and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "Why revisit an 11-year-old conference talk",
+      "summary": "Tech used to be revealed at conference talks, and now it drops via tweets. Theo introduces Pete Hunt's 'Rethinking Best Practices' talk as the one that made people take React seriously and ushered in the modern web.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "React",
+        "Pete Hunt"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "The Rethinking Best Practices talk is what made the industry take React seriously.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 127,
+      "title": "Ad for sponsoring the channel",
+      "summary": "Theo pitches his own channel's sponsorship slots to companies wanting to reach hundreds of thousands of experienced developers, with contact at YouTube at T3.gg and discounts for YC companies.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Y Combinator"
+      ],
+      "claims": []
+    },
+    {
+      "start": 127,
+      "end": 225,
+      "title": "Web frameworks before React",
+      "summary": "Before React the popular choices were jQuery, Ember, Backbone and early Angular, plus the MEAN stack. Theo notes his bias toward Ember from his communities and teases why Ryan Florence left Ember.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "jQuery",
+        "Ember",
+        "Backbone",
+        "AngularJS",
+        "MEAN stack",
+        "Ryan Florence",
+        "React Router"
+      ],
+      "claims": []
+    },
+    {
+      "start": 225,
+      "end": 296,
+      "title": "React's poor 2013 reception",
+      "summary": "Early comments called React a PHP-like language extension with vague features. One commenter compared it to Git vs SVN, and Theo notes Facebook doesn't use Git.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Facebook"
+      ],
+      "claims": [
+        {
+          "t": 246,
+          "text": "Facebook does not use Git for its own source control.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 296,
+      "end": 413,
+      "title": "Counter rewritten in Angular, jQuery, Backbone",
+      "summary": "Using T3 Chat, Theo rewrites a simple React counter in AngularJS 1.0, jQuery and Backbone to show how each requires controllers, manual DOM updates or model-view binding. He argues the count and its rendering are one concern being forced apart.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "AngularJS",
+        "jQuery",
+        "Backbone",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 390,
+          "text": "Splitting a counter's state and rendering into model, view and controller separates what is really a single concern.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 413,
+      "end": 508,
+      "title": "JSX backlash and best practices framing",
+      "summary": "People were upset by JSX and said examples were far more code than plain HTML. At the time frameworks only handled interactive parts while server templates rendered the rest, so React was seen as rejecting best practices; Pete Hunt reframed it as rethinking them.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JSX",
+        "React",
+        "Pete Hunt"
+      ],
+      "claims": []
+    },
+    {
+      "start": 508,
+      "end": 621,
+      "title": "Talk opening and 'give it five minutes'",
+      "summary": "Pete Hunt says React's JSConf US launch got sarcastic responses and asks the audience to give it five minutes. Theo shows the 2012 'Give it five minutes' post and criticizes reactionary dev culture.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Pete Hunt",
+        "JSConf US",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 599,
+          "text": "Developers should sit with an unfamiliar idea before taking a stance instead of reacting immediately.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 621,
+      "end": 689,
+      "title": "React as the V in MVC, or its end",
+      "summary": "Pete describes React as rendering UI and responding to events, maybe the V in MVC. Theo argues React was the end of MVC, that it took ten years to accept, and doubts Laravel would be MVC if built today.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Laravel",
+        "Backbone"
+      ],
+      "claims": [
+        {
+          "t": 644,
+          "text": "React effectively ended MVC as a pattern for UI, though it took the industry about ten years to accept.",
+          "kind": "claim"
+        },
+        {
+          "t": 644,
+          "text": "Laravel probably would not be an MVC framework if it were created today.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 689,
+      "end": 864,
+      "title": "Components not templates, coupling and cohesion",
+      "summary": "Pete shows early createClass to-do code using React.DOM calls before JSX and defines separation of concerns as reducing coupling and increasing cohesion. Theo jokes about the PHP era of SQL in table code given modern server components.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "PHP",
+        "MySQL"
+      ],
+      "claims": [
+        {
+          "t": 842,
+          "text": "Cascading changes across modules for one feature are a symptom of coupling and make software hard to maintain.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 864,
+      "end": 909,
+      "title": "Tagged template SQL is not injection",
+      "summary": "Theo clarifies that a SQL call written as a tagged template literal passes values as separate arguments, so it is safe from injection despite looking like string interpolation.",
+      "kind": "tangent",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 864,
+          "text": "SQL written with tagged template literals is safe because the values are passed as separate arguments the function can sanitize.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 909,
+      "end": 1049,
+      "title": "Templates couple controller and view model",
+      "summary": "Pete argues templates, Angular directives and server templating like Jinja encourage poor separation, because a view model field such as row color silently ties the controller to the template. Display logic and markup are inevitably coupled.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "AngularJS",
+        "Jinja"
+      ],
+      "claims": [
+        {
+          "t": 1026,
+          "text": "Display logic and markup are inevitably tightly coupled.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1049,
+      "end": 1260,
+      "title": "Twitch diagram of layer-based separation",
+      "summary": "Using Twitch chat and sub alerts, Theo diagrams styling, markup, JS, websocket and backend layers. Splitting code by layer means one new message type needs changes and approvals from five different teams.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1188,
+          "text": "Organizing code by technology layer was a mistake, and anyone defending it is arguing in bad faith or is a bad dev.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1260,
+      "end": 1445,
+      "title": "Separating by feature instead of technology",
+      "summary": "Facebook let each feature own its whole vertical so bugs and changes stay in one box. Layer separation produces cross-feature breakage and tangled bindings, which Theo says is why Tailwind won, and he mocks Uncle Bob for writing books instead of code.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Facebook",
+        "Meta",
+        "Tailwind",
+        "Robert C. Martin"
+      ],
+      "claims": [
+        {
+          "t": 1351,
+          "text": "When concerns are separated by technology, an unrelated tech change can break a feature.",
+          "kind": "claim"
+        },
+        {
+          "t": 1396,
+          "text": "Tailwind won because developers don't have to cross a file barrier to see a component's styles.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1445,
+      "end": 1625,
+      "title": "Templates separate technologies, Handlebars underpowered",
+      "summary": "Pete says templates separate technologies, not concerns, and are deliberately underpowered, citing Handlebars partials with no contract and each without filter or reduce. Theo notes Svelte and Solid still add custom elements for loops.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Handlebars",
+        "Svelte",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 1468,
+          "text": "Templates separate the technologies used for one concern rather than separating concerns.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1625,
+      "end": 1808,
+      "title": "Invented concepts and framework vocabulary",
+      "summary": "Theo shows a meme comparing conditionals in JSX, Svelte and Vue, preferring plain functions. Pete highlights Angular's invented concepts like directives and transclusion, and argues frameworks should give expressive tools instead of forcing MVC.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "JSX",
+        "Svelte",
+        "Vue",
+        "AngularJS"
+      ],
+      "claims": [
+        {
+          "t": 1737,
+          "text": "Rather than hacking technologies to fit arbitrary best practices, developers should drop the practices and use what the tech is good at.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1808,
+      "end": 1899,
+      "title": "Angular demo with shared counters",
+      "summary": "Theo has T3 Chat render four Angular counters that all reset when any hits 10. The ng-repeat directive and markup hints quickly turn chaotic, which he says shows composability is the payoff of dropping layer separation.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "AngularJS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1899,
+      "end": 2103,
+      "title": "Composition, hooks and keeping logic outside",
+      "summary": "Pete shows reuse via plain functions and composition with full JavaScript expressions. Theo praises hooks for doing the same for state six years later and estimates over 80% of function definitions in T3 Chat live outside components.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Hooks",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2037,
+          "text": "About 80% or more of function definitions in the T3 Chat codebase are not components, by Theo's gut estimate.",
+          "kind": "claim"
+        },
+        {
+          "t": 2059,
+          "text": "Define behavior in standalone functions and use components only to compose UI and call them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2103,
+      "end": 2337,
+      "title": "XSS protection from JSX as function calls",
+      "summary": "Theo demos rendering a username containing a script tag, which React escapes unless you use dangerouslySetInnerHTML. He references Bobby Tables and explains that JSX is just syntax for function calls, so sanitization comes for free.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "JSX",
+        "xkcd"
+      ],
+      "claims": [
+        {
+          "t": 2267,
+          "text": "React escapes rendered strings by default, while other frameworks of the time rendered passed HTML directly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2337,
+      "end": 2474,
+      "title": "JSX, designers and optional preprocessing",
+      "summary": "Pete pitches JSX as an optional preprocessor that keeps line numbers and lets designers edit markup. Theo says labeling it optional came from the backlash, nobody writes React without it, and designers still dislike working in React.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "JSX",
+        "React",
+        "E4X"
+      ],
+      "claims": [
+        {
+          "t": 2383,
+          "text": "JSX was the right bet and nobody writes React without it today.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2474,
+      "end": 2702,
+      "title": "Rerender everything, UI as function of state",
+      "summary": "Pete explains React rerenders the whole app on each data change, citing Dijkstra on reasoning about processes over time and the simplicity of server-rendered pages. Theo states UI is a function of state and says this is why PHP is having a resurgence.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Edsger Dijkstra",
+        "PHP"
+      ],
+      "claims": [
+        {
+          "t": 2655,
+          "text": "UI as a function of state is the only correct way to write software, with other approaches either justified and painful or wrong.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2702,
+      "end": 2957,
+      "title": "Declarative updates and jQuery stale-state bug",
+      "summary": "Pete shows setState and bindings for Meteor in 14 lines and Backbone in 5. Theo demos a copy-pasted jQuery counter jumping to 13 because the shared count wasn't updated in both places, a bug class React removes at the cost of over-rendering.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "jQuery",
+        "Meteor",
+        "Backbone"
+      ],
+      "claims": [
+        {
+          "t": 2933,
+          "text": "With React it's nearly impossible for UI and state to diverge; its common problem is rerendering too aggressively.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2957,
+      "end": 3066,
+      "title": "Virtual DOM performance and Ryan Florence",
+      "summary": "Pete introduces the virtual DOM, with demos at 60fps in non-JIT iPhone 5 web views. Theo says Ryan Florence left Ember over sticky input lag, and notes diffing itself can now be the bottleneck, which React Scan detects.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Virtual DOM",
+        "Ryan Florence",
+        "Ember",
+        "React Scan",
+        "PhoneGap"
+      ],
+      "claims": [
+        {
+          "t": 3045,
+          "text": "In today's large React apps, the diffing step can be a bottleneck, not only DOM operations.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3066,
+      "end": 3318,
+      "title": "Server rendering, hydration, lazy loading, canvas",
+      "summary": "The virtual DOM enabled render-to-string on Node.js instead of PhantomJS snapshots, plus hydration, which was once the faster option. Theo adds that component boundaries enable lazy-loaded components, and notes canvas rendering led to React Three Fiber while the web worker idea didn't pan out.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Node.js",
+        "PhantomJS",
+        "Puppeteer",
+        "Remix",
+        "Qwik",
+        "Miško Hevery",
+        "React Three Fiber"
+      ],
+      "claims": [
+        {
+          "t": 3248,
+          "text": "React's component model makes lazy-loading the JavaScript for a feature trivial, which was not viable with MVC setups.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3318,
+      "end": 3386,
+      "title": "Key takeaways and components winning",
+      "summary": "Pete's takeaways are components over templates, rerendering instead of mutation, and a fast virtual DOM. Theo says HTMX is the only template-focused tool with traction since and SwiftUI closely mirrors React components.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "HTMX",
+        "SwiftUI",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 3342,
+          "text": "Components are the right way to structure UIs, and even Apple's SwiftUI is largely modeled on React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3386,
+      "end": 3450,
+      "title": "Closing thanks and React 80/20 tweet",
+      "summary": "Theo thanks Pete and the React core team and says the web he loves started with this talk. He closes on a tweet saying React was right 80% of the time and critics citing hypermedia, web components and DHH miss that.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Pete Hunt",
+        "React",
+        "DHH"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": []
+}
