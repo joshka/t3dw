@@ -1,0 +1,387 @@
+{
+  "video": {
+    "id": "mRWLQGMGY80",
+    "title": "I was wrong about AI costs (they keep going up)",
+    "url": "https://youtu.be/mRWLQGMGY80",
+    "date": "2025-08-18",
+    "duration": 1549,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The unexpected cost of AI"
+      },
+      {
+        "start": 111,
+        "title": "Using FAL for image generation"
+      },
+      {
+        "start": 243,
+        "title": "Why AI is getting expensive"
+      },
+      {
+        "start": 354,
+        "title": "SkateBench analysis results"
+      },
+      {
+        "start": 462,
+        "title": "Breaking down the cost math"
+      },
+      {
+        "start": 645,
+        "title": "Market trends and VC funding"
+      },
+      {
+        "start": 716,
+        "title": "The desire for the best model"
+      },
+      {
+        "start": 830,
+        "title": "Agents and token consumption"
+      },
+      {
+        "start": 1010,
+        "title": "The failure of unlimited plans"
+      },
+      {
+        "start": 1186,
+        "title": "Business models in AI"
+      },
+      {
+        "start": 1324,
+        "title": "Alternative business strategies"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 104,
+      "title": "Per-token prices misled him on AI costs",
+      "summary": "Theo revisits his earlier 'race to the bottom' video. Per-million-token price charts make Claude 4 Opus ($15 in, $75 out) look far pricier than Gemini 2.5 Flash, yet on his own benchmark Grok 4 cost about 2.5x more than Gemini 2.5 Pro and far more than Claude 4 Opus.",
+      "kind": "intro",
+      "topics": [
+        "model-comparisons",
+        "ai-business"
+      ],
+      "things": [
+        "Claude 4 Opus",
+        "o3 Pro",
+        "Gemini 2.5 Flash",
+        "Gemini 2.0 Flash",
+        "Grok 4",
+        "Gemini 2.5 Pro",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Grok 4 has cheaper tokens than Claude 4 Opus but cost far more to run the same benchmark.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 104,
+      "end": 238,
+      "title": "Sponsor read for fal",
+      "summary": "fal offers image, video and audio generation models behind one API and billing system. Demo generates a Recraft V3 image of a corgi on a skateboard, shows cost per generation, and switches models by changing a string.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "fal",
+        "Recraft V3",
+        "Flux Pro",
+        "Veo 3"
+      ],
+      "claims": []
+    },
+    {
+      "start": 238,
+      "end": 320,
+      "title": "What tokens are and how they're priced",
+      "summary": "Using the OpenAI tokenizer, 334 characters of prose come to 83 tokens, roughly four characters per token. JSON is token-heavy compared to XML, and output tokens cost more than input tokens.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenAI tokenizer"
+      ],
+      "claims": [
+        {
+          "t": 296,
+          "text": "JSON formatting for inputs is token-heavy and XML tends to be more efficient.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 320,
+      "end": 464,
+      "title": "Reasoning tokens inflate output on SkateBench",
+      "summary": "On a SkateBench prompt, Kimi K2 answered in 7 tokens, Claude 4 with medium reasoning used 255, and Grok 4 used 603 while hiding its reasoning. Running all of SkateBench on Grok 4 once cost more than every other model combined, and o3 scored better for about 5 cents versus Grok 4's $5.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "SkateBench",
+        "Kimi K2",
+        "Claude 4",
+        "Grok 4",
+        "o3"
+      ],
+      "claims": [
+        {
+          "t": 391,
+          "text": "Grok 4 offers no reasoning budget control, hides reasoning tokens, and its API is unstable.",
+          "kind": "claim"
+        },
+        {
+          "t": 442,
+          "text": "o3 cost about 100x less than Grok 4 on SkateBench with better performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 464,
+      "end": 603,
+      "title": "Same token price, very different bills",
+      "summary": "Starting Ethan's article, Theo works the math for running his prompt 1,000 times. Claude Sonnet 4 without reasoning and Grok 4 have the same per-token price, but Grok's reasoning output makes the total roughly 30x higher.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "ai-business"
+      ],
+      "things": [
+        "Claude Sonnet 4",
+        "Grok 4",
+        "Kimi K2",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 582,
+          "text": "Cost per token no longer matters because the number of tokens generated has risen so much.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 603,
+      "end": 693,
+      "title": "Gemini 2.5 Flash vs 2.0 Flash benchmark cost",
+      "summary": "Artificial Analysis shows the benchmark costing $229 on Gemini 2.5 Flash reasoning versus $3 on 2.0 Flash, mostly from reasoning tokens. T3 Chat is currently the top Grok 4 app on OpenRouter, which is expensive for him.",
+      "kind": "point",
+      "topics": [
+        "google-models",
+        "ai-business"
+      ],
+      "things": [
+        "Gemini 2.5 Flash",
+        "Gemini 2.0 Flash",
+        "Artificial Analysis",
+        "OpenRouter",
+        "T3 Chat",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 649,
+          "text": "Gemini 2.0 Flash is the only truly cheap model at scale because it doesn't reason.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 693,
+      "end": 850,
+      "title": "Frontier model prices stay flat",
+      "summary": "The article's VC playbook assumed 10x yearly cost drops would turn $20/month breakeven into 90% margins. Demand moves to the newest frontier model, which costs about the same each generation, as when GPT-4 launched at $60 despite GPT-3.5 being 26x cheaper.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "GPT-4",
+        "GPT-3.5",
+        "Claude 3 Opus",
+        "Windsurf",
+        "Claude Code",
+        "a16z",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 804,
+          "text": "Demand is for the best model, and the best model always costs about the same.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 850,
+      "end": 940,
+      "title": "T3 Chat's reasoning effort button",
+      "summary": "Letting T3 Chat users pick reasoning effort was a mistake because almost everyone picks high, which roughly triples costs without much better answers. Theo leaves o4-mini on medium or low.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "T3 Chat",
+        "o4-mini"
+      ],
+      "claims": [
+        {
+          "t": 872,
+          "text": "The reasoning effort selector triples T3 Chat's costs for little benefit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 940,
+      "end": 1052,
+      "title": "Exploding token use from longer tasks",
+      "summary": "Task length is doubling every 6 months; a 20-minute deep research run costs about $1, and 24-hour agents would be about $72 per day per user. T3 Chat at $8/month can't offer deep research.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "long-running-agents"
+      ],
+      "things": [
+        "Deep Research",
+        "o3",
+        "T3 Chat",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 985,
+          "text": "By 2027 agents will run 24 hours straight, costing about $72 per day per user.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1008,
+          "text": "A $20/month subscription cannot support one $1 deep research run per day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1052,
+      "end": 1191,
+      "title": "Claude Code Max unlimited plan collapse",
+      "summary": "Anthropic charged $200/month, autoscaled between Opus, Sonnet and Haiku by load, and ran work on user machines, yet leaderboard users hit $35,000 of inference and 10 billion tokens a month. Anthropic rolled back unlimited usage.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "Opus",
+        "Sonnet",
+        "Haiku",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1166,
+          "text": "No flat subscription price can support unlimited usage of agentic workflows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1191,
+      "end": 1307,
+      "title": "Flat-rate pricing as prisoner's dilemma",
+      "summary": "A Vibe Rank leader hit $500,000 total and $96,000 in 30 days. Companies subsidize power users to grab share; Theo says T3 Chat is still profitable but Grok 4 hurt margins and rate limits will be redone.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Vibe Rank",
+        "Gemini CLI",
+        "Cursor",
+        "Lovable",
+        "Replit",
+        "T3 Chat",
+        "Grok 4"
+      ],
+      "claims": [
+        {
+          "t": 1261,
+          "text": "T3 Chat is still profitable and will redo rate limits to be harder to abuse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1307,
+      "end": 1462,
+      "title": "Three exits from the token squeeze",
+      "summary": "Cognition raises at $15B on maybe $50M ARR versus Cursor's $10B on $500M. Ways out are usage pricing from day one, which consumers hate, enterprise lock-in like Devin at Citi and Goldman Sachs, or vertical integration like Replit.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Cognition",
+        "Cursor",
+        "Devin",
+        "Citi",
+        "Goldman Sachs",
+        "Replit",
+        "Spotify",
+        "Netflix"
+      ],
+      "claims": [
+        {
+          "t": 1329,
+          "text": "Consumers prefer flat-rate subscriptions and metered billing kills growth.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1462,
+      "end": 1560,
+      "title": "Theo's app-layer bet and wrap-up",
+      "summary": "Theo's bet is owning the best app regardless of which model wins. Flat-rate growth companies are 'dead companies walking'; he recommends Ethan's Substack and signs off.",
+      "kind": "outro",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "Windsurf",
+        "Anthropic",
+        "Ethan"
+      ],
+      "claims": [
+        {
+          "t": 1529,
+          "text": "Subscribe to Ethan's Substack for the upcoming Neocloud post.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 104,
+      "name": "fal",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims one API and billing for image, video and audio models, with cost per generation shown and model switching by changing a string."
+    }
+  ]
+}

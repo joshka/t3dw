@@ -1,0 +1,83 @@
+{
+  "id": "mRWLQGMGY80",
+  "tldr": "Per-token prices fell, but reasoning and longer tasks make AI costlier to run than before.",
+  "watch": "<b>Skim 5:20–15:40</b> for his own cost numbers, the rest is Ethan's article",
+  "summary": "Theo says his earlier race-to-the-bottom video was wrong because reasoning models generate far more output tokens. On his SkateBench, Grok 4 used 603 tokens for a two-word answer and one full run cost more than every other model combined. Reading Ethan's Substack article, he agrees that demand always moves to the newest frontier model, whose price stays about the same, while task lengths keep growing. Claude Code's unlimited $200 Max plan collapsed when users ran tens of thousands of dollars of inference a month. He thinks flat-rate grow-at-all-costs companies are doomed, and his own bet is having the best app whichever model wins.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Per-token charts misled him.",
+      "text": "Grok 4 has cheaper tokens than Claude 4 Opus but cost 20 to 30 times more on his benchmark",
+      "detail": "Claude 4 Opus costs $15 per million tokens in and $75 out. Grok 4 cost about 2.5x more than Gemini 2.5 Pro, at almost $5."
+    },
+    {
+      "t": 238,
+      "lead": "Output tokens cost more.",
+      "text": "About four characters per token, JSON is token-heavy compared with XML",
+      "detail": "334 characters of prose came to 83 tokens in the OpenAI tokenizer."
+    },
+    {
+      "t": 320,
+      "lead": "Reasoning inflates output.",
+      "text": "Kimi K2 answered in 7 tokens, Claude 4 with medium reasoning 255, Grok 4 603",
+      "detail": "Grok 4 hides its reasoning and won't let you set a budget. One SkateBench run on it cost more than all other models combined, and o3 scored better for 5 cents versus Grok 4's $5."
+    },
+    {
+      "t": 464,
+      "lead": "Same token price, different bill.",
+      "text": "Running his prompt 1,000 times costs about 55 cents on Claude Sonnet 4 and $9.30 on Grok 4",
+      "detail": "Both models charge $3 per million in and $15 out. Claude without reasoning wrote 20 tokens, Grok 603."
+    },
+    {
+      "t": 603,
+      "lead": "Gemini 2.5 Flash costs far more than 2.0.",
+      "text": "Artificial Analysis benchmark costs $229 on 2.5 Flash reasoning, $3 on 2.0 Flash",
+      "detail": "About $190 of that is reasoning. T3 Chat is currently the top Grok 4 app on OpenRouter, which he calls a very expensive problem."
+    },
+    {
+      "t": 693,
+      "lead": "Frontier prices stay flat.",
+      "text": "99% of demand moves to the newest model, which costs about the same each generation",
+      "detail": "GPT-4 launched at $60 and everyone used it even though GPT-3.5 was 26 times cheaper."
+    },
+    {
+      "t": 850,
+      "lead": "The reasoning button was a mistake.",
+      "text": "T3 Chat users nearly always pick high effort, which triples costs for little gain",
+      "detail": "He uses o4-mini daily on medium or even low."
+    },
+    {
+      "t": 940,
+      "lead": "Tasks keep getting longer.",
+      "text": "Task length doubles every 6 months, 24-hour agents would cost about $72 a day per user",
+      "detail": "A 20-minute deep research run costs about $1, which is why T3 Chat at $8 a month can't offer deep research."
+    },
+    {
+      "t": 1052,
+      "lead": "Claude Code's unlimited plan broke.",
+      "text": "Leaderboard users ran $35,000 of inference and 10 billion tokens a month on a $200 plan",
+      "detail": "Anthropic charged 10x Cursor's price, switched between Opus, Sonnet and Haiku by load and ran work on user machines, then rolled back unlimited usage. A Vibe Rank leader hit $500,000 total, $96,000 in 30 days ([19:51](https://youtu.be/mRWLQGMGY80?t=1191))."
+    },
+    {
+      "t": 1261,
+      "lead": "T3 Chat is still profitable.",
+      "text": "Grok 4 hurt margins and rate limits will be redone",
+      "detail": ""
+    },
+    {
+      "t": 1307,
+      "lead": "Three ways out of the squeeze.",
+      "text": "Usage pricing from day one, enterprise lock-in, or vertical integration like Replit",
+      "detail": "Cognition is rumored to raise at $15B on maybe $50M ARR versus Cursor's $10B on $500M. Devin is going to 40,000 engineers at Citi and Goldman Sachs."
+    },
+    {
+      "t": 1462,
+      "lead": "His bet is the app layer.",
+      "text": "He doesn't care which model wins as long as he has the best app to use them in",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
