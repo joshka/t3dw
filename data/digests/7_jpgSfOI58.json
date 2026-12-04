@@ -1,0 +1,71 @@
+{
+  "id": "7_jpgSfOI58",
+  "tldr": "Bolt.new can now generate Expo apps, but Apple and Google's release process still makes shipping mobile apps hard.",
+  "watch": "<b>Skim 10:17–24:40</b> for why AI struggles with mobile code",
+  "summary": "Bolt.new added mobile app generation with Expo. Theo got a chatbot running on his iPhone through Expo Go on the third try, after the model hallucinated an ai/react package. He argues AI struggles with mobile because React Native and Swift have little public reference code for each option, and Expo Router, NativeWind and TypeScript fix that by mapping onto the React, Next, Tailwind and TypeScript stack. The Deploy to App Store button can't run EAS Submit inside Bolt's browser WebContainer. He says the remaining pain is Apple and Google's review and release process, and whichever platform flattens it first will see an App Store-level wave of new apps.",
+  "points": [
+    {
+      "t": 251,
+      "lead": "It ran on his phone.",
+      "text": "Scanned a QR code with Expo Go, after fixing a hallucinated ai/react import",
+      "detail": "The correct package is @ai-sdk/react. Pasting errors back broke it further, so he re-rolled with a generic chatbot prompt and got a working app with mock AI responses on the third try ([7:15](https://youtu.be/7_jpgSfOI58?t=435))."
+    },
+    {
+      "t": 571,
+      "lead": "Google is often worse than Apple.",
+      "text": "Play Store bans make less sense and come with less information",
+      "detail": "He's glad Epic won its case against Google and wishes the same had happened to Apple."
+    },
+    {
+      "t": 617,
+      "lead": "Reference code matters more than options.",
+      "text": "Web has many style options, but each has huge amounts of public code",
+      "detail": "React Native routers like React Navigation, React Native Navigation and Expo Router have little reference code, and Expo Router is too new to have much."
+    },
+    {
+      "t": 871,
+      "lead": "AI locks in existing syntax.",
+      "text": "React Compiler lets React avoid syntax changes the AI wouldn't know",
+      "detail": "UnoCSS, Windi CSS and Panda CSS borrow Tailwind syntax so examples carry over. Naman, StyleX's creator, is working on compiling Tailwind through StyleX."
+    },
+    {
+      "t": 1033,
+      "lead": "SwiftUI code ages badly.",
+      "text": "Code from 3 years ago barely works, and most iOS code isn't open source",
+      "detail": ""
+    },
+    {
+      "t": 1189,
+      "lead": "Expo Router looks like Next.",
+      "text": "So web training data applies, and API routes sit next to frontend files",
+      "detail": "He says mobile devs sit further from servers than Next.js devs, which is why Firebase exists. NativeWind brings near-identical Tailwind syntax, and TypeScript errors help the AI fix problems ([24:01](https://youtu.be/7_jpgSfOI58?t=1441))."
+    },
+    {
+      "t": 1508,
+      "lead": "Less overlap than expected.",
+      "text": "Next.js and Expo versions differed, and switching to NativeWind broke the build",
+      "detail": "The Expo version didn't use NativeWind. Asking for it produced Metro errors and he rolled back."
+    },
+    {
+      "t": 1737,
+      "lead": "Deploy button can't work in-browser.",
+      "text": "EAS Submit needs native tooling that Bolt's WebContainer can't run",
+      "detail": "Shipping to iOS needs a $100 a year Apple developer account, a signed binary and permission descriptions. EAS Submit automates most of it outside Bolt."
+    },
+    {
+      "t": 2034,
+      "lead": "App review alone matches web's whole pipeline.",
+      "text": "Waiting from submission to approval feels as long as idea-to-shipped on web",
+      "detail": "Bolt's Next.js version deploys to Netlify with one click ([35:45](https://youtu.be/7_jpgSfOI58?t=2145))."
+    },
+    {
+      "t": 2168,
+      "lead": "Apple and Google must fix shipping.",
+      "text": "T3 Chat ships about 10 updates a day, a pace mobile can't support",
+      "detail": "He predicts whichever platform flattens releases first sees innovation not seen since the App Store. He then plays Steve Jobs' original web app pitch and notes the App Store broke every promise in it ([38:01](https://youtu.be/7_jpgSfOI58?t=2281))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
