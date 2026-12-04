@@ -1,0 +1,89 @@
+{
+  "id": "C84YEp-8-hI",
+  "tldr": "Nadia's benchmark shows server components only speed things up with server data fetching and Suspense.",
+  "watch": "<b>Skim 24:06–39:35</b> for the whiteboard and the app router results",
+  "summary": "Nadia built a multi-page inbox app and measured client-side rendering, SSR, the Next.js pages router and app router with server components, on a throttled CPU and slow 4G. Uncached CSR took 4.1 seconds to first paint. Plain SSR cut time to a visible page by over 2x, and fetching data on the server removed loading states but delayed interactivity. Moving to app router with use client everywhere improved LCP but made content about 700 ms slower. Server components alone changed nothing on the inbox page, and only async components wrapped in Suspense brought gains. Theo says don't migrate to app router unless you plan to move data fetching to the server.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "He defends RSCs but rarely uses them.",
+      "text": "T3 Chat barely uses server components and shims React Router instead",
+      "detail": ""
+    },
+    {
+      "t": 226,
+      "lead": "getServerSideProps was the worst API.",
+      "text": "The page component and the data function have no typed relationship",
+      "detail": "His blog came back four years ago partly to complain about Next.js type safety."
+    },
+    {
+      "t": 423,
+      "lead": "A semi-real inbox app on GitHub.",
+      "text": "Sidebar endpoint takes 100 ms, messages up to 1 second, tested at 6x CPU slowdown and slow 4G",
+      "detail": "She measured LCP, sidebar visible, messages visible and toggle interactive. Caddy acts as a reverse proxy to imitate a CDN, since HTTP/1 dev servers cap parallel requests at six."
+    },
+    {
+      "t": 583,
+      "lead": "CSR takes 4.1 seconds uncached.",
+      "text": "Nothing shows or fetches until all JS downloads and runs",
+      "detail": "Once JS is cached LCP drops to 800 ms, and the UI is interactive as soon as it appears. Page transitions take 80 ms, which is why T3 Chat is a SPA ([12:17](https://youtu.be/C84YEp-8-hI?t=737))."
+    },
+    {
+      "t": 805,
+      "lead": "SSR is effectively free.",
+      "text": "Theo rejects the argument that SPAs win because servers are expensive",
+      "detail": ""
+    },
+    {
+      "t": 1008,
+      "lead": "Plain SSR only moves LCP.",
+      "text": "renderToString shows the page over 2x sooner, everything else stays the same",
+      "detail": "Most frameworks replay clicks made before JS loads. Qwik was built around avoiding that gap."
+    },
+    {
+      "t": 1254,
+      "lead": "Server data fetching delays interactivity.",
+      "text": "LCP becomes 2.1 seconds because the HTML, and so the JS, waits on API calls",
+      "detail": "The Next.js pages router version becomes interactive at 3.5 seconds, better than her vanilla versions, because Next splits JS into more parallel chunks ([22:26](https://youtu.be/C84YEp-8-hI?t=1346))."
+    },
+    {
+      "t": 1437,
+      "lead": "Every approach just reorders blocking steps.",
+      "text": "Send HTML, load JS, run JS, fetch data all wait on each other",
+      "detail": "Theo argues RSCs should let data fetching run in parallel with HTML and JS. The rendered tree is embedded via __next_f.push, so data is sent twice ([30:46](https://youtu.be/C84YEp-8-hI?t=1846))."
+    },
+    {
+      "t": 2091,
+      "lead": "Lift-and-shift to app router is mixed.",
+      "text": "LCP went from 1.76 to 1.28 seconds, but sidebar and messages got about 700 ms slower",
+      "detail": "App router delays JS until CSS loads and does at least 100 ms more main-thread work. Inlining Tailwind CSS could help."
+    },
+    {
+      "t": 2203,
+      "lead": "Server components alone changed nothing.",
+      "text": "Login page JS fell to almost zero, inbox metrics moved exactly zero",
+      "detail": ""
+    },
+    {
+      "t": 2273,
+      "lead": "Suspense is what matters.",
+      "text": "An async sidebar without Suspense gave 1.78 s LCP, with Suspense 1.28 s",
+      "detail": "Raising endpoint delays to 3 and 5 seconds made the streaming benefit visible."
+    },
+    {
+      "t": 2431,
+      "lead": "Don't migrate without moving data fetching.",
+      "text": "Stay on your current routing if you won't fetch data on the server",
+      "detail": ""
+    },
+    {
+      "t": 2475,
+      "lead": "Missing PPR doesn't matter here.",
+      "text": "Her local proxy already responds instantly, PPR mainly helps prefetching on navigation",
+      "detail": "He rejects chat's claim that pages router with client fetching performed best. \"There is no world in which one implemented correctly, pages router is better than app router.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
