@@ -6,8 +6,8 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 
 - **Data:** 223 videos (2026-01-02 to now) with segments and digests, 43 topic arcs over 40 topics, related moments, catchphrases, and 172 checked links.
 - **Scheduled run:** `pnpm sync` runs twice a day as a T3 Code scheduled task on Josh's VM. It commits each passing video, holds failures in `cache/held/`, and pushes to GitHub.
-  - The repo (`joshka/t3dw`) is private.
-  - Nothing deploys from it yet. The site is served locally with `astro preview` on the VM.
+  - The repo (`joshka/t3dw`) is public (2026-12-03).
+  - Each push to `main` deploys to `t3dw.joshka.net` through Workers Builds; PR branches get Workers previews.
 - **Checks:** `pnpm check` has 0 errors, and no published video would be held. The remaining warnings are point counts over 10 and figures said away from their point, which don't hold.
 - **Supercuts:** an unmerged `supercuts` branch plays each catchphrase's clips back to back. It's work in progress in another thread.
 
@@ -16,7 +16,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 1. **Model:** Opus 5.5 for every model step: segment, digest, arcs, and verify if it's built. It was tested against Haiku and Sonnet on 2026-11-10. No Fable.
 2. **Publishing:** automatic when every check passes. Anything that fails is held, and the run exits 1 so the scheduler notifies.
 3. **Scheduling:** lives on the machine that runs it, never in the repo.
-4. **Theo:** it stays private until he says yes. Deploy behind a login (Cloudflare Access) with `noindex`, send him the link and ask (Josh, 2026-11-21: this is a permission thing; silence is not a yes). The repo stays private too, since it holds the digests. If he says no, it stays a private tool. Ask about the name only if he's fine with it going public.
+4. **Theo:** public without waiting for his yes (Josh, 2026-12-03: ask for forgiveness, not permission). He was messaged about it on 2026-11-20 and didn't reply. The About page offers him and sponsors changes or removal, and those requests are honoured.
 5. **Sponsors:** every video links each sponsor with Theo's own `soydev.link` URL and gives his take (DIGEST-RULES.md).
 6. **Licence:** MIT for code (`LICENSE`), CC BY 4.0 for the generated data (`data/LICENSE`). The videos and words are Theo's, and no transcripts are published.
 7. **Domain:** `t3dw.joshka.net`, the default in `astro.config.mjs`.
@@ -46,9 +46,9 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
 
 Ordered by what unblocks the most. Each item is small unless marked.
 
-### 1. Make it shareable (next)
+### 1. Make it shareable (done, 2026-12-03)
 
-The About page, the `noindex` flag and `wrangler.jsonc` are built (2026-11-20). What remains is in `docs/LAUNCH.md`: the Cloudflare setup and the message to Theo.
+Deployed on Cloudflare with the About page, OG cards, a 404 page, canonical links, robots.txt and a sitemap. What's left is in `docs/LAUNCH.md`.
 
 1. **About page:**
    - unofficial, and made by Josh
@@ -57,10 +57,10 @@ The About page, the `noindex` flag and `wrangler.jsonc` are built (2026-11-20). 
    - that no transcripts are published
    - how to report an error
    - a contact for Theo or a sponsor to ask for changes or removal
-   Link it from the footer, along with the repo once it's public.
-2. **`noindex` meta tag** behind an env var, on by default until decision 4 resolves.
+   Link it from the footer, along with the repo.
+2. **`noindex` meta tag** behind an env var, on by default; `NOINDEX=0` lifts it and builds the sitemap.
 3. **Deploy:** `wrangler.jsonc` serving `site/dist` as Cloudflare static assets, with Workers Builds on push (build command `pnpm build`). The build needs no secrets, because it reads only `data/`.
-4. **Message to Theo:** the link, what it is, the sponsor line, the offer to change or remove anything, and the name question.
+4. **Message to Theo:** sent 2026-11-20 (the link, what it is, the sponsor line, the offer to change or remove anything). No reply.
 
 ### 2. Fewer false holds
 
@@ -80,7 +80,7 @@ Done (2026-11-20):
 
 ### 4. Open source
 
-1. **Make the repo public** (after Theo has seen the site).
+1. **Make the repo public.** Done 2026-12-03.
 2. **CONTRIBUTING.md** with the three contributions that need no API key:
    - fix a digest (and say which timestamp backs the change)
    - add a glossary name
