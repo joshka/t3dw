@@ -1,0 +1,83 @@
+{
+  "id": "Y5JrsqBt7sI",
+  "tldr": "Bun 1.2 adds a zero-config bundler driven by HTML imports, plus S3, Postgres and a text lock file.",
+  "watch": "<b>Watch 10:21–18:30</b> for the full stack demo and the Tailwind bug",
+  "summary": "Bun 1.2 turns Bun into a bundler that competes with Vite, esbuild and webpack, alongside better Node compatibility, a built-in S3 client, a Postgres client and a text lock file. Theo, who is friends with the Bun team and an investor, built a full stack app where Bun.serve imports HTML files and the import tree decides the build, with no config. The built-in Tailwind plugin delivered CSS but didn't parse class names, which he calls a Bun bug, and client hot reload isn't wired up yet. He also covers standalone Windows executables, a Zig CSS parser modeled on Lightning CSS, and compiling C on demand with TinyCC. He thinks this dot release makes Bun more compelling than ever and shows Bun aims to replace the whole JavaScript tooling stack.",
+  "points": [
+    {
+      "t": 227,
+      "lead": "About 90% of Node's fs tests pass.",
+      "text": "Bun measures Node compatibility by running Node's own test suite",
+      "detail": "Bun's goal has always been 100% compatibility so Node packages work unchanged."
+    },
+    {
+      "t": 275,
+      "lead": "S3 is built in.",
+      "text": "No AWS SDK needed, works with R2 and other S3 clones, up to 5x faster",
+      "detail": "The S3 part of the AWS SDK alone is over 3.5MB of JS. It doesn't tell your server when a presigned upload finishes, which UploadThing still handles."
+    },
+    {
+      "t": 428,
+      "lead": "Bun.sql now does Postgres.",
+      "text": "Joins the existing SQLite client, fast implementation, MySQL planned",
+      "detail": ""
+    },
+    {
+      "t": 463,
+      "lead": "The lock file is text now.",
+      "text": "JSONC lock file that diffs and merges, and installs are faster than 1.1",
+      "detail": "Also new are comments in package.json (\"use it at your own risk\"), .npmrc support, run --filter, bun outdated, bun publish and bun patch."
+    },
+    {
+      "t": 716,
+      "lead": "HTML imports drive the bundler.",
+      "text": "Bun.serve serves an imported HTML file and bundles its CSS and JS into hashed assets",
+      "detail": "Most people only used Bun as a package manager because the old bundler was too minimal. Now React frontends work with zero config, and the import tree defines the build ([14:22](https://youtu.be/Y5JrsqBt7sI?t=862))."
+    },
+    {
+      "t": 767,
+      "lead": "Demo app runs with no compile time.",
+      "text": "Cursor-generated homepage and dashboard served instantly, but no client hot reload yet",
+      "detail": "The finished project is only gitignore, bun.lock, bunfig, index.ts, package.json and tsconfig ([17:48](https://youtu.be/Y5JrsqBt7sI?t=1068))."
+    },
+    {
+      "t": 932,
+      "lead": "Tailwind plugin has a bug.",
+      "text": "CSS reached the browser but class names in the HTML weren't parsed",
+      "detail": "He calls it a small Bun bug he expects fixed, and stresses it isn't him importing the wrong thing."
+    },
+    {
+      "t": 1112,
+      "lead": "bun build --compile makes an exe.",
+      "text": "Windows executables with custom icons and hidden consoles, plus bytecode caching",
+      "detail": "He reads the viral \"please can I just have a exe\" GitHub rant as the motivation."
+    },
+    {
+      "t": 1246,
+      "lead": "Bundler extras and a Zig CSS parser.",
+      "text": "Banner/footer for 'use client', env injection, onBeforeParse plugins, CSS imports",
+      "detail": "The CSS parser is a Zig rewrite using Lightning CSS, which Tailwind v4 is built on, as a reference."
+    },
+    {
+      "t": 1385,
+      "lead": "New Bun-only APIs.",
+      "text": "Static routes at compile time, UDP sockets, Bun.color, DNS prefetch, UUID v7",
+      "detail": "Also Bun.file delete and stat with S3 files, and Bun.inspect.table returning a string."
+    },
+    {
+      "t": 1503,
+      "lead": "Compile and run C from JS.",
+      "text": "bun:ffi uses TinyCC to compile C in milliseconds with no node-gyp",
+      "detail": "He recalls node-gyp binding hell building Twitch Studio, an Electron OBS clone Twitch has since killed."
+    },
+    {
+      "t": 1639,
+      "lead": "New JS features and streaming.",
+      "text": "Import attributes, using, Promise.try, iterator helpers, TextDecoderStream",
+      "detail": "Streaming matters to him for T3 Chat. Bun is also hiring in person in SF for Zig work."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

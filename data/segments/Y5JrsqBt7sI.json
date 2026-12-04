@@ -1,0 +1,407 @@
+{
+  "video": {
+    "id": "Y5JrsqBt7sI",
+    "title": "Bun's FINALLY A Bundler (and much much more)",
+    "url": "https://youtu.be/Y5JrsqBt7sI",
+    "date": "2025-01-24",
+    "duration": 1760,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Bun 1.2"
+      },
+      {
+        "start": 30,
+        "title": "Graphite workflow sponsor"
+      },
+      {
+        "start": 130,
+        "title": "Bun 1.2 feature overview"
+      },
+      {
+        "start": 231,
+        "title": "Node compat and S3 integration"
+      },
+      {
+        "start": 431,
+        "title": "PostgreSQL client support"
+      },
+      {
+        "start": 465,
+        "title": "Package manager upgrades"
+      },
+      {
+        "start": 633,
+        "title": "New HTML/CSS bundler"
+      },
+      {
+        "start": 1107,
+        "title": "Build and CLI improvements"
+      },
+      {
+        "start": 1302,
+        "title": "Lightning CSS integration"
+      },
+      {
+        "start": 1383,
+        "title": "New runtime APIs"
+      },
+      {
+        "start": 1509,
+        "title": "C interoperability via FFI"
+      },
+      {
+        "start": 1644,
+        "title": "JS features and conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Bun 1.2 becomes a bundler",
+      "summary": "Bun 1.2 moves Bun from a Node and Deno competitor to a competitor for bundlers like Vite, esbuild and webpack. Theo plans to build a full stack app with only Bun.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Node",
+        "Deno",
+        "Vite",
+        "esbuild",
+        "webpack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 135,
+      "title": "Graphite sponsor read",
+      "summary": "Graphite is a layer on top of GitHub with a stacked diff workflow, used by Vercel, Arc, Warp, Mercury and Ramp. It adds an AI code reviewer and automatic splitting of large pull requests.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Graphite",
+        "GitHub",
+        "Vercel",
+        "Facebook"
+      ],
+      "claims": []
+    },
+    {
+      "start": 135,
+      "end": 227,
+      "title": "Investor disclosure and Bun 1.2 changelog overview",
+      "summary": "Theo is friends with the Bun team and an investor in Bun. The headline changes are Node compatibility, a built-in S3 API, a Postgres client and a text-based lock file; he recommends Fastify or Hono over Express.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Express",
+        "Fastify",
+        "Hono",
+        "pnpm",
+        "UploadThing",
+        "Jared Sumner"
+      ],
+      "claims": [
+        {
+          "t": 204,
+          "text": "Every other Node backend framework is better than Express now.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 227,
+      "end": 275,
+      "title": "Node compatibility via Node test suite",
+      "summary": "Bun aims for 100% Node compatibility and measures it by running Node's test suite, now passing about 90% of the fs module tests.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Node"
+      ],
+      "claims": [
+        {
+          "t": 252,
+          "text": "Bun passes about 90% of Node's fs test suite.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 275,
+      "end": 428,
+      "title": "Built-in S3 client versus AWS SDK",
+      "summary": "The full AWS SDK is huge, with the S3 part alone over 3.5MB of JS, and Bun's built-in S3 client works with S3 clones like R2 and is up to 5x faster than Node's S3 client. It does not solve presigned upload completion, which UploadThing handles.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "AWS SDK",
+        "S3",
+        "Cloudflare R2",
+        "UploadThing",
+        "AWS Lambda"
+      ],
+      "claims": [
+        {
+          "t": 320,
+          "text": "The S3 part of the AWS SDK alone is over 3.5MB of JavaScript.",
+          "kind": "claim"
+        },
+        {
+          "t": 396,
+          "text": "Bun's S3 upload is up to five times faster than the Node S3 client package.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 428,
+      "end": 463,
+      "title": "Bun.sql adds Postgres client",
+      "summary": "Bun.sql now supports Postgres in addition to SQLite with a fast implementation, and MySQL is planned.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Postgres",
+        "MySQL",
+        "SQLite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 463,
+      "end": 621,
+      "title": "Text lock file and package manager features",
+      "summary": "Bun replaced the binary bun.lockb with a JSONC text lock file that diffs and merges, and installs got faster than 1.1. Bun also adds comments in package.json, .npmrc support, run --filter, bun outdated, bun publish and bun patch.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "npm",
+        "Rob Palmer"
+      ],
+      "claims": [
+        {
+          "t": 463,
+          "text": "The binary lock file let bun install be almost 30x faster than npm.",
+          "kind": "claim"
+        },
+        {
+          "t": 529,
+          "text": "bun install with the text lock file is faster than in Bun 1.1.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 621,
+      "end": 767,
+      "title": "What Bun is and HTML imports",
+      "summary": "Bun is a runtime, package manager and bundler, but people mostly use only the package manager. The new HTML imports let Bun.serve serve an imported HTML file, bundling its CSS and JS into hashed assets.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Node",
+        "npm",
+        "pnpm",
+        "Vite",
+        "webpack"
+      ],
+      "claims": [
+        {
+          "t": 693,
+          "text": "Most Bun users only replace npm or pnpm with it and not Node or bundlers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 767,
+      "end": 932,
+      "title": "Demo building zero-config full stack app",
+      "summary": "Theo uses Cursor to generate a homepage and dashboard HTML served by Bun with no compile time, notes client hot reload is not wired up yet, and shows React frontends imported via HTML with zero config where the import tree defines the build.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Cursor",
+        "React",
+        "Turborepo",
+        "tsup"
+      ],
+      "claims": []
+    },
+    {
+      "start": 932,
+      "end": 1112,
+      "title": "Tailwind plugin bug in Bun bundler",
+      "summary": "Using the built-in Tailwind plugin via bunfig.toml, CSS reached the browser but class names in the HTML were not parsed, a Bun bug he expects fixed. The final project is just gitignore, bun.lock, bunfig, index.ts, package.json and tsconfig.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Tailwind",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1112,
+      "end": 1246,
+      "title": "Standalone executables and the give me an exe post",
+      "summary": "Theo reads the viral GitHub rant demanding an exe and shows bun build --compile producing Windows executables with custom icons and hidden consoles, plus bytecode caching.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "GitHub",
+        "Windows"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1246,
+      "end": 1385,
+      "title": "Bundler extras and Zig CSS parser",
+      "summary": "Bun adds better CommonJS detection, onBeforeParse plugins, env injection, banner and footer for 'use client', and embedded files. Its CSS parser is a Zig rewrite modeled on Lightning CSS, which Tailwind v4 is built on, enabling CSS imports.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Lightning CSS",
+        "Tailwind",
+        "Zig",
+        "Next.js",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1317,
+          "text": "Tailwind v4 is built entirely on Lightning CSS, dropping PostCSS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1385,
+      "end": 1503,
+      "title": "New Bun-specific APIs",
+      "summary": "Bun.serve gains static routes handled at compile time, UDP sockets, Bun.file delete and stat with S3 files, Bun.color, DNS prefetch, Bun.inspect.table returning a string, a built-in UUID v7 function and SQLite improvements.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Zig",
+        "S3",
+        "SQLite"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1503,
+      "end": 1639,
+      "title": "Compile and run C via TinyCC and node-gyp pain",
+      "summary": "bun:ffi can compile C on demand with TinyCC in milliseconds, avoiding node-gyp. Theo recalls node-gyp binding hell building Twitch Studio, an Electron OBS clone Twitch has since killed, and Ryan Dahl's regrets about it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Bun",
+        "TinyCC",
+        "node-gyp",
+        "Twitch Studio",
+        "Electron",
+        "OBS",
+        "Ryan Dahl",
+        "Deno"
+      ],
+      "claims": [
+        {
+          "t": 1594,
+          "text": "TinyCC compiles C in milliseconds, letting Bun skip a build step.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1639,
+      "end": 1754,
+      "title": "JS features, streaming and hiring",
+      "summary": "Bun adds import attributes, using, Promise.withResolvers, Promise.try, Error.isError, iterator helpers and TextDecoderStream; Theo notes streaming matters for T3 Chat. Bun is hiring in-person in SF for Zig work.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "T3 Chat",
+        "Claude",
+        "Zig"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1754,
+      "end": 1760,
+      "title": "Sign-off",
+      "summary": "Theo asks viewers for their thoughts and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "Graphite",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read claims Graphite adds stacked diffs on top of GitHub, an AI code reviewer, and automatic splitting of large PRs."
+    },
+    {
+      "t": 158,
+      "name": "Bun",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo discloses he is an investor in Bun and friends with the team, asking viewers to account for bias."
+    }
+  ]
+}
