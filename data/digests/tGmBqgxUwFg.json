@@ -1,0 +1,59 @@
+{
+  "id": "tGmBqgxUwFg",
+  "tldr": "Alibaba's QwQ 32B benchmarks near DeepSeek R1, but in Theo's tests it loops on \"wait\" and he wouldn't recommend it.",
+  "watch": "<b>Skim 5:42–8:10</b> for the looping, the rest repeats it",
+  "summary": "Alibaba's Qwen team released QwQ, a 32B open-weight Apache 2 reasoning model that claims scores close to the 671B DeepSeek R1 on LiveCodeBench and AIME. Its size let T3 Chat put it on Groq in minutes. In testing it second-guessed itself constantly, saying \"wait\" 262 times on one prompt, and the official Qwen Chat site showed the same behaviour. On an Advent of Code problem it took about 10 minutes to produce the same code the Llama R1 distill wrote quickly, and its landing page looked bad next to Claude Sonnet's. Theo says the release mostly made him more skeptical of benchmarks and he wouldn't recommend the model.",
+  "points": [
+    {
+      "t": 157,
+      "lead": "32B model, R1-level benchmarks.",
+      "text": "Claims parity with 671B DeepSeek R1 on LiveCodeBench and AIME, beats the Llama 70B and Qwen 32B distills",
+      "detail": "It's Apache 2. Being small, T3 Chat got it running on Groq in minutes, which isn't possible with full R1."
+    },
+    {
+      "t": 342,
+      "lead": "It says wait hundreds of times.",
+      "text": "262 waits on one prompt, and 18 on a Fibonacci prompt where the Llama distill used one",
+      "detail": "The looping made T3 Chat lag, and Theo says T3 Chat eats the GPU cost of runaway prompts."
+    },
+    {
+      "t": 491,
+      "lead": "Same looping on Qwen Chat.",
+      "text": "The official site shows it isn't Groq's deployment, and inference is much slower there",
+      "detail": "Qwen Chat's Svelte UI chugged and eventually froze the tab while streaming long reasoning ([11:17](https://youtu.be/tGmBqgxUwFg?t=677))."
+    },
+    {
+      "t": 727,
+      "lead": "Landing page loses badly to Claude.",
+      "text": "QwQ didn't loop, but needed Tailwind v4 fixes and looked bad",
+      "detail": "Claude Sonnet's version was far more polished and even added a typewriter effect ([16:46](https://youtu.be/tGmBqgxUwFg?t=1006))."
+    },
+    {
+      "t": 1107,
+      "lead": "Ten minutes for the same answer.",
+      "text": "On Advent of Code QwQ used 61 waits and 10 hmms, the Llama distill 34 and one",
+      "detail": "Both produced the exact same code. QwQ also hands back the code without explaining its approach."
+    },
+    {
+      "t": 1358,
+      "lead": "He suspects benchmark tuning.",
+      "text": "He calls this the era of models built for benchmarks over real quality",
+      "detail": "He asked viewers for examples of QwQ doing well, since R1 had many when it launched."
+    },
+    {
+      "t": 1381,
+      "lead": "It can count Rs in strawberry.",
+      "text": "Claude's site said two then three, and its recent chats list was broken",
+      "detail": ""
+    },
+    {
+      "t": 1508,
+      "lead": "Available, but not recommended.",
+      "text": "T3 Chat Pro users can try it, he thinks Qwen's best use is being distilled",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
