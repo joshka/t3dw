@@ -1,0 +1,318 @@
+{
+  "video": {
+    "id": "m8fe5hOVFAU",
+    "title": "Everything Google just announced",
+    "url": "https://youtu.be/m8fe5hOVFAU",
+    "date": "2025-05-21",
+    "duration": 1666,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Google I/O recap and plans"
+      },
+      {
+        "start": 43,
+        "title": "Sponsor: Savala hosting"
+      },
+      {
+        "start": 155,
+        "title": "Gemini model updates"
+      },
+      {
+        "start": 337,
+        "title": "TPU improvements"
+      },
+      {
+        "start": 490,
+        "title": "Reasoning data in APIs"
+      },
+      {
+        "start": 677,
+        "title": "Gemini diffusion for code"
+      },
+      {
+        "start": 942,
+        "title": "How text diffusion works"
+      },
+      {
+        "start": 1090,
+        "title": "Video generation tools"
+      },
+      {
+        "start": 1423,
+        "title": "Android XR and glasses"
+      },
+      {
+        "start": 1555,
+        "title": "Conclusion and leaderboard"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 36,
+      "title": "Google I/O 2025 announcements overview",
+      "summary": "Google I/O brought a Deep Think Gemini model, AI glasses on Android XR, a $250 a month subscription, a diffusion text model, a code porting tool and a new video model. Theo bought the $250 plan for this video.",
+      "kind": "intro",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Google",
+        "Gemini",
+        "Android XR"
+      ],
+      "claims": []
+    },
+    {
+      "start": 36,
+      "end": 152,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla, part of WordPress host Kinsta, runs on Google Cloud and Cloudflare and handles servers, DDoS protection, one-click CDN, cron and worker jobs, auto deploys and preview environments for non-JavaScript apps.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Kinsta",
+        "Google Cloud",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 152,
+      "end": 316,
+      "title": "Gemini 2.5 Deep Think and 2.5 Flash",
+      "summary": "Deep Think for Gemini 2.5 scored very well on USAMO and coding benchmarks, beating o3, but is held back for more frontier safety evaluations. 2.5 Flash was improved, and Theo mocks a slide claiming 24x intelligence per dollar over GPT-4o but only 5x over DeepSeek R1, citing 2.0 Flash instead of 2.5.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini 2.5 Deep Think",
+        "Gemini 2.5 Pro",
+        "Gemini 2.5 Flash",
+        "Gemini 2.0 Flash",
+        "o3",
+        "o4-mini",
+        "DeepSeek R1",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 227,
+          "text": "Gemini 2.5 Flash costs 50 to 100% more than 2.0 Flash for only slightly better results, and with reasoning on it is priced near o4-mini.",
+          "kind": "claim"
+        },
+        {
+          "t": 271,
+          "text": "Google cited 2.0 Flash rather than 2.5 Flash for value because 2.5 Flash is not a great value.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 316,
+      "end": 496,
+      "title": "Ironwood TPUs and Google's vertical integration",
+      "summary": "Google makes its own TPUs, owns the data, scientists, APIs and products, a combination no other lab has. Ironwood claims 42.5 exaflops versus 1.742 exaflops for last November's top supercomputer, 7.4 TB/s HBM bandwidth, 2x perf per watt and nearly 30x the power efficiency of the 2018 TPU.",
+      "kind": "point",
+      "topics": [
+        "google-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Ironwood",
+        "TPU",
+        "Nvidia",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 453,
+          "text": "TPU improvements only make Gemini faster and cheaper, a competitive advantage no other model provider has.",
+          "kind": "claim"
+        },
+        {
+          "t": 431,
+          "text": "Google needs to use Ironwood to lower prices, since 2.5 Pro gets expensive with large contexts.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 496,
+      "end": 718,
+      "title": "Native audio, computer use and thought summaries",
+      "summary": "Gemini gets native audio output and more serious computer use. Google now exposes thought summaries over the API, which previously only Cursor got; OpenAI set the standard of hiding reasoning and shared summaries about a month and a half earlier. Theo also plugs the T3 Chat beta's model switching on retry and a free-month code.",
+      "kind": "point",
+      "topics": [
+        "google-models",
+        "distillation-and-lab-secrecy"
+      ],
+      "things": [
+        "Gemini 2.5 Pro",
+        "Gemini 2.5 Flash",
+        "Cursor",
+        "DeepSeek R1",
+        "o1",
+        "o3",
+        "OpenAI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 583,
+          "text": "Hiding reasoning data forces a bad UX where users only see a loading spinner until reasoning finishes.",
+          "kind": "claim"
+        },
+        {
+          "t": 583,
+          "text": "OpenAI went too far hiding reasoning and reportedly regrets it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 718,
+      "end": 954,
+      "title": "Gemini Diffusion speed demo",
+      "summary": "Gemini Diffusion claims 2.0 Flash-Lite performance at five times the speed. Theo has it write 10 poems instantly, then translate a Rust Advent of Code solution from 2.5 Flash to JavaScript for Bun in under 3 seconds, and solve 2021 day 10 in TypeScript correctly.",
+      "kind": "demo",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini Diffusion",
+        "Gemini 2.0 Flash-Lite",
+        "Gemini 2.5 Flash",
+        "Artificial Analysis",
+        "Bun"
+      ],
+      "claims": [
+        {
+          "t": 765,
+          "text": "Tokens-per-second numbers for reasoning models can mislead because hidden reasoning tokens get summarized.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 954,
+      "end": 1090,
+      "title": "How text diffusion models work",
+      "summary": "Diffusion denoises random input step by step, which was long thought unsuitable for text. Instant edit ports TypeScript to Rust and Python by adjusting pieces in place; it is less smart than next-token prediction but runs around a thousand tokens per second.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini Diffusion"
+      ],
+      "claims": [
+        {
+          "t": 1065,
+          "text": "Text diffusion is promising long term despite being less intelligent than autoregressive LLMs.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1090,
+      "end": 1434,
+      "title": "Flow and Veo 3 versus Kling and Sora",
+      "summary": "Theo generates a corgi coding video with LTX and Kling V2 on fal, then Flow, where the standard plan only offers Veo 2 and Veo 3 with audio needs the $250 Ultra plan. Veo 3 took about 2.5 minutes, produced random keyboard sounds out of sync, and the UI had pause and resume bugs; he plugs T3 Chat's resilient streams.",
+      "kind": "demo",
+      "topics": [
+        "google-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Flow",
+        "Veo 3",
+        "Veo 2",
+        "Kling V2",
+        "LTX Video",
+        "fal",
+        "Sora",
+        "T3 Chat",
+        "Google AI Ultra"
+      ],
+      "claims": [
+        {
+          "t": 1316,
+          "text": "Google's Flow does not support resilient streams, so leaving the page loses the generation.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1434,
+      "end": 1548,
+      "title": "Android XR glasses versus Vision Pro",
+      "summary": "Theo, a VR fan, says Vision Pro's world-anchored windows made XR click, while Google's glasses only show a small head-locked display in the lens. The stage demo struggled with connection issues and he remains skeptical.",
+      "kind": "point",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Android XR",
+        "Apple Vision Pro",
+        "Meta Ray-Ban"
+      ],
+      "claims": [
+        {
+          "t": 1501,
+          "text": "Google is not near Vision Pro's ability to keep windows fixed in space.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1548,
+      "end": 1640,
+      "title": "Flow scene builder and Veo video results",
+      "summary": "Flow's scene builder links scenes but blocks new scenes while one generates. A Veo clip took about three and a half minutes and rendered a correctly shaped laptop screen, so Theo says Google wins on video despite bad audio.",
+      "kind": "demo",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Flow",
+        "Veo 3"
+      ],
+      "claims": [
+        {
+          "t": 1617,
+          "text": "Veo is the only video model that reliably renders a correct computer screen.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1640,
+      "end": 1680,
+      "title": "AI mention count leaderboard and sign-off",
+      "summary": "Google tallied its own AI mentions during I/O, with Gemini coming in at 95. Theo signs off.",
+      "kind": "outro",
+      "topics": [
+        "google-models"
+      ],
+      "things": [
+        "Gemini"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 36,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts non-JavaScript apps on Google Cloud and Cloudflare with one-click CDN, cron and worker jobs, auto deploys and preview environments."
+    }
+  ]
+}
