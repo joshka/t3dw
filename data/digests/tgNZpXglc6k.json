@@ -1,0 +1,53 @@
+{
+  "id": "tgNZpXglc6k",
+  "tldr": "Benjamin Aster's CSS Minecraft runs with zero JavaScript, using thousands of radio inputs as state.",
+  "watch": "<b>Skim 3:26–6:34</b> for how it works, the rest is Theo poking at the code",
+  "summary": "Benjamin Aster open sourced CSS Minecraft, where you can place, break and rotate blocks with no JavaScript on the page. Per Simon Willison's breakdown, it is 480 lines of CSS and 46,000 lines of HTML, with 5,840 radio inputs acting as the state store through the :has selector. Camera rotation is an animation that only runs while a control is held down. Theo compares it to Tom Wildenhain's Turing-complete PowerPoint, since enough encodable states let one app emulate another. He then reads the SCSS, flattens the perspective in devtools and plays with 3D transforms in a CodePen. He wants to see more tasteful 3D CSS on the web.",
+  "points": [
+    {
+      "t": 206,
+      "lead": "Radio inputs store the state.",
+      "text": "35,000 labels and 5,840 radios, read through the :has selector",
+      "detail": "Each of the 729 cubes in a 9x9x9 grid has eight radios sharing a name, one per material with air as empty. The generated HTML is about 4 MB and 46,000 lines, built from a Pug template."
+    },
+    {
+      "t": 346,
+      "lead": "Rotation runs while you hold.",
+      "text": "An :active control sets animation-play-state to running, releasing it pauses",
+      "detail": "The animations use a 10,000-second duration and a max rotation of 3,000 turns so they never run out ([11:42](https://youtu.be/tgNZpXglc6k?t=702))."
+    },
+    {
+      "t": 394,
+      "lead": "Same trick as Turing-complete PowerPoint.",
+      "text": "Tom Wildenhain's punch-card Turing machine uses over 1,600 animations",
+      "detail": "\"If you can encode enough data into an application, you can make it be a different application.\""
+    },
+    {
+      "t": 748,
+      "lead": "Devtools can't force a block to render.",
+      "text": "Background images only apply when that cube's radio is checked",
+      "detail": ""
+    },
+    {
+      "t": 862,
+      "lead": "image-rendering pixelated works in 3D.",
+      "text": "Keeps pixel art textures crisp instead of interpolated, even on transformed faces",
+      "detail": "He says most pixel art in browsers skips this flag and looks awful."
+    },
+    {
+      "t": 931,
+      "lead": "Removing perspective gives a 2.5D view.",
+      "text": "Turning off preserve-3d or perspective flattens it, like Roller Coaster Tycoon",
+      "detail": "The look controls are nested wrapper divs because state has to come from a parent element."
+    },
+    {
+      "t": 1001,
+      "lead": "3D hover effects need no JS.",
+      "text": "A Magic Patterns card flattens on hover using perspective, rotate and a transition",
+      "detail": "Theo uses Magic Patterns for gradients in T3 Chat. He says we have literal 3D CSS yet still fight z-index every day."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

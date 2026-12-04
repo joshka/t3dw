@@ -1,0 +1,235 @@
+{
+  "video": {
+    "id": "tgNZpXglc6k",
+    "title": "CSS has gone too far (deep dive on Minecraft in 100% CSS)",
+    "url": "https://youtu.be/tgNZpXglc6k",
+    "date": "2025-07-02",
+    "duration": 1209,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to css minecraft"
+      },
+      {
+        "start": 77,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 198,
+        "title": "Technical breakdown of the game"
+      },
+      {
+        "start": 344,
+        "title": "How 3d rotation works in css"
+      },
+      {
+        "start": 409,
+        "title": "Powerpoint turing machine"
+      },
+      {
+        "start": 568,
+        "title": "Analyzing the css source code"
+      },
+      {
+        "start": 696,
+        "title": "Brute forcing the css structure"
+      },
+      {
+        "start": 823,
+        "title": "Experiments with 3d css"
+      },
+      {
+        "start": 971,
+        "title": "Transforming element perspectives"
+      },
+      {
+        "start": 1040,
+        "title": "Magic pattern and css animation"
+      },
+      {
+        "start": 1111,
+        "title": "Final thoughts on browser power"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 71,
+      "title": "CSS Minecraft with no JavaScript",
+      "summary": "CSS has grown from marquee days to 3D transforms, and CSS Minecraft lets you place, break and rotate blocks with zero JavaScript on the page.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS Minecraft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 71,
+      "end": 206,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla, from the team behind Kinsta, offers one-click templates for Next.js, PocketBase, Moodle and Firecrawl that deploy real servers with Cloudflare DDoS protection and CDN toggles. $50 free credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Kinsta",
+        "Firecrawl",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 206,
+      "end": 346,
+      "title": "How CSS Minecraft stores state",
+      "summary": "Benjamin Aster's open source project ships about 480 lines of CSS and 46,000 lines of HTML generated from Pug. Simon Willison's breakdown shows 35,000 labels and 5,840 radio inputs act as state storage via the :has selector, with eight radios for each of 729 cubes in a 9x9x9 grid.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Benjamin Aster",
+        "Simon Willison",
+        "CSS Minecraft",
+        "Pug"
+      ],
+      "claims": [
+        {
+          "t": 276,
+          "text": "Radio inputs work as the state storage engine because their checked state is readable from CSS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 346,
+      "end": 394,
+      "title": "Camera rotation via paused animations",
+      "summary": "Rotation works by setting animation-play-state to running while a control is :active, so the rotation animation runs only while you hold the button.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS Minecraft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 394,
+      "end": 560,
+      "title": "Tom Wildenhain's Turing-complete PowerPoint",
+      "summary": "Theo shows Tom Wildenhain's Turing machine built in PowerPoint with punch-card transition functions, using over 1,600 animations. Enough encodable states lets one application emulate another, which is the same trick CSS Minecraft uses.",
+      "kind": "tangent",
+      "topics": [],
+      "things": [
+        "Tom Wildenhain",
+        "PowerPoint"
+      ],
+      "claims": [
+        {
+          "t": 394,
+          "text": "Tom Wildenhain is the most underrated engineering channel on YouTube.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 560,
+      "end": 748,
+      "title": "Reading the SCSS source",
+      "summary": "The 485-line SCSS uses loops to generate block classes, :has checks for selected blocks, perspective and preserve-3d for 3D, a 10,000-second animation duration and 3,000-turn max rotation.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "SCSS",
+        "CSS Minecraft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 748,
+      "end": 862,
+      "title": "Poking at cube labels in devtools",
+      "summary": "Each cube has labels per side and material; Theo tries toggling display none in devtools to force-render a block and fails because background images only apply when the radio is checked.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS Minecraft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 862,
+      "end": 1001,
+      "title": "Pixelated rendering and flattening perspective",
+      "summary": "image-rendering pixelated keeps pixel art crisp even in 3D. Turning off preserve-3d or perspective gives flat or 2.5D views like Roller Coaster Tycoon, and look controls are nested wrapper divs because state must come from parents.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Minecraft",
+        "Roller Coaster Tycoon"
+      ],
+      "claims": [
+        {
+          "t": 886,
+          "text": "Most pixel art on the web looks bad because developers don't set image-rendering pixelated.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1001,
+      "end": 1182,
+      "title": "Playing with 3D CSS transforms",
+      "summary": "In a CodePen and a Magic Patterns example Theo tweaks perspective, rotation, skew and transitions to make hover-flattening cards with no JS. Magic Patterns is used for gradients in T3 Chat.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "CodePen",
+        "Magic Patterns",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1159,
+          "text": "Theo hopes to see more tasteful 3D effects in the browser for layering and hover animation.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1182,
+      "end": 1215,
+      "title": "Wrap-up",
+      "summary": "Theo thanks sources, notes 3D scroll-driven animations need no JavaScript, and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 71,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-click templates deploy full stacks like Firecrawl on real servers with Cloudflare DDoS and CDN toggles; $50 free credit."
+    }
+  ]
+}
