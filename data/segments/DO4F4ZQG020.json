@@ -1,0 +1,310 @@
+{
+  "video": {
+    "id": "DO4F4ZQG020",
+    "title": "Everything is a wrapper now",
+    "url": "https://youtu.be/DO4F4ZQG020",
+    "date": "2025-05-07",
+    "duration": 1300,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Everything is a wrapper"
+      },
+      {
+        "start": 62,
+        "title": "Clerk auth sponsorship"
+      },
+      {
+        "start": 200,
+        "title": "The T3 Chat example"
+      },
+      {
+        "start": 302,
+        "title": "Historical hardware layers"
+      },
+      {
+        "start": 552,
+        "title": "Modern abstraction layers"
+      },
+      {
+        "start": 701,
+        "title": "UploadThing infrastructure"
+      },
+      {
+        "start": 861,
+        "title": "In defense of wrappers"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Everything in the stack is a wrapper",
+      "summary": "UploadThing wraps S3, S3 wraps server farms, and so on down to Linux. Theo argues almost every major software improvement in 30 years has been a wrapper and promises to defend Java and argue T3 Chat beats OpenAI's site.",
+      "kind": "intro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "UploadThing",
+        "S3",
+        "T3 Chat",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 24,
+          "text": "Almost every major software improvement over the last 30 years has been a wrapper.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 199,
+      "title": "Clerk sponsor read",
+      "summary": "Bolt, v0 and Lovable struggle with auth, and Clerk handles it with middleware, a provider, prebuilt sign-in and user profile components, org and invite management. Clerk removed SSO fees and doesn't count users who sign in once and never return within 24 hours toward MAU.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "Bolt",
+        "v0",
+        "Lovable",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "Move the user table out of your database into a separate auth service as early as possible.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 199,
+      "end": 293,
+      "title": "T3 Chat and Ping products as wrappers",
+      "summary": "ChatGPT's site is a wrapper over OpenAI models, and T3 Chat is a different wrapper with a better UI. Every Ping product wraps something: T3 Chat wraps LLMs, UploadThing wraps S3 and R2, PicThing wraps background removal services, ping.gg wraps WebRTC providers.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "ChatGPT",
+        "UploadThing",
+        "PicThing",
+        "ping.gg",
+        "OpenAI",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "The quality of a wrapper is what matters, not whether something is one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 293,
+      "end": 434,
+      "title": "C as a portable wrapper over assembly",
+      "summary": "Binary wraps silicon states and assembly wraps registers. C improved readability and maintainability and gave one portable layer across MIPS, x86 and ARM assembly.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "C",
+        "Roller Coaster Tycoon",
+        "FFmpeg"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "Only the developers of Roller Coaster Tycoon or FFmpeg could justify rejecting C for handwritten assembly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 434,
+      "end": 593,
+      "title": "Java runtimes and React Native bindings",
+      "summary": "Java removed recompilation by running on a runtime per platform, and the runtime can be swapped for faster ones like GraalVM without changing user code. React Native's binding layer got much faster over 10 years so apps gain performance by bumping a version.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Java",
+        "GraalVM",
+        "React Native",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 547,
+          "text": "Abstraction layers can improve without either side changing, giving both sides wins.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 593,
+      "end": 709,
+      "title": "T3 Chat built on the AI SDK",
+      "summary": "T3 Chat sits on Vercel's AI SDK, which builds on the OpenAI SDK standard that providers like Anthropic, DeepSeek and Grok support. That single abstraction lets T3 Chat support nearly every model.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Vercel AI SDK",
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek",
+        "Grok",
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 593,
+          "text": "The OpenAI SDK standard is about as standard as S3's API, meaning only vaguely.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 709,
+      "end": 866,
+      "title": "UploadThing routing files between S3 and R2",
+      "summary": "UploadThing wraps its own ingest infra with Redis state for resumable uploads. Files go to S3 by default and move to Cloudflare R2 past traffic thresholds because S3 egress is expensive while R2 costs more to store but less to serve.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "UploadThing",
+        "S3",
+        "Cloudflare R2",
+        "Redis",
+        "CloudFront",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 754,
+          "text": "Serving frequently accessed files directly from S3 costs far more due to egress fees.",
+          "kind": "claim"
+        },
+        {
+          "t": 798,
+          "text": "R2 is slower and costs more to store files but is much cheaper to serve them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 866,
+      "end": 1026,
+      "title": "Good devs move up and down the stack",
+      "summary": "Rust packages wrap 15 plus layers down to native code, so mocking web devs for wrapping browser APIs is silly. Low layers barely innovate anymore and good engineers move to whatever layer fits what they're building.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Rust",
+        "Java",
+        "C"
+      ],
+      "claims": [
+        {
+          "t": 912,
+          "text": "There has been no meaningful innovation in how assembly is processed or binary is stored in a long time.",
+          "kind": "claim"
+        },
+        {
+          "t": 980,
+          "text": "Developers should work at whatever layer makes sense for what they're building.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1026,
+      "end": 1159,
+      "title": "Wrappers are stickier and lines are arbitrary",
+      "summary": "T3 Chat is stickier than OpenAI or Anthropic's sites because they each must build their own smaller wrapper. Calling something just a wrapper draws an arbitrary line that implies C isn't a wrapper but Java or Kotlin is.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "T3 Chat",
+        "OpenAI",
+        "Anthropic",
+        "Kotlin",
+        "Java"
+      ],
+      "claims": [
+        {
+          "t": 1114,
+          "text": "Bad wrappers are bad because of bad developers or incentives, not because they are wrappers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1159,
+      "end": 1296,
+      "title": "It's just a wrapper is not a criticism",
+      "summary": "T3 Chat and UploadThing succeed because they wrap tools well. If the only complaint is that something is a wrapper, the critic doesn't understand it, and Theo dismisses such people as Arch Linux config polishers who never ship.",
+      "kind": "point",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "UploadThing",
+        "S3",
+        "Cloudflare R2",
+        "Arch Linux"
+      ],
+      "claims": [
+        {
+          "t": 1228,
+          "text": "If the only argument against a tool is that it's a wrapper, that is effectively a compliment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1296,
+      "end": 1320,
+      "title": "Sign-off",
+      "summary": "Theo ends with keep wrapping software.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Clerk",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Clerk sets up Next.js auth with middleware, a provider and prebuilt components, dropped SSO fees, and excludes one-time sign-ins from MAU."
+    }
+  ]
+}
