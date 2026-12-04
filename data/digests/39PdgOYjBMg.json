@@ -1,0 +1,77 @@
+{
+  "id": "39PdgOYjBMg",
+  "tldr": "Gemini 3 Pro tops most benchmarks and is great at UI, but it's costly and gets stuck more often.",
+  "watch": "<b>Skim 6:03–14:10</b> for benchmarks and cost, <b>21:42–27:50</b> for his coding tests",
+  "summary": "Google released Gemini 3 Pro, and it leads most benchmarks, including 31.1% on ARC-AGI-2 and first place on the Artificial Analysis index. It uses a lot of tokens, so the Artificial Analysis run cost about $1,200 against $859 for GPT-5.1 high. In Theo's tests it built the best physics simulation UI and one-shotted his AI SDK v5 upgrade where Sonnet and 5.1 Codex failed. It also ignores instructions more than GPT-5.1, keeps an 88% hallucination rate, and hung for 55 minutes in Gemini CLI. Theo calls it both the best and worst model he has used and says Google is king again, a quirky one.",
+  "points": [
+    {
+      "t": 181,
+      "lead": "Gemini only runs on Google Cloud.",
+      "text": "OpenAI and Anthropic models are on Azure, Bedrock and Vertex, Gemini is GCP-only",
+      "detail": "Google cites 70% of cloud customers using its AI. Theo says Gemini is the only reason T3 Chat has a Google Cloud account."
+    },
+    {
+      "t": 273,
+      "lead": "Training cutoff is around January.",
+      "text": "AI Studio refused to acknowledge T3 Chat exists",
+      "detail": "Karpathy's copy insisted it was 2024 until he turned on Google Search ([4:56](https://youtu.be/39PdgOYjBMg?t=296))."
+    },
+    {
+      "t": 386,
+      "lead": "Big benchmark jumps.",
+      "text": "37.5% on Humanity's Last Exam without tools vs GPT-5.1's 26.5%, 31.1% on ARC-AGI-2",
+      "detail": "- 45.8% on HLE with tools, 92% on GPQA Diamond\n- ARC-AGI-2 at 81 cents per task; Deep Think hits 45.14% at about 100x the cost\n- Slightly below GPT-5.1 and Sonnet 4.5 on SWE-bench Verified ([9:34](https://youtu.be/39PdgOYjBMg?t=574))"
+    },
+    {
+      "t": 621,
+      "lead": "Smartest, but token hungry.",
+      "text": "Leads the Artificial Analysis index by 3 points, third heaviest closed model on tokens",
+      "detail": "At $2 in and $12 out per million, the index run cost about $1,200 versus $859 for GPT-5.1 high and under $13 for GPT-5 medium. Above 200k context the price jumps to $4/$18 ([21:15](https://youtu.be/39PdgOYjBMg?t=1275))."
+    },
+    {
+      "t": 897,
+      "lead": "Writing is better than OpenAI's.",
+      "text": "No seahorse emoji hallucination, less bullet-heavy prose, fast on low reasoning",
+      "detail": "\"I would take this writing over what I'm getting out of OpenAI very quickly now\""
+    },
+    {
+      "t": 1076,
+      "lead": "Ignores instructions, still hallucinates.",
+      "text": "Uses npm when told bun; 88% hallucination rate, same as 2.5 Pro",
+      "detail": "Users report it is the best model for UI and one-shotting but weaker at follow-ups."
+    },
+    {
+      "t": 1187,
+      "lead": "Amp made it the main model.",
+      "text": "Now powers Amp's smart agent mode; his image gen studio test looked best yet",
+      "detail": ""
+    },
+    {
+      "t": 1325,
+      "lead": "Best physics simulation UI.",
+      "text": "Composer and Sonnet broke, 5.1 Codex controls did nothing, Gemini 3 Pro worked",
+      "detail": ""
+    },
+    {
+      "t": 1416,
+      "lead": "Gemini CLI hung for 55 minutes.",
+      "text": "Broken URL escaping and random failures, though tool calling improved since 2.5 Pro",
+      "detail": ""
+    },
+    {
+      "t": 1507,
+      "lead": "One-shotted the AI SDK v5 upgrade.",
+      "text": "With a dry-run test loop, where Sonnet and 5.1 Codex failed; Composer also passed",
+      "detail": "The dry run runs tests only on Haiku and Gemini Flash. He also complains that Cursor worktrees have no copy-path button ([25:30](https://youtu.be/39PdgOYjBMg?t=1530))."
+    },
+    {
+      "t": 1670,
+      "lead": "It needs babysitting.",
+      "text": "Matt Shumer says it declares victory early; Theo doubts Google will fix that",
+      "detail": "\"This is the best it'll ever be for this specific model\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
