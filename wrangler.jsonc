@@ -1,6 +1,6 @@
 // Cloudflare Workers static assets for t3;dw, deployed by Workers Builds on each push to main.
 // Workers Builds: connect the GitHub repo, build command `pnpm install && pnpm build`, deploy command `npx wrangler deploy`.
-// The build reads only data/, so it needs no secrets. NOINDEX=0 lets search engines in; REPO_PUBLIC=1 shows the issue links.
+// The build reads only data/, so it needs no secrets. NOINDEX=1 keeps a build out of search engines; REPO_PUBLIC=0 hides the issue links.
 {
   "name": "t3dw",
   "compatibility_date": "2026-11-01",

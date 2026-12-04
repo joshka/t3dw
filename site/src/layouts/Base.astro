@@ -17,8 +17,8 @@ const pathname = /\.\w+$|\/$/.test(Astro.url.pathname) ? Astro.url.pathname : `$
 const pageUrl = new URL(pathname, Astro.site).href;
 // The 404 page answers at every missing address, so it names none.
 const canonical = !/\/404(\.html)?\/?$/.test(Astro.url.pathname);
-// Kept out of search engines by default. NOINDEX=0 lifts it (and builds the sitemap).
-const noindex = process.env.NOINDEX !== "0";
+// Indexed by default. NOINDEX=1 keeps a build out of search engines (and drops the sitemap).
+const noindex = process.env.NOINDEX === "1";
 const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ""), "") || "/";
 const nav = [
   ["/", "Videos"],
