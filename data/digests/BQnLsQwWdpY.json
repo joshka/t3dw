@@ -1,0 +1,71 @@
+{
+  "id": "BQnLsQwWdpY",
+  "tldr": "Theo says Just Fucking Use HTML is anti-web, and seven lines of CSS fix most of what it gets wrong.",
+  "watch": "<b>Skim 14:08–24:00</b> for the AI and browser-defaults arguments",
+  "summary": "Theo walks through the motherfucking website series. The original is 3KB of unstyled HTML. Better Motherfucking Website adds seven CSS declarations, and pasting those into the original and into Just Fucking Use HTML makes both far easier to read. He argues the anti-framework crowd hates the web itself, since they won't add even basic CSS, and that AI coding works better with declarative frameworks and TypeScript than with JS binding to magic ID strings. He shows where built-in elements fall short, including overflow clipping tooltips, padding on dialog that is hard to remove, and a date picker with no time selection. He mostly agrees with Just Fucking Use React, calls Just Fucking Use HTTP the best joke, and picks Better Motherfucking Website as his favorite.",
+  "points": [
+    {
+      "t": 366,
+      "lead": "The original site is too bare.",
+      "text": "3KB transferred, good ratio of data to value, but almost no site should be that minimal",
+      "detail": "He says that applies \"even your personal blog.\""
+    },
+    {
+      "t": 594,
+      "lead": "Seven CSS declarations fix it.",
+      "text": "Margin, 650 max width, 1.6 line height, 18px font, softer color, padding, header line height",
+      "detail": "Better Motherfucking Website also argues for body text near 16px and lines of 60 to 80 characters. Theo fought for 16pt docs text at Ping and the team settled around 14."
+    },
+    {
+      "t": 1086,
+      "lead": "Framework haters are anti-web.",
+      "text": "They refuse even basic CSS, which he reads as wanting the web stuck where it was",
+      "detail": "He contrasts them with Alex Russell, who he thinks is half wrong but wants the web to improve ([19:36](https://youtu.be/BQnLsQwWdpY?t=1176))."
+    },
+    {
+      "t": 1265,
+      "lead": "AI works better with React and TypeScript.",
+      "text": "Declarative rendering ties behavior to the button, where vanilla JS binds to magic IDs",
+      "detail": "On his framework-free search engine, models kept binding the wrong button to the wrong JavaScript. TypeScript helps because it gives errors when the AI gets things wrong."
+    },
+    {
+      "t": 2019,
+      "lead": "Browser defaults are bad.",
+      "text": "Overflow-x hidden kills overflow-y and clips tooltips, dialog keeps padding at 100% size",
+      "detail": "Tooltips on Twitch safety tools needed three libraries. The dialog fix is targeting dialog:modal. Popovers only recently worked in Firefox, and the native date picker still has no time selection ([39:01](https://youtu.be/BQnLsQwWdpY?t=2341))."
+    },
+    {
+      "t": 2405,
+      "lead": "ID globals are a terrible default.",
+      "text": "Elements with an ID become JavaScript globals, a habit inherited from jQuery",
+      "detail": ""
+    },
+    {
+      "t": 2787,
+      "lead": "Components fix shared UI and accessibility.",
+      "text": "Change a component once, require labels through mandatory props",
+      "detail": "Web components need client JS, so a navbar built with them pops in after load."
+    },
+    {
+      "t": 3146,
+      "lead": "Avoid backend teams that hate the web.",
+      "text": "He was once the lone web dev on one and only got time to fix things through backend credibility",
+      "detail": ""
+    },
+    {
+      "t": 3303,
+      "lead": "Perceived speed beats raw load time.",
+      "text": "Ping's streamer site loads all JS up front so clicks show a spinner instantly",
+      "detail": "On bundle size, he says React's 200KB is small next to company code and libraries like JS Tiktoken at about 5MB. The React site's favicon is larger than React ([58:27](https://youtu.be/BQnLsQwWdpY?t=3507))."
+    },
+    {
+      "t": 3639,
+      "lead": "Better Motherfucking Website wins.",
+      "text": "Just Fucking Use HTTP is the best joke, but the CSS site is the most balanced",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
