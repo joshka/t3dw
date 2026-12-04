@@ -1,0 +1,59 @@
+{
+  "id": "bAYZjVAodoo",
+  "tldr": "Theo backs Cloudflare's code mode, where agents write TypeScript against MCP APIs instead of calling tools.",
+  "watch": "<b>Skim 22:00–29:20</b> for his Terraform take and the token diagram",
+  "summary": "Cloudflare's new code mode converts MCP tools into a TypeScript API and has the model write code that calls it, run in a V8 isolate sandbox. Cloudflare found agents handle more and more complex tools this way, likely because models have seen far more real TypeScript than tool-call examples. Theo shows Trae giving its agents dozens of tools while Codex has four, and says more tools make models worse. He argues MCP is the next Terraform, a patch for services whose config lives in dashboards instead of the codebase, and that tooling companies formed around MCP before anyone used it. He thinks writing code beats stuffing context with tools.",
+  "points": [
+    {
+      "t": 177,
+      "lead": "Too many tools hurt Trae.",
+      "text": "Its coding sub-agent has eight file tools plus Supabase and Stripe tools on a project using neither",
+      "detail": "The ByteDance team is now testing fewer tools. Codex has four tools (shell, update plan, view image, apply patch) and behaves much better ([6:22](https://youtu.be/bAYZjVAodoo?t=382))."
+    },
+    {
+      "t": 431,
+      "lead": "Ask for an HTML page of tools.",
+      "text": "Simon Willison's trick for getting a tool to list what it can call",
+      "detail": ""
+    },
+    {
+      "t": 541,
+      "lead": "More tools make models worse.",
+      "text": "He plans a benchmark that adds nonsense tools; Sonnet 4.5 copes better than earlier models",
+      "detail": "Each MCP server adds tools and bloats context. Asking AI to write deterministic code, like JavaScript to parse an HTML page, gets better results."
+    },
+    {
+      "t": 629,
+      "lead": "Agents do better with a TypeScript API.",
+      "text": "Models have seen real TypeScript, only contrived tool-call examples",
+      "detail": "Cloudflare compares tool calling to putting Shakespeare through a month of Mandarin and asking for a play. A viewer noted OpenAI's Harmony format already defines functions in TypeScript syntax ([36:40](https://youtu.be/bAYZjVAodoo?t=2200))."
+    },
+    {
+      "t": 739,
+      "lead": "MCP skipped the usage stage.",
+      "text": "Tooling companies formed before people used MCP and hit real problems",
+      "detail": "He knows more companies building MCP observability than companies that need it. \"They're selling pickaxes when we need fishing rods.\""
+    },
+    {
+      "t": 1199,
+      "lead": "MCP is the next Terraform.",
+      "text": "A patch letting AI control services whose config lives in dashboards, outside the code",
+      "detail": "He bets tools that need an MCP to configure won't survive against ones like Convex, where config is a folder in the codebase. That is what won him over to Convex ([23:45](https://youtu.be/bAYZjVAodoo?t=1425))."
+    },
+    {
+      "t": 1492,
+      "lead": "Chained tool calls inflate input.",
+      "text": "Each call ends a generation and the next run reprocesses everything so far",
+      "detail": "In his clothing example input goes from 6 tokens to 100 after one tool call, and can reach tens of thousands. Written code can combine the calls into one run ([29:15](https://youtu.be/bAYZjVAodoo?t=1755))."
+    },
+    {
+      "t": 2356,
+      "lead": "Agents SDK gets a code mode helper.",
+      "text": "One tool runs TypeScript in an internet-isolated sandbox, results come back via console.log",
+      "detail": "The SDK converts MCP schemas into typed APIs with docs. The new Worker Loader API lets workers load isolates with arbitrary code on the fly, and API keys stay outside the sandbox ([43:18](https://youtu.be/bAYZjVAodoo?t=2598))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
