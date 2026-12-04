@@ -1,0 +1,424 @@
+{
+  "video": {
+    "id": "7WunWabAzxc",
+    "title": "There's a new Tanstack package 👀",
+    "url": "https://youtu.be/7WunWabAzxc",
+    "date": "2025-05-17",
+    "duration": 2273,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Tanstack DB"
+      },
+      {
+        "start": 67,
+        "title": "Sponsor message: PostHog"
+      },
+      {
+        "start": 150,
+        "title": "Optimistic updates in Tanstack Query"
+      },
+      {
+        "start": 614,
+        "title": "Electric SQL and sync engine context"
+      },
+      {
+        "start": 830,
+        "title": "Deep dive into Electric SQL mechanics"
+      },
+      {
+        "start": 1079,
+        "title": "Tanstack DB core architecture"
+      },
+      {
+        "start": 1233,
+        "title": "Evaluation of optimistic patterns"
+      },
+      {
+        "start": 1539,
+        "title": "Alternative patterns and lessons learned"
+      },
+      {
+        "start": 1943,
+        "title": "Final verdict on Tanstack DB"
+      },
+      {
+        "start": 2260,
+        "title": "Wrap up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Introducing TanStack DB and disclosures",
+      "summary": "Theo found a repo called TanStack Optimistic that got renamed to TanStack DB and says it is one of the few TanStack projects he is skeptical about. He discloses he is an investor in Electric SQL, and says nobody paid him for this video.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "TanStack Query",
+        "Electric SQL",
+        "Tanner Linsley"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "TanStack Query is an essential dependency for basically all React developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 162,
+      "title": "PostHog sponsor read",
+      "summary": "Sponsor read for PostHog, covering analytics, session replay, experiments and surveys, a free tier of 1 million events per month, self-hosting, a Stripe template and LLM observability. Theo says he uses it daily for Ping and his other products.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "PostHog",
+        "Stripe",
+        "Ping"
+      ],
+      "claims": []
+    },
+    {
+      "start": 162,
+      "end": 254,
+      "title": "How TanStack Query queries and keys work",
+      "summary": "Theo walks through a basic useQuery call with a query key, query function, data, isPending and error states. Shared query keys let five components share one cache entry, and tRPC adds end-to-end type safety.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Query",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 162,
+          "text": "Optimistic updates in TanStack Query are bad.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 254,
+      "end": 458,
+      "title": "Why optimistic updates in React Query break",
+      "summary": "Invalidating queries after a mutation forces two network round trips. Doing it optimistically means cancelQueries, getQueryData and setQueryData calls bound to string keys with no type link to the data, which breaks when API shapes change or when server-side filters apply.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack Query"
+      ],
+      "claims": [
+        {
+          "t": 344,
+          "text": "Query keys in React Query have no type binding to the data, so optimistic setQueryData calls are not type safe.",
+          "kind": "claim"
+        },
+        {
+          "t": 413,
+          "text": "Optimistic updates get much harder with server-side filtering because the client cannot know if a new item passes the filter.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 458,
+      "end": 623,
+      "title": "TkDodo's post and React Query Kit fix",
+      "summary": "TkDodo's blog post on optimistic updates says you must recreate server logic on the client, and its examples are not type safe either. Theo says separate keys and types guarantee skew, and the fix is a layer like React Query Kit or tRPC's integration that creates typed queries.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TkDodo",
+        "TanStack Query",
+        "React Query Kit",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 529,
+          "text": "React Query's type safety falls apart as soon as you leave the component you're in.",
+          "kind": "claim"
+        },
+        {
+          "t": 552,
+          "text": "Something like React Query Kit, which instantiates typed queries, is needed to fix key and type skew.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 623,
+      "end": 713,
+      "title": "What Electric SQL does",
+      "summary": "Theo repeats that he is an investor in Electric SQL and often disagrees with them. Electric builds a sync layer on Postgres that replicates the slice of data each client needs, which requires row-level security for auth and a good client-side optimistic story.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electric SQL",
+        "Postgres",
+        "tRPC",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 668,
+          "text": "Row-level security is basically necessary for a Postgres sync engine to know which rows each user can get.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 713,
+      "end": 826,
+      "title": "Convex optimistic updates in T3 Chat",
+      "summary": "Theo shows T3 Chat's in-progress move to Convex and the update thread title mutation, where localStore.getQuery returns a typed value so the optimistic update is fully type safe. He notes it still replicates server logic and wouldn't apply to threads loaded through search.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 780,
+          "text": "Convex's optimistic update API keeps every step compliant with the types, unlike React Query.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 826,
+      "end": 1057,
+      "title": "Electric's Elixir backend, PGlite and shapes",
+      "summary": "Electric's core is an Elixir backend that syncs partial Postgres data to clients, plus PGlite, a WASM Postgres for the browser, and a TypeScript client built on shape streams. Their React hooks package is thin and their TanStack Query examples get complex with useMutationState merging in render.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Electric SQL",
+        "Elixir",
+        "PGlite",
+        "Postgres",
+        "TanStack Query"
+      ],
+      "claims": [
+        {
+          "t": 848,
+          "text": "Electric being written in Elixir is part of why Theo invested.",
+          "kind": "claim"
+        },
+        {
+          "t": 964,
+          "text": "Electric's React package is probably not well maintained because it isn't core to their business.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1057,
+      "end": 1240,
+      "title": "TanStack DB collections and live queries",
+      "summary": "TanStack DB is described as a reactive client store extending TanStack Query with collections, live queries, differential dataflow and optimistic transactions. Collections need a query key, function, ID getter and a Standard Schema, and live queries use a new query syntax Theo is skeptical of.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "TanStack Query",
+        "Electric SQL",
+        "Kyle Mathews",
+        "Gatsby",
+        "Zod"
+      ],
+      "claims": [
+        {
+          "t": 1217,
+          "text": "TanStack DB introduces yet another query syntax, which Theo is skeptical about.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1240,
+      "end": 1469,
+      "title": "Leaky useOptimisticMutation vs Convex",
+      "summary": "The optimistic mutation hook gets its transaction passed in at call time, so the mutation logic and optimistic behavior are not bound together and can drift. Theo contrasts this with Convex, where each mutation has one function, branded IDs and a single transaction that flattens per-row fetches.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1288,
+          "text": "TanStack DB's mutation API makes React Query's binding problem ten times worse by separating the mutation from its optimistic update.",
+          "kind": "claim"
+        },
+        {
+          "t": 1423,
+          "text": "Convex flattens per-row queries in a loop into a single transaction so it stays fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1469,
+      "end": 1701,
+      "title": "Optimistic overlays and T3 Chat local storage",
+      "summary": "TanStack DB keeps synced data immutable and overlays local optimistic mutations on top. Theo shows how T3 Chat backs up sidebar threads in local storage to show them on first paint, and praises the pure-server-state-plus-mirror pattern while still disliking the leaky API.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1536,
+          "text": "Convex hooks return undefined instead of loading and error states, which Theo says sucks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1701,
+      "end": 1795,
+      "title": "Backend logic still has to be written",
+      "summary": "TanStack DB waits for the mutation function to resolve before dropping optimistic state. Theo points out the server endpoint, permission checks and row-level security still need writing separately, while the abstraction leaks on the client.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "Convex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1795,
+      "end": 1952,
+      "title": "T3 Chat's original gzipped Upstash blob",
+      "summary": "T3 Chat originally stored each user's threads and messages as one JSON gzip blob in Upstash Redis keyed by user ID, which made auth trivial. It broke once payloads grew to several megabytes and with multiple devices and streamed updates, and Theo tells viewers not to copy it.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Upstash",
+        "Redis"
+      ],
+      "claims": [
+        {
+          "t": 1929,
+          "text": "Storing all user data as one gzipped blob per user is irresponsible and should not be done.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1952,
+      "end": 2118,
+      "title": "TanStack DB is really Electric shape bindings",
+      "summary": "The collections concept maps to Electric's shapes and shape streams, so Theo argues it should be called TanStack optimistic shapes or shape bindings. It feels like a funnel to Electric, a company he is invested in and would profit from.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "Electric SQL"
+      ],
+      "claims": [
+        {
+          "t": 2046,
+          "text": "TanStack DB would be more accurately named TanStack shape bindings.",
+          "kind": "claim"
+        },
+        {
+          "t": 2070,
+          "text": "Few people will use TanStack DB outside of Electric.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2118,
+      "end": 2259,
+      "title": "Too specialized, unlike React Query's design",
+      "summary": "Theo says TanStack DB is too specialized to be generic and requires shaping your backend to fit it, the opposite of React Query's give-it-an-async-function model. He compares it to Convex's type safe local store and hopes the team takes the feedback.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "TanStack DB",
+        "TanStack Query",
+        "React Query Kit",
+        "Convex"
+      ],
+      "claims": [
+        {
+          "t": 2143,
+          "text": "Using TanStack DB well requires shaping your backend to fit the library.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2259,
+      "end": 2280,
+      "title": "Wrap-up",
+      "summary": "Theo closes the overview of TanStack DB and the sync engine space.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "PostHog",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses its dashboards daily for Ping, tracks Stripe spending via a one-click template, and uses LLM observability for per-model and per-user costs."
+    },
+    {
+      "t": 47,
+      "name": "Electric SQL",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo is an investor in Electric SQL, partly due to its Elixir backend, and says he will make money if it succeeds."
+    }
+  ]
+}
