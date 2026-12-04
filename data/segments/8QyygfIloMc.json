@@ -1,0 +1,255 @@
+{
+  "video": {
+    "id": "8QyygfIloMc",
+    "title": "Rate Limiting",
+    "url": "https://youtu.be/8QyygfIloMc",
+    "date": "2025-05-06",
+    "duration": 1199,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to rate limits"
+      },
+      {
+        "start": 15,
+        "title": "Why we need rate limiters"
+      },
+      {
+        "start": 171,
+        "title": "Fixed window algorithm"
+      },
+      {
+        "start": 331,
+        "title": "Sliding window algorithm"
+      },
+      {
+        "start": 412,
+        "title": "Floating window approximation"
+      },
+      {
+        "start": 671,
+        "title": "Token bucket algorithm"
+      },
+      {
+        "start": 944,
+        "title": "Implementation considerations"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 108,
+      "title": "Why rate limiting matters",
+      "summary": "Theo reads a community member's visual article on rate limiting algorithms, starting with a Twitch chat spammer example and Twitch slow mode. He recounts getting locked out of a site for two minutes after a password manager sent two login requests.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 64,
+          "text": "Rate limiting login forms prevents brute forcing passwords.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 108,
+      "end": 263,
+      "title": "Fixed window rate limiter",
+      "summary": "A fixed window counts requests per window that resets on a schedule, such as 100 hits per minute. Theo notes he uses Upstash's SDK for this in tutorials, and the visualization shows bursts can reach 2x the limit at window boundaries, as with GitHub's 5,000 requests per wall clock hour.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Upstash",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 131,
+          "text": "Upstash's rate limiting SDK sets up a fixed window limiter in about three lines of code.",
+          "kind": "claim"
+        },
+        {
+          "t": 241,
+          "text": "GitHub's API allows 5,000 requests per wall clock hour, so 10,000 requests can be sent across the hour boundary.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 263,
+      "end": 400,
+      "title": "24-hour windows and user-defined starts",
+      "summary": "Midnight resets raise time zone problems and users can change time zones to gain a window. Theo jokes about Twitch's 5 p.m. Pacific day boundary, then shows windows starting at a user's first request, which rewards timing requests strategically.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 307,
+          "text": "Theo recommends against 24-hour windows that reset at midnight.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 400,
+          "text": "Show users the time remaining until the next window when they are limited.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 400,
+      "end": 514,
+      "title": "Sliding windows and Retry-After header",
+      "summary": "Sliding windows refill one request at a time as each request's timer expires, smoothing traffic but requiring stored timestamps and being harder to predict. Theo endorses returning 429 or 503 with a Retry-After header, citing MDN.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "MDN"
+      ],
+      "claims": [
+        {
+          "t": 467,
+          "text": "If you rate limit, send a Retry-After header.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 514,
+      "end": 672,
+      "title": "Approximated sliding (floating) window",
+      "summary": "Upstash and Cloudflare approximate sliding windows by weighting the previous fixed window's count by its overlap and adding the current window's count. Theo plays with the visualizer, noting only which window a request fell in matters, not how recent it was.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Upstash",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 650,
+          "text": "Cloudflare's rate limiter uses an approximated sliding window.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 672,
+      "end": 826,
+      "title": "Token bucket algorithm",
+      "summary": "A bucket refills tokens at a constant rate and each request consumes one, so capacity sets max burst and refill rate sets the long-term average. Theo demonstrates squeezing 12 or 11 requests into a short span with fixed windows but only 7 with the token bucket.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 804,
+          "text": "Token buckets prevent the 2x burst exploit that fixed windows allow.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 826,
+      "end": 939,
+      "title": "Token bucket real-world examples",
+      "summary": "Token buckets are hard to explain to users. Stripe uses a bucket of 500 refilling every 0.01 seconds, OpenAI's GPT-3.5 free tier used a 200 bucket refilling every 432 seconds, and the Twitch demo uses size 3 with a 4 second refill; token buckets can also mimic fixed windows.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Stripe",
+        "OpenAI",
+        "Twitch",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 849,
+          "text": "Stripe allows sustained 100 requests per second with bursts up to 500.",
+          "kind": "claim"
+        },
+        {
+          "t": 895,
+          "text": "Twitch slow mode is a fixed window starting when the user sends.",
+          "kind": "claim"
+        },
+        {
+          "t": 939,
+          "text": "React's useState is built on useReducer under the hood.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 939,
+      "end": 1096,
+      "title": "Persistence, fail open, keys, errors",
+      "summary": "Store limiter state in a key value store like Redis, especially for serverless or multiple servers, and fail open if Redis is down. Key limits by user ID, API key or IP address, and return 429 with rate limit headers like GitHub and OpenAI do.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Redis",
+        "Upstash",
+        "GitHub",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 984,
+          "text": "If the rate limit store fails, allow all requests rather than blocking the service.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1052,
+          "text": "IP address is a good key for rate limiting unauthenticated users.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1096,
+      "end": 1206,
+      "title": "Algorithm summary and author shoutout",
+      "summary": "Use fixed windows for simplicity, approximated sliding windows for high-volume smoothing, and token buckets for bursts with a lower long-term average. Theo credits the article's Sam Rose-inspired visualizations and shouts out the author Bone broth and their blog at Smudge AI.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Upstash",
+        "Smudge AI"
+      ],
+      "claims": [
+        {
+          "t": 1163,
+          "text": "Email and password auth should be a last resort.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": []
+}

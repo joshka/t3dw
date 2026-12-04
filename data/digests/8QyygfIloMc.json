@@ -1,0 +1,59 @@
+{
+  "id": "8QyygfIloMc",
+  "tldr": "Fixed windows allow 2x bursts, sliding windows smooth traffic, and token buckets cap bursts best.",
+  "watch": "<b>Skim 2:54–15:40</b> for the interactive visualizers",
+  "summary": "A community member's visual article on rate limiting compares fixed windows, sliding windows and token buckets. Fixed windows are simple, but a user can fit 2x the limit around a window boundary, as with GitHub's 5,000 requests per hour. Sliding windows smooth traffic but need stored timestamps, so Upstash and Cloudflare approximate them with a weighted floating window. Token buckets allow bursts while holding a long-term average, and Stripe and OpenAI use them, though they're hard to explain to users. Theo agrees with the article's advice to store limiter state in Redis, fail open, key by user or IP, and return 429 with Retry-After or rate limit headers.",
+  "points": [
+    {
+      "t": 108,
+      "lead": "Fixed windows allow 2x bursts.",
+      "text": "Spamming at the end and start of adjacent windows doubles the limit",
+      "detail": "GitHub resets 5,000 requests on each wall clock hour, so you can send 10,000 in about two minutes. Theo uses Upstash's SDK for this in tutorials, about three lines of code."
+    },
+    {
+      "t": 263,
+      "lead": "Avoid 24-hour windows.",
+      "text": "Midnight depends on time zone, and users can switch zones for an extra window",
+      "detail": "Windows that start at a user's first request reward timing requests strategically. Show users the time left until the next window ([6:40](https://youtu.be/8QyygfIloMc?t=400))."
+    },
+    {
+      "t": 400,
+      "lead": "Sliding windows refill one at a time.",
+      "text": "Smoother under high load, but harder to predict and you must store timestamps",
+      "detail": "Theo says to send a Retry-After header with a 429 or 503 ([7:56](https://youtu.be/8QyygfIloMc?t=476))."
+    },
+    {
+      "t": 514,
+      "lead": "Upstash and Cloudflare approximate sliding windows.",
+      "text": "Weight the previous window's count by its overlap and add the current window's count",
+      "detail": "Only which window a request fell in matters, not how recent it was. Blocking ends up at roughly the same rate as a true sliding window, with far less data stored."
+    },
+    {
+      "t": 672,
+      "lead": "Token buckets cap bursts best.",
+      "text": "Capacity sets max burst, refill rate sets the long-term average",
+      "detail": "Theo fit 12 requests into a short span with a fixed window and 11 with a user-defined start, but only 7 with the token bucket."
+    },
+    {
+      "t": 826,
+      "lead": "Token buckets are hard to explain.",
+      "text": "Users can't be told a single time when requests open up again",
+      "detail": "- Stripe uses a bucket of 500 refilling every 0.01 seconds, 100 requests a second sustained\n- OpenAI's GPT-3.5 free tier used a 200 bucket refilling every 432 seconds\n- Setting the refill to match the limit mimics a fixed window with a user-defined start"
+    },
+    {
+      "t": 939,
+      "lead": "Store state in Redis and fail open.",
+      "text": "In-memory counters break with serverless or multiple servers, and Redis outages shouldn't block everyone",
+      "detail": "Theo says DOSing Redis is far less bad than DOSing your actual database."
+    },
+    {
+      "t": 1030,
+      "lead": "Key by user, API key or IP.",
+      "text": "Return 429 with rate limit headers so clients know when to retry",
+      "detail": "GitHub and OpenAI both send these headers."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
