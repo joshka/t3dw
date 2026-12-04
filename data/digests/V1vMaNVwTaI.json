@@ -1,0 +1,59 @@
+{
+  "id": "V1vMaNVwTaI",
+  "tldr": "Zod's creator co-designed Standard Schema, so libraries now accept Zod, Valibot or ArkType interchangeably.",
+  "watch": "<b>Skim 7:16–10:45</b> for who supports it and the TanStack Form demo",
+  "summary": "Colin, who made Zod, worked with the creators of Valibot and ArkType on Standard Schema, a shared interface any validator can implement in a few lines. Theo first read it as something app developers would learn, then realised it is meant for library and framework authors. Libraries that accept Standard Schema work with any compliant validator, so users stop installing several validators and authors stop writing adapters. T3 Env, UploadThing, tRPC, TanStack Form and TanStack Router already support it, and a TanStack Form demo swaps between all three validators with correct type errors. Theo says enough of his tools support it that he might move off Zod, and credits Colin for making his own project optional.",
+  "points": [
+    {
+      "t": 25,
+      "lead": "Zod has real limits.",
+      "text": "Not the fastest, weak TypeScript performance, and doesn't follow validation standards",
+      "detail": "Theo says by fixing this for the whole ecosystem, Colin \"kind of killed Zod\"."
+    },
+    {
+      "t": 182,
+      "lead": "Theo runs two validators in T3 Chat.",
+      "text": "Zod for his own code, Valibot because OpenAuth only supported Valibot",
+      "detail": "Valibot started as a bachelor's thesis advised by Miško Hevery and Ryan Carniato. ArkType's creator built attest, a tool for benchmarking type depth and type performance ([4:34](https://youtu.be/V1vMaNVwTaI?t=274))."
+    },
+    {
+      "t": 344,
+      "lead": "Three creators wrote the spec together.",
+      "text": "Zod, Valibot and ArkType authors co-designed it, Julius is among contributors",
+      "detail": "A library implements it with a validate function that returns either the value or issues, ideally in a handful of lines."
+    },
+    {
+      "t": 414,
+      "lead": "It's meant for library authors.",
+      "text": "Frameworks accept any compliant validator, so users keep the one they like",
+      "detail": "He suggests app developers just pick a library, since switching it is easier than rewriting app code against the spec."
+    },
+    {
+      "t": 505,
+      "lead": "Many tools already support it.",
+      "text": "T3 Env, UploadThing, tRPC, TanStack Form and Router; Hono middleware and OpenAuth in progress",
+      "detail": "He thinks it might help with tRPC's TypeScript server performance problems."
+    },
+    {
+      "t": 529,
+      "lead": "TanStack Form swaps validators freely.",
+      "text": "Zod, Valibot and ArkType schemas work with no adapter and give correct type errors",
+      "detail": "The errors didn't show in the Zen browser, so he switched to a Chromium one."
+    },
+    {
+      "t": 645,
+      "lead": "New validators can now compete.",
+      "text": "No per-library adapters, so a new validator isn't blocked by missing bindings",
+      "detail": ""
+    },
+    {
+      "t": 712,
+      "lead": "He might move off Zod.",
+      "text": "Enough of his tools support the standard now",
+      "detail": "\"It is incredibly rare to see a Dev take their own project and make it so you don't have to use it anymore\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
