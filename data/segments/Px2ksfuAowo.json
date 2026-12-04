@@ -1,0 +1,582 @@
+{
+  "video": {
+    "id": "Px2ksfuAowo",
+    "title": "It's not just you (Claude did get dumber)",
+    "url": "https://youtu.be/Px2ksfuAowo",
+    "date": "2025-09-12",
+    "duration": 3097,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Anthropic's quality crisis"
+      },
+      {
+        "start": 115,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 217,
+        "title": "Claude's reliability issues"
+      },
+      {
+        "start": 484,
+        "title": "Lab reliability comparison"
+      },
+      {
+        "start": 729,
+        "title": "Causes of performance drops"
+      },
+      {
+        "start": 945,
+        "title": "GPU compute allocation"
+      },
+      {
+        "start": 1289,
+        "title": "The economics of inference"
+      },
+      {
+        "start": 1441,
+        "title": "Anthropic's strategies"
+      },
+      {
+        "start": 1839,
+        "title": "Third-party hosting and uptime"
+      },
+      {
+        "start": 2083,
+        "title": "OpenRouter solution"
+      },
+      {
+        "start": 2244,
+        "title": "Transparency comparison"
+      },
+      {
+        "start": 2686,
+        "title": "Trust and future outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 112,
+      "title": "Claude got dumber and Anthropic confirms bugs",
+      "summary": "Theo says Claude models performed worse for him in comparisons with GPT-5. Anthropic has now confirmed two bugs that hurt response quality plus a separate Opus degradation, and a major outage is happening while he films.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Sonnet 4",
+        "GPT-5",
+        "Claude Opus 4.1",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 112,
+      "end": 217,
+      "title": "WorkOS sponsor read",
+      "summary": "Read for WorkOS covering enterprise auth, SAML integrations and the admin portal link customers' IT teams use to configure SSO. Lists OpenAI, Vercel, Cursor and others as customers and quotes Guillermo Rauch wishing Vercel had adopted it earlier.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "Vercel",
+        "Netlify",
+        "OpenAI",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 217,
+      "end": 293,
+      "title": "Reddit complaints and Anthropic's incident post",
+      "summary": "The Claude subreddit is full of reports of degraded and dead Claude, plus a project monitoring model nerfs. Anthropic posted that it found and resolved two separate quality issues and is monitoring reports about Opus 4.1.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Reddit",
+        "Anthropic",
+        "Claude Opus 4.1"
+      ],
+      "claims": []
+    },
+    {
+      "start": 293,
+      "end": 388,
+      "title": "Degraded intelligence versus downtime",
+      "summary": "Theo separates degraded response quality from actual downtime. He says AI services are getting less reliable, and claude.ai shows 99.24% uptime, meaning roughly one in a hundred visits fails.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "claude.ai",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 339,
+          "text": "Reliability of everyday AI tools feels like it is going down rather than up.",
+          "kind": "claim"
+        },
+        {
+          "t": 365,
+          "text": "claude.ai has 99.24% uptime.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 388,
+      "end": 566,
+      "title": "T3 Chat outage write-up versus Anthropic's",
+      "summary": "T3 Chat costs $8 a month and uses the Anthropic API, which has better uptime than claude.ai. Theo recounts T3 Chat's Convex migration outages and the detailed write-up after an 8 minute outage, contrasting Anthropic's hour-plus outage with only terse status updates, then shows a refresh during generation losing a claude.ai chat.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Chat",
+        "Convex",
+        "claude.ai",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 411,
+          "text": "The Anthropic API has about 0.3 points better uptime than the claude.ai website.",
+          "kind": "claim"
+        },
+        {
+          "t": 544,
+          "text": "An Anthropic employee's claim that refreshing mid-generation no longer loses the chat was false.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 566,
+      "end": 726,
+      "title": "claude.ai built by contractors, chat app ranking",
+      "summary": "Theo believes much of claude.ai was built by third-party contractors and says it is the most broken major lab site. He ranks chat apps from T3 Chat and ChatGPT down through Grok, Gemini, claude.ai, open-model lab sites like DeepSeek and Qwen, and Deep AI.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "model-comparisons"
+      ],
+      "things": [
+        "claude.ai",
+        "T3 Chat",
+        "ChatGPT",
+        "Grok",
+        "Gemini",
+        "DeepSeek",
+        "Qwen",
+        "Deep AI"
+      ],
+      "claims": [
+        {
+          "t": 590,
+          "text": "A significant portion of the claude.ai website was built by third-party contractors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 726,
+      "end": 887,
+      "title": "Opus 4.1 degradation timeline and wording",
+      "summary": "Opus 4.1 launched August 5, 2025, two days before GPT-5, and Anthropic's status page lists degraded quality from August 25. Theo argues the phrase 'users may have seen' hides a large affected percentage, and the cause was an inference stack rollout meant to improve efficiency.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude Opus 4.1",
+        "GPT-5",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 750,
+          "text": "Anthropic rushed Opus 4.1 out to get ahead of GPT-5.",
+          "kind": "claim"
+        },
+        {
+          "t": 817,
+          "text": "Anthropic would have stated a percentage of affected requests if the number were small.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 887,
+      "end": 1119,
+      "title": "GPU allocation fights and OpenAI's priorities",
+      "summary": "Early August saw the GPT-5 race, Claude Code cost cuts and a push to free GPUs for training. Theo describes Anthropic's internal fight over GPUs for the API, claude.ai and research, and contrasts Sam Altman's public priority order for OpenAI compute, with paid ChatGPT users first and new API demand last.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "anthropic-models",
+        "openai-models"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "Sam Altman",
+        "ChatGPT",
+        "GPT-5",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 911,
+          "text": "Anthropic teams are fighting internally over GPU allocation between API, claude.ai and research.",
+          "kind": "claim"
+        },
+        {
+          "t": 1074,
+          "text": "Anthropic puts as much compute as possible into research because it wants to win on models, not products.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1119,
+      "end": 1280,
+      "title": "Fixed GPU capacity and request queues",
+      "summary": "Providers offer off-peak bulk APIs with discounts up to about 75%. Theo explains that labs pay for a fixed number of GPUs, so requests queue when demand exceeds capacity, cutting response time from 25 to 15 seconds adds capacity, and idle GPUs at night waste money.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "ai-business"
+      ],
+      "things": [
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1164,
+          "text": "AI labs' costs are driven by a fixed GPU fleet, not per-token costs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1280,
+      "end": 1509,
+      "title": "Electricity cost of running GPUs",
+      "summary": "Running Theo's RTX 5090 at full load in San Francisco would cost a bit over $200 a month, about $100 in the cheapest US areas. An 8-GPU HGX box draws up to 5.6 kW, roughly $24,000 a year, so his napkin math puts GPU cost and a year of electricity at about 50/50, which explains roughly 50% off-peak discounts.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "ai-business"
+      ],
+      "things": [
+        "RTX 5090",
+        "H200",
+        "HGX",
+        "Nvidia"
+      ],
+      "claims": [
+        {
+          "t": 1303,
+          "text": "Running an RTX 5090 at 100% for a month in San Francisco costs a bit over $200 in electricity.",
+          "kind": "claim"
+        },
+        {
+          "t": 1395,
+          "text": "The cost of a GPU is matched by roughly one year of its electricity use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1509,
+      "end": 1712,
+      "title": "Buying GPUs and limiting access",
+      "summary": "With $13 billion raised, Anthropic can buy more GPUs but Nvidia supply is short. Anthropic also limits access through strict rate limits, offered to raise T3 Chat's Sonnet 4 limit only by cutting other models' limits because each deployment is pinned to one model, and restricted Claude Code subscription usage.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "subscriptions-and-limits",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Sonnet 4",
+        "T3 Chat",
+        "Claude Code",
+        "Y Combinator",
+        "Nvidia"
+      ],
+      "claims": [
+        {
+          "t": 1554,
+          "text": "Anthropic refused T3 Chat more Sonnet 4 allocation and later offered it only by reducing limits on other models.",
+          "kind": "claim"
+        },
+        {
+          "t": 1644,
+          "text": "Rate limits are not guarantees; if most users hit half their limit Anthropic's infrastructure would go down.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1712,
+      "end": 1847,
+      "title": "Efficiency gains and Anthropic never cutting prices",
+      "summary": "Labs improve inference efficiency to free capacity; OpenAI cut O3's price by about 80% and shipped GPT-4o after efficiency gains. Anthropic keeps the margin, never lowers prices, and offered T3 Chat only a 5% discount on a 3-month, $20k-per-month commitment.",
+      "kind": "point",
+      "topics": [
+        "ai-business",
+        "anthropic-models",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Anthropic",
+        "OpenAI",
+        "O3",
+        "GPT-4o"
+      ],
+      "claims": [
+        {
+          "t": 1779,
+          "text": "Anthropic never lowers prices when it makes models cheaper to run.",
+          "kind": "claim"
+        },
+        {
+          "t": 1779,
+          "text": "Anthropic offered a 5% discount only for committing to $20k a month for 3 months.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1847,
+      "end": 2073,
+      "title": "Run Claude through other clouds via OpenRouter",
+      "summary": "Anthropic partners with AWS (Trainium, Project Rainier, Bedrock) and Google Vertex to host Claude at the same price. OpenRouter shows Vertex at about 99.75% uptime, Bedrock looking poor, and Vertex sometimes 6 seconds faster to first token, so Theo says not to rely on Anthropic's own infrastructure.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "anthropic-models"
+      ],
+      "things": [
+        "AWS",
+        "Amazon Bedrock",
+        "Trainium 2",
+        "Project Rainier",
+        "Google Vertex",
+        "OpenRouter",
+        "Claude 3.5 Haiku",
+        "Claude Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 1984,
+          "text": "Anthropic requires cloud partners to charge the same price as its own API.",
+          "kind": "claim"
+        },
+        {
+          "t": 2029,
+          "text": "Developers using Anthropic models should route through a layer like OpenRouter instead of relying on Anthropic's infrastructure.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2073,
+      "end": 2207,
+      "title": "How OpenRouter makes money",
+      "summary": "Theo has no financial relationship with OpenRouter. It processes up to 110 billion Sonnet 4 tokens a day, likely earns an 8-10% volume discount as margin, and charges 5% on credits and on bring-your-own-key usage; Anthropic cutting off customers like Windsurf only sends them to other providers.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "ai-business"
+      ],
+      "things": [
+        "OpenRouter",
+        "Anthropic",
+        "Windsurf",
+        "OpenAI",
+        "T3 Chat",
+        "Claude Sonnet 4"
+      ],
+      "claims": [
+        {
+          "t": 2094,
+          "text": "OpenRouter can push upwards of 110 billion tokens a day through Claude Sonnet 4.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2207,
+      "end": 2431,
+      "title": "Sonnet 4 bug and the botched Opus fix",
+      "summary": "Opus quality failure was confirmed August 25, fixed around August 28, acknowledged August 30. A separate bug degraded a small percentage of Sonnet 4 requests from August 5 to September 4, worsening from August 29 around the Opus fix, and another hit some Haiku and Sonnet requests; Theo reads the vague wording as minimizing.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Opus 4.1",
+        "Claude Sonnet 4",
+        "Claude Haiku",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2252,
+          "text": "Anthropic did not intentionally make the models dumber.",
+          "kind": "claim"
+        },
+        {
+          "t": 2342,
+          "text": "Anthropic's attempt to fix the Opus bug worsened a separate Sonnet 4 bug.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2431,
+      "end": 2587,
+      "title": "OpenAI's transparency about GPT-5 issues",
+      "summary": "Sam Altman publicly said GPT-5 seemed dumber because the auto switcher broke for part of a day. Theo calls OpenAI weirdly transparent and says Anthropic stays opaque, and its only upside is avoiding the reputation hit T3 Chat still suffers from its outages.",
+      "kind": "point",
+      "topics": [
+        "openai-models",
+        "anthropic-models"
+      ],
+      "things": [
+        "OpenAI",
+        "Sam Altman",
+        "GPT-5",
+        "ChatGPT",
+        "Anthropic",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2431,
+          "text": "GPT-5 is a very good model, especially for code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2587,
+      "end": 2790,
+      "title": "ChatGPT empty-response outage and resumable streams",
+      "summary": "Theo shows ChatGPT returning empty responses during an outage from 1:10 to 2:51 a.m., which OpenAI logged openly. He demos T3 Chat surviving a refresh mid-generation and guesses ChatGPT broke while flag-rolling out resumable streams.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "ChatGPT",
+        "OpenAI",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2744,
+          "text": "The ChatGPT outage was likely caused by a feature flag for resumable streams breaking response rendering.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2790,
+      "end": 2925,
+      "title": "Accusations, Cursor stake and four mistakes",
+      "summary": "People called complainers bots, and one said Theo couldn't be trusted because he is invested in Cursor, which he says benefits when Anthropic does well. He lists Anthropic's four mistakes: degrading quality, not noticing for days, making other models worse while fixing it, and disclosing only after resolution.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Cursor",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2879,
+          "text": "Anthropic must explain what caused the degradations before people can take its word.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2925,
+      "end": 3082,
+      "title": "Anthropic Weird Vibes backlash and demand for transparency",
+      "summary": "His Anthropic Weird Vibes video got 68.2% likes, his worst on the main channel, against a usual 95-98%. He owns the bad timing during GPT-5 launch but stands by the content and asks Anthropic to commit to transparency before he visits its office.",
+      "kind": "point",
+      "topics": [
+        "theo-channel",
+        "anthropic-models"
+      ],
+      "things": [
+        "Anthropic",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 2948,
+          "text": "The Anthropic Weird Vibes video has a 68.2% like ratio, his worst on the main channel.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3082,
+      "end": 3110,
+      "title": "Outro",
+      "summary": "Theo points people to T3 Chat for reliability and signs off.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 112,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Handles enterprise SSO, SAML and directory integrations with an admin portal link so customers' IT teams configure auth themselves."
+    },
+    {
+      "t": 2790,
+      "name": "Cursor",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He is invested in Cursor and says criticizing Anthropic hurts rather than helps that relationship."
+    }
+  ]
+}
