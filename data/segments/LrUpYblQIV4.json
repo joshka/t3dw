@@ -1,0 +1,669 @@
+{
+  "video": {
+    "id": "LrUpYblQIV4",
+    "title": "React is killing the web",
+    "url": "https://youtu.be/LrUpYblQIV4",
+    "date": "2025-10-05",
+    "duration": 4349,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "React's dominance"
+      },
+      {
+        "start": 63,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 177,
+        "title": "The default mindset"
+      },
+      {
+        "start": 273,
+        "title": "Technical foundations"
+      },
+      {
+        "start": 446,
+        "title": "Alternative approaches"
+      },
+      {
+        "start": 567,
+        "title": "Evaluating frameworks"
+      },
+      {
+        "start": 916,
+        "title": "Mental models and primitives"
+      },
+      {
+        "start": 1146,
+        "title": "Developer skill and performance"
+      },
+      {
+        "start": 1393,
+        "title": "Framework specifics"
+      },
+      {
+        "start": 1884,
+        "title": "The problem space"
+      },
+      {
+        "start": 2390,
+        "title": "API complexity and stability"
+      },
+      {
+        "start": 2519,
+        "title": "Hiring and ecosystem capture"
+      },
+      {
+        "start": 3131,
+        "title": "Web components and evolution"
+      },
+      {
+        "start": 3365,
+        "title": "Innovation and adoption curves"
+      },
+      {
+        "start": 3588,
+        "title": "Scheduling and the future"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Intro to Lauren's React-by-default post",
+      "summary": "React has become the default for web projects and AI tools, which some say slows innovation. Theo will react to Lauren's post plus responses including Ricky from the React team at Meta.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Lauren",
+        "Ricky"
+      ],
+      "claims": []
+    },
+    {
+      "start": 45,
+      "end": 178,
+      "title": "WorkOS sponsor read",
+      "summary": "Theo says rolling his own auth for T3 Chat was a mistake that cost them, possibly millions of dollars, and they are moving to WorkOS. The read covers the admin portal for enterprise SSO setup and free first million users.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat",
+        "OpenAI",
+        "Plaid",
+        "Vercel",
+        "FAL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 178,
+      "end": 274,
+      "title": "React wins by default, not merit",
+      "summary": "The article argues teams pick React by reflex and network effects, so Svelte, Solid and Qwik never get a fair evaluation. Theo agrees React is fine for most CRUD apps but constraints should prompt considering alternatives.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Svelte",
+        "Solid",
+        "Qwik"
+      ],
+      "claims": [
+        {
+          "t": 229,
+          "text": "React is fine as the core of most projects, including basic CRUD apps, but specific constraints justify other options.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 274,
+      "end": 453,
+      "title": "Virtual DOM, hooks and the React compiler",
+      "summary": "Theo explains how the virtual DOM diffs changes, contrasts it with Solid signals and Svelte's compiler, and pushes back on calling it pure overhead. He notes Cloudflare's dashboard outage came from a misused useEffect and that Vue and Svelte also build compilers.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Compiler",
+        "Svelte",
+        "Solid",
+        "Vue",
+        "Cloudflare",
+        "Rich Harris",
+        "Ryan Carniato"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Cloudflare's dashboard outage was caused by misuse of useEffect.",
+          "kind": "claim"
+        },
+        {
+          "t": 430,
+          "text": "Most other frameworks are building compilers too, so React's compiler is not uniquely a sign of a flawed model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 453,
+      "end": 587,
+      "title": "Innovation without adoption and Ripple",
+      "summary": "Theo argues external innovation still moves the industry because the React team watches it. He cites Ripple, Dominic's framework, as a showcase of patterns rather than a bid for adoption.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ripple",
+        "Dominic",
+        "Qwik",
+        "Svelte",
+        "Solid"
+      ],
+      "claims": [
+        {
+          "t": 521,
+          "text": "Ripple will probably never be heavily adopted, and that is not its goal.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 587,
+      "end": 814,
+      "title": "Criteria for picking a framework",
+      "summary": "Theo lists team familiarity, long-term viability, codebase scalability, performance ceiling, and standards and accessibility, criticizing Flutter web for breaking screen readers. React scores well on familiarity and maintenance, while Svelte arose from Rich Harris needing performant New York Times visualizations.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Flutter",
+        "Svelte",
+        "Rich Harris",
+        "New York Times",
+        "Meta"
+      ],
+      "claims": [
+        {
+          "t": 634,
+          "text": "Frameworks that render their own text layer, like Flutter for web, break accessibility tools for blind users.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 814,
+      "end": 926,
+      "title": "Who owns each framework tradeoff",
+      "summary": "Theo splits the criteria into those owned by your team, the framework team and the community. He notes one of the worst chat apps he used was a SvelteKit app and one of the best was React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "SvelteKit"
+      ],
+      "claims": []
+    },
+    {
+      "start": 926,
+      "end": 1143,
+      "title": "Alternative primitives and understanding your tools",
+      "summary": "Theo compares React's primitives to Convex replacing SQL for app development, saying alternative primitives are fine if you still understand what sits underneath. He argues you shouldn't use any tool, including AI, to do things you couldn't do without it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Convex",
+        "React",
+        "SQL",
+        "Uncle Bob",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1077,
+          "text": "Stop using tools that produce code you couldn't write or debug yourself.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1143,
+      "end": 1255,
+      "title": "Defaults attract the worst developers",
+      "summary": "Theo's hot take is that becoming the default means bad developers pile onto React, which shows its strength but discourages new frameworks. React as a replacement for primitives you already know is good, as a replacement for learning the web is bad.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1233,
+          "text": "Use frameworks, compilers and AI tools to skip work you've already learned, not to avoid learning.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1255,
+      "end": 1387,
+      "title": "JS framework benchmark caveats",
+      "summary": "The article cites Solid at 2-3x faster updates. Theo says the giant-table benchmark is unusual; React hooks with transitions are almost 10x slower than vanilla on swap rows but close on replacing all rows.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "JS Framework Benchmark",
+        "Solid",
+        "Svelte",
+        "React",
+        "Angular",
+        "Ryan Carniato"
+      ],
+      "claims": [
+        {
+          "t": 1343,
+          "text": "React with hooks and transitions is almost 10x slower than vanilla JS on the swap rows test but only slightly slower on replacing all rows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1387,
+      "end": 1545,
+      "title": "Svelte runes and bundle size claims",
+      "summary": "Theo says Svelte 5 runes fixed composability yet alienated many users who called it too React-like. He dismisses the 187KB to 9KB personal-site example, noting T3 Chat's multi-megabyte bundle would barely shrink without React.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Svelte",
+        "The Guardian",
+        "Swyx",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1524,
+          "text": "Swapping React for Svelte in T3 Chat would leave the bundle at multiple megabytes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1545,
+      "end": 1703,
+      "title": "Solid signals and Rich Harris",
+      "summary": "Theo credits Rich Harris with inspiring the channel and recalls being called the Svelte guy at Twitch. He explains Solid signals stop tracking when read inside untaken conditions, and his Twitch chat renderer performed nearly identically in Solid and React.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Solid",
+        "Svelte",
+        "Rich Harris",
+        "Twitch",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1657,
+          "text": "Append-heavy apps like a Twitch chat renderer perform about the same in Solid and React.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1703,
+      "end": 1838,
+      "title": "Qwik resumability versus hydration",
+      "summary": "Theo explains hydration mismatches, mostly from date and time, and Qwik serializing state into HTML like hibernation. He calls resumability overrated outside cases like instant add-to-cart on e-commerce.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Qwik",
+        "React",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1815,
+          "text": "Resumability mainly matters for e-commerce-style instant clicks; cached JS makes it matter less elsewhere.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1838,
+      "end": 2137,
+      "title": "Shrinking problem space explains low adoption",
+      "summary": "Theo argues alternatives lack adoption because remaining problems are small, since JS, Ajax, jQuery, React and TypeScript shrank the problem space. Going from 90% to 95% good enough feels minor, though people like Ryan Carniato fixate on the last 5%.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "jQuery",
+        "TypeScript",
+        "Ryan Carniato"
+      ],
+      "claims": [
+        {
+          "t": 2137,
+          "text": "Developers aren't stuck on React because it's the default; React reduced their problems enough that they stopped caring.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2137,
+      "end": 2272,
+      "title": "Cameras, keyboards and good-enough tools",
+      "summary": "Theo moved from a Lumix G7 to a disliked Sony FX30 to the Lumix S5IIX, then stopped caring about cameras; same with keyboards after the Vortex 3 and databases after Convex. Ryan notes expectations grow over time.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lumix S5IIX",
+        "Sony FX30",
+        "Lumix G7",
+        "Convex",
+        "Ryan Carniato"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2272,
+      "end": 2520,
+      "title": "When the article is right, React API surface",
+      "summary": "Lauren's teams need web apps to perform on mobile and Next.js bundles hurt, so the article applies there. Theo disputes that React's API is more complex, blames Cloudflare's outage on refusing React Query, and says all frameworks drift toward React's shape.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lauren",
+        "Next.js",
+        "Cloudflare",
+        "React Query",
+        "Solid",
+        "Svelte",
+        "Qwik"
+      ],
+      "claims": [
+        {
+          "t": 2450,
+          "text": "Cloudflare's outage was as much due to not adopting React Query as to React itself.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2520,
+      "end": 2676,
+      "title": "Network effects, bootcamps and education",
+      "summary": "Theo agrees React replacing web fundamentals in teaching is scary but says bootcamp grads don't steer the ecosystem. He moved to React from Ember for performance and argues you can't teach solutions before people feel the problem.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "React",
+        "Ember"
+      ],
+      "claims": [
+        {
+          "t": 2542,
+          "text": "Learn HTML and JS fundamentals before going deep on React.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2676,
+      "end": 2832,
+      "title": "Framework evaluation checklist and piloting",
+      "summary": "For T3 Chat, React may be fastest since its ecosystem supplies complex markdown rendering and syntax highlighting. Theo recalls piloting new tools on a 50-100 user Twitch moderation app before bringing wins to the main site.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "Twitch",
+        "Solid",
+        "GraphQL"
+      ],
+      "claims": [
+        {
+          "t": 2765,
+          "text": "Companies should pilot new frameworks on small internal apps and port wins to main products.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2832,
+      "end": 3128,
+      "title": "Ecosystem maturity, AI utilities and hiring",
+      "summary": "Theo agrees AI can write custom utilities replacing lodash, moment or date-fns. He hired an Ember intern and an Angular dev at Twitch who quickly shipped React, arguing fundamentals make switching easy and only-React knowledge doesn't transfer.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "lodash",
+        "Moment",
+        "date-fns",
+        "Twitch",
+        "Angular",
+        "Ember"
+      ],
+      "claims": [
+        {
+          "t": 2876,
+          "text": "AI coding assistants make it feasible to replace generic libraries like lodash and date-fns with app-specific code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3128,
+      "end": 3242,
+      "title": "Web components are not the answer",
+      "summary": "Theo rejects web components as a React alternative because they don't compose well, noting the Svelte, Solid and Qwik authors have all criticized them. He finds they add their own lock-in.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Web Components",
+        "Alex Russell"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3242,
+      "end": 3398,
+      "title": "React's backward compatibility and scale",
+      "summary": "Theo argues React is the most stable framework since original-era code runs in modern React, unlike Vue 2 to 3. Server components are harder to adopt because they must start at the root, and React beat jQuery on large codebases.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "React Server Components",
+        "Vue",
+        "Svelte",
+        "jQuery"
+      ],
+      "claims": [
+        {
+          "t": 3352,
+          "text": "React is the most stable framework in letting old and new code compose together.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3398,
+      "end": 3575,
+      "title": "Monoculture and the best devs defaulting",
+      "summary": "Theo credits Nicole at Chrome with bridging framework and browser teams. He wants average devs on good-enough defaults, and finds it scary that top devs now default to React too.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome",
+        "React",
+        "Lauren"
+      ],
+      "claims": [
+        {
+          "t": 3488,
+          "text": "Most developers should default to a good-enough tool while the best developers explore alternatives.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3575,
+      "end": 3881,
+      "title": "Adoption curve, Cursor and Copilot",
+      "summary": "Using YC's adoption curve, Theo says frameworks must win innovators first, not bootcamp students. Less than 2.5% of big React apps use server components; Copilot has 20 million users while Cursor is entering early majority; Svelte and Solid haven't left innovators.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "GitHub Copilot",
+        "Svelte",
+        "Solid",
+        "Y Combinator",
+        "React Server Components"
+      ],
+      "claims": [
+        {
+          "t": 3692,
+          "text": "Less than 2.5% of big React apps use server components.",
+          "kind": "claim"
+        },
+        {
+          "t": 3763,
+          "text": "Copilot has over 20 million users, roughly half of developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3881,
+      "end": 4065,
+      "title": "Ricky: scheduling, Fiber, Rust vs Go",
+      "summary": "Ricky says React rewrote itself with Fiber in 2017 to solve async scheduling. Theo compares this to people moving to Rust before trying concurrency, saying Go or better TypeScript is often better.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ricky",
+        "React Fiber",
+        "Rust",
+        "Go",
+        "TypeScript",
+        "Ryan Carniato"
+      ],
+      "claims": [
+        {
+          "t": 3994,
+          "text": "Evaluate concurrency before rewriting in Rust; Go often fits better.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 4065,
+      "end": 4291,
+      "title": "React's scheduling features and adoption",
+      "summary": "Ricky lists Suspense, transitions, Activity, View Transitions, SuspenseList, streaming SSR, selective hydration and RSC. Theo agrees scheduling matters at Facebook scale but says new features ask devs to think more, which the average dev won't.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ricky",
+        "React",
+        "Suspense",
+        "React Server Components",
+        "Facebook",
+        "React Conf"
+      ],
+      "claims": [
+        {
+          "t": 4246,
+          "text": "Rewriting Facebook in Solid or Svelte would not meaningfully improve its performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 4291,
+      "end": 4352,
+      "title": "Outro and Lauren shoutout",
+      "summary": "Theo thanks Lauren, recommends following him and his Progressive Complexity Manifesto, and asks if he's glazing React too hard.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lauren"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Rolling custom auth for T3 Chat cost them heavily; read claims WorkOS handles enterprise SSO via an admin portal, free for the first million users."
+    }
+  ]
+}
