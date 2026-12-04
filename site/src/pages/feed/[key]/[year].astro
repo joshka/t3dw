@@ -1,0 +1,25 @@
+---
+// One older year of the home feed as a full static page. The home page fetches each and appends its <main>; without
+// JS these are plain pages it links to. Out of search and search engines: the video pages carry the same digests.
+import Digest from "../../../components/Digest.astro";
+import Base from "../../../layouts/Base.astro";
+import { feedKey, feedYears, href } from "../../../lib/data";
+
+export const getStaticPaths = () => feedYears.map((y) => ({ params: { key: feedKey, year: y.year }, props: y }));
+const { year, months, count } = Astro.props;
+---
+
+<Base title={`${year} videos`} indexed={false}>
+  <h1>{year}, older videos <span class="month-count">{count} videos</span></h1>
+  <p class="hint"><a href={href("/")}>Back to the newest</a></p>
+  <div data-feed-part>
+    {
+      months.map(([month, vs]) => (
+        <Fragment>
+          <p class="month" id={`m-${vs[0].date.slice(0, 7)}`}>{month} <span class="month-count">{vs.length} videos</span></p>
+          {vs.map((v) => <Digest video={v} />)}
+        </Fragment>
+      ))
+    }
+  </div>
+</Base>

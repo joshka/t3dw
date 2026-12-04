@@ -1,5 +1,6 @@
 // Loads the pipeline's committed JSON (../data) at build time and joins it into what pages render.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 
@@ -176,3 +177,25 @@ export const mentionIndex = (() => {
   }
   return [...by.values()].sort((a, b) => a.m.name.localeCompare(b.m.name, "en", { sensitivity: "base" }));
 })();
+
+// The home feed, split for speed: the newest months render in the page, and each older year is its own static page,
+// fetched and appended straight after first paint (so the browser's find still covers everything) or followed as a
+// plain link without JS. Those pages live under a hash of everything that shapes them, so they can be cached as
+// immutable: a refresh re-fetches only the small home page.
+const monthOf = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+export const feedMonths = [...Map.groupBy(videos, (v) => monthOf(v.date))];
+const FIRST_VIDEOS = 30;
+let firstCount = 0;
+for (let seen = 0; firstCount < feedMonths.length && seen < FIRST_VIDEOS; firstCount++) seen += feedMonths[firstCount][1].length;
+export const feedFirst = feedMonths.slice(0, firstCount);
+export const feedYears = [...Map.groupBy(feedMonths.slice(firstCount), ([, vs]) => vs[0].date.slice(0, 4))].map(([year, months]) => ({
+  year,
+  months,
+  count: months.reduce((n, [, vs]) => n + vs.length, 0),
+}));
+const srcFiles = (dir: string): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? srcFiles(join(dir, e.name)) : [join(dir, e.name)]));
+const feedHash = createHash("sha256").update(JSON.stringify(videos)).update(JSON.stringify(topics));
+const SRC = resolve(process.cwd(), "src");
+for (const f of srcFiles(SRC).sort()) feedHash.update(f.slice(SRC.length)).update(readFileSync(f));
+export const feedKey = feedHash.digest("hex").slice(0, 12);

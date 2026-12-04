@@ -88,6 +88,9 @@ code{font-size:.9em}
 [data-nav]{position:relative;scroll-margin-top:1rem}
 [data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;background:var(--acc)}
 section.video.current::before{top:1.75rem;bottom:0}
+/* long feeds: skip layout and paint for videos far off screen; find-in-page still searches them. It goes on an
+   inner box because it clips, and the accent bar sits outside the section. auto remembers each height once seen. */
+section.video>.v-body{content-visibility:auto;contain-intrinsic-size:auto 420px}
 #keyhelp{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);background:var(--hover);border:1px solid var(--faint);
   color:var(--fg2);font-size:.85rem;padding:.5rem .9rem;border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 #keyhelp b{color:var(--fg);font-weight:600}
