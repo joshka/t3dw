@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import { href, shortDate, videos } from "../lib/data";
+
+const latest = videos.slice(0, 5);
+---
+
+<Base title="Not found" description="There's no page at this address.">
+  <article class="about">
+    <h1>Not found</h1>
+    <p>There's no page at this address. It may have moved, or the video may not have a digest yet.</p>
+    <p id="yt" hidden>If it's a video, it's still <a>on YouTube</a>.</p>
+    <p>Try <a href={href("/search/")}>search</a>, the <a href={href("/topics/")}>topics</a>, or one of the latest videos:</p>
+    <ul>
+      {latest.map((v) => <li><a href={href(`/v/${v.id}/`)}>{v.title}</a> <span class="hint">{shortDate(v.date)}</span></li>)}
+    </ul>
+  </article>
+  <script is:inline>
+    // A mistyped or not-yet-digested /v/<id>/ link still points at a real video.
+    const m = location.pathname.match(/\/v\/([\w-]{11})\/?$/);
+    if (m) {
+      const p = document.getElementById("yt");
+      p.querySelector("a").href = `https://www.youtube.com/watch?v=${m[1]}`;
+      p.hidden = false;
+    }
+  </script>
+</Base>
