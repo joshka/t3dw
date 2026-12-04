@@ -116,7 +116,7 @@ Regexes from `data/phrases.yaml` ("peace nerds", "I was wrong", ...) run over ev
 
 - `site/src/lib/data.ts` loads and joins everything in `data/`. Pages never read files themselves.
 - Pages:
-  - `/`: the feed, grouped by month with a timeline rail
+  - `/`: the feed, grouped by month with a timeline rail (loads in two parts, see below)
   - `/v/<id>/`: the digest plus the full segment outline
   - `/topics/` and `/topics/<slug>/`: the arc paragraph, then every dated moment
   - `/topics/` is grouped by company, then theme (`group:` in topics.yaml)
@@ -130,6 +130,22 @@ Regexes from `data/phrases.yaml` ("peace nerds", "I was wrong", ...) run over ev
 - `components/Digest.astro` and `components/Segment.astro` are shared by all of them.
 - `layouts/Base.astro` holds the chrome and the keyboard script (j/k, o, O, /, ?), described in `DIGEST-RULES.md`.
 - Every internal link goes through `href()`, so `BASE_PATH` can move the site into a subfolder.
+
+### How the home feed stays fast
+
+The feed has every digest on one page so the browser's find (Cmd+F) covers all of them. With 500+ videos that was 3.5 MB of HTML, and a refresh waited on downloading it and laying all of it out. Paging it would have broken Cmd+F, so it loads in two parts instead, and every video still ends up in the page:
+
+1. **The newest ~30 videos are in `/` itself** (whole months, about 320 KB), so the page draws almost at once. `feedFirst` in `lib/data.ts` picks them.
+2. **Each older year is its own static page, `/feed/<hash>/<year>/`** (`pages/feed/[key]/[year].astro`). `/` has a plain "Older: 2025" link to each. A script in `pages/index.astro` fetches every year straight after the first paint (all at once, not on scroll), takes the videos out of each page's `[data-feed-part]` and puts them where the link was. Without JS, or if a fetch fails, the links just work as links. The year pages are `noindex` and left out of Pagefind and the sitemap, because the video pages carry the same digests.
+3. **`<hash>` lets those pages be cached forever.** It is a hash of the videos, the topics and every file in `site/src` (`feedKey`), so it changes only when their content could. `site/public/_headers` serves `/feed/*` as `immutable`, like the hashed CSS: browsers don't even ask again on refresh, and only the small `/` is re-downloaded. Identical rebuilds give the same hash.
+4. **Off-screen videos skip layout.** `section.video > .v-body` has `content-visibility: auto` (`styles/digest.css`), so the browser lays out and paints a video only near the screen, but it is still real text that find-in-page searches. `contain-intrinsic-size: auto 420px` is the guessed height until a video has been drawn once. It sits on the inner `.v-body` because it clips, and the selected-video accent bar is drawn outside the section.
+
+Things that exist because of this, and break if removed:
+- **The `feed:more` event.** `index.astro` fires it when the older years are in. `Base.astro` (j/k list and click handlers) and the rail script (which sections to watch) rescan on it.
+- **Scroll restore on refresh.** The browser restores the scroll position before the older years arrive, when the page is still too short, so `index.astro` saves `scrollY` on `pagehide` and restores it once they are in (`history.scrollRestoration = "manual"`). A `#v-<id>` link to an older video is scrolled to then as well.
+- **Settling long jumps.** A j/k step or a rail link far down the page lands off target, because the videos above it take their real height as they render. `select()` in `Base.astro` jumps instantly when the target is more than three screens away and corrects for a few frames until it stays put.
+
+Worth knowing: Cloudflare currently sends no `ETag` or `Last-Modified` on HTML, so a refresh of `/` downloads it in full (320 KB) instead of getting a 304 "not modified" reply. If a refresh feels slow again, check that first (`curl -sI https://t3dw.joshka.net/`). The tuning knob is `FIRST_VIDEOS` in `lib/data.ts`.
 
 ## Hand-edited files
 
