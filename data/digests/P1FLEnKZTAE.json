@@ -1,0 +1,65 @@
+{
+  "id": "P1FLEnKZTAE",
+  "tldr": "Theo argues AI training data locks in React syntax, so no new framework will reach its adoption.",
+  "watch": "<b>Skim 5:42–25:13</b> for the argument, the opening is a car analogy and a sponsor",
+  "summary": "Theo claims React is the last framework that will reach its level of adoption, because AI models trained on huge amounts of React code keep writing React even in Solid or Elixir codebases. New features suffer too, since models don't know about them and old data outweighs new. He says the React compiler is how the React team keeps improving things without changing syntax, so JSX as written today is effectively complete. Python's growth despite bad tooling, and the 10 years Python 2 to 3 took, convinced him a move like that can't happen again. He says a framework would need a 10x win to displace React and he doesn't see one, and he hopes he's wrong.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "React is the car, data is the street.",
+      "text": "Once enough cars exist, street widths lock in and only car internals can change",
+      "detail": "A car 30% narrower with no downside still wouldn't change the streets, because too many cars already exist."
+    },
+    {
+      "t": 342,
+      "lead": "React has the most training data.",
+      "text": "A third of new developers start with React, and it dominates Stack Overflow questions",
+      "detail": "Laravel and Rails docs solve problems directly, so they produce less data. Data volume decides what AI recommends, not answer quality."
+    },
+    {
+      "t": 480,
+      "lead": "AI writes React even in Solid.",
+      "text": "Models fall back to React TypeScript in Solid and Elixir codebases",
+      "detail": "Solid looks so much like React that with maybe 100 Solid examples against 100,000 React ones, models assume it's React. He calls Solid a better framework in many ways."
+    },
+    {
+      "t": 615,
+      "lead": "New features get buried by old data.",
+      "text": "Every model missed Stripe's newer toggle to block duplicate subscriptions",
+      "detail": "Models don't show how old their data is, so a React syntax change would go unused. He expects React code in 10 years to look the same as today."
+    },
+    {
+      "t": 821,
+      "lead": "The React compiler is where change happens.",
+      "text": "An auto-memoizer now, it lets React add signals or new context behavior without syntax changes",
+      "detail": "AI gets worse further down the stack from JSX to bundler to runtime. Facebook also has too much React code to change syntax ([17:10](https://youtu.be/P1FLEnKZTAE?t=1030))."
+    },
+    {
+      "t": 1099,
+      "lead": "We never got JSX 2.0.",
+      "text": "He'd like class instead of className, as Solid already does",
+      "detail": ""
+    },
+    {
+      "t": 1146,
+      "lead": "Python 2 to 3 couldn't happen today.",
+      "text": "AI would keep autocompleting old syntax, so nobody would move",
+      "detail": "Python tooling is atrocious yet it keeps growing, which convinced him \"being good doesn't matter anymore.\" Mojo keeps existing syntax for this reason."
+    },
+    {
+      "t": 1353,
+      "lead": "Only a 10x win would displace React.",
+      "text": "React is about 90% right, AI writes the tedious parts, the compiler fixes the slow ones",
+      "detail": "He doesn't think we'll get another tRPC, Solid or React Hooks moment, and says innovation moves to orchestrating AI that writes code."
+    },
+    {
+      "t": 1536,
+      "lead": "He hopes he's wrong.",
+      "text": "Asks people to keep building new frameworks anyway",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
