@@ -1,0 +1,372 @@
+{
+  "video": {
+    "id": "mmjUlFIaNLE",
+    "title": "Firefox is hard to love",
+    "url": "https://youtu.be/mmjUlFIaNLE",
+    "date": "2025-02-11",
+    "duration": 1366,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of Firefox"
+      },
+      {
+        "start": 45,
+        "title": "T3 chat application sponsor"
+      },
+      {
+        "start": 134,
+        "title": "Firefox daily use issues"
+      },
+      {
+        "start": 223,
+        "title": "Dev tools and streaming bugs"
+      },
+      {
+        "start": 320,
+        "title": "WebRTC and quality issues"
+      },
+      {
+        "start": 455,
+        "title": "Browser market and standards"
+      },
+      {
+        "start": 659,
+        "title": "Analytics and user polls"
+      },
+      {
+        "start": 745,
+        "title": "CSS features and rendering"
+      },
+      {
+        "start": 809,
+        "title": "Gradient banding problems"
+      },
+      {
+        "start": 961,
+        "title": "Dithering and bug fixes"
+      },
+      {
+        "start": 1102,
+        "title": "Performance and battery life"
+      },
+      {
+        "start": 1210,
+        "title": "IndexedDB and stability"
+      },
+      {
+        "start": 1272,
+        "title": "Final thoughts on Zen"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 47,
+      "title": "Firefox frustration after leaving Arc",
+      "summary": "Theo credits Firefox for displacing Internet Explorer back in his school days, but says using Zen to replace Arc revived his disdain for Firefox. He promises to cover issues from fonts to broken gradients.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Zen",
+        "Arc",
+        "Internet Explorer"
+      ],
+      "claims": []
+    },
+    {
+      "start": 47,
+      "end": 130,
+      "title": "T3 Chat plug as mock sponsor",
+      "summary": "Theo shows off his own T3 Chat as a joke sponsor slot, demoing DeepSeek R1 via Hyperbolic and fast Llama responses. He says OpenAI models run faster through an Azure partnership and the plan costs $8 a month.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat",
+        "DeepSeek R1",
+        "Hyperbolic",
+        "Llama 3",
+        "Azure"
+      ],
+      "claims": [
+        {
+          "t": 118,
+          "text": "T3 Chat costs $8 a month and runs OpenAI models faster than OpenAI's own platform via Azure.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 130,
+      "end": 188,
+      "title": "Daily Firefox use confirms it is bad",
+      "summary": "Critics said Theo never used Firefox daily, so he did, and he now calls it atrocious. Zen is in good shape despite its Firefox base, but he keeps reaching for a Chromium browser for dev work.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Zen"
+      ],
+      "claims": [
+        {
+          "t": 140,
+          "text": "After using Firefox every day, Theo considers it unacceptable for real work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 188,
+      "end": 328,
+      "title": "Missing request body and no streaming in devtools",
+      "summary": "egoist, creator of tsup and ChatWise, found that a web standard Request has a readable stream body in Chrome but no body in Firefox. Theo demos that Firefox devtools cannot show an HTTP streamed response until it finishes, which makes debugging T3 Chat streams of 30 to 60 seconds impossible.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "egoist",
+        "tsup",
+        "ChatWise",
+        "T3 Chat",
+        "Firefox",
+        "Chrome",
+        "Zen"
+      ],
+      "claims": [
+        {
+          "t": 211,
+          "text": "Firefox omits the body on a web standard Request where Chrome exposes a readable stream.",
+          "kind": "claim"
+        },
+        {
+          "t": 283,
+          "text": "Firefox devtools have no support for viewing HTTP streaming responses as they arrive.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 328,
+      "end": 441,
+      "title": "WebRTC problems forced Ping to block Firefox",
+      "summary": "For Ping, his Zoom for streamers, Firefox lacked H.264 on Apple Silicon and could not change frame rate. When another caller sent above 30 FPS, Firefox leaked memory and crashed in 5 to 15 minutes, so Ping blocked Firefox instead of capping everyone at 30 FPS.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ping",
+        "Firefox",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 396,
+          "text": "Firefox leaked memory on every frame over 30 FPS in a call and crashed within 5 to 15 minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 441,
+      "end": 576,
+      "title": "Chrome's motives and Firefox lagging standards",
+      "summary": "Theo argues Google built Chrome to move the web forward, funds Mozilla, and ships open standards Firefox implements a third of the time, with Samsung Internet often ahead. A WebRTC chart shows Firefox dropping out at high resolutions and 60 FPS, so it cannot create a 1080p video track.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome",
+        "Firefox",
+        "Google",
+        "Samsung Internet",
+        "Google Meet"
+      ],
+      "claims": [
+        {
+          "t": 486,
+          "text": "Samsung Internet implements web standards faster than Firefox.",
+          "kind": "claim"
+        },
+        {
+          "t": 555,
+          "text": "Firefox cannot create a 1080p or 60 FPS video track for WebRTC.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 576,
+      "end": 811,
+      "title": "Firefox usage share vs what people claim",
+      "summary": "About 45 to 50% of viewers say they use Firefox, but channel data shows about 15%. Theo's analytics show T3 Chat at 16%, UploadThing about 12% and t3.gg 18%; a chat poll shows more Firefox users dislike it than Chrome users dislike Chrome.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Chrome",
+        "Safari",
+        "Plausible",
+        "T3 Chat",
+        "UploadThing",
+        "Quick Pic"
+      ],
+      "claims": [
+        {
+          "t": 648,
+          "text": "About 50% of viewers claimed Firefox but only about 15% actually use it.",
+          "kind": "claim"
+        },
+        {
+          "t": 742,
+          "text": "About 18% of t3.gg visitors use Firefox and see broken gradients and fonts.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 811,
+      "end": 929,
+      "title": "Container queries and view transitions missing",
+      "summary": "Firefox is the only major browser not pursuing CSS container queries and lacks Web Share and view transitions. Theo demos view transitions on his blog and Styx creator's site, then shows Firefox rendering half-missing text.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Samsung Internet",
+        "Styx"
+      ],
+      "claims": [
+        {
+          "t": 811,
+          "text": "Firefox is the only major browser not working on CSS container queries.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 929,
+      "end": 1117,
+      "title": "Gradient banding and 14-year-old bug",
+      "summary": "Firefox renders gradients as visible bands, so Theo's tutorial falls back to a plain background there, and claude.ai looks bad in Firefox. He reproduced it in the Tailwind playground and stock Firefox with hardware acceleration on; the dithering issue has been open 14 years.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Zen",
+        "Chrome",
+        "Claude",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 1095,
+          "text": "The Firefox bug to add dithering to gradients has been open for 14 years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1117,
+      "end": 1161,
+      "title": "Defending egoist against Firefox apologists",
+      "summary": "Theo says commenters defending Firefox's missing request body ignore the standard, while web standards people agree it is a bug. He backs egoist as being entirely right.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "egoist",
+        "Firefox"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1161,
+      "end": 1254,
+      "title": "Battery life tests and IndexedDB",
+      "summary": "On an M2 14-inch MacBook, Arc gave about 2 hours, Zen and Firefox about 4, Safari slightly more, and Chromium-based Vivaldi about 10. He concedes IndexedDB strictness in Firefox never broke T3 Chat.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Arc",
+        "Zen",
+        "Firefox",
+        "Safari",
+        "Vivaldi",
+        "T3 Chat",
+        "IndexedDB"
+      ],
+      "claims": [
+        {
+          "t": 1185,
+          "text": "Vivaldi gave about 10 hours of battery versus about 4 for Zen and Firefox and 2 for Arc.",
+          "kind": "claim"
+        },
+        {
+          "t": 1231,
+          "text": "T3 Chat worked fine in Firefox despite stricter IndexedDB transactions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1254,
+      "end": 1300,
+      "title": "Safari complaints and worse Firefox devtools",
+      "summary": "Safari's standards support is inexcusable but it renders gradients. Theo expected Firefox to be stable and its devtools good, yet after two exclusive weeks they were worse in every way.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Safari",
+        "Firefox",
+        "Zen"
+      ],
+      "claims": [
+        {
+          "t": 1277,
+          "text": "Firefox devtools were significantly worse than Chromium's in daily use.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1300,
+      "end": 1370,
+      "title": "Sticking with Zen, hoping Firefox improves",
+      "summary": "A week in he had to keep Vivaldi open for devtools. He will keep using Zen and hopes the attention pushes Firefox to fix long-standing issues.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Zen",
+        "Vivaldi",
+        "Firefox"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": []
+}
