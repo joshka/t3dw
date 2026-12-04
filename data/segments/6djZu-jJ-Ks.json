@@ -1,0 +1,355 @@
+{
+  "video": {
+    "id": "6djZu-jJ-Ks",
+    "title": "OpenAI might have just killed Claude",
+    "url": "https://youtu.be/6djZu-jJ-Ks",
+    "date": "2025-04-16",
+    "duration": 1319,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to OpenAI release"
+      },
+      {
+        "start": 73,
+        "title": "Exploring O3 and O4-mini"
+      },
+      {
+        "start": 202,
+        "title": "Pricing and value proposition"
+      },
+      {
+        "start": 298,
+        "title": "Benchmark performance analysis"
+      },
+      {
+        "start": 443,
+        "title": "Multimodal reasoning with images"
+      },
+      {
+        "start": 847,
+        "title": "Open-source Codex CLI"
+      },
+      {
+        "start": 1031,
+        "title": "Strategic acquisitions and goals"
+      },
+      {
+        "start": 1131,
+        "title": "Industry impact and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "o3 and o4-mini drop during React Miami",
+      "summary": "OpenAI released o3 and o4-mini while Theo was at React Miami. He frames the release as an attack on Anthropic's developer goodwill via a Claude Code alternative, a possible Windsurf purchase and a focus on tool calls, and offers a T3 Chat discount code in place of a sponsor.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o3",
+        "o4-mini",
+        "OpenAI",
+        "Anthropic",
+        "Claude Code",
+        "Windsurf",
+        "T3 Chat",
+        "React Miami"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "o4-mini is probably Theo's new favorite model ever.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 183,
+      "title": "Testing o4-mini in T3 Chat",
+      "summary": "o4-mini is already in T3 Chat; o3 is held back because of cost and might come as bring-your-own-key. On an Advent of Code 2021 day 3 Rust test it produces code as good as or better than o3-mini, while the API still hides reasoning and renamed parameters like temperature and max tokens.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o4-mini",
+        "o3",
+        "o3-mini",
+        "o1",
+        "o1 Pro",
+        "GPT-4.5",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "OpenAI still does not expose reasoning data over the API, which makes models feel slower.",
+          "kind": "claim"
+        },
+        {
+          "t": 137,
+          "text": "o3 has the same problems as o1: very slow and verbose.",
+          "kind": "claim"
+        },
+        {
+          "t": 162,
+          "text": "Theo breaks complex problems into small parts instead of trying to one-shot them with AI.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 183,
+      "end": 296,
+      "title": "o3 and o4-mini pricing versus competitors",
+      "summary": "o4-mini costs $1.10 per million input and $4.40 per million output tokens, the same as o3-mini, which is under half Gemini 2.5 Pro's output price and cheaper than GPT-4.1 and GPT-4o. o3 costs $10 in and $40 out, cutting prices relative to o1.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "o4-mini",
+        "o3-mini",
+        "o3",
+        "o1",
+        "Gemini 2.5 Pro",
+        "GPT-4.1",
+        "GPT-4o",
+        "DeepSeek R1",
+        "GPT-4.5"
+      ],
+      "claims": [
+        {
+          "t": 205,
+          "text": "There are very few cases for o3 now that o4-mini exists.",
+          "kind": "claim"
+        },
+        {
+          "t": 251,
+          "text": "o4-mini's price being exactly double DeepSeek R1 is intentional.",
+          "kind": "claim"
+        },
+        {
+          "t": 273,
+          "text": "OpenAI is fighting the price war more now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 296,
+      "end": 473,
+      "title": "Benchmarks from the livestream",
+      "summary": "OpenAI posted no benchmarks in the announcement, so Theo pulls them from the stream. o4-mini beats o3 on the math competition with Python, o3-high leads SWE-Lancer, both are well up on SWE-bench, and on the Aider polyglot diff test o3 has a clear gap over o4-mini.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o3",
+        "o4-mini",
+        "o3-mini",
+        "o1",
+        "Claude 3.5 Sonnet",
+        "SWE-Lancer",
+        "SWE-bench",
+        "Aider Polyglot",
+        "GPT-4.1"
+      ],
+      "claims": [
+        {
+          "t": 318,
+          "text": "For most tasks o4-mini should perform as well as or better than o3.",
+          "kind": "claim"
+        },
+        {
+          "t": 431,
+          "text": "There is little reason to use o3 at anything other than high reasoning effort.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 452,
+          "text": "OpenAI is focused on reducing cost per unit of intelligence.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 473,
+      "end": 634,
+      "title": "Thinking with images and tool use",
+      "summary": "o3 and o4-mini can crop, zoom and rotate images and search during their chain of thought, all via tools rather than separate models. Theo predicts OpenAI's coming open-weights reasoning model will be closer to o3-mini than GPT-4.1 nano, and notes image gen tools now work across models.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o3",
+        "o4-mini",
+        "o3-mini",
+        "GPT-4.1 nano",
+        "GPT-4o",
+        "GPT-4.5"
+      ],
+      "claims": [
+        {
+          "t": 518,
+          "text": "OpenAI's upcoming open model will be something close to o3-mini, not GPT-4.1 nano.",
+          "kind": "prediction"
+        },
+        {
+          "t": 540,
+          "text": "OpenAI's recent focus is almost entirely on tools and agentic workflows.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 634,
+      "end": 848,
+      "title": "Image reasoning examples and runaway tool calls",
+      "summary": "OpenAI's examples show the model flipping a sideways note to read a date, zooming into a bad photo of a problem, and solving a maze by writing Python to paint the path, with big multimodal benchmark jumps. Theo warns about very long chains, citing o3 making 600 tool calls and a Claude 3.7 Max prompt in Cursor costing him $8.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "o3",
+        "o4-mini",
+        "Claude 3.7 Sonnet",
+        "Cursor",
+        "Python"
+      ],
+      "claims": [
+        {
+          "t": 681,
+          "text": "Students will use image reasoning to cheat on homework heavily.",
+          "kind": "prediction"
+        },
+        {
+          "t": 804,
+          "text": "Models willing to make hundreds of tool calls will become a cost problem as tools get pricier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 848,
+      "end": 1028,
+      "title": "Codex CLI, an open source Claude Code",
+      "summary": "Codex is an Apache-licensed terminal coding agent that works with other models, while Claude Code's repo holds no code under a commercial license. It is written in TypeScript with Ink for the UI, and Theo urges OpenAI not to abandon JS if Ink performs badly, citing Cloudflare's Wrangler moving to Go and back.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "Ink",
+        "React",
+        "React Native",
+        "Wrangler",
+        "Cloudflare",
+        "Indent"
+      ],
+      "claims": [
+        {
+          "t": 938,
+          "text": "Codex will quickly become very popular because open source draws smart contributors.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1005,
+          "text": "If Codex has performance problems it should move off Ink, not off JavaScript.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1028,
+      "end": 1185,
+      "title": "Windsurf deal and OpenAI targeting Anthropic",
+      "summary": "OpenAI is reportedly in talks to buy Windsurf for about $3 billion. Theo argues developer goodwill is Anthropic's one remaining advantage, from Claude being good at code and tool calls, and OpenAI is using Codex, tool focus, an IDE and an open model to take it.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "OpenAI",
+        "Windsurf",
+        "Cursor",
+        "Anthropic",
+        "Claude",
+        "Claude Code",
+        "Gemini 2.5 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1028,
+          "text": "OpenAI is in talks to acquire Windsurf for about $3 billion.",
+          "kind": "claim"
+        },
+        {
+          "t": 1139,
+          "text": "OpenAI is spending money to destroy Anthropic's one real advantage, developer sentiment.",
+          "kind": "claim"
+        },
+        {
+          "t": 1163,
+          "text": "Gemini 2.5 Pro showed developers are willing to move off Claude.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1185,
+      "end": 1296,
+      "title": "OpenAI doing what Anthropic should",
+      "summary": "o3-mini and o4-mini match most Anthropic models at under a third of the price, OpenAI ships real open source tools, and its API is the one every provider copies. Theo says Anthropic is coasting, and notes GPT-4.1 and o4-mini drove users to T3 Chat with better margins than expected.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "o3-mini",
+        "o4-mini",
+        "GPT-4.1",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1185,
+          "text": "o3-mini and o4-mini are as good as nearly everything Anthropic has for under a third of the price.",
+          "kind": "claim"
+        },
+        {
+          "t": 1230,
+          "text": "Anthropic is coasting on developer goodwill without open sourcing or lowering prices.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1296,
+      "end": 1320,
+      "title": "Vacation joke and sign-off",
+      "summary": "Theo jokes that AGI just needs him to take a month-long vacation since releases land whenever he travels, then heads back to the conference.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "React Miami"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": []
+}
