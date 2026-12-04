@@ -7,8 +7,10 @@ interface Props {
   description?: string;
   /** Open Graph card path under the site, e.g. /og/v/<id>.png */
   image?: string;
+  /** Set on video pages: the upload date (YYYY-MM-DD), which makes the page an article for link previews */
+  published?: string;
 }
-const { title, description = "Unofficial digests of Theo's (t3.gg) YouTube videos.", image = "/og/site.png" } = Astro.props;
+const { title, description = "Unofficial digests of Theo's (t3.gg) YouTube videos.", image = "/og/site.png", published } = Astro.props;
 const ogImage = new URL(href(image), Astro.site).href;
 // One address per page: directory-style with a trailing slash, matching the built /dir/index.html files.
 const pathname = /\.\w+$|\/$/.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -42,7 +44,8 @@ const nav = [
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
     <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? "article" : "website"} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta property="og:site_name" content="t3;dw" />
     <meta property="og:title" content={title ?? "t3;dw"} />
     <meta property="og:description" content={description} />
@@ -51,6 +54,7 @@ const nav = [
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={image === "/og/site.png" ? "t3;dw: Theo's videos, digested" : title} />
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title ? `${title} · t3;dw` : "t3;dw"}</title>
   </head>
