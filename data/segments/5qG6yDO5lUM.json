@@ -1,0 +1,594 @@
+{
+  "video": {
+    "id": "5qG6yDO5lUM",
+    "title": "My current stack",
+    "url": "https://youtu.be/5qG6yDO5lUM",
+    "date": "2025-04-04",
+    "duration": 3625,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the stack"
+      },
+      {
+        "start": 64,
+        "title": "Sponsor message"
+      },
+      {
+        "start": 145,
+        "title": "High-level stack overview"
+      },
+      {
+        "start": 261,
+        "title": "T3 app philosophy"
+      },
+      {
+        "start": 431,
+        "title": "Frontend framework and auth"
+      },
+      {
+        "start": 595,
+        "title": "Analytics and project tools"
+      },
+      {
+        "start": 768,
+        "title": "Simplicity and server components"
+      },
+      {
+        "start": 1105,
+        "title": "Database and payments"
+      },
+      {
+        "start": 1266,
+        "title": "Database providers comparison"
+      },
+      {
+        "start": 1460,
+        "title": "Scaling and database choices"
+      },
+      {
+        "start": 1650,
+        "title": "Simplicity and Google Sheets"
+      },
+      {
+        "start": 1907,
+        "title": "State management tools"
+      },
+      {
+        "start": 2191,
+        "title": "TRPC and type safety"
+      },
+      {
+        "start": 2376,
+        "title": "Routing hacks in Next.js"
+      },
+      {
+        "start": 2632,
+        "title": "Framework stability"
+      },
+      {
+        "start": 2782,
+        "title": "Auth providers and packages"
+      },
+      {
+        "start": 3019,
+        "title": "Edge computing and microservices"
+      },
+      {
+        "start": 3217,
+        "title": "Environment variable validation"
+      },
+      {
+        "start": 3418,
+        "title": "Final thoughts on stack design"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 64,
+      "title": "Intro and history of the T3 stack",
+      "summary": "The channel began around the T3 stack, named for the letters after T in Theo. His last proper stack update was early 2023, and this one covers what he uses now and which parts he would not recommend.",
+      "kind": "intro",
+      "topics": [
+        "theo-channel",
+        "web-dev"
+      ],
+      "things": [
+        "T3 stack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 64,
+      "end": 143,
+      "title": "Blacksmith sponsor read",
+      "summary": "Blacksmith CI runners replace GitHub Actions runners with a one-line change. They use gaming CPUs for single-thread speed, co-located caching at 400 Mbps versus 100, 25 GB of cache versus GitHub's 10, and 3,000 free minutes a month.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "Clerk",
+        "GitHub Actions"
+      ],
+      "claims": [
+        {
+          "t": 72,
+          "text": "Blacksmith makes CI two times faster with a one-line change.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 143,
+      "end": 290,
+      "title": "Stack categories and why stacks are modular",
+      "summary": "He compares Pick Thing and T3 Chat across categories like front end framework, state, API layer, database, auth and hosting. Defaults are React, Tailwind, shadcn, Next.js, TypeScript and Vercel, but not every app needs every piece.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Pick Thing",
+        "T3 Chat",
+        "React",
+        "Tailwind",
+        "shadcn/ui",
+        "Next.js",
+        "Vercel",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 290,
+      "end": 404,
+      "title": "create-t3-app walkthrough",
+      "summary": "create-t3-app, built by the community and maintained by others including Julius, lets you pick TypeScript, Tailwind, tRPC, NextAuth, Prisma or Drizzle, and App Router. He still starts most Next.js apps with it, built around simplicity, modularity and full-stack type safety.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "create-t3-app",
+        "tRPC",
+        "NextAuth",
+        "Prisma",
+        "Drizzle",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 325,
+          "text": "He highly recommends using App Router in new create-t3-app projects.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 404,
+      "end": 540,
+      "title": "When React is needed: unduck vs Pick Thing",
+      "summary": "Unduck is vanilla TypeScript with inline HTML and no front-end library, because it needs no complex UI. Pick Thing is far more interactive and benefits from React.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "unduck",
+        "Pick Thing",
+        "React",
+        "Vite",
+        "Ben Davis"
+      ],
+      "claims": [
+        {
+          "t": 500,
+          "text": "Complex UIs benefit from a UI library, simple ones do not need one.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 540,
+      "end": 763,
+      "title": "Clerk auth and PostHog analytics",
+      "summary": "Clerk is still his easiest way to add auth to Next.js. PostHog is unpaid here and tracks per-user product behavior, unlike Plausible's anonymous page views; whether a project has PostHog shows whether he cares about it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "PostHog",
+        "Plausible",
+        "Vercel Analytics",
+        "Mixpanel",
+        "Amplitude",
+        "Google Analytics",
+        "QuickPic",
+        "Pick Thing"
+      ],
+      "claims": [
+        {
+          "t": 674,
+          "text": "Web page-view analytics and product analytics are different products, and user-specific apps need product analytics.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 763,
+      "end": 1105,
+      "title": "Marker Thing has no database",
+      "summary": "Marker Thing chops 8-hour streams into topics using only server components, Clerk credentials and the Twitch API, with no database, in about 1,200 lines. He ranks his apps by complexity from unduck through Marker Thing, Pick Thing, T3 Chat, to UploadThing.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Marker Thing",
+        "Twitch",
+        "Clerk",
+        "tRPC",
+        "Pick Thing",
+        "T3 Chat",
+        "UploadThing",
+        "Julius",
+        "Mark"
+      ],
+      "claims": [
+        {
+          "t": 1000,
+          "text": "He reached the simple Marker Thing design only after writing it more complex three times and trimming.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1105,
+      "end": 1267,
+      "title": "Pick Thing code and Stripe advice",
+      "summary": "Pick Thing's dashboard prefetches via tRPC and React Query to batch data loading. He would gut its Stripe subscription modeling and recommends syncing Stripe data to a KV store instead of a relational database.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Pick Thing",
+        "tRPC",
+        "React Query",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 1230,
+          "text": "Stripe is still preferable to alternatives, but sync its data to a KV store rather than your main database.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1267,
+      "end": 1521,
+      "title": "PlanetScale, Turso and Upstash history",
+      "summary": "PlanetScale killed its free tier, so small projects moved to Turso, which he now distrusts after a bug serving other users' S3 backups and a wipe of AWS users' databases. T3 Chat started on Redis via Upstash and moved to PlanetScale when per-user storage grew.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "PlanetScale",
+        "Turso",
+        "Upstash",
+        "Redis",
+        "T3 Chat",
+        "UploadThing"
+      ],
+      "claims": [
+        {
+          "t": 1440,
+          "text": "Don't gamble on your database provider.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1521,
+      "end": 1657,
+      "title": "Prisma Postgres and Convex",
+      "summary": "Both sponsor him; Prisma Postgres is how he would do Postgres, though he rarely uses Postgres. Convex runs your queries on its infra for live updates, and he could move T3 Chat there if its local sync story matures.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Prisma Postgres",
+        "Convex",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1595,
+          "text": "T3 Chat could move to Convex if Convex improves local sync and caching.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1657,
+      "end": 1910,
+      "title": "Simplicity principle and Google Sheets as DB",
+      "summary": "His rule is start simple, add complexity when necessary, and regularly reflect to delete it. Google Sheets fails as a simple database because its API and auth are terrible; he moved Will Osman's hiring board to Notion after two hours.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Google Sheets",
+        "Notion",
+        "Will Osman",
+        "Mark",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1694,
+          "text": "The only thing that actually scales is simplicity.",
+          "kind": "claim"
+        },
+        {
+          "t": 1860,
+          "text": "AI making replacement easier may push the industry to overcorrect toward replacing over patching.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1910,
+      "end": 2195,
+      "title": "State management options and Page Theo app",
+      "summary": "He lists React Query, server components, Jotai, Zustand, Legend State and Dexie, and nearly always regrets skipping React Query. His Page Theo app, which phones him when new models drop, is all server components plus a KV and Twilio; Dexie powers T3 Chat's IndexedDB storage.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Query",
+        "Jotai",
+        "Zustand",
+        "Legend State",
+        "Dexie",
+        "Twilio",
+        "Lovable",
+        "v0",
+        "Claude",
+        "Cursor",
+        "T3 Chat",
+        "Ping"
+      ],
+      "claims": [
+        {
+          "t": 1985,
+          "text": "If you can build the core of an app with server components without anything scary, you should.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2180,
+          "text": "If you store more than 10 MB of data on the client you probably need Dexie.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2195,
+      "end": 2384,
+      "title": "tRPC and the new React Query integration",
+      "summary": "Pick Thing and T3 Chat both had tRPC added after he regretted leaving it out; T3 Chat's server actions were gutted. The new tRPC integration generates React Query options, and command-clicking jumps from client to backend procedure.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "React Query",
+        "T3 Chat",
+        "Pick Thing",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 2210,
+          "text": "tRPC is still the only sane way to handle complex backend-frontend relationships.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2384,
+      "end": 2660,
+      "title": "React Router hacks inside Next.js",
+      "summary": "T3 Chat runs React Router client-side inside Next.js via a static app shell and config rewrites, with a custom header so tRPC routes aren't intercepted. Moving to TanStack Start or Remix is blocked on missing pieces, so Next is more stable for now.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React Router",
+        "TanStack Router",
+        "TanStack Start",
+        "Remix",
+        "Vinxi",
+        "Tanner Linsley",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 2614,
+          "text": "Next.js is currently more stable than the alternatives for his use case.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2660,
+      "end": 2780,
+      "title": "Backend, KV-first data and routers",
+      "summary": "He stays on Next.js and TypeScript. Start with a KV because moving from KV to SQL is easy while the reverse is not; Upstash has been great. He uses React Router v4 syntax from his 2018 Twitch days and waits on TanStack Start.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Upstash",
+        "React Router",
+        "Wouter",
+        "TanStack Router",
+        "Elixir"
+      ],
+      "claims": [
+        {
+          "t": 2668,
+          "text": "Use a good KV store for as long as reasonable before moving to SQL.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2780,
+      "end": 2990,
+      "title": "Auth choices: Clerk, WorkOS and OpenAuth",
+      "summary": "Clerk is his default; WorkOS is the likely choice for enterprise SSO. T3 Chat uses OpenAuth from SST, a 20-line Cloudflare worker writing to Workers KV, keeping users out of his database and auth off the request path.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Clerk",
+        "WorkOS",
+        "OpenAuth",
+        "SST",
+        "Dax",
+        "Cloudflare",
+        "T3 Chat",
+        "Okta"
+      ],
+      "claims": [
+        {
+          "t": 2945,
+          "text": "Use Clerk if you can, OpenAuth if you have specific performance or separation needs.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2990,
+      "end": 3267,
+      "title": "pnpm, Node and Cloudflare image service",
+      "summary": "He uses pnpm because Bun struggles with monorepos, and Node as runtime. Pick Thing's background removal runs in a Cloudflare image service that generates on first render, removing state; he goes to great lengths to keep a single source of truth.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "pnpm",
+        "Bun",
+        "Node.js",
+        "Cloudflare",
+        "Pick Thing",
+        "Luke (LTT)"
+      ],
+      "claims": [
+        {
+          "t": 3127,
+          "text": "Every additional place data lives multiplies the surface area for problems.",
+          "kind": "claim"
+        },
+        {
+          "t": 3242,
+          "text": "Start with a monolith and split out microservices once you've rebuilt and see the boundaries.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3267,
+      "end": 3425,
+      "title": "UploadThing, Drizzle and T3 Env",
+      "summary": "Nearly all his services use UploadThing, and Drizzle is his ORM with Prisma catching up. T3 Env, made by Julius, validates env vars with Zod at build; missing env vars caused half of create-t3-app support tickets, and T3 Env is now more popular than create-t3-app.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "UploadThing",
+        "Drizzle",
+        "Prisma",
+        "T3 Env",
+        "Zod",
+        "Julius",
+        "Tanner Linsley"
+      ],
+      "claims": [
+        {
+          "t": 3395,
+          "text": "Validate your environment variables, ideally with T3 Env.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 3425,
+      "end": 3539,
+      "title": "Stack as expanding circle of complexity",
+      "summary": "His stack grows by adding parts as needs grow; T3 Chat still uses Upstash Redis for rate limiting and Stripe state alongside SQL. Moving simple to complex is easy, complex to simple is a rewrite.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Upstash",
+        "Redis",
+        "T3 Chat",
+        "Tailwind",
+        "Material UI",
+        "shadcn/ui"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3539,
+      "end": 3640,
+      "title": "Servers and closing advice",
+      "summary": "He avoids traditional servers; UploadThing's AWS servers are run by Julius and Mark, and nearly every UploadThing outage in the past year came from servers. Keep it simple and delete aggressively.",
+      "kind": "outro",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "UploadThing",
+        "AWS",
+        "Julius",
+        "Mark",
+        "Vercel"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 64,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "One-line runner change for roughly 2x faster CI, gaming CPUs, 25 GB co-located cache, 3,000 free minutes monthly."
+    }
+  ]
+}
