@@ -1,0 +1,343 @@
+{
+  "video": {
+    "id": "eBy6LJvv8B0",
+    "title": "Is full stack even real anymore?",
+    "url": "https://youtu.be/eBy6LJvv8B0",
+    "date": "2025-05-14",
+    "duration": 1896,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to frameworks"
+      },
+      {
+        "start": 31,
+        "title": "CodeRabbit sponsor segment"
+      },
+      {
+        "start": 192,
+        "title": "Defining full-stack concepts"
+      },
+      {
+        "start": 483,
+        "title": "The impact of framework design"
+      },
+      {
+        "start": 719,
+        "title": "Comparative framework analysis"
+      },
+      {
+        "start": 815,
+        "title": "Spectrum of stack ownership"
+      },
+      {
+        "start": 1200,
+        "title": "Unix philosophy and scaling"
+      },
+      {
+        "start": 1612,
+        "title": "Redefining full-stack terminology"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Full stack frameworks differ fundamentally",
+      "summary": "Laravel, Rails, Next.js, TanStack Start and SolidStart all get called full stack but differ in what they do and how much control they take; batteries included undersells the gap.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Laravel",
+        "Rails",
+        "Next.js",
+        "TanStack Start",
+        "SolidStart",
+        "React",
+        "Angular"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 190,
+      "title": "CodeRabbit sponsor read",
+      "summary": "CodeRabbit reviews WIP pushes automatically and shows comments inline in the editor via the GitHub VS Code extension. Theo says 90%+ of comments are worth acting on and it has stopped a dozen or two bugs; $12/month, pro $24.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "GitHub",
+        "VS Code",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 134,
+          "text": "After some back and forth, over 90% of CodeRabbit's comments are changes the team should make.",
+          "kind": "claim"
+        },
+        {
+          "t": 156,
+          "text": "Theo would pay $300 a month for CodeRabbit if he had to.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 190,
+      "end": 337,
+      "title": "Flask vs Django as the split",
+      "summary": "Most ecosystems have one main framework (Phoenix, Rails, Laravel), but Python's Flask and Django show the divide: Django's init generates a full project with database setup, Flask is a route returning HTML.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Flask",
+        "Django",
+        "FastAPI",
+        "Phoenix",
+        "Rails",
+        "Laravel",
+        "WordPress"
+      ],
+      "claims": []
+    },
+    {
+      "start": 337,
+      "end": 519,
+      "title": "Full stack vs fuller stack, middleware, MVC",
+      "summary": "Full stack means backend plus frontend working together; fuller stack adds database, auth, middleware and API generation. Next.js misnamed its global middleware, NestJS leans batteries included with decorators, and fuller stack frameworks tend to imply MVC.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "NestJS",
+        "tRPC",
+        "Laravel",
+        "Rails"
+      ],
+      "claims": [
+        {
+          "t": 407,
+          "text": "Next.js should not have named its middleware feature middleware because the term means per-route layers elsewhere.",
+          "kind": "claim"
+        },
+        {
+          "t": 519,
+          "text": "Theo wants fuller stack frameworks that don't imply MVC.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 519,
+      "end": 813,
+      "title": "Diagram placing frameworks on two axes",
+      "summary": "Theo plots frameworks by frontend vs backend priority and minimal vs batteries included: Next.js minimal and frontend-heavy, Laravel batteries included with Livewire and Inertia, Rails far backend, Django vs Flask, and Phoenix with LiveView.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Laravel",
+        "Livewire",
+        "Inertia",
+        "Rails",
+        "Django",
+        "Flask",
+        "Express",
+        "Phoenix",
+        "Elixir",
+        "LiveView",
+        "tRPC",
+        "GraphQL",
+        "Stripe"
+      ],
+      "claims": [
+        {
+          "t": 564,
+          "text": "Next.js's minimal primitives enabled innovation like tRPC and better auth libraries.",
+          "kind": "claim"
+        },
+        {
+          "t": 609,
+          "text": "Laravel's happy path works most of the time but gets painful when its tools don't fit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 813,
+      "end": 972,
+      "title": "Why people disagree on full stack",
+      "summary": "People define full stack by different axes, so claims that Laravel is real full stack and Next isn't reflect which box they draw. Projects like Blitz.js, Epic Stack and create-t3-app add batteries around minimal frameworks.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Laravel",
+        "Blitz.js",
+        "Epic Stack",
+        "Remix",
+        "create-t3-app",
+        "Prisma",
+        "React Query",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 972,
+      "end": 1173,
+      "title": "Coverage circles and swappable pieces",
+      "summary": "Laravel covers auth, queuing, database and payments while Next.js covers frontend and backend, leaving choices like Clerk, Drizzle, Prisma, Supabase, Stripe, Trigger.dev, Inngest or Kafka. More control means more decisions and risk of deprecated dependencies.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Laravel",
+        "Next.js",
+        "Blitz.js",
+        "Clerk",
+        "Drizzle",
+        "Prisma",
+        "Supabase",
+        "Stripe",
+        "Trigger.dev",
+        "Netlify",
+        "Inngest",
+        "Kafka",
+        "Livewire",
+        "Inertia",
+        "Vue"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1173,
+      "end": 1359,
+      "title": "Unix philosophy and JS composability",
+      "summary": "Theo polls chat on whether full stack implies an ORM and ties JS's many dependencies to Unix philosophy, citing a fresh Ubuntu desktop at 1,500 to 2,000 packages and minimal server at 300 to 400.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ubuntu",
+        "Claude",
+        "Linux",
+        "Rust",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 1313,
+          "text": "JavaScript is the most Unix-pilled language, with Rust close behind.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1359,
+      "end": 1537,
+      "title": "Complexity should scale with the problem",
+      "summary": "The best tools make codebase complexity scale with problem complexity; a fresh Laravel app has far more files than Next. In a Laravel app, tweet edit permissions were split across routes, permissions, models and controllers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Laravel",
+        "Next.js",
+        "Inertia"
+      ],
+      "claims": [
+        {
+          "t": 1382,
+          "text": "The best tools are ones where codebase complexity scales relative to the complexity of the problem.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1537,
+      "end": 1628,
+      "title": "T3 stack and adding pieces on demand",
+      "summary": "Theo refused a T3 template repo so blogs wouldn't ship auth and databases; create-t3-app lets you pick. He wants commands like a v0 add clerk or add UploadThing for Next.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "create-t3-app",
+        "v0",
+        "Clerk",
+        "UploadThing",
+        "Laravel",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1604,
+          "text": "Next and Laravel will grow more similar, especially if Laravel ever drops MVC.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1628,
+      "end": 1765,
+      "title": "Bare metal to users spectrum",
+      "summary": "A second spectrum runs bare metal, database, services, client APIs, frontend framework, design system, users. Convex spans database to client APIs, Laravel covers part, Next.js just a slice, so no single term fits.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Laravel",
+        "Next.js",
+        "Material UI"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1765,
+      "end": 1897,
+      "title": "Retiring full stack, naming ideas",
+      "summary": "Theo wants to retire full stack, weighing center stack, web stack and BF stack; he has used full stack for anything touching backend and frontend, calls himself a backend dev who moved to frontend, and asks for better terms.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Rails"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviews his WIP pushes inline in the editor; 90%+ comments useful, avoided a dozen or two bugs, $12/month he'd pay even at $300."
+    }
+  ]
+}
