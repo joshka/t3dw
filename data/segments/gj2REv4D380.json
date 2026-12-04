@@ -1,0 +1,336 @@
+{
+  "video": {
+    "id": "gj2REv4D380",
+    "title": "The CSS \"function\" proposal is WILD (I think I like it?)",
+    "url": "https://youtu.be/gj2REv4D380",
+    "date": "2025-02-16",
+    "duration": 1158,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The future of CSS"
+      },
+      {
+        "start": 31,
+        "title": "Deploying apps with Sevalla"
+      },
+      {
+        "start": 118,
+        "title": "Introduction to CSS functions"
+      },
+      {
+        "start": 284,
+        "title": "Cascading and browser issues"
+      },
+      {
+        "start": 341,
+        "title": "Comparing Tailwind and CSS"
+      },
+      {
+        "start": 444,
+        "title": "Function power and potential"
+      },
+      {
+        "start": 500,
+        "title": "Compiler challenges"
+      },
+      {
+        "start": 575,
+        "title": "Understanding function scope"
+      },
+      {
+        "start": 651,
+        "title": "Dependency injection in CSS"
+      },
+      {
+        "start": 766,
+        "title": "Composability and debugging"
+      },
+      {
+        "start": 848,
+        "title": "Function hierarchy examples"
+      },
+      {
+        "start": 922,
+        "title": "List math and practical use"
+      },
+      {
+        "start": 964,
+        "title": "Preventing recursive cycles"
+      },
+      {
+        "start": 1040,
+        "title": "Execution model and returns"
+      },
+      {
+        "start": 1102,
+        "title": "Future of CSS and wrapping up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 23,
+      "title": "CSS is getting functions",
+      "summary": "CSS got variables recently and now has actual functions coming, which Theo plans to read through.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS"
+      ],
+      "claims": []
+    },
+    {
+      "start": 23,
+      "end": 114,
+      "title": "Sponsor read for Sevalla deployment platform",
+      "summary": "Sevalla deploys apps in PHP, Rails, Go and other stacks across Google Cloud and Cloudflare, with auto deploys, preview builds per pull request and environment promotion. Theo deployed a full-stack Laravel app with Cloudflare DDoS protection, and the link gives $50 of credit.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Sevalla",
+        "Laravel",
+        "Cloudflare",
+        "Google Cloud",
+        "Vercel"
+      ],
+      "claims": []
+    },
+    {
+      "start": 114,
+      "end": 206,
+      "title": "Chrome prototyping CSS custom functions",
+      "summary": "Chrome is prototyping functions from the CSS Mixins spec in Chrome Canary. A custom function is an advanced custom property that computes its value from parameters, shown with a --negate function that multiplies a value by -1.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chrome",
+        "Chrome Canary",
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 136,
+          "text": "CSS functions are an upcoming feature that can only be tried in Chrome Canary for now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 206,
+      "end": 319,
+      "title": "Light-dark function and result ordering",
+      "summary": "A light-dark function takes both values and picks one based on the browser's color scheme preference. Theo dislikes that later result declarations override earlier ones instead of returning early, and calls cascading a fundamental design failure.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Tailwind v4",
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 276,
+          "text": "Having different order-of-events models in HTML, CSS and JS is annoying to switch between in one codebase.",
+          "kind": "claim"
+        },
+        {
+          "t": 298,
+          "text": "Cascading is a fundamental failure of design in CSS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 319,
+      "end": 436,
+      "title": "Light-dark demo versus shadcn variables",
+      "summary": "Theo runs the light-dark example in Chrome Canary, swapping background, font weight and color by scheme. Today shadcn-style codebases redefine every variable separately for dark mode, which made adding light mode to T3 Chat harder.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "design-and-ui"
+      ],
+      "things": [
+        "Chrome Canary",
+        "Tailwind",
+        "shadcn/ui",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 414,
+          "text": "Colors defined outside the shared variables made adding light mode to T3 Chat much harder, which CSS functions would solve.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 436,
+      "end": 547,
+      "title": "Parameterized properties, inheritance and return types",
+      "summary": "Custom properties are fixed where defined, while functions are parameterized and can inherit values from properties in scope. Functions can declare optional return types, and duplicate parameter names make a function invalid.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 480,
+          "text": "Inheritance of in-scope custom properties is the first thing that makes cascading feel useful to Theo.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 547,
+      "end": 593,
+      "title": "Work ahead for CSS compilers",
+      "summary": "Tailwind v4 is effectively a rewrite around Lightning CSS, and tools like Lightning CSS, esbuild and cssnano will need significant work to support CSS functions.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Lightning CSS",
+        "Tailwind v4",
+        "esbuild",
+        "cssnano"
+      ],
+      "claims": [
+        {
+          "t": 547,
+          "text": "CSS functions will make life much harder for Rust-based CSS compilers like Lightning CSS.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 593,
+      "end": 808,
+      "title": "Call stack scoping of function variables",
+      "summary": "Results are type-checked at substitution, and inner functions can read locals and arguments from outer functions higher in the call stack. Theo compares it to dependency injection without the injection and expects composable styles but hard debugging.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "CSS",
+        "Tailwind"
+      ],
+      "claims": [
+        {
+          "t": 785,
+          "text": "CSS functions will make debugging styles hell, though debugging styles is already hell.",
+          "kind": "prediction"
+        },
+        {
+          "t": 808,
+          "text": "Functions reading properties from the element will make style composability significantly better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 808,
+      "end": 924,
+      "title": "Alice blue origin and argument override hierarchy",
+      "summary": "The color name Alice blue references Alice Roosevelt Longworth, and rebeccapurple honors Eric Meyer's daughter. An add-ABC example shows passed arguments overriding outer values and locals overriding arguments.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Eric Meyer"
+      ],
+      "claims": [
+        {
+          "t": 830,
+          "text": "Alice blue is a stupid named color to include in CSS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 924,
+      "end": 1043,
+      "title": "Lists, math functions and banned recursion",
+      "summary": "Functions can take lists and combine them with built-in max and calc, which should fix layout height bugs. Recursion is forbidden even through unreachable branches like an unknown media feature, and a confusing baz example shows repeated calls.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "CSS"
+      ],
+      "claims": [
+        {
+          "t": 946,
+          "text": "Firefox will lag behind on supporting CSS functions for a while.",
+          "kind": "prediction"
+        },
+        {
+          "t": 969,
+          "text": "CSS functions disallow recursion, erroring even when the recursive branch can never be hit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1043,
+      "end": 1136,
+      "title": "Spec examples and no early return",
+      "summary": "Half of spec examples exist to give browser builders for Firefox, Chrome, Safari and Ladybird edge cases. Later result declarations win, so a media query result followed by a default always resolves to the default.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Firefox",
+        "Chrome",
+        "Safari",
+        "Ladybird",
+        "JavaScript"
+      ],
+      "claims": [
+        {
+          "t": 1112,
+          "text": "Early return is impossible in CSS functions, so the winning result must be at the bottom.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1136,
+      "end": 1160,
+      "title": "Verdict on CSS functions",
+      "summary": "Theo sees a lot of benefit and a handful of footguns, and expects the outcome to land somewhere between huge and not shipping.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 23,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He deployed a full-stack Laravel app on Google Cloud with Cloudflare DDoS protection and auto deploys; link offers $50 credit."
+    }
+  ]
+}

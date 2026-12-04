@@ -1,0 +1,59 @@
+{
+  "id": "gj2REv4D380",
+  "tldr": "Chrome is prototyping CSS custom functions, and Theo likes them despite the footguns.",
+  "watch": "<b>Skim 3:26–15:24</b> for the light-dark demo and scoping rules",
+  "summary": "Chrome Canary has a prototype of custom functions from the CSS Mixins spec. A function works like a custom property that computes its value from parameters, as in a --negate function that multiplies a value by -1. Theo ran a light-dark function in Canary that sets both values in one place, which shadcn-style codebases can't do today. Functions can read locals and arguments from callers higher up the call stack, take lists, and declare return types, but recursion is banned and later result declarations override earlier ones with no early return. He sees a lot of benefit and a handful of footguns, and expects the outcome to land somewhere between huge and never shipping.",
+  "points": [
+    {
+      "t": 136,
+      "lead": "Chrome is prototyping CSS functions.",
+      "text": "From the CSS Mixins spec, usable in Chrome Canary",
+      "detail": "A custom function is an advanced custom property that computes its value from parameters. The example --negate returns -1 times its argument. He wishes it were typed."
+    },
+    {
+      "t": 206,
+      "lead": "Light-dark in one function.",
+      "text": "Pass both values, the browser's color scheme picks one",
+      "detail": "His Canary demo swaps background, font weight and color by scheme ([6:07](https://youtu.be/gj2REv4D380?t=367)). shadcn codebases redefine every variable for dark mode, which made adding light mode to T3 Chat harder."
+    },
+    {
+      "t": 254,
+      "lead": "He dislikes the result ordering.",
+      "text": "Later result declarations override earlier ones instead of returning early",
+      "detail": "He says \"cascading in and of itself is a fundamental failure of design.\" The spec confirms a media query result followed by a default always resolves to the default ([18:32](https://youtu.be/gj2REv4D380?t=1112))."
+    },
+    {
+      "t": 457,
+      "lead": "Functions are parameterized properties.",
+      "text": "They inherit values in scope, take optional return types, reject duplicate parameter names",
+      "detail": ""
+    },
+    {
+      "t": 547,
+      "lead": "CSS compilers have work ahead.",
+      "text": "Lightning CSS, esbuild and cssnano will need significant changes",
+      "detail": "Tailwind v4 is effectively a rewrite built around Lightning CSS."
+    },
+    {
+      "t": 593,
+      "lead": "Inner functions see the caller's variables.",
+      "text": "Locals and arguments from functions higher in the call stack are accessible",
+      "detail": "He calls it dependency injection without the injection. He expects much better composability and much harder debugging."
+    },
+    {
+      "t": 853,
+      "lead": "Locals override arguments.",
+      "text": "In the add-ABC example, passed arguments beat outer values and locals beat both",
+      "detail": "Alice blue is named after Alice Roosevelt Longworth, and rebeccapurple honors Eric Meyer's daughter ([13:28](https://youtu.be/gj2REv4D380?t=808))."
+    },
+    {
+      "t": 924,
+      "lead": "Lists and math work, recursion doesn't.",
+      "text": "Lists combine with max and calc, recursion errors even through unreachable branches",
+      "detail": "He thinks this fixes layout height bugs like fitting a page under a top nav."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
