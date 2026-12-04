@@ -1,0 +1,59 @@
+{
+  "id": "vHFZFXtjKNE",
+  "tldr": "Radix is thinly maintained now, but shadcn code lives in your repo, so its Radix parts can be swapped out.",
+  "watch": "<b>Skim 9:45–23:40</b> for the Radix decline, Axiom's bugs and shadcn's response",
+  "summary": "CJ, a T3 app contributor who works at Axiom, posted that using shadcn/ui with Radix is a liability. Radix's maintainers mostly left after WorkOS acquired the team to build AuthKit, and the repo has 549 open issues and 104 open PRs. Chance is now maintaining it at WorkOS. Radix co-creator Colm Tuite agreed it's a liability and pointed people to Base UI. shadcn replied that production apps shouldn't switch component libraries. Theo agrees Radix is a liability, but because shadcn installs code into your repo, he sees it as a swappable layer and expects shadcn to move toward Base UI eventually.",
+  "points": [
+    {
+      "t": 168,
+      "lead": "shadcn hands you the source.",
+      "text": "It combines Tailwind, Radix behaviors and its own styles, but copies code into your repo",
+      "detail": "It also relies on packages like Sonner for toasts. Radix is the most important dependency."
+    },
+    {
+      "t": 289,
+      "lead": "WorkOS hired the Radix team for AuthKit.",
+      "text": "Radix started at Modulz, then WorkOS acquired the team, and most of them later left",
+      "detail": "Theo notes WorkOS sponsors him. The AuthKit work had limited scope and was done fairly quickly."
+    },
+    {
+      "t": 425,
+      "lead": "Base UI is the main successor.",
+      "text": "Built by Radix, Floating UI and Material UI people, with steady commits since 2024",
+      "detail": "React Aria is well maintained by Adobe. Ariakit is mostly Diego working alone, so its bus factor is a risk."
+    },
+    {
+      "t": 585,
+      "lead": "Radix contributions have nearly stopped.",
+      "text": "549 open issues, 104 open PRs, Chance now maintaining it at WorkOS",
+      "detail": "Co-creator Colm Tuite said of the headless libraries \"it's the last option I'd consider for any serious project\", and that Base UI was designed for easy migration from Radix."
+    },
+    {
+      "t": 767,
+      "lead": "Axiom hit Radix performance bugs.",
+      "text": "Maximum update depth errors with 50+ tooltips on a page, from useEffects without dependency arrays",
+      "detail": "The issue was closed unfixed early last year. Chance is now working on a fix. Axiom's UI renders millions of rows, such as 2.97 TB of Bluesky firehose events."
+    },
+    {
+      "t": 1013,
+      "lead": "shadcn says don't switch libraries.",
+      "text": "Radix is mature and battle tested, and switching just trades one set of bugs for another",
+      "detail": "His advice is to stick with Radix in production, consider Radix, React Aria or Ariakit for new projects, and keep an eye on Base UI. Theo agrees, but says unfixed bugs call for at least a fork or a successor."
+    },
+    {
+      "t": 1145,
+      "lead": "Base UI is still in beta.",
+      "text": "Theo expects shadcn to move to it with a codemod eventually",
+      "detail": "T3 Chat has heavily customized its shadcn code and would move pieces to Base UI if it hit these performance issues. Axiom is git-patching Radix for now."
+    },
+    {
+      "t": 1261,
+      "lead": "The component library is a swappable layer.",
+      "text": "shadcn calls itself an open abstraction, defaults and a CLI, like the T3 stack's modular pieces",
+      "detail": "Theo still worries about Chance as a single point of failure for Radix."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
