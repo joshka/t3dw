@@ -1,0 +1,538 @@
+{
+  "video": {
+    "id": "O-QS_Cp_zXg",
+    "title": "How JS ruined the web",
+    "url": "https://youtu.be/O-QS_Cp_zXg",
+    "date": "2025-07-20",
+    "duration": 3252,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 52,
+        "title": "Sponsor: Savala"
+      },
+      {
+        "start": 164,
+        "title": "Web Bloat Analysis"
+      },
+      {
+        "start": 288,
+        "title": "Complexity and Tools"
+      },
+      {
+        "start": 407,
+        "title": "Performance Perspectives"
+      },
+      {
+        "start": 569,
+        "title": "Loading Strategies"
+      },
+      {
+        "start": 668,
+        "title": "Rendering Trade-offs"
+      },
+      {
+        "start": 865,
+        "title": "Web Evolution"
+      },
+      {
+        "start": 1033,
+        "title": "JavaScript Backend"
+      },
+      {
+        "start": 1334,
+        "title": "System Engineering"
+      },
+      {
+        "start": 1611,
+        "title": "Compilers and DX"
+      },
+      {
+        "start": 1735,
+        "title": "Abstractions and Usability"
+      },
+      {
+        "start": 2039,
+        "title": "Development Culture"
+      },
+      {
+        "start": 2245,
+        "title": "Blog Engineering"
+      },
+      {
+        "start": 2505,
+        "title": "Default Standards"
+      },
+      {
+        "start": 2816,
+        "title": "Rebuilding Platforms"
+      },
+      {
+        "start": 2933,
+        "title": "Developer Hostility"
+      },
+      {
+        "start": 3050,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Intro to Jonno's anti-JavaScript article",
+      "summary": "Theo sarcastically claims JavaScript ruined the web, then introduces Jonno's article \"JavaScript broke the web and called it progress,\" which viewers sent him expecting he'd hate it.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Jonno"
+      ],
+      "claims": []
+    },
+    {
+      "start": 46,
+      "end": 160,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla hosts any stack (Rails, PHP, Python, WordPress, Django, Laravel, Ghost, Moodle, Next.js, Firecrawl) with one-click templates, automatic Cloudflare DDoS protection and a CDN toggle. New users get $50 of free credit.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Sevalla",
+        "Vercel",
+        "AWS",
+        "Cloudflare",
+        "Firecrawl",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 160,
+      "end": 295,
+      "title": "Author is an SEO consultant",
+      "summary": "Theo argues slow sites are mostly due to advertising, analytics and tracking, not JavaScript. Chat notes the author is an SEO consultant, and Theo says SEO consultants have made the web worse, while agreeing bloated sites and bad mobile web are real problems.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitter"
+      ],
+      "claims": [
+        {
+          "t": 228,
+          "text": "SEO consultants have been a net negative for the web.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 295,
+      "end": 411,
+      "title": "Four engineers to change a heading",
+      "summary": "Theo counters the claim that changing a heading needs four engineers by pointing to shared components like a topnav that change in one place. He says he and Mark built T3 Chat as two people, with about 99% of its code being client-side JavaScript.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat",
+        "GitHub",
+        "ChatGPT",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 364,
+          "text": "Roughly 99% of T3 Chat's code is client-side JavaScript because that is required for a good interactive experience.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 411,
+      "end": 638,
+      "title": "Loading spinners and ping.gg feeling fast",
+      "summary": "Responding to the author's view that loading indicators signal bad devs, Theo demos ping.gg, a client-rendered app where clicks change the UI immediately. Despite Lambda cold starts of 1 to 2 seconds, users compliment its speed, while SSR's top-of-page loading bar makes clicks feel unregistered.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ping.gg",
+        "Firefox",
+        "WebRTC",
+        "Gmail"
+      ],
+      "claims": [
+        {
+          "t": 592,
+          "text": "A server-rendered page can be faster by the numbers yet feel slower because nothing changes where the user clicked.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 638,
+      "end": 905,
+      "title": "Diagram of client vs server rendering perception",
+      "summary": "Theo diagrams SSR versus client rendering with waterfalled API requests, arguing that showing something immediately matters most. Responses over 100ms feel slow and over 10 seconds cause churn, and parallel or prefetched requests can make client rendering faster outright.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 793,
+          "text": "If an interaction takes more than 100 milliseconds to show a change it starts to feel slow; ideally under 30ms.",
+          "kind": "claim"
+        },
+        {
+          "t": 837,
+          "text": "Even if client rendering takes 30% to double the time, it feels faster than SSR because something happens on click.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 905,
+      "end": 995,
+      "title": "More options for devs and WordPress hacks",
+      "summary": "Theo says client rendering gives devs control over when and how data is fetched, and bad devs misusing options is true of any skilled field. He recounts losing unrecoverable data when an old WordPress deployment was hacked and used to take over his service.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "WordPress"
+      ],
+      "claims": []
+    },
+    {
+      "start": 995,
+      "end": 1112,
+      "title": "Can it feel like an app, and T3 Chat",
+      "summary": "Theo mocks the article's framing around CMOs asking for app-like sites and asks whether old Yahoo Mail beat Gmail, Superhuman or Mail Zero. He discloses investing in Mail Zero, says T3 Chat server-side would need 100 people, and calls his local-first approach a disaster.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Angular",
+        "Yahoo Mail",
+        "Gmail",
+        "Superhuman",
+        "Mail Zero",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1067,
+          "text": "Building something close to T3 Chat's quality entirely server-side would take at least 100 people.",
+          "kind": "claim"
+        },
+        {
+          "t": 1090,
+          "text": "Going all in on local-first was a disaster.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1112,
+      "end": 1249,
+      "title": "Popular defaults and measuring the web",
+      "summary": "Theo argues popular tools become defaults, so below-average devs use them, which isn't the tool's fault. He agrees static sites don't need React and still uses Astro for his blog, but says measured by hours spent, React sites outweigh PHP sites.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Angular",
+        "Node.js",
+        "Gatsby",
+        "Astro",
+        "Next.js",
+        "jQuery",
+        "PHP"
+      ],
+      "claims": [
+        {
+          "t": 1180,
+          "text": "For a mostly static site, pick Astro rather than a JavaScript framework.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1226,
+          "text": "Hours spent on React-based sites far exceed hours on PHP-based sites, even if PHP has more URLs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1249,
+      "end": 1477,
+      "title": "Node.js app devs, MVC and Angular",
+      "summary": "Theo finds the claim that Node.js brought backend app devs into the browser historically confused and says the author doesn't want the web for apps. He agrees MVC patterns infected the web, blames early Angular, and prefers React hooks and Tailwind over separation of concerns.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Node.js",
+        "Angular",
+        "React",
+        "Tailwind",
+        "WordPress"
+      ],
+      "claims": [
+        {
+          "t": 1386,
+          "text": "MVC patterns infected the web for about 10 years and are still being clawed back.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1477,
+      "end": 1569,
+      "title": "Ads ruined the old web, not JS",
+      "summary": "Theo recalls the old web covered in ads and fake download buttons that paid sites per click. He notes uBlock is a JavaScript extension, arguing JS gave users control while advertising and bad incentives ruined the web.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "uBlock Origin"
+      ],
+      "claims": [
+        {
+          "t": 1522,
+          "text": "Advertising, viruses and bad incentives ruined the web, not JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1569,
+      "end": 1730,
+      "title": "SSR cost myth and compilers",
+      "summary": "Theo cites his blog post that SSR is cheap since turning JSON into HTML costs little compared to DB queries and auth. T3 Chat renders on the client for feel, not cost, and he lists compiler benefits like efficient code, error checking and reuse.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1613,
+          "text": "Teams move rendering to the client for experience, not cost savings; SSR is cheap.",
+          "kind": "claim"
+        },
+        {
+          "t": 1708,
+          "text": "Compilers make software more reliable and complex apps practical.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1730,
+      "end": 2051,
+      "title": "DX versus UX and image optimization",
+      "summary": "Theo rejects the claim that DX hurts UX, citing linters that enforce aria attributes. He defends component buttons, metadata in JS functions, and Next.js image loading that turns a 20MB JPEG into a 12-20KB WebP with no extra dev work.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "TypeScript",
+        "Flutter",
+        "Next.js",
+        "WebP",
+        "PHP"
+      ],
+      "claims": [
+        {
+          "t": 1800,
+          "text": "Linters and compiler checks for accessibility are DX improvements that also improve UX.",
+          "kind": "claim"
+        },
+        {
+          "t": 1984,
+          "text": "Over 90% of images on the web are oversized JPEGs and PNGs.",
+          "kind": "claim"
+        },
+        {
+          "t": 1962,
+          "text": "WebP is one of the best things that happened to the internet.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2051,
+      "end": 2210,
+      "title": "Celebrated complexity in enterprise",
+      "summary": "Theo agrees complexity is rewarded, describing enterprise engineers promoted for 30-page proposals while devs who fix user problems get written up. He says moving Twitch to React killed some of that culture and sympathizes with the author's possible trauma.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2210,
+      "end": 2436,
+      "title": "React for blogs and the Twitch blog story",
+      "summary": "Theo says not to use React for blogs and hydration bugs are mostly datetime issues. He recounts 4 days spent getting a blog manager at Twitch to embed short mod view clips, ending with the embeds broken and 20MB GIFs shipped.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "WordPress",
+        "React"
+      ],
+      "claims": [
+        {
+          "t": 2232,
+          "text": "About 90% of hydration issues, especially on blogs, are datetime problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2436,
+      "end": 2712,
+      "title": "Defining the complexity buzzwords",
+      "summary": "Theo explains a build step is a command, routing is files and folders, and cache invalidation only matters for partially dynamic sites. He notes React runs on MetaQuest and PS5 and says he avoided a T3 Stack template so people pick modular pieces.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React",
+        "Next.js",
+        "Astro",
+        "Shopify",
+        "T3 Stack",
+        "tRPC",
+        "WordPress"
+      ],
+      "claims": [
+        {
+          "t": 2620,
+          "text": "The fix for heavy stacks is modular design, picking pieces as you need them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2712,
+      "end": 2936,
+      "title": "Deploy pipelines, packages and CMSs",
+      "summary": "Theo prefers an automated build-lint-deploy pipeline in 10 lines of YAML over editing 400 files via FTP. He suspects the author sees npm packages like WordPress plugins, compares reuse to Unix, and notes Payload being bought by Figma.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WordPress",
+        "Payload",
+        "Figma"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2936,
+      "end": 3052,
+      "title": "Marketers can't edit sites anymore",
+      "summary": "Theo notes the article lists marketers before users and ignores ads and spyware. He half agrees non-technical people lost the ability to edit sites as in WordPress, but says modern sites are more complex across devices and connections.",
+      "kind": "reaction",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WordPress"
+      ],
+      "claims": []
+    },
+    {
+      "start": 3052,
+      "end": 3212,
+      "title": "Most websites don't need to be tools",
+      "summary": "Theo agrees most websites don't need to be apps, but most websites have no users and time is spent on apps like Twitter. He says e-commerce benefits from frameworks, vanilla modals are unworkable, and Astro gets ignored by critics.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Twitter",
+        "Astro",
+        "WordPress",
+        "Eleventy"
+      ],
+      "claims": [
+        {
+          "t": 3142,
+          "text": "You cannot build good modals with vanilla web standards; a framework helps, especially for accessibility.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 3212,
+      "end": 3255,
+      "title": "Closing thoughts on the author",
+      "summary": "Theo calls the article a salty WordPress dev's take from a bubble with many sites but little traffic, and suggests the author talk to devs who care about both tools and users.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WordPress"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts any stack with one-click templates, automatic Cloudflare DDoS protection, a CDN toggle, and $50 of free credit."
+    },
+    {
+      "t": 1045,
+      "name": "Mail Zero",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "He mentions being an investor in Mail Zero while citing it as a modern web email client."
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "O-QS_Cp_zXg",
+  "tldr": "Theo rejects Jonno's claim that JavaScript broke the web and blames ads, SEO and bad devs instead.",
+  "watch": "<b>Skim 7:57–15:05</b> for the client vs server rendering argument",
+  "summary": "Jonno, an SEO consultant, wrote \"JavaScript broke the web and called it progress,\" and Theo disagrees with most of it. He says slow, bloated sites come mostly from ads, tracking and bad incentives, and that client rendering makes apps like ping.gg and T3 Chat feel faster because something changes the moment you click. He defends compilers, components, build pipelines and Next.js image optimization as wins for users. He agrees that complexity gets rewarded in enterprise, that MVC patterns from early Angular hurt the web, and that blogs and static sites don't need React. He thinks the author is a WordPress dev in a bubble of many sites with little traffic.",
+  "points": [
+    {
+      "t": 160,
+      "lead": "Ads and tracking slowed the web.",
+      "text": "Theo blames advertising, analytics and SEO consultants more than JavaScript",
+      "detail": "He recalls the old web full of fake download buttons that paid sites per click, and notes uBlock is itself a JavaScript extension ([24:37](https://youtu.be/O-QS_Cp_zXg?t=1477))."
+    },
+    {
+      "t": 295,
+      "lead": "Components make changes easier.",
+      "text": "Changing a shared topnav is one edit, and two people built T3 Chat",
+      "detail": "About 99% of T3 Chat's code is client-side JavaScript. He says it would take 100 people minimum to reach that quality fully server side ([17:47](https://youtu.be/O-QS_Cp_zXg?t=1067))."
+    },
+    {
+      "t": 456,
+      "lead": "Instant feedback beats raw speed.",
+      "text": "ping.gg has 1-2 second Lambda cold starts but users call it fast",
+      "detail": "SSR's loading bar at the top of the page makes clicks feel unregistered, so people click again. Responses over 100ms start to feel slow and over 10 seconds users churn ([13:13](https://youtu.be/O-QS_Cp_zXg?t=793))."
+    },
+    {
+      "t": 860,
+      "lead": "Client rendering gives more options.",
+      "text": "Parallel or prefetched requests can make it faster than SSR outright",
+      "detail": "Bad devs misusing those options happens in any skilled field. He lost unrecoverable data when an old WordPress deployment was hacked ([15:49](https://youtu.be/O-QS_Cp_zXg?t=949))."
+    },
+    {
+      "t": 1112,
+      "lead": "Popular tools attract average devs.",
+      "text": "React became the default, so below-average devs use it too",
+      "detail": "He agrees static sites don't need React and still uses Astro for his blog. Measured by hours spent, React sites outweigh PHP sites."
+    },
+    {
+      "t": 1386,
+      "lead": "MVC hurt the web.",
+      "text": "He blames early Angular and prefers React hooks and Tailwind",
+      "detail": ""
+    },
+    {
+      "t": 1569,
+      "lead": "SSR is cheap.",
+      "text": "Turning JSON into HTML costs little next to DB queries and auth",
+      "detail": "T3 Chat renders on the client because it feels faster, and they accept the SEO hit for it."
+    },
+    {
+      "t": 1800,
+      "lead": "DX tools often improve UX.",
+      "text": "Linters enforce aria attributes, Next.js turns 20MB JPEGs into 12-20KB WebPs",
+      "detail": "He calls image optimization \"a UX win and a DX noop.\""
+    },
+    {
+      "t": 2051,
+      "lead": "Complexity does get rewarded.",
+      "text": "Enterprise promotes 30-page proposals over devs who fix user problems",
+      "detail": "At Twitch he spent 4 days getting a blog manager to embed short mod view clips, and it ended with 20MB GIFs shipped ([37:35](https://youtu.be/O-QS_Cp_zXg?t=2255))."
+    },
+    {
+      "t": 2712,
+      "lead": "Pipelines beat FTP edits.",
+      "text": "Build, lint and deploy in 10 lines of YAML instead of editing 400 files",
+      "detail": "He suspects the author sees npm packages like WordPress plugins."
+    },
+    {
+      "t": 3052,
+      "lead": "Most websites have no users.",
+      "text": "Time is spent on apps like Twitter, so the \"most websites\" argument fails",
+      "detail": "E-commerce benefits from frameworks, and he says modals can't be done well in vanilla. Critics never mention Astro."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
