@@ -44,6 +44,15 @@ Gotchas:
 - Some video IDs start with `-` (e.g. `-XWSJM-Ue-o`); pass IDs after `--` (`pnpm segment -- <ids>`) or Node parses them as options.
 - Stop servers with `astro preview stop` or by PID. Don't `pkill -f` a pattern that also appears in your own command line; it kills the command itself.
 
+Lessons from the 2025 backfill (290 videos, about $63):
+- `--batch` costs half (about $0.12 a video against $0.25 live for segment plus digest) and 290 requests came back in minutes, but results can take up to 24h while sync holds its lock. Use it for backfills and `--force` reruns; keep the scheduled run live, where it would save about a dollar a week.
+- `pnpm retag --dry` calls the model just like the real run, so it costs the same. Dry-run only when the tags need reviewing first.
+- Backfill through `pnpm sync --limit N --since <date>`, not a separate `pnpm pull`: pull writes `data/videos/`, and sync then refuses to start with uncommitted changes in `data/`.
+- `pnpm sync --retry <id>` deletes the held files, metadata included. For a video outside the latest 30 uploads, pass the same `--limit`/`--since` in that run or it isn't pulled back.
+- Proposed topics: add one only if it covers 3+ videos once related proposals are merged (a one-video topic gets no arc). Map the rest onto existing topics or drop them.
+- `pnpm check` pairs straight double quotes across a point's fields, so a quoted term in a lead plus a quote in its detail reads as a quote missing from the captions. Most held figures were read off the screen or garbled by the captions ("$4.5,000", "35 and 1/2"): reword to what he says, don't just delete.
+- Work in a jj workspace under `work/` when other agents share the repo (`jj workspace add --colocate`, so sync's git commands work). jj commands in the main checkout can leave git `HEAD` detached, which breaks the scheduled sync's commit and push: afterwards, `git switch main` there.
+
 `pnpm check` is the test suite for data; run it after any change to `data/` or the pipeline. Verify layout changes in a real browser (light and dark, with points expanded) before reporting them done.
 
 ## Architecture
