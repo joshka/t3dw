@@ -1,0 +1,53 @@
+{
+  "id": "BVtdEWRTnxY",
+  "tldr": "Theo won't build his own framework because it would just be a minimal Next.js always behind.",
+  "watch": "<b>Skim 3:11–13:06</b>, the dynamicIO and cookie demos",
+  "summary": "Theo is tempted to build a minimal server component framework like Waku, free of Next.js's decade of tech debt. He realised it would mostly be a cleaned-up Next.js with config routing and no magic exports. Next's dynamicIO, which uses a runtime hack in place of compiler guessing, would have forced him to throw away half of anything he had started a year ago. He also found an undocumented behavior where setting a cookie in a server action is much faster than revalidatePath. He would rather stay excited about new React and Next features than spend his time chasing them, so he is sticking with Next.js.",
+  "points": [
+    {
+      "t": 191,
+      "lead": "It would just be Next.js again.",
+      "text": "Config-based routing, no magic exports, a cleanup like Preact was to React",
+      "detail": ""
+    },
+    {
+      "t": 233,
+      "lead": "dynamicIO changed everything.",
+      "text": "A single runtime hack replaces compiler guessing about what is dynamic",
+      "detail": "Next runs the React render and cuts off the async parts with a double setImmediate, keeping only the synchronous output. He would otherwise have been building a complex compiler to get close."
+    },
+    {
+      "t": 300,
+      "lead": "A year's work would be wasted.",
+      "text": "Starting a year ago, he'd be near v0 and need to scrap half of it",
+      "detail": "He says Next's changes are getting smaller each year since server components and app router in 2021 and server actions after."
+    },
+    {
+      "t": 365,
+      "lead": "Cookies beat revalidatePath.",
+      "text": "revalidatePath nukes all cached entities in the path, cookies.set re-renders without clearing cache",
+      "detail": "This isn't documented. The Next team thought otherwise, checked, and agreed it should go in the docs."
+    },
+    {
+      "t": 490,
+      "lead": "He wants to stay excited.",
+      "text": "Framework authors find new React releases stressful; he'd rather watch Elixir and Vue adopt the ideas",
+      "detail": "A framework of his own would be \"minimal nextjs that's always 6 months behind on features\" ([10:06](https://youtu.be/BVtdEWRTnxY?t=606))."
+    },
+    {
+      "t": 628,
+      "lead": "Pokémon voting app feels instant.",
+      "text": "Next pair stored in a cookie, their images prerendered in a hidden div",
+      "detail": "The Elixir version needed far more work, including workarounds for double server renders, to get similar speed."
+    },
+    {
+      "t": 767,
+      "lead": "Code should read as plain JavaScript.",
+      "text": "The less framework you have to learn, the better, which is why he uses Next",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

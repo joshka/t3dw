@@ -1,0 +1,202 @@
+{
+  "video": {
+    "id": "BVtdEWRTnxY",
+    "title": "Why I won't build a framework",
+    "url": "https://youtu.be/BVtdEWRTnxY",
+    "date": "2025-03-25",
+    "duration": 810,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Why I'm not building a framework"
+      },
+      {
+        "start": 48,
+        "title": "Sponsor spotlight: Convex"
+      },
+      {
+        "start": 192,
+        "title": "Reflecting on Next.js changes"
+      },
+      {
+        "start": 335,
+        "title": "Handling complexity in frameworks"
+      },
+      {
+        "start": 497,
+        "title": "Exciting future of web development"
+      },
+      {
+        "start": 634,
+        "title": "Turbo version demonstration"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 49,
+      "title": "Tempted to build a minimal framework",
+      "summary": "Waku's minimal server component framework appeals to Theo, and Next.js now has good DX but carries a decade of tech debt he would like to shed.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Waku",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 49,
+      "end": 191,
+      "title": "Convex sponsor read",
+      "summary": "Theo demos a T3 Chat style app on Convex where data syncs live, the client uses a simple query, and a backend action streams Gemini output while updating the database through mutations.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Gemini",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 191,
+      "end": 300,
+      "title": "He would just rebuild Next.js, then dynamicIO",
+      "summary": "His framework would be a cleaned-up Next.js with config routing and no magic exports. Next's dynamicIO replaced compiler guessing with a runtime hack that uses async code and a double setImmediate to cut off dynamic parts.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Preact"
+      ],
+      "claims": [
+        {
+          "t": 256,
+          "text": "dynamicIO identifies dynamic code by its async nature instead of compiler hacks and magic exports.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 300,
+      "end": 365,
+      "title": "Starting a year ago would mean rewriting now",
+      "summary": "Had he started a year ago he would be near v0 and then need to throw away half of it after dynamicIO. Next's changes are shrinking each year since server components, app router, and server actions.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 321,
+          "text": "Building his own framework would mean wrapping tech debt with tech debt until finding the right solution.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 365,
+      "end": 490,
+      "title": "Undocumented revalidatePath vs cookies.set behavior",
+      "summary": "In a server action, revalidatePath nukes all cached entities in the path while setting a cookie triggers a re-render without clearing the cache, making the cookie version much faster. The Next team did not know this and agreed it should be documented.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 371,
+          "text": "Calling revalidatePath in a server action clears all cache entries for that path, but cookies.set does not.",
+          "kind": "claim"
+        },
+        {
+          "t": 396,
+          "text": "cookies() is async so Next can detect dynamic rendering.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 490,
+      "end": 606,
+      "title": "Staying excited instead of chasing features",
+      "summary": "Building his own framework would leave him permanently behind and make new React releases stressful. Other ecosystems like Elixir and Vue are adopting streaming and server-only ideas, and he would rather watch and enjoy it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React",
+        "Elixir",
+        "Vue"
+      ],
+      "claims": [
+        {
+          "t": 606,
+          "text": "A framework he built would just be minimal Next.js always six months behind on features.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 606,
+      "end": 786,
+      "title": "Fast Pokémon voting app via cookie trick",
+      "summary": "The Next RSC version of his Pokémon voting app stores the next pair in a cookie and prerenders their images in a hidden div, so voting feels instant. The Elixir version needed far more workarounds for similar speed.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Elixir"
+      ],
+      "claims": [
+        {
+          "t": 740,
+          "text": "Next.js has the primitives that make this optimization simple where other frameworks take more effort.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 786,
+      "end": 812,
+      "title": "Wrap-up on why he won't build a framework",
+      "summary": "He wants code that reads as plain JavaScript rather than framework-specific, which is why he sticks with Next.js and asks viewers for feedback on the format.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 49,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He built a T3 Chat style test app where client queries stay synced and actions stream Gemini output into the database."
+    }
+  ]
+}
