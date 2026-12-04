@@ -1,0 +1,259 @@
+{
+  "video": {
+    "id": "K1qvTYJccP8",
+    "title": "I gave away $1,000 to prove UUIDs are secure",
+    "url": "https://youtu.be/K1qvTYJccP8",
+    "date": "2025-04-24",
+    "duration": 1158,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The public URL debate"
+      },
+      {
+        "start": 128,
+        "title": "Prisma Postgres sponsorship"
+      },
+      {
+        "start": 227,
+        "title": "Debunking UUID myths"
+      },
+      {
+        "start": 515,
+        "title": "The impossible challenge"
+      },
+      {
+        "start": 767,
+        "title": "Community innovation"
+      },
+      {
+        "start": 843,
+        "title": "Evaluating the results"
+      },
+      {
+        "start": 1052,
+        "title": "Final reflections"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 124,
+      "title": "Public URL post and the brute force reply",
+      "summary": "Theo asked whether a URL with a unique UUID counts as private, noting Google Photos used to work this way, and a user named Charlie replied that you can easily brute force all UUID variations. Theo previews the $1,000 challenge and the every-UUID site update.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Google Photos",
+        "Charlie"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "Google Photos used to serve every image at a public URL made unguessable by random UUIDs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 124,
+      "end": 224,
+      "title": "Prisma Postgres sponsor read",
+      "summary": "Sponsor read for Prisma Postgres, which deploys a database in three clicks with 10 free, works in serverless without connection pools, and has ORM-managed caching via Accelerate.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Prisma",
+        "Prisma Postgres",
+        "Postgres",
+        "T3 stack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 224,
+      "end": 335,
+      "title": "How many UUIDs exist",
+      "summary": "UUID v4 has 2^128 values, about 5.3 x 10^36, so collisions with a proper random source are effectively impossible. Bad random generators can still produce duplicates, but modern implementations are truly random.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "UUID v4",
+        "Nolan",
+        "every-uuid.com"
+      ],
+      "claims": [
+        {
+          "t": 247,
+          "text": "Generating two identical random UUID v4s is less likely than running through a wall because the atoms happen to line up.",
+          "kind": "claim"
+        },
+        {
+          "t": 291,
+          "text": "The vast majority of UUID implementations in use today are properly random.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 335,
+      "end": 497,
+      "title": "Charlie's 2^32 claim and the old Chrome bug",
+      "summary": "Charlie claimed UUIDs only have 2^32 variations and could be brute forced in 12 hours at 100k requests per second, citing a nearly 10-year-old article about a weak Math.random implementation in Chrome. Theo explains Chrome fixed it within weeks and crypto.randomUUID never had the issue.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Chrome",
+        "Charlie",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 404,
+          "text": "Chrome patched the Math.random weakness within weeks of the article being published nearly 10 years ago.",
+          "kind": "claim"
+        },
+        {
+          "t": 427,
+          "text": "Using crypto.getRandomValues or crypto.randomUUID would never have exposed you to that attack.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 497,
+      "end": 658,
+      "title": "The $1,000 decryption challenge",
+      "summary": "Theo generated two UUIDs with crypto.randomUUID in Node and encrypted a text file with the second using AES-256, offering $1,000 to crack it. Charlie declined, saying server and proxy costs would be $2,000 and he needed $100,000, though the challenge runs entirely locally with no network requests.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Node",
+        "AES-256",
+        "Charlie"
+      ],
+      "claims": [
+        {
+          "t": 519,
+          "text": "AES-256 was a poor choice because it decrypts without error on nonsense keys about 1 in 2,000 tries.",
+          "kind": "claim"
+        },
+        {
+          "t": 590,
+          "text": "Proxy detection is irrelevant because the file is downloaded and decrypted locally.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 658,
+      "end": 771,
+      "title": "Ratio, signal boost and Theo's line on trolls",
+      "summary": "Theo's reply got a 13 to 1k ratio, and Charlie then claimed decrypting locally limits him to one server. Theo says he helps people who innocently ask but will publicly shame people who keep asserting falsehoods.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Charlie"
+      ],
+      "claims": []
+    },
+    {
+      "start": 771,
+      "end": 942,
+      "title": "Nolan's find-Theo's-UUID feature",
+      "summary": "Nolan, maker of One Million Checkboxes and every-uuid.com, added a /theo mode that tries decrypting the payload with each UUID you scroll past, implementing AES-256 in the browser himself. Charlie claimed success with a garbage decrypt, and a non-dev friend Bonesy got hallucinated answers from ChatGPT.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Nolan",
+        "every-uuid.com",
+        "ChatGPT",
+        "Bonesy",
+        "Charlie"
+      ],
+      "claims": [
+        {
+          "t": 865,
+          "text": "Nobody found the correct UUID during the challenge.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 942,
+      "end": 1009,
+      "title": "Revealing the hidden text and UUID",
+      "summary": "Theo reveals the text was \"There's a literal 0% chance you are able to get into this file\" and pastes the real UUID into every-uuid.com where it decrypts. Scrolling past every UUID would take about 17 trillion years.",
+      "kind": "demo",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "every-uuid.com",
+        "Nolan"
+      ],
+      "claims": [
+        {
+          "t": 984,
+          "text": "Scrolling past every UUID on the site would take roughly 17 trillion years.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1009,
+      "end": 1125,
+      "title": "Serverless rebuttal and troll question",
+      "summary": "Charlie argued 10,000 serverless instances make URL brute forcing easier than local decryption, but Theo says both need the same coordination and a file can't be rate limited. Theo and chat weigh whether Charlie was trolling and conclude he likely wasn't.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Charlie"
+      ],
+      "claims": [
+        {
+          "t": 1031,
+          "text": "Brute forcing a downloaded file is strictly easier than brute forcing URLs because the server cannot rate limit you.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1125,
+      "end": 1160,
+      "title": "Wrap-up and feedback request",
+      "summary": "Theo says the saga was worth it and asks whether viewers want more chaotic deep dives like this.",
+      "kind": "outro",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 124,
+      "name": "Prisma Postgres",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims three-click deploys with 10 free databases, serverless support without connection pools, no cold starts, and typed cache invalidation from the ORM."
+    }
+  ]
+}
