@@ -10,7 +10,7 @@ export function getStaticPaths() {
 const { video, newer, older } = Astro.props as { video: Video; newer?: Video; older?: Video };
 ---
 
-<Base title={video.title} description={video.digest?.tldr}>
+<Base title={video.title} description={video.digest?.tldr} image={`/og/v/${video.id}.png`}>
   <p class="crumbs">
     {newer ? <a href={href(`/v/${newer.id}/`)}>← newer</a> : <span />}
     <a href={href("/")}>all videos</a>

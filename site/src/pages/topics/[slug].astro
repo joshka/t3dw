@@ -20,7 +20,7 @@ const moments = shown.reduce((n, x) => n + x.segments.length, 0);
 const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).filter((t): t is Topic => !!t);
 ---
 
-<Base title={topic.title} description={topic.about}>
+<Base title={topic.title} description={topic.about} image={`/og/topics/${topic.slug}.png`}>
   <p class="crumbs"><a href={href("/topics/")}>all topics</a></p>
   <h1>{topic.title} <span class="tag-name">#{topic.slug}</span></h1>
   <p class="hint">{topic.about}</p>
