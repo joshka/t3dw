@@ -1,0 +1,433 @@
+{
+  "video": {
+    "id": "WVpaBTqm-Zo",
+    "title": "Grok 3 is an...interesting model.",
+    "url": "https://youtu.be/WVpaBTqm-Zo",
+    "date": "2025-02-20",
+    "duration": 2116,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Initial impressions of Grok 3"
+      },
+      {
+        "start": 44,
+        "title": "Sponsor: Augment Code"
+      },
+      {
+        "start": 194,
+        "title": "Coding performance test"
+      },
+      {
+        "start": 434,
+        "title": "Comparing AI models"
+      },
+      {
+        "start": 770,
+        "title": "Pricing and software quality"
+      },
+      {
+        "start": 918,
+        "title": "Open source strategy"
+      },
+      {
+        "start": 1011,
+        "title": "SWE-Lancer benchmark study"
+      },
+      {
+        "start": 1138,
+        "title": "Open source vs. mobile models"
+      },
+      {
+        "start": 1210,
+        "title": "Deep search performance"
+      },
+      {
+        "start": 1660,
+        "title": "Model commoditization"
+      },
+      {
+        "start": 1732,
+        "title": "Grok 3 bug confirmation"
+      },
+      {
+        "start": 1883,
+        "title": "AI development cycle"
+      },
+      {
+        "start": 2048,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Grok 3 launch claims and intro",
+      "summary": "Grok 3's livestream slide claimed its reasoning model beats o3-mini-high and o1, but that reasoning model isn't publicly available. Theo says his experience testing the available versions has been weird.",
+      "kind": "intro",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "Grok 3",
+        "o3-mini",
+        "o1"
+      ],
+      "claims": [
+        {
+          "t": 15,
+          "text": "The Grok 3 reasoning model shown beating o3-mini-high in benchmarks is not publicly available.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 196,
+      "title": "Augment Code sponsor read",
+      "summary": "Augment Code indexes an entire codebase in VS Code or Neovim and answers questions about it. Theo used it on his search engine and on the 600MB React repo to find the SSR code.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Augment Code",
+        "React",
+        "VS Code",
+        "Neovim",
+        "Webflow",
+        "Lemonade"
+      ],
+      "claims": []
+    },
+    {
+      "start": 196,
+      "end": 399,
+      "title": "Bouncing ball hexagon test on Grok 3",
+      "summary": "Grok 3 fails the spinning-hexagon bouncing ball Python test that Claude and o3-mini passed. The thinking version took over two minutes and reversed gravity, and Cursor could not fix the original code.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Grok 3",
+        "Claude 3.5 Sonnet",
+        "o3-mini",
+        "Cursor",
+        "uv"
+      ],
+      "claims": [
+        {
+          "t": 280,
+          "text": "Grok 3's non-thinking version produced a ball that escapes the spinning hexagon.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 399,
+      "end": 611,
+      "title": "Rerunning the test across models in T3 Chat",
+      "summary": "Theo reruns the prompt on o3-mini-high and a Groq-hosted DeepSeek R1 Qwen distill in T3 Chat. Grok thinking took 196 seconds and put the ball outside the hexagon, and second attempts from o3-mini and Claude also failed.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "T3 Chat",
+        "o3-mini",
+        "DeepSeek R1",
+        "Qwen",
+        "Groq",
+        "Grok 3",
+        "Claude 3.5 Sonnet"
+      ],
+      "claims": [
+        {
+          "t": 467,
+          "text": "Claude is the only non-thinking model that solves the hexagon ball test.",
+          "kind": "claim"
+        },
+        {
+          "t": 493,
+          "text": "uv has made using Python bearable again.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 611,
+      "end": 749,
+      "title": "Claude website slowness and flaky reruns",
+      "summary": "The Claude website took over 5 seconds to load and Theo complains it is expensive and slow, pitching T3 Chat as half the price. He shows his history to prove the first o3-mini and Claude runs worked first try.",
+      "kind": "tangent",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Claude",
+        "T3 Chat",
+        "Gemini"
+      ],
+      "claims": [
+        {
+          "t": 635,
+          "text": "Claude is too expensive for what it is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 749,
+      "end": 910,
+      "title": "Grok 3 pricing and xAI's Stripe test mode",
+      "summary": "Grok's API priced at $2 per million input and $10 per million output puts it near GPT-4o and above o3-mini, which Theo calls a miss given o3-mini is better. Subscribing brought him to xAI's test-mode Stripe checkout.",
+      "kind": "point",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "Grok 3",
+        "GPT-4o",
+        "o3-mini",
+        "Claude 3.5 Sonnet",
+        "DeepSeek",
+        "Gemini Flash",
+        "Stripe",
+        "xAI"
+      ],
+      "claims": [
+        {
+          "t": 773,
+          "text": "Grok's API costs $2 per million input tokens and $10 per million output tokens.",
+          "kind": "claim"
+        },
+        {
+          "t": 839,
+          "text": "xAI shipped a test mode Stripe checkout to production for its new subscription tier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 910,
+      "end": 1003,
+      "title": "xAI open-weighting previous Grok models",
+      "summary": "xAI says it will release open weights for every model below its current flagship, so Grok 3 would open when Grok 4 ships. Theo wants OpenAI and Anthropic to do the same, imagining Claude 3.5 going open on Claude 4's release.",
+      "kind": "point",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "Grok 3",
+        "Grok 4",
+        "Elon Musk",
+        "Claude 3.5 Sonnet",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 978,
+          "text": "If Anthropic open-sourced Claude 3.5 when Claude 4 drops, it would destroy many businesses.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1003,
+      "end": 1191,
+      "title": "OpenAI's SWE-Lancer benchmark and open model poll",
+      "summary": "OpenAI's SWE-Lancer benchmark of $1M in Upwork tasks shows Claude beating OpenAI's models, including on server-side logic and UI tasks. Sam Altman's poll chose an o3-mini level open model over a phone-sized one, which Theo prefers.",
+      "kind": "tangent",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "SWE-Lancer",
+        "OpenAI",
+        "Claude 3.5 Sonnet",
+        "GPT-4o",
+        "o1",
+        "Sam Altman",
+        "o3-mini",
+        "DeepSeek R1"
+      ],
+      "claims": [
+        {
+          "t": 1049,
+          "text": "Claude beat OpenAI's models on OpenAI's own SWE-Lancer benchmark.",
+          "kind": "claim"
+        },
+        {
+          "t": 1146,
+          "text": "Phone-sized models are not the future; better big open models are needed first.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1191,
+      "end": 1450,
+      "title": "Grok DeepSearch corgi count test",
+      "summary": "Asked how many corgis are in the UK, Grok DeepSearch answered about 2,000, which Theo calls hilariously wrong given roughly 13 million UK dogs. Gemini Flash search and Perplexity also struggle, and he demos the T3 Chat bang in his unduck search engine.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Grok 3",
+        "Perplexity",
+        "Gemini Flash",
+        "T3 Chat",
+        "unduck"
+      ],
+      "claims": [
+        {
+          "t": 1261,
+          "text": "Grok's estimate of 2,000 corgis in the UK is far too low.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1450,
+      "end": 1666,
+      "title": "ChatGPT deep research wins the corgi test",
+      "summary": "On the $200 tier, ChatGPT deep research took 4 minutes and estimated 10,000 to 15,000 UK corgis without hints, matching Gemini after hints. Grok stays wrong after 46 web pages of searching, though its UI is the prettiest.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "ChatGPT",
+        "Deep Research",
+        "Gemini",
+        "Grok 3"
+      ],
+      "claims": [
+        {
+          "t": 1496,
+          "text": "ChatGPT's deep research and o1 Pro hard fail if you leave the tab or lose connection.",
+          "kind": "claim"
+        },
+        {
+          "t": 1543,
+          "text": "OpenAI's deep research produced the best corgi estimate.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1666,
+      "end": 1735,
+      "title": "Models are commoditized in T3 Chat's code",
+      "summary": "T3 Chat's production model map adds a model with one key and provider line via the AI SDK. Theo sees little value in another model that is 10% better at some things, 50% worse at others and costs the same.",
+      "kind": "point",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "AI SDK",
+        "Grok 3"
+      ],
+      "claims": [
+        {
+          "t": 1690,
+          "text": "Models are commoditized and switching between them has never been easier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1735,
+      "end": 1876,
+      "title": "Bug served Grok 2 instead of Grok 3",
+      "summary": "A web app bug meant many users over two days got Grok 2 while seeing Grok 3. Theo regenerated a confirmed Grok 3 answer and it failed the ball test even worse.",
+      "kind": "point",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "Grok 3",
+        "Grok 2"
+      ],
+      "claims": [
+        {
+          "t": 1830,
+          "text": "A confirmed Grok 3 run failed the hexagon test even worse than before.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1876,
+      "end": 2038,
+      "title": "OpenAI leads, others catch up",
+      "summary": "Theo argues big intelligence jumps come from OpenAI and others then catch up more cheaply, as R1 did with o1. He doubts Grok surpassed OpenAI and says Anthropic hasn't moved in the thinking era.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "OpenAI",
+        "Anthropic",
+        "DeepSeek R1",
+        "o1",
+        "Grok 3",
+        "o3-mini"
+      ],
+      "claims": [
+        {
+          "t": 1922,
+          "text": "Step-function intelligence gains still tend to come from OpenAI.",
+          "kind": "claim"
+        },
+        {
+          "t": 1945,
+          "text": "The pattern of OpenAI leaping ahead and others catching up will continue.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2038,
+      "end": 2124,
+      "title": "Leaderboard skepticism and outro",
+      "summary": "Claude is his pick in Cursor and for CSS, o3-mini for hard problems. Leaderboard wins were labeled early Grok 3, and Theo doubts the public got that model, does not recommend Grok 3, and promises a correction video if wrong.",
+      "kind": "outro",
+      "topics": [
+        "xai-models"
+      ],
+      "things": [
+        "Grok 3",
+        "Claude 3.5 Sonnet",
+        "Cursor",
+        "o3-mini"
+      ],
+      "claims": [
+        {
+          "t": 2060,
+          "text": "The public Grok 3 is likely not the early Grok 3 that topped leaderboards.",
+          "kind": "claim"
+        },
+        {
+          "t": 2082,
+          "text": "Theo does not recommend Grok 3 right now.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Augment Code",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He used it to find where bang parsing happened in his search engine and to locate SSR code in the 600MB React repo in seconds."
+    }
+  ]
+}
