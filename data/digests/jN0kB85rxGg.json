@@ -1,0 +1,59 @@
+{
+  "id": "jN0kB85rxGg",
+  "tldr": "Next.js 15.3 brings Turbopack builds, Rspack support and a deployment adapters RFC for other hosts.",
+  "watch": "<b>Skim 3:13–11:05</b> for the build and adapters changes, the demo starts at 17:44",
+  "summary": "Next.js 15.3 adds Turbopack production builds in alpha. 57 of 8,095 production tests are still failing, and Vercel claims builds get up to 83% faster on 30 cores. It also adds official community support for Rspack, and a separate RFC proposes deployment adapters so hosts like Netlify can support ISR, caching and middleware. Theo reads this as Vercel making its own build output harder to maintain to repair its reputation, and he expects less new innovation inside Next. On his M2 Pro, T3 Chat compiled in 6.3 seconds with Turbopack versus 15.0 with Webpack, but Vercel deploys barely got faster. He thinks this is the right call for Next.js.",
+  "points": [
+    {
+      "t": 193,
+      "lead": "Turbopack builds are in alpha.",
+      "text": "57 of 8,095 production tests left, over half of Next 15 dev sessions already use it",
+      "detail": "Build speedups scale with cores, 28% on 4 cores, 60% on 16 and 83% on 30. Vercel already uses it in production."
+    },
+    {
+      "t": 338,
+      "lead": "Rspack gets official community support.",
+      "text": "Next's tie to Webpack and Turbopack is broken, which he reads as Next getting more modular",
+      "detail": "Vercel reached out to the Rspack team directly, and they didn't expect it."
+    },
+    {
+      "t": 404,
+      "lead": "Adapters RFC helps other hosts.",
+      "text": "Aims to let platforms like Netlify support ISR, caching and middleware rewrites",
+      "detail": "Vercel splits Next across compute, CDN and edge, which is hard to rebuild elsewhere. Theo says Vercel is making its own build output harder to maintain to fix reputation damage, though he still thinks Vercel did nothing wrong."
+    },
+    {
+      "t": 656,
+      "lead": "Less innovation inside Next.",
+      "text": "No more server component or app router moments, Vercel is focusing on infra and AI",
+      "detail": "ChatGPT now refers 10% of Vercel signups. He hopes adapters let him use Next.js to test providers like Cloudflare Workers ([15:08](https://youtu.be/jN0kB85rxGg?t=908))."
+    },
+    {
+      "t": 976,
+      "lead": "Client instrumentation and navigation hooks.",
+      "text": "One spot for tools like Sentry, onNavigate on Link, useLinkStatus with a pending boolean",
+      "detail": "He asks someone to build a minimal, AI-ready Sentry alternative."
+    },
+    {
+      "t": 1064,
+      "lead": "Much faster locally.",
+      "text": "T3 Chat compiled in 6.3 seconds with Turbopack versus 15.0 with Webpack on his M2 Pro",
+      "detail": "In btop, Webpack mostly used one core while Turbopack saturated all of them ([24:06](https://youtu.be/jN0kB85rxGg?t=1446))."
+    },
+    {
+      "t": 1229,
+      "lead": "Vercel deploys barely faster.",
+      "text": "Compile still took about 46 seconds, near the usual 57-second production builds",
+      "detail": "He suspects Vercel's build boxes are single core. Turbopack currently always emits production source maps."
+    },
+    {
+      "t": 1554,
+      "lead": "Frameworks will improve what exists.",
+      "text": "AI is trained on current syntax, so he expects fewer new APIs in releases",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
