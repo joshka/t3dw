@@ -1,0 +1,65 @@
+{
+  "id": "DIFPVCcolO8",
+  "tldr": "Meta released Skip, a reactive layer for backends; Theo likes the ideas but says almost nobody should use it.",
+  "watch": "<b>Skim 5:22–14:00</b> for the runtime model and the database demo",
+  "summary": "Christopher Chedeau, creator of Excalidraw, Prettier and Recoil, announced Skip from Meta, a reactive framework he describes as something like React for the backend. It sits between backend services and clients the way a GraphQL service does. Services and databases come in as collections, and mappers derive new collections from them, so one update call propagates to every dependent client. Meta uses it in production, but setup takes a lot of class-heavy code and Theo couldn't get the Hacker News example running. Skip started as a new programming language and now has users write JS. Theo is excited by the ideas but thinks almost no one outside Meta should use it yet.",
+  "points": [
+    {
+      "t": 182,
+      "lead": "A layer like GraphQL.",
+      "text": "Sits between backend services and clients, no replacement for Express, Nest or Next.js",
+      "detail": ""
+    },
+    {
+      "t": 250,
+      "lead": "Same win as React's state tree.",
+      "text": "Updates follow the dependency graph, so nothing gets out of sync",
+      "detail": "Before React, deleting an item from an Amazon cart could leave the corner icon at 13 items when it should show 12."
+    },
+    {
+      "t": 322,
+      "lead": "Runtime is Skip plus raw C.",
+      "text": "About 20% of the repo is C",
+      "detail": ""
+    },
+    {
+      "t": 344,
+      "lead": "Collections and mappers.",
+      "text": "Import sources as collections, map them into new derived collections, eager or lazy",
+      "detail": "A mapper can't change an existing collection, only make a new one. A friends list derived from the users table updates when a friend renames or deletes their account."
+    },
+    {
+      "t": 412,
+      "lead": "Production-ready but not for you.",
+      "text": "Used for real at Meta for years, yet hard to use outside its intended way",
+      "detail": "\"I don't think almost anyone who isn't working at meta should be using this just yet\""
+    },
+    {
+      "t": 529,
+      "lead": "One put call updates everything.",
+      "text": "After the SQL write, service.put on the users collection pushes changes to all dependents",
+      "detail": "Clients get a stream UUID and listen with EventSource. In the demo the stream update arrived before a follow-up GET returned ([12:46](https://youtu.be/DIFPVCcolO8?t=766))."
+    },
+    {
+      "t": 837,
+      "lead": "Setup is heavy and hard to follow.",
+      "text": "Even one collection needs a typed eager collection, resource class and service setup",
+      "detail": "The active-friends-per-group example chains an active users mapper and a filter friends mapper. Theo found the control flow through classes hard to model mentally."
+    },
+    {
+      "t": 1203,
+      "lead": "Backends must tell Skip what changed.",
+      "text": "The Hacker News clone's Python service writes to the DB, then calls Skip's input endpoint",
+      "detail": "The React feed listens for init and update events and resets its posts. Theo couldn't get the example running."
+    },
+    {
+      "t": 1340,
+      "lead": "It began as a language.",
+      "text": "Core is built in Skip, users now write JS to lower the adoption barrier",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
