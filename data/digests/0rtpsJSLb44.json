@@ -1,0 +1,65 @@
+{
+  "id": "0rtpsJSLb44",
+  "tldr": "HTMX is committing to long-term stability and no new core features, and Theo backs the choice.",
+  "watch": "<b>Skim 23:05–41:00</b> for the complexity argument and the defaults diagram",
+  "summary": "The HTMX team published a post saying HTMX wants to be the new jQuery. Upgrades won't break behavior, defaults won't change, and new core features will mostly be turned down in favor of the extensions API, with quarterly releases. Theo walks through how Ajax, Gmail, jQuery and JSON set off a complexity arms race, and says people adopt React just to add something small like a blog comment section. HTMX lets back-end developers go further while staying on the server and returning HTML. He'd usually change defaults in a 2.0 for future users, but thinks most people who will ever use HTMX already do, so stability is the right call. He says his old \"HTMX sucks\" video was sarcasm and he thinks it's a great technology.",
+  "points": [
+    {
+      "t": 164,
+      "lead": "The jQuery 75% stat misleads.",
+      "text": "Most of those sites are old and unmaintained, so the share says little",
+      "detail": "He'd rather measure time spent on jQuery sites or developers hired to work with it. He likes the goal of HTMX sites running untouched as 100-year web services ([5:24](https://youtu.be/0rtpsJSLb44?t=324))."
+    },
+    {
+      "t": 644,
+      "lead": "User expectations drove complexity.",
+      "text": "Angular, React and hooks made complex apps easier, and expectations rose steadily throughout",
+      "detail": "He says blaming frameworks alone for complex web apps misses the bigger picture."
+    },
+    {
+      "t": 914,
+      "lead": "Simple apps got no help.",
+      "text": "Adding a no-reload comment section meant React, web components or hand-rolled jQuery",
+      "detail": ""
+    },
+    {
+      "t": 1385,
+      "lead": "HTMX fills the gap before React.",
+      "text": "Back-end devs can go past where browser standards get painful without leaving the server",
+      "detail": "He compares UploadThing (simple front end, complex backend) with Ping (simple backend, heavy WebRTC front end) to show complexity sits in different places ([17:08](https://youtu.be/0rtpsJSLb44?t=1028))."
+    },
+    {
+      "t": 1616,
+      "lead": "State stays on the server.",
+      "text": "hx-post names the endpoint, hx-swap says where the returned HTML goes",
+      "detail": "This avoids the front-end and back-end sync problems that GraphQL tried to standardize. Carson would not recommend HTMX for a WebRTC app, as Theo wouldn't use Next.js for heavy data processing ([30:21](https://youtu.be/0rtpsJSLb44?t=1821))."
+    },
+    {
+      "t": 2118,
+      "lead": "Keeping defaults suits HTMX.",
+      "text": "Upgrades from 1 to 2 won't break things, and defaults stay the same",
+      "detail": "If future users will be 95% of the base, he says to change the default. He thinks 80%+ of eventual HTMX users already use it, and HTMX \"is mostly just a guy\"."
+    },
+    {
+      "t": 2455,
+      "lead": "No new core features.",
+      "text": "New work goes through the extensions API, with quarterly releases",
+      "detail": "He compares it to Elixir declaring itself language complete. He also argues React's core package has barely changed since React 17 while the compiler and server runtimes carry the innovation ([43:56](https://youtu.be/0rtpsJSLb44?t=2636))."
+    },
+    {
+      "t": 2682,
+      "lead": "Template fragments return partial HTML.",
+      "text": "One template renders the whole page or just the changed part",
+      "detail": "He credits Carson and the HTMX team for their resurgence and notes React server components still revalidate the whole page."
+    },
+    {
+      "t": 2982,
+      "lead": "Triptych aims to make HTMX unnecessary.",
+      "text": "Proposal to bring all HTTP methods and partial targets into the HTML standard",
+      "detail": "Theo says his goal for the T3 stack is similar, pushing the ecosystem until his tool isn't needed."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
