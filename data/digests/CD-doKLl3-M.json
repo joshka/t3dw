@@ -1,0 +1,65 @@
+{
+  "id": "CD-doKLl3-M",
+  "tldr": "VS Code pulled Mattia's Material Theme for obfuscated code; Theo is 50/50 on whether it was malware.",
+  "watch": "<b>Skim 2:02–25:00</b> for the case; the rest is a long tangent on internet negativity",
+  "summary": "On February 26 the VS Code team removed Mattia's Equinusocio extensions, including Material Theme, and uninstalled them from millions of machines. The listed reason was heavily obfuscated code and unreasonable dependencies, including running child processes. The icon theme turned out to be the riskiest package, and nobody has found anything clearly malicious yet. Mattia responded by republishing under four names, making over 500 GitHub accounts, and blaming Theo, who maintains a fork and audited it until 5am. Theo is 50/50 on whether it was malware and says you should pick a different theme.",
+  "points": [
+    {
+      "t": 202,
+      "lead": "Three signs of malware.",
+      "text": "Needless access, needless dependencies, and obfuscated code",
+      "detail": "A theme should just be JSON with hex codes, and this one has generators that can spawn processes and read the file system. He cites the xz utils hack and says this kind of obfuscation can make code about 80% slower."
+    },
+    {
+      "t": 543,
+      "lead": "The theme went closed for money.",
+      "text": "Mattia dropped Apache 2 and rewrote the commit history after about $10k from Open Collective",
+      "detail": "He then attacked Zed and Sublime Text over forks. Theo forked the last open source version, and Mattia started obfuscating his generators ([11:40](https://youtu.be/CD-doKLl3-M?t=700))."
+    },
+    {
+      "t": 744,
+      "lead": "Removed for obfuscation and child processes.",
+      "text": "Equinusocio extensions pulled on February 26",
+      "detail": "Theo says he and others have found only bad practice so far, but the risk profile justified removal. A calm appeal and published source could have fixed it ([13:57](https://youtu.be/CD-doKLl3-M?t=837))."
+    },
+    {
+      "t": 908,
+      "lead": "Mattia kept republishing and blamed Theo.",
+      "text": "8 or 9 repo moves, 500+ new GitHub accounts, four new names",
+      "detail": "He claimed Theo conspired with the VS Code team. Theo says he was contacted by a stranger on the team checking his fork after the Hacker News thread went viral."
+    },
+    {
+      "t": 1065,
+      "lead": "Theo audited his fork overnight.",
+      "text": "Told VS Code to pull it without asking if they found malware",
+      "detail": "He removed changelog, analytics, Open Collective and HTML rendering code, which pulled two-sentence release notes from a Sanity CMS."
+    },
+    {
+      "t": 1176,
+      "lead": "The icon theme was the riskier one.",
+      "text": "VS Code found Material Icon Theme the most potentially malicious",
+      "detail": "Mattia's new marketplace issue was edited 24 times in 10 hours, adding and removing a clown emoji next to Theo's name."
+    },
+    {
+      "t": 1500,
+      "lead": "He's 50/50 on malware.",
+      "text": "The only innocent explanation is that Mattia is that stupid",
+      "detail": "He compares it to the Faker.js author, who did ship malware. He would unlist both videos and apologize if Mattia owned what he did ([29:16](https://youtu.be/CD-doKLl3-M?t=1756))."
+    },
+    {
+      "t": 2013,
+      "lead": "People can't handle internet-scale negativity.",
+      "text": "Brains built for 20 to 30 people fixate on negatives, so go offline",
+      "detail": "He says Mattia got hooked on praise from millions of installs and felt entitled. Theo copes by listening to people like Ryan Carniato, Tanner Linsley and Fred Schott, and by spending time with his skateboarding friends."
+    },
+    {
+      "t": 2993,
+      "lead": "Report suspicious extensions.",
+      "text": "A VS Code team member asked viewers to use the report abuse button",
+      "detail": "Theo says the VS Code team has been far more responsive than the Chrome extension team."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
