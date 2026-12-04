@@ -1,0 +1,65 @@
+{
+  "id": "IS0umpu3MhQ",
+  "tldr": "Theo finds Ice, Alibaba's React framework, well built and ahead of Remix in places.",
+  "watch": "<b>Skim 3:43–19:15</b> for the features and demo",
+  "summary": "Ice is a React framework from Alibaba with almost 20K GitHub stars and docs only in Chinese. Theo machine-translated the docs and tried the template. It builds on React Router and offers file-based routing, micro frontend config, minimal network mocks, its own state library and a request hook, plus JSX+ directives like x-if and x-memo. Builds output static HTML per route by default, SSR is opt-in, and type checking is off in builds. His one complaint was that the template doesn't pass its own ESLint rules. He thinks Western frameworks can learn from how Ice's docs and defaults push people toward good React patterns.",
+  "points": [
+    {
+      "t": 112,
+      "lead": "Ice 3 bundles a lot.",
+      "text": "Config, state, data requests, permissions, TypeScript, CSS modules, SPA, SSR and static builds",
+      "detail": "It feels like Next.js with a stronger focus on mobile web. He found it through a tweet showing an inline if-admin directive."
+    },
+    {
+      "t": 297,
+      "lead": "Micro frontends taken seriously.",
+      "text": "The only major React framework that does, with built-in config for micro packages",
+      "detail": "Next.js and Remix have avoided it. He compares the use case to Zephyr Cloud, which he calls Vercel for micro frontends ([7:22](https://youtu.be/IS0umpu3MhQ?t=442))."
+    },
+    {
+      "t": 319,
+      "lead": "JSX+ adds directives.",
+      "text": "He dislikes unnested x-if/x-else pairs and likes x-memo",
+      "detail": "Pairing x-if with x-else means you can't move one element without breaking the other. Slots let content render elsewhere."
+    },
+    {
+      "t": 486,
+      "lead": "Mocking is minimal and clever.",
+      "text": "Mock files keyed by HTTP method and path",
+      "detail": "He calls it one of the most minimal solutions to mocking network dependencies he has seen."
+    },
+    {
+      "t": 532,
+      "lead": "The template is light.",
+      "text": "Only Ice runtime, React and ReactDOM, with React Router underneath",
+      "detail": "Hot reload kept state and a new route worked. Running the template's own ESLint fix changed files, which annoyed him."
+    },
+    {
+      "t": 720,
+      "lead": "A whole ecosystem of packages.",
+      "text": "Ice Store for state, 113 packages in the ice npm org, heavy use of unstable Activity",
+      "detail": "Ice Store resembles XState Store and credits Diego's constate. Ice is the main user of React's unstable Activity, formerly Offscreen."
+    },
+    {
+      "t": 860,
+      "lead": "useRequest doesn't fetch by default.",
+      "text": "A URL-focused take on React Query, triggered manually for business actions",
+      "detail": "He praises the docs for crediting the projects they build on."
+    },
+    {
+      "t": 952,
+      "lead": "Static HTML per route by default.",
+      "text": "He says this puts it ahead of Remix; SSR is opt-in and filterable per route",
+      "detail": "Code splitting is built in and the TypeScript checker is off in builds by default, which he approves of."
+    },
+    {
+      "t": 1089,
+      "lead": "Deferred data with Await.",
+      "text": "Loader promises are serialized to the client so the server doesn't block",
+      "detail": "Borrowed from React Router and Remix. \"This is one of the most flushed out ways to use react router that I've ever seen.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

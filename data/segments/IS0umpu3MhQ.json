@@ -1,0 +1,329 @@
+{
+  "video": {
+    "id": "IS0umpu3MhQ",
+    "title": "The Biggest React Framework You've Never Heard of",
+    "url": "https://youtu.be/IS0umpu3MhQ",
+    "date": "2025-01-22",
+    "duration": 1229,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Ice"
+      },
+      {
+        "start": 34,
+        "title": "AG Charts sponsorship"
+      },
+      {
+        "start": 109,
+        "title": "Exploring Ice framework"
+      },
+      {
+        "start": 231,
+        "title": "Directory structure and routing"
+      },
+      {
+        "start": 312,
+        "title": "JSX Plus and directives"
+      },
+      {
+        "start": 397,
+        "title": "Alternative approaches to components"
+      },
+      {
+        "start": 442,
+        "title": "Micro frontends and testing"
+      },
+      {
+        "start": 489,
+        "title": "Getting started with Ice"
+      },
+      {
+        "start": 662,
+        "title": "State management and visibility"
+      },
+      {
+        "start": 775,
+        "title": "Package management and activity"
+      },
+      {
+        "start": 854,
+        "title": "Data fetching with useRequest"
+      },
+      {
+        "start": 954,
+        "title": "SSR and SSG capabilities"
+      },
+      {
+        "start": 1022,
+        "title": "Configuration and build optimization"
+      },
+      {
+        "start": 1079,
+        "title": "Data loading patterns"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 22,
+      "title": "Intro to Ice, Alibaba's React framework",
+      "summary": "Ice is a React framework with almost 20K GitHub stars, built by Alibaba in China, positioned as a third option next to Next.js and Remix.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "Alibaba",
+        "Next.js",
+        "Remix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 22,
+      "end": 112,
+      "title": "AG Charts sponsor read",
+      "summary": "AG Charts, from the makers of AG Grid, supports most frameworks and vanilla JS with bar, line, chord, pyramid and radial charts. The free parts are MIT licensed, and over 90% of Fortune 500 companies use AG Grid.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "AG Charts",
+        "AG Grid"
+      ],
+      "claims": []
+    },
+    {
+      "start": 112,
+      "end": 223,
+      "title": "Ice docs overview and feature list",
+      "summary": "An inline if-admin directive in a tweet led him to translate Ice's Chinese-only docs. Ice 3 bundles project config, state management, data requests, permissions, TypeScript, CSS modules, SPA, SSR and static builds, with a stronger focus on mobile web, and exists to go further than raw webpack the way Next.js did.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "Next.js",
+        "webpack"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "Ice feels like Next.js but with a more direct focus on mobile web because it matters more in Chinese markets.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 223,
+      "end": 393,
+      "title": "Routing, micro frontends and JSX+ directives",
+      "summary": "Ice uses file-based routing with a global layout and Outlets borrowed from React Router and Remix. It is the only major React framework that takes micro frontends seriously, and JSX+ adds x-if, x-else, x-memo and slot directives; he dislikes the non-nested x-if/x-else pairing and likes x-memo.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "React Router",
+        "Remix",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 297,
+          "text": "Ice is the only major React framework that takes micro frontends seriously; Next.js and Remix avoid them.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 393,
+      "end": 442,
+      "title": "Vue Vine as the reverse approach",
+      "summary": "Vue Vine brings React-style multiple components per file to Vue using a vine template string while keeping Vue directives. He credits projects from China for exploring ideas unburdened by Western ecosystem norms.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Vue Vine",
+        "Vue"
+      ],
+      "claims": []
+    },
+    {
+      "start": 442,
+      "end": 532,
+      "title": "Micro frontend config and network mocking",
+      "summary": "He compares Ice's micro frontend support to Zephyr Cloud, which he calls Vercel for micro frontends, and praises Ice's built-in framework config for micro packages. Its mock files keyed by method and path are one of the most minimal network mocking solutions he has seen.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Ice",
+        "Zephyr Cloud",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 510,
+          "text": "Ice's mocking is one of the most minimal and clever solutions for mocking network dependencies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 532,
+      "end": 720,
+      "title": "Hands-on project setup and dev server",
+      "summary": "The template depends only on Ice runtime, React and ReactDOM, with React Router under the hood. Hot reload preserves state and a new route works, but running the template's own ESLint fix changes files, which annoys him because the template does not follow its own rules.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "React Router",
+        "ESLint",
+        "pnpm"
+      ],
+      "claims": [
+        {
+          "t": 648,
+          "text": "A template that fails its own prescribed lint rules is a red flag.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 720,
+      "end": 860,
+      "title": "Ice store and Ice's package ecosystem",
+      "summary": "Ice Store is a simple state library with async handling and class component support, resembling XState Store and crediting Diego's constate. The ice npm org has 113 packages, and Ice is the main user of React's unstable Activity (formerly Offscreen).",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Ice",
+        "Ice Store",
+        "Redux",
+        "Immer",
+        "XState Store",
+        "Zustand",
+        "constate",
+        "Docusaurus"
+      ],
+      "claims": [
+        {
+          "t": 814,
+          "text": "Ice ships 113 npm packages.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 860,
+      "end": 952,
+      "title": "useRequest data fetching hook",
+      "summary": "Ice's request hook resembles React Query but is URL-focused and does not fetch by default, since business actions are usually triggered manually. He praises the docs for crediting the projects they build on.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "Ice",
+        "React Query",
+        "ahooks"
+      ],
+      "claims": [
+        {
+          "t": 907,
+          "text": "Ice is as fleshed out as Next.js or Remix, unlike most alternative React frameworks.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 952,
+      "end": 1089,
+      "title": "Static builds, SSR and build defaults",
+      "summary": "A build outputs static HTML per route by default, which he says puts Ice ahead of Remix; SSR is opt-in via config with data loaders running on the server, and routes can be filtered per mode. Code splitting is built in and type checking is off in builds by default, which he approves.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "Remix"
+      ],
+      "claims": [
+        {
+          "t": 976,
+          "text": "Static generation by default puts Ice ahead of Remix.",
+          "kind": "claim"
+        },
+        {
+          "t": 1043,
+          "text": "TypeScript checking should run separately from the build, as Ice does by default.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1089,
+      "end": 1155,
+      "title": "Deferred data and Await component",
+      "summary": "Ice supports defer and an Await component that takes serialized promises from the data loader, borrowed from React Router and Remix, so the server need not block. He calls it one of the most fleshed-out uses of React Router he has seen.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "React Router",
+        "Remix"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1155,
+      "end": 1230,
+      "title": "Lessons for Western frameworks and outro",
+      "summary": "Vue has dominated Chinese markets through better internationalized docs, and Ice balances docs and defaults to steer non-English speakers toward good React patterns. He asks full-time Ice users to contact him.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ice",
+        "Vue"
+      ],
+      "claims": [
+        {
+          "t": 1177,
+          "text": "Western framework authors can learn from how Ice uses docs and defaults to keep developers on good patterns.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 22,
+      "name": "AG Charts",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Charts library from the AG Grid team covering bar, line, chord and radial charts, with free parts MIT licensed."
+    }
+  ]
+}
