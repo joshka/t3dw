@@ -1,0 +1,77 @@
+{
+  "id": "yXhbzFNUeh8",
+  "tldr": "T3 Chat's move to Convex failed three times, then a Sunday outage hit bugs on both sides.",
+  "watch": "<b>Skim 22:45–50:00</b> for the query storm and Convex's three root causes",
+  "summary": "T3 Chat moved from PlanetScale MySQL to Convex in a rewrite that changed 10,000 of its 25,000 lines. The cutover failed three times, first from an OpenAuth bug, then from hundreds of unqueued migrations, then from a sidebar prefetcher that subscribed to 20 threads while their data was still migrating. Theo fixed that and went to sleep. On Sunday the site was effectively down for hours because background tabs piled up websocket connections, Convex's client reconnected without backoff, and Convex's ops tooling had moved the deployment onto free-tier hardware. Theo doesn't fault Convex and plans in-app status messages, paging, a force-refresh flow and a provider audit.",
+  "points": [
+    {
+      "t": 269,
+      "lead": "The move was a rewrite.",
+      "text": "10,000 of about 25,000 lines changed, so it needed a hard cutover",
+      "detail": "He was effectively rebuilding Convex on PlanetScale with a 2.5 to 3.5 person team, and the old IndexedDB sync kept breaking on Safari and with multiple tabs."
+    },
+    {
+      "t": 754,
+      "lead": "First attempt hit an OpenAuth bug.",
+      "text": "Malformed JWT subject IDs left users looping through migration",
+      "detail": "He switched to the nested properties ID. \"I regret rolling my own off for this project.\""
+    },
+    {
+      "t": 888,
+      "lead": "Second attempt had no queue.",
+      "text": "Beta traffic grew gradually, cutover hit it with roughly 400x at once",
+      "detail": "About a quarter of users had opted into beta.t3.chat. He added Convex's workpool component with max parallelism 10, then lowered it to 3 for launch ([16:19](https://youtu.be/yXhbzFNUeh8?t=979))."
+    },
+    {
+      "t": 1206,
+      "lead": "Third attempt launched at the wrong time.",
+      "text": "He read PostHog in UTC and migrated around 6 p.m. instead of midnight",
+      "detail": "Websockets failed and the Convex dashboard crashed, so he rolled back. Convex founder Jamie left a movie to debug on his phone with co-founder James."
+    },
+    {
+      "t": 1365,
+      "lead": "Prefetching caused a query storm.",
+      "text": "Subscriptions to the top 20 sidebar threads re-fired on every migrated chunk",
+      "detail": "Fixing auth earlier meant clients now connected to Convex during migration. Skipping prefetch until migration finished cut load by 40 to 70x."
+    },
+    {
+      "t": 1621,
+      "lead": "No paging, so he slept through it.",
+      "text": "Slow from 6 to 8 a.m. Sunday, effectively down from 9 a.m.",
+      "detail": "He calls the missing paging system a huge failure on his part."
+    },
+    {
+      "t": 1825,
+      "lead": "Background tabs piled up connections.",
+      "text": "Search index invalidations took load from 50 QPS to over 20,000",
+      "detail": "Spikes overflowed a hardcoded queue that dropped websockets. Convex made it a knob and raised it from 10K to 100K."
+    },
+    {
+      "t": 2097,
+      "lead": "Convex's client skipped backoff.",
+      "text": "On the subscription-worker-full error it reconnected rapidly and DDoSed Convex",
+      "detail": "Backoff reset to zero on every brief connection. Convex pushed two custom client builds to npm, but old background tabs couldn't be forced to refresh."
+    },
+    {
+      "t": 2371,
+      "lead": "Deployment fell back to free-tier hardware.",
+      "text": "Ops tooling ignored provisioning during manual fixes, recovery came after redeploying",
+      "detail": "Convex plans to enforce hardware classes, stop no-op invalidations, add server-side backoff and drop websockets from inactive tabs ([50:57](https://youtu.be/yXhbzFNUeh8?t=3057))."
+    },
+    {
+      "t": 2571,
+      "lead": "Convex was never the culprit before.",
+      "text": "Of six times he blamed Convex, five were his code and one OpenAuth",
+      "detail": "PlanetScale CEO Sam Lambert praised the Convex founders, who previously scaled Dropbox."
+    },
+    {
+      "t": 3177,
+      "lead": "T3 Chat fixes.",
+      "text": "In-app status messages, outage paging, automated error alerts, force refresh, provider audit",
+      "detail": "Ad blockers add each new proxied Sentry or PostHog path to block lists within 24 to 72 hours, so client errors are mostly invisible ([55:35](https://youtu.be/yXhbzFNUeh8?t=3335))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
