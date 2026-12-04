@@ -1,0 +1,65 @@
+{
+  "id": "weYe4ffxWQk",
+  "tldr": "Expo launched EAS Hosting with server components for React Native; Theo loves it but says it isn't production-ready.",
+  "watch": "<b>Skim 8:00–26:50</b> for the server driven UI case and the live demos",
+  "summary": "Expo released EAS Hosting, a deployment service for mobile app backends with API routes, secure env vars and universal React Server Components. Theo explains why mobile needs server driven UI. Apps can only render post types their binary already knows, and slow App Store review and update rollout leave many users on old versions. He deploys an Expo app in seconds, then builds a feed where the server picks the view for each post and sends a UI tree to iOS and web. He hit repeated errors, server code leaking into the client bundle, and a failed final deploy. He says to keep it out of production for now and expects Expo to get there and thinks server driven UI should become the default way to build apps.",
+  "points": [
+    {
+      "t": 339,
+      "lead": "Old app versions can't render new types.",
+      "text": "The binary must contain a component for every type the backend can send",
+      "detail": "Updates wait days to weeks for App Store review. His T3 Chat iOS users roughly match 20 to 40% updating in week one, 50 to 70% in a month, about 90% after 2 to 3 months."
+    },
+    {
+      "t": 480,
+      "lead": "The server should send UI.",
+      "text": "Return what should be shown instead of data the app must transform",
+      "detail": "It's the same idea HTMX uses on the web. He says pretty much every big company has moved its mobile apps to server driven UI."
+    },
+    {
+      "t": 616,
+      "lead": "React Native is native.",
+      "text": "It sits one layer above SwiftUI and commands native SDKs, no web view",
+      "detail": ""
+    },
+    {
+      "t": 729,
+      "lead": "Server components standardize what big companies built.",
+      "text": "Big teams wrote their own conversion layers, CodePush requires keeping APIs and binaries in sync",
+      "detail": "Many server component patterns came from Meta's mobile work."
+    },
+    {
+      "t": 870,
+      "lead": "Deploying is fast.",
+      "text": "pnpm create expo-app, export a static web build, preview URL in seconds, separate prod deploy",
+      "detail": "The static export is a traditional SSR single page app, so every tab's state ships in the JS entry bundle ([17:38](https://youtu.be/weYe4ffxWQk?t=1058))."
+    },
+    {
+      "t": 1125,
+      "lead": "A server component ran bash.",
+      "text": "Counted lines of code in Node and streamed the result to web and iOS",
+      "detail": "It needed a config fix for a window.location error, which Evan from Expo texted him."
+    },
+    {
+      "t": 1289,
+      "lead": "The server picks each post's view.",
+      "text": "A feed read JSON from disk and sent a serialized UI tree to the client",
+      "detail": "Server code leaked into the client bundle until he added 'use server' so Metro would tree shake it. New post types then need no app update, only routing changes or new native dependencies would ([26:33](https://youtu.be/weYe4ffxWQk?t=1593))."
+    },
+    {
+      "t": 1661,
+      "lead": "Should become the default.",
+      "text": "Teams without it can't move as fast as competitors using it",
+      "detail": "\"You shouldn't limit the quality of your app experience to the speed that the App Store is willing to push out updates\""
+    },
+    {
+      "t": 1727,
+      "lead": "Not ready for production.",
+      "text": "Final deploy failed with a missing tabs module",
+      "detail": "He still trusts Expo, citing the dev client he doubted in mid 2021 that is now in maybe half of React Native apps. Evan was already fixing the bugs ([31:34](https://youtu.be/weYe4ffxWQk?t=1894))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

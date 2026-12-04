@@ -1,0 +1,404 @@
+{
+  "video": {
+    "id": "weYe4ffxWQk",
+    "title": "Vercel's Got Some New Competition",
+    "url": "https://youtu.be/weYe4ffxWQk",
+    "date": "2025-01-19",
+    "duration": 1948,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with mobile backends"
+      },
+      {
+        "start": 37,
+        "title": "Sponsor: Infinite Red"
+      },
+      {
+        "start": 113,
+        "title": "Understanding server-driven UI"
+      },
+      {
+        "start": 216,
+        "title": "The challenges of client-side rendering"
+      },
+      {
+        "start": 431,
+        "title": "Why server-driven UI matters"
+      },
+      {
+        "start": 584,
+        "title": "React Native and server components"
+      },
+      {
+        "start": 772,
+        "title": "Deploying with Expo EAS Hosting"
+      },
+      {
+        "start": 877,
+        "title": "Deploying a demo app"
+      },
+      {
+        "start": 1121,
+        "title": "Implementing server functions"
+      },
+      {
+        "start": 1316,
+        "title": "Building a server-driven feed"
+      },
+      {
+        "start": 1616,
+        "title": "Reflections on the future of mobile"
+      },
+      {
+        "start": 1775,
+        "title": "Final thoughts and community"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 33,
+      "title": "Expo launches its own hosting service",
+      "summary": "Expo, the company that made React Native viable, released a deployment and hosting service for mobile app backends. Theo previews covering server driven UI, diagrams and a live deploy.",
+      "kind": "intro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Vercel",
+        "React Native"
+      ],
+      "claims": []
+    },
+    {
+      "start": 33,
+      "end": 109,
+      "title": "Infinite Red sponsor read",
+      "summary": "Infinite Red is pitched as the React Native consultancy Theo trusts most, with clients like Zoom and Domino's, helping speed up old apps, onboard web devs and start new projects.",
+      "kind": "sponsor",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Infinite Red",
+        "Chain React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 109,
+      "end": 339,
+      "title": "Feed post types as JSON blobs",
+      "summary": "Using a Facebook-style feed with photo, video and a temporary Valentine's post, Theo shows each post is a JSON blob needing its own client component, since PMs and designers demand per-type special cases.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Facebook"
+      ],
+      "claims": [
+        {
+          "t": 291,
+          "text": "At FAANG companies, every post type ends up needing its own component because of specific PM and design demands.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 480,
+      "title": "App binaries lag behind server changes",
+      "summary": "The client must ship code for every type the backend can send, so old app versions can't render new post types. App Store review takes days to weeks, and a poll of his T3 Chat iOS users matched roughly 20-40% updating in week one, 50-70% in a month, 90% after 2-3 months.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "T3 Chat",
+        "App Store",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 431,
+          "text": "Only about 20-40% of iOS users update in the first week and about 90% after 2-3 months.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 480,
+      "end": 616,
+      "title": "Server driven UI explained",
+      "summary": "Instead of returning data, the server returns what should be shown, the pattern behind HTMX on the web. Theo says nearly every big company has moved its mobile apps to server driven UI because of slow update rollout.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "HTMX"
+      ],
+      "claims": [
+        {
+          "t": 572,
+          "text": "Pretty much every big company has moved its mobile apps to a server driven UI model.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 616,
+      "end": 729,
+      "title": "React Native is a layer over native",
+      "summary": "Theo compares server driven UI to server components and argues React Native is native, sitting one abstraction above SwiftUI and commanding native SDKs instead of rendering a web view.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "React Native",
+        "SwiftUI",
+        "UIKit"
+      ],
+      "claims": [
+        {
+          "t": 660,
+          "text": "React Native is only one abstraction level higher than SwiftUI and does not render a web view.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 729,
+      "end": 822,
+      "title": "Server components versus CodePush",
+      "summary": "Big companies built custom conversion layers for server driven UI; server components standardize that, drawing on Meta's lessons. The older CodePush approach swaps bundles and requires keeping JSON APIs and binaries in sync.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Meta",
+        "CodePush",
+        "React Server Components"
+      ],
+      "claims": [
+        {
+          "t": 729,
+          "text": "Big companies outpaced small ones on mobile because they had teams to build server driven UI, and server components make that available to everyone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 822,
+      "end": 870,
+      "title": "Expo's announcement of EAS Hosting",
+      "summary": "Expo's post covers API routes, secure env vars and static generation via universal React Server Components, and says web hosts don't handle native-app needs like routing old clients to matching server versions and per-platform observability.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Expo",
+        "EAS Hosting"
+      ],
+      "claims": []
+    },
+    {
+      "start": 870,
+      "end": 1058,
+      "title": "Creating and deploying an Expo app",
+      "summary": "Theo creates an app with pnpm create expo-app, runs it on web and the iOS simulator, exports a static web build and deploys a preview URL in seconds, then a prod deploy. Inspecting the HTML shows other tabs live in the JS entry bundle.",
+      "kind": "demo",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Expo",
+        "EAS Hosting",
+        "pnpm"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1058,
+      "end": 1125,
+      "title": "Why an SSR SPA ships every state",
+      "summary": "The static export is a traditional SSR single page app, rendering HTML at build time but keeping every possible state in the client JavaScript, unlike server components.",
+      "kind": "point",
+      "topics": [
+        "react-native",
+        "web-dev"
+      ],
+      "things": [
+        "Expo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1125,
+      "end": 1289,
+      "title": "Server component running a bash command",
+      "summary": "Theo writes a server component that runs a lines-of-code bash command in Node and streams the result inside Suspense to web and iOS, after Evan from Expo texts him a config fix for a window.location error.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Evan Bacon",
+        "Cursor",
+        "Node"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1289,
+      "end": 1549,
+      "title": "Server-rendered feed demo",
+      "summary": "A fake feed reads JSON posts from disk and the server picks text or image views per post. The network payload is a serialized UI tree, but server code leaked into the client bundle until he added 'use server', which Metro needed to tree shake.",
+      "kind": "demo",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Metro",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 1289,
+          "text": "Expo server components are not ready to ship in production yet.",
+          "kind": "claim"
+        },
+        {
+          "t": 1549,
+          "text": "Put 'use server' on server component files or Metro will bundle that code into the client.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1549,
+      "end": 1615,
+      "title": "Shipping new post types without app updates",
+      "summary": "Since rendering logic stays on the server, new post types need no app update, so updates may only be needed for routing changes or new native dependencies.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo"
+      ],
+      "claims": [
+        {
+          "t": 1593,
+          "text": "Server components could cut app updates down to routing changes and new native dependencies.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1615,
+      "end": 1661,
+      "title": "Blooper reel of setup failures",
+      "summary": "A montage of repeated window.location errors and broken reloads while recording the demo.",
+      "kind": "tangent",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Evan Bacon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1661,
+      "end": 1727,
+      "title": "Server driven UI should become default",
+      "summary": "Once stable, this should be the default way to write apps; teams not using it can't move as fast as competitors and shouldn't be limited by App Store update speed. Expo began aiming at a better browser and now renders native views.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1661,
+          "text": "Once stable, server components in React Native should become the default way to build apps.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1727,
+      "end": 1894,
+      "title": "Final deploy fails, trust in Expo",
+      "summary": "A last deploy errors with a missing tabs module, so Theo says not to ship this in production yet. He cites the Expo dev client, which he tried in mid 2021 and doubted, now used in perhaps half of React Native apps.",
+      "kind": "point",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Expo",
+        "Expo Dev Client",
+        "EAS Hosting"
+      ],
+      "claims": [
+        {
+          "t": 1849,
+          "text": "Don't ship Expo server components on EAS deploy in production yet.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1804,
+          "text": "The Expo dev client is now used in probably half or more of React Native apps.",
+          "kind": "claim"
+        },
+        {
+          "t": 1849,
+          "text": "Expo will get server components stable.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1894,
+      "end": 1951,
+      "title": "Evan already fixing the bugs",
+      "summary": "Evan from Expo saw the issues and is fixing them, possibly before release, and Theo calls Expo one of the fastest-moving teams he has worked with.",
+      "kind": "outro",
+      "topics": [
+        "react-native"
+      ],
+      "things": [
+        "Evan Bacon",
+        "Expo",
+        "Flutter"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 33,
+      "name": "Infinite Red",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read says they are React Native experts who worked with Zoom and Domino's on speeding up apps, onboarding web devs and new builds."
+    }
+  ]
+}
