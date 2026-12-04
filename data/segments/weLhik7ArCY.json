@@ -1,0 +1,295 @@
+{
+  "video": {
+    "id": "weLhik7ArCY",
+    "title": "You have no idea how how bad this really is.",
+    "url": "https://youtu.be/weLhik7ArCY",
+    "date": "2025-11-29",
+    "duration": 1273,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "npm packages exploited"
+      },
+      {
+        "start": 176,
+        "title": "G2I sponsor message"
+      },
+      {
+        "start": 263,
+        "title": "Shai-Hulud attack analysis"
+      },
+      {
+        "start": 744,
+        "title": "PostHog incident breakdown"
+      },
+      {
+        "start": 901,
+        "title": "CI/CD vulnerability cause"
+      },
+      {
+        "start": 1085,
+        "title": "Security mitigations"
+      },
+      {
+        "start": 1136,
+        "title": "Ecosystem risk takeaways"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 158,
+      "title": "Earlier npm exploits were mostly harmless luck",
+      "summary": "The previous npm hack swapped crypto addresses but only worked in bundled front-end packages, so only about 1 of 19 affected packages could have hurt anyone. This new supply chain attack did real damage, and T3 Chat nearly got hit through its PostHog dependency.",
+      "kind": "intro",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "npm",
+        "PostHog",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 66,
+          "text": "Of the 19 packages hit in the earlier attack, only one could plausibly have been included on the front end where the exploit worked.",
+          "kind": "claim"
+        },
+        {
+          "t": 113,
+          "text": "T3 Chat was almost affected because PostHog, one of its dependencies, was compromised.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 158,
+      "end": 269,
+      "title": "G2i sponsor read",
+      "summary": "Theo credits his hiring pipeline for T3 Chat's team and pitches G2i's network of 8,000 experienced engineers, who can go from first interview to first merged PR in under a week.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "G2i",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 269,
+      "end": 447,
+      "title": "Shai Hulud preinstall loader using Bun",
+      "summary": "The Shai Hulud campaign hit over 500 packages and 700+ versions from Zapier, AsyncAPI, Postman, PostHog and ENS via a preinstall script, setup_bun.js, that installs Bun and silently runs a 10 MB obfuscated payload. It finds a GitHub token through a beacon repo and triple base64 decoding, then fingerprints CI environments.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "npm",
+        "Bun",
+        "Prisma",
+        "Zapier",
+        "Postman",
+        "PostHog",
+        "AsyncAPI"
+      ],
+      "claims": [
+        {
+          "t": 315,
+          "text": "Preinstall scripts are dangerous and package managers increasingly refuse to run them without authorization.",
+          "kind": "claim"
+        },
+        {
+          "t": 425,
+          "text": "Base64 encoding three times hides keys because a single decode still looks like nonsense.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 447,
+      "end": 720,
+      "title": "CI takeover, secret theft and worm propagation",
+      "summary": "On GitHub Actions the malware gains root through sudo or Docker, hijacks DNS and flushes iptables, then harvests env vars, TruffleHog findings, and AWS, GCP and Azure secrets across every region. It dumps them into public repos in the victim's account and uses found npm tokens to publish patched malicious versions of every package that maintainer owns.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub Actions",
+        "TruffleHog",
+        "AWS",
+        "GCP",
+        "Azure",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 652,
+          "text": "A malicious version of PostHog's own packages was published, not just a compromised dependency.",
+          "kind": "claim"
+        },
+        {
+          "t": 675,
+          "text": "Unlike the previous attackers, these ones understand the JavaScript ecosystem very well.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 720,
+      "end": 746,
+      "title": "Wiper fallback and 834 infected packages",
+      "summary": "If nothing useful is found the malware shreds user files on Windows, Linux and Mac. Socket's list shows 834 packages known hit so far.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Socket"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "834 packages are known to have been compromised so far.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 746,
+      "end": 925,
+      "title": "PostHog postmortem timeline",
+      "summary": "On November 18 an attacker opened a fake typo-fix PR that sent CI secrets to a webhook, stealing a bot's broad personal access token. Five days later they tested it, pushed a detached commit modifying a lint workflow to exfiltrate all GitHub secrets including the npm token, and published malicious packages 12 hours later on November 24.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "open-source"
+      ],
+      "things": [
+        "PostHog",
+        "GitHub Actions",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 813,
+          "text": "Running CI against PRs from outside contributors lets anyone execute malicious code in your environment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 925,
+      "end": 1105,
+      "title": "pull_request_target root cause and fixes",
+      "summary": "PostHog switched a reviewer-assignment workflow from pull_request to pull_request_target so it ran for fork PRs, unknowingly running PR code with secrets. They are moving to PNPM 10, which disables install scripts, and npm has disabled classic token creation with revocation on December 9, 2025.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "compute-and-infra",
+        "web-dev"
+      ],
+      "things": [
+        "PostHog",
+        "GitHub Actions",
+        "PNPM",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 993,
+          "text": "Adding _target to one workflow trigger opened PostHog's CI to remote code execution.",
+          "kind": "claim"
+        },
+        {
+          "t": 1059,
+          "text": "Use a good package manager like PNPM 10 that disables pre and post install scripts.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1082,
+          "text": "npm will revoke existing classic tokens on December 9, 2025.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1105,
+      "end": 1149,
+      "title": "Remediation steps and Socket tools",
+      "summary": "Remove affected packages, delete node_modules, rotate all keys if secrets were exposed, and check for repos with the Shai Hulud description. Theo recommends Socket's free GitHub app and firewall.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Socket",
+        "OpenJS"
+      ],
+      "claims": [
+        {
+          "t": 1105,
+          "text": "If you installed affected packages where secrets were available, rotate all API keys, tokens and passwords immediately.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1128,
+          "text": "Socket's free GitHub app and firewall are worth using to block malicious dependencies.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1149,
+      "end": 1281,
+      "title": "The real lesson is CI, not npm or open source",
+      "summary": "Theo says the fragile piece was GitHub CI, not npm, and fears people will wrongly conclude npm is insecure or companies should stop open sourcing. The lesson is to know what lets code execute on your systems, and security is a growing field for engineers.",
+      "kind": "outro",
+      "topics": [
+        "security",
+        "open-source",
+        "engineering-careers"
+      ],
+      "things": [
+        "GitHub",
+        "npm",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 1149,
+          "text": "This attack exploited GitHub CI rather than npm itself.",
+          "kind": "claim"
+        },
+        {
+          "t": 1170,
+          "text": "Theo fears the attack will push companies away from open sourcing, which would be the wrong lesson.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1238,
+          "text": "Engineers worried about AI replacing them should go into security.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 158,
+      "name": "G2i",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims an 8,000 engineer network of experienced hires who go from first interview to first merged PR in under a week."
+    }
+  ]
+}
