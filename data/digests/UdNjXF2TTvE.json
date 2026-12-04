@@ -1,0 +1,65 @@
+{
+  "id": "UdNjXF2TTvE",
+  "tldr": "A viral 'worst code' wallpaper came from a real login page that ran SQL on the client.",
+  "watch": "<b>Skim 3:49–14:03</b> for the line-by-line breakdown and the intranet story",
+  "summary": "A code screenshot circulating as a developer wallpaper traces back to a deleted Programming Horror post. In it a JavaScript login function runs select star from users on the client, loops over every account comparing plaintext passwords, includes an if \"true\" == \"true\" check, then sets a logged_in=yes cookie in jQuery. The original poster said it ran on a company intranet that was publicly reachable from the company website, and their other posts show fake 'establishing secure connection' timeouts. Theo guesses the author was a data analyst or IT person forced to write JavaScript. He thinks the broken 'show(login failed)' last line was added in a reposted copy, and the wallpaper's glitches come from OCR copying and waifu2x upscaling.",
+  "points": [
+    {
+      "t": 145,
+      "lead": "The original had no syntax errors.",
+      "text": "Found via Web Archive; only the later show(login failed) line is invalid",
+      "detail": ""
+    },
+    {
+      "t": 274,
+      "lead": "It fetches every user on the client.",
+      "text": "API service runs select star from users in the browser",
+      "detail": "Anyone could open the console and run delete from users through the global API service. Even his One App Five Stacks project only fetches data server side."
+    },
+    {
+      "t": 365,
+      "lead": "The code predates async/await.",
+      "text": "No await in the loop suggests blocking XHR requests and no forEach or map",
+      "detail": ""
+    },
+    {
+      "t": 409,
+      "lead": "Passwords are compared in plaintext.",
+      "text": "Form passwords are matched against every account's stored password",
+      "detail": ""
+    },
+    {
+      "t": 456,
+      "lead": "if \"true\" == \"true\" is probably leftover.",
+      "text": "He guesses it was once account.isActive compared to the string true",
+      "detail": ""
+    },
+    {
+      "t": 523,
+      "lead": "Login state is a client cookie.",
+      "text": "jQuery sets logged_in=yes, expiring in one day",
+      "detail": "Claude listed plaintext passwords, SQL injection and weak session management. He likes a commenter's idea of using it as an interview question where candidates must find at least four problems."
+    },
+    {
+      "t": 635,
+      "lead": "It ran on a public intranet.",
+      "text": "The poster said the company intranet was reachable from the company website",
+      "detail": "The same user posted code with fake 'establishing secure connection' setTimeout messages that race each other, plus a hardcoded server name. Theo leans toward a data analyst author because it queries analytics ([12:51](https://youtu.be/UdNjXF2TTvE?t=771))."
+    },
+    {
+      "t": 843,
+      "lead": "Later copies broke the last line.",
+      "text": "Dropped the ID selector, and jQuery show only accepts durations",
+      "detail": "He guesses an Italian programming Facebook page added 'login failed' for readability."
+    },
+    {
+      "t": 1008,
+      "lead": "OCR and AI upscaling explain the glitches.",
+      "text": "Copied by OCR, edited, then upscaled with waifu2x for the wallpaper",
+      "detail": "The upscaler likely added stray spaces and odd glyph rounding. \"In the end I still get to blame AI.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
