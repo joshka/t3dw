@@ -1,0 +1,395 @@
+{
+  "video": {
+    "id": "jo4LC9UMQO4",
+    "title": "This could have destroyed the entire web (the next one probably will)",
+    "url": "https://youtu.be/jo4LC9UMQO4",
+    "date": "2025-09-11",
+    "duration": 2577,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the npm hack"
+      },
+      {
+        "start": 86,
+        "title": "Daytona sponsor segment"
+      },
+      {
+        "start": 218,
+        "title": "Anatomy of the phishing attack"
+      },
+      {
+        "start": 569,
+        "title": "Understanding npm package types"
+      },
+      {
+        "start": 793,
+        "title": "Analyzing the hack's mechanics"
+      },
+      {
+        "start": 1063,
+        "title": "Strategies for supply chain security"
+      },
+      {
+        "start": 1287,
+        "title": "Debating dependency management"
+      },
+      {
+        "start": 1580,
+        "title": "AI as a tool for coding ergonomics"
+      },
+      {
+        "start": 2010,
+        "title": "Solving the ergonomics problem"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 71,
+      "title": "npm supply chain hack overview",
+      "summary": "19 npm packages with over 2 billion downloads were compromised to steal crypto, but less than 22 cents was taken and the packages were pulled from npm in under 8 hours. The video focuses on how this happened and how to prevent it.",
+      "kind": "intro",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Less than 22 cents was actually stolen in the npm hack.",
+          "kind": "claim"
+        },
+        {
+          "t": 40,
+          "text": "All the malicious packages were removed from npm in under 8 hours, so a fresh install or update fixes it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 71,
+      "end": 215,
+      "title": "Daytona sponsor read",
+      "summary": "Daytona provides sandboxed VMs for running AI agents and AI-generated code, created and commanded in about five lines of SDK code, with git and LSP plugins and $200 of free compute on signup.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Daytona"
+      ],
+      "claims": []
+    },
+    {
+      "start": 215,
+      "end": 472,
+      "title": "Phishing email to Qix and fake DMCA emails",
+      "summary": "The attack began with a 2FA reset phishing email from npmjs.help sent to maintainer Qix (Josh Junon). Theo shows a generated fake DMCA email sent to the T3 Chat legal address that nearly fooled him, and recommends checking senders and using 1Password, which refuses to fill credentials on the wrong domain.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "npm",
+        "Qix",
+        "T3 Chat",
+        "1Password",
+        "X"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Phishing emails now often look more legitimate than real emails from providers like Google and Twitter.",
+          "kind": "claim"
+        },
+        {
+          "t": 430,
+          "text": "Use a password manager like 1Password because it won't autofill credentials on a lookalike domain.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 472,
+      "end": 580,
+      "title": "Automated publishing and untargeted spear phishing",
+      "summary": "After getting Qix's npm account, the attackers pushed patch versions to every package almost instantly. Theo believes a bot scrapes npm and GitHub for maintainer emails and spams them, so Qix was not specifically targeted; he praises Qix's detailed status updates.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "be-nice"
+      ],
+      "things": [
+        "npm",
+        "GitHub",
+        "Qix",
+        "Linus Media Group"
+      ],
+      "claims": [
+        {
+          "t": 519,
+          "text": "The attack was most likely a general automated phishing campaign using npm and GitHub data, not a targeted hit on Qix.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 580,
+      "end": 724,
+      "title": "Four kinds of npm packages",
+      "summary": "npm hosts backend Node packages (Express, tRPC, Hono), tooling (Babel, TypeScript, Webpack), frontend packages bundled to the client (React, React Query), and application packages like Claude Code and Bun.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "npm",
+        "Express",
+        "tRPC",
+        "Hono",
+        "Babel",
+        "TypeScript",
+        "Webpack",
+        "React",
+        "React Query",
+        "Claude Code",
+        "Bun"
+      ],
+      "claims": []
+    },
+    {
+      "start": 724,
+      "end": 1060,
+      "title": "Why the crypto-swapping payload mostly failed",
+      "summary": "The payload swapped crypto addresses in the browser, but nearly all 19 packages (chalk, debug, ansi-styles, strip-ansi) are terminal tools, with only is-arrayish plausibly in a frontend. Frontend calls like fetch errored in backend environments so it was noticed quickly, and the same code hit DuckDB with likely zero victims.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "chalk",
+        "debug",
+        "ansi-styles",
+        "strip-ansi",
+        "is-arrayish",
+        "DuckDB",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 858,
+          "text": "Only one of the 19 affected packages could reasonably end up in a frontend bundle where the hack works.",
+          "kind": "claim"
+        },
+        {
+          "t": 904,
+          "text": "A backend-focused payload on these packages could have done far more damage by accessing developers' machines.",
+          "kind": "claim"
+        },
+        {
+          "t": 1038,
+          "text": "Another attacker using this strategy competently could destroy trust in the ecosystem.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1060,
+      "end": 1288,
+      "title": "Prevention: check emails, updates, use fewer packages",
+      "summary": "Checking emails has a single point of failure across thousands of maintainers. Theo recommends reading changelogs instead of blindly merging Dependabot bumps, and using fewer packages, noting is-arrayish gets 73.8 million weekly downloads and most affected packages are under 30 lines.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Dependabot",
+        "is-arrayish",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 1126,
+          "text": "Only update packages when you know what the update contains, rather than blindly merging Dependabot PRs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1151,
+          "text": "Using fewer packages is the key way to reduce supply chain risk.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1288,
+      "end": 1495,
+      "title": "Against building utilities into runtimes",
+      "summary": "Bun promotes built-ins like Bun.stripANSI and SQLite to replace packages, and Jarred argues tiny popular packages belong in the runtime. Theo disagrees, citing lock-in, maintenance burden, bloat, and stifled alternatives, comparing it to shipping React in Chrome; he also notes Jamon's suggestion to commit node_modules.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bun",
+        "Jarred Sumner",
+        "Go",
+        "React",
+        "Chrome",
+        "SQLite",
+        "Jamon Holmgren"
+      ],
+      "claims": [
+        {
+          "t": 1360,
+          "text": "Building utilities into runtimes increases maintainer burden and lock-in and reduces community alternatives.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1495,
+      "end": 1680,
+      "title": "Write it yourself or copy small package source",
+      "summary": "Theo recommends trusted packages for complex things like tsup and writing simple code yourself. For tiny packages he copies the source in, as he did with an 80-line Vercel Redis pub/sub-to-HTTP-stream package in T3 Chat, after checking for native bindings and low update frequency.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "tsup",
+        "T3 Chat",
+        "Vercel",
+        "Redis",
+        "is-arrayish"
+      ],
+      "claims": [
+        {
+          "t": 1589,
+          "text": "If a package is small and rarely updated, copy its source into your codebase.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1680,
+      "end": 1863,
+      "title": "AI replaces tiny packages and the average dev",
+      "summary": "Tiny packages exist because code is annoying to write, and AI is good at annoying code, so hating both AI slop and is-even packages is inconsistent. Theo's average-developer exercise argues half of devs are worse than the median people imagine.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "web-dev"
+      ],
+      "things": [
+        "Cursor",
+        "Claude Code",
+        "Windsurf"
+      ],
+      "claims": [
+        {
+          "t": 1704,
+          "text": "AI-written code and tiny packages are substitutes, so disliking both means disliking the tools rather than weak developers.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1863,
+      "end": 2010,
+      "title": "Demo generating is-arrayish with AI",
+      "summary": "In the Snitchbench codebase Theo uses autocomplete and GPT-4.1 via Cmd+K to write an is-arrayish function, which matches most of the real package's checks. He keeps small helpers like a throwing fetch wrapper in every codebase.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "is-arrayish",
+        "GPT-4.1",
+        "Cursor",
+        "Snitchbench"
+      ],
+      "claims": []
+    },
+    {
+      "start": 2010,
+      "end": 2288,
+      "title": "Gabe Newell piracy analogy for packages",
+      "summary": "Citing Gabe Newell's line that piracy is a service problem, Theo argues tiny packages come from an ergonomic failure that sends devs to the browser, and AI in the editor fixes it the way Steam reduced piracy. Use AI only for code you understand.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Gabe Newell",
+        "Steam",
+        "Spotify",
+        "Netflix"
+      ],
+      "claims": [
+        {
+          "t": 2198,
+          "text": "If you use AI tools to write code you do not understand, stop and get better at coding first.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2288,
+      "end": 2470,
+      "title": "Lint rule to block tiny dependencies",
+      "summary": "Theo proposes a lint rule that errors when a direct dependency is small and rarely updated, offering an exclude comment or an AI prompt to inline the code, ideally adopted by package maintainers to shrink sub-dependency trees.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "npm",
+        "Jamon Holmgren"
+      ],
+      "claims": [
+        {
+          "t": 2310,
+          "text": "Someone should build a lint rule that errors on installing tiny packages and pushes inlining the code instead.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2404,
+          "text": "Package maintainers adopting such a rule would be a big net positive for the web dev ecosystem.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2470,
+      "end": 2583,
+      "title": "Theo's middle position on AI and wrap-up",
+      "summary": "Theo places himself between anti-AI posters and AI-only non-coders, rejects 'JavaScript is bad' commentary from outsiders, and closes by telling viewers not to install a package to check if a number is even.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Fireship"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 71,
+      "name": "Daytona",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Sandboxed, stateful, long-running VMs for AI agents, created with a few SDK lines, with git and LSP plugins and $200 free compute."
+    }
+  ]
+}
