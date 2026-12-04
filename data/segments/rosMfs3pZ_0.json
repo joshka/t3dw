@@ -1,0 +1,336 @@
+{
+  "video": {
+    "id": "rosMfs3pZ_0",
+    "title": "Build first, plan second.",
+    "url": "https://youtu.be/rosMfs3pZ_0",
+    "date": "2025-03-04",
+    "duration": 1755,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The problem with design docs"
+      },
+      {
+        "start": 49,
+        "title": "Sponsor: Prisma Postgres"
+      },
+      {
+        "start": 160,
+        "title": "The twitch dashboard failure"
+      },
+      {
+        "start": 422,
+        "title": "Data storage and scaling"
+      },
+      {
+        "start": 568,
+        "title": "The GraphQL integration trap"
+      },
+      {
+        "start": 721,
+        "title": "Communication and silos"
+      },
+      {
+        "start": 853,
+        "title": "Persisting bad decisions"
+      },
+      {
+        "start": 1029,
+        "title": "Dashboard regressions"
+      },
+      {
+        "start": 1252,
+        "title": "The politics of documentation"
+      },
+      {
+        "start": 1425,
+        "title": "A better engineering process"
+      },
+      {
+        "start": 1600,
+        "title": "Closing thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Design docs first versus prototypes first",
+      "summary": "Theo opens on a tweet splitting big tech engineers into design-doc writers and proof-of-concept builders, and says writing a doc for something you haven't built is like painting a house you haven't seen.",
+      "kind": "intro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Writing a design doc before trying to build the thing makes no sense because you don't yet know what you're doing.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 158,
+      "title": "Prisma Postgres sponsor read",
+      "summary": "Sponsor read for Prisma Postgres, recalling Theo's connection-limit pain with Heroku and RDS for Ping and pitching one-click deploy, an edge caching layer and streamed live query updates.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Prisma",
+        "Prisma Postgres",
+        "Heroku",
+        "AWS RDS",
+        "Vercel",
+        "Netlify"
+      ],
+      "claims": []
+    },
+    {
+      "start": 158,
+      "end": 247,
+      "title": "Twitch creator dashboard layout",
+      "summary": "Theo greets AJ from Datadog in chat, then shows the customizable Twitch creator dashboard he built, which still uses his original prototype design years later and breaks at other resolutions and in Firefox.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch",
+        "Datadog"
+      ],
+      "claims": []
+    },
+    {
+      "start": 247,
+      "end": 395,
+      "title": "React Mosaic binary tree layout model",
+      "summary": "The dashboard uses a fork of React Mosaic that stores layouts as a binary tree of nodes with a split direction and percentage, nested arbitrarily and saved to local storage.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "React Mosaic",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 395,
+      "end": 562,
+      "title": "Layout sync proposal ignored aspect ratios",
+      "summary": "A team that also built Twitch Studio wrote a 7 to 20 page proposal to sync dashboard layouts across devices, a UserVoice ticket with 5 votes, without noticing percentage splits break on devices with different aspect ratios like an iPad.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "design-and-ui"
+      ],
+      "things": [
+        "Twitch Studio",
+        "UserVoice",
+        "OBS"
+      ],
+      "claims": [
+        {
+          "t": 540,
+          "text": "The spec planned five engineers for about half a year to build a sync engine that would have made the experience worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 562,
+      "end": 776,
+      "title": "GraphQL can't query nested trees",
+      "summary": "Engineers assumed GraphQL forced them to flatten the tree into a node array with parent IDs because queries can't go deeper than written, and never talked to users or the GraphQL team.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "GraphQL"
+      ],
+      "claims": [
+        {
+          "t": 710,
+          "text": "Design docs discourage talking to the people who actually know the solution to the problem.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 776,
+      "end": 916,
+      "title": "One call killed two months of design",
+      "summary": "Theo asked a GraphQL team lead, Tony, who said to just store it as JSON, throwing away two months of work in a 15 minute call; a two hour talk with the PM about users was forgotten over Christmas break.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "GraphQL",
+        "Twitch"
+      ],
+      "claims": []
+    },
+    {
+      "start": 916,
+      "end": 1030,
+      "title": "Docs persist bad decisions, data proves it",
+      "summary": "The unchanged doc went to kickoff, and Theo was made to add tracking to prove his point; under 5% of users with two device IDs had the same aspect ratio on both, so the feature was a regression.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 916,
+          "text": "Once something is written in a document it is very hard to delete, so docs encourage persisting bad decisions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1030,
+      "end": 1098,
+      "title": "The Theo method for Twitch Studio",
+      "summary": "Instead of months of specs, Theo and another engineer built the responsive customizable layout for Twitch Studio in under a week, which the team called the Theo method; he says docs are valuable once the complexity is understood.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch Studio"
+      ],
+      "claims": [
+        {
+          "t": 1075,
+          "text": "Design docs for complex things are valuable once you understand the complexity, but before that you imagine complexity in the wrong places.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1098,
+      "end": 1258,
+      "title": "Quick action button state bug ran ads",
+      "summary": "Doc-designed quick action buttons had four states with a useEffect running the action; saving the layout mid-ad persisted the action state, triggering ads on refresh including during a League of Legends event, and the designer blamed users though logs showed the event 2ms after load.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers",
+        "web-dev"
+      ],
+      "things": [
+        "Twitch",
+        "React",
+        "League of Legends"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1258,
+      "end": 1394,
+      "title": "A team structured against good software",
+      "summary": "Theo says the creator team was fundamentally unable to build good software, while other Twitch teams wrote docs after building prototypes and testing with users, and warns against hallucinating complexity in docs.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1371,
+          "text": "A design doc written before prototyping is inherently destructive.",
+          "kind": "claim"
+        },
+        {
+          "t": 1394,
+          "text": "If your company won't let you build before talking about it, build anyway or quit.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1394,
+      "end": 1510,
+      "title": "Design docs as a promotion tool",
+      "summary": "The spec's PM became a Twitch exec and the quick-action designer rose two more levels, while Theo's prototype partner still waits for promotion five years later; Theo keeps a list of people he'll never hire.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1417,
+          "text": "In toxic environments design-doc-first engineers get promoted while holding back software quality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1510,
+      "end": 1668,
+      "title": "Build prototype, then decide to ship",
+      "summary": "Responding to a point about fear of supporting forced-to-production POCs, Theo says build the prototype quietly, even sabotage it if needed, and lays out a flow: prototype, rebuild if bad, ship if good enough.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1533,
+          "text": "Quietly build the proof of concept on separate infrastructure before opening Google Docs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1556,
+          "text": "You don't know the interfaces and high-level behavior until you've tried implementing it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1668,
+      "end": 1757,
+      "title": "Engineers can't predict complexity",
+      "summary": "Even for a sync engine he has built before Theo would still prototype first, since engineers are bad at guessing where complexity lies, and the POC is often good enough to ship.",
+      "kind": "outro",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1711,
+          "text": "Write the thing, then write the doc, then fix and ship; the POC is often good enough.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Prisma Postgres",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Claims one-click Postgres that scales with serverless without connection limit issues, using edge caching and built-in streaming of live updates."
+    }
+  ]
+}

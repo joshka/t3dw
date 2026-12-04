@@ -1,0 +1,65 @@
+{
+  "id": "rosMfs3pZ_0",
+  "tldr": "Theo says build a prototype before writing any design doc, using his Twitch dashboard fights as proof.",
+  "watch": "<b>Skim 6:35–17:10</b> for the layout sync story",
+  "summary": "A Twitch team spent two months designing a server sync for creator dashboard layouts, planned as five engineers for about half a year. The layouts were percentage-based binary trees, so syncing them across devices with different aspect ratios would break them. A 15 minute call with the GraphQL team showed the tree could be stored as JSON. Tracking later showed under 5% of users with two devices had matching aspect ratios. Meanwhile Theo and another engineer built Twitch Studio's customizable layout in under a week. He says to prototype first, write the doc once you understand the complexity, and ship the prototype if it's good enough.",
+  "points": [
+    {
+      "t": 247,
+      "lead": "Layouts were percentage trees.",
+      "text": "React Mosaic stores each split as a direction and a percent, nested, kept in local storage",
+      "detail": ""
+    },
+    {
+      "t": 440,
+      "lead": "Sync would have broken layouts.",
+      "text": "A 5-vote UserVoice request became a 7 to 20 page spec that ignored aspect ratios",
+      "detail": "Percentage splits that work on a 1080p monitor break on an iPad. The spec planned five engineers for about half a year."
+    },
+    {
+      "t": 586,
+      "lead": "GraphQL fear drove the design.",
+      "text": "Engineers flattened the tree into a node array with parent IDs because queries have fixed depth",
+      "detail": "They never talked to users or the GraphQL team."
+    },
+    {
+      "t": 776,
+      "lead": "One call killed two months of work.",
+      "text": "Tony on the GraphQL team asked why they wouldn't just store it as JSON",
+      "detail": "A two hour call with the PM about users was forgotten over Christmas break, and the unchanged doc went to kickoff ([14:29](https://youtu.be/rosMfs3pZ_0?t=869))."
+    },
+    {
+      "t": 960,
+      "lead": "Data proved it a regression.",
+      "text": "Under 5% of users with two device IDs had the same aspect ratio on both",
+      "detail": "Theo was made to add tracking events to prove the doc wrong."
+    },
+    {
+      "t": 1030,
+      "lead": "Twitch Studio layout built in a week.",
+      "text": "Two engineers skipped the spec, and the team called it the Theo method",
+      "detail": "He says design docs for complex things are valuable once you understand the complexity."
+    },
+    {
+      "t": 1098,
+      "lead": "A doc-designed button ran surprise ads.",
+      "text": "Saving the layout mid-ad stored the action state, firing ads on every refresh",
+      "detail": "It ran ads during a League of Legends event. The designer blamed users, but logs showed the event 2ms after page load."
+    },
+    {
+      "t": 1394,
+      "lead": "Docs got people promoted.",
+      "text": "The spec's PM is now a Twitch exec, his prototype partner still waits for promotion",
+      "detail": "Theo keeps a list of people he'll never hire."
+    },
+    {
+      "t": 1533,
+      "lead": "Prototype quietly, then decide.",
+      "text": "Build it, rebuild if bad, ship if good enough, hide or sabotage it if needed",
+      "detail": "Even for a sync engine he's built before, he would still prototype first because engineers are bad at guessing where complexity lies ([27:48](https://youtu.be/rosMfs3pZ_0?t=1668))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
