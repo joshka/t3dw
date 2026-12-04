@@ -1,0 +1,447 @@
+{
+  "video": {
+    "id": "BnVY1NDn4Mg",
+    "title": "AI code is here. We need to be responsible with it.",
+    "url": "https://youtu.be/BnVY1NDn4Mg",
+    "date": "2025-04-23",
+    "duration": 2444,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The Devin incident"
+      },
+      {
+        "start": 63,
+        "title": "Sponsor: WorkOS"
+      },
+      {
+        "start": 172,
+        "title": "Analyzing the failure"
+      },
+      {
+        "start": 263,
+        "title": "Code review culture"
+      },
+      {
+        "start": 643,
+        "title": "PR discourse"
+      },
+      {
+        "start": 741,
+        "title": "Refining dev processes"
+      },
+      {
+        "start": 855,
+        "title": "Tooling and AI evaluation"
+      },
+      {
+        "start": 1146,
+        "title": "Dumb question philosophy"
+      },
+      {
+        "start": 1422,
+        "title": "Usage-based pricing risks"
+      },
+      {
+        "start": 1954,
+        "title": "Alerts and communication"
+      },
+      {
+        "start": 2184,
+        "title": "Safety nets and rollbacks"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 59,
+      "title": "Devin change costs $1,200 in PostHog events",
+      "summary": "A team asked Devin for a change and it fired an event on banner mount, producing 6.6 million PostHog events in a week costing $733 on top of $500 for Devin. PostHog offered to refund the bill.",
+      "kind": "intro",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Devin",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "PostHog offered to refund the accidental bill through sales.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 59,
+      "end": 170,
+      "title": "WorkOS sponsor read",
+      "summary": "Enterprise auth like SAML and Okta is painful to set up; WorkOS provides an admin portal link customers' IT teams use to configure identity providers themselves. Theo says he plans to move to it for T3 Chat enterprise support; first million users are free.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "WorkOS",
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 170,
+      "end": 246,
+      "title": "How the Devin incident happened and was caught",
+      "summary": "The fix was pushed straight to main, and the team recommends an all-events insight in PostHog to catch spikes. PostHog's free tier of a million events gives a buffer, and Devin itself only opens PRs rather than committing to main.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "web-dev"
+      ],
+      "things": [
+        "Devin",
+        "PostHog",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 181,
+          "text": "Every analytics setup should have an all-events chart to spot event-type spikes, since providers bill per event.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 224,
+          "text": "Devin will only open PRs and won't commit to main even when pushed to.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 246,
+      "end": 379,
+      "title": "Better tools lower tolerance for tedious work",
+      "summary": "Theo lists three areas: code review culture, usage-based pricing with safety nets, and alerts. As tools improve, tolerance for tedious tasks drops because pain is relative, and AI has made learning and writing code far less painful.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers"
+      ],
+      "things": [
+        "Claude",
+        "Cursor",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 290,
+          "text": "As tool quality rises, people's tolerance for tedious tasks like code review falls.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 379,
+      "end": 544,
+      "title": "AI code is easier to write than review",
+      "summary": "Using a Llama-generated Stripe billing implementation in T3 Chat as an example, Theo argues reviewing code takes more effort than generating it, so more PRs arrive while review attention drops. He admits shipping website copy Claude wrote that he never read.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "T3 Chat",
+        "Llama",
+        "Stripe",
+        "Claude",
+        "Cursor"
+      ],
+      "claims": [
+        {
+          "t": 431,
+          "text": "He would never trust an AI to implement Stripe billing for him.",
+          "kind": "claim"
+        },
+        {
+          "t": 499,
+          "text": "AI tools make him commit more code per hour, which reduces tolerance for review.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 544,
+      "end": 679,
+      "title": "Make code review a daily routine",
+      "summary": "Theo's past rule was every day starts and ends with code review, clearing all assigned PRs before opening the editor and reserving an hour at day's end. Review should be routine like brushing teeth, and it is everyone's job rather than on-call's.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 544,
+          "text": "Teams should start and end each day by clearing assigned code reviews.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 633,
+          "text": "Code review should not be assigned to whoever is on call.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 679,
+      "end": 793,
+      "title": "Pull request discourse and commit-to-master take",
+      "summary": "Theo's tweet asking for a bot that auto-opens PRs with generated titles drew backlash. He rejects a viral take that senior devs should skip PRs and commit straight to master, calling it the dumbest dev take he has seen.",
+      "kind": "tangent",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "GitHub",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "The view that only juniors and outsiders need pull requests is wrong.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 793,
+      "end": 980,
+      "title": "Reviewing your own code with git add -p",
+      "summary": "Pre-AI, roughly a third of dev time on review felt right; with generated code that share must rise. Theo demos git add -p catching an unwanted Stripe import, and opens PRs for himself to review related changes in one place.",
+      "kind": "demo",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Git",
+        "Stripe",
+        "VS Code",
+        "GitHub Desktop",
+        "Cursor",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 817,
+          "text": "Before AI about one third of dev time should have been spent reviewing code.",
+          "kind": "claim"
+        },
+        {
+          "t": 909,
+          "text": "Stage generated code chunk by chunk with git add -p before handing it to teammates.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 980,
+      "end": 1164,
+      "title": "CodeRabbit helps but reduces familiarity",
+      "summary": "CodeRabbit, a past sponsor, summarizes PRs in the T3 Chat repo and caught a missing aria label, but would not have caught the Devin bug. Tools that speed review make reviewers less familiar with code, which hurts during outages.",
+      "kind": "point",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1050,
+          "text": "Code review can't prevent mistakes; it lowers their likelihood and helps people remember where to look when they happen.",
+          "kind": "claim"
+        },
+        {
+          "t": 1097,
+          "text": "Any tool that makes reviewing faster makes reviewers less familiar with the code.",
+          "kind": "claim"
+        },
+        {
+          "t": 1142,
+          "text": "Approving a PR should mean you understand it well enough to debug it if it breaks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1164,
+      "end": 1413,
+      "title": "Ask dumb questions in PRs",
+      "summary": "Questions belong in PRs and public channels, and good answers should become code comments. Theo requires new hires to ask at least one dumb question a day, and says cultures where comments are insults cause more outages.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "engineering-careers"
+      ],
+      "things": [
+        "Amazon",
+        "UploadThing",
+        "S3"
+      ],
+      "claims": [
+        {
+          "t": 1232,
+          "text": "Engineers afraid to ask dumb questions is the quickest path to a dumb outage.",
+          "kind": "claim"
+        },
+        {
+          "t": 1299,
+          "text": "Require new hires to ask at least one dumb question per day.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1413,
+      "end": 1615,
+      "title": "Usage-based pricing versus fixed tiers",
+      "summary": "Usage-based billing on Vercel and Netlify enables cheap per-PR preview builds instead of $5 a month servers per preview. Mixpanel makes you pre-guess event volume and drops overflow, while PostHog bills on actual usage, though bills can spike unexpectedly.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "PostHog",
+        "Mixpanel"
+      ],
+      "claims": [
+        {
+          "t": 1548,
+          "text": "Mixpanel's pricing makes you guess event volume and still bills you if you use less.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1615,
+      "end": 1953,
+      "title": "Netlify $104K bill and spend limits",
+      "summary": "A static site got a $104,000 Netlify bill after an MP3 was embedded in a viral page; support first offered a discount before the CEO refunded it. Matt Biilmann's post argues platforms shouldn't block possibly viral traffic since bills can be refunded but lost moments can't.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Netlify",
+        "Vercel",
+        "UploadThing",
+        "Serverless Horrors",
+        "Coolify",
+        "Matt Biilmann"
+      ],
+      "claims": [
+        {
+          "t": 1862,
+          "text": "Every Serverless Horrors case through June 2024 ended up refunded.",
+          "kind": "claim"
+        },
+        {
+          "t": 1908,
+          "text": "Platforms should require confirmation before uploading assets over half a megabyte to a bandwidth-billed CDN.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1660,
+          "text": "Hosting high-bandwidth assets on UploadThing avoids egress bills because it doesn't charge for egress.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1953,
+      "end": 2177,
+      "title": "Alerts are users' and platforms' problem",
+      "summary": "Teams need alerts on any usage-based cost spike that people actually read. Platforms should force users to confirm big threshold jumps; Vercel only alerts up to 100% of free usage, and Theo once threatened to end his Vercel relationship over its billing emails.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Vercel",
+        "Netlify",
+        "PostHog"
+      ],
+      "claims": [
+        {
+          "t": 1953,
+          "text": "Set up alerts for spikes in anything usage-based with a cost attached.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2155,
+          "text": "Vercel's drama would be much smaller if it had invested earlier in alerts and emails.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2177,
+      "end": 2359,
+      "title": "Safety nets and one-click rollbacks",
+      "summary": "Guardrails like tests warn, while safety nets like one-click rollbacks undo damage. Theo says never deploy to usage-based platforms without instant rollback, and cites Google SRE that 70% of outages come from changes to live systems.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 2199,
+          "text": "Do not deploy to usage-based platforms without a one-click rollback.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2315,
+          "text": "Google SRE attributes 70% of its outages to changes in existing live systems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2359,
+      "end": 2450,
+      "title": "Summary: review, alerts, rollbacks",
+      "summary": "Code review culture, alerts and rollbacks are the three fixes, since better AI won't prevent these failures. Companies that don't change their culture will lose to those that do.",
+      "kind": "outro",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Devin"
+      ],
+      "claims": [
+        {
+          "t": 2385,
+          "text": "Outages will become more common as AI writes more code.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 59,
+      "name": "WorkOS",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Provides an admin portal link so customers' IT teams configure SAML and identity providers themselves; first million users free."
+    }
+  ]
+}

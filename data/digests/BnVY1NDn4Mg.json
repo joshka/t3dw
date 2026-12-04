@@ -1,0 +1,71 @@
+{
+  "id": "BnVY1NDn4Mg",
+  "tldr": "A Devin change cost a team $1,200 in PostHog events; Theo says review, alerts and rollbacks are the fix.",
+  "watch": "<b>Skim 4:06–20:00</b> for the code review advice, the rest is billing and rollbacks",
+  "summary": "A team asked Devin for a change, and it fired a PostHog event on every banner mount. That produced 6.6 million events in a week, $733 on top of $500 for Devin, and PostHog offered a refund. Theo says AI makes code easier to write than to review, so more PRs arrive while reviewers pay less attention. He wants daily review routines, git add -p on your own changes, and a culture of asking dumb questions in PRs. Usage-based platforms need spend limits and alerts people actually read, and he says never deploy to one without one-click rollback. He thinks better AI won't prevent these failures and teams that don't change their culture will lose to ones that do.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Devin's change cost over 1,200.",
+      "text": "An event on banner mount fired 6.6 million PostHog events in a week",
+      "detail": "$733 in events plus $500 for Devin. PostHog offered to refund it, and the team now recommends an all-events chart to catch spikes ([3:00](https://youtu.be/BnVY1NDn4Mg?t=180))."
+    },
+    {
+      "t": 379,
+      "lead": "AI code is easier to write than review.",
+      "text": "More PRs arrive with less effort, while review effort stays the same or rises",
+      "detail": "He admits shipping website copy Claude wrote that he never read. Pre-AI he thinks a third of dev time on review was right, and that share now has to go up ([13:13](https://youtu.be/BnVY1NDn4Mg?t=793))."
+    },
+    {
+      "t": 544,
+      "lead": "Start and end each day with review.",
+      "text": "Clear every assigned PR before opening the editor, keep an hour at day's end",
+      "detail": "Review is everyone's job and shouldn't be dumped on whoever is on call."
+    },
+    {
+      "t": 746,
+      "lead": "He rejects committing straight to master.",
+      "text": "A viral take said seniors should skip PRs; he called it the dumbest dev take he's seen",
+      "detail": ""
+    },
+    {
+      "t": 840,
+      "lead": "Review your own code with git add -p.",
+      "text": "Staging chunk by chunk caught an unwanted Stripe import in his demo",
+      "detail": "He also opens PRs nobody else is asked to review, so he has one place to check related changes."
+    },
+    {
+      "t": 980,
+      "lead": "CodeRabbit helps but costs familiarity.",
+      "text": "It caught a missing aria label in T3 Chat, but wouldn't have caught the Devin bug",
+      "detail": "Any tool that speeds up review makes reviewers less familiar with the code, which hurts when an outage hits."
+    },
+    {
+      "t": 1164,
+      "lead": "Ask dumb questions in PRs.",
+      "text": "New hires must ask at least one dumb question a day; good answers become code comments",
+      "detail": "\"The quickest path to a dumb outage is to have your engineers scared of asking dumb questions.\""
+    },
+    {
+      "t": 1413,
+      "lead": "Usage-based pricing is worth the risk.",
+      "text": "Cheap per-PR previews on Vercel and Netlify, PostHog bills on real usage unlike Mixpanel",
+      "detail": "Mixpanel makes you guess event volume up front and drops events over the limit. A $104,000 Netlify bill from a viral embedded MP3 was refunded, and Matt Biilmann argues platforms shouldn't block possibly viral traffic ([26:55](https://youtu.be/BnVY1NDn4Mg?t=1615))."
+    },
+    {
+      "t": 1953,
+      "lead": "Alerts are users' and platforms' job.",
+      "text": "Alert on any cost spike, and platforms should make users confirm big threshold jumps",
+      "detail": "Vercel alerts at 50, 75, 90 and 100% of free usage but likely not at 400%. He once threatened to end his Vercel relationship over its billing emails."
+    },
+    {
+      "t": 2177,
+      "lead": "Have one-click rollback.",
+      "text": "Don't deploy to anything usage-based without instant rollback, and stop treating rollbacks as shameful",
+      "detail": "He cites Google SRE that 70% of Google's outages come from changes to live systems."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
