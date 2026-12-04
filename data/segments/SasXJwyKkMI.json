@@ -1,0 +1,407 @@
+{
+  "video": {
+    "id": "SasXJwyKkMI",
+    "title": "What nobody tells you about captchas",
+    "url": "https://youtu.be/SasXJwyKkMI",
+    "date": "2025-05-29",
+    "duration": 1863,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The captcha nightmare"
+      },
+      {
+        "start": 105,
+        "title": "Sponsor break"
+      },
+      {
+        "start": 225,
+        "title": "Cloudflare turnstile failure"
+      },
+      {
+        "start": 421,
+        "title": "Technical implementation"
+      },
+      {
+        "start": 566,
+        "title": "Switching to recaptcha v3"
+      },
+      {
+        "start": 660,
+        "title": "ReCaptcha V3 integration"
+      },
+      {
+        "start": 841,
+        "title": "Analyzing recaptcha data"
+      },
+      {
+        "start": 987,
+        "title": "Adopting hcaptcha"
+      },
+      {
+        "start": 1062,
+        "title": "Metrics and performance"
+      },
+      {
+        "start": 1141,
+        "title": "Implementing hcaptcha"
+      },
+      {
+        "start": 1277,
+        "title": "Comparison breakdown"
+      },
+      {
+        "start": 1419,
+        "title": "Conclusion and recommendations"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 93,
+      "title": "T3 Chat abuse and the captcha journey",
+      "summary": "T3 Chat launched with only GPT-4o Mini and DeepSeek V3 and no restrictions, until someone sent 300,000 requests in 30 minutes. Theo moved from Cloudflare Turnstile to reCAPTCHA v3 to hCaptcha, and each experience was very different.",
+      "kind": "intro",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "T3 Chat",
+        "Cloudflare Turnstile",
+        "reCAPTCHA v3",
+        "hCaptcha",
+        "GPT-4o Mini",
+        "DeepSeek V3"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "If your service is popular, put captchas on it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 93,
+      "end": 221,
+      "title": "Sponsor read for Bolt by StackBlitz",
+      "summary": "Bolt is an AI app builder that supports React, Svelte, Astro and React Native. Theo turned an Astro blog template into a space cats site on the free tier, using the built-in Monaco editor, Stripe and Supabase integrations, and Netlify deploy.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Bolt",
+        "StackBlitz",
+        "Astro",
+        "Netlify",
+        "Stripe",
+        "Supabase"
+      ],
+      "claims": []
+    },
+    {
+      "start": 221,
+      "end": 321,
+      "title": "Evaluation criteria and Turnstile React setup",
+      "summary": "Theo judges each captcha on setup, pricing, reliability and false positives, and user sentiment. Turnstile was recommended by the creator of the Helium browser, and its official React library pushed form-based components when he wanted a token ready on every message submit.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Turnstile",
+        "Helium"
+      ],
+      "claims": []
+    },
+    {
+      "start": 321,
+      "end": 435,
+      "title": "Captchas make bots expensive, Turnstile debugger issue",
+      "summary": "A captcha's goal is to make automated access expensive enough to be not worthwhile, since AI can solve challenges at GPU cost. Turnstile used debugger statements to detect real browsers, which froze the app whenever developers had dev tools open.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Cloudflare Turnstile"
+      ],
+      "claims": [
+        {
+          "t": 344,
+          "text": "The point of a captcha is to make access costly for bots, not impossible.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 435,
+      "end": 613,
+      "title": "Turnstile invisible mode failure rates",
+      "summary": "Turnstile was added January 11 for free users, with a simple backend check against Cloudflare. Invisible mode can only be set in the dashboard per key and failed often; SocialBlade saw 30 to 50 percent of requests fail invisible checks versus under 10 percent in challenge mode.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Turnstile",
+        "SocialBlade"
+      ],
+      "claims": [
+        {
+          "t": 569,
+          "text": "SocialBlade saw over 30% and up to 50% of requests fail Turnstile in invisible mode.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 613,
+      "end": 661,
+      "title": "Turnstile is free",
+      "summary": "Turnstile costs nothing unless you need more than two keys, which requires enterprise. Theo still sees a future for it but was unhappy with it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Turnstile",
+        "Cloudflare"
+      ],
+      "claims": []
+    },
+    {
+      "start": 661,
+      "end": 750,
+      "title": "Why switch to reCAPTCHA v3 despite cost",
+      "summary": "reCAPTCHA v3 is free for 10,000 assessments a month then $1 per thousand, which would have been tens of thousands of dollars at T3 Chat's volume. They limited checks to unpaid users, verified per user instead of per message, and used Y Combinator GCP credits.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "reCAPTCHA v3",
+        "Google Cloud",
+        "Y Combinator"
+      ],
+      "claims": []
+    },
+    {
+      "start": 750,
+      "end": 906,
+      "title": "reCAPTCHA v3 docs and score thresholds",
+      "summary": "Theo calls reCAPTCHA v3 the worst documented thing he has used in decades and wrote his own gist for portfolio companies. It returns a 0 to 1 score; across 550,000 requests in 30 days, a 0.5 threshold flagged about 10 to 11K, 0.7 about 22K, and 0.8 about a third.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "reCAPTCHA v3",
+        "Brave"
+      ],
+      "claims": [
+        {
+          "t": 816,
+          "text": "reCAPTCHA v3's invisible mode is reliable mainly because of heavy fingerprinting, which hurts privacy browsers like Brave.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 906,
+      "end": 996,
+      "title": "Missing fallback from invisible to challenge",
+      "summary": "People trying T3 Chat on iPhone Safari at events hit captcha failures. Google offers no way to show a challenge only when the invisible score is low, so Theo nearly built it himself before friends pushed him to hCaptcha.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "reCAPTCHA v3",
+        "hCaptcha",
+        "Safari"
+      ],
+      "claims": []
+    },
+    {
+      "start": 996,
+      "end": 1176,
+      "title": "hCaptcha passive mode results",
+      "summary": "hCaptcha costs $1 per thousand plus $100 a month for the pro tier, and its 99.9% passive mode shows a challenge only when the invisible check fails. Server-side failures happened about four times total, failure rate was about 0.32% versus about 5% for reCAPTCHA, and challenges opened only 16 times in 24 hours.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "hCaptcha",
+        "reCAPTCHA v3",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1133,
+          "text": "Counting only submission failures, reCAPTCHA failed 8 to 9% while hCaptcha failed 0.1%.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1176,
+      "end": 1268,
+      "title": "Why the beta numbers are representative",
+      "summary": "About a third of users, including heavy power users, moved fully to the beta, and capture complaints dropped from dozens a day to zero. reCAPTCHA had failed even worse on beta, and Theo promises a correction if production results differ.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1268,
+      "end": 1291,
+      "title": "T3 Chat Pro coupon",
+      "summary": "T3 Chat Pro has no captchas and 1,500 messages a month across models, and new users get the first month for $1 with a coupon code.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "T3 Chat"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1291,
+      "end": 1408,
+      "title": "hCaptcha implementation walkthrough",
+      "summary": "The code waits up to 5 seconds for window.hcaptcha, mounts a hidden container, renders an invisible widget with the public key and executes it. If confidence is low, hCaptcha pops the challenge itself with no extra code.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "hCaptcha",
+        "React"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1408,
+      "end": 1639,
+      "title": "Scoring Turnstile, reCAPTCHA and hCaptcha",
+      "summary": "Theo rates integration, invisible reliability, cost, docs, dev testability and promote-from-invisible. Turnstile gets 0 for invisible reliability, reCAPTCHA gets 1 for docs, and hCaptcha wins on promote-from-invisible and works on Vercel preview URLs without allowlisting.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare Turnstile",
+        "reCAPTCHA v3",
+        "hCaptcha",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1617,
+          "text": "Theo expects T3 Chat conversion to rise significantly when hCaptcha reaches production.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1639,
+      "end": 1708,
+      "title": "Recommendation to use hCaptcha",
+      "summary": "Theo could not trigger an hCaptcha challenge even with sketchy VPNs and Brave privacy extensions. He recommends hCaptcha if user experience matters more than a dollar per thousand requests and won't recommend Turnstile until it fixes invisible reliability.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "hCaptcha",
+        "reCAPTCHA v3",
+        "Cloudflare Turnstile",
+        "Brave"
+      ],
+      "claims": [
+        {
+          "t": 1662,
+          "text": "Use hCaptcha if you care about user experience more than $1 per thousand requests.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1708,
+      "end": 1780,
+      "title": "Bright Data's hCaptcha solver pricing",
+      "summary": "Bright Data sells an hCaptcha solver priced barely above what hCaptcha charges to verify. Bypassing T3 Chat's captcha only gets free Gemini 2.0 Flash, so it's not worth it, but sites with valuable data need more.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Bright Data",
+        "hCaptcha",
+        "Gemini 2.0 Flash"
+      ],
+      "claims": [
+        {
+          "t": 1756,
+          "text": "If your data is worth more than what solvers charge per thousand requests, you need stronger protection than a captcha.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1780,
+      "end": 1846,
+      "title": "WorkOS Radar as a future option",
+      "summary": "Radar by WorkOS does fraud prevention at the account level, which would help signed-in users but not signed-out ones. Theo plans to adopt it after moving off his self-rolled auth setup.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "WorkOS",
+        "Radar"
+      ],
+      "claims": [
+        {
+          "t": 1825,
+          "text": "If you need something more serious than hCaptcha, look into WorkOS Radar.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1846,
+      "end": 1870,
+      "title": "Wrap-up",
+      "summary": "Theo closes out the captcha saga and asks for feedback.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 93,
+      "name": "Bolt",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He turned an Astro blog template into a responsive space cats site on the free tier, using the built-in editor and Netlify deploy."
+    }
+  ]
+}
