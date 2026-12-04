@@ -1,0 +1,367 @@
+{
+  "video": {
+    "id": "jxsA_185lMI",
+    "title": "ChatGPT Atlas Drove Me Insane (it's not just Chrome)",
+    "url": "https://youtu.be/jxsA_185lMI",
+    "date": "2025-11-12",
+    "duration": 1854,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction"
+      },
+      {
+        "start": 77,
+        "title": "Depot sponsored ad"
+      },
+      {
+        "start": 168,
+        "title": "Understanding Atlas"
+      },
+      {
+        "start": 234,
+        "title": "Chromium as a base"
+      },
+      {
+        "start": 305,
+        "title": "SwiftUI and native code"
+      },
+      {
+        "start": 444,
+        "title": "Integration goals"
+      },
+      {
+        "start": 540,
+        "title": "The Owl architecture"
+      },
+      {
+        "start": 718,
+        "title": "IPC and Mojo"
+      },
+      {
+        "start": 837,
+        "title": "Service endpoints"
+      },
+      {
+        "start": 1043,
+        "title": "Rendering pixels"
+      },
+      {
+        "start": 1137,
+        "title": "UI and prompts"
+      },
+      {
+        "start": 1284,
+        "title": "Input events"
+      },
+      {
+        "start": 1422,
+        "title": "Event re-synthesis"
+      },
+      {
+        "start": 1644,
+        "title": "Agent mode"
+      },
+      {
+        "start": 1761,
+        "title": "Conclusion"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Intro to Atlas and the OWL architecture",
+      "summary": "Everyone is building Chromium wrappers (DuckDuckGo, Edge, Comet, Helium), and OpenAI's Atlas is one too. Theo read OpenAI's post on OWL, the architecture behind Atlas, and found it terrifying given his Electron and Chromium history.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT Atlas",
+        "OWL",
+        "Chromium",
+        "Helium",
+        "Comet",
+        "Edge",
+        "DuckDuckGo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 69,
+      "end": 163,
+      "title": "Depot sponsor read",
+      "summary": "Depot speeds up GitHub Actions CI and Docker builds. Helium's Chromium fork builds went from 40+ hours to under 7 for all platforms after moving to Depot, and PostHog cut build times 55x.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Helium",
+        "PostHog",
+        "Jane",
+        "GitHub Actions"
+      ],
+      "claims": []
+    },
+    {
+      "start": 163,
+      "end": 293,
+      "title": "OpenAI's Atlas post and Google's Chromium work",
+      "summary": "The post frames Atlas as ChatGPT turned into a browser built on Chromium. Theo notes it credits a global community while about 98% of Chromium work comes from Google, which deserves more respect for funding it.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "openai-models"
+      ],
+      "things": [
+        "ChatGPT Atlas",
+        "Chromium",
+        "Google",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 248,
+          "text": "About 98% of Chromium development comes from Google employees.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 293,
+      "end": 452,
+      "title": "SwiftUI, AppKit and Metal make Atlas Mac only",
+      "summary": "Atlas uses SwiftUI, AppKit and Metal for its UI, so it stays Mac only and will be very hard to port to Windows. Theo blames SwiftUI for The Browser Company's failed Windows Arc effort and contrasts Helium, which customizes Chromium through C++ patch files.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "react-native"
+      ],
+      "things": [
+        "ChatGPT Atlas",
+        "SwiftUI",
+        "AppKit",
+        "Metal",
+        "Arc",
+        "The Browser Company",
+        "Helium",
+        "React Native"
+      ],
+      "claims": [
+        {
+          "t": 317,
+          "text": "SwiftUI's bet likely contributed to Arc's Windows version failing.",
+          "kind": "claim"
+        },
+        {
+          "t": 384,
+          "text": "Atlas will be very hard to bring to Windows.",
+          "kind": "prediction"
+        },
+        {
+          "t": 431,
+          "text": "Helium is a well maintained Chromium browser worth using.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 452,
+      "end": 565,
+      "title": "Keeping Chromium patches small and OWL introduced",
+      "summary": "OpenAI wanted a small patch set against Chromium to merge new versions quickly and let new engineers ship on day one despite hours-long Chromium builds. OWL, the OpenAI Web Layer, runs Chromium's browser process outside the Atlas app process.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "OWL",
+        "Chromium",
+        "ChatGPT Atlas"
+      ],
+      "claims": []
+    },
+    {
+      "start": 565,
+      "end": 657,
+      "title": "Theo's Electron IPC trauma and Yerba",
+      "summary": "Theo recalls building Yerba, his viral template for type-safe bindings between Electron's system and client code, and mentions Egoist's TIPC, a tRPC-like Electron IPC library. Both are unmaintained.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "Yerba",
+        "Electron",
+        "TIPC",
+        "Egoist",
+        "tRPC"
+      ],
+      "claims": []
+    },
+    {
+      "start": 657,
+      "end": 796,
+      "title": "OWL's claimed benefits tested",
+      "summary": "OpenAI claims a single Swift codebase, faster startup, crash isolation, smaller diffs and prebuilt Chromium binaries so builds take minutes. Theo times startup against Helium and finds Helium faster, but accepts the prebuilt binary build win while warning about SwiftUI compile times.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "compute-and-infra"
+      ],
+      "things": [
+        "OWL",
+        "ChatGPT Atlas",
+        "Helium",
+        "SwiftUI",
+        "Chromium"
+      ],
+      "claims": [
+        {
+          "t": 704,
+          "text": "Atlas does not start faster than Helium in his test.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 796,
+      "end": 906,
+      "title": "Mojo IPC and the OWL client API",
+      "summary": "Atlas and the Chromium host talk over Mojo, Chromium's message passing system, with custom Swift and TypeScript bindings. The Swift API exposes session, profile, web view, input rendering and compositing layers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Mojo",
+        "OWL",
+        "Chromium",
+        "Swift",
+        "TypeScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 906,
+      "end": 1045,
+      "title": "Security suspicions and reimplemented browser UI",
+      "summary": "Theo suspects exposing more over Mojo via TypeScript could let page JavaScript reach native host bindings, but a chatter hints it's not that special. He realizes tabs, settings and bookmarks are reimplemented in SwiftUI, so Atlas is far less minimal a wrapper than he thought.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Mojo",
+        "ChatGPT Atlas",
+        "SwiftUI",
+        "Chromium"
+      ],
+      "claims": [
+        {
+          "t": 929,
+          "text": "Exposing Mojo bindings to TypeScript might let web JavaScript call native host functions.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1045,
+      "end": 1297,
+      "title": "Rendering across the process boundary",
+      "summary": "Chromium's CALayer context ID is passed to the client and embedded via a private CALayerHost API, with select dropdowns handled separately. Theo warns this depends on internals like the top layer and deprecated installable web app code that Google changes freely, making maintenance and Windows ports painful.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Chromium",
+        "CALayer",
+        "ChatGPT Atlas",
+        "Chrome OS"
+      ],
+      "claims": [
+        {
+          "t": 1138,
+          "text": "OWL's rendering approach will create more maintenance problems over time, not fewer.",
+          "kind": "prediction"
+        },
+        {
+          "t": 1274,
+          "text": "Borrowing from deprecated installable Chrome app infrastructure will cause problems soon.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1297,
+      "end": 1642,
+      "title": "Input event translation and resynthesis",
+      "summary": "Atlas translates macOS NSEvents into Blink web input events in Swift, and unhandled events come back and get resynthesized as fake NSEvents. Theo diagrams the round trip, recalls building Twitch Studio in Electron, and wonders about screen reader support, which chat says works.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "engineering-careers"
+      ],
+      "things": [
+        "NSEvent",
+        "Blink",
+        "Twitch Studio",
+        "Electron",
+        "OBS",
+        "ChatGPT Atlas"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1642,
+      "end": 1804,
+      "title": "Agent mode compositing and isolation",
+      "summary": "For agent mode, Atlas composites popups like select dropdowns back into one screenshot for the computer use model, routes agent events only to the renderer, and runs logged-out agents in isolated in-memory storage partitions.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security",
+        "openai-models"
+      ],
+      "things": [
+        "ChatGPT Atlas",
+        "Chromium",
+        "OWL"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1804,
+      "end": 1870,
+      "title": "Wrap-up",
+      "summary": "The post closes crediting the Chromium community and pitching Atlas jobs. Theo appreciates the depth of the writeup but is glad he no longer works at this level of Chromium.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "ChatGPT Atlas",
+        "Chromium",
+        "OpenAI"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 69,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Read cites Helium's builds dropping from 40+ hours to under 7, PostHog 55x faster builds, and Jane halving GitHub Actions costs."
+    }
+  ]
+}
