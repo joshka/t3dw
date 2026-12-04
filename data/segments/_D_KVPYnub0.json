@@ -1,0 +1,344 @@
+{
+  "video": {
+    "id": "_D_KVPYnub0",
+    "title": "Can we put Rust in Angular to make it faster? WASM deep dive",
+    "url": "https://youtu.be/_D_KVPYnub0",
+    "date": "2025-02-23",
+    "duration": 1948,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Rust/Wasm"
+      },
+      {
+        "start": 89,
+        "title": "Sponsor: Sevalla"
+      },
+      {
+        "start": 196,
+        "title": "Understanding Wasm and FFMpeg"
+      },
+      {
+        "start": 283,
+        "title": "Project setup"
+      },
+      {
+        "start": 397,
+        "title": "Configuring Rust and Wasm"
+      },
+      {
+        "start": 564,
+        "title": "Bundling challenges"
+      },
+      {
+        "start": 771,
+        "title": "Monorepo approach"
+      },
+      {
+        "start": 966,
+        "title": "Runtime issues"
+      },
+      {
+        "start": 1424,
+        "title": "Refining the implementation"
+      },
+      {
+        "start": 1787,
+        "title": "Results and final thoughts"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 92,
+      "title": "Article premise and where WASM makes sense",
+      "summary": "Theo opens an article on powering Angular with Rust compiled to WebAssembly for heavy number crunching. He argues WASM is a poor replacement for UI frameworks because DOM bindings are no faster than JavaScript and binaries are large, but it fits input-to-output data processing like video, images and Figma-style work.",
+      "kind": "intro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Angular",
+        "Rust",
+        "WebAssembly",
+        "FFmpeg",
+        "Figma"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Rewriting React in Rust to run in WASM would not be much better because WASM to DOM bindings are no faster than JavaScript's.",
+          "kind": "claim"
+        },
+        {
+          "t": 69,
+          "text": "WASM is a good fit for heavy data transforms that take an input and produce an output.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 92,
+      "end": 197,
+      "title": "Sevalla sponsor read",
+      "summary": "Sevalla hosts real servers with automatic Cloudflare DDoS protection in front of deployments, can deploy Laravel, offloads static assets to a CDN, and adds one-click preview deployments for pull requests plus dev containers that sleep when idle. New signups get $50 of free credit.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Sevalla",
+        "Cloudflare",
+        "Laravel",
+        "Vercel",
+        "Netlify",
+        "Hetzner"
+      ],
+      "claims": []
+    },
+    {
+      "start": 197,
+      "end": 256,
+      "title": "FFmpeg compiled to WASM",
+      "summary": "Chat didn't know FFmpeg has a WASM build, so Theo shows ffmpeg.wasm, installed from npm, browser-only, with load and exec calls taking blobs and transcode arguments. It is MIT licensed.",
+      "kind": "tangent",
+      "topics": [
+        "web-dev",
+        "open-source"
+      ],
+      "things": [
+        "ffmpeg.wasm",
+        "FFmpeg",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 210,
+          "text": "ffmpeg.wasm only supports running in the browser and is easy to use by loading it and passing transcode commands.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 256,
+      "end": 392,
+      "title": "Article setup with wasm-pack and NX",
+      "summary": "The article lists good WASM use cases (cryptography, image editing, physics, LLMs) and sets up an Angular workspace with NX, a Rust library built with wasm-pack, and an Angular library wrapper that exports types and an init function so other libraries can use the module.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "wasm-pack",
+        "NX",
+        "Turborepo",
+        "Angular",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 279,
+          "text": "Rust is one of the better languages for WebAssembly.",
+          "kind": "claim"
+        },
+        {
+          "t": 301,
+          "text": "NX has a huge ecosystem of packages and configs, so use as little of it as possible.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 392,
+      "end": 532,
+      "title": "Mirroring the setup in Next.js",
+      "summary": "Theo decides to replicate the setup in a vanilla Next.js app, updates Rust with rustup, creates a wasm-pack folder inside the project, adds the cdylib crate type and wasm-bindgen dependency to Cargo.toml, and copies the get_factorial function with its wasm_bindgen attribute.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "rustup",
+        "wasm-pack",
+        "wasm-bindgen",
+        "Cargo"
+      ],
+      "claims": []
+    },
+    {
+      "start": 532,
+      "end": 650,
+      "title": "Building the WASM package",
+      "summary": "He notes the irony of Rust's slow compile times being used to fix JavaScript tooling, builds the package and finds the .wasm file is only 15 KB, then wires a client component with a button to call the function.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Next.js",
+        "wasm-pack"
+      ],
+      "claims": [
+        {
+          "t": 532,
+          "text": "Rust compile times are among the worst, which is ironic given Rust is used to speed up JavaScript compile times.",
+          "kind": "claim"
+        },
+        {
+          "t": 554,
+          "text": "The compiled factorial WASM file is only 15 KB.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 650,
+      "end": 773,
+      "title": "Binding errors and init failures",
+      "summary": "Calling the function fails with a wasm-bindgen add-to-stack-pointer error because the WASM binary never loads, and calling init errors asking for a buffer source. Theo gives up brute forcing and switches to a proper monorepo.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "wasm-bindgen",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 773,
+      "end": 1075,
+      "title": "Moving to a Turborepo monorepo",
+      "summary": "He scaffolds a minimal Turborepo with pnpm, moves the Rust package into packages as example-rust-lib, and imports it from the web app, but hits the same error. He finds the article ships the .wasm file as a referenced asset and tries putting it in the public folder.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Turborepo",
+        "pnpm",
+        "create-t3-turbo",
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1075,
+      "end": 1421,
+      "title": "Manual WASM loading returns nothing",
+      "summary": "Using a manual loader with WebAssembly.instantiateStreaming and a browser-only module via next/dynamic, the exported get_factorial runs but returns undefined. Chat points out results must be pulled manually out of WASM memory, which Theo finds far worse than expected.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "WebAssembly",
+        "Next.js",
+        "wasm-bindgen"
+      ],
+      "claims": [
+        {
+          "t": 1277,
+          "text": "Passing anything other than numbers to raw WASM exports requires converting and allocating strings the way the Rust side expects.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1421,
+      "end": 1667,
+      "title": "Working Rust Fibonacci via client-only import",
+      "summary": "He copies a Remix example's rust-fibonacci package, runs its own build command, and fixes the remaining failure by importing the binding only on the client through next/dynamic. It works after roughly an hour, though type definitions still don't resolve.",
+      "kind": "demo",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Remix",
+        "Next.js",
+        "webpack",
+        "wasm-pack"
+      ],
+      "claims": [
+        {
+          "t": 1643,
+          "text": "The failure came from the Node import binding not working with webpack on the server; isolating it to the browser fixed it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1667,
+      "end": 1823,
+      "title": "Comparing with the article's Angular approach",
+      "summary": "The article edits tsconfig paths and declares the .wasm asset in angular.json, which Theo calls sketchy for a monorepo. He realizes importing the .wasm file and passing it to init would have been quicker, and walks through the wasm-bindgen glue JS that manages memory and pointers.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Angular",
+        "NX",
+        "wasm-bindgen",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1667,
+          "text": "Modifying tsconfig to locate monorepo packages shouldn't be necessary because package management should handle it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1823,
+      "end": 1912,
+      "title": "Article's factorial benchmark code",
+      "summary": "The Angular component calls init in ngOnInit, uses a timeout, and runs factorial a million times in both JavaScript and Rust, with the Rust version looping internally and returning a string result.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Angular",
+        "Rust"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1912,
+      "end": 1955,
+      "title": "Benchmark result and wrap-up",
+      "summary": "Computing the same factorial a million times takes about a third as long in Rust as in JavaScript. Theo thanks the author and asks viewers whether they'd add Rust to their projects after watching the struggle.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Rust",
+        "Angular"
+      ],
+      "claims": [
+        {
+          "t": 1912,
+          "text": "Calculating the same factorial a million times takes about a third as much time in Rust WASM as in JavaScript.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 92,
+      "name": "Sevalla",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Hosts real servers with automatic Cloudflare DDoS protection, Laravel support, CDN assets, one-click PR previews, sleeping dev containers, and $50 free credit."
+    }
+  ]
+}
