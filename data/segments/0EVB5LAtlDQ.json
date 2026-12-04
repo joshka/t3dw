@@ -1,0 +1,585 @@
+{
+  "video": {
+    "id": "0EVB5LAtlDQ",
+    "title": "Vercel screwed up (breaking down the Next.js CVE)",
+    "url": "https://youtu.be/0EVB5LAtlDQ",
+    "date": "2025-03-27",
+    "duration": 2945,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to the incident"
+      },
+      {
+        "start": 66,
+        "title": "Sponsor: Convex"
+      },
+      {
+        "start": 210,
+        "title": "Deep dive into the exploit"
+      },
+      {
+        "start": 443,
+        "title": "Critique of Vercel's decisions"
+      },
+      {
+        "start": 888,
+        "title": "The role of authentication"
+      },
+      {
+        "start": 1054,
+        "title": "Disagreement with Clerk's approach"
+      },
+      {
+        "start": 1133,
+        "title": "External factors and optics"
+      },
+      {
+        "start": 1358,
+        "title": "Timeline and patching process"
+      },
+      {
+        "start": 1526,
+        "title": "Refining disclosure and security"
+      },
+      {
+        "start": 1863,
+        "title": "The dangers of layouts and cache"
+      },
+      {
+        "start": 2097,
+        "title": "Recommended data access patterns"
+      },
+      {
+        "start": 2227,
+        "title": "Next.js as a set of primitives"
+      },
+      {
+        "start": 2411,
+        "title": "Summary of requests to Vercel"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 64,
+      "title": "Intro to the Next.js middleware CVE",
+      "summary": "The Next.js CVE lets middleware be skipped entirely. Theo says he has audited hundreds of Next.js apps and never seen one vulnerable to it, and promises to roast Vercel for its real mistakes.",
+      "kind": "intro",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "Theo has audited hundreds of Next.js apps and never seen one that would be vulnerable to this exploit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 64,
+      "end": 207,
+      "title": "Convex sponsor read",
+      "summary": "Theo demos a Next.js app on Convex where a message list query live-updates across two browsers with no extra sync code. He says Convex would have solved T3 Chat's sync engine problems and notes its founders built Dropbox.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "T3 Chat",
+        "Tanner Linsley",
+        "Dropbox"
+      ],
+      "claims": []
+    },
+    {
+      "start": 207,
+      "end": 334,
+      "title": "Demo app and how Next.js middleware routes",
+      "summary": "The demo has an admin route, an unauth route and a sensitive text file. Middleware sits between user and app and redirects /admin to /unauth unless an isAdmin cookie is set.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Next.js"
+      ],
+      "claims": []
+    },
+    {
+      "start": 334,
+      "end": 427,
+      "title": "Bypassing middleware with the subrequest header",
+      "summary": "Using curl, Theo shows the cookie grants access, then removes it and sends the x-middleware-subrequest header with 'middleware' repeated several times, which skips the middleware and returns the admin page.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 403,
+          "text": "The bypass requires the middleware subrequest header with the word middleware repeated multiple times.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 427,
+      "end": 586,
+      "title": "Next.js middleware is terribly named",
+      "summary": "Middleware in Express and other frameworks handles common work like auth, but Next.js middleware is a glorified switch statement for routing, an early return. The disclosure wrongly calls Next a complete framework comparable to Rails or Laravel.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel",
+        "Express",
+        "Laravel",
+        "Rails"
+      ],
+      "claims": [
+        {
+          "t": 565,
+          "text": "If you hit the database or protect data in Next.js middleware, you are using it wrong.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 586,
+          "text": "Next.js middleware should have been named something like route interceptor.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 586,
+      "end": 701,
+      "title": "Middleware runs outside Node, built for routing",
+      "summary": "Next.js middleware runs before the Node server spins up, isolated from the codebase. Its best use is localization rewrites and redirects; experimental Node support exists for Docker deployments.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Docker"
+      ],
+      "claims": [
+        {
+          "t": 631,
+          "text": "Localization redirects and rewrites are the ideal use case for Next.js middleware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 701,
+      "end": 817,
+      "title": "How Theo's apps actually check auth",
+      "summary": "T3 Chat has no middleware at all; Pick Thing uses Clerk middleware only to attach auth data to headers. Real auth checks happen in the tRPC context, and Theo adds a check next to the sensitive file read.",
+      "kind": "demo",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "T3 Chat",
+        "Pick Thing",
+        "Clerk",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 772,
+          "text": "Permissions are an access-level problem, not a route-level problem; the code accessing data should check who can access it.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 795,
+          "text": "Theo has never seen a real app that does authentication exclusively in middleware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 817,
+      "end": 910,
+      "title": "Next.js docs listed auth as a middleware use case",
+      "summary": "In a Twitter thread, Aaron (creator of Replicache and Zero) cited a Next.js docs page listing authentication and authorization under middleware use cases. Theo called it out, tagged Lee, and a PR removing the section followed within minutes.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Next.js",
+        "Replicache",
+        "Zero",
+        "Lee Robinson"
+      ],
+      "claims": []
+    },
+    {
+      "start": 910,
+      "end": 1115,
+      "title": "Clerk's view on gated static content",
+      "summary": "Clerk CEO Colin says sites guarding build-time static content via middleware are most at risk; Theo argues private data should never be static and cached. He recounts Clerk's default middleware breaking UploadThing and webhooks for over a year, and Clerk first claiming it was unaffected.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Clerk",
+        "Colin",
+        "UploadThing",
+        "Stripe",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 978,
+          "text": "Static, cached and private are contradictory; auth-gated data should be generated dynamically or with a light cache like use cache.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1002,
+          "text": "Middleware being expected to always run and failing to is a fundamental failure by the Next team.",
+          "kind": "claim"
+        },
+        {
+          "t": 1068,
+          "text": "Most UploadThing support tickets for over a year were caused by Clerk's default middleware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1115,
+      "end": 1208,
+      "title": "Vercel offsite timing and the outrage",
+      "summary": "Nearly all of remote-first Vercel was at a company offsite, many on planes, slowing the response. People with grudges against Vercel used the moment, while Dax was a reasonable middle ground.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Vercel",
+        "Dax"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1208,
+      "end": 1345,
+      "title": "Who is actually vulnerable",
+      "summary": "Middleware that adds a user object to context means skipping it leaves routes with no user, so any auth check elsewhere fails safely. tRPC protected procedures and likely NextAuth are unaffected; only an internal tool relying solely on middleware would be exploitable.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "tRPC",
+        "NextAuth",
+        "Clerk"
+      ],
+      "claims": [
+        {
+          "t": 1323,
+          "text": "If your app is exploitable by this, there are probably many other ways to exploit it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1345,
+      "end": 1441,
+      "title": "The 9.1 severity score and who complained",
+      "summary": "A 9.1 CVE combined with the words middleware and auth created a scary word cloud. Theo says every post with over 1,000 likes in the first 24 hours came from people who don't use Next.js.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 1419,
+          "text": "Every viral post about the CVE in the first 24 hours was from someone who doesn't use Next.js.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1441,
+      "end": 1622,
+      "title": "Disclosure timeline and the firewall ad",
+      "summary": "The report first targeted unmaintained Next 12, and the researcher added the all-versions finding to the same thread, so triage was delayed. Once understood it was patched within 24 hours, but the changelog reused a template with a Vercel firewall ad that looked like an upsell.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js",
+        "Vercel Firewall"
+      ],
+      "claims": [
+        {
+          "t": 1488,
+          "text": "Vercel patched the exploit within 24 hours of understanding it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1622,
+      "end": 1782,
+      "title": "Why the subrequest header exists",
+      "summary": "The header prevents recursion when middleware-handled code makes internal requests, which had caused redirect loops and large Vercel bills. Theo blames a chain of naming, implementation, docs and triage mistakes for bad optics he partly considers deserved.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js",
+        "Clerk",
+        "UploadThing",
+        "tRPC"
+      ],
+      "claims": [
+        {
+          "t": 1760,
+          "text": "If you want to prevent a user accessing something, the thing itself should check.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1782,
+      "end": 1869,
+      "title": "Vercel's announced next steps",
+      "summary": "Vercel is adding a private partner mailing list for Next hosts, consolidating security reporting on GitHub private vulnerability reporting, improving runbooks, and adopting an LTS policy. Cloudflare's fix attempt broke other middleware behavior.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "GitHub",
+        "Cloudflare",
+        "Next.js"
+      ],
+      "claims": [
+        {
+          "t": 1804,
+          "text": "Theo guesses the report went to Vercel's security email instead of the Next.js responsible disclosure address.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1869,
+      "end": 2084,
+      "title": "Auth checks in layouts are also unsafe",
+      "summary": "Requests pass through root layout, nested layouts and then the page. Theo shows a layout redirect working, but explains layouts and pages can be desynced; someone used this at UploadThing's launch to add and remove files from his app.",
+      "kind": "demo",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "UploadThing",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2062,
+          "text": "At UploadThing's launch someone bypassed a layout auth check to modify files in Theo's account.",
+          "kind": "claim"
+        },
+        {
+          "t": 2084,
+          "text": "Vercel officially recommends not doing auth checks in layouts.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2084,
+      "end": 2221,
+      "title": "Use a data access layer for auth",
+      "summary": "Sebastian's Vercel article offers HTTP APIs, a data access layer, or component-level access for prototyping. Theo recommends the data access layer, with DTO functions checking the current user, or an API layer like tRPC or GraphQL.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Vercel",
+        "Sebastian Markbåge",
+        "tRPC",
+        "GraphQL",
+        "Express"
+      ],
+      "claims": [
+        {
+          "t": 2178,
+          "text": "All data access should go through an access layer that checks auth, for safety and reviewability.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2221,
+      "end": 2404,
+      "title": "Next.js is a primitive framework",
+      "summary": "Next has no global auth concept like React has no global state; that enables T3 Chat's performance but also slow apps, such as database calls in middleware. New experimental forbidden helpers give primitives for failed auth checks.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "React",
+        "T3 Chat",
+        "Express",
+        "NestJS"
+      ],
+      "claims": [
+        {
+          "t": 2290,
+          "text": "Slow work like database checks in middleware is one of the most common Next.js performance problems.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2404,
+      "end": 2636,
+      "title": "Requests to Vercel on CVEs, names, docs",
+      "summary": "Theo asks Vercel to jump on CVEs early, stop using names like use server that clash with expectations, and audit docs bullet lists. He cites server actions being listed for data fetching despite running sequentially.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "security"
+      ],
+      "things": [
+        "Vercel",
+        "Next.js",
+        "Ryan Dahl",
+        "Cloudflare"
+      ],
+      "claims": [
+        {
+          "t": 2523,
+          "text": "If middleware had been named as a route redirect layer, this would not have been an issue.",
+          "kind": "claim"
+        },
+        {
+          "t": 2592,
+          "text": "Server actions should not be used for fetching data because they block sequentially.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2636,
+      "end": 2791,
+      "title": "Market Next as primitives, not a Laravel rival",
+      "summary": "Security people map Next to Rails and Laravel and assume shared terms. Theo says he has no financial tie to Vercel, more investment in competitors, and has complained about naming for four-plus years.",
+      "kind": "point",
+      "topics": [
+        "web-dev",
+        "theo-channel"
+      ],
+      "things": [
+        "Next.js",
+        "Laravel",
+        "Rails",
+        "React",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2725,
+          "text": "Since Next is so different it should use different terms from other frameworks.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2791,
+      "end": 2904,
+      "title": "Summary and offer of free audits",
+      "summary": "Theo can't fathom a real app made insecure by this and says Cloudflare's patch broke more apps. He offers a free audit to anyone with a vulnerable app and says most loud critics outed themselves as biased or uninformed.",
+      "kind": "point",
+      "topics": [
+        "security",
+        "web-dev"
+      ],
+      "things": [
+        "Cloudflare",
+        "Vercel"
+      ],
+      "claims": [
+        {
+          "t": 2815,
+          "text": "More apps were broken by Cloudflare's patch than were insecure because of the vulnerability.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2904,
+      "end": 2950,
+      "title": "Outro and auth video pointers",
+      "summary": "Theo corrects himself that the forbidden helper is available in layouts and points to his videos on auth providers.",
+      "kind": "outro",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Next.js",
+        "Vercel"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 64,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Queries live-update across all clients automatically with no extra code; built by ex-Dropbox engineers, with Tanner Linsley vouching for it."
+    }
+  ]
+}
