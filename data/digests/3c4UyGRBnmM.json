@@ -1,0 +1,83 @@
+{
+  "id": "3c4UyGRBnmM",
+  "tldr": "Theo's current stack is Convex for nearly everything, React with Next or Vite, Vercel, PostHog and Stripe.",
+  "watch": "<b>Skim 13:42–30:00</b> for Convex, auth and payments",
+  "summary": "Theo's stack has moved away from SQL, tRPC and Next.js server components. Convex now replaces MySQL on PlanetScale, Drizzle, tRPC, Pusher and React Query. He stays on React, picking Next.js when he needs static pages and Vite with React Router when he doesn't, plus Tailwind, shadcn and pnpm. He stays on Vercel because fluid compute cut T3 Chat's bill by 90%. For auth he uses Clerk by default, WorkOS for enterprise, and is waiting on a Better Auth integration for Convex, since he wants all config in code where AI can work on it. He wants people to treat the stack as modular and swap parts for their own needs.",
+  "points": [
+    {
+      "t": 318,
+      "lead": "Still React.",
+      "text": "Every library, bundler, editor and AI agent supports it",
+      "detail": ""
+    },
+    {
+      "t": 437,
+      "lead": "Static pages decide Next vs Vite.",
+      "text": "Next for a static homepage plus dynamic app, Vite and React Router for side projects",
+      "detail": "He plans to use Next.js multi-zones so blog, dashboard and homepage build separately. He'd avoid Remix for now since it is moving off React ([10:40](https://youtu.be/3c4UyGRBnmM?t=640))."
+    },
+    {
+      "t": 684,
+      "lead": "pnpm over Bun.",
+      "text": "Bun isn't pleasant in monorepos with Turborepo; stop using npm or yarn",
+      "detail": "He's considering Antfu's ni, which picks the package manager from the lock file."
+    },
+    {
+      "t": 777,
+      "lead": "Staying on Vercel.",
+      "text": "Cloudflare is cheaper for long AI waits but isn't Node and is far harder to deploy",
+      "detail": "Three Cloudflare employees couldn't debug his Wrangler issue. Fluid compute made Vercel cheaper than Lambda and dropped T3 Chat's bill by 90% ([17:31](https://youtu.be/3c4UyGRBnmM?t=1051))."
+    },
+    {
+      "t": 1073,
+      "lead": "Convex replaced the data layer.",
+      "text": "Instead of MySQL on PlanetScale, Drizzle, tRPC, Pusher and React Query",
+      "detail": "He still uses tRPC for things outside Convex, which is rare. Convex now runs on PlanetScale."
+    },
+    {
+      "t": 1189,
+      "lead": "Clerk by default, WorkOS for enterprise.",
+      "text": "Use a package or service; Better Auth is the package to pick",
+      "detail": "He is a Better Auth investor. Convex's own auth never worked for him, and Auth.js and Lucia are out. Clerk only counts a user who returns after their first 24 hours."
+    },
+    {
+      "t": 1603,
+      "lead": "No dashboards, config in code.",
+      "text": "AI handles code better, and dashboard state lives outside the codebase",
+      "detail": "A Convex project runs with just install and dev. He expects a new create-t3-app once Better Auth plus Convex stabilizes."
+    },
+    {
+      "t": 1713,
+      "lead": "Stripe, possibly through Autumn or Polar.",
+      "text": "Keep payment and auth data out of the app database",
+      "detail": "T3 Chat keeps subscription state in an Upstash KV and auth in an isolated OpenAuth service on Cloudflare. His Stripe guide repo has over 5K stars."
+    },
+    {
+      "t": 2027,
+      "lead": "PostHog if users sign in.",
+      "text": "Plausible for plain web analytics when they don't",
+      "detail": ""
+    },
+    {
+      "t": 2093,
+      "lead": "Avoid Turnstile, try BotID.",
+      "text": "Turnstile fails about 40% of the time without the visible widget",
+      "detail": "BotID has a free basic tier and deep analysis at about $1 per thousand checks, with a one-call integration versus his thousand lines for reCAPTCHA v3. T3 Chat only checks bots on message generation."
+    },
+    {
+      "t": 2498,
+      "lead": "UploadThing over Convex storage.",
+      "text": "Convex has no public vs private files or signed URLs",
+      "detail": ""
+    },
+    {
+      "t": 2702,
+      "lead": "Still on Cursor.",
+      "text": "He doesn't write code in CLI agents like Claude Code or Codex",
+      "detail": "No background agent he tried has been good enough."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
