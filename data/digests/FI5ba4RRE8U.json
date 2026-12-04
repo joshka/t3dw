@@ -1,0 +1,65 @@
+{
+  "id": "FI5ba4RRE8U",
+  "tldr": "Theo says software is breaking because the apps we rely on are old and huge, not because of AI or language choice.",
+  "watch": "<b>Skim 7:29–24:55</b>, the argument after the list of broken apps",
+  "summary": "Theo listed a day of software failures. Twitter blacked out part of the screen, Uber trips vanished, YouTube picture-in-picture froze, Cursor agents failed and iOS 26 kept bugging him. The apps he still trusts are Ghostty, LosslessCut and Helium, open source passion projects by one or two people, built on Zig, Electron and Chromium patches with very different attitudes to AI. He points to the November Cloudflare outage, caused by human-reviewed Rust code, as proof that AI and language choice aren't the cause. He blames growing complexity, pressure to ship copycat features, thin QA and a decade of building on the same platforms. He recommends supporting small independent software and pushing Apple for patch-only updates, and expects things to get worse before they get better.",
+  "points": [
+    {
+      "t": 204,
+      "lead": "Three apps still work well.",
+      "text": "Ghostty, LosslessCut and Helium are the only stable software he could name",
+      "detail": "LosslessCut cuts his stream VODs from a timestamp CSV, and its maintainer fixed his bugs within hours. A focus bug he blamed on Helium turned out to be macOS, and Apple cut macOS bug bounty payouts by over 75% ([6:24](https://youtu.be/FI5ba4RRE8U?t=384))."
+    },
+    {
+      "t": 449,
+      "lead": "Tech stack doesn't decide stability.",
+      "text": "All three are small open source passion projects, on Zig, Electron and Chromium patches",
+      "detail": "None use Rust or SwiftUI. Arc crashed when his downloads folder overfilled a SwiftUI list. Rust projects tend to be stable mostly because of the people who pick Rust. \"You cannot take an unmotivated developer, hand them better tools, and get meaningfully better software.\""
+    },
+    {
+      "t": 710,
+      "lead": "Cloudflare's outage wasn't AI.",
+      "text": "Human-written, human-reviewed Rust code panicked on an unwrap",
+      "detail": "A bad file pushed the bot management system past its 200-feature limit, where normal use is 60."
+    },
+    {
+      "t": 823,
+      "lead": "Companies rush copycat features.",
+      "text": "ChatGPT's branching opens a broken tab with no convo ID, unlike T3 Chat's",
+      "detail": "Companies merge far more PRs with less oversight than when he was at Amazon, where getting permission to ship was hard."
+    },
+    {
+      "t": 1052,
+      "lead": "QA hasn't scaled with engineers.",
+      "text": "Gmail is likely 100 to 1000 times bigger than at launch, reviewers and QA didn't grow",
+      "detail": "Even at Twitch, teams rarely blocked a release waiting for QA."
+    },
+    {
+      "t": 1119,
+      "lead": "We've used the same software for a decade.",
+      "text": "Every app in his complaint tweet is over 10 years old or built on such software",
+      "detail": "iOS since 2012, Uber and Twitter since 2014, VS Code under Cursor since 2017, YouTube for almost 20 years. TikTok is the newest and seems the most stable."
+    },
+    {
+      "t": 1301,
+      "lead": "Lock-in keeps us on bloated code.",
+      "text": "Proton helps by freeing software from Windows, YouTube chat crashes his Google browser",
+      "detail": "YouTube has to ship to web, iOS, Android, Apple TV, Fire TV and Roku, and Windows supports ARM and ancient machines."
+    },
+    {
+      "t": 1527,
+      "lead": "iOS 26 broke from size, not AI.",
+      "text": "iOS 7 installed at 2.5 GB, iOS 26.1 at almost 13 GB",
+      "detail": "He agrees with Dax that software quality is bad and that making software easier to build is still good."
+    },
+    {
+      "t": 1663,
+      "lead": "Use small independent software.",
+      "text": "Support passionate one to three person teams and push Apple for patch-only updates",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}

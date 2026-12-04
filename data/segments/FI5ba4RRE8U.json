@@ -1,0 +1,345 @@
+{
+  "video": {
+    "id": "FI5ba4RRE8U",
+    "title": "Software Sucks Now",
+    "url": "https://youtu.be/FI5ba4RRE8U",
+    "date": "2025-12-09",
+    "duration": 1717,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "The state of software"
+      },
+      {
+        "start": 90,
+        "title": "Database sponsorship"
+      },
+      {
+        "start": 209,
+        "title": "Stable software examples"
+      },
+      {
+        "start": 315,
+        "title": "Platform instability"
+      },
+      {
+        "start": 435,
+        "title": "Common traits of good apps"
+      },
+      {
+        "start": 552,
+        "title": "Debunking tech excuses"
+      },
+      {
+        "start": 705,
+        "title": "Cloudflare outage analysis"
+      },
+      {
+        "start": 816,
+        "title": "The complexity trap"
+      },
+      {
+        "start": 920,
+        "title": "Broken branching features"
+      },
+      {
+        "start": 1045,
+        "title": "Underinvestment in quality"
+      },
+      {
+        "start": 1128,
+        "title": "Age and bloat"
+      },
+      {
+        "start": 1317,
+        "title": "Dependency on legacy systems"
+      },
+      {
+        "start": 1445,
+        "title": "The path forward"
+      },
+      {
+        "start": 1555,
+        "title": "Final thoughts on quality"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 90,
+      "title": "Everyday software keeps breaking",
+      "summary": "Windows crashes, an SSD disconnecting, iOS animation bugs, PlayStation firmware updates, Twitter blacking out the screen, Uber trips vanishing, YouTube picture-in-picture freezing and Cursor agents failing. Theo says he's watching software crumble.",
+      "kind": "intro",
+      "topics": [],
+      "things": [
+        "Windows",
+        "iOS",
+        "PlayStation",
+        "Twitter",
+        "Uber",
+        "YouTube",
+        "Cursor"
+      ],
+      "claims": []
+    },
+    {
+      "start": 90,
+      "end": 204,
+      "title": "Convex sponsor read",
+      "summary": "At a Y Combinator alumni demo day Theo demoed Convex to founders, and one stayed up all night porting his app to it. Theo ported all of T3 Chat to Convex within a month after being convinced to retry it.",
+      "kind": "sponsor",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Convex",
+        "Y Combinator",
+        "T3 Chat",
+        "Tanner Linsley",
+        "Web Dev Cody"
+      ],
+      "claims": []
+    },
+    {
+      "start": 204,
+      "end": 449,
+      "title": "Software that still works well",
+      "summary": "Ghostty, LosslessCut and Helium are his stable picks. LosslessCut drives his VOD clipping pipeline from a timestamp CSV. A Helium focus bug turned out to be macOS, Apple cut macOS bug bounty payouts by over 75%, and his iPhone top bar got stuck blurred until a reboot.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Ghostty",
+        "LosslessCut",
+        "Helium",
+        "Zen",
+        "Rectangle",
+        "macOS",
+        "iOS",
+        "T3 Chat",
+        "HashiCorp"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Apple cut macOS security bug bounty payouts by over 75%.",
+          "kind": "claim"
+        },
+        {
+          "t": 475,
+          "text": "People should donate to LosslessCut.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 449,
+      "end": 710,
+      "title": "Tech stack doesn't decide stability",
+      "summary": "The three good apps are open source passion projects by one or two people, but built on Zig, Electron and Chromium patches with varied AI use. None use Rust or SwiftUI. SwiftUI lists crashed Arc with too many downloads, and Rust's advantage comes mostly from the people who choose it.",
+      "kind": "point",
+      "topics": [
+        "web-dev"
+      ],
+      "things": [
+        "Ghostty",
+        "LosslessCut",
+        "Helium",
+        "Electron",
+        "Chromium",
+        "Zig",
+        "Rust",
+        "SwiftUI",
+        "Flutter",
+        "Arc"
+      ],
+      "claims": [
+        {
+          "t": 620,
+          "text": "The technology used to build a project does not determine its stability.",
+          "kind": "claim"
+        },
+        {
+          "t": 642,
+          "text": "Rust projects tend to be stable mostly because people who pick Rust care about stability.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 710,
+      "end": 823,
+      "title": "Cloudflare outage wasn't AI",
+      "summary": "The November Cloudflare outage came from human-written, human-reviewed Rust code where an unwrap panicked when a bad file exceeded the bot management system's 200-feature limit (normal use is 60). That disproves blaming AI or language choice.",
+      "kind": "point",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "Cloudflare",
+        "Rust"
+      ],
+      "claims": [
+        {
+          "t": 777,
+          "text": "The Cloudflare outage code was written and reviewed by humans, not AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 823,
+      "end": 1052,
+      "title": "Complexity and pressure to ship",
+      "summary": "Software grows as expectations rise and companies rush copycat features. T3 Chat branching works and regenerates with the chosen model, while ChatGPT's branching opened a broken tab with no convo ID. Companies merge more PRs with less oversight than when Theo was at Amazon.",
+      "kind": "point",
+      "topics": [
+        "ai-business"
+      ],
+      "things": [
+        "T3 Chat",
+        "ChatGPT",
+        "OpenAI",
+        "Google",
+        "AI Studio",
+        "Nano Banana",
+        "Amazon"
+      ],
+      "claims": [
+        {
+          "t": 1005,
+          "text": "The number of PRs merged in projects shipping to real users has gone up meaningfully.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1052,
+      "end": 1119,
+      "title": "Underinvestment in QA and review",
+      "summary": "Gmail is likely 100 to 1000 times bigger than at launch. QA, security researchers and code reviewers haven't scaled with engineer headcount, and even Twitch rarely blocked releases for QA.",
+      "kind": "point",
+      "topics": [
+        "engineering-careers"
+      ],
+      "things": [
+        "Gmail",
+        "Twitch"
+      ],
+      "claims": [
+        {
+          "t": 1075,
+          "text": "Quality assurance is massively underinvested in across the industry.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1119,
+      "end": 1301,
+      "title": "We've used the same software for a decade",
+      "summary": "Every app in his complaint tweet is over 10 years old or built on such software: iOS since 2012, Uber and Twitter since 2014, VS Code under Cursor since 2017, YouTube for 20 years. The industry used to switch platforms often, and TikTok, the newest, seems most stable.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "iOS",
+        "Uber",
+        "Twitter",
+        "Cursor",
+        "VS Code",
+        "YouTube",
+        "Gmail",
+        "TikTok",
+        "Git"
+      ],
+      "claims": [
+        {
+          "t": 1186,
+          "text": "As software gets older it gets bigger, and as it gets bigger it gets worse.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1301,
+      "end": 1459,
+      "title": "Lock-in, Proton and YouTube's bloat",
+      "summary": "Valve's Proton is promising because it frees software from Windows. YouTube chat crashes his Google browser because the codebase is bloated and understaffed. Windows and YouTube must support many devices, including the Roku ecosystem.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation"
+      ],
+      "things": [
+        "Valve",
+        "Steam",
+        "Proton",
+        "Windows",
+        "YouTube",
+        "Google",
+        "Roku"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1459,
+      "end": 1595,
+      "title": "Dax's take and iOS 26 bloat",
+      "summary": "Theo agrees with Dax that software quality is bad and that more accessible software creation is good. iOS 26 broke from overhauling a huge OS, not AI: iOS 7 installed at 2.5 GB, iOS 26.1 at almost 13 GB.",
+      "kind": "point",
+      "topics": [],
+      "things": [
+        "Dax",
+        "ThePrimeagen",
+        "iOS 26",
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 1573,
+          "text": "iOS 7 installed at 2.5 GB while iOS 26.1 is almost 13 GB.",
+          "kind": "claim"
+        },
+        {
+          "t": 1527,
+          "text": "iOS 26 wasn't written with AI since Apple engineers couldn't use good AI models until recently.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1595,
+      "end": 1728,
+      "title": "Support small independent software",
+      "summary": "Nobody adopts new operating systems or tools, so we build on ever-larger old software. Theo recommends supporting small passionate teams and pushing Apple for patch-only updates, and predicts things get worse first.",
+      "kind": "outro",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "Apple"
+      ],
+      "claims": [
+        {
+          "t": 1663,
+          "text": "Use more independent software built by small passionate teams.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1707,
+          "text": "Software will get much worse before it gets better.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 90,
+      "name": "Convex",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "He ported all of T3 Chat to Convex within a month, and a YC founder he demoed it to ported overnight."
+    }
+  ]
+}
