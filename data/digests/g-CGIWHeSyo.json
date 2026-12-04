@@ -1,0 +1,59 @@
+{
+  "id": "g-CGIWHeSyo",
+  "tldr": "Firefox 144 adds view transitions, moveBefore and gradient dithering, so Theo minds it less.",
+  "watch": "<b>Skim 3:53–11:49</b> for the view transitions demo and the gradient bug story",
+  "summary": "Firefox 144 shipped fixes for several web platform gaps Theo has complained about for years. It adds the element.moveBefore API, which moves DOM nodes without losing state, though Safari still lacks it. It adds level one view transitions, which every other browser including mobile Safari already had, and React plans to build on them. Gradients are now dithered, fixing banding that sat in a bug open for 15 years. Zen had patched the banding itself in June, after Theo complained. Two WebRTC fixes round it out, and Theo says Firefox is now about 60% less annoying for him to support.",
+  "points": [
+    {
+      "t": 246,
+      "lead": "Consumer features don't matter here.",
+      "text": "Focus tab, tab groups, Google Lens and Perplexity options skipped in favour of platform fixes",
+      "detail": ""
+    },
+    {
+      "t": 265,
+      "lead": "moveBefore is now in Firefox.",
+      "text": "Moves a DOM element while keeping state like video position, volume and mute",
+      "detail": "Safari still doesn't support it, so it isn't ready for universal use. He expects Safari to follow once Chrome and Firefox both have it."
+    },
+    {
+      "t": 336,
+      "lead": "View transitions finally landed.",
+      "text": "Firefox was the last browser, years late, to adopt the level one standard",
+      "detail": "He demos Naman's blog, where the logo and post titles animate between pages with only CSS. Elements in the old and new states share a view-transition name and the browser animates the difference."
+    },
+    {
+      "t": 433,
+      "lead": "React will use view transitions.",
+      "text": "Removing a list item currently means animating a fake copy before deleting it",
+      "detail": "The React team plans to make view transitions the main way to handle changes, and pushed for adoption across browsers."
+    },
+    {
+      "t": 547,
+      "lead": "Gradients no longer band.",
+      "text": "Firefox didn't dither gradients, leaving visible stripes, in a bug open 15 years",
+      "detail": "Zen, \"just two guys hacking on a new browser\", patched it themselves in June. After Theo complained 8 months ago, a Firefox contributor set it to P1 because it \"makes Firefox look really bad.\""
+    },
+    {
+      "t": 663,
+      "lead": "He recommends Zen and Helium.",
+      "text": "Zen for a private Firefox experience, Helium when he needs Chromium dev tools",
+      "detail": ""
+    },
+    {
+      "t": 709,
+      "lead": "Two WebRTC fixes.",
+      "text": "Camera media can be resized, and data channels support worker transfer",
+      "detail": "Firefox handled anything beyond 720p 16:9 at 30 FPS badly. Without worker transfer he had to build websocket workarounds."
+    },
+    {
+      "t": 757,
+      "lead": "60% less annoying to support.",
+      "text": "He still feels Firefox holds the web back, but a good bit less now",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
