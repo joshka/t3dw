@@ -1,0 +1,457 @@
+{
+  "video": {
+    "id": "bLoBezKKiiI",
+    "title": "Gemini Got Beat Already??? (GPT-5.1-Pro is insane)",
+    "url": "https://youtu.be/bLoBezKKiiI",
+    "date": "2025-11-20",
+    "duration": 1918,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "New OpenAI model announcement"
+      },
+      {
+        "start": 56,
+        "title": "Greptile code review sponsor"
+      },
+      {
+        "start": 169,
+        "title": "Gold Bug challenge context"
+      },
+      {
+        "start": 331,
+        "title": "Testing GPT-5.1 Pro on puzzles"
+      },
+      {
+        "start": 652,
+        "title": "Review of GPT-5.1 Pro model"
+      },
+      {
+        "start": 927,
+        "title": "Introducing Codex Max model"
+      },
+      {
+        "start": 1305,
+        "title": "Hands-on with Codex Max"
+      },
+      {
+        "start": 1840,
+        "title": "Final thoughts on AI tools"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 46,
+      "title": "Two new OpenAI models after Gemini 3",
+      "summary": "A day after Gemini 3 Pro preview, OpenAI released GPT-5.1 Codex Max, a new snapshot for long-running agentic coding, and GPT-5.1 Pro, available only on the ChatGPT website. Theo had early access to 5.1 Pro for a few days but not to Codex Max.",
+      "kind": "intro",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "GPT-5.1 Pro",
+        "Gemini 3 Pro",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "GPT-5.1 Pro is only available through OpenAI's website, not the API.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 46,
+      "end": 168,
+      "title": "Greptile sponsor read",
+      "summary": "Greptile reviews PRs and catches mistakes before teammates review. It has a 14-day trial, is free for open source and 50% off for early-stage startups, publishes example catches from projects like PostHog and Storybook, and offers prompt-copy fixes, tunable comment levels and a merge confidence score.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Greptile",
+        "PostHog",
+        "Storybook",
+        "Raycast",
+        "Nvidia"
+      ],
+      "claims": []
+    },
+    {
+      "start": 168,
+      "end": 317,
+      "title": "DEF CON Gold Bug Smuggler's Manifest puzzle",
+      "summary": "Theo competes in the DEF CON Gold Bug puzzles each year, 12 to 13 puzzles whose answers are 12-character pirate phrases. Smuggler's Manifest is an ADFGX cipher where a 24-character path of IDs must be found and decoded with a key, and the weight imbalance hint reveals the smuggled emerald; it took him three days.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "DEF CON",
+        "Gold Bug",
+        "GPT-5"
+      ],
+      "claims": [
+        {
+          "t": 225,
+          "text": "Most LLMs were useless on the puzzle at DEF CON, though GPT-5 gave a couple of helpful hints.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 317,
+      "end": 428,
+      "title": "Testing GPT-5.1 Pro in a buggy ChatGPT app",
+      "summary": "Theo gave GPT-5.1 Pro the puzzle PDF and told it to solve it without asking for hints. The ChatGPT app showed broken titles and a stuck thinking state, and the first answer took almost 30 minutes of thinking; GPT-5.1 Pro isn't in the API so T3 Chat can't offer it.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Pro",
+        "ChatGPT",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 340,
+          "text": "The ChatGPT web app is badly broken, with chat titles not updating and stuck thinking states.",
+          "kind": "claim"
+        },
+        {
+          "t": 384,
+          "text": "GPT-5.1 Pro thought for almost 30 minutes on its first pass at the puzzle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 428,
+      "end": 609,
+      "title": "GPT-5.1 Pro finds the cipher and path",
+      "summary": "The model identified the ADFGX cipher, the Romancing the Stone reference and the jungle-to-port weight imbalance of 2.1 that Theo had missed. After a hint that the path must be 24 characters, it thought 8 minutes and found the only valid path, which took Theo 2 days and the model about 40 minutes.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Pro",
+        "Claude",
+        "Romancing the Stone"
+      ],
+      "claims": [
+        {
+          "t": 428,
+          "text": "No Claude model identified the ADFGX cipher when Theo tried them on the puzzle.",
+          "kind": "claim"
+        },
+        {
+          "t": 585,
+          "text": "GPT-5.1 Pro found in about 40 minutes the path that took Theo 2 days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 609,
+      "end": 700,
+      "title": "Decoding the answer with keyword emerald",
+      "summary": "Told the keyword was obvious, the model chose emerald, wrote code to decode the ADFGX path in 7 minutes 38 seconds and produced the correct phrase. Theo says he didn't expect any LLM could solve a puzzle like this.",
+      "kind": "demo",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Pro"
+      ],
+      "claims": [
+        {
+          "t": 655,
+          "text": "Theo did not expect LLMs to ever be able to fully solve this kind of puzzle.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 700,
+      "end": 792,
+      "title": "Smart model trapped in ChatGPT's interface",
+      "summary": "Theo is frustrated GPT-5.1 Pro isn't exposed via API or in tools suited to long tasks. Matt Shumer's review calls it a slow heavyweight reasoner with standout instruction following over 30 to 60 minute runs, more stable than GPT-5 Pro.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Pro",
+        "GPT-5 Pro",
+        "ChatGPT",
+        "T3 Chat",
+        "Matt Shumer"
+      ],
+      "claims": [
+        {
+          "t": 746,
+          "text": "GPT-5.1 Pro can run for 30 minutes to an hour without breaking off the instructed path.",
+          "kind": "claim"
+        },
+        {
+          "t": 769,
+          "text": "Theo won't do coding in an AI chat app, including his own T3 Chat.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 792,
+      "end": 904,
+      "title": "GPT-5.1 Pro versus Gemini 3",
+      "summary": "Per Shumer and Theo, Gemini 3 is better at frontend and UX design, writing and day-to-day work, while 5.1 Pro is best for deep planning and research. Theo thinks both labs bought UI training data from the same source and that waiting on slow models is the worst part of the GPT experience.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-5.1 Pro",
+        "GPT-5.1",
+        "Gemini 3",
+        "Matt Shumer"
+      ],
+      "claims": [
+        {
+          "t": 792,
+          "text": "Gemini 3 is better at UI than GPT-5 and 5.1, which were already ahead of most models.",
+          "kind": "claim"
+        },
+        {
+          "t": 815,
+          "text": "Making a model smarter does not make it better at UI.",
+          "kind": "claim"
+        },
+        {
+          "t": 815,
+          "text": "OpenAI and Google likely bought UI training data from the same place.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 904,
+      "end": 948,
+      "title": "Request for hard challenge ideas",
+      "summary": "Theo asks viewers to suggest problems to test very smart models with, and notes less than half of viewers are subscribed.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 948,
+      "end": 1060,
+      "title": "Codex Max trained on agentic tasks",
+      "summary": "GPT-5.1 Codex Max is built on an updated reasoning model trained on agentic tasks; Theo explains labs now use reinforcement learning on long chained tool-call usage data rather than relying on internet text. It has no API yet, only the Codex CLI and website.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 970,
+          "text": "Encoding knowledge is no longer the bottleneck; coherence over long agentic runs is what training now targets.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1060,
+      "end": 1218,
+      "title": "Compaction, benchmarks and token efficiency",
+      "summary": "Codex Max is natively trained to work across context windows via compaction, beats 5.1 Codex High on SWE-Lancer and Terminal-Bench, and at medium effort uses 30% fewer thinking tokens than 5.1 Codex. A frontend example used 27K thinking tokens vs 37K, 6 tool calls vs 10 and 700 lines vs 860.",
+      "kind": "point",
+      "topics": [
+        "openai-models"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "GPT-5.1 Codex",
+        "SWE-bench Verified",
+        "SWE-Lancer",
+        "Terminal-Bench"
+      ],
+      "claims": [
+        {
+          "t": 1129,
+          "text": "OpenAI cuts thinking tokens mainly to address complaints the models are slow; 30% fewer tokens means roughly 30% faster.",
+          "kind": "claim"
+        },
+        {
+          "t": 1151,
+          "text": "Medium reasoning effort is the recommended daily driver for GPT models.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1218,
+      "end": 1307,
+      "title": "Compaction is app-level; 24-hour runs and speed",
+      "summary": "Auto-compaction only happens in Codex apps, suggesting an application-layer behavior. OpenAI says it worked over 24 hours on tasks, but Theo measured about 36 TPS versus about 95 for Gemini 3 Pro, roughly 3x slower.",
+      "kind": "point",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex",
+        "Gemini 3 Pro"
+      ],
+      "claims": [
+        {
+          "t": 1262,
+          "text": "A 24-hour run would only take four or five hours if the model were fast.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1307,
+      "end": 1443,
+      "title": "AI SDK upgrade test and web fetch bloat",
+      "summary": "Theo ran his AI SDK migration benchmark in Codex CLI. A search-tool error at launch was fixed within an hour or two, but without search the model curled the migration guide and dumped raw HTML into context, filling his terminal buffer.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex",
+        "AI SDK"
+      ],
+      "claims": [
+        {
+          "t": 1352,
+          "text": "OpenAI fixed the Codex Max search error within about an hour or two of launch.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1443,
+      "end": 1622,
+      "title": "Codex Max breaks TypeScript type safety",
+      "summary": "The model introduced a bug where tool call arguments weren't persisted due to wrong keys, used 'as any' everywhere, and never ran a type check across multiple attempts, leaving every file with type errors. Theo says GPT models in Codex have gotten worse over recent months.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex",
+        "TypeScript"
+      ],
+      "claims": [
+        {
+          "t": 1487,
+          "text": "Codex Max is the worst OpenAI model at TypeScript Theo has used this year.",
+          "kind": "claim"
+        },
+        {
+          "t": 1599,
+          "text": "GPT model quality in Codex has been declining over the last few months.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1622,
+      "end": 1757,
+      "title": "Rewriting the prompt with explicit checks",
+      "summary": "Theo added a dry-run mode and dictated a detailed prompt with Wispr Flow telling the model to validate outputs, avoid any, and run tsc. He says Wispr Flow will sponsor future videos.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex",
+        "Wispr Flow",
+        "Bun",
+        "TypeScript"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1757,
+      "end": 1850,
+      "title": "Codex Max finally gets it right",
+      "summary": "After about 11.5 minutes and sandbox network errors blocking its dry run, the result worked and a quick audit showed good code. Theo says to give the model a new developer's level of hints.",
+      "kind": "demo",
+      "topics": [
+        "codex"
+      ],
+      "things": [
+        "GPT-5.1 Codex Max",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 1804,
+          "text": "Give Codex Max overly detailed instructions as if onboarding a new developer.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1850,
+      "end": 1895,
+      "title": "Long-running models need strict instructions",
+      "summary": "Theo normally specifies only inputs and outputs, but long-running models need instructions on how to check work along the way, plus the right tools and harness.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1850,
+          "text": "Specify in-progress verification steps when running long-running smart models.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1895,
+      "end": 1915,
+      "title": "Outro and AI SDK v6",
+      "summary": "Theo jokes about redoing the upgrade for AI SDK v6 and asks viewers about their experiences and the lack of API access.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "AI SDK"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 46,
+      "name": "Greptile",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used on his own open source work where it catches useful issues; offers fix prompts, tunable comments, confidence scores, free for open source."
+    }
+  ]
+}
