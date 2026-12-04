@@ -8,6 +8,7 @@ Everything needed to put t3;dw online with `noindex`, show Theo, and later open 
 - [x] **Keep the repo private until Theo says yes.** It holds every digest, so making it public is publishing. Add Theo as a collaborator instead, so he can read the code and data and use the About page's issues link while it stays private to everyone else.
 - [x] **Put the site behind a login** (Cloudflare Access, his email allowed), not just `noindex`.
 - [x] `noindex, nofollow` on every page by default. Build with `NOINDEX=0` to lift it.
+- [x] `robots.txt` lets crawlers in (so they see the noindex tag); `NOINDEX=0` also builds `sitemap-index.xml` and points `robots.txt` at it.
 - [x] `wrangler.jsonc`: Workers static assets from `site/dist`, custom domain `t3dw.joshka.net`.
 
 ## Deploy (Josh, in Cloudflare)
@@ -40,6 +41,6 @@ Sent with a screenshot of the latest video's digest on the feed. Waiting on his 
 
 Going public needs his explicit yes; no answer means it stays private. If he says no, leave it behind the login as a private tool, or take it down if he asks.
 
-1. Remove the Cloudflare Access app (the login), set `NOINDEX=0` in the Workers Builds environment, and redeploy.
+1. Remove the Cloudflare Access app (the login), set `NOINDEX=0` in the Workers Builds environment, and redeploy. Check `curl -s https://t3dw.joshka.net/robots.txt` shows the `Sitemap:` line and the sitemap lists the video pages.
 2. If not done already, make the GitHub repo public. Set `REPO_PUBLIC=1` in the Workers Builds environment (turns on the "Something not quite right?" issue link on video pages), and link the repo from the footer and the About page.
 3. Then the Phase 4 open-source items in PLAN.md.

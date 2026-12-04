@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
 import pagefind from "astro-pagefind";
 
 // SITE_URL and BASE_PATH choose between a subdomain (default) and a subfolder, e.g.
@@ -10,5 +11,6 @@ export default defineConfig({
   trailingSlash: "ignore",
   // Extra hostnames the dev/preview server answers to, e.g. a machine's Tailscale name: ALLOWED_HOSTS=agents
   server: { allowedHosts: process.env.ALLOWED_HOSTS?.split(",").filter(Boolean) ?? [] },
-  integrations: [pagefind()],
+  // The sitemap only exists once the site may be indexed (NOINDEX=0, docs/LAUNCH.md); robots.txt points at it then.
+  integrations: [pagefind(), ...(process.env.NOINDEX === "0" ? [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })] : [])],
 });
