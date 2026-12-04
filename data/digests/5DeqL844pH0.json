@@ -1,0 +1,65 @@
+{
+  "id": "5DeqL844pH0",
+  "tldr": "Anthropic gave MCP to the Linux Foundation's new Agentic AI Foundation, and Theo thinks that's good.",
+  "watch": "<b>Skim 11:15–22:30</b> for his MCP criticism and the good-faith take",
+  "summary": "Anthropic donated the Model Context Protocol to the Agentic AI Foundation (AAIF), a new fund under the Linux Foundation co-founded by Anthropic, Block and OpenAI. Its founding projects are MCP, Block's Goose agent and OpenAI's Agents MD, and MCP's governance stays the same. Theo is still skeptical of MCP. He points to its live-connection design, weak auth, roughly linear growth to 10,000 servers and a sampling spec he calls over-engineered. He also notes Claude Code is still closed source. He takes the donation in good faith and calls it the best future for MCP and the other standards.",
+  "points": [
+    {
+      "t": 187,
+      "lead": "AAIF formed under Linux Foundation.",
+      "text": "Co-founded by Anthropic, Block and OpenAI, with support from Google, Microsoft, AWS, Cloudflare and Bloomberg",
+      "detail": "He finds it funny that an open foundation is funded by closed-weight labs, while Mistral and DeepSeek are absent ([7:05](https://youtu.be/5DeqL844pH0?t=425))."
+    },
+    {
+      "t": 223,
+      "lead": "MCP servers are hard to deploy.",
+      "text": "Servers must stay live for the whole session, so the design favours the agent side",
+      "detail": ""
+    },
+    {
+      "t": 312,
+      "lead": "Valkey shows why foundations help.",
+      "text": "AWS and Microsoft funded the Redis fork and donated it so it can't be rug pulled",
+      "detail": "He knows of no project that locked down after going to the Linux Foundation."
+    },
+    {
+      "t": 630,
+      "lead": "MCP growth looks linear.",
+      "text": "2,000 servers in the first two months, 8,000 more over the next ten",
+      "detail": "He calls the auth in the second spec lacklustre at best, built on an HTTP standard almost nobody had implemented."
+    },
+    {
+      "t": 674,
+      "lead": "Most of his chat doesn't use MCP.",
+      "text": "56% don't, 16% tried and churned, 25% use it a bit, 4% a lot",
+      "detail": "The use cases he finds valid are local ones like Supermemory's Mac MCP and Ableton MCP. Setting up auth in Cursor means hardcoding tokens."
+    },
+    {
+      "t": 925,
+      "lead": "Sampling is over-engineered.",
+      "text": "Servers can ask the client's model for generations, with cost, speed and intelligence priorities from 0 to 1",
+      "detail": "\"This feels like a standard looking for a problem still.\" He has never seen anyone use it."
+    },
+    {
+      "t": 1102,
+      "lead": "He reads Anthropic in good faith.",
+      "text": "They want MCP to win as an open standard, though Claude Code stays closed",
+      "detail": "Anthropic sent DMCAs to GitHub over the leaked Claude Code source maps. He doubts the transparency framing while labs close off their research ([20:40](https://youtu.be/5DeqL844pH0?t=1240))."
+    },
+    {
+      "t": 1439,
+      "lead": "OpenAI's open-source record is mixed.",
+      "text": "Codex CLI and GPT OSS are open, the App SDK isn't and nobody uses it",
+      "detail": "He still runs GPT OSS 120B on his laptop."
+    },
+    {
+      "t": 1506,
+      "lead": "Agents MD replaced per-tool rules files.",
+      "text": "Adopted by over 60,000 projects, including Amp, Codex, Cursor, Devin and Copilot",
+      "detail": "He notes that different tools still benefit from different instructions."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-04",
+  "reviewed": false
+}
