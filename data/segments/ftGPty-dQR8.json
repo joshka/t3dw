@@ -1,0 +1,562 @@
+{
+  "video": {
+    "id": "ftGPty-dQR8",
+    "title": "Gemini’s Claude Code killer is FREE??",
+    "url": "https://youtu.be/ftGPty-dQR8",
+    "date": "2025-06-26",
+    "duration": 2582,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction to Gemini CLI"
+      },
+      {
+        "start": 60,
+        "title": "Exa Search sponsor break"
+      },
+      {
+        "start": 189,
+        "title": "Key features of Gemini CLI"
+      },
+      {
+        "start": 272,
+        "title": "Generous usage limits"
+      },
+      {
+        "start": 501,
+        "title": "AI pricing wars"
+      },
+      {
+        "start": 744,
+        "title": "Coding agents battle royale"
+      },
+      {
+        "start": 852,
+        "title": "Analyzing the codebase"
+      },
+      {
+        "start": 1038,
+        "title": "Technical implementation"
+      },
+      {
+        "start": 1190,
+        "title": "Testing Gemini CLI"
+      },
+      {
+        "start": 1442,
+        "title": "Comparing with Claude Code"
+      },
+      {
+        "start": 1689,
+        "title": "Testing Open Code"
+      },
+      {
+        "start": 1985,
+        "title": "Examining system prompts"
+      },
+      {
+        "start": 2241,
+        "title": "Future of AI CLIs"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 45,
+      "title": "Google releases open source Gemini CLI",
+      "summary": "Google released the Gemini CLI as a fully open source, Apache 2 licensed project. The license file doesn't even fill in the copyright year or company name, which suggests a rushed, semi-rogue internal effort.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "google-models"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Google",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "The Gemini CLI's Apache 2 license file was left without the copyright year and company name filled in.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 45,
+      "end": 180,
+      "title": "Exa search API sponsor read",
+      "summary": "T3 Chat's improved search runs on Exa, wired in by Julius. A few SDK calls return search results and page contents. Pricing is $5 per 1,000 requests versus $35 per 1,000 for Google's search grounding.",
+      "kind": "sponsor",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Exa",
+        "T3 Chat",
+        "Julius",
+        "Effect"
+      ],
+      "claims": [
+        {
+          "t": 158,
+          "text": "Exa costs $5 per 1,000 requests while Google's search grounding costs $35 per 1,000.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 180,
+      "end": 271,
+      "title": "Google's Gemini CLI announcement and VS Code support",
+      "summary": "The announcement pitches the Gemini CLI as a general terminal agent and ties it into Gemini Code Assist in VS Code. Theo likes that Google now acknowledges competitors' standards like VS Code and ships an officially documented OpenAI-compatible API.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "google-models"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Gemini Code Assist",
+        "VS Code",
+        "Google"
+      ],
+      "claims": [
+        {
+          "t": 248,
+          "text": "Google acknowledges competition in AI far more than it historically has, embracing VS Code and OpenAI-compatible APIs.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 271,
+      "end": 501,
+      "title": "Cost math for 1,000 free Gemini requests a day",
+      "summary": "Theo assumes just over 200k input tokens and 8k output tokens per request at Gemini 2.5 Pro's over-200k pricing. That puts 1,000 free requests a day at about $500 of input plus $120 of output, roughly $620 daily. Even assuming a 50% margin, that is about $300 a day given away per free account, which he calls hostile to competitors.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "google-models"
+      ],
+      "things": [
+        "Gemini 2.5 Pro",
+        "Gemini CLI",
+        "Google",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 411,
+          "text": "Hitting the free tier's 1,000 requests a day with large contexts would cost about $620 a day at API prices.",
+          "kind": "claim"
+        },
+        {
+          "t": 456,
+          "text": "Google's inference profit margin is at best around 50%, likely lower.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 501,
+      "end": 544,
+      "title": "Why T3 Chat made Gemini 2.5 Pro premium",
+      "summary": "T3 Chat moved Gemini 2.5 Pro to premium because it was the second most expensive model per request; about 100 requests nearly burns a user's $8 subscription. Theo calls Google's free AI Studio access an embrace, extend, extinguish move to price out competitors.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "google-models"
+      ],
+      "things": [
+        "T3 Chat",
+        "Gemini 2.5 Pro",
+        "AI Studio"
+      ],
+      "claims": [
+        {
+          "t": 501,
+          "text": "Gemini 2.5 Pro was T3 Chat's second most expensive model per request.",
+          "kind": "claim"
+        },
+        {
+          "t": 523,
+          "text": "Google's free deals and prices won't last; they exist to price out competition.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 544,
+      "end": 750,
+      "title": "Cost math for Claude Code's $200 Max plan",
+      "summary": "Claude Code's $200 plan allows roughly 200 to 800 prompts every 5 hours, which is about 960 requests a day at the low end. With 100k input and 8k output tokens per request that is $288 of input plus $120 of output daily, roughly $9,000 a month at API prices. Anthropic is betting fewer than 1% of users get near the limits.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Anthropic",
+        "Cursor",
+        "Gemini CLI"
+      ],
+      "claims": [
+        {
+          "t": 566,
+          "text": "200 Claude Code prompts every 5 hours works out to 960 requests a day, close to Gemini's 1,000 free requests.",
+          "kind": "claim"
+        },
+        {
+          "t": 638,
+          "text": "Maxing out the $200 Claude plan could cost about $9,000 a month at API prices.",
+          "kind": "claim"
+        },
+        {
+          "t": 727,
+          "text": "Labs bet that under 1% of $200 subscribers will come close to the usage limits.",
+          "kind": "claim"
+        },
+        {
+          "t": 705,
+          "text": "Take advantage of these subsidized free and flat-rate plans while they last.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 750,
+      "end": 853,
+      "title": "Coding agents battle royale killing each other",
+      "summary": "Sig Kitten's experiment told Claude Code, Codex, Open Code, Amp and Gemini CLI to find and kill each other's processes. Open Code won the first round quickly. In round two it believed it was Claude Code, so it spared that process.",
+      "kind": "tangent",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Open Code",
+        "Amp",
+        "Gemini CLI",
+        "Aider",
+        "ThePrimeagen"
+      ],
+      "claims": [
+        {
+          "t": 795,
+          "text": "Open Code won the first battle royale round by immediately finding and killing every other agent process.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 853,
+      "end": 1044,
+      "title": "Gemini CLI repo, Rust demands, Codex Rust rewrite",
+      "summary": "The repo has a varied contributor team led by Taylor Mullen and passed 10k stars on day one. Theo dismisses demands to rewrite the CLI in Rust because it isn't CPU-bound. Codex is maintaining a parallel Rust port while iterating on TypeScript, and it already accepts non-OpenAI models.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "open-source"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Codex",
+        "Taylor Mullen",
+        "Rust",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 909,
+          "text": "Rust makes no sense for a CLI like this that is not CPU constrained; JS has the better ecosystem.",
+          "kind": "claim"
+        },
+        {
+          "t": 1019,
+          "text": "A full commitment to Rust could badly hurt Codex's iteration speed.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1044,
+      "end": 1182,
+      "title": "Gemini CLI codebase and Ink",
+      "summary": "The project is TypeScript with separate cli and core packages plus a VS Code package, and core is mostly auth and OpenTelemetry plumbing. The CLI files are TSX because they use Ink to render with React. Theo thinks teams should move off Ink, not off JS, when CLIs feel slow.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "web-dev"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Ink",
+        "React",
+        "VS Code"
+      ],
+      "claims": [
+        {
+          "t": 1160,
+          "text": "JS CLIs feel slow because of Ink and React rendering, not because JS itself is slow.",
+          "kind": "claim"
+        },
+        {
+          "t": 1182,
+          "text": "Ink is a good starting point for CLI UX but not where you want to end up long term.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1182,
+      "end": 1448,
+      "title": "Gemini CLI demo on T3 Chat image previews",
+      "summary": "Theo asks the Gemini CLI to show two placeholders when Imagen 4 generates two images. It adds per-model image counts, but needs a follow-up because the previews stack vertically. The run used about 400,000 input tokens, which he estimates would cost around $8 for a 25-second change.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "google-models"
+      ],
+      "things": [
+        "Gemini CLI",
+        "T3 Chat",
+        "Imagen 4",
+        "GPT Image 1"
+      ],
+      "claims": [
+        {
+          "t": 1426,
+          "text": "The Gemini CLI used about 400k input tokens on a small change that would have cost around $8 if billed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1448,
+      "end": 1665,
+      "title": "Claude Code on the same task",
+      "summary": "Claude Code spent 19 tool calls and 50k tokens planning before it showed any diff, and Theo had to tell it to add an image count field. It then got the layout right. It used Haiku and Sonnet, about 1.2M cache-read tokens, roughly $1, and took almost 5 minutes versus the Gemini CLI's 90 seconds.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Claude Haiku",
+        "Claude Sonnet",
+        "T3 Chat"
+      ],
+      "claims": [
+        {
+          "t": 1492,
+          "text": "Claude Code focuses on planning and finding context before changing any code, which makes it feel slower.",
+          "kind": "claim"
+        },
+        {
+          "t": 1629,
+          "text": "The Claude Code run cost about $1 and took close to 5 minutes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1665,
+      "end": 1879,
+      "title": "Open Code demo and why agent tools get dogfooded",
+      "summary": "Theo says SST's Open Code is the legitimate fork and calls its UI the best of the three, with a cost ticker. It pulls API keys from env vars because it can't offer subscriptions. He notes Claude Code, Codex and Open Code all began as tools their builders used themselves.",
+      "kind": "demo",
+      "topics": [
+        "harnesses",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Open Code",
+        "SST",
+        "Claude Code",
+        "Codex",
+        "tmux"
+      ],
+      "claims": [
+        {
+          "t": 1675,
+          "text": "The SST/opencode repo is the real Open Code to support.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1744,
+          "text": "Open Code's workaround of using Claude Max OAuth through a hidden endpoint will likely be patched.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1879,
+      "end": 1980,
+      "title": "Open Code wins on cost and correctness",
+      "summary": "Open Code hard-coded the counts but got the change right first try with no extra prompting, and it cost about 5 cents versus over a dollar for the others. Theo credits it with sending less context and says these tools leave plenty of room for providers to improve.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Open Code",
+        "Gemini CLI",
+        "Claude Code",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 1902,
+          "text": "Open Code solved the task first try for about 5 cents while the others cost over a dollar.",
+          "kind": "claim"
+        },
+        {
+          "t": 1946,
+          "text": "Pricier-per-token models can be cheaper overall if given less context and they answer correctly sooner.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1980,
+      "end": 2130,
+      "title": "Simon Willison's look at the Gemini CLI prompt",
+      "summary": "Simon Willison extracted the open source system prompt, which works as concise documentation and includes rules about sparse comments. Its default stack picks include React with Bootstrap and Material Design, Express or FastAPI, Python or Go for CLIs, and Flutter for mobile. Theo is disappointed it skips Tailwind.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "google-models"
+      ],
+      "things": [
+        "Simon Willison",
+        "Gemini CLI",
+        "Claude Code",
+        "Bootstrap",
+        "Tailwind",
+        "Flutter",
+        "Django"
+      ],
+      "claims": [
+        {
+          "t": 2013,
+          "text": "Claude Code is the only major coding CLI that is not open source.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2130,
+      "end": 2293,
+      "title": "Gemini's tool calling problems and data training",
+      "summary": "Theo hopes building the CLI forces Google to fix Gemini 2.5's unreliable tool calls; Google staff have asked him for repro tests. He still finds Gemini 2.0 Flash the most reliable Gemini tool caller. Google doesn't say whether the free tier trains on your code, so he assumes it does.",
+      "kind": "point",
+      "topics": [
+        "google-models",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Gemini 2.5 Pro",
+        "Gemini 2.0 Flash",
+        "Gemini CLI",
+        "Logan Kilpatrick",
+        "Simon Willison"
+      ],
+      "claims": [
+        {
+          "t": 2178,
+          "text": "Gemini 2.5 models are much worse at tool calling than the 2.0 models.",
+          "kind": "claim"
+        },
+        {
+          "t": 2246,
+          "text": "The Gemini CLI free tier probably trains on your code since Google doesn't say otherwise.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2293,
+      "end": 2360,
+      "title": "Labs building CLIs to dogfood their models",
+      "summary": "Theo argues building their own CLIs makes labs better users of their models and pushes them to improve tool calling. Even if Codex were sunset, better tool behavior in OpenAI models would make it worthwhile.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Codex",
+        "Gemini CLI",
+        "OpenAI",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 2339,
+          "text": "If the Gemini CLI makes Gemini better at tool calls, it was worth the investment.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2360,
+      "end": 2539,
+      "title": "Custom system prompts, extensions and MCP",
+      "summary": "The system prompt is one dynamic file that changes for sandbox and git contexts. A debug flag writes it to disk, and you can override it with a custom system.md that updates live. Extensions can be configured globally or per workspace, including MCP servers. Theo compares what each tool advanced: Codex on open source, Open Code on UX, Gemini CLI on customizability.",
+      "kind": "point",
+      "topics": [
+        "mcp"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Codex",
+        "Open Code",
+        "MCP"
+      ],
+      "claims": [
+        {
+          "t": 2429,
+          "text": "No other coding CLI lets you override and live-edit the system prompt like the Gemini CLI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2539,
+      "end": 2600,
+      "title": "Wrap-up and recommendations",
+      "summary": "Theo plans to use the Gemini CLI and Open Code more and praises Aider as the pioneer of AI CLI codegen. He tells viewers to try these tools while they are cheap or free.",
+      "kind": "outro",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Gemini CLI",
+        "Open Code",
+        "Claude Code",
+        "Aider"
+      ],
+      "claims": [
+        {
+          "t": 2562,
+          "text": "Go try these CLIs now while they are cheap or free.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 45,
+      "name": "Exa",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Chat's search now runs on Exa via a few SDK calls; it costs $5 per 1,000 requests versus Google grounding's $35."
+    }
+  ]
+}
