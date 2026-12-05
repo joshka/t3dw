@@ -72,7 +72,7 @@ const nav = [
     {
       Astro.slots.has("rail") ? (
         <div class="with-rail">
-          <main data-pagefind-body={indexed ? "" : undefined}>
+          <main>
             <slot />
           </main>
           <aside class="rail">
@@ -80,7 +80,7 @@ const nav = [
           </aside>
         </div>
       ) : (
-        <main data-pagefind-body={indexed ? "" : undefined}>
+        <main>
           <slot />
         </main>
       )
@@ -182,11 +182,19 @@ const nav = [
         if (e.metaKey || e.ctrlKey || e.altKey || typing) return;
         if (e.key === "j") select(cur + 1);
         else if (e.key === "k") select(cur < 0 ? 0 : cur - 1);
-        else if ((e.key === "o" || e.key === "Enter") && cur >= 0) {
+        else if ((e.key === "o" || e.key === "Enter") && cur >= 0 && !items[cur].querySelector("details") && items[cur].querySelector("a[data-open]")) {
+          // a block with nothing to expand (a search result) opens its link instead
+          items[cur].querySelector<HTMLAnchorElement>("a[data-open]")!.click();
+        } else if ((e.key === "o" || e.key === "Enter") && cur >= 0) {
           toggleAll(items[cur]);
           select(cur);
         } else if (e.key === "O") toggleAll(document);
-        else if (e.key === "/") location.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/search/`;
+        else if (e.key === "/") {
+          // on the search page, back to the box; elsewhere, to the search page
+          const box = document.querySelector<HTMLInputElement>("#q");
+          if (box) box.focus(), box.select();
+          else location.href = `${import.meta.env.BASE_URL.replace(/\/$/, "")}/search/`;
+        }
         else if (e.key === "?") {
           const h = document.getElementById("keyhelp")!;
           h.hidden = !h.hidden;
