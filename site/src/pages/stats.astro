@@ -14,31 +14,31 @@ const w = S.swearJar.worst;
   <section class="stat" data-nav>
     <h2>Topic river</h2>
     <p class="hint">Minutes of airtime a month for the seven biggest topics.</p>
-    <Fragment set:html={S.river} />
+    <div class="chart"><Fragment set:html={S.river} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>The model-picks crown</h2>
     <p class="hint">Every time Theo names a new favourite model, from the <a href={href("/topics/model-picks/")}>model picks</a> running joke. Hover a dot for what he said.</p>
-    <Fragment set:html={S.modelPicks} />
+    <div class="chart"><Fragment set:html={S.modelPicks} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Lab share</h2>
     <p class="hint">Share of each quarter's videos that mention a lab or one of its products.</p>
-    <Fragment set:html={S.labShare} />
+    <div class="chart"><Fragment set:html={S.labShare} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Arrival curves</h2>
     <p class="hint">Running total of videos mentioning each product. A steep line is a product he can't stop talking about; a flat one has faded.</p>
-    <Fragment set:html={S.arrivals} />
+    <div class="chart"><Fragment set:html={S.arrivals} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Where phrases land</h2>
     <p class="hint">Where in a video each <a href={href("/phrases/")}>phrase</a> is said, from the first second to the last.</p>
-    <Fragment set:html={S.phrasePosition} />
+    <div class="chart"><Fragment set:html={S.phrasePosition} /></div>
   </section>
 
   {
@@ -46,52 +46,52 @@ const w = S.swearJar.worst;
       <section class="stat" data-nav>
         <h2>{s.title}</h2>
         <p class="hint">Running count of each, month by month.</p>
-        <Fragment set:html={s.chart} />
+        <div class="chart"><Fragment set:html={s.chart} /></div>
       </section>
     ))
   }
 
   <section class="stat" data-nav>
     <h2>Mood ring</h2>
-    <p class="hint">"I love this" against "I hate this", by the topic he's on when he says it. The most loved and most hated topics with at least a dozen of either.</p>
-    <Fragment set:html={S.moodRing} />
+    <p class="hint">"I love this" against "I hate this", by the topic he's on when he says it: each bar splits that topic's total between the two. The most loved and most hated topics with at least a dozen of either.</p>
+    <div class="chart"><Fragment set:html={S.moodRing} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Intensifier index</h2>
     <p class="hint">How often each word comes up per hour of video, month by month.</p>
-    <Fragment set:html={S.intensifiers} />
+    <div class="chart"><Fragment set:html={S.intensifiers} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Swear jar</h2>
     <p class="hint">Swears per hour of video, month by month.</p>
-    <Fragment set:html={S.swearJar.chart} />
+    <div class="chart"><Fragment set:html={S.swearJar.chart} /></div>
     {w && <p class="hint">Saltiest video: <a href={href(`/v/${w.id}/`)}>{w.title}</a>, {w.n} in all, {w.perMin} a minute.</p>}
   </section>
 
   <section class="stat" data-nav>
     <h2>Sponsor calendar</h2>
     <p class="hint">One tick per paid read, for the twelve sponsors with the most. See <a href={href("/sponsors/")}>Sponsors</a> for every read.</p>
-    <Fragment set:html={S.sponsorCalendar} />
+    <div class="chart"><Fragment set:html={S.sponsorCalendar} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Deep dives and running threads</h2>
     <p class="hint">Each topic by how many videos it comes up in, against how long it lasts each time. High and left: rare deep dives. Low and right: threads through everything. Dot size is total airtime.</p>
-    <Fragment set:html={S.hype} />
+    <div class="chart"><Fragment set:html={S.hype} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>What comes next</h2>
     <p class="hint">Within a video, how often one topic's segment is followed by another's (row, then column).</p>
-    <Fragment set:html={S.transitions} />
+    <div class="chart"><Fragment set:html={S.transitions} /></div>
   </section>
 
   <section class="stat" data-nav>
     <h2>Claims per hour</h2>
     <p class="hint">Checkable claims, predictions and recommendations per hour of each topic, for topics with at least two and a half hours. See <a href={href("/predictions/")}>Predictions</a>.</p>
-    <Fragment set:html={S.claims} />
+    <div class="chart"><Fragment set:html={S.claims} /></div>
   </section>
 </Base>
 
@@ -106,6 +106,9 @@ const w = S.swearJar.worst;
   .stat svg text.on-fill { fill: #fff; font-weight: 600; }
   .stat svg .grid { stroke: var(--faint); }
   .stat svg .axis { stroke: var(--faint); stroke-width: 2; }
+  /* On a phone the charts keep a readable size and scroll sideways rather than shrinking their text */
+  .stat .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  @media (max-width: 640px) { .stat .chart svg { min-width: 700px; } .stat .chart { margin-right: -1rem; padding-right: 1rem; } }
   .stat .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; color: var(--fg2); margin: .5rem 0 0; }
   .stat .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
 </style>

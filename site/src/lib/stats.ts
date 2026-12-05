@@ -32,6 +32,10 @@ const legend = (items: string[]) => `<p class="legend">${items.map((n, i) => `<s
 const gridY = (vals: number[], y: (v: number) => number, x0: number, x1: number, fmt = (v: number) => String(v)) =>
   vals.map((v) => `<line x1="${x0}" x2="${x1}" y1="${r1(y(v))}" y2="${r1(y(v))}" class="grid"/>` + text(x0 - 6, y(v) + 3, fmt(v), `text-anchor="end"`)).join("");
 
+/** Rough rendered width of an 11px label, for keeping labels apart. */
+const textW = (s: string, size = 11) => s.length * size * 0.58;
+const overlaps = (a: number[], b: number[]) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
 const phrase = (slug: string) => phrases.phrases.find((p) => p.slug === slug);
 
 /** Topic river: minutes of content per month for the 7 topics with the most airtime. */
@@ -88,13 +92,19 @@ export const modelPicks = (() => {
   });
   const t0 = +new Date(`${months[0]}-01`), t1 = +new Date(`${months.at(-1)}-28`);
   const x = (d: string) => 20 + ((+new Date(d) - t0) / (t1 - t0)) * 660;
+  // each label takes the nearest free slot, alternating above and below the line
+  const placed: number[][] = [], levels = [60, 108, 44, 124, 28, 140, 12, 156];
   const marks = picks.map((p, i) => {
-    const up = i % 2 === 0, X = x(p.date), Y = up ? 52 - (Math.floor(i / 2) % 3) * 16 : 112 + (Math.floor(i / 2) % 3) * 16;
+    const X = x(p.date), w = textW(p.model) + 6;
+    const order = i % 2 ? [...levels.slice(1), levels[0]] : levels;
+    const Y = order.find((ly) => !placed.some((b) => overlaps([X - w / 2, ly - 11, X + w / 2, ly + 3], b))) ?? order[0];
+    placed.push([X - w / 2, Y - 11, X + w / 2, Y + 3]);
+    const up = Y < 82;
     return `<line x1="${r1(X)}" x2="${r1(X)}" y1="82" y2="${up ? Y + 4 : Y - 11}" class="grid"/>` +
       `<circle cx="${r1(X)}" cy="82" r="6" fill="${C(p.lab)}"><title>${esc(`${p.date}: ${p.said}`)}</title></circle>` +
       text(X, Y, p.model, `text-anchor="middle" class="strong"`);
   });
-  return svg(175, `<line x1="20" x2="680" y1="82" y2="82" class="axis"/>` + marks.join("") + monthAxis((i) => x(`${months[i]}-01`), 170, 6), "Every model Theo has named his favourite") +
+  return svg(185, `<line x1="20" x2="680" y1="82" y2="82" class="axis"/>` + marks.join("") + monthAxis((i) => x(`${months[i]}-01`), 180, 6), "Every model Theo has named his favourite") +
     legend(["Anthropic", "OpenAI", "Google", "Other labs"]);
 })();
 
@@ -159,10 +169,18 @@ export const hype = (() => {
   const x = (n: number) => 40 + (n / maxN) * 620, y = (v: number) => 250 - (v / maxP) * 235;
   // label the outliers: most videos, longest per appearance, fewest of both
   const label = new Set([...pts].sort((a, b) => b.n - a.n).slice(0, 3).concat([...pts].sort((a, b) => b.per - a.per).slice(0, 3), [...pts].sort((a, b) => a.min - b.min).slice(0, 2)).map((p) => p.t.slug));
+  const boxes: number[][] = [];
   const dots = pts.map((p) => {
-    const X = x(p.n), Y = y(p.per), right = p.n > maxN * 0.8;
+    const X = x(p.n), Y = y(p.per), w = textW(p.t.title);
+    // try right of the dot, then left, then above and below; drop the label if all collide
+    const tries = (p.n > maxN * 0.8 ? [[-9, 4, "end"], [9, 4, "start"]] : [[9, 4, "start"], [-9, 4, "end"]]).concat([[0, -12, "middle"], [0, 18, "middle"]]) as [number, number, string][];
+    const fit = label.has(p.t.slug) && tries.map(([dx, dy, a]) => {
+      const x0 = a === "end" ? X + dx - w : a === "middle" ? X - w / 2 : X + dx;
+      return { dx, dy, a, box: [x0, Y + dy - 11, x0 + w, Y + dy + 3] };
+    }).find((t) => t.box[0] >= 0 && t.box[2] <= 700 && !boxes.some((b) => overlaps(t.box, b)));
+    if (fit) boxes.push(fit.box);
     return `<circle cx="${r1(X)}" cy="${r1(Y)}" r="${r1(Math.max(3, Math.sqrt(p.min) / 5))}" fill="var(--c1)" opacity=".55"><title>${esc(`${p.t.title}: ${p.n} videos, ${r1(p.per)} min each`)}</title></circle>` +
-      (label.has(p.t.slug) ? text(X + (right ? -9 : 9), Y + 4, p.t.title, `class="strong" text-anchor="${right ? "end" : "start"}"`) : "");
+      (fit ? text(X + fit.dx, Y + fit.dy, p.t.title, `class="strong" text-anchor="${fit.a}"`) : "");
   });
   const ticks = [0, maxP / 2, maxP];
   return svg(275, gridY(ticks, y, 40, 690, (v) => `${v}m`) + dots.join("") + [0.25, 0.5, 0.75, 1].map((f) => text(x(maxN * f), 270, `${Math.round(maxN * f)} videos`, `text-anchor="middle"`)).join(""),
@@ -236,10 +254,10 @@ export const moodRing = (() => {
   const net = ([l, h]: [number, number]) => (l - h) / (l + h);
   const rows = [...tally].filter(([, e]) => e[0] + e[1] >= 12).sort((a, b) => net(b[1]) - net(a[1]));
   const shown = rows.length > 14 ? [...rows.slice(0, 7), ...rows.slice(-7)] : rows;
-  const max = Math.max(...shown.flatMap(([, e]) => e)), cx = 400, sc = 270 / max;
-  const bars = shown.map(([t, [l, h]], i) =>
-    `<rect x="${cx}" y="${i * 22 + 4}" width="${r1(l * sc)}" height="16" rx="3" fill="var(--good)"><title>${esc(topicTitle(t))}: loved ${l}</title></rect>` +
-    `<rect x="${r1(cx - h * sc)}" y="${i * 22 + 4}" width="${r1(h * sc)}" height="16" rx="3" fill="var(--bad)"><title>${esc(topicTitle(t))}: hated ${h}</title></rect>` +
+  const cx = 400;
+  const bars = shown.map(([t, [l, h]], i, _, sc = 270 / (l + h)) =>
+    `<rect x="${cx}" y="${i * 22 + 4}" width="${r1(l * sc)}" height="16" rx="3" fill="var(--good)"><title>${esc(topicTitle(t))}: loved ${l} times, hated ${h}</title></rect>` +
+    `<rect x="${r1(cx - h * sc)}" y="${i * 22 + 4}" width="${r1(h * sc)}" height="16" rx="3" fill="var(--bad)"><title>${esc(topicTitle(t))}: hated ${h} times, loved ${l}</title></rect>` +
     text(cx - h * sc - 6, i * 22 + 16, topicTitle(t), `text-anchor="end"`));
   const h = shown.length * 22 + 22;
   return svg(h, `<line x1="${cx}" x2="${cx}" y1="0" y2="${h - 18}" class="axis"/>` + bars.join("") + text(cx + 6, h - 4, "“I love this” →") + text(cx - 6, h - 4, "← “I hate this”", `text-anchor="end"`), "Love against hate by topic");
