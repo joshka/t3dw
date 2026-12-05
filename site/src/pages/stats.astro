@@ -9,7 +9,7 @@ const w = S.swearJar.worst;
 
 <Base title="Stats" description="Charts across every digested video: topics over time, model picks, lab share, catchphrases, sponsors and moods.">
   <h1>Stats</h1>
-  <p class="hint">{S.videoCount} videos, {S.span}. Counted from the segment outlines and captions; hover a mark for its numbers.</p>
+  <p class="hint">{S.videoCount} videos, {S.span}. Counted from the segment outlines and captions. Hover or tap a mark for its numbers; click through to the topic, video or mention behind it.</p>
 
   <section class="stat" data-nav>
     <h2>Topic river</h2>
@@ -93,7 +93,41 @@ const w = S.swearJar.worst;
     <p class="hint">Checkable claims, predictions and recommendations per hour of each topic, for topics with at least two and a half hours. See <a href={href("/predictions/")}>Predictions</a>.</p>
     <div class="chart"><Fragment set:html={S.claims} /></div>
   </section>
+  <div class="tip" id="tip" hidden></div>
 </Base>
+
+<script>
+  // Instant tooltips from each mark's <title> (native ones are slow and never show on touch). On a touchscreen the
+  // first tap on a linked mark shows its tooltip and the second follows the link.
+  const tip = document.getElementById("tip")!;
+  for (const t of document.querySelectorAll<SVGTitleElement>(".stat svg title")) {
+    t.parentElement!.setAttribute("data-tip", t.textContent ?? "");
+    t.remove();
+  }
+  let armed: Element | null = null;
+  const show = (el: Element, x: number, y: number) => {
+    tip.textContent = el.getAttribute("data-tip");
+    tip.hidden = false;
+    const r = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(innerWidth - r.width - 8, x - r.width / 2))}px`;
+    tip.style.top = `${y - r.height - 14 < 8 ? y + 18 : y - r.height - 14}px`;
+  };
+  const hide = () => { tip.hidden = true; armed = null; };
+  document.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const el = (e.target as Element).closest?.("[data-tip]");
+    el ? show(el, e.clientX, e.clientY) : (tip.hidden = true);
+  });
+  document.addEventListener("click", (e) => {
+    const el = (e.target as Element).closest?.("[data-tip]");
+    if (!el) return hide();
+    if ((e as PointerEvent).pointerType === "mouse") return;
+    if (armed !== el && el.closest("a")) e.preventDefault();
+    armed = el;
+    show(el, e.clientX, e.clientY);
+  });
+  addEventListener("scroll", () => (tip.hidden = true), { passive: true });
+</script>
 
 <style is:global>
   :root { --c1:#2563eb; --c2:#e8590c; --c3:#2f9e44; --c4:#ae3ec9; --c5:#d4a20b; --c6:#0ca678; --good:#2f9e44; --bad:#e03131; }
@@ -109,6 +143,11 @@ const w = S.swearJar.worst;
   /* On a phone the charts keep a readable size and scroll sideways rather than shrinking their text */
   .stat .chart { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   @media (max-width: 640px) { .stat .chart svg { min-width: 700px; } .stat .chart { margin-right: -1rem; padding-right: 1rem; } }
+  .stat svg a { cursor: pointer; }
+  .stat svg a:hover :is(path, rect, circle) { filter: brightness(1.2) saturate(1.2); opacity: 1; }
+  .stat svg a:hover text { fill: var(--acc); }
+  .stat svg [data-tip] { transition: filter .1s; }
+  .tip { position: fixed; z-index: 10; max-width: min(22rem, calc(100vw - 16px)); padding: .4rem .6rem; border-radius: 6px; background: var(--fg); color: var(--bg); font-size: .82rem; line-height: 1.35; pointer-events: none; box-shadow: 0 4px 14px rgb(0 0 0 / .2); }
   .stat .legend { display: flex; flex-wrap: wrap; gap: .3rem 1rem; font-size: .85rem; color: var(--fg2); margin: .5rem 0 0; }
   .stat .legend i { display: inline-block; width: .7rem; height: .7rem; border-radius: 2px; margin-right: .35rem; vertical-align: -1px; }
 </style>

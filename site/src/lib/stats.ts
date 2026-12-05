@@ -1,7 +1,9 @@
 // The /stats/ page: charts computed at build time from the committed data, drawn as inline SVG strings.
 // No model calls and no client JS: every number comes from segments, phrases.json, links.yaml or the model-picks arc.
-import { arcFor, isContent, mentionIndex, mentionsIn, phrases, topics, videoById, videos, type Video } from "./data";
+import { arcFor, href, isContent, mentionIndex, mentionsIn, phrases, topics, videoById, videos, type Video } from "./data";
 
+/** Wraps chart marks in a link to the page behind them (topic, video moment, mention). */
+const link = (to: string, inner: string) => `<a href="${href(to)}">${inner}</a>`;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const r1 = (n: number) => Math.round(n * 10) / 10;
 const C = (i: number) => `var(--c${(i % 6) + 1})`;
@@ -53,7 +55,7 @@ export const river = (() => {
   const areas = top.map(([slug], j) => {
     const upper = stacks.map((s, i) => [x(i), y(s[j][1])] as [number, number]);
     const lower = stacks.map((s, i) => [x(i), y(s[j][0])] as [number, number]).reverse();
-    return `<path d="${path([...upper, ...lower])}Z" fill="${C(j)}" opacity=".85"><title>${esc(topicTitle(slug))}</title></path>`;
+    return link(`/topics/${slug}/`, `<path d="${path([...upper, ...lower])}Z" fill="${C(j)}" opacity=".85"><title>${esc(topicTitle(slug))}: open the topic</title></path>`);
   });
   return svg(H + 22, areas.join("") + monthAxis(x, H + 16), "Minutes of airtime per month by topic") + legend(top.map(([s]) => topicTitle(s)));
 })();
@@ -74,7 +76,7 @@ export const labShare = (() => {
   });
   const lines = series.map((s, j) =>
     `<path d="${path(s.map((v, i) => [x(i), y(v)]))}" fill="none" stroke="${C(j)}" stroke-width="3"/>` +
-    s.map((v, i) => `<circle cx="${r1(x(i))}" cy="${r1(y(v))}" r="3.5" fill="${C(j)}"><title>${labs[j]}, ${quarters[i]}: ${Math.round(v)}%</title></circle>`).join("") +
+    s.map((v, i) => link(`/mentions/#${labs[j].toLowerCase()}`, `<circle cx="${r1(x(i))}" cy="${r1(y(v))}" r="3.5" fill="${C(j)}"><title>${labs[j]}, ${quarters[i]}: ${Math.round(v)}%</title></circle>`)).join("") +
     text(x(quarters.length - 1) + 10, labelY[j], labs[j], `class="strong" style="fill:${C(j)}"`));
   const axis = quarters.map((qq, i) => text(x(i), 222, qq, `text-anchor="middle"`)).join("");
   return svg(230, gridY([0, 50, 100], y, 40, 600, (v) => `${v}%`) + lines.join("") + axis, "Share of videos mentioning each lab per quarter");
@@ -86,9 +88,9 @@ export const modelPicks = (() => {
   if (!arc) return "";
   const MODEL = /\b(Opus [\d.]+|Sonnet [\d.]+|Haiku [\d.]+|Fable(?: [\d.]+)?|GPT-[\d.]+(?: Codex| Sol)?|o\d(?:-mini)?|Gemini [\d.]+(?: Pro| Flash)?|Grok [\d.]+|Kimi \w+|Codex|Claude Code)\b/;
   const lab = (m: string) => (/opus|sonnet|haiku|fable|claude/i.test(m) ? 0 : /gemini/i.test(m) ? 2 : /grok|kimi/i.test(m) ? 3 : 1);
-  const picks = [...arc.text.matchAll(/^- \[[^\]]+\]\(([^@)]+)@(\d+)\) (.*)$/gm)].flatMap(([, id, , said]) => {
+  const picks = [...arc.text.matchAll(/^- \[[^\]]+\]\(([^@)]+)@(\d+)\) (.*)$/gm)].flatMap(([, id, start, said]) => {
     const v = videoById.get(id), m = said.match(MODEL);
-    return v ? [{ date: v.date, model: m?.[1] ?? "?", said, lab: lab(m?.[1] ?? "") }] : [];
+    return v ? [{ id, start, date: v.date, model: m?.[1] ?? "?", said, lab: lab(m?.[1] ?? "") }] : [];
   });
   const t0 = +new Date(`${months[0]}-01`), t1 = +new Date(`${months.at(-1)}-28`);
   const x = (d: string) => 20 + ((+new Date(d) - t0) / (t1 - t0)) * 660;
@@ -100,9 +102,9 @@ export const modelPicks = (() => {
     const Y = order.find((ly) => !placed.some((b) => overlaps([X - w / 2, ly - 11, X + w / 2, ly + 3], b))) ?? order[0];
     placed.push([X - w / 2, Y - 11, X + w / 2, Y + 3]);
     const up = Y < 82;
-    return `<line x1="${r1(X)}" x2="${r1(X)}" y1="82" y2="${up ? Y + 4 : Y - 11}" class="grid"/>` +
+    return `<line x1="${r1(X)}" x2="${r1(X)}" y1="82" y2="${up ? Y + 4 : Y - 11}" class="grid"/>` + link(`/v/${p.id}/#t-${p.start}`,
       `<circle cx="${r1(X)}" cy="82" r="6" fill="${C(p.lab)}"><title>${esc(`${p.date}: ${p.said}`)}</title></circle>` +
-      text(X, Y, p.model, `text-anchor="middle" class="strong"`);
+      text(X, Y, p.model, `text-anchor="middle" class="strong"`));
   });
   return svg(185, `<line x1="20" x2="680" y1="82" y2="82" class="axis"/>` + marks.join("") + monthAxis((i) => x(`${months[i]}-01`), 180, 6), "Every model Theo has named his favourite") +
     legend(["Anthropic", "OpenAI", "Google", "Other labs"]);
@@ -139,7 +141,7 @@ export const arrivals = (() => {
   const rows = pick.map((n) => mentionIndex.find((e) => e.m.name === n)).filter((e) => !!e);
   const runs = rows.map((e) => { const by = months.map(() => 0); for (const h of e.hits) if (inRange(h.v.date)) by[mi(h.v.date)]++; let c = 0; return by.map((n) => (c += n)); });
   const max = Math.max(...runs.flat()), x = (i: number) => 40 + (i * 640) / (months.length - 1), y = (v: number) => 205 - (v / max) * 195;
-  const lines = runs.map((run, j) => `<path d="${path(run.map((v, i) => [x(i), y(v)]))}" fill="none" stroke="${C(j)}" stroke-width="3"><title>${esc(rows[j].m.name)}: ${run.at(-1)} videos</title></path>`).join("");
+  const lines = runs.map((run, j) => link(`/mentions/#${rows[j].m.slug}`, `<path d="${path(run.map((v, i) => [x(i), y(v)]))}" fill="none" stroke="${C(j)}" stroke-width="3"><title>${esc(rows[j].m.name)}: ${run.at(-1)} videos</title></path>`)).join("");
   return svg(230, gridY([0, Math.round(max / 2), max], y, 40, 680) + lines + monthAxis(x, 225), "Cumulative videos mentioning each product") + legend(rows.map((e) => e.m.name));
 })();
 
@@ -152,7 +154,7 @@ export const sponsorCalendar = (() => {
   const x = (d: string) => 110 + ((+new Date(d) - t0) / (t1 - t0)) * 580;
   const rows = top.map(([name, vs], r) =>
     text(102, r * 20 + 15, `${name} (${vs.length})`, `text-anchor="end"`) + `<line x1="110" x2="690" y1="${r * 20 + 10}" y2="${r * 20 + 10}" class="grid"/>` +
-    vs.map((v) => `<rect x="${r1(x(v.date) - 1.2)}" y="${r * 20 + 3}" width="2.6" height="14" fill="${C(r)}"><title>${esc(`${name}: ${v.title} (${v.date})`)}</title></rect>`).join(""));
+    vs.map((v) => link(`/v/${v.id}/`, `<rect x="${r1(x(v.date) - 1.2)}" y="${r * 20 + 3}" width="2.6" height="14" fill="${C(r)}"><title>${esc(`${name}: ${v.title} (${v.date})`)}</title></rect>`)).join(""));
   const h = top.length * 20 + 24;
   return svg(h, rows.join("") + monthAxis((i) => x(`${months[i]}-01`), h - 4, 6), "Paid sponsor reads over time");
 })();
@@ -179,8 +181,8 @@ export const hype = (() => {
       return { dx, dy, a, box: [x0, Y + dy - 11, x0 + w, Y + dy + 3] };
     }).find((t) => t.box[0] >= 0 && t.box[2] <= 700 && !boxes.some((b) => overlaps(t.box, b)));
     if (fit) boxes.push(fit.box);
-    return `<circle cx="${r1(X)}" cy="${r1(Y)}" r="${r1(Math.max(3, Math.sqrt(p.min) / 5))}" fill="var(--c1)" opacity=".55"><title>${esc(`${p.t.title}: ${p.n} videos, ${r1(p.per)} min each`)}</title></circle>` +
-      (fit ? text(X + fit.dx, Y + fit.dy, p.t.title, `class="strong" text-anchor="${fit.a}"`) : "");
+    return link(`/topics/${p.t.slug}/`, `<circle cx="${r1(X)}" cy="${r1(Y)}" r="${r1(Math.max(3, Math.sqrt(p.min) / 5))}" fill="var(--c1)" opacity=".55"><title>${esc(`${p.t.title}: ${p.n} videos, ${r1(p.per)} min each`)}</title></circle>` +
+      (fit ? text(X + fit.dx, Y + fit.dy, p.t.title, `class="strong" text-anchor="${fit.a}"`) : ""));
   });
   const ticks = [0, maxP / 2, maxP];
   return svg(275, gridY(ticks, y, 40, 690, (v) => `${v}m`) + dots.join("") + [0.25, 0.5, 0.75, 1].map((f) => text(x(maxN * f), 270, `${Math.round(maxN * f)} videos`, `text-anchor="middle"`)).join(""),
@@ -255,10 +257,10 @@ export const moodRing = (() => {
   const rows = [...tally].filter(([, e]) => e[0] + e[1] >= 12).sort((a, b) => net(b[1]) - net(a[1]));
   const shown = rows.length > 14 ? [...rows.slice(0, 7), ...rows.slice(-7)] : rows;
   const cx = 400;
-  const bars = shown.map(([t, [l, h]], i, _, sc = 270 / (l + h)) =>
+  const bars = shown.map(([t, [l, h]], i, _, sc = 270 / (l + h)) => link(`/topics/${t}/`,
     `<rect x="${cx}" y="${i * 22 + 4}" width="${r1(l * sc)}" height="16" rx="3" fill="var(--good)"><title>${esc(topicTitle(t))}: loved ${l} times, hated ${h}</title></rect>` +
     `<rect x="${r1(cx - h * sc)}" y="${i * 22 + 4}" width="${r1(h * sc)}" height="16" rx="3" fill="var(--bad)"><title>${esc(topicTitle(t))}: hated ${h} times, loved ${l}</title></rect>` +
-    text(cx - h * sc - 6, i * 22 + 16, topicTitle(t), `text-anchor="end"`));
+    text(cx - h * sc - 6, i * 22 + 16, topicTitle(t), `text-anchor="end"`)));
   const h = shown.length * 22 + 22;
   return svg(h, `<line x1="${cx}" x2="${cx}" y1="0" y2="${h - 18}" class="axis"/>` + bars.join("") + text(cx + 6, h - 4, "“I love this” →") + text(cx - 6, h - 4, "← “I hate this”", `text-anchor="end"`), "Love against hate by topic");
 })();
@@ -272,8 +274,8 @@ export const claims = (() => {
     return { t, sec, n, rate: sec ? n / (sec / 3600) : 0 };
   }).filter((r) => r.sec >= 9000).sort((a, b) => b.rate - a.rate).slice(0, 10);
   const max = rows[0]?.rate ?? 1;
-  const bars = rows.map((r, i) => text(250, i * 24 + 16, r.t.title, `text-anchor="end"`) +
+  const bars = rows.map((r, i) => link(`/topics/${r.t.slug}/`, text(250, i * 24 + 16, r.t.title, `text-anchor="end"`) +
     `<rect x="258" y="${i * 24 + 4}" width="${r1((r.rate / max) * 380)}" height="16" rx="3" fill="var(--c3)"><title>${esc(`${r.t.title}: ${r.n} claims in ${r1(r.sec / 3600)} hours`)}</title></rect>` +
-    text(264 + (r.rate / max) * 380, i * 24 + 16, `${Math.round(r.rate)}/h`));
+    text(264 + (r.rate / max) * 380, i * 24 + 16, `${Math.round(r.rate)}/h`)));
   return svg(rows.length * 24 + 6, bars.join(""), "Claims per hour of each topic");
 })();
