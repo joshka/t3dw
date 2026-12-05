@@ -1,14 +1,113 @@
 ---
-import Search from "astro-pagefind/components/Search.astro";
+// Search: results are moments, grouped by video, listed in the page. The index comes from
+// pages/search-records.json.ts via integrations/search-index.ts; Pagefind's JS API runs the query.
 import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Search" description="Search every digest and segment, and jump to the moment in the video.">
   <h1>Search</h1>
-  <p class="hint">Searches every digest and segment. Results open the video page, and ▶ jumps to that moment in the video.</p>
-  <Search id="search" className="pagefind-ui" uiOptions={{ showImages: false, resetStyles: false }} />
+  <p class="hint">Searches every digest, segment and topic. Click a moment to open it on its video page; ▶ plays it on YouTube.</p>
+  <form class="search-box" role="search" action="">
+    <input id="q" name="q" type="search" placeholder="What did he say about…" autocomplete="off" aria-label="Search" />
+  </form>
+  <p class="search-sum" id="sum" aria-live="polite"></p>
+  <div id="results"></div>
+  <noscript><p class="hint">Search needs JavaScript.</p></noscript>
   <script>
-    // focus the box so "/" from any page goes straight to typing
-    setTimeout(() => document.querySelector<HTMLInputElement>("#search input")?.focus(), 50);
+    type Data = { url: string; excerpt: string; meta: Record<string, string> };
+    type Hit = { data: () => Promise<Data> };
+    const PAGE = 80; // results whose data is loaded at a time: each one is a fetch
+    const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+    const input = document.querySelector<HTMLInputElement>("#q")!;
+    const out = document.querySelector<HTMLElement>("#results")!;
+    const sum = document.querySelector<HTMLElement>("#sum")!;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+    const date = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+    // @vite-ignore keeps the build from bundling the index's loader, which only exists after the build
+    const pf = import(/* @vite-ignore */ `${base}/pagefind/pagefind.js`).then(async (m) => (await m.init(), m));
+    // Base.astro picks up the new [data-nav] blocks for j/k
+    const navChanged = () => document.dispatchEvent(new Event("feed:more"));
+
+    const render = (q: string, topics: Data[], rows: Data[], total: number) => {
+      const byVideo = new Map<string, { meta: Record<string, string>; digest?: Data; moments: Data[] }>();
+      for (const r of rows) {
+        const g = byVideo.get(r.meta.vid) ?? byVideo.set(r.meta.vid, { meta: r.meta, moments: [] }).get(r.meta.vid)!;
+        if (r.meta.type === "video") g.digest = r;
+        else g.moments.push(r);
+      }
+      const moments = rows.filter((r) => r.meta.type === "moment").length;
+      const more = total > rows.length;
+      const found = rows.length ? `${plural(moments, "moment")} in ${plural(byVideo.size, "video")}${more ? ` (the best ${rows.length} of ${total} matches)` : ""}` : "";
+      sum.textContent = rows.length || topics.length
+        ? [found, topics.length ? plural(topics.length, "topic") : ""].filter(Boolean).join(" · ")
+        : `Nothing matches “${q}”. Try fewer words, or browse the topics and mentions.`;
+      const moment = (m: Data) =>
+        `<li class="hit" data-nav><a class="time" href="https://youtu.be/${m.meta.vid}?t=${m.meta.t}" title="Play on YouTube">▶ ${m.meta.time}</a> <a data-open href="${m.url}"><b>${esc(m.meta.title)}.</b></a> <span class="ex">${m.excerpt}</span></li>`;
+      out.innerHTML =
+        topics.map((t) => `<section class="hit-group" data-nav><p class="hit-kind">Topic</p><h2><a data-open href="${t.url}">${esc(t.meta.title)}</a></h2><p class="hit-meta">${plural(Number(t.meta.count), "video")}</p><p class="ex">${t.excerpt}</p></section>`).join("") +
+        [...byVideo.values()].map(({ meta, digest, moments }) => {
+          const head = `<h2><a ${moments.length ? "" : "data-open "}href="${base}/v/${meta.vid}/">${esc(meta.vtitle)}</a></h2><p class="hit-meta">${date(meta.date)}</p>`;
+          const tldr = digest ? `<p class="ex">${digest.excerpt}</p>` : "";
+          return moments.length
+            ? `<section class="hit-group">${head}${tldr}<ul class="hits">${moments.map(moment).join("")}</ul></section>`
+            : `<section class="hit-group" data-nav>${head}${tldr}</section>`;
+        }).join("") +
+        (more ? `<p><button type="button" class="more-btn" id="more">Show more</button></p>` : "");
+      navChanged();
+    };
+
+    let seq = 0;
+    let state: { q: string; topics: Data[]; hits: Hit[]; rows: Data[] } | undefined;
+    const run = async (q: string) => {
+      const mine = ++seq;
+      const url = new URL(location.href);
+      q ? url.searchParams.set("q", q) : url.searchParams.delete("q");
+      history.replaceState(null, "", url);
+      if (!q.trim()) {
+        state = undefined;
+        out.innerHTML = sum.textContent = "";
+        return navChanged();
+      }
+      const p = await pf;
+      // topics are searched on their own so a topic shows up however many moments match
+      const [t, v] = await Promise.all([p.search(q, { filters: { type: "topic" } }), p.search(q, { filters: { type: { any: ["video", "moment"] } } })]);
+      const topics: Data[] = await Promise.all(t.results.slice(0, 3).map((r: Hit) => r.data()));
+      const rows: Data[] = await Promise.all(v.results.slice(0, PAGE).map((r: Hit) => r.data()));
+      if (mine !== seq) return;
+      state = { q, topics, hits: v.results, rows };
+      render(q, topics, rows, v.results.length);
+    };
+    out.addEventListener("click", async (e) => {
+      if (!(e.target as HTMLElement).closest("#more") || !state) return;
+      const s = state;
+      const next: Data[] = await Promise.all(s.hits.slice(s.rows.length, s.rows.length + PAGE).map((r) => r.data()));
+      if (state !== s) return;
+      s.rows = [...s.rows, ...next];
+      const y = scrollY;
+      render(s.q, s.topics, s.rows, s.hits.length);
+      scrollTo({ top: y, behavior: "instant" });
+    });
+
+    let timer = 0;
+    input.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => run(input.value), 150);
+    });
+    document.querySelector("form.search-box")!.addEventListener("submit", (e) => {
+      e.preventDefault();
+      run(input.value);
+    });
+    // Esc or ↓ leaves the box so j/k move through the results; / comes back (Base.astro)
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" || (e.key === "ArrowDown" && out.querySelector("[data-nav]"))) {
+        e.preventDefault();
+        input.blur();
+        if (e.key === "ArrowDown") dispatchEvent(new KeyboardEvent("keydown", { key: "j" }));
+      }
+    });
+    input.value = new URLSearchParams(location.search).get("q") ?? "";
+    if (input.value) run(input.value);
+    input.focus();
   </script>
 </Base>
