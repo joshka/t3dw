@@ -306,7 +306,7 @@ const letters = ["t", "3", ";", "d", "w"];
         x.setLineDash([]);
         x.fillStyle = line ? bg : mark ? fg : fg2;
         const size = 25;
-        x.font = `${sq.tier === "free" ? "italic " : ""}${mark ? 650 : 500} ${size}px ${font}`;
+        x.font = `${sq.tier === "free" ? "italic " : ""}500 ${size}px ${font}`;
         const words = sq.text.split(" "), lines: string[] = [];
         for (const w of words) {
           const last = lines[lines.length - 1];
@@ -543,7 +543,6 @@ const letters = ["t", "3", ";", "d", "w"];
   .grid :global(.cell.on) {
     background: color-mix(in srgb, var(--acc) 12%, var(--bg));
     color: var(--fg);
-    font-weight: 650;
     border-color: color-mix(in srgb, var(--acc) 50%, var(--faint));
   }
   .grid :global(.cell.line) {
