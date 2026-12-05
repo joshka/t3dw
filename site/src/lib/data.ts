@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { join, resolve } from "node:path";
 import { parse as parseYaml } from "yaml";
 
-const DATA = resolve(process.cwd(), "..", "data");
+export const DATA = resolve(process.cwd(), "..", "data");
 const json = (...p: string[]) => JSON.parse(readFileSync(join(DATA, ...p), "utf8"));
 
 export type Claim = { t: number; text: string; kind: "claim" | "prediction" | "recommendation" };
