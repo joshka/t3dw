@@ -113,11 +113,12 @@ export const modelPicks = (() => {
 /** Where phrases land: each phrase's hits by position in the video, in 20 bins from start to end. */
 export const phrasePosition = (() => {
   const slugs = ["peace-nerds", "sponsor-break", "let-me-know", "i-was-wrong", "hot-take", "crash-out"].filter((s) => phrase(s)?.hits.length);
+  // each label links to that phrase on /phrases/, where every hit is listed
   const rows = slugs.map((slug, r) => {
     const p = phrase(slug)!, bins = Array(20).fill(0);
     for (const h of p.hits) { const v = videoById.get(h.id); if (v) bins[Math.min(19, Math.floor((h.t / v.duration) * 20))]++; }
     const max = Math.max(...bins);
-    return text(150, r * 32 + 22, p.label.length > 26 ? p.label.slice(0, 25) + "…" : p.label, `text-anchor="end"`) +
+    return link(`/phrases/#${slug}`, text(150, r * 32 + 22, p.label.length > 26 ? p.label.slice(0, 25) + "…" : p.label, `text-anchor="end"`)) +
       bins.map((n, i) => `<rect x="${158 + i * 26.5}" y="${r * 32 + 6}" width="24" height="22" rx="3" fill="${n ? "var(--c1)" : "var(--faint)"}" opacity="${n ? r1(0.15 + (0.85 * n) / max) : 1}"><title>${esc(p.label)}: ${n} in the ${i * 5}-${i * 5 + 5}% stretch</title></rect>`).join("");
   });
   const h = slugs.length * 32 + 24;

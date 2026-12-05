@@ -34,7 +34,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
   <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date jumps to the second he says it on YouTube.</p>
   {
     rows.filter((r) => !shownElsewhere.has(r.slug)).map((r) => (
-      <section class="phrase" data-nav>
+      <section class="phrase" id={r.slug} data-nav>
         <h2>
           {r.label}
           <span class="phrase-count">
