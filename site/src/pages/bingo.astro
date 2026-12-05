@@ -1,0 +1,751 @@
+---
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { parse as parseYaml } from "yaml";
+import Base from "../layouts/Base.astro";
+import { DATA, videos } from "../lib/data";
+
+type Tier = "common" | "regular" | "rare";
+type Square = { square: string; tier: Tier; videos: number };
+const config = parseYaml(readFileSync(join(DATA, "bingo.yaml"), "utf8")) as { free: string; squares: Square[] };
+// a card takes this many of each tier, so it mixes near-certain squares with long shots
+const mix: Record<Tier, number> = { common: 6, regular: 10, rare: 8 };
+const pool = Object.fromEntries(
+  (Object.keys(mix) as Tier[]).map((t) => [t, config.squares.filter((s) => s.tier === t).map((s) => [s.square, s.videos])]),
+);
+// the column letters, read across like B-I-N-G-O
+const letters = ["t", "3", ";", "d", "w"];
+---
+
+<Base title="Theo Bingo" description="Bingo for Theo videos. Mark a square when he does the thing.">
+  <div class="bingo-page">
+
+    <div class="card" id="card" data-pool={JSON.stringify(pool)} data-mix={JSON.stringify(mix)} data-free={config.free} data-total={videos.length}>
+      <div class="card-title">
+        <span></span>
+        <h1>Theo Bingo</h1>
+        <span class="score" id="score"></span>
+      </div>
+      <div class="card-head">
+        <div class="letters" aria-hidden="true">{letters.map((l) => <span>{l}</span>)}</div>
+        <div class="win" id="win" aria-live="polite"></div>
+      </div>
+      <div class="grid" id="grid" role="grid" aria-label="Bingo card"></div>
+      <div class="card-foot">
+        <span class="card-link"><a id="card-url" href=""></a><button type="button" class="copy" id="share" aria-label="Copy link to this card" title="Copy link"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10.5 3.5v-.5A1.5 1.5 0 0 0 9 1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></span>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="new">New card</button>
+      <button type="button" id="share-image"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Share as image</button>
+      <button type="button" id="clear">Clear marks</button>
+      <span class="share-note" id="share-note" aria-live="polite"></span>
+    </div>
+    <p class="legend">
+      <span class="pips" data-tier="regular"><i></i><i></i></span> uncommon
+      <span class="pips" data-tier="rare"><i></i><i></i><i></i></span> rare
+    </p>
+
+    <noscript><p class="hint">The card is dealt in your browser, so it needs JavaScript.</p></noscript>
+  </div>
+
+  <script>
+    type Cell = { text: string; videos: number; tier: string };
+    const card = document.getElementById("card")!;
+    const grid = document.getElementById("grid")!;
+    const win = document.getElementById("win")!;
+    const score = document.getElementById("score")!;
+    const cardUrl = document.getElementById("card-url") as HTMLAnchorElement;
+    const pool: Record<string, [string, number][]> = JSON.parse(card.dataset.pool!);
+    const mix: Record<string, number> = JSON.parse(card.dataset.mix!);
+    const free = card.dataset.free!;
+    const total = Number(card.dataset.total);
+    const LINES = [
+      ...[0, 1, 2, 3, 4].map((r) => [0, 1, 2, 3, 4].map((c) => r * 5 + c)),
+      ...[0, 1, 2, 3, 4].map((c) => [0, 1, 2, 3, 4].map((r) => r * 5 + c)),
+      [0, 6, 12, 18, 24],
+      [4, 8, 12, 16, 20],
+    ];
+
+    // mulberry32: a small seeded generator, so the same seed always deals the same card
+    const rng = (seed: number) => () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const shuffle = <T,>(a: T[], r: () => number) => {
+      a = [...a];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(r() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+    const deal = (seed: number): Cell[] => {
+      const r = rng(seed);
+      const picked = Object.entries(mix).flatMap(([tier, n]) =>
+        shuffle(pool[tier] ?? [], r)
+          .slice(0, n)
+          .map(([text, videos]) => ({ text, videos, tier })),
+      );
+      const cells = shuffle(picked, r);
+      cells.splice(12, 0, { text: free, videos: 0, tier: "free" });
+      return cells;
+    };
+
+    const store = {
+      get: (k: string) => {
+        try {
+          return localStorage.getItem(k);
+        } catch {
+          return null;
+        }
+      },
+      set: (k: string, v: string) => {
+        try {
+          localStorage.setItem(k, v);
+        } catch {}
+      },
+    };
+
+    let seed = 0;
+    let marks = new Set<number>();
+    let current: Cell[] = [];
+    let wonBefore = 0;
+    const key = () => `bingo:${seed}`;
+    const save = () => store.set(key(), JSON.stringify([...marks]));
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const render = (fresh = false) => {
+      const on = (i: number) => i === 12 || marks.has(i);
+      const won = LINES.filter((l) => l.every(on));
+      const inLine = new Set(won.flat());
+      grid.querySelectorAll<HTMLButtonElement>(".cell").forEach((b, i) => {
+        b.classList.toggle("on", on(i));
+        b.classList.toggle("line", inLine.has(i));
+        b.setAttribute("aria-pressed", String(on(i)));
+      });
+      win.textContent = won.length ? (won.length > 1 ? `Bingo ×${won.length}` : "Bingo!") : "";
+      card.classList.toggle("won", won.length > 0);
+      // celebrate a new line once, not on every redraw
+      if (!fresh && won.length > wonBefore && !reduced) {
+        card.classList.remove("cheer");
+        void card.offsetWidth;
+        card.classList.add("cheer");
+      }
+      wonBefore = won.length;
+      score.textContent = `${marks.size}/24`;
+      score.classList.toggle("zero", marks.size === 0);
+    };
+
+    const load = (s: number) => {
+      seed = s;
+      const id = seed.toString(36);
+      history.replaceState(null, "", `#${id}`);
+      cardUrl.href = location.href;
+      cardUrl.textContent = `${location.host}${location.pathname}#${id}`;
+      try {
+        marks = new Set(JSON.parse(store.get(key()) ?? "[]"));
+      } catch {
+        marks = new Set();
+      }
+      grid.replaceChildren(
+        ...(current = deal(seed)).map((c, i) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `cell ${c.tier}`;
+          b.style.setProperty("--i", String(i));
+          const text = document.createElement("span");
+          text.className = "text";
+          text.textContent = c.text;
+          b.append(text);
+          if (c.tier === "free") {
+            const tag = document.createElement("span");
+            tag.className = "tag";
+            tag.textContent = "free";
+            b.prepend(tag);
+            b.disabled = true;
+          } else {
+            b.title = `In ${c.videos} of ${total} videos`;
+            if (c.tier !== "common") {
+              const pips = document.createElement("span");
+              pips.className = "pips";
+              pips.dataset.tier = c.tier;
+              pips.innerHTML = c.tier === "rare" ? "<i></i><i></i><i></i>" : "<i></i><i></i>";
+              b.append(pips);
+            }
+            b.addEventListener("click", () => {
+              marks.has(i) ? marks.delete(i) : marks.add(i);
+              save();
+              render();
+            });
+          }
+          return b;
+        }),
+      );
+      grid.classList.remove("dealt");
+      void grid.offsetWidth;
+      grid.classList.add("dealt");
+      wonBefore = 0;
+      render(true);
+    };
+
+    const fresh = () => 1 + Math.floor(Math.random() * 2 ** 31);
+    const fromHash = () => {
+      const n = parseInt(location.hash.slice(1), 36);
+      return Number.isFinite(n) && n > 0 ? n : 0;
+    };
+    // a refresh deals a new card unless the link carries one (a shared card, or Back)
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    load(nav?.type === "reload" ? fresh() : fromHash() || fresh());
+
+    document.getElementById("new")!.addEventListener("click", () => load(fresh()));
+    document.getElementById("clear")!.addEventListener("click", () => {
+      marks.clear();
+      save();
+      render(true);
+    });
+    const share = document.getElementById("share")!;
+    share.addEventListener("click", async () => {
+      // the Clipboard API only exists on https (and localhost); elsewhere fall back to the old copy command
+      const legacy = () => {
+        const t = document.createElement("textarea");
+        t.value = location.href;
+        t.style.position = "fixed";
+        t.style.opacity = "0";
+        document.body.append(t);
+        t.select();
+        const ok = document.execCommand("copy");
+        t.remove();
+        return ok;
+      };
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(location.href);
+        ok = true;
+      } catch {
+        ok = legacy();
+      }
+      share.classList.add(ok ? "done" : "failed");
+      share.title = ok ? "Copied" : "Couldn't copy";
+      setTimeout(() => {
+        share.classList.remove("done", "failed");
+        share.title = "Copy link";
+      }, 1500);
+    });
+    // Share card: draw the card onto a canvas as a PNG, then hand it to the share sheet (phones),
+    // the clipboard (desktop), or a download, in that order of preference.
+    const drawCard = async (): Promise<Blob> => {
+      const css = getComputedStyle(document.documentElement);
+      const v = (n: string) => css.getPropertyValue(n).trim();
+      const [bg, fg, fg2, mut, faint, acc] = ["--bg", "--fg", "--fg2", "--mut", "--faint", "--acc"].map(v);
+      const font = getComputedStyle(document.body).fontFamily;
+      // canvas may not parse color-mix(), so let the browser resolve the mixes to plain colours first
+      const mixed = (pct: number, a: string, b: string) => {
+        const p = document.createElement("i");
+        p.style.color = `color-mix(in srgb, ${a} ${pct}%, ${b})`;
+        document.body.append(p);
+        const out = getComputedStyle(p).color;
+        p.remove();
+        return out;
+      };
+      const markBg = mixed(14, acc, bg), markEdge = mixed(55, acc, faint);
+      const W = 1080, pad = 56, gap = 12;
+      const cell = (W - pad * 2 - gap * 4) / 5;
+      const top = 150, H = top + cell * 5 + gap * 4 + 110;
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      const x = c.getContext("2d")!;
+      const on = (i: number) => i === 12 || marks.has(i);
+      const won = LINES.filter((l) => l.every(on));
+      const inLine = new Set(won.flat());
+      const rr = (px: number, py: number, w: number, h: number, r: number) => {
+        x.beginPath();
+        x.roundRect(px, py, w, h, r);
+      };
+      x.fillStyle = bg;
+      x.fillRect(0, 0, W, H);
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      // header: the title over the column letters, or the Bingo banner once a line is done
+      x.fillStyle = fg2;
+      x.font = `750 26px ${font}`;
+      x.letterSpacing = "6px";
+      x.fillText("THEO BINGO", W / 2, 44);
+      x.letterSpacing = "0px";
+      x.textAlign = "right";
+      x.fillStyle = marks.size ? acc : mut;
+      x.font = `700 26px ${font}`;
+      x.fillText(`${marks.size}/24`, W - pad, 44);
+      x.textAlign = "center";
+      if (won.length) {
+        x.fillStyle = acc;
+        rr(pad, 74, W - pad * 2, 64, 14);
+        x.fill();
+        x.fillStyle = bg;
+        x.font = `800 44px ${font}`;
+        x.fillText(won.length > 1 ? `BINGO ×${won.length}` : "BINGO!", W / 2, 107);
+      } else {
+        x.fillStyle = acc;
+        x.font = `800 60px ${font}`;
+        ["t", "3", ";", "d", "w"].forEach((l, i) => x.fillText(l, pad + i * (cell + gap) + cell / 2, 104));
+      }
+      // squares, with wrapped text
+      current.forEach((sq, i) => {
+        const cx = pad + (i % 5) * (cell + gap), cy = top + Math.floor(i / 5) * (cell + gap);
+        const line = inLine.has(i), mark = on(i);
+        x.fillStyle = line ? acc : mark ? markBg : bg;
+        rr(cx, cy, cell, cell, 18);
+        x.fill();
+        x.strokeStyle = line ? acc : mark ? markEdge : faint;
+        x.lineWidth = 2;
+        if (sq.tier === "free" && !line) x.setLineDash([8, 6]);
+        x.stroke();
+        x.setLineDash([]);
+        x.fillStyle = line ? bg : mark ? fg : fg2;
+        const size = 25;
+        x.font = `${sq.tier === "free" ? "italic " : ""}${mark ? 650 : 500} ${size}px ${font}`;
+        const words = sq.text.split(" "), lines: string[] = [];
+        for (const w of words) {
+          const last = lines[lines.length - 1];
+          if (last && x.measureText(`${last} ${w}`).width <= cell - 22) lines[lines.length - 1] = `${last} ${w}`;
+          else lines.push(w);
+        }
+        const lh = size * 1.2, y0 = cy + cell / 2 - ((lines.length - 1) * lh) / 2 + (sq.tier === "free" ? 10 : 0);
+        lines.forEach((t, j) => x.fillText(t, cx + cell / 2, y0 + j * lh));
+        if (sq.tier === "free") {
+          x.font = `750 16px ${font}`;
+          x.fillStyle = line ? bg : acc;
+          x.fillText("FREE", cx + cell / 2, y0 - lh - 2);
+        }
+      });
+      // the link to this card, so a screenshot or a shared image leads back here
+      x.fillStyle = fg2;
+      x.font = `600 26px ${font}`;
+      x.fillText(`${location.host}${location.pathname}#${seed.toString(36)}`, W / 2, H - 52);
+      return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("no image"))), "image/png"));
+    };
+    const note = document.getElementById("share-note")!;
+    const say = (t: string) => {
+      note.textContent = t;
+      setTimeout(() => note.textContent === t && (note.textContent = ""), 2500);
+    };
+    document.getElementById("share-image")!.addEventListener("click", async () => {
+      // Safari only allows a clipboard write inside the click, so hand it the image as a promise
+      const image = drawCard();
+      if (!matchMedia("(pointer: coarse)").matches && window.ClipboardItem && navigator.clipboard?.write) {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": image })]);
+          say("Image copied");
+          return;
+        } catch {
+          // some browsers refuse a promise; try again with the finished image
+          try {
+            await navigator.clipboard.write([new ClipboardItem({ "image/png": await image })]);
+            say("Image copied");
+            return;
+          } catch {}
+        }
+      }
+      const blob = await image;
+      const file = new File([blob], `theo-bingo-${seed.toString(36)}.png`, { type: "image/png" });
+      const coarse = matchMedia("(pointer: coarse)").matches;
+      try {
+        if (coarse && navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ files: [file], text: `Theo Bingo ${location.href}` });
+          return;
+        }
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+      }
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(file);
+      a.download = file.name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      say("Image saved");
+    });
+
+    addEventListener("keydown", (e) => {
+      if (e.key === "n" && !e.metaKey && !e.ctrlKey && !e.altKey && !(e.target instanceof HTMLInputElement)) load(fresh());
+    });
+    addEventListener("hashchange", () => fromHash() && fromHash() !== seed && load(fromHash()));
+  </script>
+</Base>
+
+<style>
+  .bingo-page {
+    max-width: min(36rem, calc(100vh - 18rem));
+    min-width: min(100%, 20rem);
+  }
+  /* title centred over the columns, score balancing it on the right */
+  .card-title {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    margin: 0 2px 4px;
+  }
+  .card-title h1 {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 750;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fg2);
+  }
+  .score {
+    justify-self: end;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--acc);
+  }
+  .score.zero {
+    color: var(--mut);
+    font-weight: 500;
+  }
+
+  .card {
+    --gap: 6px;
+    border: 1px solid var(--faint);
+    border-radius: 14px;
+    padding: 14px;
+    background: color-mix(in srgb, var(--acc) 3%, var(--bg));
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.04),
+      0 8px 28px rgb(0 0 0 / 0.06);
+    transition: border-color 0.3s;
+  }
+  .card.won {
+    border-color: color-mix(in srgb, var(--acc) 60%, transparent);
+  }
+  .card.cheer {
+    animation: cheer 0.6s ease-out;
+  }
+  @keyframes cheer {
+    30% {
+      transform: scale(1.015) rotate(-0.4deg);
+    }
+    60% {
+      transform: scale(1.005) rotate(0.3deg);
+    }
+  }
+
+  .card-head {
+    position: relative;
+  }
+  .letters {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap);
+    margin-bottom: var(--gap);
+  }
+  .letters span {
+    text-align: center;
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--acc);
+    letter-spacing: -0.02em;
+  }
+  .win {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    font-size: clamp(1.4rem, 6vw, 2.2rem);
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--bg);
+    background: var(--acc);
+    border-radius: 8px;
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+      opacity 0.25s,
+      transform 0.25s;
+  }
+  .card.won .win {
+    opacity: 1;
+    transform: none;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--gap);
+  }
+  .grid :global(.cell) {
+    position: relative;
+    aspect-ratio: 1;
+    font: inherit;
+    font-size: clamp(0.6rem, 2.35vw, 0.86rem);
+    font-weight: 500;
+    line-height: 1.18;
+    padding: 0.35rem;
+    border: 1px solid var(--faint);
+    border-radius: 9px;
+    background: var(--bg);
+    color: var(--fg2);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    text-align: center;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s,
+      transform 0.1s;
+  }
+  .grid :global(.cell .text) {
+    position: relative;
+  }
+  .grid :global(.cell:hover:not(:disabled)) {
+    border-color: color-mix(in srgb, var(--acc) 45%, var(--faint));
+    color: var(--fg);
+  }
+  .grid :global(.cell:active:not(:disabled)) {
+    transform: scale(0.96);
+  }
+  .grid :global(.cell:focus-visible) {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+
+  /* the dauber: a soft accent disc stamped behind the text */
+  .grid :global(.cell::before) {
+    content: "";
+    position: absolute;
+    inset: 12%;
+    border-radius: 50%;
+    background: var(--acc);
+    opacity: 0;
+    transform: scale(0.4) rotate(-12deg);
+    transition:
+      opacity 0.18s,
+      transform 0.22s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .grid :global(.cell.on::before) {
+    opacity: 0.22;
+    transform: none;
+  }
+  .grid :global(.cell.on) {
+    background: color-mix(in srgb, var(--acc) 12%, var(--bg));
+    color: var(--fg);
+    font-weight: 650;
+    border-color: color-mix(in srgb, var(--acc) 50%, var(--faint));
+  }
+  .grid :global(.cell.line) {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--bg);
+  }
+  .grid :global(.cell.line::before) {
+    opacity: 0;
+  }
+
+  .grid :global(.cell.free) {
+    cursor: default;
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--acc) 50%, var(--faint));
+    color: var(--fg);
+    font-style: italic;
+  }
+  .grid :global(.cell.free.line) {
+    border-style: solid;
+    color: var(--bg);
+  }
+  .grid :global(.cell .tag) {
+    position: relative;
+    font-style: normal;
+    font-size: 0.62em;
+    font-weight: 750;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--acc);
+  }
+  .grid :global(.cell.line .tag) {
+    color: inherit;
+  }
+
+  /* rarity pips: two dots uncommon, three rare */
+  .pips,
+  .grid :global(.pips) {
+    display: inline-flex;
+    gap: 3px;
+    vertical-align: middle;
+  }
+  .grid :global(.cell .pips) {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  .pips :global(i),
+  .grid :global(.pips i) {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+  }
+  .grid :global(.pips[data-tier="rare"] i) {
+    opacity: 0.6;
+  }
+
+  /* deal the card in, cell by cell */
+  .grid:global(.dealt) :global(.cell) {
+    animation: deal 0.32s backwards cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    animation-delay: calc(var(--i) * 14ms);
+  }
+  @keyframes deal {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.94);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grid:global(.dealt) :global(.cell),
+    .card.cheer {
+      animation: none;
+    }
+  }
+
+  .card-foot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+    font-size: 0.75rem;
+    color: var(--mut);
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .card-link a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--fg2);
+    text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .card-link a:hover {
+    color: var(--acc);
+  }
+  .copy {
+    display: inline-grid;
+    place-items: center;
+    padding: 4px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--mut);
+    cursor: pointer;
+  }
+  .copy:hover {
+    color: var(--acc);
+    background: var(--hover);
+  }
+  .copy.done {
+    color: var(--acc);
+  }
+  .copy.done svg,
+  .copy.failed svg {
+    animation: pop 0.3s;
+  }
+  .copy.failed {
+    color: #c2410c;
+  }
+  @keyframes pop {
+    50% {
+      transform: scale(1.25);
+    }
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.6rem 2px 0;
+    font-size: 0.75rem;
+    color: var(--mut);
+  }
+  .legend .pips {
+    margin-left: 0.4rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0.75rem 0 0;
+  }
+  .actions button svg {
+    vertical-align: -0.15em;
+    margin-right: 0.35em;
+  }
+  .actions button {
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 550;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--faint);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+  }
+  .actions button:hover {
+    background: var(--hover);
+  }
+  .actions button.primary {
+    background: var(--acc);
+    border-color: var(--acc);
+    color: var(--bg);
+  }
+  .actions button.primary:hover {
+    background: color-mix(in srgb, var(--acc) 88%, var(--fg));
+  }
+  .share-note {
+    font-size: 0.82rem;
+    color: var(--acc);
+  }
+  .count {
+    margin-left: auto;
+    font-size: 0.82rem;
+    color: var(--mut);
+  }
+  @media (max-width: 480px) {
+    .card {
+      --gap: 4px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .grid :global(.cell) {
+      padding: 0.55rem 0.2rem 0.2rem;
+      border-radius: 7px;
+    }
+    .grid :global(.cell .pips) {
+      top: 4px;
+      right: 4px;
+    }
+  }
+</style>
