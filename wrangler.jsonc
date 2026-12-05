@@ -10,7 +10,8 @@
     // Serve site/dist/404.html (with a 404 status) for missing paths, not Cloudflare's blank page.
     "not_found_handling": "404-page"
   },
-  // PR branches deploy as Workers previews (npx wrangler preview). Everything else stays top level.
+  // PR branches deploy as Workers previews (npx wrangler preview) at <branch>.t3dw.joshka.net (previews_enabled on the
+  // route below). Everything else stays top level.
   "previews": {},
-  "routes": [{ "pattern": "t3dw.joshka.net", "custom_domain": true }]
+  "routes": [{ "pattern": "t3dw.joshka.net", "custom_domain": true, "previews_enabled": true }]
 }
