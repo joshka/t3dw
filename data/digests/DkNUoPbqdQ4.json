@@ -1,0 +1,59 @@
+{
+  "id": "DkNUoPbqdQ4",
+  "tldr": "Theo says bold, near-impossible prompts work if agents can verify their own results.",
+  "watch": "<b>Skim 3:38–18:07</b> for the real examples, the rest is his psychosis report",
+  "summary": "Following Lauren's tweet that prompts should feel a little delusional, Theo shows prompts that worked in his own projects. An agent deleted almost 260,000 lines of T3 Code tests with no issues, and Opus 5.5 cut thread load data by 85%. Neon beat every other model on TS Rust size and on T3 Code's mobile resume speed, though its 36,000-line PR won't merge, so Fable pulled the main fix into about 300 lines. He says this needs agents that can run and measure their work, and wording that tells them to explore. He thinks it's irresponsible not to use agents' willingness to take on long, hairy tasks.",
+  "points": [
+    {
+      "t": 218,
+      "lead": "Half the tests purged.",
+      "text": "A swarm of Haiku 5.5 sub-agents had a PR up in under two hours",
+      "detail": "The PR deleted almost 260,000 lines from T3 Code with no issues, and contribution quality went up. He calls tests a low-risk place to start because they don't affect users."
+    },
+    {
+      "t": 339,
+      "lead": "Agents need ways to verify work.",
+      "text": "Bold prompts only work if agents can run, test and click through the app",
+      "detail": "He builds evals by collecting failed examples from his thread history and turning them into fake threads to test against. You can also just ask the agent what it's missing to verify its work."
+    },
+    {
+      "t": 478,
+      "lead": "Load data cut 85%.",
+      "text": "Opus 5.5 with Council took seven real threads from 8.5 MB to 1.2 MB",
+      "detail": "He asked for about 80% and under 300 KB, and the PR was done in about 90 minutes. A thread with 71 child threads went from 3 MB to 293 KB."
+    },
+    {
+      "t": 658,
+      "lead": "Try Neon first for performance.",
+      "text": "On TS Rust, GPT-6.1 Sol and Astra got nowhere, Opus and Fable did better, Neon dominated",
+      "detail": "Using /goal, Neon made TS Rust 6.1 times smaller than the public TSC RS build and 31.5% the size of Go TSC. The non-compact build won every speed measurement ([12:27](https://youtu.be/DkNUoPbqdQ4?t=747))."
+    },
+    {
+      "t": 839,
+      "lead": "Neon fixed resume speed.",
+      "text": "Opus stopped at 8%, Fable at 30%, Neon came back after 12 hours with warm resumes at 700 ms",
+      "detail": "Warm resumes had taken 4.5 seconds. Asked why it failed, Fable admitted it only benchmarked cold launch and never built a bench for reopen after sleep. He now starts these tasks by finding a way to measure the goal."
+    },
+    {
+      "t": 973,
+      "lead": "Distill the unmergeable PR.",
+      "text": "Fable turned Neon's 36,000-line PR into a roughly 300-line fix",
+      "detail": "The small PR gave a 68% improvement on Android, from over 4 seconds to under 1.5, and merged. Other agents are pulling the remaining wins into their own PRs."
+    },
+    {
+      "t": 1087,
+      "lead": "Nudge models toward rewrites.",
+      "text": "Training data comes from when big rewrites weren't maintainable, so words like bold signal exploration",
+      "detail": "His prompt to replace git for worktree creation in T3 Code says to \"really not be scared of boiling the ocean.\""
+    },
+    {
+      "t": 1156,
+      "lead": "Neon scored him 7.5 for psychosis.",
+      "text": "9.5 for boil-the-ocean habits, and 386 prompts sent between 2 and 3 a.m.",
+      "detail": "He prompted at 10 a.m. once in the same five months. He isn't a 10 because he asks how insane his ideas are and cuts scope on real trade-offs, and because many absurd prompts shipped ([22:16](https://youtu.be/DkNUoPbqdQ4?t=1336))."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-06",
+  "reviewed": false
+}

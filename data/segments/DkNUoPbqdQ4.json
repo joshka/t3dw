@@ -1,0 +1,300 @@
+{
+  "video": {
+    "id": "DkNUoPbqdQ4",
+    "title": "Your prompts should feel delusional",
+    "url": "https://youtu.be/DkNUoPbqdQ4",
+    "date": "2026-12-05",
+    "duration": 1419,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 81,
+      "title": "Lauren's tweet on delusional prompts",
+      "summary": "Theo introduces Lauren's tweet arguing prompts should feel delusional, with examples like making code 100x faster or deleting half the codebase. He had Neon rate his agent history and it gave him a psychosis score of 7.5 out of 10.",
+      "kind": "intro",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "Neon"
+      ],
+      "claims": []
+    },
+    {
+      "start": 81,
+      "end": 218,
+      "title": "Blacksmith sponsor read on CI",
+      "summary": "Theo argues against self-hosting CI and pitches Blacksmith, citing T3 Code CI peaking at 550 vCPUs on November 30th. A customer's queue P95 of about 1m20s was cut by almost two thirds.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "AWS"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "Self-hosted CI forces a choice between slow queues and idle machines costing money.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 218,
+      "end": 339,
+      "title": "Purging half of T3 Code's unit tests",
+      "summary": "Theo prompted an agent to delete every low-signal test in T3 Code using a swarm of Haiku 5.5 sub-agents, and it had a PR up in under two hours. The PR deleted almost 260,000 lines with no issues and improved contribution quality.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "Haiku 5.5"
+      ],
+      "claims": [
+        {
+          "t": 316,
+          "text": "Deleting almost 260,000 lines of tests caused no issues and improved contributed code quality.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 478,
+      "title": "Give agents ways to verify work",
+      "summary": "Bold prompts require agents to have tools to run, test and verify the app end to end. Theo builds evals by collecting failure examples from his thread history and turning them into fake threads to test against.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 384,
+          "text": "Ask your agent what it is missing when it tries to verify its work.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 431,
+          "text": "Collecting similar failures from your history and turning them into fake threads makes a useful eval.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 478,
+      "end": 658,
+      "title": "Cutting T3 Code load data by 80%",
+      "summary": "Theo asked Opus 5.5 with his Council skill to cut app and thread load data by about 80%, aiming for under 300 KB. Within about 90 minutes the PR cut seven real test threads from 8.5 MB to 1.2 MB total, an 85% reduction, including a 71-child thread from 3 MB to 293 KB.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Council",
+        "T3 Code",
+        "Neon",
+        "Fable 5.2"
+      ],
+      "claims": [
+        {
+          "t": 635,
+          "text": "Having multiple strong models helps because when one fails to find opportunities another often can.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 658,
+      "end": 747,
+      "title": "TS Rust port and Neon's strength",
+      "summary": "For his TS Rust port, GPT-6.1 Sol and GPT-6 Astra made no progress while Opus and Fable did better, and Neon dominated. Theo recommends trying Neon first for bold performance work and asks viewers to subscribe.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "model-comparisons"
+      ],
+      "things": [
+        "TS Rust",
+        "Neon",
+        "GPT-6.1 Sol",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "Fable 5.2",
+        "bun check",
+        "tsrs"
+      ],
+      "claims": [
+        {
+          "t": 680,
+          "text": "Neon is absurdly good at bold performance optimization work.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 747,
+      "end": 839,
+      "title": "Using /goal to shrink TS Rust",
+      "summary": "Theo used /goal, which helps Gemini models keep working, to halve TS Rust's binary and WASM size and beat bun check and tsrs. The result was 6.1 times smaller than public TSC RS and 31.5% the size of Go TSC, and the non-compact build won every speed measurement.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "google-models"
+      ],
+      "things": [
+        "TS Rust",
+        "Neon",
+        "bun check",
+        "tsrs"
+      ],
+      "claims": [
+        {
+          "t": 747,
+          "text": "Anthropic models need /goal less, and it is the only way to get an OpenAI model to run over an hour.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 839,
+      "end": 973,
+      "title": "Neon beats Fable on app resume speed",
+      "summary": "Opus tapped out at 8% and Fable at 30% improving T3 Code's mobile resume speed, but Neon returned after 12 hours with large wins, warm resumes falling from 4.5 seconds to 700 ms. Fable admitted it only benchmarked cold launch, not reopen after sleep.",
+      "kind": "demo",
+      "topics": [
+        "model-comparisons",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Neon",
+        "Fable 5.2",
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 973,
+          "text": "Start delusional explorations by building a way to measure the target so the agent can validate against it.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 973,
+      "end": 1087,
+      "title": "Distilling an unmergeable exploratory PR",
+      "summary": "Neon's PR added 36,000 lines and won't be merged, so Theo had Fable extract the warm-wake fix into a roughly 300-line PR giving a 68% improvement on Android, from over 4 seconds to under 1.5. Other agents are extracting remaining wins.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "Neon",
+        "Fable 5.2",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1065,
+          "text": "A large sloppy exploratory PR is valuable as proof of what's possible to steer other agents.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1087,
+      "end": 1156,
+      "title": "Nudging models toward bold rewrites",
+      "summary": "Models are trained on a world where big rewrites weren't maintainable, so they need nudging. Theo's prompt to replace git for worktree creation uses words like bold and 'don't be scared of boiling the ocean' to signal exploration.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "open-source"
+      ],
+      "things": [
+        "T3 Code",
+        "git"
+      ],
+      "claims": [
+        {
+          "t": 1109,
+          "text": "Rewrites that didn't make sense when teams maintained them are viable now that agents maintain them overnight.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1156,
+      "end": 1336,
+      "title": "Psychosis report highlights and sleep schedule",
+      "summary": "The report scored his boil-the-ocean habit 9.5, listing projects like replacing git, a version control system for Lakebed, a music player, and Slot Farmer, plus a design glow-up he iterated on until 4:43 a.m. He sent 386 prompts between 2 and 3 a.m. over five months and only one at 10 a.m.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [
+        "Lakebed",
+        "Slot Farmer",
+        "Council",
+        "Grok",
+        "Gemini"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1336,
+      "end": 1382,
+      "title": "Why lucid delusion works",
+      "summary": "The report says he is a 7.5 because he asks how insane ideas are and backs off on real trade-offs, and because many absurd prompts shipped, like the test purge PR and payload cuts.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1382,
+      "end": 1425,
+      "title": "Wrap-up asking viewers for experiences",
+      "summary": "Theo argues it's irresponsible not to exploit agents' willingness to tackle long hairy tasks, and asks viewers whether they push models to do crazy things.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": [
+        {
+          "t": 1382,
+          "text": "Not taking advantage of agents for long complex tasks is irresponsible.",
+          "kind": "claim"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 81,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code moved Mac runners to Blacksmith; its CI peaks at 550 vCPUs, which would need many rented boxes or slow queues."
+    }
+  ]
+}
