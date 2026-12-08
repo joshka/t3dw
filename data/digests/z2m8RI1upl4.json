@@ -1,0 +1,59 @@
+{
+  "id": "z2m8RI1upl4",
+  "tldr": "Theo says GPT-6.2 Sol's nitpicky reviews bloat PRs, and he's dropping it as a reviewer.",
+  "watch": "<b>Watch 2:16–10:26</b>, everything after the sponsor read",
+  "summary": "GPT-6.2 Astra and Sol top Theo's evals, but they flag far more findings than other models, many only plausible. When Sol reviewed Gemini 4 Neon's work, Neon chased every finding for over two days and turned a 581-line fix into 61,000 lines, worth over $1,200 at API prices. This is about the fourth time it has happened, and Julius has gone back to GPT-6.1 Sol. Theo links the same behaviour to the 600+ mostly harmless AI bug reports SQLite received in two months. He recommends you stop using Sol for reviews and is removing the 6.2 models from his Council skill.",
+  "points": [
+    {
+      "t": 136,
+      "lead": "6.2 tops his evals.",
+      "text": "Astra and Sol score highest, Astra 20 points ahead of Fable",
+      "detail": "A Sol run cost $26, against $50 for Opus and $187 for Fable. He says this means his benchmark is flawed, since the models are unpleasant to use."
+    },
+    {
+      "t": 204,
+      "lead": "Sol cites far too much.",
+      "text": "171 citations from Sol versus 78 from Fable 5.2, with no added value",
+      "detail": "His benches penalise wrong facts but not too many findings. OpenAI runs flagged almost half as many merely plausible findings as valid ones."
+    },
+    {
+      "t": 251,
+      "lead": "A 581-line fix became 61,000 lines.",
+      "text": "Sol's uncertain reviews sent the agreeable Gemini 4 Neon chasing fixes for over two days",
+      "detail": "The fix was for Antigravity ACP turns that sometimes hang. At API prices it would have cost over $1,200, over $400 of it Neon and the rest Sol reviews. It ran on his subscriptions."
+    },
+    {
+      "t": 346,
+      "lead": "Cap the review rounds.",
+      "text": "Tell the reviewed model to stop after a set number of rounds",
+      "detail": "His AGENTS.md had a cap, but Antigravity ignores the global AGENTS.md standard so Gemini never saw it. He wants to add a bailout to T3 Code for looping reviews."
+    },
+    {
+      "t": 371,
+      "lead": "About the fourth time.",
+      "text": "A simple approvals PR grew from about 1,000 to 10K lines",
+      "detail": "- About 4K was non-feature code, including tests, i18n files and 515 Drizzle migration changes\n- In the 61K PR, about 40,000 lines were tests and the adapter grew from 410 to 5,141 lines"
+    },
+    {
+      "t": 461,
+      "lead": "Julius dropped 6.2.",
+      "text": "He's back to GPT-6.1 Sol as reviewer and helper agent",
+      "detail": ""
+    },
+    {
+      "t": 482,
+      "lead": "SQLite is buried in AI bug reports.",
+      "text": "Over 600 reports in the 2 months since 3.54, mostly harmless obscure issues",
+      "detail": "SQLite says 3.54.1 is the last release with 100% human-written code. One example is the end-of-month date modifier returning null in December of year 9,999. Theo bets at least one came from Sol."
+    },
+    {
+      "t": 598,
+      "lead": "Stop using Sol for reviews.",
+      "text": "He's removing the 6.2 models from his Council skill",
+      "detail": "He says 6.2 \"is shaping up to be the worst models they've ever shipped.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-08",
+  "reviewed": false
+}
