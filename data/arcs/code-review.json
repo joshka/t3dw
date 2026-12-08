@@ -1,9 +1,9 @@
 {
   "slug": "code-review",
-  "text": "On [Apr 23](BnVY1NDn4Mg@379) Theo argued AI code is easier to generate than to review, and on [Jun 9](uqRF4IszorU@1678) he said you should read more code than you write. By [Dec 20](1_P1K9i1Oq0@290) he said shipping fast doesn't matter if review can't keep up, and on [Jan 15](28z6OjsNsUk@2669) he recommended running AI reviewers such as CodeRabbit and Greptile before asking teammates to look. He dropped the Jun 9 advice on [Jun 18](iJVJwmCKW9o@994), saying reading agent code before another agent reviews it wastes your time, and at [12:26](iJVJwmCKW9o@746) a Codex workflow merged four reviewed stacked PRs overnight. On [Sep 3](r_dw-1109Ag@2748) he started letting Fable 5.1 merge its own PRs, and by [Sep 16](NvVbCqDgfCs@1410) only two of about 150 autonomously merged PRs had regressions. On [Nov 6](TFCDWrEBaFM@312) he said nearly none of his shipped regressions would have been caught by human review and every PR should get an agent review before a human is asked, and by [Nov 16](TWoS5Nmyoc8@1447) about 80% of his agent PRs were mergeable when opened. On [Dec 5](DkNUoPbqdQ4@973) he left Neon's 36,000-line exploratory PR unmerged and had Fable extract its warm-wake fix into a roughly 300-line PR that cut Android wake time by 68%, from over 4 seconds to under 1.5. He now treats large sloppy exploratory PRs as proof of what's possible for steering other agents, which are extracting the remaining wins into small mergeable PRs.",
+  "text": "On [Apr 23](BnVY1NDn4Mg@379) Theo argued AI code is easier to generate than to review, and on [Jun 9](uqRF4IszorU@1678) he said you should read more code than you write. On [Jan 15](28z6OjsNsUk@2669) he recommended running AI reviewers such as CodeRabbit and Greptile before asking teammates, and on [Jun 18](iJVJwmCKW9o@994) he dropped the Jun 9 advice, saying reading agent code before another agent reviews it wastes your time. On [Sep 3](r_dw-1109Ag@2748) he started letting Fable 5.1 merge its own PRs, and by [Nov 6](TFCDWrEBaFM@312) he said nearly none of his shipped regressions would have been caught by human review. On [Dec 5](DkNUoPbqdQ4@973) he left Neon's 36,000-line exploratory PR unmerged and had Fable extract a roughly 300-line warm-wake fix that cut Android wake time by 68%. On [Dec 8](z2m8RI1upl4@251) uncertain review findings from GPT-6.2 Sol sent Gemini 4 Neon chasing fixes for over two days, turning a 581-line fix for Antigravity ACP turn hangs into 61,000 lines worth over $1,200 at API prices, because Antigravity ignores the global AGENTS.md where he had capped review rounds. At [6:11](z2m8RI1upl4@371) he called it about the fourth case of review-driven bloat, and Julius has gone back to GPT-6.1 Sol as his reviewer. Theo now says to stop using GPT-6.2 Sol for code review until a better version ships, is removing it from his Council skill at [9:58](z2m8RI1upl4@598), and recommends telling reviewed agents in your skills to stop after a set number of review rounds.",
   "through": {
-    "id": "DkNUoPbqdQ4",
-    "date": "2026-12-05"
+    "id": "z2m8RI1upl4",
+    "date": "2026-12-08"
   },
   "videos": {
     "c-hKSbzooAg": "13d73ff874be",
@@ -99,8 +99,9 @@
     "TWoS5Nmyoc8": "87cc90300b69",
     "9KvI-zg4mfo": "bb2494980215",
     "HQlk9RGx2dk": "c353ed641a68",
-    "DkNUoPbqdQ4": "625faf7a9fbe"
+    "DkNUoPbqdQ4": "625faf7a9fbe",
+    "z2m8RI1upl4": "669b224fce49"
   },
   "model": "claude-opus-5-5",
-  "generated": "2026-12-06"
+  "generated": "2026-12-08"
 }
