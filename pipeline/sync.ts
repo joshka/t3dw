@@ -13,6 +13,9 @@
 // Held work lives in cache/held/: <id>.md says why, <id>/ has the files, arcs/<slug>.md for a rejected arc.
 // A held video or arc is skipped on later runs until it's released or retried, so a bad one costs nothing twice.
 // The run exits 1 when it holds something new or a step fails, so the scheduler can notify.
+//
+// It publishes to origin/main from `main` or from a detached HEAD, which is how jj leaves a colocated checkout. A run
+// that was killed leaves its lock behind; the next one finds it and carries on from the files already in data/.
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -198,6 +201,7 @@ if (opts.report) {
 
 // one run at a time: the timer and a manual run shouldn't race on git
 mkdirSync(join(ROOT, "cache"), { recursive: true });
+let interrupted = false; // the last run was killed, so its unfinished work may still be in data/
 try {
   writeFileSync(LOCK, `${process.pid} ${now()}\n`, { flag: "wx" });
 } catch {
@@ -212,6 +216,7 @@ try {
     console.error(`another sync is running (pid ${pid}); remove ${LOCK} if it isn't`);
     process.exit(1);
   }
+  interrupted = true;
   writeFileSync(LOCK, `${process.pid} ${now()}\n`);
 }
 process.on("exit", () => existsSync(LOCK) && readFileSync(LOCK, "utf8").startsWith(`${process.pid} `) && unlinkSync(LOCK));
@@ -222,19 +227,42 @@ const newlyHeld: string[] = [];
 const heldLines: string[] = [];
 let commits = 0;
 
+// Where commits go. jj detaches HEAD, so there's no upstream branch to ask git about: compare with origin/main itself.
+// On any other branch the run commits there and leaves publishing to whoever is working on it.
+const MAIN = "origin/main";
+const branch = run("git", ["symbolic-ref", "--short", "-q", "HEAD"], { quiet: true }).out.trim(); // "" when detached
+const publishes = (branch === "" || branch === "main") && run("git", ["remote", "get-url", "origin"], { quiet: true }).ok;
+const count = (...args: string[]) => Number(git("rev-list", "--count", ...args));
+const ahead = () => count(`${MAIN}..HEAD`);
+
+/** Fetch, then put this checkout's unpublished commits on top of origin/main. Returns why it couldn't, or "". */
+function catchUp(): string {
+  const fetched = run("git", ["fetch", "-q", "origin", "main"]);
+  if (!fetched.ok) return `git fetch failed: ${reason(fetched.out)}`;
+  // a detached HEAD can sit on anything; only commits this script made may go to main without a look
+  const others = branch === "" ? ahead() - count("--grep=Published by pnpm sync", `${MAIN}..HEAD`) : 0;
+  if (others) return `${others} unpublished commit${others > 1 ? "s" : ""} here not made by pnpm sync; publish or move them first (git log ${MAIN}..HEAD)`;
+  if (!count(`HEAD..${MAIN}`)) return "";
+  const r = ahead() ? run("git", ["rebase", "-q", "--autostash", MAIN]) : run("git", ["merge", "-q", "--ff-only", "--autostash", MAIN]);
+  if (r.ok) return "";
+  run("git", ["rebase", "--abort"], { quiet: true });
+  return `couldn't put this checkout on top of ${MAIN}: ${r.out.trim()}`;
+}
+
 if (!opts.dry) {
   const dirty = git("status", "--porcelain", "--", "data");
-  if (dirty) {
+  if (dirty && interrupted) console.log(`the last run was interrupted; carrying on from what it left in data/:\n${dirty}`);
+  else if (dirty) {
     console.error(`data/ has uncommitted changes; commit or discard them first:\n${dirty}`);
     process.exit(1);
   }
-  if (run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {
-    const r = run("git", ["pull", "--ff-only", "-q"]);
-    if (!r.ok) {
-      console.error(`git pull --ff-only failed (a network problem, or the branch has diverged and needs sorting out by hand):\n${r.out.trim()}`);
+  if (publishes) {
+    const problem = catchUp();
+    if (problem) {
+      console.error(`FAIL ${problem}`);
       process.exit(1);
     }
-  }
+  } else console.log(`on ${branch ? `branch ${branch}` : "a checkout with no origin"}: committing here, not publishing`);
 }
 
 // releases: the held files as they stand, gated on errors only (the warnings are what you reviewed)
@@ -297,11 +325,13 @@ if (!opts.dry) {
   }
 }
 
-// new = metadata but no segments, not held, oldest first so history reads in order
+// new = metadata but no segments, not held, oldest first so history reads in order. Segments git doesn't know about are
+// an interrupted run's: segment.ts and digest.ts keep files that exist, so finishing that video isn't paid for twice.
+const unfinished = new Set(changes(SEGMENTS).filter(([st]) => st === "??").map(([, p]) => p.replace(/^.*\/|\.json$/g, "")));
 const held = new Set(heldIds());
 const fresh = readdirSync(VIDEOS)
   .map((f) => f.replace(".json", ""))
-  .filter((id) => !existsSync(join(SEGMENTS, `${id}.json`)) && !held.has(id))
+  .filter((id) => (!existsSync(join(SEGMENTS, `${id}.json`)) || unfinished.has(id)) && !held.has(id))
   .sort((a, b) => readJson(join(VIDEOS, `${a}.json`)).date.localeCompare(readJson(join(VIDEOS, `${b}.json`)).date));
 console.log(fresh.length ? `new videos: ${fresh.join(" ")}` : "no new videos");
 if (held.size) console.log(`held, skipped: ${[...held].join(" ")} (pnpm sync --report)`);
@@ -389,15 +419,19 @@ if (!opts.dry) {
 
 // build as the last gate before pushing: Cloudflare builds the same thing
 // also push commits an earlier run couldn't (a network blip at push time)
-const ahead = () => run("git", ["rev-list", "--count", "@{u}..HEAD"], { quiet: true });
-const unpushed = !opts.dry && ahead().ok && Number(ahead().out.trim()) > 0;
-if (!opts.dry && (commits || unpushed)) {
-  const r = run("pnpm", ["--silent", "build"], { quiet: true });
-  if (!r.ok) failures.push(`build failed, not pushing:\n${r.out.trim().split("\n").slice(-15).join("\n")}`);
-  else if (!opts["no-push"] && run("git", ["rev-parse", "--abbrev-ref", "@{u}"], { quiet: true }).ok) {
-    const p = run("git", ["push", "-q"]);
-    if (!p.ok) failures.push(`push: ${p.out.trim()}`);
+if (!opts.dry && (commits || (publishes && ahead()))) {
+  const build = () => run("pnpm", ["--silent", "build"], { quiet: true });
+  let r = build();
+  if (r.ok && publishes && !opts["no-push"]) {
+    // main may have moved during the run (a merged PR): catch up, and build again if that changed anything
+    const before = git("rev-parse", "HEAD");
+    const problem = catchUp();
+    if (!problem && git("rev-parse", "HEAD") !== before) r = build();
+    const p = !problem && r.ok ? run("git", ["push", "-q", "origin", "HEAD:main"]) : null;
+    if (problem) failures.push(`push: ${problem}`);
+    else if (p && !p.ok) failures.push(`push: ${p.out.trim()}`);
   }
+  if (!r.ok) failures.push(`build failed, not pushing:\n${r.out.trim().split("\n").slice(-15).join("\n")}`);
 }
 
 console.log(`\n${commits} commit${commits === 1 ? "" : "s"}, ${newlyHeld.length} newly held${newlyHeld.length ? ` (${newlyHeld.join(", ")})` : ""}, ${failures.length} failure${failures.length === 1 ? "" : "s"}`);
