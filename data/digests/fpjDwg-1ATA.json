@@ -1,0 +1,65 @@
+{
+  "id": "fpjDwg-1ATA",
+  "tldr": "Gemini 4 Neon now writes most of the code Theo merges into T3 Code, mainly performance work.",
+  "watch": "<b>Watch 2:38–12:50</b>, the byte-reduction and mobile speedup runs",
+  "summary": "Theo, who dismissed Gemini 3 Pro, Argon and Carbon, says Gemini 4 Neon now writes over half the PRs he lands in T3 Code. It wrote over 87,000 merged lines since release, against 30K from Fable and 13K from Opus. A prompt to cut network traffic produced 16 PRs in 3 hours, all merged, for a 69.1% reduction in wire bytes. A test purge that burned through his Fable and Opus limits finished faster and cheaper on Neon, and a 12-hour run made the mobile app 86% faster where Fable stopped at 30%. He says anyone with a user-facing codebase where performance matters should get a Gemini sub and give Neon an arbitrary speedup target.",
+  "points": [
+    {
+      "t": 0,
+      "lead": "Neon writes most of his merged code.",
+      "text": "Over half the PRs he lands in T3 Code now come from Neon",
+      "detail": "DHH said the $200 a month Gemini Ultra sub feels worth at least a million dollars and called Neon the best thing in AI in 2026. Theo wouldn't go that far."
+    },
+    {
+      "t": 158,
+      "lead": "87K merged lines from Neon.",
+      "text": "Fable wrote 30K and Opus 13K in the same window",
+      "detail": "Overall he rates it slightly better or worse than Opus and Fable, but far ahead at chasing performance problems for hours or days."
+    },
+    {
+      "t": 223,
+      "lead": "Wire bytes cut 69.1%.",
+      "text": "16 PRs in 3 hours from a DeepMind prompt aiming for 50%, all merged",
+      "detail": "Up to 77% for uncompressed desktop sessions. He tagged the PRs NBR (neon byte reduction) so he could close them all if it went badly. This despite slow latency and cache misses up to 100x more often than OpenAI and Anthropic models ([4:53](https://youtu.be/fpjDwg-1ATA?t=293))."
+    },
+    {
+      "t": 316,
+      "lead": "Its summaries read clearly.",
+      "text": "Concise breakdowns of each change, without Claude slop or OpenAI jargon",
+      "detail": ""
+    },
+    {
+      "t": 406,
+      "lead": "Keep the context clean on long runs.",
+      "text": "One extra topic makes Neon more likely to stop early, so he forks side tasks",
+      "detail": "Feeding in review threads from outside helped it stay on task. One run went from about 10 p.m. past 5 a.m. He wants Google to improve staying on task through interjections."
+    },
+    {
+      "t": 520,
+      "lead": "Neon finished the test purge Fable couldn't afford.",
+      "text": "423,992 lines deleted, after an October 20 purge had removed 260,000",
+      "detail": "Fable nearly burned all seven of his accounts' limits in under a day, and Opus subagents still went too fast. Neon did it faster, more thoroughly and with fewer tokens than Claude."
+    },
+    {
+      "t": 679,
+      "lead": "Mobile app 86% faster.",
+      "text": "Fable got about 20%, 30% when pushed, Neon ran 12 hours",
+      "detail": "It first built an environment to measure performance, then went after anything over 20 ms. The PR was about 38,000 lines, so he had Gemini split it up."
+    },
+    {
+      "t": 726,
+      "lead": "Use sloppy Neon code as proof.",
+      "text": "Code quality is below Anthropic's, but other models can clean up its approach",
+      "detail": ""
+    },
+    {
+      "t": 748,
+      "lead": "Give Neon an arbitrary target.",
+      "text": "Ask for 50% or 20x faster in Antigravity or T3 Code and let it run",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-10",
+  "reviewed": false
+}
