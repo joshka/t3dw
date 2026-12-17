@@ -1,0 +1,290 @@
+{
+  "video": {
+    "id": "oOSVfJ3PUIs",
+    "title": "My New Favorite Skill Is Effortless",
+    "url": "https://youtu.be/oOSVfJ3PUIs",
+    "date": "2026-12-17",
+    "duration": 1331,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 69,
+      "title": "Intro and T-Stack skills repo",
+      "summary": "Theo encourages auditing skills and notes he now publishes his skills in the T-Stack repo on GitHub, including full send, full stop, Council, file PR, takeover, babysit and modernize. Today's video covers one skill he uses multiple times per thread.",
+      "kind": "intro",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "T-Stack",
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 0,
+          "text": "Many people have lots of skills that aren't particularly useful and should audit them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 69,
+      "end": 181,
+      "title": "CodeRabbit Secure sponsor read",
+      "summary": "Theo introduces the catch up skill, then reads a CodeRabbit Secure ad: it deep-scans and maps a codebase's data paths and entry points, then keeps updating through pull requests. His team uses it on T3 Code across mobile, desktop, server and T3 Connect.",
+      "kind": "sponsor",
+      "topics": [
+        "security"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Code",
+        "T3 Connect"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "Code and code review are essentially solved, but keeping code secure over time is harder than ever.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 181,
+      "end": 366,
+      "title": "Treating T3 Code threads like an inbox",
+      "summary": "Theo shows about 2,900 settled threads plus 250 more in four days, and T3 Code features for snoozing, settling, and command enter to auto-hide a thread and jump to the next. He spins up threads comparing T3 OS and Omarchy machines and finds old threads he no longer remembers.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 OS",
+        "Omarchy",
+        "Superwhisper"
+      ],
+      "claims": []
+    },
+    {
+      "start": 366,
+      "end": 504,
+      "title": "Why recontextualizing stale threads is costly",
+      "summary": "Scrolling back through long threads is too much effort, and threads idle for 14 hours or days may have outdated PRs or fixes already merged on main by teammates like Julius. Theo kept typing a long prompt asking for status, what changed, and what to do next.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 434,
+          "text": "A handful of people ship dozens if not hundreds of pull requests a day to the T3 codebase.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 504,
+      "end": 617,
+      "title": "Catch up skill design and trigger",
+      "summary": "Prompts that are slow to type and repeated often should become skills. Catch up's description only triggers on 'catch up' or 'catch me up'; it authorizes closing its own PRs, rebasing with force-with-lease, and checks whether the PR merged, the problem persists, or a teammate is further along.",
+      "kind": "point",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 504,
+          "text": "Things that are slow to type and that you type often should be turned into a skill.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 526,
+          "text": "Manual slash invocation of skills is worse than letting the model trigger them from a description.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 617,
+      "end": 800,
+      "title": "Drop path, cleanup, and self-settling threads",
+      "summary": "On drop the skill closes the PR and obsolete issues, comments on a teammate's PR, stops dev servers and tunnels strictly by recorded handle, then settles the thread. Theo estimates over half the threads he sent catch up to vanished this way; the continue path rebases the PR.",
+      "kind": "point",
+      "topics": [
+        "agent-skills",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 684,
+          "text": "Cleanup should kill processes by recorded handle, never by port or process name, since models sometimes kill the real T3 Code instance.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 731,
+          "text": "Over half the threads Theo sent catch up to disappeared because the work was no longer needed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 800,
+      "end": 935,
+      "title": "ELI5 summary format and first demos",
+      "summary": "The continue path ends with a 15-second scannable summary covering what it is, where it's at, what's left, and one next step. Demos on a mobile cold start PR and a SQLite throughput thread report changes on main, 40.3% fewer streaming writes from landed fixes, and a held PR offering another 35%.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "CodeRabbit",
+        "Electron",
+        "SQLite"
+      ],
+      "claims": [
+        {
+          "t": 890,
+          "text": "Landed fixes reduced streaming writes by 40.3% in their benchmark, and the held PR would cut another 35% at risk of data loss on power failure.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 935,
+      "end": 1048,
+      "title": "Skills versus AGENTS.md files",
+      "summary": "Catch up is still useful for god threads that spawned 50+ PRs. Theo says AGENTS.md and CLAUDE.md should be near empty general preferences like global environment variables, while skills are workflows run like scripts when needed.",
+      "kind": "point",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 1003,
+          "text": "Global AGENTS.md and CLAUDE.md files should be near empty if not empty.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1026,
+          "text": "Skills are workflows to run on demand, not general preferences.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1048,
+      "end": 1140,
+      "title": "Catch up closing a reviewed thread",
+      "summary": "The skill reuses thread context, waiting on Neon and Fable reviews before closing a PR and settling the group. Astra left dashboard updates enabled, which Theo had to disable.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "t3-code"
+      ],
+      "things": [
+        "Fable 5.2",
+        "GPT-6 Astra",
+        "Gemini Neon"
+      ],
+      "claims": [
+        {
+          "t": 1091,
+          "text": "Theo's skills are built to get work out of your way and protect attention.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1140,
+      "end": 1187,
+      "title": "Critique of Potato's catch up skill",
+      "summary": "Potato's version catches you up since your last message and disables model invocation. Theo says slash invocation doubles input by treating following text as an argument and prevents stacking skills in most harnesses.",
+      "kind": "point",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "Potato"
+      ],
+      "claims": [
+        {
+          "t": 1140,
+          "text": "Slash-invoked skills double input tokens and can't be stacked in most harnesses.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1187,
+      "end": 1280,
+      "title": "Bulk snooze thread catch up result",
+      "summary": "Catch up rebases the stale snooze PR, resolves conflicts, verifies with the test T3 app skill, and explains it fixes apply-to-all defaults and GPT-6 Astra selection across a fleet. Theo says he runs 200+ threads a day.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1258,
+          "text": "Theo is running 200 plus threads a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1280,
+      "end": 1340,
+      "title": "Adapt skills rather than copy them",
+      "summary": "Theo asks viewers to point their agent at the GitHub repo and adapt the idea to their own workflow rather than copying the markdown, and to protect their attention.",
+      "kind": "outro",
+      "topics": [
+        "agent-skills"
+      ],
+      "things": [
+        "T-Stack"
+      ],
+      "claims": [
+        {
+          "t": 1280,
+          "text": "Don't blindly copy skills; have your agent adapt them to your workflow.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 91,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Used heavily on T3 Code to map entry points across mobile, desktop, server and T3 Connect, giving Theo better security understanding."
+    }
+  ]
+}

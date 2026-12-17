@@ -1,0 +1,59 @@
+{
+  "id": "oOSVfJ3PUIs",
+  "tldr": "Theo's new catch up skill revives stale agent threads or closes and settles them on its own.",
+  "watch": "<b>Skim 8:24–15:35</b> for the skill design and first demos",
+  "summary": "Theo added a catch up skill to his T-Stack repo after typing the same long status prompt into stale T3 Code threads over and over. When a thread has sat for hours or days, the skill checks GitHub and main to see whether the PR merged, the problem still exists, or a teammate like Julius is further along. If the work is no longer needed it closes the PR and issues, cleans up dev servers by recorded handle, and settles the thread so it disappears. He guesses over half the threads he sent it to vanished this way. Otherwise it rebases the PR and gives a 15-second plain-English summary with one recommended next step.",
+  "points": [
+    {
+      "t": 366,
+      "lead": "Stale threads are costly to revisit.",
+      "text": "Scrolling back is slow, and PRs go out of date or get fixed on main",
+      "detail": "He has burned tokens and effort iterating on work only to learn Julius had already merged a fix. He runs 200+ threads a day ([21:00](https://youtu.be/oOSVfJ3PUIs?t=1260))."
+    },
+    {
+      "t": 504,
+      "lead": "Repeated slow prompts become skills.",
+      "text": "The description only triggers on \"catch up\" or \"catch me up\"",
+      "detail": "He avoids slash invocation because it breaks other things and he wants to list skills and let the model call them."
+    },
+    {
+      "t": 550,
+      "lead": "It checks if the work still matters.",
+      "text": "Merged or closed PR, problem still on main, teammate further along, worth attention",
+      "detail": "The skill may close its own PRs and rebase with force-with-lease, but never merges or closes a teammate's PR. Drop is chosen only when evidence is clear."
+    },
+    {
+      "t": 617,
+      "lead": "Dropped threads clean up and vanish.",
+      "text": "Closes PR and issues, comments on the teammate's PR, then settles the thread",
+      "detail": "Cleanup stops dev servers, tunnels and temp databases strictly by recorded handle, never by port or process name, because models sometimes kill his real T3 Code instance. He estimates over half the threads he sent catch up to disappeared this way."
+    },
+    {
+      "t": 777,
+      "lead": "Live threads get rebased and summarized.",
+      "text": "An ELI5 covering what it is, where it's at, what's left, one next step",
+      "detail": "On a SQLite throughput thread it reported two landed fixes cut streaming writes 40.3%, and a held PR would cut another 35% at the cost of more data-loss risk on power failure."
+    },
+    {
+      "t": 958,
+      "lead": "Keep AGENTS.md nearly empty.",
+      "text": "AGENTS.md is like global environment variables, skills are scripts run when needed",
+      "detail": "Catch up is a workflow, so it doesn't belong in AGENTS.md or CLAUDE.md."
+    },
+    {
+      "t": 1140,
+      "lead": "He dislikes Potato's version.",
+      "text": "It only catches up since your last message and forces slash invocation",
+      "detail": "Slash invocation doubles input by treating the following text as an argument and prevents stacking skills in most harnesses."
+    },
+    {
+      "t": 1280,
+      "lead": "Adapt it rather than copy it.",
+      "text": "Point your agent at the repo and ask how it fits your workflow",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-17",
+  "reviewed": false
+}
