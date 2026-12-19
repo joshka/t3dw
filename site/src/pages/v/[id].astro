@@ -22,9 +22,11 @@ const about = topTopics(video, 5);
   <Digest video={video} titleLink="youtube" />
   {/* after the whole digest, which is the point of the site, and leading into the segments it plays */}
   <Player video={video} />
-  <h3 class="section">Segments</h3>
+  <div data-expand-scope>
+  <h3 class="section">Segments <button type="button" class="expand" data-expand>expand all</button></h3>
   <p class="hint">The whole video, split where the subject changes. Open one for claims, topics and related moments in other videos.</p>
   {video.segments.map((s) => <Segment video={video} segment={s} />)}
+  </div>
   <div slot="rail" class="v-rail">
     <nav aria-label="Segments" class="rail-segs">
       <p class="rail-head">Segments</p>

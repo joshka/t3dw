@@ -183,6 +183,16 @@ const nav = [
         const open = ds.some((d) => !d.open);
         ds.forEach((d) => (d.open = open));
       };
+      // "expand all" beside a list does what the keys do for its block; its label follows however things get opened
+      document.addEventListener("click", (e) => {
+        const scope = (e.target as Element).closest("[data-expand]")?.closest("[data-expand-scope]");
+        if (scope) toggleAll(scope);
+      });
+      document.addEventListener("toggle", (e) => {
+        const scope = (e.target as Element).closest("[data-expand-scope]");
+        const btn = scope?.querySelector("[data-expand]");
+        if (btn) btn.textContent = scope!.querySelector("details:not([open])") ? "expand all" : "collapse all";
+      }, true); // toggle doesn't bubble
       addEventListener("keydown", (e) => {
         const typing = /INPUT|TEXTAREA|SELECT/.test((document.activeElement as HTMLElement)?.tagName ?? "");
         if (e.metaKey || e.ctrlKey || e.altKey || typing) return;

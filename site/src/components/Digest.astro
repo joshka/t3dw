@@ -21,7 +21,7 @@ const outline = (t: number) => {
 const chips = titleLink === "video" ? topTopics(v) : [];
 ---
 
-<section class="video" id={`v-${v.id}`} data-nav>
+<section class="video" id={`v-${v.id}`} data-nav data-expand-scope>
   <div class="v-body">
   <h2><a href={titleLink === "video" ? href(`/v/${v.id}/`) : v.url}>{v.title}</a></h2>
   {d && <p class="tldr">{d.tldr}</p>}
@@ -52,6 +52,7 @@ const chips = titleLink === "video" ? topTopics(v) : [];
     ))
   }
   {d && <p class="gist">{d.summary}</p>}
+  {(d?.points.filter((p) => p.detail).length ?? 0) > 1 && <button type="button" class="expand" data-expand>expand all</button>}
   {
     d?.points.map((p) => {
       const line = (

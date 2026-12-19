@@ -70,6 +70,13 @@ summary:hover{background:var(--hover)}
 .txt{color:var(--fg2)}
 .txt b{color:var(--fg);font-weight:600}
 
+/* expand all: muted, in the gap above the list, starting at the points' marker column */
+.expand{font:inherit;font-size:.78rem;font-weight:400;color:var(--mut);background:none;border:0;padding:0;cursor:pointer}
+.expand:hover{color:var(--acc)}
+.gist + .expand{display:block;margin:-.5rem 0 .35rem .35rem}
+h3.section .expand{margin-left:.6rem}
+@media (scripting:none){.expand{display:none}}
+
 /* expanded detail */
 .more{margin:.1rem 0 .7rem 1.5rem;padding:.05rem 0 .05rem .9rem;border-left:2px solid var(--faint);
   font-size:.92rem;line-height:1.6;color:var(--fg2);max-width:46rem}
@@ -285,6 +292,7 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
 }
 /* no room beside the video: the highlighted outline right below it does the same job */
 @media (max-width:1000px){.upnow{display:none}}
+@media (min-width:1001px){.player-slot{max-width:66%}}
 /* what's playing: a tint on its segment and on the points made in it; the bar in the margin stays the selection */
 .seg.playing,.video .playing{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .playing summary:hover{background:none}
