@@ -1,0 +1,377 @@
+{
+  "video": {
+    "id": "XR8DKGE-fMM",
+    "title": "/swarm is amazing (kinda)",
+    "url": "https://youtu.be/XR8DKGE-fMM",
+    "date": "2026-12-19",
+    "duration": 1588,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 68,
+      "title": "What a swarm is",
+      "summary": "A swarm is a large set of sub-agents or threads controlled by one master thread that orchestrates big batches of work. Theo says it often doesn't help, but where it does it's exceptional, and the video will burn a lot of tokens.",
+      "kind": "intro",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Throwing more agents at a task often does not produce better output, but in the cases where it helps it helps enormously.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 68,
+      "end": 136,
+      "title": "Sponsor read for Depot",
+      "summary": "Depot caches Docker build layers on its CDN, claims a builder up to 40x faster and CI 10x faster or more. He notes the default Claude Code API cache time is five minutes, so agents waiting on CI waste money.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Depot",
+        "Docker",
+        "GitHub",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 113,
+          "text": "With an API key in Claude Code the default prompt cache lasts five minutes, so agents waiting longer than that waste money.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 136,
+      "end": 247,
+      "title": "Picking work that suits swarms",
+      "summary": "Swarms fit work with unbound parallelism, not complex bugs, building a game from scratch, or planning. Citing the mythical man-month, he says under a tenth of his work suits swarms yet a third to half of his PRs come from them.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 157,
+          "text": "Swarms only make sense for work that benefits from unbound parallelism, which is not most work.",
+          "kind": "claim"
+        },
+        {
+          "t": 225,
+          "text": "Less than a tenth of Theo's work suits swarms, but around a third to half of his PRs come from swarms.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 247,
+      "end": 339,
+      "title": "The Tobi '10x improvement' prompt",
+      "summary": "Inspired by a Tobi and DHH interview, he ran a prompt claiming a friend found a 10x runtime speedup through Astra on Ultra. After about 12 minutes it found faster image decoding and faster thread resume after reboots, and he told it to spawn threads per win and keep hunting.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "Tobi Lütke",
+        "Shopify",
+        "DHH",
+        "GPT-6 Astra",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 317,
+          "text": "Gaslighting the model that a 10x improvement exists made it explore and find real performance wins.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 498,
+      "title": "Swarms need CPU, environments and validation",
+      "summary": "Agents need CPU, RAM and realistic environments like iOS simulators to validate their work; GPUs don't help. He runs over 20 machines connected to T3 Code and says you shouldn't swarm until PRs include video evidence of changes.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 363,
+          "text": "Theo has too much GPU compute and far too little CPU and RAM for his agents.",
+          "kind": "claim"
+        },
+        {
+          "t": 477,
+          "text": "If your agents can't validate their own work and PRs lack video evidence, you are not ready for swarms.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 498,
+      "end": 630,
+      "title": "Remote machines and two-way thread communication",
+      "summary": "Claude Code projects run only in the cloud with no way to test iOS or Mac, so Claude asked for SSH access to his Mac. He recommends T3 Code for multi-machine work and says spawned threads need to talk back to the parent, which T3 Code only partly does yet.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 498,
+          "text": "The labs' tools still lack remote machine support, so T3 Code is the only real option for multi-machine swarms.",
+          "kind": "claim"
+        },
+        {
+          "t": 587,
+          "text": "Prompting the parent agent to monitor the threads it spawns makes swarms work better in T3 Code today.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 630,
+      "end": 813,
+      "title": "Same model family commands, others review",
+      "summary": "Splitting work by model (Neon for perf, Fable for design, Astra for 3D) is 2025 thinking; each family is trained to command itself. Other families should give feedback after the work, like coworkers reviewing your code rather than typing it.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons",
+        "code-review"
+      ],
+      "things": [
+        "Gemini 4 Neon",
+        "Fable 5.2",
+        "GPT-6 Astra",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 675,
+          "text": "The model running a swarm should spawn sub-agents of its own model family, not other labs' models.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 698,
+          "text": "Labs train their models to command swarms of themselves, not other labs' models.",
+          "kind": "claim"
+        },
+        {
+          "t": 790,
+          "text": "Other model families add the most value as reviewers after the work is done.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 813,
+      "end": 902,
+      "title": "Full stop PRs with Neon review format",
+      "summary": "Each thread files a PR under his full stop rules, stopping right before merge. Threads vet changes with Neon on wins, merge risk and complexity; when his 128GB 32-thread machine ran out of CPU he moved threads to other PCs via T3 Code.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Gemini 4 Neon",
+        "T3 Code",
+        "Omarchy"
+      ],
+      "claims": []
+    },
+    {
+      "start": 902,
+      "end": 1062,
+      "title": "The PR sweep skill",
+      "summary": "The skill ranks PRs on win and shipping risk separately with reviews from GPT-6 Astra, Fable 5.2 and Gemini 4 Neon, and merges only unanimous low-risk PRs. Green CI and bot approvals alone don't count as low risk, and rules were added as he spotted failures.",
+      "kind": "demo",
+      "topics": [
+        "agent-skills",
+        "code-review"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Fable 5.2",
+        "Gemini 4 Neon",
+        "T3 Code",
+        "VS Code",
+        "Council"
+      ],
+      "claims": [
+        {
+          "t": 1016,
+          "text": "If all three model families rate a PR low risk, it is very unlikely to cause issues.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1062,
+      "end": 1199,
+      "title": "Sweep results on 10 open PRs",
+      "summary": "With 10 PRs open the sweep said ship six, hold three, drop one duplicate, e.g. faster large-folder loading as high win low risk. He had threads merge and settle and asked for a win summary, which over-weighted rarely used actions.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1199,
+      "end": 1290,
+      "title": "More passes and 138 merged PRs",
+      "summary": "He made subthreads report to the parent, gaslit it again, and had Neon Extra High do its own pass since different models find different wins. A dashboard thread visualized the gains, and 138 PRs landed from about six prompts.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "Gemini 4 Neon",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1222,
+          "text": "Running different models on the same hunt finds different improvements because they take different paths.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1267,
+          "text": "138 PRs landed from this single swarm thread.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1290,
+      "end": 1430,
+      "title": "Agent counts, swarm skills and roles",
+      "summary": "If you have a fixed number of workers in mind the task isn't swarm work; he expected 5-6 threads and got dozens. Don't use a swarm skill, and workflows beat role definitions like 'design engineer', which better models no longer need.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents",
+        "agent-skills"
+      ],
+      "things": [],
+      "claims": [
+        {
+          "t": 1312,
+          "text": "If a task can be solved with a fixed number of workers, it is probably not right for a swarm.",
+          "kind": "claim"
+        },
+        {
+          "t": 1358,
+          "text": "Don't use a skill to create swarms; the tools should provide what the agent needs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1383,
+          "text": "Hard-coded sub-agent roles don't help with modern models; encode workflows instead.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1430,
+      "end": 1499,
+      "title": "Which model is best for swarms",
+      "summary": "Opus, Fable, Neon and GPT-6 Astra all handle swarms well and benefit from cross-family review. He gives cases where Neon caught server-breaking bugs Fable missed, Fable caught things Neon missed, and Astra flagged irrelevant issues.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.5",
+        "Fable 5.2",
+        "Gemini 4 Neon",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 1430,
+          "text": "All modern frontier models are good at running swarms.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1499,
+      "end": 1567,
+      "title": "Safety nets for shipping swarm code",
+      "summary": "T3 Code is near half a million monthly active users, so broken stable releases hurt many people. Nightly channels, early internal builds, slow rollouts and feature flags catch the more frequent breaks swarms cause.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1499,
+          "text": "T3 Code is about to hit half a million monthly active users.",
+          "kind": "claim"
+        },
+        {
+          "t": 1544,
+          "text": "Swarming causes breaks more often, so you need rollout systems above the code to catch them.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1567,
+      "end": 1590,
+      "title": "Wrap-up",
+      "summary": "Swarming was more fun than expected and also broke things; he asks viewers whether swarms are a waste of tokens.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 68,
+      "name": "Depot",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Caches Docker layers on a CDN, claims builds up to 40x faster and CI 10x faster, saving agent wait time."
+    }
+  ]
+}

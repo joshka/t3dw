@@ -1,0 +1,65 @@
+{
+  "id": "XR8DKGE-fMM",
+  "tldr": "Swarms only suit a small slice of work, but Theo landed 138 T3 Code PRs from about six prompts.",
+  "watch": "<b>Skim 13:33–21:30</b> for the PR sweep workflow and results",
+  "summary": "Theo ran Tobi's prompt claiming a friend found a 10x runtime speedup in T3 Code, and the swarm it set off landed 138 PRs from about six prompts. Each thread filed a PR and stopped just before merge. A PR sweep skill had GPT-6 Astra, Fable 5.2 and Gemini 4 Neon rate each one, and only unanimous low-risk PRs got merged. He says under a tenth of his work suits swarms, yet a third to half of his PRs now come from them. Swarms need lots of CPU, realistic test environments and agents that can prove their changes work. He says a model family should command its own family, with other families brought in only to review.",
+  "points": [
+    {
+      "t": 136,
+      "lead": "Most work shouldn't be swarmed.",
+      "text": "Swarms fit unbound parallel work, not complex bugs, new games or planning",
+      "detail": "Under a tenth of what he works on suits swarms, yet around a third to half of his PRs come from them."
+    },
+    {
+      "t": 247,
+      "lead": "Gaslighting the model works.",
+      "text": "Tobi's fake '10x speedup' prompt on Astra Ultra found real wins in about 12 minutes",
+      "detail": "It found faster image decoding and faster thread resume after reboots. He then told it to spawn a thread per win and keep hunting because neither was the one his friend meant."
+    },
+    {
+      "t": 339,
+      "lead": "Agents need CPU and validation.",
+      "text": "He has too much GPU and too little CPU and RAM, and runs 20+ machines",
+      "detail": "Agents need realistic environments like iOS simulators to check their work. If your PRs don't include video evidence of changes yet, you aren't ready for swarms."
+    },
+    {
+      "t": 498,
+      "lead": "Threads must talk to the parent.",
+      "text": "Other harnesses can't do remote machines well, and T3 Code only partly syncs threads",
+      "detail": "Claude Code projects run only in the cloud, so Claude asked him for SSH access to a Mac. For now he prompts the agent to keep an eye on the threads it spawns."
+    },
+    {
+      "t": 630,
+      "lead": "Same family commands, others review.",
+      "text": "Splitting work across models by strength is 2025 thinking",
+      "detail": "Each lab trains its models to command their own family, so let Opus command Opus or Astra command Astra. Other families should review finished work, like coworkers giving feedback."
+    },
+    {
+      "t": 902,
+      "lead": "Three models vet every PR.",
+      "text": "The PR sweep skill rates win and shipping risk separately, merges only unanimous low-risk PRs",
+      "detail": "Green CI and bot approvals alone don't count as low risk. If a reviewer model is unavailable, the skill stops instead of substituting one."
+    },
+    {
+      "t": 1062,
+      "lead": "138 PRs landed.",
+      "text": "First sweep of 10 PRs said ship six, hold three, drop one duplicate",
+      "detail": "Faster large-folder loading was rated high win, low risk. A second pass by Neon Extra High found more wins, since different models go down different paths ([20:22](https://youtu.be/XR8DKGE-fMM?t=1222))."
+    },
+    {
+      "t": 1290,
+      "lead": "No agent counts, skills or roles.",
+      "text": "If you know how many workers you need, it isn't swarm work",
+      "detail": "He expected five or six threads and got dozens. Don't use a swarm skill, and use workflows instead of roles like 'design engineer' ([22:38](https://youtu.be/XR8DKGE-fMM?t=1358))."
+    },
+    {
+      "t": 1499,
+      "lead": "Swarms break things more often.",
+      "text": "With T3 Code near half a million MAU, he relies on nightly builds and slow rollouts",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-19",
+  "reviewed": false
+}
