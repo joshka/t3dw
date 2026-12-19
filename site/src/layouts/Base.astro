@@ -176,7 +176,7 @@ const nav = [
       };
       addEventListener("scroll", () => (frame ||= requestAnimationFrame(follow)), { passive: true });
       const toggleAll = (root: ParentNode) => {
-        const ds = [...root.querySelectorAll("details")];
+        const ds = [...root.querySelectorAll("details")].filter((d) => !d.closest(".upnow"));
         const open = ds.some((d) => !d.open);
         ds.forEach((d) => (d.open = open));
       };

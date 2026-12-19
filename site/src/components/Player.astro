@@ -22,7 +22,7 @@ const { video: v } = Astro.props;
         referrerpolicy="strict-origin-when-cross-origin"></iframe>
       <div class="player-bar">
         <a class="now-text" data-now></a>
-        <button type="button" data-top>back to top</button>
+        <button type="button" data-top>back to video</button>
         <button type="button" data-close aria-label="Pause and close the small player">✕</button>
       </div>
     </div>
@@ -48,6 +48,9 @@ const { video: v } = Astro.props;
   const panel = root.querySelector<HTMLElement>(".upnow")!;
   const segs = [...document.querySelectorAll<HTMLElement>(".seg[data-start]")];
   const points = [...document.querySelectorAll<HTMLElement>(".video [data-t]")];
+
+  const rail = document.querySelector<HTMLElement>(".v-rail .timeline");
+  const railLinks = [...(rail?.querySelectorAll<HTMLElement>("[data-seg]") ?? [])];
 
   let player: YTPlayer | undefined;
   let pending: number | undefined; // a moment asked for before the player was ready
@@ -92,6 +95,12 @@ const { video: v } = Astro.props;
     now.href = `#${seg.id}`;
     now.title = "Show this segment in the outline";
     fillBoth(seg);
+    for (const a of railLinks) {
+      const on = a.dataset.seg === seg.id;
+      a.classList.toggle("active", on);
+      // keep it in view in the list without scrolling the page
+      if (on) rail!.scrollTop += a.getBoundingClientRect().top - rail!.getBoundingClientRect().top - rail!.clientHeight / 2;
+    }
   };
 
   // Dock once it has been played and its place on the page is scrolled out of view.
@@ -99,6 +108,7 @@ const { video: v } = Astro.props;
   const dock = () => {
     const on = used && !visible;
     root.classList.toggle("docked", on);
+    rail?.closest(".v-rail")!.classList.toggle("above-dock", on);
     const top = on && matchMedia("(max-width:700px)").matches ? box.offsetHeight : 0;
     document.documentElement.style.setProperty("--dock", `${top}px`);
   };
@@ -133,10 +143,16 @@ const { video: v } = Astro.props;
     used = false;
     dock();
   });
-  root.querySelector("[data-top]")!.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  root.querySelector("[data-top]")!.addEventListener("click", () => toPlayer("smooth"));
 
+  const toPlayer = (behavior: ScrollBehavior) => scrollTo({ top: slot.getBoundingClientRect().top + scrollY - 16, behavior });
+
+  // Arriving from a play link elsewhere: straight to the video, past the summary.
   const from = new URLSearchParams(location.search).get("t");
-  if (from && Number.isFinite(Number(from))) playAt(Number(from));
+  if (from && Number.isFinite(Number(from))) {
+    if (!location.hash) toPlayer("instant");
+    playAt(Number(from));
+  }
 
   const w = window as unknown as { YT: any; onYouTubeIframeAPIReady: () => void };
   w.onYouTubeIframeAPIReady = () => {

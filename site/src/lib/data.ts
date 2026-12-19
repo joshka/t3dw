@@ -65,6 +65,23 @@ export const relatedTo = (key: string) => (related[key] ?? []).map((r) => byKey.
 
 export const isContent = (s: Segment) => !["sponsor", "intro", "outro"].includes(s.kind);
 
+/** Videos that share the most related moments with this one, strongest first. */
+export const relatedVideos = (v: Video, n = 6) => {
+  const score = new Map<Video, number>();
+  for (const s of v.segments) for (const r of related[s.key] ?? []) {
+    const other = byKey.get(r.key)?.video;
+    if (other && other !== v) score.set(other, (score.get(other) ?? 0) + r.score);
+  }
+  return [...score].sort((a, b) => b[1] - a[1]).slice(0, n).map(([video]) => video);
+};
+
+/** The topics a video spends the most time on, longest first. */
+export const topTopics = (v: Video, n = 4) => {
+  const time = new Map<string, number>();
+  for (const s of v.segments.filter(isContent)) for (const t of s.topics) time.set(t, (time.get(t) ?? 0) + s.end - s.start);
+  return [...time].sort((a, b) => b[1] - a[1]).slice(0, n).flatMap(([slug]) => topics.find((t) => t.slug === slug) ?? []);
+};
+
 /** Every content segment tagged with a topic, oldest video first so arcs read forwards in time. */
 export const topicTimeline = (slug: string) => {
   // a derived topic (from: in topics.yaml) gathers its source topics' segments, as pipeline/common.ts inTopic does

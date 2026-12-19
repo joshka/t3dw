@@ -3,12 +3,14 @@ import Digest from "../../components/Digest.astro";
 import Player from "../../components/Player.astro";
 import Segment from "../../components/Segment.astro";
 import Base from "../../layouts/Base.astro";
-import { href, videos, type Video } from "../../lib/data";
+import { fmt, href, play, relatedVideos, shortDate, topTopics, videos, type Video } from "../../lib/data";
 
 export function getStaticPaths() {
   return videos.map((v, i) => ({ params: { id: v.id }, props: { video: v, newer: videos[i - 1], older: videos[i + 1] } }));
 }
 const { video, newer, older } = Astro.props as { video: Video; newer?: Video; older?: Video };
+const related = relatedVideos(video, 5);
+const about = topTopics(video, 5);
 ---
 
 <Base title={video.title} description={video.digest?.tldr} image={`/og/v/${video.id}.png`} published={video.date}>
@@ -17,9 +19,37 @@ const { video, newer, older } = Astro.props as { video: Video; newer?: Video; ol
     <a href={href("/")}>all videos</a>
     {older ? <a href={href(`/v/${older.id}/`)}>older →</a> : <span />}
   </p>
-  <Player video={video} />
-  <Digest video={video} titleLink="youtube" />
+  <Digest video={video} titleLink="youtube"><Player video={video} /></Digest>
   <h3 class="section">Segments</h3>
   <p class="hint">The whole video, split where the subject changes. Open one for claims, topics and related moments in other videos.</p>
   {video.segments.map((s) => <Segment video={video} segment={s} />)}
+  <div slot="rail" class="v-rail">
+    <nav aria-label="Segments" class="rail-segs">
+      <p class="rail-head">Segments</p>
+      <div class="timeline">
+        {video.segments.map((s) => (
+          <a class="tl-video" href={play(video.id, s.start)} data-seg={`t-${s.start}`} title={s.title}>
+            <span class="tl-time">{fmt(s.start)}</span>
+            <span class="tl-title">{s.title}</span>
+          </a>
+        ))}
+      </div>
+    </nav>
+    {related.length > 0 && (
+      <nav aria-label="Related videos">
+        <p class="rail-head">Related videos</p>
+        <ul class="rail-list">
+          {related.map((r) => <li><a href={href(`/v/${r.id}/`)} title={r.digest?.tldr}>{r.title}</a> <span class="rail-date">{shortDate(r.date)}</span></li>)}
+        </ul>
+      </nav>
+    )}
+    {about.length > 0 && (
+      <nav aria-label="Topics">
+        <p class="rail-head">Topics</p>
+        <ul class="rail-list">
+          {about.map((t) => <li><a href={href(`/topics/${t.slug}/`)}>{t.title}</a></li>)}
+        </ul>
+      </nav>
+    )}
+  </div>
 </Base>

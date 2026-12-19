@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, mentionsIn, shortDate, sponsorUrl, topics, play, playLinks, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, ISSUES, issueUrl, mentionsIn, shortDate, sponsorUrl, topTopics, play, playLinks, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -17,10 +17,8 @@ const outline = (t: number) => {
   const s = v.segments.findLast((s) => s.start <= t) ?? v.segments[0];
   return `${titleLink === "youtube" ? "" : href(`/v/${v.id}/`)}#t-${s.start}`;
 };
-// Feed only: the topics this video spends the most time on, as links into the topic pages.
-const topicTime = new Map<string, number>();
-for (const s of v.segments.filter(isContent)) for (const t of s.topics) topicTime.set(t, (topicTime.get(t) ?? 0) + s.end - s.start);
-const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([slug]) => topics.find((t) => t.slug === slug)).filter((t) => t !== undefined);
+// Feed only (a video's own page lists them in its rail), as links into the topic pages.
+const chips = titleLink === "video" ? topTopics(v) : [];
 ---
 
 <section class="video" id={`v-${v.id}`} data-nav>
@@ -33,8 +31,8 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
     {titleLink === "video" && <Fragment> · <a href={href(`/v/${v.id}/`)}>{v.segments.length} segments</a></Fragment>}
     {titleLink === "youtube" && <Fragment> · <a href={v.url}>watch on YouTube</a></Fragment>}
   </p>
-  {titleLink === "video" && topTopics.length > 0 && (
-    <p class="topic-chips">{topTopics.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)} title={t.title}>#{t.slug}</a></Fragment>)}</p>
+  {chips.length > 0 && (
+    <p class="topic-chips">{chips.map((t, i) => <Fragment>{i > 0 && " · "}<a href={href(`/topics/${t.slug}/`)} title={t.title}>#{t.slug}</a></Fragment>)}</p>
   )}
   {
     sponsors.map((s) => (
@@ -54,6 +52,8 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
     ))
   }
   {d && <p class="gist">{d.summary}</p>}
+  {/* the player, on a video's own page: after the summary, which is the point of the site, and before the points it plays */}
+  <slot />
   {
     d?.points.map((p) => {
       const line = (
