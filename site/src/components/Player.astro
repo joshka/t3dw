@@ -11,6 +11,7 @@ const { video: v } = Astro.props;
 ---
 
 <div class="player" data-player>
+  <div class="player-top" data-anchor></div>
   <div class="player-slot">
     <div class="player-box">
       <iframe
@@ -43,6 +44,7 @@ const { video: v } = Astro.props;
   }
   const root = document.querySelector<HTMLElement>("[data-player]")!;
   const slot = root.querySelector<HTMLElement>(".player-slot")!;
+  const anchor = root.querySelector<HTMLElement>("[data-anchor]")!; // where the player sits before it is pinned
   const box = root.querySelector<HTMLElement>(".player-box")!;
   const now = root.querySelector<HTMLAnchorElement>("[data-now]")!;
   const panel = root.querySelector<HTMLElement>(".upnow")!;
@@ -103,6 +105,14 @@ const { video: v } = Astro.props;
     }
   };
 
+  // Pinned at the top while the segments scroll under it: tell the CSS how tall, so jumps land below it.
+  const pinned = () => {
+    const h = getComputedStyle(slot).position === "sticky" ? slot.offsetHeight : 0;
+    document.documentElement.style.setProperty("--pinned", `${h}px`);
+  };
+  pinned();
+  new ResizeObserver(pinned).observe(slot);
+
   // Dock once it has been played and its place on the page is scrolled out of view.
   let used = false, visible = true;
   const dock = () => {
@@ -146,7 +156,7 @@ const { video: v } = Astro.props;
   });
   root.querySelector("[data-top]")!.addEventListener("click", () => toPlayer("smooth"));
 
-  const toPlayer = (behavior: ScrollBehavior) => scrollTo({ top: slot.getBoundingClientRect().top + scrollY - 16, behavior });
+  const toPlayer = (behavior: ScrollBehavior) => scrollTo({ top: anchor.getBoundingClientRect().top + scrollY, behavior });
 
   // Arriving from a play link elsewhere: straight to the video, past the summary.
   const from = new URLSearchParams(location.search).get("t");
