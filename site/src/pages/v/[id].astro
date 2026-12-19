@@ -1,5 +1,6 @@
 ---
 import Digest from "../../components/Digest.astro";
+import Player from "../../components/Player.astro";
 import Segment from "../../components/Segment.astro";
 import Base from "../../layouts/Base.astro";
 import { href, videos, type Video } from "../../lib/data";
@@ -16,6 +17,7 @@ const { video, newer, older } = Astro.props as { video: Video; newer?: Video; ol
     <a href={href("/")}>all videos</a>
     {older ? <a href={href(`/v/${older.id}/`)}>older →</a> : <span />}
   </p>
+  <Player video={video} />
   <Digest video={video} titleLink="youtube" />
   <h3 class="section">Segments</h3>
   <p class="hint">The whole video, split where the subject changes. Open one for claims, topics and related moments in other videos.</p>

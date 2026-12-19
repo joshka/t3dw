@@ -85,7 +85,7 @@ blockquote{margin:.4rem 0;padding-left:.8rem;border-left:2px solid var(--acc);co
 code{font-size:.9em}
 
 /* keyboard navigation: the selected block gets an accent bar in the left margin */
-[data-nav]{position:relative;scroll-margin-top:1rem}
+[data-nav]{position:relative;scroll-margin-top:calc(1rem + var(--dock, 0px))}
 [data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;background:var(--acc)}
 section.video.current::before{top:1.75rem;bottom:0}
 /* long feeds: skip layout and paint for videos far off screen; find-in-page still searches them. It goes on an
@@ -219,6 +219,33 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .stake{display:block;color:var(--mut);font-size:.82rem}
 .sponsors .month{margin-top:2rem}
 
+/* player on a video page: above the digest, small enough that the title and one-liner show under it. Once it has
+   played and is scrolled away it docks (fixed, so the iframe never moves in the DOM and keeps playing):
+   bottom right, or along the top on phones. */
+.player{--w:min(100%,52rem,calc(55vh*16/9));margin:1rem 0 0}
+.player-slot{width:var(--w);aspect-ratio:16/9}
+.player-box{width:100%;background:var(--bg)}
+.player-box iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.player-bar{display:none}
+/* the previous, current and next segments under it: one clipped line each until opened, so what's below never shifts as they change */
+.upnow:not([hidden]){display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:baseline;margin:.5rem 0 0}
+.up-label{font-size:.78rem;color:var(--mut)}
+.upnow .txt{min-width:0}
+.upnow details:not([open])>summary,.upnow .leaf{grid-template-columns:1.25rem minmax(0,1fr)}
+.upnow details:not([open]) .txt,.upnow .leaf .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnow [data-up]:not([data-up="now"]) .txt,.upnow [data-up]:not([data-up="now"]) .txt b{color:var(--mut)}
+.up-none{color:var(--mut)}
+.player.docked .player-box{position:fixed;right:1rem;bottom:1rem;width:min(24rem,40vw);z-index:5;
+  border:1px solid var(--faint);box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.player.docked .player-bar{display:flex;gap:.75rem;align-items:baseline;padding:.3rem .6rem;font-size:.8rem;color:var(--mut)}
+.player-bar .now-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-bar button{font:inherit;color:var(--mut);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
+.player-bar button:hover{color:var(--acc)}
+/* what's playing: a tint on its segment and on the points made in it; the bar in the margin stays the selection */
+.seg.playing,.video .playing{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.playing summary:hover{background:none}
+.playing .time,.playing>.txt>a.ts,.playing>summary a.ts{color:var(--acc)}
+
 /* phones (last, so these win): one-row header with a sideways-scrolling nav, no keyboard hint (no keyboard), stacked rows */
 @media (max-width:700px){
   body{padding:0 1rem}
@@ -229,6 +256,9 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
   header.site nav::-webkit-scrollbar{display:none}
   header.site nav.scrolled{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent)}
   .keys-hint{display:none}
+  .up-label{font-size:.72rem}
+  .player.docked .player-box{top:0;bottom:auto;left:0;right:0;width:auto;border-width:0 0 1px}
+  .player.docked iframe{height:min(56.25vw,34vh);aspect-ratio:auto}
   [data-nav].current::before{left:-.6rem}
   .topic-row{grid-template-columns:1fr}
   .tname{grid-row:auto}

@@ -6,7 +6,7 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Search" description="Search every digest and segment, and jump to the moment in the video.">
   <h1>Search</h1>
-  <p class="hint">Searches every digest, segment and topic. Click a moment to open it on its video page; ▶ plays it on YouTube.</p>
+  <p class="hint">Searches every digest, segment and topic. Click a moment to open it on its video page; ▶ plays it there.</p>
   <form class="search-box" role="search" action="">
     <input id="q" name="q" type="search" placeholder="What did he say about…" autocomplete="off" aria-label="Search" />
   </form>
@@ -43,7 +43,7 @@ import Base from "../layouts/Base.astro";
         ? [found, topics.length ? plural(topics.length, "topic") : ""].filter(Boolean).join(" · ")
         : `Nothing matches “${q}”. Try fewer words, or browse the topics and mentions.`;
       const moment = (m: Data) =>
-        `<li class="hit" data-nav><a class="time" href="https://youtu.be/${m.meta.vid}?t=${m.meta.t}" title="Play on YouTube">▶ ${m.meta.time}</a> <a data-open href="${m.url}"><b>${esc(m.meta.title)}.</b></a> <span class="ex">${m.excerpt}</span></li>`;
+        `<li class="hit" data-nav><a class="time" href="${base}/v/${m.meta.vid}/?t=${m.meta.t}" title="Play from here">▶ ${m.meta.time}</a> <a data-open href="${m.url}"><b>${esc(m.meta.title)}.</b></a> <span class="ex">${m.excerpt}</span></li>`;
       out.innerHTML =
         topics.map((t) => `<section class="hit-group" data-nav><p class="hit-kind">Topic</p><h2><a data-open href="${t.url}">${esc(t.meta.title)}</a></h2><p class="hit-meta">${plural(Number(t.meta.count), "video")}</p><p class="ex">${t.excerpt}</p></section>`).join("") +
         [...byVideo.values()].map(({ meta, digest, moments }) => {

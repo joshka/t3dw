@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { fmt, href, shortDate, sponsorUrl, videos, yt, type Video } from "../lib/data";
+import { fmt, href, shortDate, sponsorUrl, videos, play, type Video } from "../lib/data";
 
 // Theo's sponsors from the segmenter's per-video sponsor list (sponsors inside videos he reacts to aren't his).
 // Paid reads and investment disclosures are separate groups; names are grouped case-insensitively.
@@ -33,7 +33,7 @@ const groups = [
 <Base title="Sponsors" description="Who sponsors Theo's videos, what each read says, and the companies he says he has invested in.">
   <h1>Sponsors</h1>
   <p class="hint">
-    Who sponsored Theo's videos and the companies he says he has invested in. Each name links through his own sponsor link; open a row for every video, with his take on it, and ▶ jumps to the read on YouTube.
+    Who sponsored Theo's videos and the companies he says he has invested in. Each name links through his own sponsor link; open a row for every video, with his take on it, and ▶ plays the read.
   </p>
   <p class="sortbar" hidden>Sort: <button type="button" data-sort="name">A–Z</button> · <button type="button" data-sort="count">Most videos</button> · <button type="button" data-sort="latest">Latest</button></p>
   <p class="chips mention-toc">{groups.map((g) => <a class="chip" href={`#${g.id}`}>{g.title} <span class="mcount">{g.rows.length}</span></a>)}</p>
@@ -59,7 +59,7 @@ const groups = [
                   <span>
                     <a href={href(`/v/${h.v.id}/`)}>{h.v.title}</a>
                     <span class="stake">{g.id === "sponsors" ? (h.firsthand ? "Theo uses it: " : "The read: ") : ""}{h.take}</span>
-                    <a class="ts" href={yt(h.v.id, h.t)}>{fmt(h.t)}</a>
+                    <a class="ts" href={play(h.v.id, h.t)}>{fmt(h.t)}</a>
                   </span>
                 </li>
               ))}

@@ -1,7 +1,7 @@
 ---
 // One video's digest: title, one-liner, meta, summary paragraph and expandable points.
 import { marked } from "marked";
-import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, mentionsIn, shortDate, sponsorUrl, topics, yt, type Video } from "../lib/data";
+import { CHANNEL_URL, fmt, href, isContent, ISSUES, issueUrl, mentionsIn, shortDate, sponsorUrl, topics, play, playLinks, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -29,7 +29,7 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
   {d && <p class="tldr">{d.tldr}</p>}
   <p class="meta">
     {Math.round(v.duration / 60)}m · {shortDate(v.date)}
-    {d?.watch && <Fragment> · <Fragment set:html={d.watch} /></Fragment>}
+    {d?.watch && <Fragment> · <Fragment set:html={playLinks(d.watch)} /></Fragment>}
     {titleLink === "video" && <Fragment> · <a href={href(`/v/${v.id}/`)}>{v.segments.length} segments</a></Fragment>}
     {titleLink === "youtube" && <Fragment> · <a href={v.url}>watch on YouTube</a></Fragment>}
   </p>
@@ -49,7 +49,7 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
             <span class="who">Disclosure:</span> Theo invested in {s.name} · {s.take}
           </Fragment>
         )}
-        <a class="ts" href={yt(v.id, s.t)}>{fmt(s.t)}</a>
+        <a class="ts" href={play(v.id, s.t)}>{fmt(s.t)}</a>
       </p>
     ))
   }
@@ -58,18 +58,18 @@ const topTopics = [...topicTime].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([s
     d?.points.map((p) => {
       const line = (
         <span class="txt">
-          <b set:html={p.lead} /> <Fragment set:html={p.text} />
-          {p.t !== null && <a class="ts" href={yt(v.id, p.t)}>{fmt(p.t)}</a>}
+          <b set:html={p.lead} /> <Fragment set:html={playLinks(p.text)} />
+          {p.t !== null && <a class="ts" href={play(v.id, p.t)}>{fmt(p.t)}</a>}
           {p.t !== null && <a class="ol" href={outline(p.t)} title="Read around this in the outline">outline</a>}
         </span>
       );
       return p.detail ? (
-        <details>
+        <details data-t={p.t}>
           <summary>{line}</summary>
-          <div class="more" set:html={marked.parse(p.detail)} />
+          <div class="more" set:html={playLinks(marked.parse(p.detail, { async: false }))} />
         </details>
       ) : (
-        <div class="leaf">{line}</div>
+        <div class="leaf" data-t={p.t}>{line}</div>
       );
     })
   }

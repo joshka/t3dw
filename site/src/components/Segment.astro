@@ -1,6 +1,6 @@
 ---
 // One transcript segment: a summary line that expands to claims, topics and related moments elsewhere.
-import { fmt, href, isContent, relatedTo, shortDate, sponsorUrl, topics, yt, type Segment, type Video } from "../lib/data";
+import { fmt, href, isContent, relatedTo, shortDate, sponsorUrl, topics, play, type Segment, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -15,13 +15,13 @@ const kindLabel = s.kind === "point" ? "" : s.kind;
 const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
 ---
 
-<section class:list={["seg", { skip: !isContent(s) }]} id={`t-${s.start}`} data-nav>
+<section class:list={["seg", { skip: !isContent(s) }]} id={`t-${s.start}`} data-nav data-start={s.start} data-end={s.end}>
   {
     isContent(s) ? (
       <details>
         <summary>
           <span class="txt">
-            <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
+            <a class="time" href={play(v.id, s.start)}>{fmt(s.start)}</a>
             <b>{s.title}.</b> {kindLabel && <span class="kind">{kindLabel}</span>} {s.summary}
           </span>
         </summary>
@@ -30,7 +30,7 @@ const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
             <ul class="claims">
               {s.claims.map((c) => (
                 <li>
-                  <span class="ckind">{c.kind}</span> {c.text} <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
+                  <span class="ckind">{c.kind}</span> {c.text} <a class="ts" href={play(v.id, c.t)}>{fmt(c.t)}</a>
                 </li>
               ))}
             </ul>
@@ -43,7 +43,7 @@ const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
                   <li>
                     <a href={href(`/v/${r.video.id}/#t-${r.segment.start}`)}>{r.segment.title}</a>
                     <span class="src"> · {r.video.title} · {shortDate(r.video.date)}</span>
-                    <a class="ts" href={yt(r.video.id, r.segment.start)}>{fmt(r.segment.start)}</a>
+                    <a class="ts" href={play(r.video.id, r.segment.start)}>{fmt(r.segment.start)}</a>
                   </li>
                 ))}
               </ul>
@@ -58,7 +58,7 @@ const readUrl = s.kind === "sponsor" ? sponsorUrl(v, s.title) : null;
     ) : (
       <div class="leaf">
         <span class="txt">
-          <a class="time" href={yt(v.id, s.start)}>{fmt(s.start)}</a>
+          <a class="time" href={play(v.id, s.start)}>{fmt(s.start)}</a>
           <span class="kind">{s.kind}</span> {s.title}
           {readUrl && <Fragment> · <a href={readUrl} rel="sponsored noopener">{readUrl.replace(/^https?:\/\//, "")}</a></Fragment>}
         </span>

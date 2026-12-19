@@ -79,7 +79,10 @@ export const fmt = (t: number) => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(t % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 };
-export const yt = (id: string, t: number) => `https://youtu.be/${id}?t=${t}`;
+/** A play link: the video's page, with its player starting at that second (see components/Player.astro). */
+export const play = (id: string, t: number) => href(`/v/${id}/?t=${t}`);
+/** Digest text links moments as youtu.be/<id>?t=<s>; play those on the site too. */
+export const playLinks = (html: string) => html.replace(/https:\/\/youtu\.be\/([\w-]{11})\?t=(\d+)/g, (_, id, t) => play(id, Number(t)));
 /** "Sep 22", or "Sep 22, 2025" for a year before the latest video's, so dated lists read right across years. `year: false` where the page already shows it. */
 export const shortDate = (d: string, { year = d.slice(0, 4) < latestYear } = {}) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(year && { year: "numeric" }), timeZone: "UTC" });

@@ -1,0 +1,162 @@
+---
+// YouTube's player on a video page. Every play link (`/v/<id>/?t=<seconds>`, see `play` in lib/data.ts) to this
+// page's own video seeks it in place; one from another page loads this page and starts there. While it plays, the
+// segment and the points at that moment are highlighted. Without JS it is a plain embed.
+import type { Video } from "../lib/data";
+
+interface Props {
+  video: Video;
+}
+const { video: v } = Astro.props;
+---
+
+<div class="player" data-player>
+  <div class="player-slot">
+    <div class="player-box">
+      <iframe
+        id="yt-player"
+        src={`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&playsinline=1&rel=0`}
+        title={v.title}
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="player-bar">
+        <a class="now-text" data-now></a>
+        <button type="button" data-top>back to top</button>
+        <button type="button" data-close aria-label="Pause and close the small player">✕</button>
+      </div>
+    </div>
+  </div>
+  <div class="upnow" hidden>
+    <span class="up-label">Prev</span><div class="seg" data-up="prev"></div>
+    <span class="up-label">Now</span><div class="seg" data-up="now"></div>
+    <span class="up-label">Next</span><div class="seg" data-up="next"></div>
+  </div>
+</div>
+
+<script>
+  interface YTPlayer {
+    seekTo(s: number, allowSeekAhead: boolean): void;
+    playVideo(): void;
+    pauseVideo(): void;
+    getCurrentTime(): number;
+  }
+  const root = document.querySelector<HTMLElement>("[data-player]")!;
+  const slot = root.querySelector<HTMLElement>(".player-slot")!;
+  const box = root.querySelector<HTMLElement>(".player-box")!;
+  const now = root.querySelector<HTMLAnchorElement>("[data-now]")!;
+  const panel = root.querySelector<HTMLElement>(".upnow")!;
+  const segs = [...document.querySelectorAll<HTMLElement>(".seg[data-start]")];
+  const points = [...document.querySelectorAll<HTMLElement>(".video [data-t]")];
+
+  let player: YTPlayer | undefined;
+  let pending: number | undefined; // a moment asked for before the player was ready
+  let timer = 0;
+
+  // Under the video: copies of the outline's previous, current and next segments, expander included. One left open stays
+  // open as the segments move on.
+  const fill = (which: "prev" | "now" | "next", seg?: HTMLElement) => {
+    const el = panel.querySelector<HTMLElement>(`[data-up="${which}"]`)!;
+    const open = el.querySelector("details")?.open ?? el.dataset.open === "true";
+    el.dataset.open = String(open); // remembered across segments with nothing to expand (sponsor, intro)
+    const copy = seg?.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
+    if (copy instanceof HTMLDetailsElement) copy.open = open;
+    if (seg && copy) {
+      const jump = Object.assign(document.createElement("a"), { className: "ol", href: `#${seg.id}`, textContent: "outline", title: "Show this in the outline" });
+      copy.querySelector(".txt")!.append(" ", jump);
+    }
+    // the row stays when there's nothing before or after, so the page below doesn't move
+    const none = Object.assign(document.createElement("div"), { className: "leaf up-none", textContent: which === "prev" ? "start of the video" : "end of the video" });
+    el.replaceChildren(copy ?? none);
+  };
+  const fillBoth = (seg: HTMLElement) => {
+    fill("prev", segs[segs.indexOf(seg) - 1]);
+    fill("now", seg);
+    fill("next", segs[segs.indexOf(seg) + 1]);
+    panel.hidden = false;
+  };
+  if (segs.length) fillBoth(segs[0]);
+
+  // Highlight the segment at `t`, and the digest points made during it.
+  let shown: HTMLElement | undefined;
+  const show = (t: number) => {
+    const seg = segs.findLast((s) => Number(s.dataset.start) <= t);
+    if (!seg || seg === shown) return;
+    shown = seg;
+    const start = Number(seg.dataset.start), end = Number(seg.dataset.end);
+    for (const s of segs) s.classList.toggle("playing", s === seg);
+    for (const p of points) p.classList.toggle("playing", Number(p.dataset.t) >= start && Number(p.dataset.t) < end);
+    const time = seg.querySelector(".time")?.textContent ?? "";
+    const title = seg.querySelector(".txt b")?.textContent?.replace(/\.$/, "") ?? seg.querySelector(".kind")?.textContent ?? "";
+    now.textContent = `${time} ${title}`;
+    now.href = `#${seg.id}`;
+    now.title = "Show this segment in the outline";
+    fillBoth(seg);
+  };
+
+  // Dock once it has been played and its place on the page is scrolled out of view.
+  let used = false, visible = true;
+  const dock = () => {
+    const on = used && !visible;
+    root.classList.toggle("docked", on);
+    const top = on && matchMedia("(max-width:700px)").matches ? box.offsetHeight : 0;
+    document.documentElement.style.setProperty("--dock", `${top}px`);
+  };
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    dock();
+  }, { threshold: 0.25 }).observe(slot);
+  addEventListener("resize", dock);
+
+  const playAt = (t: number) => {
+    show(t);
+    used = true;
+    dock();
+    if (!player) return void (pending = t);
+    player.seekTo(t, true);
+    player.playVideo();
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!a) return;
+    const url = new URL(a.href);
+    const t = url.searchParams.get("t");
+    // an in-page #link inherits this page's ?t=, but it means jump, not play
+    if (t === null || url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
+    e.preventDefault();
+    playAt(Number(t));
+  });
+  root.querySelector("[data-close]")!.addEventListener("click", () => {
+    player?.pauseVideo();
+    used = false;
+    dock();
+  });
+  root.querySelector("[data-top]")!.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+  const from = new URLSearchParams(location.search).get("t");
+  if (from && Number.isFinite(Number(from))) playAt(Number(from));
+
+  const w = window as unknown as { YT: any; onYouTubeIframeAPIReady: () => void };
+  w.onYouTubeIframeAPIReady = () => {
+    const p = new w.YT.Player("yt-player", {
+      events: {
+        onReady: () => {
+          player = p;
+          if (pending !== undefined) playAt(pending);
+        },
+        onStateChange: ({ data }: { data: number }) => {
+          clearInterval(timer);
+          if (data !== 1) return; // playing
+          used = true;
+          dock();
+          timer = window.setInterval(() => show(p.getCurrentTime()), 500);
+        },
+      },
+    });
+  };
+  const api = document.createElement("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  document.head.append(api);
+</script>

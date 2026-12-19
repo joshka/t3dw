@@ -142,6 +142,8 @@ const nav = [
       // Selection follows scrolling; j/k and clicks move it and scroll. Scroll tracking pauses during those jumps
       // so the selection doesn't flicker through the blocks in between.
       let quietUntil = 0;
+      // On phones the playing video docks along the top; keep blocks clear of it.
+      const inset = () => parseFloat(document.documentElement.style.getPropertyValue("--dock")) || 0;
       const select = (i: number) => {
         if (!items.length) return;
         cur = Math.max(0, Math.min(items.length - 1, i));
@@ -149,11 +151,11 @@ const nav = [
         quietUntil = performance.now() + 700;
         const el = items[cur];
         const far = Math.abs(el.getBoundingClientRect().top) > 3 * innerHeight;
-        scrollTo({ top: el.getBoundingClientRect().top + scrollY - 16, behavior: far ? "instant" : "smooth" });
+        scrollTo({ top: el.getBoundingClientRect().top + scrollY - 16 - inset(), behavior: far ? "instant" : "smooth" });
         // Off-screen videos skip layout (content-visibility) and take their real height as they scroll past, which
         // moves the target: settle on it once they have.
         const settle = (n: number) => requestAnimationFrame(() => {
-          const off = el.getBoundingClientRect().top - 16;
+          const off = el.getBoundingClientRect().top - 16 - inset();
           if (Math.abs(off) > 2 && n > 0) {
             scrollTo({ top: off + scrollY, behavior: "instant" });
             settle(n - 1);
@@ -166,7 +168,7 @@ const nav = [
       const follow = () => {
         frame = 0;
         if (performance.now() < quietUntil) return;
-        const i = items.findLastIndex((el) => el.getBoundingClientRect().top <= 120);
+        const i = items.findLastIndex((el) => el.getBoundingClientRect().top <= 120 + inset());
         // At the bottom of the page the last blocks can't reach the top, so keep a later selection there.
         const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
         if (atBottom && cur > i) return;
@@ -219,7 +221,7 @@ const nav = [
         if (t?.matches("[data-nav]")) select(items.indexOf(t));
       });
       // a #t-123 link selects and opens that segment
-      const target = location.hash && document.querySelector<HTMLElement>(location.hash);
+      const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
       if (target?.matches("[data-nav]")) {
         target.querySelector("details")?.setAttribute("open", "");
         select(items.indexOf(target));

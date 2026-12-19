@@ -1,8 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
-import { fmt, phrases, shortDate, videoById, yt } from "../lib/data";
+import { fmt, phrases, shortDate, videoById, play } from "../lib/data";
 
-// each hit links to YouTube a couple of seconds early, so the phrase isn't clipped
+// each hit plays a couple of seconds early, so the phrase isn't clipped
 const PAD = 2;
 const total = phrases.videos;
 const rows = phrases.phrases
@@ -17,12 +17,12 @@ const rows = phrases.phrases
         ? [...vids].map((id) => {
             const v = videoById.get(id)!;
             const hs = p.hits.filter((h) => h.id === id);
-            return { href: yt(id, Math.max(0, hs[0].t - PAD)), label: `${shortDate(v.date)}${hs.length > 1 ? ` ×${hs.length}` : ""}`, title: `${v.title}: ${hs.length} times`, repeat: false };
+            return { href: play(id, Math.max(0, hs[0].t - PAD)), label: `${shortDate(v.date)}${hs.length > 1 ? ` ×${hs.length}` : ""}`, title: `${v.title}: ${hs.length} times`, repeat: false };
           })
         : p.hits.map((h, i) => {
             const v = videoById.get(h.id)!;
             const repeat = i > 0 && p.hits[i - 1].id === h.id;
-            return { href: yt(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
+            return { href: play(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
           });
     return { ...p, vids: vids.size, versus, chips };
   });
@@ -31,7 +31,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
 
 <Base title="Phrases" description="Things Theo says in video after video, each linked to the second he says it.">
   <h1>Phrases</h1>
-  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date jumps to the second he says it on YouTube.</p>
+  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date plays the second he says it.</p>
   {
     rows.filter((r) => !shownElsewhere.has(r.slug)).map((r) => (
       <section class="phrase" id={r.slug} data-nav>
@@ -59,7 +59,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
             <p class="chips">
               {r.versus.hits.map((h) => {
                 const v = videoById.get(h.id)!;
-                return <a href={yt(h.id, Math.max(0, h.t - PAD))} title={`${v.title} at ${fmt(h.t)}`} class="chip">{shortDate(v.date)}</a>;
+                return <a href={play(h.id, Math.max(0, h.t - PAD))} title={`${v.title} at ${fmt(h.t)}`} class="chip">{shortDate(v.date)}</a>;
               })}
             </p>
           </>

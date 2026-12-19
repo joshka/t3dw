@@ -1,6 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { fmt, href, isContent, shortDate, videos, yt } from "../lib/data";
+import { fmt, href, isContent, shortDate, videos, play } from "../lib/data";
 
 // Every claim the segmenter tagged as a prediction, newest video first, grouped by month.
 // Whether each came true isn't tracked (PLAN.md, Cut); the dates let a reader judge.
@@ -18,7 +18,7 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
 <Base title="Predictions" description="Every prediction Theo made in his videos, dated and linked to the moment he said it.">
   <h1>Predictions</h1>
   <p class="hint">
-    {rows.length} things Theo said would happen, newest first. Each names its video, which opens the moment in the outline, and ▶ jumps to it on YouTube.
+    {rows.length} things Theo said would happen, newest first. Each names its video, which opens the moment in the outline, and ▶ plays it.
   </p>
   {
     [...months].map(([m, rs]) => (
@@ -29,7 +29,7 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
             <li data-nav>
               <span class="pdate">{shortDate(v.date, { year: false })}</span>
               <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a></span>
-              <a class="ts" href={yt(v.id, c.t)}>{fmt(c.t)}</a>
+              <a class="ts" href={play(v.id, c.t)}>{fmt(c.t)}</a>
             </li>
           ))}
         </ul>
