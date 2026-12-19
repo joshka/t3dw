@@ -142,11 +142,16 @@ const nav = [
       // Selection follows scrolling; j/k and clicks move it and scroll. Scroll tracking pauses during those jumps
       // so the selection doesn't flicker through the blocks in between.
       let quietUntil = 0;
-      // Where a block lands: its CSS scroll margin, which clears a video pinned or docked at the top (video pages).
+      // Where a block lands: its CSS scroll margin, which clears a video pinned at the top (video pages).
       const inset = (el: HTMLElement) => parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      // Blocks inside a closed fold (a video page's segments) can't be selected; the fold's own line can.
+      const folded = (el: HTMLElement) => !el.closest("summary") && el.parentElement?.closest<HTMLDetailsElement>("details:not([open])");
       const select = (i: number) => {
         if (!items.length) return;
-        cur = Math.max(0, Math.min(items.length - 1, i));
+        i = Math.max(0, Math.min(items.length - 1, i));
+        for (const step = i < cur ? -1 : 1; items[i] && folded(items[i]); ) i += step;
+        if (!items[i]) return;
+        cur = i;
         mark(cur);
         quietUntil = performance.now() + 700;
         const el = items[cur];
@@ -170,7 +175,7 @@ const nav = [
         if (performance.now() < quietUntil) return;
         const i = items.findLastIndex((el) => {
           const { top } = el.getBoundingClientRect();
-          return top <= innerHeight && top <= 104 + inset(el);
+          return top <= innerHeight && top <= 104 + inset(el) && !folded(el);
         });
         // At the bottom of the page the last blocks can't reach the top, so keep a later selection there.
         const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
@@ -179,7 +184,7 @@ const nav = [
       };
       addEventListener("scroll", () => (frame ||= requestAnimationFrame(follow)), { passive: true });
       const toggleAll = (root: ParentNode) => {
-        const ds = [...root.querySelectorAll("details")].filter((d) => !d.closest(".upnow"));
+        const ds = [...root.querySelectorAll("details")];
         const open = ds.some((d) => !d.open);
         ds.forEach((d) => (d.open = open));
       };
@@ -201,6 +206,9 @@ const nav = [
         else if ((e.key === "o" || e.key === "Enter") && cur >= 0 && !items[cur].querySelector("details") && items[cur].querySelector("a[data-open]")) {
           // a block with nothing to expand (a search result) opens its link instead
           items[cur].querySelector<HTMLAnchorElement>("a[data-open]")!.click();
+        } else if ((e.key === "o" || e.key === "Enter") && items[cur]?.closest("summary")) {
+          const fold = items[cur].closest("details")!;
+          fold.open = !fold.open;
         } else if ((e.key === "o" || e.key === "Enter") && cur >= 0) {
           toggleAll(items[cur]);
           select(cur);
@@ -228,17 +236,23 @@ const nav = [
         bind(now.filter((el) => !items.includes(el)));
         items = now;
       });
-      // in-page links to a block (e.g. the timeline rail) select it too
-      addEventListener("hashchange", () => {
-        const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-        if (t?.matches("[data-nav]")) select(items.indexOf(t));
+      // a #t-123 link, on arrival or in the page (an outline link), unfolds, opens and selects that segment
+      const jump = (arriving = false) => {
+        const t = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        if (!t?.matches("[data-nav]")) return false;
+        const fold = folded(t);
+        if (fold) fold.open = true;
+        if (arriving || t.matches(".seg")) t.querySelector("details")?.setAttribute("open", "");
+        select(items.indexOf(t));
+        return true;
+      };
+      addEventListener("hashchange", () => jump());
+      // the same link again: the address doesn't change, but the reader may have scrolled off or closed the fold
+      document.addEventListener("click", (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (a && !e.metaKey && !e.ctrlKey && !e.shiftKey && a.getAttribute("href") === location.hash && jump()) e.preventDefault();
       });
-      // a #t-123 link selects and opens that segment
-      const target = location.hash ? document.querySelector<HTMLElement>(location.hash) : null;
-      if (target?.matches("[data-nav]")) {
-        target.querySelector("details")?.setAttribute("open", "");
-        select(items.indexOf(target));
-      }
+      jump(true);
     </script>
   </body>
 </html>

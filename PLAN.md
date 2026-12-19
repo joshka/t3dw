@@ -98,7 +98,7 @@ Done (2026-11-20):
 
 - Ollama embedding fallback.
 - Publishing transcripts in any form.
-- Thumbnails and embedded players.
+- Thumbnails in lists. (Embedded players were cut too, until December 2026: each video page now has one, DIGEST-RULES.md, Video page.)
 - Comments and accounts.
 - Other channels (`CHANNEL` stays the one constant).
 - `/things/<name>` pages (search covers them).

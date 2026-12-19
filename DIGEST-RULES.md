@@ -20,7 +20,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - Every video shows its sponsor in one muted line under the meta line, linked with Theo's own `soydev.link` URL so clicks count for him.
 - The line carries Theo's take, since his honest opinion of tools he uses is the value: "Theo uses it:" with his concrete first-hand claim, or "The read:" with what the read claims when he only lists features. It ends with a `▶` link to the read.
 - Products he says he invested in get a "Disclosure:" line. Sponsors inside a video he is reacting to are not his and aren't shown.
-- Each video page ends with credits: Theo and his channel, the editor from the description, his sources, and a link to the video.
+- Each video page ends with credits: Theo and his channel, the editor from the description, and his sources. The link to the video on YouTube is in the meta line, once.
 
 ## Points
 
@@ -78,6 +78,17 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - Point lines that wrap stay aligned under their text. Expanded detail is indented to the same text edge, with a thin rule on its left.
 - Timestamps are small, grey and don't wrap (`▶ 12:34`).
 - Colours: dark `#121417` background with `#e8eaed` text; light `#fbfbfc` with `#16181c`. One blue accent.
+
+## Video page
+
+- The summary is the point of the site, so it comes first and the video sits beside it, never above it. Text on the left; on the right the player, its segments, related videos and topics, which stay in view while the text scrolls (Josh, 2026-12-18).
+- Play links and timestamps anywhere on the site play on the video's own page, at that moment, instead of going to YouTube.
+- Under the player, a small window scrolls through the segments and rests on the previous, current and next ones. "Show all" makes it taller.
+- The video starts small. "Wider video" puts it across the top with the segments beside it, pinned while the text scrolls under. Only CSS changes: moving the player in the page would restart it.
+- The segments in full are folded behind one line at the end of the points, and open when a link points into them.
+- Say each thing once. What's playing is highlighted in the segment window only; in the text just its timestamp turns blue. The bar in the margin is the keyboard selection, not playback.
+- Thumbnails are made to shout, so the player is muted in colour until hovered or played.
+- Under 960px there is one column: the player comes after the points and, once played, stays in view at the bottom or top of the window.
 
 ## Keyboard
 

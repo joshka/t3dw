@@ -3,7 +3,7 @@ import Digest from "../../components/Digest.astro";
 import Player from "../../components/Player.astro";
 import Segment from "../../components/Segment.astro";
 import Base from "../../layouts/Base.astro";
-import { fmt, href, play, relatedVideos, shortDate, topTopics, videos, type Video } from "../../lib/data";
+import { CHANNEL_URL, href, ISSUES, issueUrl, mentionsIn, relatedVideos, shortDate, topTopics, videos, type Video } from "../../lib/data";
 
 export function getStaticPaths() {
   return videos.map((v, i) => ({ params: { id: v.id }, props: { video: v, newer: videos[i - 1], older: videos[i + 1] } }));
@@ -11,6 +11,7 @@ export function getStaticPaths() {
 const { video, newer, older } = Astro.props as { video: Video; newer?: Video; older?: Video };
 const related = relatedVideos(video, 5);
 const about = topTopics(video, 5);
+const mentions = mentionsIn(video);
 ---
 
 <Base title={video.title} description={video.digest?.tldr} image={`/og/v/${video.id}.png`} published={video.date}>
@@ -19,41 +20,57 @@ const about = topTopics(video, 5);
     <a href={href("/")}>all videos</a>
     {older ? <a href={href(`/v/${older.id}/`)}>older →</a> : <span />}
   </p>
-  <Digest video={video} titleLink="youtube" />
-  {/* after the whole digest, which is the point of the site, and leading into the segments it plays */}
-  <Player video={video} />
-  <div data-expand-scope>
-  <h3 class="section">Segments <button type="button" class="expand" data-expand>expand all</button></h3>
-  <p class="hint">The whole video, split where the subject changes. Open one for claims, topics and related moments in other videos.</p>
-  {video.segments.map((s) => <Segment video={video} segment={s} />)}
-  </div>
-  <div slot="rail" class="v-rail">
-    <nav aria-label="Segments" class="rail-segs">
-      <p class="rail-head">Segments</p>
-      <div class="timeline">
-        {video.segments.map((s) => (
-          <a class="tl-video" href={play(video.id, s.start)} data-seg={`t-${s.start}`} title={s.title}>
-            <span class="tl-time">{fmt(s.start)}</span>
-            <span class="tl-title">{s.title}</span>
-          </a>
-        ))}
+  {/* Reading on the left, watching on the right. Wider video and narrow windows stack the same parts (digest.css, "video page") */}
+  <div class="vpage">
+    <Digest video={video} part="head" />
+    <div class="v-side">
+      <div class="v-side-in">
+        <Player video={video} />
+        <div class="v-extra">
+          {related.length > 0 && (
+            <nav aria-label="Related videos">
+              <p class="rail-head">Related videos</p>
+              <ul class="rail-list">
+                {related.map((r) => <li><a href={href(`/v/${r.id}/`)} title={r.digest?.tldr}>{r.title}</a> <span class="rail-date">{shortDate(r.date)}</span></li>)}
+              </ul>
+            </nav>
+          )}
+          {about.length > 0 && (
+            <nav aria-label="Topics">
+              <p class="rail-head">Topics</p>
+              <ul class="rail-list">
+                {about.map((t) => <li><a href={href(`/topics/${t.slug}/`)}>{t.title}</a></li>)}
+              </ul>
+            </nav>
+          )}
+        </div>
       </div>
-    </nav>
-    {related.length > 0 && (
-      <nav aria-label="Related videos">
-        <p class="rail-head">Related videos</p>
-        <ul class="rail-list">
-          {related.map((r) => <li><a href={href(`/v/${r.id}/`)} title={r.digest?.tldr}>{r.title}</a> <span class="rail-date">{shortDate(r.date)}</span></li>)}
-        </ul>
-      </nav>
-    )}
-    {about.length > 0 && (
-      <nav aria-label="Topics">
-        <p class="rail-head">Topics</p>
-        <ul class="rail-list">
-          {about.map((t) => <li><a href={href(`/topics/${t.slug}/`)}>{t.title}</a></li>)}
-        </ul>
-      </nav>
-    )}
+    </div>
+    <Digest video={video} part="points" />
+    <div class="v-rest">
+      <details class="fold">
+        <summary><span data-nav><b>Read all {video.segments.length} segments</b> <span class="fold-hint">the whole video, with claims and related moments</span></span></summary>
+        <div data-expand-scope>
+          <button type="button" class="expand" data-expand>expand all</button>
+          {video.segments.map((s) => <Segment video={video} segment={s} />)}
+        </div>
+      </details>
+      {mentions.length > 0 && (
+        <p class="credits">
+          Mentioned: {mentions.map(({ m }, i) => <Fragment>{i > 0 && " · "}<a href={m.url}>{m.name}</a></Fragment>)}
+          {" · "}<a href={href("/mentions/")}>all mentions</a>
+        </p>
+      )}
+      <p class="credits">
+        Video and words by <a href={CHANNEL_URL}>Theo (t3.gg)</a>
+        {video.editor && <Fragment>, edited by <a href={`https://www.youtube.com/@${video.editor}`}>@{video.editor}</a></Fragment>}
+        {video.sources?.length ? <Fragment> · his sources: {video.sources.map((u, i) => <Fragment>{i > 0 && ", "}<a href={u}>{new URL(u).hostname.replace(/^www\./, "")}</a></Fragment>)}</Fragment> : null}
+      </p>
+      {ISSUES && (
+        <p class="credits">
+          Something not quite right? <a href={issueUrl(video)}>Open an issue</a> with the timestamp and what he actually said.
+        </p>
+      )}
+    </div>
   </div>
 </Base>

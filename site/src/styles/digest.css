@@ -92,7 +92,7 @@ blockquote{margin:.4rem 0;padding-left:.8rem;border-left:2px solid var(--acc);co
 code{font-size:.9em}
 
 /* keyboard navigation: the selected block gets an accent bar in the left margin */
-[data-nav]{position:relative;scroll-margin-top:calc(1rem + var(--dock, 0px))}
+[data-nav]{position:relative;scroll-margin-top:1rem}
 [data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;background:var(--acc)}
 section.video.current::before{top:1.75rem;bottom:0}
 /* long feeds: skip layout and paint for videos far off screen; find-in-page still searches them. It goes on an
@@ -229,74 +229,116 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .stake{display:block;color:var(--mut);font-size:.82rem}
 .sponsors .month{margin-top:2rem}
 
-/* player on a video page: between the digest and the segments, as wide as the content column. Once it has
-   played and is scrolled away it docks (fixed, so the iframe never moves in the DOM and keeps playing):
-   bottom right, or along the top on phones. */
-/* the video pins to the top and the segments scroll under it. It has no box of its own (contents) so it stays pinned to
-   the end of main; the height cap leaves room for the segments, and the shadow hides the selection bar passing behind */
-.player{display:contents}
-.player-top{margin-top:2.5rem}
-/* the strip spans the column so segments never show beside the video; the video takes under half the window's height */
-.player-strip{position:sticky;top:0;z-index:4;display:flex;gap:1.5rem;background:var(--bg);box-shadow:-1rem 0 var(--bg);border-bottom:1px solid var(--faint)}
-.player-slot{flex:none;aspect-ratio:16/9;width:min(100%,calc(42vh*16/9))}
-.seg[data-start]{scroll-margin-top:calc(.75rem + var(--pinned, 0px))}
-/* phones on their side: too short to pin */
-@media (max-height:500px){.player-strip{position:static}.player-slot{width:min(100%,calc(90vh*16/9))}}
+/* video page: the text on the left, and on the right the player, a window onto its segments, related videos and topics.
+   The right column stays in view while the text scrolls. */
+body:has(.vpage) main{max-width:none}
+.vpage{display:grid;grid-template-columns:minmax(0,1fr) 26rem;grid-template-rows:auto auto 1fr;column-gap:3rem;margin-top:1.25rem}
+.vpage>*{min-width:0}
+.v-head{grid-area:1/1}
+.v-side{grid-area:1/2/4/3}
+.v-points{grid-area:2/1;scroll-margin-top:10rem} /* selecting the points shows the title above them too */
+.v-rest{grid-area:3/1}
+.vpage section.v-head h2{margin:-.2rem 0 .3rem;padding:0;border:0;color:var(--title)}
+/* one digest on the page: lay it out in full, so jumps past it land in the right place */
+.vpage section.video>.v-body{content-visibility:visible}
+.vpage section.video.current::before{top:.2rem}
+.v-side-in{position:sticky;top:1rem;max-height:calc(100vh - 2rem);display:flex;flex-direction:column}
+.player{flex:none}
+.player-box{aspect-ratio:16/9;background:#000}
+.player-box iframe{display:block;width:100%;height:100%;border:0}
 /* thumbnails are made to shout; muted until hovered or played, so the text stays the brightest thing on the page */
 .player iframe{transition:filter .2s}
-.player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.7) brightness(1.1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}}
-:root[data-theme="dark"] .player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}
-/* one digest on the page, above the player: lay it out in full, or a jump to the player lands in the wrong place */
-body:has(.player) section.video>.v-body{content-visibility:visible}
-/* the rail: every segment (its own scroll, so long videos don't push the rest away), related videos, topics */
-.v-rail{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;font-size:.8rem}
-.v-rail .timeline{position:relative;top:0;max-height:45vh}
+.vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.7) brightness(1.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}}
+:root[data-theme="dark"] .vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}
+
+/* the segment window: previous, now and next at rest, with a sliver of the one after to show it scrolls */
+.now-bar{display:flex;gap:1rem;font-size:.78rem;color:var(--mut);padding:.4rem 0 .3rem}
+.now-bar [data-pos]{margin-right:auto;font-variant-numeric:tabular-nums}
+.now-bar button{font:inherit;color:var(--mut);background:none;border:0;padding:0;cursor:pointer}
+.now-bar button:hover{color:var(--acc)}
+.now-list{height:11rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;border:solid var(--faint);border-width:1px 0;font-size:.9rem;line-height:1.35}
+.player.all .now-list{height:auto;max-height:calc(100vh - 19rem)} /* what the video, the bar and the margins leave */
+.now-play{display:grid;grid-template-columns:3.4rem minmax(0,1fr) auto;column-gap:.4rem;padding:.4rem;color:var(--fg2)}
+.now-play:hover{background:var(--hover);text-decoration:none}
+.now-time,.now-play::after{font-size:.8em;line-height:1.7;color:var(--mut);font-variant-numeric:tabular-nums}
+.now-seg[data-role="prev"] .now-play::after{content:"prev"}
+.now-seg[data-role="now"] .now-play::after{content:"now"}
+.now-seg[data-role="next"] .now-play::after{content:"next"}
+.now-seg.skip .now-title{color:var(--mut)}
+.now-sum{display:none}
+.is-now{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.is-now .now-play{color:var(--fg)}
+.is-now .now-title{font-weight:600}
+.is-now .now-play:hover{background:none}
+.is-now .now-play:has(+ .now-sum){padding-bottom:.1rem}
+.is-now .now-sum{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0 2.4rem 0 3.8rem;font-size:.92em;color:var(--fg2)}
+.is-now:has(.now-sum){padding-bottom:.4rem}
+.now-sum:hover{color:var(--acc);text-decoration:none}
+@media (scripting:none){.now-bar button{display:none}}
+
+.v-extra{min-height:0;overflow-y:auto;scrollbar-width:thin;font-size:.8rem;margin-top:1.25rem}
+.v-extra nav + nav{margin-top:1.25rem}
 .rail-head{margin:0 0 .4rem;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--fg2)}
-.v-rail nav + nav{margin-top:1.5rem}
 .rail-list{list-style:none;margin:0;padding:0}
 .rail-list li{padding:.15rem 0;line-height:1.35}
 .rail-list a{color:var(--fg2)}
 .rail-list a:hover{color:var(--acc)}
 .rail-date{color:var(--mut);white-space:nowrap}
-/* narrower windows: related videos and topics go below */
-@media (max-width:1360px){
-  .rail:has(.v-rail){display:block;margin-top:2.5rem}
-  .v-rail{position:static;max-height:none;font-size:.9rem}
-  .v-rail .rail-segs{display:none}
+
+/* every segment in full, folded behind one line: the window beside the text covers finding a moment, this is for reading */
+.fold{margin-top:1.25rem;border:solid var(--faint);border-width:1px 0}
+.fold>summary{padding:.6rem .25rem}
+.fold [data-nav]{scroll-margin-top:calc(1rem + var(--pinned, 0px))}
+.fold>summary>.current::before{left:-2.5rem}
+.fold-hint{color:var(--mut);margin-left:.4rem}
+.fold>div{padding:.3rem 0 .8rem}
+.fold>div>.expand{display:block;margin:0 0 .35rem .35rem}
+/* what's playing is shown once, in the segment window; in the text only its timestamp lights up */
+.playing .time{color:var(--acc);font-weight:600}
+
+/* wider video: the same parts in one column, the player across the top with the segments beside it, pinned as the text
+   scrolls under. display:contents makes every part a child of .vpage, so the pinning lasts the whole page. The
+   shadow covers the selection bar passing behind. */
+.vpage.wide{display:flex;flex-direction:column}
+.wide :is(.v-side,.v-side-in){display:contents}
+.wide .player{position:sticky;top:0;z-index:4;display:grid;grid-template-columns:min(62%,calc(50vh*16/9)) minmax(0,1fr);column-gap:1.5rem;
+  background:var(--bg);box-shadow:-1rem 0 var(--bg);padding:.5rem 0;margin:.25rem 0 1rem;border-bottom:1px solid var(--faint)}
+.wide .now{contain:size;display:flex;flex-direction:column}
+.wide .now .now-list{flex:1;height:auto;min-height:0;max-height:none}
+.wide [data-all]{display:none}
+.wide .v-head{order:0}.wide .player{order:1}.wide .v-points{order:2}.wide .v-rest{order:3}.wide .v-extra{order:4;margin-top:2rem;overflow:visible;flex:none;font-size:.9rem}
+.wide .v-points{scroll-margin-top:calc(1rem + var(--pinned, 0px))}
+
+@media (max-width:1200px){.vpage{grid-template-columns:minmax(0,1fr) 20rem;column-gap:2rem}.player.all .now-list{max-height:calc(100vh - 16rem)}}
+/* no room for two columns: the same stack, the player after the points. Once played it stays in view, at the bottom while
+   the points are being read and at the top from there on. */
+@media (max-width:960px){
+  .vpage,.vpage.wide{display:flex;flex-direction:column}
+  :is(.v-side,.v-side-in){display:contents}
+  .v-head{order:0}.v-points,.wide .v-points{order:1;scroll-margin-top:10rem}.player,.wide .player{order:2}.v-rest{order:3}.v-extra{order:4}
+  .player,.wide .player{position:static;display:grid;grid-template-columns:min(58%,calc(34vh*16/9)) minmax(0,1fr);column-gap:1rem;
+    background:var(--bg);box-shadow:-1rem 0 var(--bg);padding:.5rem 0;margin:1.25rem 0 0}
+  .played .player{position:sticky;top:0;bottom:0;z-index:4}
+  .now{contain:size;display:flex;flex-direction:column}
+  .now .now-list,.player.all .now-list{flex:1;height:auto;min-height:0;max-height:none}
+  .now-bar [data-all],.now-bar [data-wide]{display:none}
+  .v-extra{margin-top:2rem;overflow:visible;flex:none;font-size:.9rem}
 }
-.tl-time{flex:none;width:3.2rem;text-align:right;font-variant-numeric:tabular-nums}
-.player-box{width:100%;height:100%;background:var(--bg)}
-.player-box iframe{display:block;width:100%;height:100%;border:0;background:#000}
-.player.docked iframe{height:auto;aspect-ratio:16/9}
-.player-bar{display:none}
-/* previous, now and next in the space beside it: one clipped line for the neighbours, the whole summary for now. Opened
-   ones scroll inside the strip, so its height never changes */
-.upnow{flex:1;min-width:0;contain:size;overflow-y:auto;scrollbar-width:thin;font-size:.92rem}
-.up-label:not(:first-child){margin-top:.7rem}
-.up-label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
-.upnow .txt{min-width:0}
-.upnow details:not([open])>summary,.upnow .leaf{grid-template-columns:1.25rem minmax(0,1fr)}
-.upnow [data-up]:not([data-up="now"]) details:not([open]) .txt,.upnow .leaf .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.upnow [data-up]:not([data-up="now"]) .txt,.upnow [data-up]:not([data-up="now"]) .txt b{color:var(--mut)}
-.up-none{color:var(--mut)}
-.player.docked .player-box{position:fixed;height:auto;right:1rem;bottom:1rem;width:min(24rem,40vw);z-index:5;
-  border:1px solid var(--faint);box-shadow:0 4px 16px rgba(0,0,0,.25)}
-.player.docked .player-bar{display:flex;gap:.75rem;align-items:baseline;padding:.3rem .6rem;font-size:.8rem;color:var(--mut)}
-.player-bar .now-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.player-bar button{font:inherit;color:var(--mut);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
-.player-bar button:hover{color:var(--acc)}
-@media (min-width:1361px){
-  .player.docked .player-box{width:20rem;right:max(1.5rem,calc((100vw - 95rem)/2 + 1.5rem))}
-  .v-rail.above-dock{max-height:calc(100vh - 19rem)}
+/* phones: the window goes under the video, one line each */
+@media (max-width:600px){
+  .player,.wide .player{display:block}
+  .now{contain:none;display:block}
+  .now .now-list{height:6.4rem}
+  .player.all .now-list{height:40vh}
+  .now-bar [data-all]{display:block}
+  .is-now .now-sum{display:none}
+  .is-now .now-play:has(+ .now-sum){padding-bottom:.4rem}
+  .is-now:has(.now-sum){padding-bottom:0}
+  .now-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-/* no room beside the video: the highlighted outline right below it does the same job */
-@media (max-width:1000px){.upnow{display:none}}
-@media (min-width:1001px){.player-slot{max-width:66%}}
-/* what's playing: a tint on its segment and on the points made in it; the bar in the margin stays the selection */
-.seg.playing,.video .playing{background:color-mix(in srgb,var(--acc) 12%,transparent)}
-.playing summary:hover{background:none}
-.playing .time,.playing>.txt>a.ts,.playing>summary a.ts{color:var(--acc)}
+/* phones on their side: too short to pin */
+@media (max-height:500px){.vpage .player{position:static!important}}
 
 /* phones (last, so these win): one-row header with a sideways-scrolling nav, no keyboard hint (no keyboard), stacked rows */
 @media (max-width:700px){
@@ -310,8 +352,6 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
   .keys-hint{display:none}
   :is(.seg,.point) .more{margin-left:1.5rem}
 
-  .player.docked .player-box{top:0;bottom:auto;left:0;right:0;width:auto;border-width:0 0 1px}
-  .player.docked iframe{height:min(56.25vw,34vh);aspect-ratio:auto}
   [data-nav].current::before{left:-.6rem}
   .topic-row{grid-template-columns:1fr}
   .tname{grid-row:auto}

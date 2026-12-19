@@ -1,8 +1,9 @@
 ---
-// YouTube's player on a video page. Every play link (`/v/<id>/?t=<seconds>`, see `play` in lib/data.ts) to this
-// page's own video seeks it in place; one from another page loads this page and starts there. While it plays, the
-// segment and the points at that moment are highlighted. Without JS it is a plain embed.
-import type { Video } from "../lib/data";
+// YouTube's player on a video page, with a small window onto the segments under it, resting on the previous, current and
+// next ones. Every play link (`/v/<id>/?t=<seconds>`, see `play` in lib/data.ts) to this page's own video seeks it in
+// place; one from another page loads this page and starts there. The player never moves in the DOM, which would restart
+// it: "Wider" and narrow windows only change the CSS around it. Without JS it is a plain embed and a list of links.
+import { fmt, isContent, play, type Video } from "../lib/data";
 
 interface Props {
   video: Video;
@@ -11,29 +12,32 @@ const { video: v } = Astro.props;
 ---
 
 <div class="player" data-player>
-  <div class="player-top" data-anchor></div>
-  <div class="player-strip">
-  <div class="player-slot">
-    <div class="player-box">
-      <iframe
-        id="yt-player"
-        src={`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&playsinline=1&rel=0`}
-        title={v.title}
-        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div class="player-bar">
-        <a class="now-text" data-now></a>
-        <button type="button" data-top>back to video</button>
-        <button type="button" data-close aria-label="Pause and close the small player">✕</button>
-      </div>
+  <div class="player-box">
+    <iframe
+      id="yt-player"
+      src={`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&playsinline=1&rel=0`}
+      title={v.title}
+      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <div class="now">
+    <div class="now-bar">
+      <span data-pos>{v.segments.length} segments</span>
+      <button type="button" data-all aria-expanded="false">show all {v.segments.length}</button>
+      <button type="button" data-wide aria-pressed="false">wider video</button>
     </div>
-  </div>
-  <div class="upnow" hidden>
-    <span class="up-label">Prev</span><div class="seg" data-up="prev"></div>
-    <span class="up-label">Now</span><div class="seg" data-up="now"></div>
-    <span class="up-label">Next</span><div class="seg" data-up="next"></div>
-  </div>
+    <nav class="now-list" aria-label="Segments">
+      {v.segments.map((s) => (
+        <div class:list={["now-seg", { skip: !isContent(s) }]} data-start={s.start} data-end={s.end}>
+          <a class="now-play" href={play(v.id, s.start)}>
+            <span class="now-time">{fmt(s.start)}</span>
+            <span class="now-title">{s.title}</span>
+          </a>
+          {isContent(s) && <a class="now-sum" href={`#t-${s.start}`} title="Read this segment in full">{s.summary}</a>}
+        </div>
+      ))}
+    </nav>
   </div>
 </div>
 
@@ -41,101 +45,90 @@ const { video: v } = Astro.props;
   interface YTPlayer {
     seekTo(s: number, allowSeekAhead: boolean): void;
     playVideo(): void;
-    pauseVideo(): void;
     getCurrentTime(): number;
   }
-  const root = document.querySelector<HTMLElement>("[data-player]")!;
-  const slot = root.querySelector<HTMLElement>(".player-slot")!;
-  const strip = root.querySelector<HTMLElement>(".player-strip")!;
-  const anchor = root.querySelector<HTMLElement>("[data-anchor]")!; // where the player sits before it is pinned
-  const box = root.querySelector<HTMLElement>(".player-box")!;
-  const now = root.querySelector<HTMLAnchorElement>("[data-now]")!;
-  const panel = root.querySelector<HTMLElement>(".upnow")!;
-  const segs = [...document.querySelectorAll<HTMLElement>(".seg[data-start]")];
-  const points = [...document.querySelectorAll<HTMLElement>(".video [data-t]")];
-
-  const rail = document.querySelector<HTMLElement>(".v-rail .timeline");
-  const railLinks = [...(rail?.querySelectorAll<HTMLElement>("[data-seg]") ?? [])];
+  const page = document.querySelector<HTMLElement>(".vpage")!;
+  const root = page.querySelector<HTMLElement>("[data-player]")!;
+  const list = root.querySelector<HTMLElement>(".now-list")!;
+  const rows = [...list.querySelectorAll<HTMLElement>(".now-seg")];
+  const pos = root.querySelector<HTMLElement>("[data-pos]")!;
+  // lines elsewhere on the page whose timestamp lights up: the segments in full, and the digest's points
+  const segs = [...page.querySelectorAll<HTMLElement>(".seg[data-start]")];
+  const points = [...page.querySelectorAll<HTMLElement>(".point[data-t]")];
 
   let player: YTPlayer | undefined;
   let pending: number | undefined; // a moment asked for before the player was ready
   let timer = 0;
+  let cur = -1;
 
-  // Beside the video: copies of the outline's previous, current and next segments, expander included. One left open stays
-  // open as the segments move on.
-  const fill = (which: "prev" | "now" | "next", seg?: HTMLElement) => {
-    const el = panel.querySelector<HTMLElement>(`[data-up="${which}"]`)!;
-    const open = el.querySelector("details")?.open ?? el.dataset.open === "true";
-    el.dataset.open = String(open); // remembered across segments with nothing to expand (sponsor, intro)
-    const copy = seg?.firstElementChild?.cloneNode(true) as HTMLElement | undefined;
-    if (copy instanceof HTMLDetailsElement) copy.open = open;
-    if (seg && copy) {
-      const jump = Object.assign(document.createElement("a"), { className: "ol", href: `#${seg.id}`, textContent: "outline", title: "Show this in the outline" });
-      copy.querySelector(".txt")!.append(" ", jump);
-    }
-    // the row stays when there's nothing before or after, so the page below doesn't move
-    const none = Object.assign(document.createElement("div"), { className: "leaf up-none", textContent: which === "prev" ? "start of the video" : "end of the video" });
-    el.replaceChildren(copy ?? none);
+  // Rest the window on the previous segment, so it reads previous, now, next. Scrolls the list only, never the page.
+  const rest = () => {
+    const row = rows[Math.max(0, cur - 1)];
+    if (row) list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientTop;
   };
-  const fillBoth = (seg: HTMLElement) => {
-    fill("prev", segs[segs.indexOf(seg) - 1]);
-    fill("now", seg);
-    fill("next", segs[segs.indexOf(seg) + 1]);
-    panel.hidden = false;
+  const setNow = (i: number) => {
+    if (i < 0 || i === cur) return;
+    cur = i;
+    rows.forEach((r, n) => {
+      r.classList.toggle("is-now", n === i);
+      const role = { [i - 1]: "prev", [i]: "now", [i + 1]: "next" }[n];
+      if (role) r.dataset.role = role;
+      else delete r.dataset.role;
+      r.querySelector(".now-play")!.toggleAttribute("aria-current", n === i);
+    });
+    pos.textContent = `Segment ${i + 1} of ${rows.length}`;
+    rest();
   };
-  if (segs.length) fillBoth(segs[0]);
-
-  // Highlight the segment at `t`, and the digest points made during it.
-  let shown: HTMLElement | undefined;
   const show = (t: number) => {
-    const seg = segs.findLast((s) => Number(s.dataset.start) <= t);
-    if (!seg || seg === shown) return;
-    shown = seg;
-    const start = Number(seg.dataset.start), end = Number(seg.dataset.end);
-    for (const s of segs) s.classList.toggle("playing", s === seg);
+    const i = rows.findLastIndex((r) => Number(r.dataset.start) <= t);
+    if (i < 0) return;
+    setNow(i);
+    const start = Number(rows[i].dataset.start), end = Number(rows[i].dataset.end);
+    segs.forEach((s, n) => s.classList.toggle("playing", n === i));
     for (const p of points) p.classList.toggle("playing", Number(p.dataset.t) >= start && Number(p.dataset.t) < end);
-    const time = seg.querySelector(".time")?.textContent ?? "";
-    const title = seg.querySelector(".txt b")?.textContent?.replace(/\.$/, "") ?? seg.querySelector(".kind")?.textContent ?? "";
-    now.textContent = `${time} ${title}`;
-    now.href = `#${seg.id}`;
-    now.title = "Show this segment in the outline";
-    fillBoth(seg);
-    for (const a of railLinks) {
-      const on = a.dataset.seg === seg.id;
-      a.classList.toggle("active", on);
-      // keep it in view in the list without scrolling the page
-      if (on) rail!.scrollTop += a.getBoundingClientRect().top - rail!.getBoundingClientRect().top - rail!.clientHeight / 2;
-    }
   };
+  setNow(0);
 
-  // Pinned at the top while the segments scroll under it: tell the CSS how tall, so jumps land below it.
+  // Stacked layouts pin the player at the top: tell the CSS how tall it is, so jumps land below it.
   const pinned = () => {
-    const h = getComputedStyle(strip).position === "sticky" ? strip.offsetHeight : 0;
+    const h = getComputedStyle(root).position === "sticky" ? root.offsetHeight : 0;
     document.documentElement.style.setProperty("--pinned", `${h}px`);
   };
-  pinned();
-  new ResizeObserver(pinned).observe(strip);
-
-  // Dock once it has been played and its place on the page is scrolled out of view.
-  let used = false, visible = true;
-  const dock = () => {
-    const on = used && !visible;
-    root.classList.toggle("docked", on);
-    if (used) root.classList.add("played"); // full colour from the first play on
-    rail?.closest(".v-rail")!.classList.toggle("above-dock", on);
-    const top = on && matchMedia("(max-width:700px)").matches ? box.offsetHeight : 0;
-    document.documentElement.style.setProperty("--dock", `${top}px`);
+  new ResizeObserver(() => { pinned(); rest(); }).observe(root);
+  addEventListener("resize", pinned);
+  const started = () => {
+    page.classList.add("played");
+    pinned();
   };
-  new IntersectionObserver(([e]) => {
-    visible = e.intersectionRatio >= 0.6;
-    dock();
-  }, { threshold: 0.6 }).observe(slot);
-  addEventListener("resize", dock);
+
+  const all = root.querySelector<HTMLButtonElement>("[data-all]")!;
+  all.addEventListener("click", () => {
+    const on = root.classList.toggle("all");
+    all.textContent = on ? "show fewer" : `show all ${rows.length}`;
+    all.setAttribute("aria-expanded", String(on));
+    rest();
+  });
+
+  // Moving the video to or from the top reflows the text: keep the line being read where it was.
+  const wide = root.querySelector<HTMLButtonElement>("[data-wide]")!;
+  wide.addEventListener("click", () => {
+    const lines = [...page.querySelectorAll<HTMLElement>(".gist, .point, .fold > summary, .seg, .credits")];
+    const line = scrollY > 80 ? lines.find((l) => l.checkVisibility() && l.getBoundingClientRect().top >= 0) : undefined;
+    const before = line?.getBoundingClientRect().top ?? 0;
+    const on = page.classList.toggle("wide");
+    wide.textContent = on ? "smaller video" : "wider video";
+    wide.setAttribute("aria-pressed", String(on));
+    pinned();
+    if (line) {
+      const top = Math.max(before, on ? root.offsetHeight + 16 : 0);
+      scrollBy({ top: line.getBoundingClientRect().top - top, behavior: "instant" });
+    }
+    rest();
+  });
 
   const playAt = (t: number) => {
     show(t);
-    used = true;
-    dock();
+    started();
     if (!player) return void (pending = t);
     player.seekTo(t, true);
     player.playVideo();
@@ -152,21 +145,10 @@ const { video: v } = Astro.props;
     e.preventDefault();
     playAt(Number(t));
   });
-  root.querySelector("[data-close]")!.addEventListener("click", () => {
-    player?.pauseVideo();
-    used = false;
-    dock();
-  });
-  root.querySelector("[data-top]")!.addEventListener("click", () => toPlayer("smooth"));
 
-  const toPlayer = (behavior: ScrollBehavior) => scrollTo({ top: anchor.getBoundingClientRect().top + scrollY, behavior });
-
-  // Arriving from a play link elsewhere: straight to the video, past the summary.
+  // Arriving from a play link elsewhere
   const from = new URLSearchParams(location.search).get("t");
-  if (from && Number.isFinite(Number(from))) {
-    if (!location.hash) toPlayer("instant");
-    playAt(Number(from));
-  }
+  if (from && Number.isFinite(Number(from))) playAt(Number(from));
 
   const w = window as unknown as { YT: any; onYouTubeIframeAPIReady: () => void };
   w.onYouTubeIframeAPIReady = () => {
@@ -179,8 +161,7 @@ const { video: v } = Astro.props;
         onStateChange: ({ data }: { data: number }) => {
           clearInterval(timer);
           if (data !== 1) return; // playing
-          used = true;
-          dock();
+          started();
           timer = window.setInterval(() => show(p.getCurrentTime()), 500);
         },
       },
