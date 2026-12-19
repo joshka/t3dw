@@ -56,18 +56,18 @@ const chips = titleLink === "video" ? topTopics(v) : [];
     d?.points.map((p) => {
       const line = (
         <span class="txt">
+          {p.t !== null ? <a class="time" href={play(v.id, p.t)}>{fmt(p.t)}</a> : <span class="time" />}
           <b set:html={p.lead} /> <Fragment set:html={playLinks(p.text)} />
-          {p.t !== null && <a class="ts" href={play(v.id, p.t)}>{fmt(p.t)}</a>}
           {p.t !== null && <a class="ol" href={outline(p.t)} title="Read around this in the outline">outline</a>}
         </span>
       );
       return p.detail ? (
-        <details data-t={p.t}>
+        <details class="point" data-t={p.t}>
           <summary>{line}</summary>
           <div class="more" set:html={playLinks(marked.parse(p.detail, { async: false }))} />
         </details>
       ) : (
-        <div class="leaf" data-t={p.t}>{line}</div>
+        <div class="leaf point" data-t={p.t}>{line}</div>
       );
     })
   }

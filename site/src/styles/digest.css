@@ -109,12 +109,12 @@ footer.site{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--faint);c
 h3.section{font-size:1rem;font-weight:650;margin:2.5rem 0 .2rem;color:var(--fg)}
 section.video:first-of-type h2{margin-top:1.25rem}
 
-/* segments: time first so the eye can run down the left edge; title bright, summary dimmer */
+/* segments and digest points: time first so the eye can run down the left edge; title bright, summary dimmer */
 /* the time hangs in its own column: wrapped lines and the expanded detail start under the title, not under the time */
-.seg .txt{padding-left:3em;text-indent:-3em}
-.seg .time{font-size:.8em;color:var(--mut);font-variant-numeric:tabular-nums;display:inline-block;min-width:3.75em;text-indent:0}
-.seg .more{margin-left:4.3rem}
-.seg .time:hover{color:var(--acc)}
+:is(.seg,.point) .txt{padding-left:3em;text-indent:-3em}
+:is(.seg,.point) .time{font-size:.8em;color:var(--mut);font-variant-numeric:tabular-nums;display:inline-block;min-width:3.75em;text-indent:0}
+:is(.seg,.point) .more{margin-left:4.3rem}
+:is(.seg,.point) a.time:hover{color:var(--acc)}
 .kind{font-size:.72em;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);border:1px solid var(--faint);border-radius:3px;padding:0 .3em;margin-right:.2em;vertical-align:1px}
 .seg.skip .txt{color:var(--mut)}
 .claims{list-style:none;padding:0!important;margin:.3rem 0}
@@ -295,7 +295,7 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
   header.site nav::-webkit-scrollbar{display:none}
   header.site nav.scrolled{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent)}
   .keys-hint{display:none}
-  .seg .more{margin-left:1.5rem}
+  :is(.seg,.point) .more{margin-left:1.5rem}
   .up-label{font-size:.72rem}
   .player.docked .player-box{top:0;bottom:auto;left:0;right:0;width:auto;border-width:0 0 1px}
   .player.docked iframe{height:min(56.25vw,34vh);aspect-ratio:auto}
