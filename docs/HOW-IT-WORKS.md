@@ -117,7 +117,7 @@ Regexes from `data/phrases.yaml` ("peace nerds", "I was wrong", ...) run over ev
 - `site/src/lib/data.ts` loads and joins everything in `data/`. Pages never read files themselves.
 - Pages:
   - `/`: the feed, grouped by month with a timeline rail (loads in two parts, see below)
-  - `/v/<id>/`: the digest plus the full segment outline
+  - `/v/<id>/`: the digest, the full segment outline (folded), and the YouTube player beside them, which every timestamp on the site plays in (`/v/<id>/?t=<seconds>`)
   - `/topics/` and `/topics/<slug>/`: the arc paragraph, then every dated moment
   - `/topics/` is grouped by company, then theme (`group:` in topics.yaml)
   - `/phrases/`: catchphrases, his most-used words and the swear jar

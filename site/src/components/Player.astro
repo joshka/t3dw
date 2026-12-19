@@ -1,0 +1,243 @@
+---
+// YouTube's player on a video page, with a small window onto the segments under it, resting on the previous, current and
+// next ones. Every play link (`/v/<id>/?t=<seconds>`, see `play` in lib/data.ts) to this page's own video seeks it in
+// place; one from another page loads this page and starts there. Nothing loads from YouTube but a still until something
+// is played. From then on the player never moves in the DOM, which would restart it: "Wider" and narrow windows only change
+// the CSS around it. Without JS the still links to YouTube.
+import { fmt, isContent, play, type Video } from "../lib/data";
+
+interface Props {
+  video: Video;
+}
+const { video: v } = Astro.props;
+---
+
+<div class="player" data-player>
+  <div class="player-box" data-video={v.id} data-title={v.title}>
+    <a class="poster" href={v.url} aria-label={`Play ${v.title}`}>
+      <img src={`https://i.ytimg.com/vi/${v.id}/hq720.jpg`} alt="" width="1280" height="720" referrerpolicy="no-referrer" />
+      <span class="poster-play" aria-hidden="true">▶&#xFE0E;</span>
+    </a>
+  </div>
+  <div class="now">
+    <div class="now-bar">
+      <span data-pos>{v.segments.length} segments</span>
+      <button type="button" data-copy title="Copy a link that plays from this moment" hidden>copy link</button>
+      <button type="button" data-all aria-expanded="false">show all {v.segments.length}</button>
+      <button type="button" data-wide aria-pressed="false">wider video</button>
+    </div>
+    <nav class="now-list" aria-label="Segments">
+      {v.segments.map((s) => (
+        <div class:list={["now-seg", { skip: !isContent(s) }]} data-start={s.start} data-end={s.end}>
+          <a class="now-play" href={play(v.id, s.start)}>
+            <span class="now-time">{fmt(s.start)}</span>
+            <span class="now-title">{s.title}</span>
+          </a>
+          {isContent(s) && <a class="now-sum" href={`#t-${s.start}`} title="Read this segment in full">{s.summary}</a>}
+        </div>
+      ))}
+    </nav>
+  </div>
+</div>
+
+<script>
+  interface YTPlayer {
+    seekTo(s: number, allowSeekAhead: boolean): void;
+    playVideo(): void;
+    pauseVideo(): void;
+    getPlayerState(): number; // 1 is playing
+    getCurrentTime(): number;
+  }
+  const page = document.querySelector<HTMLElement>(".vpage")!;
+  const root = page.querySelector<HTMLElement>("[data-player]")!;
+  const list = root.querySelector<HTMLElement>(".now-list")!;
+  const rows = [...list.querySelectorAll<HTMLElement>(".now-seg")];
+  const pos = root.querySelector<HTMLElement>("[data-pos]")!;
+  // lines elsewhere on the page whose timestamp lights up: the segments in full, and the digest's points
+  const segs = [...page.querySelectorAll<HTMLElement>(".seg[data-start]")];
+  const points = [...page.querySelectorAll<HTMLElement>(".point[data-t]")];
+
+  const box = root.querySelector<HTMLElement>(".player-box")!;
+
+  let player: YTPlayer | undefined; // once ready
+  let iframe: HTMLIFrameElement | undefined; // once something has been played
+  let pending: number | undefined; // a moment asked for while the player was loading
+  let at = 0; // the last moment shown
+  let timer = 0;
+  let cur = -1;
+
+  // Rest the window on the previous segment, so it reads previous, now, next. Scrolls the list only, never the page.
+  const rest = () => {
+    const row = rows[Math.max(0, cur - 1)];
+    if (row) list.scrollTop += row.getBoundingClientRect().top - list.getBoundingClientRect().top - list.clientTop;
+  };
+  const setNow = (i: number) => {
+    if (i < 0 || i === cur) return;
+    cur = i;
+    rows.forEach((r, n) => {
+      r.classList.toggle("is-now", n === i);
+      const role = { [i - 1]: "prev", [i]: "now", [i + 1]: "next" }[n];
+      if (role) r.dataset.role = role;
+      else delete r.dataset.role;
+      r.querySelector(".now-play")!.toggleAttribute("aria-current", n === i);
+    });
+    pos.textContent = `${i + 1} of ${rows.length}`;
+    rest();
+  };
+  const show = (t: number) => {
+    const i = rows.findLastIndex((r) => Number(r.dataset.start) <= t);
+    if (i < 0) return;
+    at = t;
+    const start = Number(rows[i].dataset.start), end = Number(rows[i].dataset.end);
+    rows[i].style.setProperty("--done", `${Math.min(100, ((t - start) / (end - start)) * 100)}%`);
+    if (i === cur) return;
+    setNow(i);
+    segs.forEach((s, n) => s.classList.toggle("playing", n === i));
+    for (const p of points) p.classList.toggle("playing", Number(p.dataset.t) >= start && Number(p.dataset.t) < end);
+  };
+
+  // Stacked layouts pin the player at the top: tell the CSS how tall it is, so jumps land below it.
+  const pinned = () => {
+    const h = getComputedStyle(root).position === "sticky" ? root.offsetHeight : 0;
+    document.documentElement.style.setProperty("--pinned", `${h}px`);
+  };
+  new ResizeObserver(() => { pinned(); rest(); }).observe(root);
+  addEventListener("resize", pinned);
+  const started = () => {
+    page.classList.add("played");
+    copy.hidden = false;
+    pinned();
+  };
+
+  const all = root.querySelector<HTMLButtonElement>("[data-all]")!;
+  all.addEventListener("click", () => {
+    const on = root.classList.toggle("all");
+    all.textContent = on ? "show fewer" : `show all ${rows.length}`;
+    all.setAttribute("aria-expanded", String(on));
+    rest();
+  });
+
+  // Moving the video to or from the top reflows the text: keep the line being read where it was.
+  const wide = root.querySelector<HTMLButtonElement>("[data-wide]")!;
+  wide.addEventListener("click", () => {
+    const lines = [...page.querySelectorAll<HTMLElement>(".gist, .point, .fold > summary, .seg, .credits")];
+    const line = scrollY > 80 ? lines.find((l) => l.checkVisibility() && l.getBoundingClientRect().top >= 0) : undefined;
+    const before = line?.getBoundingClientRect().top ?? 0;
+    const on = page.classList.toggle("wide");
+    wide.textContent = on ? "smaller video" : "wider video";
+    wide.setAttribute("aria-pressed", String(on));
+    pinned();
+    if (line) {
+      const top = Math.max(before, on ? root.offsetHeight + 16 : 0);
+      scrollBy({ top: line.getBoundingClientRect().top - top, behavior: "instant" });
+    }
+    rest();
+  });
+
+  // The address others can open, not this one: no #segment, and the second it has reached.
+  const copy = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+  let copied = 0;
+  copy.addEventListener("click", async () => {
+    const link = `${location.origin}${location.pathname}?t=${Math.floor(player?.getCurrentTime() ?? at)}`;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(link);
+    } catch {
+      // no clipboard API on plain http (a preview on the local network)
+      const field = Object.assign(document.createElement("textarea"), { value: link });
+      document.body.append(field);
+      field.select();
+      ok = document.execCommand("copy");
+      field.remove();
+      copy.focus();
+    }
+    copy.textContent = ok ? "copied" : "couldn't copy";
+    clearTimeout(copied);
+    copied = window.setTimeout(() => (copy.textContent = "copy link"), 1500);
+  });
+
+  const playAt = (t: number) => {
+    show(t);
+    started();
+    if (!iframe) return load(t);
+    if (!player) return void (pending = t);
+    player.seekTo(t, true);
+    player.playVideo();
+  };
+
+  document.addEventListener("click", (e) => {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!a) return;
+    const url = new URL(a.href);
+    const t = url.searchParams.get("t");
+    // an in-page #link inherits this page's ?t=, but it means jump, not play
+    if (t === null || url.hash || url.origin !== location.origin || url.pathname !== location.pathname) return;
+    e.preventDefault();
+    playAt(Number(t));
+  });
+
+  // The first play swaps the still for YouTube's player, already starting at `t`.
+  const load = (t: number) => {
+    const { video, title } = box.dataset;
+    const q = new URLSearchParams({ enablejsapi: "1", playsinline: "1", rel: "0", autoplay: "1", start: String(Math.floor(t)) });
+    iframe = Object.assign(document.createElement("iframe"), {
+      id: "yt-player",
+      src: `https://www.youtube-nocookie.com/embed/${video}?${q}`,
+      title,
+      allow: "autoplay; encrypted-media; picture-in-picture; fullscreen",
+      allowFullscreen: true,
+      referrerPolicy: "strict-origin-when-cross-origin",
+    });
+    const focused = box.querySelector(":focus-visible");
+    box.replaceChildren(iframe);
+    if (focused) all.focus({ preventScroll: true }); // the still had it; don't drop a keyboard user at the top of the page
+    const w = window as unknown as { YT: any; onYouTubeIframeAPIReady: () => void };
+    w.onYouTubeIframeAPIReady = () => {
+      const p = new w.YT.Player("yt-player", {
+        events: {
+          onReady: () => {
+            player = p;
+            if (pending !== undefined) playAt(pending);
+          },
+          onStateChange: ({ data }: { data: number }) => {
+            clearInterval(timer);
+            // A click on the video leaves the keyboard inside YouTube's page, where j/k do nothing: take it back. Someone who
+            // tabbed in is using its controls, so only when the pointer is on it.
+            if ((data === 1 || data === 2) && document.activeElement === iframe && box.matches(":hover") && !document.fullscreenElement) iframe!.blur();
+            if (data !== 1) return; // playing
+            show(p.getCurrentTime());
+            timer = window.setInterval(() => show(p.getCurrentTime()), 500);
+          },
+        },
+      });
+    };
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.append(api);
+  };
+  box.querySelector(".poster")!.addEventListener("click", (e) => {
+    const { button, metaKey, ctrlKey, shiftKey, altKey } = e as MouseEvent;
+    if (button || metaKey || ctrlKey || shiftKey || altKey) return;
+    e.preventDefault();
+    playAt(0);
+  });
+
+  // p plays and pauses, [ and ] go to the previous and next segment
+  addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName ?? "")) return;
+    if (e.key === "p") {
+      if (!iframe) playAt(0);
+      else if (player?.getPlayerState() === 1) player.pauseVideo();
+      else player?.playVideo();
+    } else if (e.key === "[" || e.key === "]") {
+      const row = rows[cur + (e.key === "]" ? 1 : -1)];
+      if (row) playAt(Number(row.dataset.start));
+    } else return;
+    e.preventDefault();
+  });
+
+  // Arriving from a play link elsewhere
+  const from = new URLSearchParams(location.search).get("t");
+  if (from && Number.isFinite(Number(from))) playAt(Number(from));
+</script>

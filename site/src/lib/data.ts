@@ -65,6 +65,23 @@ export const relatedTo = (key: string) => (related[key] ?? []).map((r) => byKey.
 
 export const isContent = (s: Segment) => !["sponsor", "intro", "outro"].includes(s.kind);
 
+/** Videos that share the most related moments with this one, strongest first. */
+export const relatedVideos = (v: Video, n = 6) => {
+  const score = new Map<Video, number>();
+  for (const s of v.segments) for (const r of related[s.key] ?? []) {
+    const other = byKey.get(r.key)?.video;
+    if (other && other !== v) score.set(other, (score.get(other) ?? 0) + r.score);
+  }
+  return [...score].sort((a, b) => b[1] - a[1]).slice(0, n).map(([video]) => video);
+};
+
+/** The topics a video spends the most time on, longest first. */
+export const topTopics = (v: Video, n = 4) => {
+  const time = new Map<string, number>();
+  for (const s of v.segments.filter(isContent)) for (const t of s.topics) time.set(t, (time.get(t) ?? 0) + s.end - s.start);
+  return [...time].sort((a, b) => b[1] - a[1]).slice(0, n).flatMap(([slug]) => topics.find((t) => t.slug === slug) ?? []);
+};
+
 /** Every content segment tagged with a topic, oldest video first so arcs read forwards in time. */
 export const topicTimeline = (slug: string) => {
   // a derived topic (from: in topics.yaml) gathers its source topics' segments, as pipeline/common.ts inTopic does
@@ -79,7 +96,10 @@ export const fmt = (t: number) => {
   const h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = String(t % 60).padStart(2, "0");
   return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
 };
-export const yt = (id: string, t: number) => `https://youtu.be/${id}?t=${t}`;
+/** A play link: the video's page, with its player starting at that second (see components/Player.astro). */
+export const play = (id: string, t: number) => href(`/v/${id}/?t=${t}`);
+/** Digest text links moments as youtu.be/<id>?t=<s>; play those on the site too. */
+export const playLinks = (html: string) => html.replace(/https:\/\/youtu\.be\/([\w-]{11})\?t=(\d+)/g, (_, id, t) => play(id, Number(t)));
 /** "Sep 22", or "Sep 22, 2025" for a year before the latest video's, so dated lists read right across years. `year: false` where the page already shows it. */
 export const shortDate = (d: string, { year = d.slice(0, 4) < latestYear } = {}) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", ...(year && { year: "numeric" }), timeZone: "UTC" });
