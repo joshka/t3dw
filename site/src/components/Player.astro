@@ -108,6 +108,7 @@ const { video: v } = Astro.props;
   const dock = () => {
     const on = used && !visible;
     root.classList.toggle("docked", on);
+    if (used) root.classList.add("played"); // full colour from the first play on
     rail?.closest(".v-rail")!.classList.toggle("above-dock", on);
     const top = on && matchMedia("(max-width:700px)").matches ? box.offsetHeight : 0;
     document.documentElement.style.setProperty("--dock", `${top}px`);

@@ -222,15 +222,20 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
 .stake{display:block;color:var(--mut);font-size:.82rem}
 .sponsors .month{margin-top:2rem}
 
-/* player on a video page: under the summary, as wide as the content column. Once it has
+/* player on a video page: between the digest and the segments, as wide as the content column. Once it has
    played and is scrolled away it docks (fixed, so the iframe never moves in the DOM and keeps playing):
    bottom right, or along the top on phones. */
-.player{margin:0 0 1.5rem}
+.player{margin:2.5rem 0 0}
 .player-slot{aspect-ratio:16/9}
 /* phones on their side: the whole picture fits the screen */
 @media (max-height:500px){.player-slot{max-width:calc(90vh*16/9)}}
-/* containment would trap the docked (fixed) player inside the digest */
-section.video>.v-body:has(.player){content-visibility:visible}
+/* thumbnails are made to shout; muted until hovered or played, so the text stays the brightest thing on the page */
+.player iframe{transition:filter .2s}
+.player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.7) brightness(1.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}}
+:root[data-theme="dark"] .player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}
+/* one digest on the page, above the player: lay it out in full, or a jump to the player lands in the wrong place */
+body:has(.player) section.video>.v-body{content-visibility:visible}
 /* the rail: every segment (its own scroll, so long videos don't push the rest away), related videos, topics */
 .v-rail{position:sticky;top:1.5rem;max-height:calc(100vh - 3rem);overflow-y:auto;scrollbar-width:thin;font-size:.8rem}
 .v-rail .timeline{position:relative;top:0;max-height:45vh}

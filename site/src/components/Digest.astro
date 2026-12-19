@@ -52,8 +52,6 @@ const chips = titleLink === "video" ? topTopics(v) : [];
     ))
   }
   {d && <p class="gist">{d.summary}</p>}
-  {/* the player, on a video's own page: after the summary, which is the point of the site, and before the points it plays */}
-  <slot />
   {
     d?.points.map((p) => {
       const line = (
