@@ -87,11 +87,12 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - The video starts small. "Wider video" puts it across the top with the segments beside it, pinned while the text scrolls under. Only CSS changes: moving the player in the page would restart it.
 - The segments in full are folded behind one line at the end of the points, and open when a link points into them.
 - Say each thing once. What's playing is highlighted in the segment window only; in the text just its timestamp turns blue. The bar in the margin is the keyboard selection, not playback.
-- Thumbnails are made to shout, so the player is muted in colour until hovered or played.
+- Nothing is "now" until something plays. Until then the player is a still, muted in colour because thumbnails are made to shout, and nothing else loads from YouTube.
 - Under 960px there is one column: the player comes after the points and, once played, stays in view at the bottom or top of the window.
 
 ## Keyboard
 
+- On a video page, `p` plays and pauses, and `[`/`]` play the previous or next segment.
 - `j`/`k` move between videos. The selected video gets a blue bar in the left margin and scrolls to the top.
 - `o` or Enter expands or collapses every point in the selected video. `O` does the whole page. `?` shows the keys.
 - Clicking inside a video also selects it, so the keys carry on from wherever you clicked.

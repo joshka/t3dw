@@ -16,9 +16,9 @@ const mentions = mentionsIn(video);
 
 <Base title={video.title} description={video.digest?.tldr} image={`/og/v/${video.id}.png`} published={video.date}>
   <p class="crumbs">
-    {newer ? <a href={href(`/v/${newer.id}/`)}>← newer</a> : <span />}
-    <a href={href("/")}>all videos</a>
-    {older ? <a href={href(`/v/${older.id}/`)}>older →</a> : <span />}
+    <a class="crumb-all" href={href("/")}>all videos</a>
+    {newer && <a href={href(`/v/${newer.id}/`)} title={`Newer: ${newer.title}`}>← {newer.title}</a>}
+    {older && <a href={href(`/v/${older.id}/`)} title={`Older: ${older.title}`}>{older.title} →</a>}
   </p>
   {/* Reading on the left, watching on the right. Wider video and narrow windows stack the same parts (digest.css, "video page") */}
   <div class="vpage">
@@ -73,4 +73,5 @@ const mentions = mentionsIn(video);
       )}
     </div>
   </div>
+  <Fragment slot="keys"> · <b>p</b> play/pause · <b>[</b> previous, <b>]</b> next segment</Fragment>
 </Base>

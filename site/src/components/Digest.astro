@@ -66,7 +66,7 @@ const chips = part ? [] : topTopics(v);
           <span class="txt">
             {p.t !== null ? <a class="time" href={play(v.id, p.t)}>{fmt(p.t)}</a> : <span class="time" />}
             <b set:html={p.lead} /> <Fragment set:html={playLinks(p.text)} />
-            {p.t !== null && <a class="ol" href={outline(p.t)} title="Read around this in the outline">outline</a>}
+            {p.t !== null && <a class="ol" href={outline(p.t)} title="Read this part of the video in full">read more</a>}
           </span>
         );
         return p.detail ? (

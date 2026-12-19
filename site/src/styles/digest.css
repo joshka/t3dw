@@ -111,7 +111,9 @@ header.site nav a[aria-current]{color:var(--fg)}
 .keys-hint{margin-left:auto;color:var(--mut);font-size:.78rem}
 .keys-hint b{color:var(--fg2);font-weight:600}
 footer.site{margin-top:4rem;padding-top:1rem;border-top:1px solid var(--faint);color:var(--mut);font-size:.8rem;max-width:52rem}
-.crumbs{display:flex;justify-content:space-between;font-size:.85rem;margin:0 0 .5rem}
+.crumbs{display:flex;gap:1.5rem;font-size:.85rem;margin:0 0 .5rem}
+.crumbs a:not(.crumb-all){min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb-all{flex:none;margin-right:auto}
 .crumbs a{color:var(--mut)}
 h3.section{font-size:1rem;font-weight:650;margin:2.5rem 0 .2rem;color:var(--fg)}
 section.video:first-of-type h2{margin-top:1.25rem}
@@ -198,7 +200,7 @@ footer.site a{color:var(--mut);text-decoration:underline}
 .topic-chips{font-size:.78rem;color:var(--mut);margin:-.65rem 0 .9rem}
 .topic-chips a{color:var(--mut)}
 .topic-chips a:hover{color:var(--acc)}
-/* outline link after a point's timestamp: same size and colour as the timestamp, a sibling of it */
+/* "read more" link after a point's timestamp: same size and colour as the timestamp, a sibling of it */
 a.ol{font-size:.76em;color:var(--mut);white-space:nowrap;margin-left:.5em}
 a.ol:hover{color:var(--acc);text-decoration:none}
 /* shown on demand so point lines stay short: on hover, or once the point is opened (which also covers touch) */
@@ -245,12 +247,15 @@ body:has(.vpage) main{max-width:none}
 .v-side-in{position:sticky;top:1rem;max-height:calc(100vh - 2rem);display:flex;flex-direction:column}
 .player{flex:none}
 .player-box{aspect-ratio:16/9;background:#000}
-.player-box iframe{display:block;width:100%;height:100%;border:0}
-/* thumbnails are made to shout; muted until hovered or played, so the text stays the brightest thing on the page */
-.player iframe{transition:filter .2s}
-.vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.7) brightness(1.1)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}}
-:root[data-theme="dark"] .vpage:not(.played) .player-box:not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.75) brightness(.5)}
+.player-box iframe,.poster,.poster img{display:block;width:100%;height:100%;border:0}
+.poster{position:relative}
+.poster-play{position:absolute;inset:0;margin:auto;width:4rem;height:2.6rem;display:grid;place-items:center;border-radius:8px;background:rgba(0,0,0,.7);color:#fff;font-size:1.1rem}
+.poster:hover .poster-play{background:var(--acc);color:var(--bg)}
+/* thumbnails are made to shout; muted until hovered, so the text stays the brightest thing on the page */
+.poster img{object-fit:cover;transition:filter .2s}
+.poster:not(:hover):not(:focus-visible) img{filter:saturate(.45) contrast(.7) brightness(1.1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .poster:not(:hover):not(:focus-visible) img{filter:saturate(.45) contrast(.75) brightness(.5)}}
+:root[data-theme="dark"] .poster:not(:hover):not(:focus-visible) img{filter:saturate(.45) contrast(.75) brightness(.5)}
 
 /* the segment window: previous, now and next at rest, with a sliver of the one after to show it scrolls */
 .now-bar{display:flex;gap:1rem;font-size:.78rem;color:var(--mut);padding:.4rem 0 .3rem}
@@ -265,9 +270,10 @@ body:has(.vpage) main{max-width:none}
 .now-seg[data-role="prev"] .now-play::after{content:"prev"}
 .now-seg[data-role="now"] .now-play::after{content:"now"}
 .now-seg[data-role="next"] .now-play::after{content:"next"}
-.now-seg.skip .now-title{color:var(--mut)}
+.now-seg.skip:not(.is-now) .now-title{color:var(--mut)}
 .now-sum{display:none}
-.is-now{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.is-now{position:relative;background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.is-now::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:var(--done,0);background:var(--acc)} /* how far through it */
 .is-now .now-play{color:var(--fg)}
 .is-now .now-title{font-weight:600}
 .is-now .now-play:hover{background:none}
