@@ -229,10 +229,12 @@ summary:hover a.ol,details[open]>summary a.ol,summary a.ol:focus{opacity:1}
    the end of main; the height cap leaves room for the segments, and the shadow hides the selection bar passing behind */
 .player{display:contents}
 .player-top{margin-top:2.5rem}
-.player-slot{aspect-ratio:16/9;width:100%;max-height:62vh;position:sticky;top:0;z-index:4;box-shadow:-1rem 0 var(--bg)}
+/* the strip spans the column so segments never show beside the video; the video takes under half the window's height */
+.player-strip{position:sticky;top:0;z-index:4;display:flex;gap:1.5rem;background:var(--bg);box-shadow:-1rem 0 var(--bg);border-bottom:1px solid var(--faint)}
+.player-slot{flex:none;aspect-ratio:16/9;width:min(100%,calc(42vh*16/9))}
 .seg[data-start]{scroll-margin-top:calc(.75rem + var(--pinned, 0px))}
 /* phones on their side: too short to pin */
-@media (max-height:500px){.player-slot{position:static;max-height:90vh}}
+@media (max-height:500px){.player-strip{position:static}.player-slot{width:min(100%,calc(90vh*16/9))}}
 /* thumbnails are made to shout; muted until hovered or played, so the text stays the brightest thing on the page */
 .player iframe{transition:filter .2s}
 .player:not(.played):not(:hover):not(:focus-within) iframe{filter:saturate(.45) contrast(.7) brightness(1.1)}
@@ -250,7 +252,7 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
 .rail-list a{color:var(--fg2)}
 .rail-list a:hover{color:var(--acc)}
 .rail-date{color:var(--mut);white-space:nowrap}
-/* narrower windows: related videos and topics go below, and previous/now/next under the video stands in for the list */
+/* narrower windows: related videos and topics go below */
 @media (max-width:1360px){
   .rail:has(.v-rail){display:block;margin-top:2.5rem}
   .v-rail{position:static;max-height:none;font-size:.9rem}
@@ -261,12 +263,14 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
 .player-box iframe{display:block;width:100%;height:100%;border:0;background:#000}
 .player.docked iframe{height:auto;aspect-ratio:16/9}
 .player-bar{display:none}
-/* the previous, current and next segments under it: one clipped line each until opened, so what's below never shifts as they change */
-.upnow:not([hidden]){display:grid;grid-template-columns:3.2rem minmax(0,1fr);align-items:baseline;margin:.5rem 0 0}
-.up-label{font-size:.78rem;color:var(--mut)}
+/* previous, now and next in the space beside it: one clipped line for the neighbours, the whole summary for now. Opened
+   ones scroll inside the strip, so its height never changes */
+.upnow{flex:1;min-width:0;contain:size;overflow-y:auto;scrollbar-width:thin;font-size:.92rem}
+.up-label:not(:first-child){margin-top:.7rem}
+.up-label{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
 .upnow .txt{min-width:0}
 .upnow details:not([open])>summary,.upnow .leaf{grid-template-columns:1.25rem minmax(0,1fr)}
-.upnow details:not([open]) .txt,.upnow .leaf .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnow [data-up]:not([data-up="now"]) details:not([open]) .txt,.upnow .leaf .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .upnow [data-up]:not([data-up="now"]) .txt,.upnow [data-up]:not([data-up="now"]) .txt b{color:var(--mut)}
 .up-none{color:var(--mut)}
 .player.docked .player-box{position:fixed;height:auto;right:1rem;bottom:1rem;width:min(24rem,40vw);z-index:5;
@@ -276,10 +280,11 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
 .player-bar button{font:inherit;color:var(--mut);background:none;border:0;padding:0;cursor:pointer;white-space:nowrap}
 .player-bar button:hover{color:var(--acc)}
 @media (min-width:1361px){
-  .player .upnow:not([hidden]){display:none}
   .player.docked .player-box{width:20rem;right:max(1.5rem,calc((100vw - 95rem)/2 + 1.5rem))}
   .v-rail.above-dock{max-height:calc(100vh - 19rem)}
 }
+/* no room beside the video: the highlighted outline right below it does the same job */
+@media (max-width:1000px){.upnow{display:none}}
 /* what's playing: a tint on its segment and on the points made in it; the bar in the margin stays the selection */
 .seg.playing,.video .playing{background:color-mix(in srgb,var(--acc) 12%,transparent)}
 .playing summary:hover{background:none}
@@ -296,7 +301,7 @@ body:has(.player) section.video>.v-body{content-visibility:visible}
   header.site nav.scrolled{-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent)}
   .keys-hint{display:none}
   :is(.seg,.point) .more{margin-left:1.5rem}
-  .up-label{font-size:.72rem}
+
   .player.docked .player-box{top:0;bottom:auto;left:0;right:0;width:auto;border-width:0 0 1px}
   .player.docked iframe{height:min(56.25vw,34vh);aspect-ratio:auto}
   [data-nav].current::before{left:-.6rem}

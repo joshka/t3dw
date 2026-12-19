@@ -12,6 +12,7 @@ const { video: v } = Astro.props;
 
 <div class="player" data-player>
   <div class="player-top" data-anchor></div>
+  <div class="player-strip">
   <div class="player-slot">
     <div class="player-box">
       <iframe
@@ -33,6 +34,7 @@ const { video: v } = Astro.props;
     <span class="up-label">Now</span><div class="seg" data-up="now"></div>
     <span class="up-label">Next</span><div class="seg" data-up="next"></div>
   </div>
+  </div>
 </div>
 
 <script>
@@ -44,6 +46,7 @@ const { video: v } = Astro.props;
   }
   const root = document.querySelector<HTMLElement>("[data-player]")!;
   const slot = root.querySelector<HTMLElement>(".player-slot")!;
+  const strip = root.querySelector<HTMLElement>(".player-strip")!;
   const anchor = root.querySelector<HTMLElement>("[data-anchor]")!; // where the player sits before it is pinned
   const box = root.querySelector<HTMLElement>(".player-box")!;
   const now = root.querySelector<HTMLAnchorElement>("[data-now]")!;
@@ -58,7 +61,7 @@ const { video: v } = Astro.props;
   let pending: number | undefined; // a moment asked for before the player was ready
   let timer = 0;
 
-  // Under the video: copies of the outline's previous, current and next segments, expander included. One left open stays
+  // Beside the video: copies of the outline's previous, current and next segments, expander included. One left open stays
   // open as the segments move on.
   const fill = (which: "prev" | "now" | "next", seg?: HTMLElement) => {
     const el = panel.querySelector<HTMLElement>(`[data-up="${which}"]`)!;
@@ -107,11 +110,11 @@ const { video: v } = Astro.props;
 
   // Pinned at the top while the segments scroll under it: tell the CSS how tall, so jumps land below it.
   const pinned = () => {
-    const h = getComputedStyle(slot).position === "sticky" ? slot.offsetHeight : 0;
+    const h = getComputedStyle(strip).position === "sticky" ? strip.offsetHeight : 0;
     document.documentElement.style.setProperty("--pinned", `${h}px`);
   };
   pinned();
-  new ResizeObserver(pinned).observe(slot);
+  new ResizeObserver(pinned).observe(strip);
 
   // Dock once it has been played and its place on the page is scrolled out of view.
   let used = false, visible = true;
@@ -124,9 +127,9 @@ const { video: v } = Astro.props;
     document.documentElement.style.setProperty("--dock", `${top}px`);
   };
   new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
+    visible = e.intersectionRatio >= 0.6;
     dock();
-  }, { threshold: 0.25 }).observe(slot);
+  }, { threshold: 0.6 }).observe(slot);
   addEventListener("resize", dock);
 
   const playAt = (t: number) => {
