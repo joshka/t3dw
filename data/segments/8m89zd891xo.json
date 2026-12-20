@@ -1,0 +1,602 @@
+{
+  "video": {
+    "id": "8m89zd891xo",
+    "title": "Everything I Hate About T3 Code",
+    "url": "https://youtu.be/8m89zd891xo",
+    "date": "2026-12-20",
+    "duration": 3090,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introduction and sponsors"
+      },
+      {
+        "start": 96,
+        "title": "AI code review pipeline"
+      },
+      {
+        "start": 205,
+        "title": "Voice input limitations"
+      },
+      {
+        "start": 464,
+        "title": "Thread orchestration issues"
+      },
+      {
+        "start": 812,
+        "title": "Teams and collaboration"
+      },
+      {
+        "start": 1278,
+        "title": "Decentralization challenges"
+      },
+      {
+        "start": 1522,
+        "title": "Computer use integration"
+      },
+      {
+        "start": 1755,
+        "title": "Mobile app and Apple"
+      },
+      {
+        "start": 2166,
+        "title": "GitHub dependency issues"
+      },
+      {
+        "start": 2552,
+        "title": "Cloud sandboxes and wrap-up"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 91,
+      "title": "T3 Code milestones and video premise",
+      "summary": "T3 Code has over 1,500 contributors and just passed 100,000 GitHub stars. Theo says others reviewing it have been too kind, so he will list everything he thinks T3 Code is bad at.",
+      "kind": "intro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 22,
+          "text": "T3 Code has passed 100,000 stars on GitHub with over 1,500 contributors.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 91,
+      "end": 203,
+      "title": "Macroscope sponsor read",
+      "summary": "The T3 Code team merges 150 to 400 PRs a day and uses Macroscope for AI code review. They added a custom UI consistency agent as a markdown file with its own model, file patterns, tools and per-run spend limits.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "Macroscope",
+        "T3 Code",
+        "GPT-6.1 Sol"
+      ],
+      "claims": [
+        {
+          "t": 91,
+          "text": "T3 Code merges between 150 and 400 pull requests a day.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 203,
+      "end": 361,
+      "title": "Local voice input is weak",
+      "summary": "T3 Code added voice dictation that runs on your own machine, which handles grammar poorly and lacks live transcription. Matching Claude Code and Codex voice modes would need a paid cloud tier and a team member who cares about voice.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Maria",
+        "Superwhisper",
+        "Wispr Flow"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "A real two-way voice mode would require T3 Code to run paid cloud infrastructure.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 361,
+      "end": 452,
+      "title": "Why T3 Code won't borrow harness voice APIs",
+      "summary": "Using a Codex auth token to hit private voice endpoints would risk bans, so T3 Code follows every harness's terms of service. Theo says no one has been banned for legitimately using a supported harness in T3 Code, and the Antigravity ban reports traced to CLI proxies.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex",
+        "Antigravity",
+        "Cursor",
+        "Grok",
+        "Google",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 383,
+          "text": "There is no recorded instance of someone being banned for signing into a supported harness inside T3 Code.",
+          "kind": "claim"
+        },
+        {
+          "t": 452,
+          "text": "No tool can reach T3 Code's scale of users and contributors while violating harness terms of service.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 452,
+      "end": 700,
+      "title": "Thread groups feature and its problems",
+      "summary": "A labs toggle groups threads spawned by another thread, shown with Sol, Opus 5.5 and Gemini 4 Neon threads across his roughly 20 linked machines. The captain thread weighs sub-thread updates equal to user messages, so Theo had to make a separate dashboard thread to track a performance swarm.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "Gemini 4 Neon"
+      ],
+      "claims": [
+        {
+          "t": 635,
+          "text": "The parent orchestrating thread prioritizes messages from sub-threads as highly as messages from the user, corrupting the transcript.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 700,
+      "end": 813,
+      "title": "Plans for orchestration beyond threads",
+      "summary": "Theo is encoding working swarm flows into skills and thinks agents need a separate tool to message him instead of a thread showing every step. He tried Claude projects for days and found no competitor that solves orchestration.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 745,
+          "text": "Agents need a dedicated way to message the user separately from their final turn output.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 813,
+      "end": 881,
+      "title": "Send feedback, not slop PRs",
+      "summary": "Theo asks for screenshots and short pitches rather than big PRs for these problems. He has reverted nearly every change others made to groups and blames himself for not knowing what he wants.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "code-review"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 836,
+          "text": "Contributors should send their problems and short pitches instead of large PRs for unsolved features.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 881,
+      "end": 1129,
+      "title": "Shared threads and subscription rules",
+      "summary": "Theo wants team threads like a group chat; the experimental share-with-guest feature via T3 Connect lets a guest propose messages the subscription owner must click send on. One subscription serves one person, so he designed it to mirror copy-pasting a coworker's reply.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 Connect",
+        "Atlassian",
+        "Bitbucket",
+        "Jira",
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 992,
+          "text": "Subscription inference may be used on any number of machines but may only serve traffic for one user.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1129,
+      "end": 1265,
+      "title": "API pricing blocks team features",
+      "summary": "Real team features would need API pricing or user keys. Theo pays about $2,000 to $3,000 a month in subscriptions for usage worth over $200,000 at API rates in 30 days, and argues API prices are inflated well above serving cost.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits",
+        "ai-business"
+      ],
+      "things": [
+        "Gemini 4 Neon",
+        "GPT-6 Astra",
+        "Fable 5.2",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1150,
+          "text": "Theo's subscriptions cost about $2,000 to $3,000 a month and covered over $200,000 of API-priced usage in 30 days.",
+          "kind": "claim"
+        },
+        {
+          "t": 1221,
+          "text": "API prices are far higher than the cost to serve and will eventually collapse.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 1265,
+      "end": 1520,
+      "title": "Settings don't sync across machines",
+      "summary": "With no central server, custom snooze times, default models and lab toggles don't carry to new machines; a group thread on his new GM Big box failed because groups weren't enabled there. He wants a leader machine holding settings and thread metadata, which would also stop phones on 4G from handshaking with 20 servers.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1474,
+          "text": "A single leader machine managing connections is a prerequisite for doing cloud properly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1520,
+      "end": 1634,
+      "title": "No built-in computer use",
+      "summary": "T3 Code still lacks native computer use and relies on the Codex app's computer use or the Claude Chrome extension. The team is working with the KUA project on an open source cross-platform driver, which Julius prefers embedding directly.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Codex",
+        "Claude Code",
+        "KUA",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1589,
+          "text": "Codex computer use freezes when a thread stops and locks other threads out.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1634,
+      "end": 1750,
+      "title": "Artia browser CLI replaced his need",
+      "summary": "Theo uses Artia, an open source Helium-based successor to Arc and Dia, which exposes a CLI agents use to control the browser. It crashes often but met his needs, so Wout is the one pushing computer use into T3 Code.",
+      "kind": "tangent",
+      "topics": [
+        "browsers"
+      ],
+      "things": [
+        "Helium",
+        "Artia",
+        "Arc",
+        "Dia",
+        "Wout",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1705,
+          "text": "A browser CLI for agents works better than Chrome extensions and general computer use tools.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1750,
+      "end": 1842,
+      "title": "T3 Code mobile app praise",
+      "summary": "Theo calls the iOS and Android app the best mobile coding experience, credited to Julius. MacStories put T3 Code first in its favorite iPhone Duo productivity apps article.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "react-native"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "MacStories"
+      ],
+      "claims": [
+        {
+          "t": 1795,
+          "text": "T3 Code's mobile app is the best way to code on a phone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1842,
+      "end": 1978,
+      "title": "App review forces JS workarounds",
+      "summary": "A +17 -7 native fix for flickering prompt suggestions couldn't merge because native changes block OTA updates until Apple approves them, taking 2 days to 3 weeks. Theo shipped a JavaScript workaround through Expo updates instead.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "react-native"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "Expo",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1842,
+          "text": "Google is the biggest thing holding back the T3 Code mobile app, followed by Apple.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1978,
+      "end": 2161,
+      "title": "Store categories, slow rollouts, compatibility",
+      "summary": "Reviewers treat remote control of agents running iOS sims as running custom code, so the app may need recategorizing as remote control. iOS takes over a week to update half of users, forcing permanent backwards compatibility while every other machine updates with one button.",
+      "kind": "point",
+      "topics": [
+        "platforms-and-regulation",
+        "react-native"
+      ],
+      "things": [
+        "Apple",
+        "Google",
+        "Expo",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 2024,
+          "text": "It takes over a week for half of iOS users to receive an app update by default.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2161,
+      "end": 2320,
+      "title": "GitHub limits and outages",
+      "summary": "GitHub lacks private PRs, its CDN breaks downloads and CI, and Actions runners are poor. Users get 5,000 REST and 5,000 GraphQL points an hour, which makes triaging the 3,300 open PRs with agents impossible, and limits can't be bought higher.",
+      "kind": "point",
+      "topics": [
+        "open-source",
+        "compute-and-infra"
+      ],
+      "things": [
+        "GitHub",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2276,
+          "text": "T3 Code closes over 4 PRs for every one it merges and still has 3,300 open.",
+          "kind": "claim"
+        },
+        {
+          "t": 2297,
+          "text": "There is no way to pay GitHub for a higher API rate limit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2320,
+      "end": 2546,
+      "title": "Working around GitHub",
+      "summary": "T3 Code is around the third most engaged repo on GitHub yet has normal rate limits, so it mirrors to Git Cafe, tests TanStack Source, and uses a GitHub app for 15,000 points an hour. Release pagination also broke nightly update checks, but GitHub can't be replaced for an open project.",
+      "kind": "point",
+      "topics": [
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Git Cafe",
+        "TanStack",
+        "Tanner Linsley",
+        "Julius",
+        "npm"
+      ],
+      "claims": [
+        {
+          "t": 2388,
+          "text": "A GitHub app gets up to 15,000 API points an hour versus 5,000 through the CLI.",
+          "kind": "claim"
+        },
+        {
+          "t": 2410,
+          "text": "Open sourcing T3 Code has slowed development because of GitHub rate limits.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2546,
+      "end": 2704,
+      "title": "Why there is no cloud sandbox button",
+      "summary": "Cloud runs need an always-on machine with the SQLite history and snapshots, plus handling skills and settings. Provisioning Claude Code or Codex auth in the cloud violates terms, and unnamed competitors clone one-time setup tokens across fleets.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 2681,
+          "text": "Competitors that clone setup tokens across cloud machines will likely get banned once they grow.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2704,
+      "end": 2821,
+      "title": "Theo's boat.dev sandbox workflow",
+      "summary": "Theo has spent about $1,600 on boat.dev, over 8,000 hours of XL runners, with 55 VMs using 1.8 TB of RAM running. Agents on his always-on machines SSH into boat sandboxes via skills, which no terms forbid.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "boat.dev",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2799,
+          "text": "Run agents on an always-on machine and have them SSH into sandboxes when they need compute.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2821,
+      "end": 2867,
+      "title": "Investor disclosure for boat.dev",
+      "summary": "Theo discloses he is an investor in boat.dev and has spent about as much on it as he invested. A full T3 Code cloud might be built by partnering with them.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "boat.dev"
+      ],
+      "claims": [
+        {
+          "t": 2821,
+          "text": "A built-in T3 Code cloud would likely be done in partnership with boat.dev.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2867,
+      "end": 3044,
+      "title": "Buy a small always-on computer",
+      "summary": "Theo recommends a cheap always-on box like a $700 NUC, citing viewers running 20 agents on a 2017 MacBook Pro with 8 GB RAM, plus boat for overflow. Cloud sandboxes will be how T3 Code makes money, shipped only once they work.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "T3 OS",
+        "boat.dev",
+        "Ubuntu"
+      ],
+      "claims": [
+        {
+          "t": 2910,
+          "text": "Buy a small always-on computer to run agents instead of waiting for cloud sandboxes.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 3022,
+          "text": "Paid cloud sandboxes will be how T3 Code makes money.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 3044,
+      "end": 3089,
+      "title": "Still the best despite flaws",
+      "summary": "Theo says after trying everything else T3 Code is still the best tool, and thanks the team and contributors.",
+      "kind": "outro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 113,
+      "name": "Macroscope",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Reviews T3 Code's 150-400 daily PRs; they added a UI consistency agent for component library misuse and cut costs switching to GPT-6.1 Sol."
+    },
+    {
+      "t": 2821,
+      "name": "boat.dev",
+      "relation": "invested",
+      "firsthand": true,
+      "take": "He invested and has spent about $1,600 on over 8,000 hours of XL VMs, currently 55 running with 1.8 TB RAM."
+    }
+  ]
+}

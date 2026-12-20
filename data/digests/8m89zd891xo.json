@@ -1,0 +1,77 @@
+{
+  "id": "8m89zd891xo",
+  "tldr": "Theo lists T3 Code's weak spots and says it's still the best agent coding tool.",
+  "watch": "<b>Skim 42:26–50:44</b> for why there's no cloud sandbox button yet",
+  "summary": "T3 Code just passed 100,000 GitHub stars and 1,500 contributors, and Theo walks through what he thinks it does badly. Local voice input is mediocre, thread groups confuse more than they help, settings don't carry across machines, and there's still no built-in computer use. Team features and a cloud sandbox button are blocked by harness terms of service and API pricing. Apple's app review and GitHub's rate limits slow the team down further. He still thinks T3 Code is the best tool after trying everything else.",
+  "points": [
+    {
+      "t": 203,
+      "lead": "Voice input is weak.",
+      "text": "Dictation runs locally, handles grammar poorly and shows no live transcription",
+      "detail": "Matching Claude Code and Codex voice modes would need a paid cloud tier and someone on the team who cares about voice. None of the team are heavy voice users."
+    },
+    {
+      "t": 361,
+      "lead": "No borrowing harness endpoints.",
+      "text": "Using a Codex token for its private voice API would risk bans, so they won't",
+      "detail": "Nobody has been banned for legitimately using a supported harness in T3 Code. The Antigravity ban reports traced to CLI proxies and a rule-breaking Open Code binding."
+    },
+    {
+      "t": 475,
+      "lead": "Thread groups don't work well.",
+      "text": "A labs toggle groups spawned threads, but the captain thread treats sub-thread updates like your messages",
+      "detail": "Sub-thread updates interrupt answers to his questions. During a performance swarm he had to spin up a separate dashboard thread to follow progress. He thinks agents need a separate tool to message him ([12:25](https://youtu.be/8m89zd891xo?t=745))."
+    },
+    {
+      "t": 813,
+      "lead": "Send feedback, not big PRs.",
+      "text": "He wants screenshots and a three-sentence pitch, not slop PRs or long recordings",
+      "detail": "He has reverted nearly every change anyone else made to groups and says that's his fault for not knowing what he wants."
+    },
+    {
+      "t": 948,
+      "lead": "Shared threads stay owner-controlled.",
+      "text": "Guests joining via T3 Connect propose messages, the subscription owner clicks send",
+      "detail": "One subscription serves one person, so the feature mirrors copy-pasting a coworker's reply into your agent. Real team threads would need API pricing or user keys. He pays 2 to 3 grand a month in subscriptions for over $200,000 of API-rate usage in 30 days ([18:49](https://youtu.be/8m89zd891xo?t=1129))."
+    },
+    {
+      "t": 1289,
+      "lead": "Settings don't sync across machines.",
+      "text": "Snooze times, default models and lab toggles don't carry over to new boxes",
+      "detail": "A group failed on his new GM Big box because groups weren't enabled there. He wants a leader machine holding settings and thread metadata, so a phone on 4G stops handshaking with 20 servers."
+    },
+    {
+      "t": 1520,
+      "lead": "No built-in computer use.",
+      "text": "T3 Code still leans on the Codex app or Claude's Chrome extension",
+      "detail": "The team is working with the KUA project on an open source cross-platform driver. The Artia browser's agent CLI covered his own needs, so Wout is the one pushing it in."
+    },
+    {
+      "t": 1842,
+      "lead": "App review blocks native fixes.",
+      "text": "A +17 -7 fix for flickering suggestions waits on Apple, so he shipped a JS workaround",
+      "detail": "Native changes take 2 days to 3 weeks to approve and block OTA updates until then. Half of iOS users take over a week to update, so the client needs permanent backwards compatibility."
+    },
+    {
+      "t": 2161,
+      "lead": "GitHub limits slow the project.",
+      "text": "5,000 REST and 5,000 GraphQL points an hour make triaging 3,300 open PRs impossible",
+      "detail": "Limits can't be bought higher even though T3 Code is around the third most engaged repo. They mirror to Git Cafe, test TanStack Source, and use a GitHub app for 15,000 points an hour."
+    },
+    {
+      "t": 2546,
+      "lead": "No cloud button yet.",
+      "text": "Provisioning Claude Code or Codex auth in the cloud breaks terms of service",
+      "detail": "He says unnamed competitors clone one-time setup tokens across fleets. His own agents run on always-on machines and SSH into boat.dev sandboxes, with about $1,600 spent and 55 VMs running. He discloses he's a boat investor."
+    },
+    {
+      "t": 2910,
+      "lead": "Buy a small always-on computer.",
+      "text": "A $700 NUC plus boat for overflow is what he recommends for now",
+      "detail": "One viewer runs 20 agents on a 2017 MacBook Pro with 8 GB RAM. Cloud sandboxes will be how T3 Code makes money, shipped only once they work."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-20",
+  "reviewed": false
+}
