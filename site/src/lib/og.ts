@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import satori from "satori";
+import type { Point } from "./data";
 
 const require = createRequire(import.meta.url);
 const font = (w: number) => readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff`));
@@ -18,6 +19,56 @@ const clip = (s: string, n: number) => (s.length > n ? `${s.slice(0, n - 1).repl
 type El = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, ...children: (El | string)[]): El => ({ type, props: { style, children } });
 
+function measureFont(data: Buffer) {
+  const face = require("@shuding/opentype.js").parse(Uint8Array.from(data).buffer);
+  return (text: string): number => face.getAdvanceWidth(text, 1, { kerning: false });
+}
+
+const regular = measureFont(fonts[0].data);
+const bold = measureFont(fonts[1].data);
+
+// Size each line against the same Inter files used by Satori. Keep a readable floor.
+function fitted(text: string, width: number, max: number, min: number, measure = regular) {
+  const fontSize = Math.max(min, Math.min(max, Math.floor(width / measure(text))));
+  return h("div", { width, fontSize, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }, text);
+}
+
+const clock = (t: number) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+
+export function videoCard(title: string, duration: number, points: Point[]) {
+  const blue = "#9ebeff";
+  const count = Math.min(5, points.length);
+  // Take one complete lead from each part of the digest, preferring those that fit at full size.
+  const rows = Array.from({ length: count }, (_, i) => {
+    const group = points.slice(Math.floor(i * points.length / count), Math.floor((i + 1) * points.length / count));
+    const candidates = group.map(({ t, lead }) => ({ t, lead: lead.replace(/\.$/, "") }));
+    return candidates.find(({ lead }) => regular(lead) * 41 <= 646)
+      ?? candidates.reduce((a, b) => regular(a.lead) <= regular(b.lead) ? a : b);
+  });
+  const runtime = clock(duration);
+  const heading = bold(title) * 36 <= 768
+    ? fitted(title, 768, 52, 36, bold)
+    : h("div", { width: 768, fontSize: 36, lineHeight: 1.1, lineClamp: 2 }, title);
+  const tree = h("div", { display: "flex", width: "100%", height: "100%", background: "#141721", color: "#f6f7fc", fontFamily: "Inter" },
+    h("div", { display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0, width: 360, paddingTop: 58, background: "#1e2536" },
+      h("div", { display: "flex", fontSize: 90, fontWeight: 700, letterSpacing: "-0.07em" },
+        "t3", h("span", { color: blue }, ";"), "dw"),
+      h("div", { fontSize: 32, color: "#cfdaef" }, "Theo, but shorter."),
+      h("div", { display: "flex", position: "relative", marginTop: 64, fontSize: runtime.length > 5 ? 82 : 98, fontWeight: 700, letterSpacing: "-0.055em", alignItems: "center", justifyContent: "center" },
+        runtime, h("div", { position: "absolute", width: "110%", height: 11, background: blue, transform: "rotate(-10deg)" })),
+      h("div", { display: "flex", alignItems: "center", gap: 12, fontSize: 41, color: blue, fontWeight: 700 },
+        { type: "svg", props: { width: 36, height: 36, viewBox: "0 0 36 36", children: { type: "path", props: { d: "M2 18H32 M19 5L32 18L19 31", fill: "none", stroke: blue, strokeWidth: 4 } } } },
+        `${points.length} ${points.length === 1 ? "point" : "points"}`)),
+    // Leave the bottom clear for the social network's title overlay.
+    h("div", { display: "flex", flexDirection: "column", width: 840, flexShrink: 0, padding: "34px 36px 0" },
+      h("div", { display: "flex", height: 100, fontWeight: 700, alignItems: "center" }, heading),
+      ...rows.map(({ t, lead }) => h("div", { display: "flex", width: 768, height: 76, alignItems: "center", borderTop: "2px solid #303644" },
+        h("div", { width: 122, color: blue, fontSize: t !== null && t >= 6000 ? 29 : 33 }, t === null ? "" : clock(t)),
+        fitted(lead, 646, 41, 32)))),
+  );
+  return renderCard(tree);
+}
+
 export async function ogCard({ kicker, title, body }: { kicker: string; title: string; body?: string }) {
   const tree = h(
     "div",
@@ -32,6 +83,10 @@ export async function ogCard({ kicker, title, body }: { kicker: string; title: s
     ),
     h("div", { display: "flex", fontSize: 24, color: C.mut, borderTop: `2px solid ${C.faint}`, paddingTop: 22 }, "too long; didn't watch · unofficial digests of Theo's (t3.gg) videos"),
   );
+  return renderCard(tree);
+}
+
+async function renderCard(tree: El) {
   const svg = await satori(tree as never, { width: 1200, height: 630, fonts });
   const png = new Resvg(svg).render().asPng();
   return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
