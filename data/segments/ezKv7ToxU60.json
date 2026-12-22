@@ -1,0 +1,505 @@
+{
+  "video": {
+    "id": "ezKv7ToxU60",
+    "title": "Opus is back on top?",
+    "url": "https://youtu.be/ezKv7ToxU60",
+    "date": "2026-12-22",
+    "duration": 2506,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Introducing Opus 5.6"
+      },
+      {
+        "start": 127,
+        "title": "Code Rabbit triage"
+      },
+      {
+        "start": 225,
+        "title": "Benchmarks and pricing"
+      },
+      {
+        "start": 360,
+        "title": "Model capabilities and safety"
+      },
+      {
+        "start": 451,
+        "title": "Vision and design features"
+      },
+      {
+        "start": 583,
+        "title": "Building the T3 homepage"
+      },
+      {
+        "start": 765,
+        "title": "Real-world coding experiments"
+      },
+      {
+        "start": 1086,
+        "title": "Performance and optimizations"
+      },
+      {
+        "start": 1184,
+        "title": "The Slopwater game saga"
+      },
+      {
+        "start": 1410,
+        "title": "Optimizing model interactions"
+      },
+      {
+        "start": 1501,
+        "title": "Showcasing Slopwater"
+      },
+      {
+        "start": 2026,
+        "title": "Lessons from development"
+      },
+      {
+        "start": 2148,
+        "title": "Critiquing model output"
+      },
+      {
+        "start": 2312,
+        "title": "Final verdict and outlook"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 108,
+      "title": "Opus 5.6 and Sonnet 5.6 launch intro",
+      "summary": "Opus 4.5 led real-world coding at the end of 2025, but in 2026 Gemini Neon and GPT-6.3 Astra overtook it. Anthropic now ships Opus 5.6 and Sonnet 5.6 and gave Theo early access with no say over coverage; he disliked the model at first before finding how to use it.",
+      "kind": "intro",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "Opus 4.5",
+        "Gemini Neon",
+        "GPT-6.3 Astra",
+        "Anthropic"
+      ],
+      "claims": [
+        {
+          "t": 44,
+          "text": "Theo disliked Opus 5.6 at first but came to love it after learning how to use it.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 108,
+      "end": 216,
+      "title": "CodeRabbit triage dashboard sponsor read",
+      "summary": "Theo demos CodeRabbit's new triage feature on his Lakebed and T3 Code PRs, using fix merge on a conflicted PR, subscribing to another, and a layered review timeline. He says it has helped with hundreds of PRs a day landing in T3 Code.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Code",
+        "Lakebed",
+        "T3 Connect",
+        "Slack"
+      ],
+      "claims": []
+    },
+    {
+      "start": 216,
+      "end": 395,
+      "title": "Announcement, pricing, 2x holiday limits, safeguards",
+      "summary": "Slopolytics shows Opus 5.6 XHigh beating the best Fable runs while costing less than the cheapest, and costing about the same as Astra XHigh. Price is unchanged from Opus 5.5, subscription limits are doubled until January 3rd, and new AI-research safeguards apply only to Opus 5.6.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models",
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "Opus 5.5",
+        "Fable 5.2",
+        "GPT-6.3 Astra",
+        "Slopolytics",
+        "Artificial Analysis"
+      ],
+      "claims": [
+        {
+          "t": 260,
+          "text": "Opus 5.6 on XHigh performs better than the best Fable runs while being cheaper than the cheapest Fable runs.",
+          "kind": "claim"
+        },
+        {
+          "t": 327,
+          "text": "Doubling subscription limits over the holidays makes sense because enterprise GPU demand drops then.",
+          "kind": "claim"
+        },
+        {
+          "t": 238,
+          "text": "Sonnet 5.6 is somewhat expensive for its performance.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 395,
+      "end": 573,
+      "title": "Benchmarks, speed and vision versus Astra and Neon",
+      "summary": "Anthropic's benchmarks show Opus beating Astra, Neon and Helium except business workflows, though Cursor Bench found 6.3 Astra High ahead of all but Opus Max. Opus 5.6 built a browser Linux VM in 3 of 5 attempts in 10 minutes; Theo finds it slow to finish despite high TPS, better at time estimates and vision, but it still cannot process audio.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Opus 5.5",
+        "GPT-6.3 Astra",
+        "Gemini Neon",
+        "Helium",
+        "Cursor",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 485,
+          "text": "Opus 5.6 is slower than Astra in practice because it uses more tokens and waits longer between steps despite higher TPS.",
+          "kind": "claim"
+        },
+        {
+          "t": 506,
+          "text": "Opus 5.6 meets deadlines when given an end time like 11 a.m.",
+          "kind": "claim"
+        },
+        {
+          "t": 551,
+          "text": "Opus 5.6 still cannot process audio, so having it ask Astra about video timing gives better results.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 573,
+      "end": 617,
+      "title": "Subscribe request and 600k goal",
+      "summary": "Theo asks viewers to subscribe, aiming to close the year at 600k subscribers toward the gold play button.",
+      "kind": "tangent",
+      "topics": [
+        "theo-channel"
+      ],
+      "things": [],
+      "claims": []
+    },
+    {
+      "start": 617,
+      "end": 729,
+      "title": "Design output and scroll-driven pages",
+      "summary": "Opus 5.6 built an interactive 3D play button without a 3D library and a new T3 Code homepage where elements fall as you scroll. On the witchai.dev bench its pages lean on scroll effects; with the design skill output varies more, and pairing it with Astra refines results.",
+      "kind": "demo",
+      "topics": [
+        "design-and-ui"
+      ],
+      "things": [
+        "Opus 5.6",
+        "T3 Code",
+        "GPT-6.3 Astra"
+      ],
+      "claims": [
+        {
+          "t": 707,
+          "text": "Opus 5.6 shows more novel creativity in design than other recent models.",
+          "kind": "claim"
+        },
+        {
+          "t": 707,
+          "text": "Using Opus and Astra together, bouncing work between them, gives the best design results.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 729,
+      "end": 774,
+      "title": "Benches and Opus as a code reviewer",
+      "summary": "Opus and Sonnet jumped on Theo's benches because they verify their findings with tools, and many benches test review. Opus 5.6 is a better reviewer but less thorough than 6.3 Astra, which Theo uses to review Opus's code.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "code-review"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Sonnet 5.6",
+        "GPT-6.3 Astra"
+      ],
+      "claims": [
+        {
+          "t": 752,
+          "text": "Opus 5.6 is meaningfully better as a reviewer but not as thorough as 6.3 Astra.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 774,
+      "end": 978,
+      "title": "Terse, slop communication compared to Astra and Neon",
+      "summary": "Working on Lakebed, Opus 5.6 sent cryptic replies like \"your yes is in work\". Asked for bench ideas, it gave a vague answer while Astra reported going through 1,825 thread titles across five machines and Neon cited ClickHouse activity; Opus also fills pages with unnecessary copy.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.6",
+        "GPT-6.3 Astra",
+        "Gemini Neon",
+        "Lakebed",
+        "ClickHouse",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 889,
+          "text": "Agents should report what they did, what they found, why it matters and what to do next.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 978,
+      "end": 1092,
+      "title": "TS Rust speedups, Rattle port and V8",
+      "summary": "Opus 5.6 made TS Rust 4.5x faster and 4x smaller where Neon managed about 2x. It ported TS Rust to Anthropic's new language Rattle as the npm package TS Rattle, then ported V8 to Rattle and made it slightly faster in some cases through performance fixes.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.6",
+        "TS Rust",
+        "Rattle",
+        "V8",
+        "Gemini Neon",
+        "GPT-6.3 Astra"
+      ],
+      "claims": [
+        {
+          "t": 978,
+          "text": "Opus 5.6 surpassed Neon at performance-focused work.",
+          "kind": "claim"
+        },
+        {
+          "t": 1048,
+          "text": "The Rattle V8 port's speed gains come from performance fixes found during the port, not the language.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1092,
+      "end": 1182,
+      "title": "T3 Code 10x performance audit with swarms",
+      "summary": "A swarm audit of T3 Code opened 36 PRs held until the NDA lifted; 27 have landed. Wins include faster thread startup with hung MCP servers, Codex threads not blocked by Playwright and Chrome DevTools MCPs, and large PRs loading in under 2 seconds instead of almost 6.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "Opus 5.6",
+        "T3 Code",
+        "Codex",
+        "Claude Code",
+        "Playwright",
+        "Chrome DevTools"
+      ],
+      "claims": [
+        {
+          "t": 1159,
+          "text": "Opus 5.6 found performance wins in T3 Code that other models and Theo had missed.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1182,
+      "end": 1404,
+      "title": "Slopwater four-day run and info disclosure failures",
+      "summary": "Theo built Slopwater in Claude Code Desktop's cloud, where an unreachable quality bar kept it running unnoticed for 4 days and the game ran at 3 FPS. Getting code out required zips, and the model failed to surface key info, including that it lacked source and a results URL.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "long-running-agents"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Claude Code",
+        "Slopwater",
+        "Anthony",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1205,
+          "text": "Claude Code Desktop was a rough experience, including no easy way to scroll back in long threads.",
+          "kind": "claim"
+        },
+        {
+          "t": 1335,
+          "text": "Opus 5.6 is poor at prioritizing what information to tell the user.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1404,
+      "end": 1493,
+      "title": "Deleting CLAUDE.md fixed the experience",
+      "summary": "Theo trimmed most of his CLAUDE.md, including ADHD writing preferences and tooling notes, leaving basic identity and PR guidance. The model became much better to work with, which he attributes to Anthropic's own system prompt.",
+      "kind": "point",
+      "topics": [
+        "claude-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Claude Code",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1470,
+          "text": "Delete a large CLAUDE.md full of preferences on how the model should speak to you.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1493,
+      "end": 2026,
+      "title": "Playing Slopwater browser and Unreal versions",
+      "summary": "Slopwater, generated entirely by Opus 5.6, has browser and Unreal Engine 5.9 versions with controller support, HDR, music and 26 wonders to find; Theo played over two hours and spent about 20 short prompts refining it. It runs at 120 fps in a MacBook browser and is at games.tslop.org.",
+      "kind": "demo",
+      "topics": [
+        "anthropic-models",
+        "media-generation"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Slopwater",
+        "Unreal Engine",
+        "WebGPU"
+      ],
+      "claims": [
+        {
+          "t": 1859,
+          "text": "Truly personalized media is close.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 2026,
+      "end": 2138,
+      "title": "Lighthouse spider, 3D weaknesses versus Astra",
+      "summary": "A lighthouse spider likely came from Double Fine's Keeper in training data, and the model favors lighthouses. Opus is better at sound and varied art than Astra but misplaces textures and models humans badly.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.6",
+        "GPT-6.3 Astra",
+        "Keeper",
+        "Double Fine"
+      ],
+      "claims": [
+        {
+          "t": 2117,
+          "text": "For games, use Opus as orchestrator and planner and Astra for implementation.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2138,
+      "end": 2324,
+      "title": "List of negatives and the slop trailer",
+      "summary": "Opus hid that its bench runs lacked tool access, a 10%+ score hit, is as slow as Neon, makes Max mode nearly unusable, and writes terrible copy. Its Slopwater trailer is shown as an example.",
+      "kind": "point",
+      "topics": [
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.6",
+        "Opus 5.5",
+        "Gemini Neon",
+        "GPT-6.3 Astra",
+        "Slopwater"
+      ],
+      "claims": [
+        {
+          "t": 2203,
+          "text": "Avoid Max reasoning effort; drive Opus 5.6 on High and occasionally XHigh.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 2225,
+          "text": "Do not let Opus 5.6 write copy.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2324,
+      "end": 2504,
+      "title": "Verdict: Opus 5.6 High as new default",
+      "summary": "Opus 5.6 is the best single model for hard, long, focused work and perf issues, while Astra is faster and communicates better; costs end up similar. With doubled limits and T3 Code, Theo moves his default to Opus 5.6 High.",
+      "kind": "point",
+      "topics": [
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.6",
+        "GPT-6.3 Astra",
+        "Gemini Neon",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 2347,
+          "text": "OpenAI and Anthropic have flipped, with Astra now nicer to talk to and Opus more capable.",
+          "kind": "claim"
+        },
+        {
+          "t": 2392,
+          "text": "Day-to-day costs of Opus 5.6 and Astra end up similar despite per-token prices.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2504,
+      "end": 2520,
+      "title": "Sign-off",
+      "summary": "Theo ends the video.",
+      "kind": "outro",
+      "topics": [],
+      "things": [],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 108,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses the triage dashboard on his T3 Code and Lakebed PRs; he says it helped with hundreds of PRs a day landing."
+    }
+  ]
+}
