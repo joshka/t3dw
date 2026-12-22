@@ -55,7 +55,7 @@ type Seg = { start: number; title: string; summary: string; kind: string; topics
 type Video = { id: string; title: string; date: string };
 type Entry = { video: Video; segments: Seg[] };
 
-const topics = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, TopicDef & { style?: string }>;
+const topics = parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, TopicDef & { style?: string; crown?: string }>;
 for (const [s, t] of Object.entries(topics)) if (t.style && !STYLES[t.style]) throw new Error(`${s}: unknown style ${t.style} (topics.yaml)`);
 const all: { video: Video; segments: Seg[] }[] = readdirSync(SEGMENTS).map((f) => JSON.parse(readFileSync(join(SEGMENTS, f), "utf8")));
 
@@ -118,7 +118,8 @@ for (const slug of slugs) {
   const topic = topics[slug];
   const style = topic.style ? STYLES[topic.style] : null;
   const schema = style ? z.object({ text: z.string().describe(style.shape) }) : Arc;
-  const intro = style ? style.intro : INTRO;
+  const crown = topic.crown ? `\n\nThis page tracks his pick for ${topic.crown}. In a line where he crowns a new one, bold its name once, as he says it (**Opus 5.6**); a split or no pick at all may be bolded as the pick (**Both**, **All of them.**). Bold nothing else, and nothing in a line that only repeats, drops or doubts the current pick, so the bold names mark exactly when the pick changes.` : "";
+  const intro = style ? style.intro + crown : INTRO;
   const task = style
     ? mode === "build"
       ? `Topic: ${topic.title}. ${topic.about}\n\nMoments, oldest first. [videoId@start] is the moment key:\n\n${momentsText(entries)}\n\nWrite the page.`

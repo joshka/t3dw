@@ -2,7 +2,7 @@
 import { marked } from "marked";
 import Segment from "../../components/Segment.astro";
 import Base from "../../layouts/Base.astro";
-import { arcFor, arcLinks, href, shortDate, topicTimeline, topics, type Topic } from "../../lib/data";
+import { arcFor, arcLines, arcLinks, href, reigns, shortDate, topicTimeline, topics, videoById, type Topic } from "../../lib/data";
 
 export function getStaticPaths() {
   return topics.filter((t) => topicTimeline(t.slug).length).map((t) => ({ params: { slug: t.slug }, props: { topic: t } }));
@@ -17,6 +17,18 @@ const shown = receipts
   ? timeline.map((x) => ({ ...x, segments: x.segments.filter((s) => linked.has(s.key)) })).filter((x) => x.segments.length)
   : timeline;
 const moments = shown.reduce((n, x) => n + x.segments.length, 0);
+// a crown joke (topics.yaml crown:) leads with the days since the pick last changed, and reads newest first
+const lines = topic.crown && arc ? arcLines(arc.text) : [];
+const reign = reigns(lines);
+const now = reign.at(-1);
+const nowVideo = now && videoById.get(now.id);
+const longest = reign.slice(0, -1).reduce((a, r) => (r.days > (a?.days ?? -1) ? r : a), undefined as (typeof reign)[number] | undefined);
+const days = (n: number) => `${n} ${n === 1 ? "day" : "days"}`;
+// newest first, keeping each video's later-time lines ([23:54]) under its dated line
+const blocks = lines.reduce<(typeof lines)[]>((b, l) => (/^[A-Z]/.test(l.label) || !b.length ? b.push([l]) : b.at(-1)!.push(l), b), []).reverse();
+const heldBy = new Map(reign.map((r) => [`${r.id}@${r.t}`, r]));
+const setup = arc?.text.split("\n")[0].startsWith("- ") ? "" : arc?.text.split("\n")[0];
+const ordered = now ? [...shown].reverse() : shown;
 const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).filter((t): t is Topic => !!t);
 ---
 
@@ -25,9 +37,35 @@ const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).
   <h1>{topic.title} <span class="tag-name">#{topic.slug}</span></h1>
   <p class="hint">{topic.about}</p>
   {arc && !arc.style && <p class="arc-gist" set:html={marked.parseInline(arcLinks(arc.text))} />}
-  {arc?.style && <div class={`arc-gist arc-list arc-${arc.style}`} set:html={marked.parse(arcLinks(arc.text))} />}
+  {now && nowVideo && (
+    <section class="crown" data-since={now.date}>
+      <p class="crown-count"><span class="crown-days" data-days>{now.days}</span> <span data-unit>{now.days === 1 ? "day" : "days"}</span></p>
+      <p class="crown-since">since Theo changed his pick for {topic.crown}</p>
+      <p class="crown-now">
+        Current pick: <strong>{now.pick}</strong>, since <a href={href(`/v/${now.id}/#t-${now.t}`)}>{shortDate(now.date)}</a> in <a href={href(`/v/${now.id}/`)}>{nowVideo.title}</a>.
+        {longest && <> Longest reign: {longest.pick}, {days(longest.days)}.</>} {reign.length} picks since {shortDate(reign[0].date, { year: true })}.
+      </p>
+    </section>
+  )}
+  {now && (
+    <div class="arc-gist arc-list arc-joke arc-crown">
+      {setup && <p set:html={marked.parseInline(setup)} />}
+      <ul>
+        {blocks.flat().map((l) => {
+          const r = heldBy.get(`${l.id}@${l.t}`);
+          return (
+            <li>
+              <Fragment set:html={marked.parseInline(`[${/^[A-Z]/.test(l.label) ? shortDate(l.date) : l.label}](${href(`/v/${l.id}/#t-${l.t}`)}) ${l.text}`)} />
+              {r && <span class="held">{r.current ? `${days(r.days)} and counting` : `held ${days(r.days)}`}</span>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
+  {arc?.style && !now && <div class={`arc-gist arc-list arc-${arc.style}`} set:html={marked.parse(arcLinks(arc.text))} />}
   <p class="hint">
-    {receipts ? "The moments behind each line" : `${moments} moments`} in {shown.length} {shown.length === 1 ? "video" : "videos"}, oldest first.
+        {receipts ? "The moments behind each line" : `${moments} moments`} in {shown.length} {shown.length === 1 ? "video" : "videos"}, {now ? "newest" : "oldest"} first.
     {sources.length > 0 && (
       <>
         {" "}Everything he said: {sources.map((t, i) => (
@@ -40,7 +78,7 @@ const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).
     )}
   </p>
   {
-    shown.map(({ video, segments }) => (
+    ordered.map(({ video, segments }) => (
       <div class="arc-video">
         <h2>
           <span class="arc-date">{shortDate(video.date)}</span>
@@ -52,4 +90,15 @@ const sources = (topic.from ?? []).map((s) => topics.find((t) => t.slug === s)).
       </div>
     ))
   }
+  {now && (
+    <script>
+      // the build may be days old: count from the crown date in the reader's clock
+      const el = document.querySelector<HTMLElement>(".crown");
+      if (el?.dataset.since) {
+        const n = Math.max(0, Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(el.dataset.since)) / 86_400_000));
+        el.querySelector("[data-days]")!.textContent = String(n);
+        el.querySelector("[data-unit]")!.textContent = n === 1 ? "day" : "days";
+      }
+    </script>
+  )}
 </Base>
