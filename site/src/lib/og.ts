@@ -122,3 +122,26 @@ export function pngToIco(png: Uint8Array, size: number) {
   head.writeUInt32LE(22, 18); // image offset
   return Buffer.concat([head, png]);
 }
+
+// A crown joke's card, laid out like videoCard: the brand and the days since the pick changed on the left, the
+// current pick and the ones before it as rows on the right, and the bottom left clear for the title overlay.
+export async function crownCard({ crown, reigns }: { crown: string; reigns: { pick: string; date: string; days: number }[] }) {
+  const blue = "#9ebeff";
+  const now = reigns.at(-1)!;
+  const rows = reigns.slice(-5).reverse();
+  const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  const tree = h("div", { display: "flex", width: "100%", height: "100%", background: "#141721", color: "#f6f7fc", fontFamily: "Inter" },
+    h("div", { display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0, width: 360, paddingTop: 58, background: "#1e2536" },
+      h("div", { display: "flex", fontSize: 90, fontWeight: 700, letterSpacing: "-0.07em" }, "t3", h("span", { color: blue }, ";"), "dw"),
+      h("div", { fontSize: 32, color: "#cfdaef" }, "Theo, but shorter."),
+      h("div", { display: "flex", marginTop: 40, fontSize: String(now.days).length > 2 ? 110 : 140, fontWeight: 700, letterSpacing: "-0.055em", lineHeight: 1 }, String(now.days)),
+      h("div", { fontSize: 41, color: blue, fontWeight: 700 }, now.days === 1 ? "day since" : "days since")),
+    h("div", { display: "flex", flexDirection: "column", width: 840, flexShrink: 0, padding: "34px 36px 0" },
+      h("div", { display: "flex", height: 100, fontWeight: 700, alignItems: "center" }, fitted(`Theo changed his pick for ${crown}`, 768, 44, 30, bold)),
+      ...rows.map((r, i) => h("div", { display: "flex", width: 768, height: 76, alignItems: "center", borderTop: "2px solid #303644" },
+        h("div", { width: 136, color: blue, fontSize: 33 }, i === 0 ? "now" : when(r.date)),
+        h("div", { display: "flex", width: 472, fontSize: 41, fontWeight: i === 0 ? 700 : 400 }, clip(r.pick, 24)),
+        h("div", { display: "flex", width: 160, justifyContent: "flex-end", fontSize: 33, color: i === 0 ? blue : "#9aa3b5" }, i === 0 ? "reigning" : `${r.days} ${r.days === 1 ? "day" : "days"}`)))),
+  );
+  return renderCard(tree);
+}

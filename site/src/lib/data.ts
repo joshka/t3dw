@@ -38,7 +38,7 @@ export type Video = {
 };
 export const CHANNEL_URL = "https://www.youtube.com/@theo";
 /** style: "joke" or "mantra" makes the arc a dated list (see DIGEST-RULES.md, Running jokes and mantras). */
-export type Topic = { slug: string; title: string; about: string; from?: string[]; style?: "joke" | "mantra"; group?: string };
+export type Topic = { slug: string; title: string; about: string; from?: string[]; style?: "joke" | "mantra"; crown?: string; group?: string };
 
 export const topics: Topic[] = Object.entries(parseYaml(readFileSync(join(DATA, "topics.yaml"), "utf8")) as Record<string, Omit<Topic, "slug">>).map(
   ([slug, t]) => ({ slug, ...t }),
@@ -219,3 +219,24 @@ const feedHash = createHash("sha256").update(JSON.stringify(videos)).update(JSON
 const SRC = resolve(process.cwd(), "src");
 for (const f of srcFiles(SRC).sort()) feedHash.update(f.slice(SRC.length)).update(readFileSync(f));
 export const feedKey = feedHash.digest("hex").slice(0, 12);
+
+/**
+ * A `crown:` joke as reigns: each list line whose text bolds a name (**Opus 5.6**) crowns that pick, and the pick holds
+ * until the next bolded name. Lines labelled with a time ([23:54]) belong to the date line before them.
+ */
+export type ArcLine = { label: string; id: string; t: number; date: string; text: string; crowns?: string; held?: number };
+export type Reign = { pick: string; id: string; t: number; date: string; days: number; current: boolean };
+const dayDiff = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
+export const today = new Date().toISOString().slice(0, 10);
+export const arcLines = (text: string): ArcLine[] =>
+  text.split("\n").flatMap((l) => {
+    const m = /^- \[([^\]]+)\]\(([\w-]{11})@(\d+)\)\s*(.*)$/.exec(l);
+    const date = m && videoById.get(m[2])?.date;
+    return m && date ? [{ label: m[1], id: m[2], t: Number(m[3]), date, text: m[4], crowns: /\*\*(.+?)\.?\*\*/.exec(m[4])?.[1] }] : [];
+  });
+export const reigns = (lines: ArcLine[]): Reign[] => {
+  const out: Reign[] = [];
+  for (const l of lines) if (l.crowns && l.crowns !== out.at(-1)?.pick) out.push({ pick: l.crowns, id: l.id, t: l.t, date: l.date, days: 0, current: false });
+  out.forEach((r, i) => ((r.days = dayDiff(r.date, out[i + 1]?.date ?? today)), (r.current = i === out.length - 1)));
+  return out;
+};
