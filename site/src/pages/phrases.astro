@@ -1,11 +1,10 @@
 ---
 import Anchor from "../components/Anchor.astro";
+import PhraseMoments from "../components/PhraseMoments.astro";
 import Supercut from "../components/Supercut.astro";
 import Base from "../layouts/Base.astro";
-import { clipsOf, fmt, phrases, shortDate, videoById, play, type Phrase } from "../lib/data";
+import { clipsOf, phrases, type Phrase } from "../lib/data";
 
-// each hit plays a couple of seconds early, so the phrase isn't clipped
-const PAD = 2;
 const total = phrases.videos;
 const mins = (p: Phrase) => {
   const s = clipsOf(p).reduce((n, c) => n + c.to - c.from, 0);
@@ -13,66 +12,53 @@ const mins = (p: Phrase) => {
 };
 const rows = phrases.phrases
   .filter((p) => p.hits.length)
-  .map((p) => {
-    const vids = new Set(p.hits.map((h) => h.id));
-    const versus = p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined;
-    // per: video (words said many times a video): one chip per video with its count, linking to the first time.
-    // Otherwise the first hit in a video is labelled with its date, repeats in the same video with their time.
-    const chips =
-      p.per === "video"
-        ? [...vids].map((id) => {
-            const v = videoById.get(id)!;
-            const hs = p.hits.filter((h) => h.id === id);
-            return { href: play(id, Math.max(0, hs[0].t - PAD)), label: `${shortDate(v.date)}${hs.length > 1 ? ` ×${hs.length}` : ""}`, title: `${v.title}: ${hs.length} times`, repeat: false };
-          })
-        : p.hits.map((h, i) => {
-            const v = videoById.get(h.id)!;
-            const repeat = i > 0 && p.hits[i - 1].id === h.id;
-            return { href: play(h.id, Math.max(0, h.t - PAD)), label: repeat ? fmt(h.t) : shortDate(v.date), title: `${v.title} at ${fmt(h.t)}`, repeat };
-          });
-    return { ...p, vids: vids.size, versus, chips };
-  });
-const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] : [])));
+  .map((p) => ({ p, vids: new Set(p.hits.map((h) => h.id)).size, versus: p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined }));
+const rivals = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] : [])));
+const shown = rows.filter((r) => !rivals.has(r.p.slug)).sort((a, b) => b.p.hits.length - a.p.hits.length);
+const groups = [
+  { title: "Catchphrases", rows: shown.filter((r) => r.p.per !== "video") },
+  { title: "Favourite words", rows: shown.filter((r) => r.p.per === "video") },
+];
 ---
 
 <Base title="Phrases" description="Things Theo says in video after video, each linked to the second he says it.">
   <h1>Phrases</h1>
-  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date plays the second he says it, and “play all” runs through them in order.</p>
+  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each dot is one time he says it, by month: press one to play from there, or “play all” for every one in order.</p>
+  {groups.map((g) => (
+    <p class="chips mention-toc">{g.rows.map(({ p }) => <a class="chip" href={`#${p.slug}`}>{p.label} <span class="mcount">{p.hits.length}</span></a>)}</p>
+  ))}
   {
-    rows.filter((r) => !shownElsewhere.has(r.slug)).map((r) => (
-      <section class="phrase" id={r.slug} data-nav>
-        <h2>
-          {r.label}
-          <span class="phrase-count">
-            {r.vids} of {total} videos{r.hits.length > r.vids && ` · ${r.hits.length} times`}
-          </span>
-          {clipsOf(r).length > 0 && <button type="button" class="expand" data-supercut={r.slug} aria-label={`Play every "${r.label}"`}>▶&#xFE0E; play all, {mins(r)}</button>}
-          <Anchor id={r.slug} label={r.label} />
-        </h2>
-        <p class="hint">{r.about}</p>
-        {r.versus && (
-          <p class="scoreboard">
-            <span>{r.label}: <b>{r.hits.length}</b></span>
-            <span>{r.versus.label}: <b>{r.versus.hits.length}</b></span>
-          </p>
-        )}
-        <p class="chips">
-          {r.chips.map((c) => (
-            <a href={c.href} title={c.title} class={c.repeat ? "chip repeat" : "chip"}>{c.label}</a>
-          ))}
-        </p>
-        {r.versus && (
-          <>
-            <h3 id={r.versus.slug}>{r.versus.label} {clipsOf(r.versus).length > 0 && <button type="button" class="expand" data-supercut={r.versus.slug} aria-label={`Play every "${r.versus.label}"`}>▶&#xFE0E; play all, {mins(r.versus)}</button>} <Anchor id={r.versus.slug} label={r.versus.label} /></h3>
-            <p class="chips">
-              {r.versus.hits.map((h) => {
-                const v = videoById.get(h.id)!;
-                return <a href={play(h.id, Math.max(0, h.t - PAD))} title={`${v.title} at ${fmt(h.t)}`} class="chip">{shortDate(v.date)}</a>;
-              })}
-            </p>
-          </>
-        )}
-      </section>
+    groups.map((g) => (
+      <>
+        <p class="month">{g.title} <span class="month-count">{g.rows.length}</span></p>
+        {g.title === "Favourite words" && <p class="hint">One dot a video, stronger the more he says it.</p>}
+        {g.rows.map(({ p, vids, versus }) => (
+          <section class="phrase" id={p.slug} data-nav>
+            <h2>
+              {p.label}
+              <span class="phrase-count">
+                {vids} of {total} videos{p.hits.length > vids && ` · ${p.hits.length} times`}
+              </span>
+              <button type="button" class="expand" data-supercut={p.slug} aria-label={`Play every "${p.label}"`}>▶&#xFE0E; play all, {mins(p)}</button>
+              <Anchor id={p.slug} label={p.label} />
+            </h2>
+            {p.per !== "video" && <p class="hint">{p.about}</p>}
+            {p.slug === "swear-jar" && <p class="hint">{p.about}</p>}
+            <PhraseMoments p={p} />
+            {versus && (
+              <>
+                <h3 id={versus.slug}>
+                  {versus.label}
+                  <span class="phrase-count">{versus.hits.length} times, against {p.hits.length}</span>
+                  <button type="button" class="expand" data-supercut={versus.slug} aria-label={`Play every "${versus.label}"`}>▶&#xFE0E; play all, {mins(versus)}</button>
+                  <Anchor id={versus.slug} label={versus.label} />
+                </h3>
+                <PhraseMoments p={versus} />
+              </>
+            )}
+          </section>
+        ))}
+      </>
     ))
   }
   <Supercut />

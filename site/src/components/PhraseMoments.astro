@@ -1,0 +1,46 @@
+---
+// When a phrase is said: a dot for each time, stacked by month, and the same moments listed by video in a fold.
+// A dot plays its clip in the docked player and carries on from there; without JS it opens the video. Supercut.astro
+// fills the fold from the dots when it's opened, since writing thousands of titles out twice doubled the page.
+import { clipsOf, fmt, months, play, shortDate, videoById, type Phrase } from "../lib/data";
+
+interface Props {
+  p: Phrase;
+}
+const { p } = Astro.props;
+const PAD = 2; // links to the video start a couple of seconds early, so the phrase isn't clipped
+const at = (id: string, t: number) => play(id, Math.max(0, t - PAD));
+const counts = new Map<string, number>(); // times said, by video
+for (const h of p.hits) counts.set(h.id, (counts.get(h.id) ?? 0) + 1);
+const perVideo = p.per === "video";
+// words said many times a video get one dot a video, stronger the more it's said
+const most = Math.max(...counts.values());
+const dots = clipsOf(p).map((c, n) => {
+  const v = videoById.get(c.id)!;
+  const times = counts.get(c.id)!;
+  return {
+    n,
+    month: v.date.slice(0, 7),
+    href: at(c.id, c.t),
+    label: `${shortDate(v.date)} · ${v.title}${perVideo ? ` · ${times} ${times === 1 ? "time" : "times"}` : ` · ${fmt(c.t)}`}`,
+    shade: perVideo ? 0.3 + 0.7 * Math.sqrt(times / most) : 1,
+  };
+});
+const cols = months.map((m) => ({ m, dots: dots.filter((d) => d.month === m) }));
+const axis = (m: string) => (m.endsWith("-01") ? m.slice(0, 4) : m.endsWith("-07") ? "Jul" : "");
+---
+
+<div class="dots" data-dots style={`--months:${months.length}`}>
+  {cols.map(({ m, dots }) => (
+    <div class="dot-month">
+      <div class="dot-stack">
+        {dots.map((d) => <a href={d.href} data-clip={d.n} aria-label={d.label} style={d.shade < 1 ? `--shade:${d.shade.toFixed(2)}` : undefined} />)}
+      </div>
+      <span class="dot-axis">{axis(m)}</span>
+    </div>
+  ))}
+</div>
+<details class="moments">
+  <summary><span class="txt">{counts.size === 1 ? "The video" : `All ${counts.size} videos`}, newest first</span></summary>
+  <ul class="mhits"></ul>
+</details>

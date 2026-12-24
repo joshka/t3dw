@@ -6,7 +6,7 @@ import { href } from "../lib/data";
 
 <section class="supercut" data-src={href("/phrases/")} aria-label="Supercut" hidden>
   <div class="player-box"><div id="supercut-player"></div></div>
-  <div class="supercut-now" data-now></div>
+  <div class="supercut-now"><a data-now title="Open this video at this moment"></a></div>
   <div class="supercut-bar">
     <span data-pos></span>
     <button type="button" class="expand" data-prev>previous</button>
@@ -15,9 +15,10 @@ import { href } from "../lib/data";
     <button type="button" class="expand" data-close>close</button>
   </div>
 </section>
+<div class="dot-tip" id="dot-tip" hidden></div>
 
 <script>
-  type Clip = { id: string; from: number; to: number; title: string; date: string };
+  type Clip = { id: string; from: number; to: number; title: string; date: string; href: string };
   interface YTPlayer {
     loadVideoById(o: { videoId: string; startSeconds: number; endSeconds: number }): void;
     seekTo(s: number, allowSeekAhead: boolean): void;
@@ -31,13 +32,13 @@ import { href } from "../lib/data";
   const PLAYING = 1, ENDED = 0;
   const root = document.querySelector<HTMLElement>(".supercut")!;
   const box = root.querySelector<HTMLElement>(".player-box")!;
-  const now = root.querySelector<HTMLElement>("[data-now]")!;
+  const now = root.querySelector<HTMLAnchorElement>("[data-now]")!;
   const pos = root.querySelector<HTMLElement>("[data-pos]")!;
   const copy = root.querySelector<HTMLButtonElement>("[data-copy]")!;
 
   let slug = "";
   let clips: Clip[] = [];
-  let chips: Element[] = [];
+  let dots: HTMLElement[] = [];
   let i = 0;
   let loaded = ""; // the video in the player
   let since = 0; // when this clip was asked for
@@ -80,14 +81,19 @@ import { href } from "../lib/data";
     document.head.append(api);
   }));
 
-  const mark = () => chips.forEach((c, n) => c.classList.toggle("on", n === i));
+  const mark = (n: number) => dots.forEach((d) => d.classList.toggle("on", Number(d.dataset.clip) === n));
+  const say = (text: string, link?: string) => {
+    now.textContent = text;
+    if (link) now.href = link;
+    else now.removeAttribute("href");
+  };
   const go = async (n: number) => {
     const player = await getPlayer();
     if (root.hidden) return;
     if (n >= clips.length) {
       active = false;
       player.pauseVideo();
-      now.textContent = "That's all of them.";
+      say("That's all of them.");
       return;
     }
     i = Math.max(0, n);
@@ -95,8 +101,8 @@ import { href } from "../lib/data";
     active = true;
     inside = false;
     since = performance.now();
-    mark();
-    now.textContent = now.title = `${c.date} · ${c.title}`;
+    mark(i);
+    say(`${c.date} · ${c.title}`, c.href);
     pos.textContent = `${i + 1} of ${clips.length}`;
     if (loaded === c.id) {
       player.seekTo(c.from, true);
@@ -107,15 +113,17 @@ import { href } from "../lib/data";
     }
   };
 
-  const start = async (s: string) => {
+  const start = async (s: string, from = 0) => {
     const button = document.querySelector<HTMLElement>(`[data-supercut="${CSS.escape(s)}"]`);
     if (!button) return;
+    if (s === slug && clips.length) return go(from);
     active = false;
-    chips.forEach((c) => c.classList.remove("on"));
+    mark(-1);
+    clips = [];
     slug = s;
     opener = button;
     root.hidden = false;
-    now.textContent = "Loading…";
+    say("Loading…");
     pos.textContent = "";
     void getPlayer();
     try {
@@ -125,23 +133,24 @@ import { href } from "../lib/data";
       if (slug !== s || root.hidden) return; // another was started, or this one closed, meanwhile
       clips = got;
     } catch {
-      if (slug === s) now.textContent = "Couldn't load the clips. Try again.";
+      if (slug === s) say("Couldn't load the clips. Try again."), (slug = "");
       return;
     }
-    // the phrase's own chips: the first list after its heading
+    // the phrase's own dots: the first set after its heading
     let el = button.closest("h2, h3")?.nextElementSibling;
-    while (el && !el.matches(".chips")) el = el.nextElementSibling;
-    chips = [...(el?.children ?? [])];
-    await go(0);
+    while (el && !el.matches("[data-dots]")) el = el.nextElementSibling;
+    dots = [...(el?.querySelectorAll<HTMLElement>("[data-clip]") ?? [])];
+    await go(from);
   };
 
   const close = () => {
     active = false;
     slug = "";
+    clips = [];
     loaded = "";
     const focused = root.contains(document.activeElement);
     root.hidden = true;
-    chips.forEach((c) => c.classList.remove("on"));
+    mark(-1);
     void ready?.then((p) => root.hidden && p.stopVideo());
     if (focused) opener?.focus({ preventScroll: true });
   };
@@ -149,11 +158,59 @@ import { href } from "../lib/data";
 
   document.addEventListener("click", (e) => {
     const b = (e.target as Element).closest<HTMLElement>("[data-supercut]");
-    if (b) void start(b.dataset.supercut!);
+    if (b) return void start(b.dataset.supercut!);
+    // a dot plays from its clip; the phrase is the one its set's heading plays
+    const dot = (e.target as Element).closest<HTMLElement>("[data-clip]");
+    if (!dot || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    let el = dot.closest("[data-dots]")!.previousElementSibling;
+    while (el && !el.querySelector("[data-supercut]")) el = el.previousElementSibling;
+    const s = el?.querySelector<HTMLElement>("[data-supercut]")?.dataset.supercut;
+    if (!s) return;
+    e.preventDefault();
+    void start(s, Number(dot.dataset.clip));
   });
+
+  // what a dot is, as soon as the pointer or the keyboard is on it
+  const tip = document.querySelector<HTMLElement>("#dot-tip")!;
+  const showTip = (e: Event) => {
+    const dot = (e.target as Element).closest?.<HTMLElement>("[data-clip]");
+    const touch = e instanceof PointerEvent && e.pointerType !== "mouse"; // a tap plays it, and the player names it
+    tip.hidden = !dot || touch;
+    if (tip.hidden) return;
+    tip.textContent = dot!.ariaLabel;
+    const d = dot!.getBoundingClientRect(), r = tip.getBoundingClientRect();
+    tip.style.left = `${Math.max(8, Math.min(document.documentElement.clientWidth - r.width - 8, d.left + d.width / 2 - r.width / 2))}px`;
+    tip.style.top = `${d.top - r.height - 6 < 8 ? d.bottom + 6 : d.top - r.height - 6}px`;
+  };
+  document.addEventListener("pointerover", showTip);
+  document.addEventListener("focusin", showTip);
+  document.addEventListener("focusout", () => (tip.hidden = true));
+  addEventListener("scroll", () => (tip.hidden = true), { passive: true });
   root.querySelector("[data-prev]")!.addEventListener("click", () => step(-1));
   root.querySelector("[data-next]")!.addEventListener("click", () => step(1));
   root.querySelector("[data-close]")!.addEventListener("click", close);
+
+  // The fold under the dots: the same moments by video, newest first. A dot's label is "date · title · time (or count)".
+  document.addEventListener("toggle", (e) => {
+    const fold = e.target as HTMLDetailsElement;
+    const list = fold.matches?.(".moments") && fold.open ? fold.querySelector("ul")! : null;
+    if (!list || list.childElementCount) return;
+    const rows = new Map<string, HTMLElement>(); // by the video's address
+    for (const dot of fold.previousElementSibling!.querySelectorAll<HTMLAnchorElement>("[data-clip]")) {
+      const [date, ...rest] = dot.ariaLabel!.split(" · ");
+      const last = rest.pop()!;
+      let cell = rows.get(dot.pathname);
+      if (!cell) {
+        const li = document.createElement("li");
+        const when = Object.assign(document.createElement("span"), { className: "pdate", textContent: date });
+        cell = Object.assign(document.createElement("span"), { textContent: rest.join(" · ") });
+        li.append(when, cell);
+        list.prepend(li);
+        rows.set(dot.pathname, cell);
+      }
+      cell.append(" ", Object.assign(document.createElement("a"), { className: "ts", href: dot.href, textContent: last }));
+    }
+  }, true); // toggle doesn't bubble
 
   let copied = 0;
   copy.addEventListener("click", async () => {
