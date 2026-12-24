@@ -1,0 +1,71 @@
+{
+  "id": "vndWIXZtD1A",
+  "tldr": "Anthropic doubled Claude limits for the holidays; Theo's prompts barely dent his accounts.",
+  "watch": "<b>Skim 18:27–38:26</b> for the prompts, the first part is mostly T3 Code's sidebar",
+  "summary": "Anthropic temporarily doubled Claude Code limits on all subscription plans. Theo says it did this because enterprise traffic drops over the holidays and its next pre-training run is paused. Based on T3 Code analytics, the $100 Claude plan now gives almost 2x the usage of ChatGPT's $200 plan. He shows T3 Code's inbox-style sidebar, bold prompts with numeric targets, cross-model review with Astra and Neon, and \"garbage prompts\" like mass-closing old PRs. Across at least 70 threads he used a little over 20% of one account, and reviewing 900 PRs used 2%. He tells viewers to send agents after work that is too much effort to do by hand.",
+  "points": [
+    {
+      "t": 89,
+      "lead": "Idle GPUs explain the 2x.",
+      "text": "Enterprises are quiet over the holidays and pre-training is paused",
+      "detail": "The previous $3,000 a week of inference on a $200 plan is now $6,000. He says OpenAI hasn't done the same because it doesn't have enterprise customers."
+    },
+    {
+      "t": 248,
+      "lead": "$100 Claude beats $200 ChatGPT.",
+      "text": "Almost 2x the usage during the bonus, per T3 Code analytics data",
+      "detail": ""
+    },
+    {
+      "t": 410,
+      "lead": "Treat threads like an inbox.",
+      "text": "T3 Code's sidebar hides working threads and flags input requested or done",
+      "detail": "Command-enter sends and jumps to the next thread, and snooze and pin keep the list short ([13:34](https://youtu.be/vndWIXZtD1A?t=814)). He says people have 2x to 10x'd their token burn from the sidebar changes ([15:04](https://youtu.be/vndWIXZtD1A?t=904))."
+    },
+    {
+      "t": 1107,
+      "lead": "Skip /goal, set bold targets.",
+      "text": "/goal makes models loop and check idly, a target like 50% fewer bytes keeps them working",
+      "detail": "A 3-hour Neon swarm labeled its PRs NBR so they could all be closed at once. An October Opus 5.5 prompt aimed for 80% less data to open a thread ([20:43](https://youtu.be/vndWIXZtD1A?t=1243))."
+    },
+    {
+      "t": 1267,
+      "lead": "Let agents verify their own work.",
+      "text": "Repos need to run several dev servers per machine, and agents need more compute",
+      "detail": "For an 80% database reduction he put DB snapshots on his NAS so every machine could test. Agents use SSH and boat.dev machines heavily when given access ([25:37](https://youtu.be/vndWIXZtD1A?t=1537))."
+    },
+    {
+      "t": 1470,
+      "lead": "Keep agent history longer.",
+      "text": "Claude Code and Codex trim history to 30 days, keep at least 6 months",
+      "detail": "Then have agents audit it for compute bottlenecks and slow tool calls."
+    },
+    {
+      "t": 1558,
+      "lead": "Have other models review Opus.",
+      "text": "Astra and Neon each catch things the others miss, cap review loops at five",
+      "detail": "He has accidentally run loops of 40+ rounds. Greptile, Macroscope and CodeRabbit also each find issues the others miss."
+    },
+    {
+      "t": 1741,
+      "lead": "Agents closed 385 old PRs.",
+      "text": "One agent per PR reviewed 900 of the oldest thousand, using 2% of an account",
+      "detail": "Agents were too hesitant at first, closing 10 of 100, until he pushed them with the point that code is cheap now."
+    },
+    {
+      "t": 2036,
+      "lead": "Turn history failures into evals.",
+      "text": "Then hill climb the prompts, skills and tools against them",
+      "detail": "He and Gabriel did this to improve T3 Code's orchestration. He also has agents build evals from his high, xhigh and max requests to see where low or medium would do ([36:11](https://youtu.be/vndWIXZtD1A?t=2171))."
+    },
+    {
+      "t": 2239,
+      "lead": "A slop audit deleted 324,000 lines.",
+      "text": "Nobody on the team noticed the PR landing",
+      "detail": "Another prompt deletes unit tests that never prevented a regression."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-24",
+  "reviewed": false
+}

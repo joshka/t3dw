@@ -1,0 +1,542 @@
+{
+  "video": {
+    "id": "vndWIXZtD1A",
+    "title": "How I'm Using My 2x Claude Usage Bonus",
+    "url": "https://youtu.be/vndWIXZtD1A",
+    "date": "2026-12-24",
+    "duration": 2321,
+    "chapters": [
+      {
+        "start": 0,
+        "title": "Understanding token limits"
+      },
+      {
+        "start": 153,
+        "title": "Sponsor: Blacksmith"
+      },
+      {
+        "start": 240,
+        "title": "Workflow strategies"
+      },
+      {
+        "start": 331,
+        "title": "Optimizing T3 Code sidebar"
+      },
+      {
+        "start": 524,
+        "title": "Managing thread noise"
+      },
+      {
+        "start": 628,
+        "title": "Automating task triage"
+      },
+      {
+        "start": 726,
+        "title": "Advanced compute strategies"
+      },
+      {
+        "start": 841,
+        "title": "Advanced sidebar management"
+      },
+      {
+        "start": 956,
+        "title": "Executing long-running tasks"
+      },
+      {
+        "start": 1101,
+        "title": "Swarm-based project optimization"
+      },
+      {
+        "start": 1279,
+        "title": "Increasing work mergeability"
+      },
+      {
+        "start": 1564,
+        "title": "Cross-model validation"
+      },
+      {
+        "start": 1671,
+        "title": "Garbage prompts for cleanup"
+      },
+      {
+        "start": 1936,
+        "title": "History-based evaluation"
+      },
+      {
+        "start": 2076,
+        "title": "Self-optimizing token usage"
+      },
+      {
+        "start": 2234,
+        "title": "Final thoughts on slop audits"
+      }
+    ]
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 157,
+      "title": "Why Anthropic doubled Claude usage limits",
+      "summary": "Anthropic temporarily doubled Claude Code limits on all subscription plans because enterprise GPU demand drops over the holidays and a pre-training run is paused. Theo estimates the previous $3,000 a week of inference on a $200 plan is now $6,000, and sets out to drain his many accounts.",
+      "kind": "intro",
+      "topics": [
+        "subscriptions-and-limits",
+        "ai-business"
+      ],
+      "things": [
+        "Anthropic",
+        "Claude Code",
+        "OpenAI"
+      ],
+      "claims": [
+        {
+          "t": 23,
+          "text": "Subscriptions are subsidized so Anthropic can use GPUs that are idle when not serving enterprise API traffic.",
+          "kind": "claim"
+        },
+        {
+          "t": 67,
+          "text": "OpenAI hasn't done a similar bonus because it lacks the enterprise customers Anthropic has.",
+          "kind": "claim"
+        },
+        {
+          "t": 112,
+          "text": "The $3,000 per week of inference a $200 plan previously allowed is now $6,000.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 157,
+      "end": 248,
+      "title": "Blacksmith sponsor read",
+      "summary": "T3 Code gets hundreds of PRs a day and merges 300+, and moving CI to Blacksmith took release pipelines from up to an hour to under 12 minutes.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": []
+    },
+    {
+      "start": 248,
+      "end": 339,
+      "title": "$100 Claude plan beats ChatGPT $200 plan",
+      "summary": "Based on T3 Code analytics data, the $100 Claude plan now gives almost 2x the usage of ChatGPT's $200 plan during the bonus. First free tip is a joke about subscribing to the channel.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "ChatGPT",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 271,
+          "text": "The $100 Claude plan currently gives almost 2x the usage of the $200 ChatGPT plan.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 339,
+      "end": 522,
+      "title": "T3 Code sidebar as an inbox",
+      "summary": "After a clip of XQC complaining he can't see what Claude is working on, Theo shows T3 Code's sidebar, which hides working threads under a working section and flags input requested, done, and auto-settles merged PRs.",
+      "kind": "demo",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "XQC",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 474,
+          "text": "High agent parallelism requires a sidebar that only shows threads needing attention instead of a linear list.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 522,
+      "end": 724,
+      "title": "Triaging threads with catch-up and numbered replies",
+      "summary": "Theo settles threads, uses his catch-up skill on a lost thread, and replies to a list of Claude Code bugs by number, telling the agent to verify relevance, spin up a thread and PR per issue, and get Neon and Astra reviews capped at three loops.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "agent-skills"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 567,
+          "text": "Juggling enough parallel threads to burn tokens requires letting yourself context switch constantly.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 724,
+      "end": 904,
+      "title": "Remote machines, faster CI, snooze and pin",
+      "summary": "Theo offloads threads to GM big, a 128GB RAM machine, recommends hunting CI steps over five minutes, and notes the subscription cache time is now an hour. He shows command-enter to send and advance, snooze, and pinning, merging PRs that cut 2 minutes per release.",
+      "kind": "demo",
+      "topics": [
+        "t3-code",
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 724,
+          "text": "Don't run heavy agent work on your laptop.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 767,
+          "text": "The default cache time for Claude Code on a subscription is now one hour.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 904,
+      "end": 972,
+      "title": "Sidebar changes multiply token burn",
+      "summary": "Theo says people have 2x to 10x'd their token burn from the sidebar changes and mocks Boris's cluttered Claude Code sidebar. Next tip is making tasks run longer.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "claude-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Boris",
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 904,
+          "text": "Some users have increased token burn up to 10x from T3 Code's sidebar changes alone.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 972,
+      "end": 1107,
+      "title": "One prompt managing dozens of threads across machines",
+      "summary": "An Opus thread searches his history for long single-prompt threads, while a thread on BB1 spawns work on his GM tech box running T3 OS. He once had one thread manage 50+ threads and trims the sidebar with snooze.",
+      "kind": "demo",
+      "topics": [
+        "long-running-agents",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "T3 OS",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 1040,
+          "text": "A single thread managed and completed over 50 threads of work a few days earlier.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1107,
+      "end": 1267,
+      "title": "Skip /goal, give agents bold targets",
+      "summary": "Theo argues /goal makes models loop idly and that bold prompts matter more. A 3-hour Neon swarm aimed for a 50% wire byte reduction with PRs labeled NBR, and an October Opus 5.5 prompt aimed for 80% less thread load data.",
+      "kind": "point",
+      "topics": [
+        "long-running-agents"
+      ],
+      "things": [
+        "T3 Code",
+        "Opus 5.5",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 1129,
+          "text": "/goal often makes models burn tokens in loops doing nothing; avoid it unless you have specific needs.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1173,
+          "text": "Label PRs from a swarm in the title so you can close them all at once if it goes badly.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1243,
+          "text": "Giving an agent a numeric bar for good enough encourages it to keep going.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1196,
+          "text": "T3 Code went from 48,000 PRs on December 3rd to over 65,000 before Christmas.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1267,
+      "end": 1426,
+      "title": "Letting agents verify their own work",
+      "summary": "Making work mergeable starts with agents verifying it, which fails when repos can't run multiple dev servers per machine, as with Convex. For an 80% database reduction he put DB snapshots on his NAS for all machines.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Convex",
+        "Chris Titus Tech",
+        "TanStack",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1291,
+          "text": "Codebases that can't run several dev servers on one machine block agent verification.",
+          "kind": "claim"
+        },
+        {
+          "t": 1403,
+          "text": "Cloud per-thread environments are overrated; local compute is usually the better answer.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1426,
+      "end": 1558,
+      "title": "Auditing agent history and adding compute",
+      "summary": "Prompts to burn tokens include making things faster or smaller and auditing history for compute bottlenecks and slow tool calls. Claude Code and Codex trim history to 30 days by default, so extend it, and give agents SSH and boat.dev machines.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "verification-and-evals"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "boat.dev",
+        "T3 OS"
+      ],
+      "claims": [
+        {
+          "t": 1492,
+          "text": "Claude Code and Codex trim history to the last 30 days by default.",
+          "kind": "claim"
+        },
+        {
+          "t": 1492,
+          "text": "Configure agent tools to keep history for at least six months.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1537,
+          "text": "Agents are very good at SSH and will heavily use on-demand machines.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1558,
+      "end": 1670,
+      "title": "Cross-model review against slop",
+      "summary": "Each model has its own slop patterns, so Theo has Astra and Neon review Opus's work in loops capped at five. Code review bots like Greptile, Macroscope and CodeRabbit each catch different issues.",
+      "kind": "point",
+      "topics": [
+        "code-review",
+        "model-comparisons"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6 Astra",
+        "Greptile",
+        "CodeRabbit",
+        "Macroscope"
+      ],
+      "claims": [
+        {
+          "t": 1602,
+          "text": "Cap cross-model review loops at five rounds.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 1625,
+          "text": "Greptile is the only review tool he knows that runs agents in the cloud to test changes.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1670,
+      "end": 1741,
+      "title": "70 threads barely dent one account",
+      "summary": "Using all these strategies across at least 70 threads used a little over 20% of one Claude account, while Codex and Antigravity reviews burned faster.",
+      "kind": "point",
+      "topics": [
+        "subscriptions-and-limits"
+      ],
+      "things": [
+        "Claude Code",
+        "Codex",
+        "Antigravity"
+      ],
+      "claims": [
+        {
+          "t": 1696,
+          "text": "Running 70+ threads used only about 20% of one Claude account.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1741,
+      "end": 1993,
+      "title": "Mass-closing old PRs and issues",
+      "summary": "Theo had agents review the oldest PRs and issues, pushing them to be bolder since code is cheap. One agent per PR reviewed 900 and closed 385 of the oldest thousand, using 2% of an account, then he queued every issue with a stop time before reset.",
+      "kind": "demo",
+      "topics": [
+        "code-review",
+        "open-source"
+      ],
+      "things": [
+        "GitHub",
+        "Bitbucket",
+        "Linear",
+        "Jira",
+        "Obsidian",
+        "boat.dev"
+      ],
+      "claims": [
+        {
+          "t": 1807,
+          "text": "Agents are too hesitant to close PRs because they assume the code was expensive to write.",
+          "kind": "claim"
+        },
+        {
+          "t": 1876,
+          "text": "Agents closed 385 of the oldest 1,000 PRs after reviewing 900 individually.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1993,
+      "end": 2171,
+      "title": "Rust ports and evals from agent history",
+      "summary": "More garbage prompts include porting a project to Rust or Lust starting from unit tests, and auditing 30 days of agent history for inefficiencies. He turns recurring failures into evals and hill climbs prompts, skills and tools, as he and Gabriel did for T3 Code orchestration.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "Lust",
+        "T3 Code",
+        "Claude Code",
+        "Gabriel"
+      ],
+      "claims": [
+        {
+          "t": 2128,
+          "text": "T3 Code's orchestration tool use improved from building evals out of real failure history.",
+          "kind": "claim"
+        },
+        {
+          "t": 2150,
+          "text": "Commit evals to the repo to check for regressions.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 2171,
+      "end": 2239,
+      "title": "Evals for choosing reasoning effort",
+      "summary": "Theo has agents turn his high, xhigh and max effort requests into at least 10 evals to see where low and medium would have sufficed.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code"
+      ],
+      "claims": [
+        {
+          "t": 2171,
+          "text": "Low and medium reasoning are more efficient and can still produce high-quality work.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2239,
+      "end": 2306,
+      "title": "Slop audit and deleting useless tests",
+      "summary": "A slop audit prompt finding LLM-added junk led to a PR deleting 324,000 lines that nobody on the team noticed. Another prompt deletes unit tests that never prevented a regression.",
+      "kind": "demo",
+      "topics": [
+        "agent-friendly-codebases"
+      ],
+      "things": [
+        "T3 Code",
+        "GitHub"
+      ],
+      "claims": [
+        {
+          "t": 2262,
+          "text": "A slop audit PR deleted 324,000 lines of code.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 2306,
+      "end": 2330,
+      "title": "Outro",
+      "summary": "Theo hopes viewers burn their limits during the 2x window and notes he can keep going from his phone with T3 Code.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 157,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "T3 Code's release pipeline went from up to an hour to under 12 minutes after moving CI to Blacksmith."
+    }
+  ]
+}
