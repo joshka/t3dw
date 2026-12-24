@@ -78,7 +78,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - Point lines that wrap stay aligned under their text. Expanded detail is indented to the same text edge, with a thin rule on its left.
 - Timestamps are small, grey and don't wrap (`▶ 12:34`).
 - Colours: dark `#121417` background with `#e8eaed` text; light `#fbfbfc` with `#16181c`. One blue accent.
-- Every entry on the list pages (phrases, mentions, sponsors, predictions, stats) can be linked to: a muted `#` appears after it on hover (always on touchscreens), as in `/phrases/#crash-out`. The link selects the entry and opens it if it folds. Keep the ids stable, since people share them (Josh, 2026-12-23).
+- Every entry on the list pages (phrases, mentions, sponsors, predictions, stats) can be linked to: a muted `#` appears after it on hover (always on touchscreens), as in `/phrases/#crash-out`. The link selects the entry and opens it if it folds. Keep the ids stable, since people share them (Josh, 2026-12-23). A phrase's `#` goes to its own page instead, `/phrases/crash-out/`, because link previews never see what follows a `#`: the page gives a shared link its own title and card (the count, and its dots by month). Old `/phrases/#crash-out` links still work.
 - A phrase's moments are a dot timeline, one dot for each time, stacked by month, not a list of dates: a date alone says nothing about the moment (Josh, 2026-12-23). A dot plays its clip and carries on from there. The videos, with their titles, are in a fold beneath.
 - Each phrase has a "play all" that plays every time he says it, oldest first, cut to the sentence around it, in a small player docked in the corner. Clips always play through YouTube's player, never as rehosted video (Josh, 2026-12-23).
 

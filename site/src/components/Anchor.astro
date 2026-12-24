@@ -3,8 +3,10 @@
 interface Props {
   id: string;
   label: string;
+  /** Where it links, when the entry has a page of its own */
+  to?: string;
 }
-const { id, label } = Astro.props;
+const { id, label, to = `#${id}` } = Astro.props;
 ---
 
-<a class="anchor" href={`#${id}`} title={`Link to ${label}`} aria-label={`Link to ${label}`}>#</a>
+<a class="anchor" href={to} title={`Link to ${label}`} aria-label={`Link to ${label}`}>#</a>

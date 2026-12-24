@@ -183,7 +183,9 @@ body:not(.has-rail) main{max-width:68rem}
 
 /* phrases: one section per catchphrase, a dot for each time he says it, stacked by month */
 .phrase{margin:1.25rem 0 0}
-.phrase h2{font-size:1.1rem;margin:0;display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap}
+.phrase h1{margin:0}
+.phrase h2{font-size:1.1rem;margin:0}
+.phrase :is(h1,h2){display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap}
 .phrase h3{font-size:.95rem;margin:1.25rem 0 0;color:var(--fg2);display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap}
 /* months are equal columns on one scale, so heights compare between phrases. Each dot's link fills its cell: no gaps to miss */
 .dots{--cell:.62rem;display:grid;grid-template-columns:repeat(var(--months),minmax(0,1fr));gap:0 2px;margin:.7rem 0 .2rem;max-width:62rem}

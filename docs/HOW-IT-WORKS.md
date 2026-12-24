@@ -120,7 +120,7 @@ Regexes from `data/phrases.yaml` ("peace nerds", "I was wrong", ...) run over ev
   - `/v/<id>/`: the digest, the full segment outline (folded), and the YouTube player beside them, which every timestamp on the site plays in (`/v/<id>/?t=<seconds>`)
   - `/topics/` and `/topics/<slug>/`: the arc paragraph, then every dated moment
   - `/topics/` is grouped by company, then theme (`group:` in topics.yaml)
-  - `/phrases/`: catchphrases, his most-used words and the swear jar
+  - `/phrases/`: catchphrases, his most-used words and the swear jar, each with its own page to share (`/phrases/<slug>/`)
   - `/predictions/`: every claim tagged as a prediction, newest first
   - `/mentions/`: products, projects and people from `data/links.yaml`, labs first with model families collapsed
   - `/sponsors/`: every paid read with Theo's take, and the companies he's disclosed investing in

@@ -1,0 +1,21 @@
+---
+// A phrase's own page, so a shared link gets its own title and card (a link to /phrases/#slug can't).
+import Phrase from "../../components/Phrase.astro";
+import Supercut from "../../components/Supercut.astro";
+import Base from "../../layouts/Base.astro";
+import { href, phrases, videosSaying, type Phrase as P } from "../../lib/data";
+
+export const getStaticPaths = () => phrases.phrases.filter((p) => p.hits.length).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+
+const { p } = Astro.props as { p: P };
+const versus = phrases.phrases.find((q) => q.hits.length && (q.slug === p.versus || q.versus === p.slug));
+const times = `${p.hits.length.toLocaleString("en-US")} ${p.hits.length === 1 ? "time" : "times"}`;
+const description = `${times} in ${videosSaying(p)} of ${phrases.videos} videos. Play every one in order.`;
+---
+
+<Base title={p.label} description={description} image={`/og/phrases/${p.slug}.png`}>
+  <Phrase p={p} versus={versus} page />
+  <p><a href={`${href("/phrases/")}#${p.slug}`}>All phrases</a></p>
+  <Supercut />
+  <Fragment slot="keys"> · while playing: <b>p</b> play/pause · <b>[</b>/<b>]</b> previous/next clip · <b>Esc</b> close</Fragment>
+</Base>
