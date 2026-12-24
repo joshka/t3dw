@@ -1,4 +1,5 @@
 ---
+import Anchor from "../components/Anchor.astro";
 import Base from "../layouts/Base.astro";
 import { fmt, href, shortDate, sponsorUrl, videos, play, type Video } from "../lib/data";
 
@@ -25,8 +26,8 @@ const group = (relation: "paid" | "invested") => {
 const paid = group("paid");
 const invested = group("invested");
 const groups = [
-  { id: "sponsors", title: "Sponsors", rows: paid, unit: "read" },
-  { id: "disclosures", title: "Disclosures", rows: invested, unit: "mention" },
+  { id: "sponsors", prefix: "s", title: "Sponsors", rows: paid, unit: "read" },
+  { id: "disclosures", prefix: "d", title: "Disclosures", rows: invested, unit: "mention" },
 ];
 ---
 
@@ -42,7 +43,7 @@ const groups = [
       <section class="mentions sponsors" id={g.id} data-sortable>
         <p class="month">{g.title} <span class="month-count">{g.rows.length}</span></p>
         {g.rows.map((r) => (
-          <details id={`s-${r.slug}`} data-nav data-name={r.name} data-count={r.hits.length} data-latest={r.hits[0].v.date}>
+          <details id={`${g.prefix}-${r.slug}`} data-nav data-name={r.name} data-count={r.hits.length} data-latest={r.hits[0].v.date}>
             <summary>
               <span class="txt">
                 {r.url ? <a href={r.url} rel="sponsored noopener">{r.name}</a> : <b>{r.name}</b>}
@@ -50,6 +51,7 @@ const groups = [
                   {r.hits.length} {r.hits.length === 1 ? g.unit : `${g.unit}s`}
                   {g.id === "sponsors" && r.firsthand > 0 && ` · ${r.firsthand} from his own use`} · latest {shortDate(r.hits[0].v.date)}
                 </span>
+                <Anchor id={`${g.prefix}-${r.slug}`} label={r.name} />
               </span>
             </summary>
             <ul class="mhits shits">

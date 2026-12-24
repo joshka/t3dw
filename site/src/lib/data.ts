@@ -177,6 +177,11 @@ for (const group of mentionGroups) for (const [name, def] of Object.entries(link
   for (const n of [name, ...(typeof def === "string" ? [] : (def.aliases ?? []))]) linkByName.set(n.toLowerCase(), m);
   if (typeof def !== "string" && def.match) linkRules.push([new RegExp(def.match, "i"), m]);
 }
+/** A group's id on /mentions/. A lab shares its name with its own row (#openai), so its group is #openai-group. */
+export const groupId = (group: string) => {
+  const slug = group.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  return [...linkByName.values()].some((m) => m.slug === slug) ? `${slug}-group` : slug;
+};
 /** Linked things in a video's content segments, in order of first mention, each with the segment it first comes up in. */
 export const mentionsIn = (v: Video) => {
   const seen = new Map<string, { m: Mention; start: number }>();

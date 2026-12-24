@@ -1,0 +1,10 @@
+---
+// The "#" after a heading or row on a list page: a link to that entry, so it can be copied and shared.
+interface Props {
+  id: string;
+  label: string;
+}
+const { id, label } = Astro.props;
+---
+
+<a class="anchor" href={`#${id}`} title={`Link to ${label}`} aria-label={`Link to ${label}`}>#</a>

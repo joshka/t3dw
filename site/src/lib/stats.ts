@@ -1,6 +1,6 @@
 // The /stats/ page: charts computed at build time from the committed data, drawn as inline SVG strings.
 // No model calls and no client JS: every number comes from segments, phrases.json, links.yaml or the model-picks arc.
-import { arcFor, href, isContent, mentionIndex, mentionsIn, phrases, topics, videoById, videos, type Video } from "./data";
+import { arcFor, groupId, href, isContent, mentionIndex, mentionsIn, phrases, topics, videoById, videos, type Video } from "./data";
 
 /** Wraps chart marks in a link to the page behind them (topic, video moment, mention). */
 const link = (to: string, inner: string) => `<a href="${href(to)}">${inner}</a>`;
@@ -76,7 +76,7 @@ export const labShare = (() => {
   });
   const lines = series.map((s, j) =>
     `<path d="${path(s.map((v, i) => [x(i), y(v)]))}" fill="none" stroke="${C(j)}" stroke-width="3"/>` +
-    s.map((v, i) => link(`/mentions/#${labs[j].toLowerCase()}`, `<circle cx="${r1(x(i))}" cy="${r1(y(v))}" r="3.5" fill="${C(j)}"><title>${labs[j]}, ${quarters[i]}: ${Math.round(v)}%</title></circle>`)).join("") +
+    s.map((v, i) => link(`/mentions/#${groupId(labs[j])}`, `<circle cx="${r1(x(i))}" cy="${r1(y(v))}" r="3.5" fill="${C(j)}"><title>${labs[j]}, ${quarters[i]}: ${Math.round(v)}%</title></circle>`)).join("") +
     text(x(quarters.length - 1) + 10, labelY[j], labs[j], `class="strong" style="fill:${C(j)}"`));
   const axis = quarters.map((qq, i) => text(x(i), 222, qq, `text-anchor="middle"`)).join("");
   return svg(230, gridY([0, 50, 100], y, 40, 600, (v) => `${v}%`) + lines.join("") + axis, "Share of videos mentioning each lab per quarter");
@@ -133,7 +133,7 @@ export const showdowns = phrases.phrases.filter((p) => p.versus && phrase(p.vers
   const body = runs.map((run, j) =>
     `<path d="${path(run.map((v, i) => [x(i), y(v)]))}" fill="none" stroke="${C(j ? 0 : 1)}" stroke-width="3"/>` +
     text(x(months.length - 1) + 8, y(run.at(-1)!) + 4, `${pair[j].label} ${run.at(-1)}`, `class="strong" style="fill:${C(j ? 0 : 1)}"`)).join("");
-  return { title: `${p.label} vs ${pair[1].label}`, chart: svg(215, body + monthAxis(x, 210, 6), `${p.label} against ${pair[1].label}, running count`) };
+  return { slug: p.slug, title: `${p.label} vs ${pair[1].label}`, chart: svg(215, body + monthAxis(x, 210, 6), `${p.label} against ${pair[1].label}, running count`) };
 });
 
 /** Arrival curves: cumulative videos mentioning each product, for the most-mentioned coding tools and products. */

@@ -1,4 +1,5 @@
 ---
+import Anchor from "../components/Anchor.astro";
 import Base from "../layouts/Base.astro";
 import { fmt, phrases, shortDate, videoById, play } from "../lib/data";
 
@@ -40,6 +41,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
           <span class="phrase-count">
             {r.vids} of {total} videos{r.hits.length > r.vids && ` · ${r.hits.length} times`}
           </span>
+          <Anchor id={r.slug} label={r.label} />
         </h2>
         <p class="hint">{r.about}</p>
         {r.versus && (
@@ -55,7 +57,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
         </p>
         {r.versus && (
           <>
-            <h3>{r.versus.label}</h3>
+            <h3 id={r.versus.slug}>{r.versus.label} <Anchor id={r.versus.slug} label={r.versus.label} /></h3>
             <p class="chips">
               {r.versus.hits.map((h) => {
                 const v = videoById.get(h.id)!;

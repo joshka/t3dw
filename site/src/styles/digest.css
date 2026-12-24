@@ -91,6 +91,13 @@ a.ts:hover{color:var(--acc);text-decoration:none}
 blockquote{margin:.4rem 0;padding-left:.8rem;border-left:2px solid var(--acc);color:var(--fg2);font-style:italic}
 code{font-size:.9em}
 
+/* "#" after a list page's heading or row: a link to that entry. Hidden until the row is hovered or the link focused, so
+   it adds nothing to scan past; always there on touchscreens, which can't hover */
+.anchor{color:var(--mut);font-size:.8rem;font-weight:400;padding:0 .3rem;opacity:0}
+:is(summary,h2,h3,li):hover .anchor,.anchor:focus-visible{opacity:1}
+.anchor:hover{color:var(--acc);text-decoration:none}
+@media (hover:none){.anchor{opacity:1}}
+
 /* keyboard navigation: the selected block gets an accent bar in the left margin */
 [data-nav]{position:relative;scroll-margin-top:1rem}
 [data-nav].current::before{content:"";position:absolute;left:-1rem;top:.2rem;bottom:.2rem;width:3px;background:var(--acc)}
