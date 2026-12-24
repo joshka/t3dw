@@ -181,23 +181,32 @@ body:not(.has-rail) main{max-width:68rem}
 /* the rail only when the feed keeps a ~60rem list column beside it; below that the list matters more */
 @media (max-width:1360px){.with-rail{display:block}.rail{display:none}.with-rail main{max-width:68rem}}
 
-/* phrases: one section per catchphrase, its moments as small date links */
+/* phrases: one section per catchphrase, a dot for each time he says it, stacked by month */
 .phrase{margin:1.25rem 0 0}
 .phrase h2{font-size:1.1rem;margin:0;display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap}
-.phrase h3{font-size:.95rem;margin:1rem 0 0;color:var(--fg2)}
-.scoreboard{display:flex;gap:1.5rem;margin:.5rem 0 0;color:var(--fg2)}
-.scoreboard b{color:var(--title);font-variant-numeric:tabular-nums}
+.phrase h3{font-size:.95rem;margin:1.25rem 0 0;color:var(--fg2);display:flex;gap:.75rem;align-items:baseline;flex-wrap:wrap}
+/* months are equal columns on one scale, so heights compare between phrases. Each dot's link fills its cell: no gaps to miss */
+.dots{--cell:.62rem;display:grid;grid-template-columns:repeat(var(--months),minmax(0,1fr));gap:0 2px;margin:.7rem 0 .2rem;max-width:62rem}
+.dot-month{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.dot-stack{display:flex;flex-wrap:wrap-reverse;align-content:flex-start;min-height:var(--cell);border-bottom:1px solid var(--faint);padding-bottom:1px}
+.dot-stack a{width:var(--cell);height:var(--cell);display:grid;place-items:center}
+.dot-stack a::before{content:"";width:calc(var(--cell) - 2px);height:calc(var(--cell) - 2px);border-radius:50%;background:var(--title);opacity:var(--shade,1)}
+.dot-stack a:is(:hover,:focus-visible)::before{background:var(--fg);opacity:1}
+.dot-stack a.on::before{background:var(--fg);opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc);position:relative;z-index:1}
+.dot-axis{height:1.1rem;font-size:.7rem;color:var(--mut);white-space:nowrap}
+.dot-tip{position:fixed;z-index:10;max-width:min(26rem,calc(100vw - 16px));padding:.3rem .55rem;border-radius:6px;background:var(--fg);color:var(--bg);font-size:.8rem;line-height:1.35;pointer-events:none}
+.dot-tip[hidden]{display:none}
+.moments>summary{font-size:.82rem;padding:.1rem .25rem}
+.moments>summary .txt{color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:.3rem .45rem;margin:.6rem 0 0;font-size:.8rem;font-variant-numeric:tabular-nums}
-/* chips: segment topic tags, phrase dates, section links. One look everywhere */
+/* chips: segment topic tags, section links. One look everywhere */
 .chip{font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--faint);border-radius:3px;background:var(--hover);color:var(--title);white-space:nowrap}
 .chip:hover{border-color:var(--acc);text-decoration:none}
-.chip.repeat{background:none;color:var(--mut)}
-.phrase h3 .expand{margin-left:.5rem}
-.chip.on{border-color:var(--acc);color:var(--acc);background:none}
-/* the supercut player: docked in the corner, so the list stays readable and the chip playing can be seen */
+/* the supercut player: docked in the corner, so the page stays readable and the dot playing can be seen */
 .supercut{position:fixed;right:1rem;bottom:1rem;z-index:5;width:min(26rem,calc(100vw - 2rem));background:var(--bg);border:1px solid var(--faint);border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 .supercut[hidden]{display:none}
 .supercut-now{padding:.5rem .7rem 0;font-size:.85rem;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.supercut-now a{color:inherit}
 .supercut-bar{display:flex;gap:.9rem;padding:.3rem .7rem .5rem;font-size:.78rem;color:var(--mut);font-variant-numeric:tabular-nums}
 .supercut-bar [data-close]{margin-left:auto}
 body:has(.supercut:not([hidden])) footer.site{margin-bottom:20rem} /* room to scroll the last phrases clear of it */

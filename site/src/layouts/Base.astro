@@ -244,7 +244,7 @@ const nav = [
         const fold = folded(t);
         if (fold) fold.open = true;
         if (t instanceof HTMLDetailsElement) t.open = true;
-        else if (arriving || t.matches(".seg")) t.querySelector("details")?.setAttribute("open", "");
+        else if ((arriving && !t.matches(".phrase")) || t.matches(".seg")) t.querySelector("details")?.setAttribute("open", "");
         select(items.indexOf(t));
         return true;
       };

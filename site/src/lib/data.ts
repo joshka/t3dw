@@ -143,8 +143,16 @@ export const arcLinks = (text: string) => {
 export type Phrase = { slug: string; label: string; about: string; versus?: string; per?: "video"; hits: { id: string; t: number; from?: number; to?: number }[] };
 export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DATA, "phrases.json")) ? json("phrases.json") : { videos: 0, phrases: [] };
 export const videoById = new Map(videos.map((v) => [v.id, v]));
-/** A phrase's supercut clips, oldest first: one for each of its chips on /phrases/, in the same order. */
-export const clipsOf = (p: Phrase) => p.hits.flatMap(({ id, from, to }) => (from === undefined || to === undefined ? [] : [{ id, from, to }]));
+/** A phrase's supercut clips, oldest first: one for each of its dots on /phrases/, in the same order. */
+export const clipsOf = (p: Phrase) => p.hits.flatMap(({ id, t, from, to }) => (from === undefined || to === undefined ? [] : [{ id, t, from, to }]));
+/** Every month from the oldest video to the newest, as YYYY-MM. */
+export const months = (() => {
+  const all = videos.map((v) => v.date.slice(0, 7)).sort(), out: string[] = [];
+  for (let [y, m] = all[0].split("-").map(Number); ; m === 12 ? (y++, m = 1) : m++) {
+    out.push(`${y}-${String(m).padStart(2, "0")}`);
+    if (out.at(-1)! >= all.at(-1)!) return out;
+  }
+})();
 
 // "Something not quite right?" links open a prefilled GitHub issue. Off with REPO_PUBLIC=0,
 // so a fork or a private copy doesn't link to issues it can't take.
