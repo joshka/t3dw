@@ -1,18 +1,13 @@
 ---
-import Anchor from "../components/Anchor.astro";
-import PhraseMoments from "../components/PhraseMoments.astro";
+import Phrase from "../components/Phrase.astro";
 import Supercut from "../components/Supercut.astro";
 import Base from "../layouts/Base.astro";
-import { clipsOf, phrases, type Phrase } from "../lib/data";
+import { phrases } from "../lib/data";
 
 const total = phrases.videos;
-const mins = (p: Phrase) => {
-  const s = clipsOf(p).reduce((n, c) => n + c.to - c.from, 0);
-  return s < 90 ? `${Math.round(s)} sec` : `${Math.round(s / 60)} min`;
-};
 const rows = phrases.phrases
   .filter((p) => p.hits.length)
-  .map((p) => ({ p, vids: new Set(p.hits.map((h) => h.id)).size, versus: p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined }));
+  .map((p) => ({ p, versus: p.versus ? phrases.phrases.find((q) => q.slug === p.versus) : undefined }));
 const rivals = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] : [])));
 const shown = rows.filter((r) => !rivals.has(r.p.slug)).sort((a, b) => b.p.hits.length - a.p.hits.length);
 const groups = [
@@ -32,31 +27,8 @@ const groups = [
       <>
         <p class="month">{g.title} <span class="month-count">{g.rows.length}</span></p>
         {g.title === "Favourite words" && <p class="hint">One dot a video, stronger the more he says it.</p>}
-        {g.rows.map(({ p, vids, versus }) => (
-          <section class="phrase" id={p.slug} data-nav>
-            <h2>
-              {p.label}
-              <span class="phrase-count">
-                {vids} of {total} videos{p.hits.length > vids && ` · ${p.hits.length} times`}
-              </span>
-              <button type="button" class="expand" data-supercut={p.slug} aria-label={`Play every "${p.label}"`}>▶&#xFE0E; play all, {mins(p)}</button>
-              <Anchor id={p.slug} label={p.label} />
-            </h2>
-            {p.per !== "video" && <p class="hint">{p.about}</p>}
-            {p.slug === "swear-jar" && <p class="hint">{p.about}</p>}
-            <PhraseMoments p={p} />
-            {versus && (
-              <>
-                <h3 id={versus.slug}>
-                  {versus.label}
-                  <span class="phrase-count">{versus.hits.length} times, against {p.hits.length}</span>
-                  <button type="button" class="expand" data-supercut={versus.slug} aria-label={`Play every "${versus.label}"`}>▶&#xFE0E; play all, {mins(versus)}</button>
-                  <Anchor id={versus.slug} label={versus.label} />
-                </h3>
-                <PhraseMoments p={versus} />
-              </>
-            )}
-          </section>
+        {g.rows.map(({ p, versus }) => (
+          <Phrase p={p} versus={versus} />
         ))}
       </>
     ))

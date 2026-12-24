@@ -145,6 +145,18 @@ export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DA
 export const videoById = new Map(videos.map((v) => [v.id, v]));
 /** A phrase's supercut clips, oldest first: one for each of its dots on /phrases/, in the same order. */
 export const clipsOf = (p: Phrase) => p.hits.flatMap(({ id, t, from, to }) => (from === undefined || to === undefined ? [] : [{ id, t, from, to }]));
+/** How many videos a phrase is said in. */
+export const videosSaying = (p: Phrase) => new Set(p.hits.map((h) => h.id)).size;
+/** A phrase's dots, one a clip, oldest first. Words said many times a video get one a video, stronger the more it's said. */
+export const phraseDots = (p: Phrase) => {
+  const counts = new Map<string, number>(); // times said, by video
+  for (const h of p.hits) counts.set(h.id, (counts.get(h.id) ?? 0) + 1);
+  const most = Math.max(...counts.values());
+  return clipsOf(p).map(({ id, t }) => {
+    const { date, title } = videoById.get(id)!, times = counts.get(id)!;
+    return { id, t, date, title, times, month: date.slice(0, 7), shade: p.per === "video" ? 0.3 + 0.7 * Math.sqrt(times / most) : 1 };
+  });
+};
 /** Every month from the oldest video to the newest, as YYYY-MM. */
 export const months = (() => {
   const all = videos.map((v) => v.date.slice(0, 7)).sort(), out: string[] = [];

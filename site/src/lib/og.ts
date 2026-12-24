@@ -145,3 +145,37 @@ export async function crownCard({ crown, reigns }: { crown: string; reigns: { pi
   );
   return renderCard(tree);
 }
+
+// A phrase's card: the brand and how many times on the left, the phrase and its dots by month on the right (the chart
+// on its page), and the bottom clear for the title overlay.
+export async function phraseCard({ title, times, videos, of, months }: { title: string; times: number; videos: number; of: number; months: { month: string; shades: number[] }[] }) {
+  const blue = "#9ebeff";
+  const W = 768, H = 290, GAP = 4;
+  const col = W / months.length;
+  const most = Math.max(...months.map((m) => m.shades.length));
+  // the biggest dots whose tallest month still fits: more to a row as they shrink
+  let cell = Math.min(26, col - GAP);
+  const across = () => Math.max(1, Math.floor((col - GAP) / cell + 1e-6));
+  while (Math.ceil(most / across()) * cell > H) cell -= 0.25;
+  const n = across();
+  const dots = months.flatMap(({ shades }, m) => shades.map((shade, i) => ({
+    type: "circle",
+    props: { cx: m * col + (i % n + 0.5) * cell, cy: H - (Math.floor(i / n) + 0.5) * cell, r: cell * 0.42, fill: blue, opacity: shade },
+  })));
+  const count = times.toLocaleString("en-US");
+  const tree = h("div", { display: "flex", width: "100%", height: "100%", background: "#141721", color: "#f6f7fc", fontFamily: "Inter" },
+    h("div", { display: "flex", flexDirection: "column", alignItems: "center", flexShrink: 0, width: 360, paddingTop: 58, background: "#1e2536" },
+      h("div", { display: "flex", fontSize: 90, fontWeight: 700, letterSpacing: "-0.07em" }, "t3", h("span", { color: blue }, ";"), "dw"),
+      h("div", { fontSize: 32, color: "#cfdaef" }, "Theo, but shorter."),
+      h("div", { display: "flex", marginTop: 40, fontSize: count.length > 3 ? 110 : 140, fontWeight: 700, letterSpacing: "-0.055em", lineHeight: count.length > 3 ? 1.27 : 1 }, count),
+      h("div", { fontSize: 41, color: blue, fontWeight: 700 }, times === 1 ? "time" : "times")),
+    h("div", { display: "flex", flexDirection: "column", width: 840, flexShrink: 0, padding: "34px 36px 0" },
+      h("div", { display: "flex", height: 76, fontWeight: 700, alignItems: "center" }, fitted(title, W, 64, 36, bold)),
+      h("div", { display: "flex", fontSize: 30, color: "#9aa3b5" }, `in ${videos} of ${of} videos`),
+      h("div", { display: "flex", width: W, marginTop: 24, borderBottom: "2px solid #303644" },
+        { type: "svg", props: { width: W, height: H, viewBox: `0 0 ${W} ${H}`, children: dots } }),
+      h("div", { display: "flex", position: "relative", width: W, height: 36, marginTop: 6, fontSize: 26, color: "#9aa3b5" },
+        ...months.flatMap(({ month }, m) => month.endsWith("-01") ? [h("div", { position: "absolute", left: m * col }, month.slice(0, 4))] : []))),
+  );
+  return renderCard(tree);
+}

@@ -1,0 +1,47 @@
+---
+// One phrase: how often he says it, "play all", its dots, and the phrase it's scored against, if any.
+// Used by /phrases/ (every phrase) and /phrases/<slug>/ (one, as the page's heading).
+import Anchor from "./Anchor.astro";
+import PhraseMoments from "./PhraseMoments.astro";
+import { clipsOf, href, phrases, videosSaying, type Phrase } from "../lib/data";
+
+interface Props {
+  p: Phrase;
+  versus?: Phrase;
+  /** On its own page: the heading is the page's h1 */
+  page?: boolean;
+}
+const { p, versus, page = false } = Astro.props;
+const Heading = page ? "h1" : "h2";
+const mins = (p: Phrase) => {
+  const s = clipsOf(p).reduce((n, c) => n + c.to - c.from, 0);
+  return s < 90 ? `${Math.round(s)} sec` : `${Math.round(s / 60)} min`;
+};
+const vids = videosSaying(p);
+// "#" goes to the phrase's own page, not to #slug here: link previews never see what follows a "#"
+const own = (p: Phrase) => href(`/phrases/${p.slug}/`);
+---
+
+<section class="phrase" id={p.slug} data-nav>
+  <Heading>
+    {p.label}
+    <span class="phrase-count">
+      {vids} of {phrases.videos} videos{p.hits.length > vids && ` · ${p.hits.length} times`}
+    </span>
+    <button type="button" class="expand" data-supercut={p.slug} aria-label={`Play every "${p.label}"`}>▶&#xFE0E; play all, {mins(p)}</button>
+    <Anchor id={p.slug} label={p.label} to={own(p)} />
+  </Heading>
+  {(page || p.per !== "video" || p.slug === "swear-jar") && <p class="hint">{p.about}</p>}
+  <PhraseMoments p={p} />
+  {versus && (
+    <>
+      <h3 id={versus.slug}>
+        {versus.label}
+        <span class="phrase-count">{versus.hits.length} times, against {p.hits.length}</span>
+        <button type="button" class="expand" data-supercut={versus.slug} aria-label={`Play every "${versus.label}"`}>▶&#xFE0E; play all, {mins(versus)}</button>
+        <Anchor id={versus.slug} label={versus.label} to={own(versus)} />
+      </h3>
+      <PhraseMoments p={versus} />
+    </>
+  )}
+</section>

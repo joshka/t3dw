@@ -1,6 +1,6 @@
 ---
-// Plays a phrase's clips back to back on /phrases/, through YouTube's own player: nothing is rehosted, and plays count as
-// Theo's. Nothing loads from YouTube until someone presses "play all" or arrives from a /phrases/?play=<slug> link.
+// Plays a phrase's clips back to back on /phrases/ and /phrases/<slug>/, through YouTube's own player: nothing is rehosted, and plays count as
+// Theo's. Nothing loads from YouTube until someone presses "play all" or arrives from a /phrases/<slug>/?play=<slug> link.
 import { href } from "../lib/data";
 ---
 
@@ -137,7 +137,7 @@ import { href } from "../lib/data";
       return;
     }
     // the phrase's own dots: the first set after its heading
-    let el = button.closest("h2, h3")?.nextElementSibling;
+    let el = button.closest("h1, h2, h3")?.nextElementSibling;
     while (el && !el.matches("[data-dots]")) el = el.nextElementSibling;
     dots = [...(el?.querySelectorAll<HTMLElement>("[data-clip]") ?? [])];
     await go(from);
@@ -216,7 +216,7 @@ import { href } from "../lib/data";
   copy.addEventListener("click", async () => {
     let ok = true;
     try {
-      await navigator.clipboard.writeText(`${location.origin}${root.dataset.src}?play=${slug}#${slug}`);
+      await navigator.clipboard.writeText(`${location.origin}${root.dataset.src}${slug}/?play=${slug}`);
     } catch {
       ok = false;
     }
