@@ -1,11 +1,16 @@
 ---
 import Anchor from "../components/Anchor.astro";
+import Supercut from "../components/Supercut.astro";
 import Base from "../layouts/Base.astro";
-import { fmt, phrases, shortDate, videoById, play } from "../lib/data";
+import { clipsOf, fmt, phrases, shortDate, videoById, play, type Phrase } from "../lib/data";
 
 // each hit plays a couple of seconds early, so the phrase isn't clipped
 const PAD = 2;
 const total = phrases.videos;
+const mins = (p: Phrase) => {
+  const s = clipsOf(p).reduce((n, c) => n + c.to - c.from, 0);
+  return s < 90 ? `${Math.round(s)} sec` : `${Math.round(s / 60)} min`;
+};
 const rows = phrases.phrases
   .filter((p) => p.hits.length)
   .map((p) => {
@@ -32,7 +37,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
 
 <Base title="Phrases" description="Things Theo says in video after video, each linked to the second he says it.">
   <h1>Phrases</h1>
-  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date plays the second he says it.</p>
+  <p class="hint">Things Theo says in video after video, found in the captions of {total} videos. Each date plays the second he says it, and “play all” runs through them in order.</p>
   {
     rows.filter((r) => !shownElsewhere.has(r.slug)).map((r) => (
       <section class="phrase" id={r.slug} data-nav>
@@ -41,6 +46,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
           <span class="phrase-count">
             {r.vids} of {total} videos{r.hits.length > r.vids && ` · ${r.hits.length} times`}
           </span>
+          {clipsOf(r).length > 0 && <button type="button" class="expand" data-supercut={r.slug} aria-label={`Play every "${r.label}"`}>▶&#xFE0E; play all, {mins(r)}</button>}
           <Anchor id={r.slug} label={r.label} />
         </h2>
         <p class="hint">{r.about}</p>
@@ -57,7 +63,7 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
         </p>
         {r.versus && (
           <>
-            <h3 id={r.versus.slug}>{r.versus.label} <Anchor id={r.versus.slug} label={r.versus.label} /></h3>
+            <h3 id={r.versus.slug}>{r.versus.label} {clipsOf(r.versus).length > 0 && <button type="button" class="expand" data-supercut={r.versus.slug} aria-label={`Play every "${r.versus.label}"`}>▶&#xFE0E; play all, {mins(r.versus)}</button>} <Anchor id={r.versus.slug} label={r.versus.label} /></h3>
             <p class="chips">
               {r.versus.hits.map((h) => {
                 const v = videoById.get(h.id)!;
@@ -69,4 +75,6 @@ const shownElsewhere = new Set(rows.flatMap((r) => (r.versus ? [r.versus.slug] :
       </section>
     ))
   }
+  <Supercut />
+  <Fragment slot="keys"> · while playing: <b>p</b> play/pause · <b>[</b>/<b>]</b> previous/next clip · <b>Esc</b> close</Fragment>
 </Base>

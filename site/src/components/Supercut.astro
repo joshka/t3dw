@@ -1,0 +1,190 @@
+---
+// Plays a phrase's clips back to back on /phrases/, through YouTube's own player: nothing is rehosted, and plays count as
+// Theo's. Nothing loads from YouTube until someone presses "play all" or arrives from a /phrases/?play=<slug> link.
+import { href } from "../lib/data";
+---
+
+<section class="supercut" data-src={href("/phrases/")} aria-label="Supercut" hidden>
+  <div class="player-box"><div id="supercut-player"></div></div>
+  <div class="supercut-now" data-now></div>
+  <div class="supercut-bar">
+    <span data-pos></span>
+    <button type="button" class="expand" data-prev>previous</button>
+    <button type="button" class="expand" data-next>next</button>
+    <button type="button" class="expand" data-copy title="Copy a link that plays this supercut">copy link</button>
+    <button type="button" class="expand" data-close>close</button>
+  </div>
+</section>
+
+<script>
+  type Clip = { id: string; from: number; to: number; title: string; date: string };
+  interface YTPlayer {
+    loadVideoById(o: { videoId: string; startSeconds: number; endSeconds: number }): void;
+    seekTo(s: number, allowSeekAhead: boolean): void;
+    playVideo(): void;
+    pauseVideo(): void;
+    stopVideo(): void;
+    getPlayerState(): number;
+    getCurrentTime(): number;
+    getIframe(): HTMLIFrameElement;
+  }
+  const PLAYING = 1, ENDED = 0;
+  const root = document.querySelector<HTMLElement>(".supercut")!;
+  const box = root.querySelector<HTMLElement>(".player-box")!;
+  const now = root.querySelector<HTMLElement>("[data-now]")!;
+  const pos = root.querySelector<HTMLElement>("[data-pos]")!;
+  const copy = root.querySelector<HTMLButtonElement>("[data-copy]")!;
+
+  let slug = "";
+  let clips: Clip[] = [];
+  let chips: Element[] = [];
+  let i = 0;
+  let loaded = ""; // the video in the player
+  let since = 0; // when this clip was asked for
+  let inside = false; // the clock has been seen within this clip, so passing its end means it's over
+  let active = false; // false once closed or finished, so a late event doesn't start another clip
+  let opener: HTMLElement | null = null;
+
+  let ready: Promise<YTPlayer> | undefined;
+  const getPlayer = () => (ready ??= new Promise((resolve) => {
+    const w = window as unknown as { YT: any; onYouTubeIframeAPIReady: () => void };
+    w.onYouTubeIframeAPIReady = () => {
+      const p = new w.YT.Player("supercut-player", {
+        host: "https://www.youtube-nocookie.com",
+        width: "100%",
+        height: "100%",
+        playerVars: { playsinline: 1, rel: 0, origin: location.origin },
+        events: {
+          onReady: () => resolve(p),
+          onStateChange: ({ data }: { data: number }) => {
+            // a click on the video leaves the keyboard inside YouTube's page: take it back (as on the video page)
+            const frame = p.getIframe();
+            if (document.activeElement === frame && box.matches(":hover") && !document.fullscreenElement) frame.blur();
+            if (active && data === ENDED) go(i + 1);
+          },
+          // removed, private, or not allowed to play elsewhere: carry on with the next
+          onError: () => active && go(i + 1),
+        },
+      });
+      // YouTube's own endSeconds runs over by up to a second, so watch the clock and cut there
+      setInterval(() => {
+        if (!active || p.getPlayerState?.() !== PLAYING) return;
+        const { from, to } = clips[i], t = p.getCurrentTime();
+        if (t >= from - 3 && t < to) inside = true;
+        // right after a jump the clock can still read the last clip's time, so it only counts from inside this one
+        else if (t >= to && (inside || performance.now() - since > 2000)) go(i + 1);
+      }, 50);
+    };
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.append(api);
+  }));
+
+  const mark = () => chips.forEach((c, n) => c.classList.toggle("on", n === i));
+  const go = async (n: number) => {
+    const player = await getPlayer();
+    if (root.hidden) return;
+    if (n >= clips.length) {
+      active = false;
+      player.pauseVideo();
+      now.textContent = "That's all of them.";
+      return;
+    }
+    i = Math.max(0, n);
+    const c = clips[i];
+    active = true;
+    inside = false;
+    since = performance.now();
+    mark();
+    now.textContent = now.title = `${c.date} · ${c.title}`;
+    pos.textContent = `${i + 1} of ${clips.length}`;
+    if (loaded === c.id) {
+      player.seekTo(c.from, true);
+      player.playVideo();
+    } else {
+      loaded = c.id;
+      player.loadVideoById({ videoId: c.id, startSeconds: c.from, endSeconds: c.to + 2 });
+    }
+  };
+
+  const start = async (s: string) => {
+    const button = document.querySelector<HTMLElement>(`[data-supercut="${CSS.escape(s)}"]`);
+    if (!button) return;
+    active = false;
+    chips.forEach((c) => c.classList.remove("on"));
+    slug = s;
+    opener = button;
+    root.hidden = false;
+    now.textContent = "Loading…";
+    pos.textContent = "";
+    void getPlayer();
+    try {
+      const res = await fetch(`${root.dataset.src}${s}.json`);
+      if (!res.ok) throw new Error(String(res.status));
+      const got = await res.json();
+      if (slug !== s || root.hidden) return; // another was started, or this one closed, meanwhile
+      clips = got;
+    } catch {
+      if (slug === s) now.textContent = "Couldn't load the clips. Try again.";
+      return;
+    }
+    // the phrase's own chips: the first list after its heading
+    let el = button.closest("h2, h3")?.nextElementSibling;
+    while (el && !el.matches(".chips")) el = el.nextElementSibling;
+    chips = [...(el?.children ?? [])];
+    await go(0);
+  };
+
+  const close = () => {
+    active = false;
+    slug = "";
+    loaded = "";
+    const focused = root.contains(document.activeElement);
+    root.hidden = true;
+    chips.forEach((c) => c.classList.remove("on"));
+    void ready?.then((p) => root.hidden && p.stopVideo());
+    if (focused) opener?.focus({ preventScroll: true });
+  };
+  const step = (d: number) => clips.length && go(Math.min(clips.length - 1, i + d));
+
+  document.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLElement>("[data-supercut]");
+    if (b) void start(b.dataset.supercut!);
+  });
+  root.querySelector("[data-prev]")!.addEventListener("click", () => step(-1));
+  root.querySelector("[data-next]")!.addEventListener("click", () => step(1));
+  root.querySelector("[data-close]")!.addEventListener("click", close);
+
+  let copied = 0;
+  copy.addEventListener("click", async () => {
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${root.dataset.src}?play=${slug}#${slug}`);
+    } catch {
+      ok = false;
+    }
+    copy.textContent = ok ? "copied" : "couldn't copy";
+    clearTimeout(copied);
+    copied = window.setTimeout(() => (copy.textContent = "copy link"), 1500);
+  });
+
+  addEventListener("keydown", (e) => {
+    if (root.hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "[") step(-1);
+    else if (e.key === "]") step(1);
+    else if (e.key === "p") void ready?.then((p) => (p.getPlayerState() === PLAYING ? p.pauseVideo() : p.playVideo()));
+    else return;
+    e.preventDefault();
+  });
+
+  // A shared link. The browser may refuse to start sound without a click; YouTube's play button then starts it.
+  const url = new URL(location.href);
+  const shared = url.searchParams.get("play");
+  if (shared) {
+    void start(shared);
+    // drop it from the address, or the "#" links on this page would carry it along
+    url.searchParams.delete("play");
+    history.replaceState(history.state, "", url);
+  }
+</script>

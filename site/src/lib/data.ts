@@ -139,10 +139,12 @@ export const arcLinks = (text: string) => {
     .replace(/\]\(([\w-]{11})@(\d+)\)/g, (_, id, t) => `](${href(`/v/${id}/`)}#t-${t})`);
 };
 
-/** Catchphrases from `pnpm phrases`: where each is said (video and second), oldest first. */
-export type Phrase = { slug: string; label: string; about: string; versus?: string; per?: "video"; hits: { id: string; t: number }[] };
+/** Catchphrases from `pnpm phrases`: where each is said (video and second), oldest first. from/to: its supercut clip. */
+export type Phrase = { slug: string; label: string; about: string; versus?: string; per?: "video"; hits: { id: string; t: number; from?: number; to?: number }[] };
 export const phrases: { videos: number; phrases: Phrase[] } = existsSync(join(DATA, "phrases.json")) ? json("phrases.json") : { videos: 0, phrases: [] };
 export const videoById = new Map(videos.map((v) => [v.id, v]));
+/** A phrase's supercut clips, oldest first: one for each of its chips on /phrases/, in the same order. */
+export const clipsOf = (p: Phrase) => p.hits.flatMap(({ id, from, to }) => (from === undefined || to === undefined ? [] : [{ id, from, to }]));
 
 // "Something not quite right?" links open a prefilled GitHub issue. Off with REPO_PUBLIC=0,
 // so a fork or a private copy doesn't link to issues it can't take.
