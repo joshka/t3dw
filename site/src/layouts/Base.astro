@@ -236,13 +236,15 @@ const nav = [
         bind(now.filter((el) => !items.includes(el)));
         items = now;
       });
-      // a #t-123 link, on arrival or in the page (an outline link), unfolds, opens and selects that segment
+      // a #t-123 link, on arrival or in the page (an outline link), unfolds, opens and selects that segment;
+      // a link to an index row (/mentions/#bun) opens and selects that row
       const jump = (arriving = false) => {
         const t = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
         if (!t?.matches("[data-nav]")) return false;
         const fold = folded(t);
         if (fold) fold.open = true;
-        if (arriving || t.matches(".seg")) t.querySelector("details")?.setAttribute("open", "");
+        if (t instanceof HTMLDetailsElement) t.open = true;
+        else if (arriving || t.matches(".seg")) t.querySelector("details")?.setAttribute("open", "");
         select(items.indexOf(t));
         return true;
       };

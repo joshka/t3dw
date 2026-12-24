@@ -1,4 +1,5 @@
 ---
+import Anchor from "../components/Anchor.astro";
 import Base from "../layouts/Base.astro";
 import { fmt, href, isContent, shortDate, videos, play } from "../lib/data";
 
@@ -7,6 +8,14 @@ import { fmt, href, isContent, shortDate, videos, play } from "../lib/data";
 const rows = videos.flatMap((v) =>
   v.segments.filter(isContent).flatMap((s) => s.claims.filter((c) => c.kind === "prediction").map((c) => ({ v, s, c }))),
 );
+// The id a prediction is linked by: its video and second, numbered when one second holds two.
+const seen = new Map<string, number>();
+const ids = new Map(rows.map(({ v, c }) => {
+  const id = `${v.id}-${c.t}`;
+  const n = (seen.get(id) ?? 0) + 1;
+  seen.set(id, n);
+  return [c, n > 1 ? `${id}-${n}` : id];
+}));
 const months = new Map<string, typeof rows>();
 for (const r of rows) {
   const m = r.v.date.slice(0, 7);
@@ -26,9 +35,9 @@ const monthName = (m: string) => new Date(`${m}-15T12:00:00Z`).toLocaleDateStrin
         <p class="month">{monthName(m)} <span class="month-count">{rs.length}</span></p>
         <ul class="preds">
           {rs.map(({ v, s, c }) => (
-            <li data-nav>
+            <li id={ids.get(c)} data-nav>
               <span class="pdate">{shortDate(v.date, { year: false })}</span>
-              <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a></span>
+              <span class="ptext">{c.text} <a class="pvideo" href={`${href(`/v/${v.id}/`)}#t-${s.start}`} title={`Segment: ${s.title}`}>{v.title}</a> <Anchor id={ids.get(c)!} label="this prediction" /></span>
               <a class="ts" href={play(v.id, c.t)}>{fmt(c.t)}</a>
             </li>
           ))}

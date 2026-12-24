@@ -78,6 +78,7 @@ Rules for turning Theo's (t3.gg) YouTube videos into a skimmable digest. Collect
 - Point lines that wrap stay aligned under their text. Expanded detail is indented to the same text edge, with a thin rule on its left.
 - Timestamps are small, grey and don't wrap (`▶ 12:34`).
 - Colours: dark `#121417` background with `#e8eaed` text; light `#fbfbfc` with `#16181c`. One blue accent.
+- Every entry on the list pages (phrases, mentions, sponsors, predictions, stats) can be linked to: a muted `#` appears after it on hover (always on touchscreens), as in `/phrases/#crash-out`. The link selects the entry and opens it if it folds. Keep the ids stable, since people share them (Josh, 2026-12-23).
 
 ## Video page
 
