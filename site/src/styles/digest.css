@@ -192,6 +192,15 @@ body:not(.has-rail) main{max-width:68rem}
 .chip{font-size:.78rem;padding:.05rem .45rem;border:1px solid var(--faint);border-radius:3px;background:var(--hover);color:var(--title);white-space:nowrap}
 .chip:hover{border-color:var(--acc);text-decoration:none}
 .chip.repeat{background:none;color:var(--mut)}
+.phrase h3 .expand{margin-left:.5rem}
+.chip.on{border-color:var(--acc);color:var(--acc);background:none}
+/* the supercut player: docked in the corner, so the list stays readable and the chip playing can be seen */
+.supercut{position:fixed;right:1rem;bottom:1rem;z-index:5;width:min(26rem,calc(100vw - 2rem));background:var(--bg);border:1px solid var(--faint);border-radius:6px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.supercut[hidden]{display:none}
+.supercut-now{padding:.5rem .7rem 0;font-size:.85rem;color:var(--fg2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.supercut-bar{display:flex;gap:.9rem;padding:.3rem .7rem .5rem;font-size:.78rem;color:var(--mut);font-variant-numeric:tabular-nums}
+.supercut-bar [data-close]{margin-left:auto}
+body:has(.supercut:not([hidden])) footer.site{margin-bottom:20rem} /* room to scroll the last phrases clear of it */
 footer.site a{color:var(--mut);text-decoration:underline}
 .about{max-width:46rem}
 .about h2{font-size:1.05rem;margin:2rem 0 .4rem}

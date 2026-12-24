@@ -9,7 +9,7 @@ This file is current as of 2026-11-20. It records the settled decisions, what's 
   - The repo (`joshka/t3dw`) is public (2026-12-03).
   - Each push to `main` deploys to `t3dw.joshka.net` through Workers Builds; PR branches get Workers previews.
 - **Checks:** `pnpm check` has 0 errors, and no published video would be held. The remaining warnings are point counts over 10 and figures said away from their point, which don't hold.
-- **Supercuts:** an unmerged `supercuts` branch plays each catchphrase's clips back to back. It's work in progress in another thread.
+- **Supercuts:** each phrase on `/phrases/` has a "play all" that plays its clips in order through YouTube's player (2026-12-23). The older `supercuts` branch, which also renders local mp4s, stays unmerged.
 
 ## Settled decisions
 
@@ -76,7 +76,7 @@ Done (2026-11-20):
 - links: `data/links.yaml` (143 checked URLs), a "Mentioned" line on video pages, and the `/mentions/` index
 
 1. **Links upkeep:** fill in the names `sync --report` lists (T3 Code, Julius, Lakebed, Pi, Council, …), whose URLs need someone who knows them.
-2. **Supercuts:** finish and merge the `supercuts` branch. Clips must play through the YouTube player, never as rehosted video files.
+2. **Supercuts:** done, 2026-12-23. Clips play through the YouTube player, never as rehosted video files.
 
 ### 4. Open source
 
