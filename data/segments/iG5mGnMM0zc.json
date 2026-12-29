@@ -1,0 +1,312 @@
+{
+  "video": {
+    "id": "iG5mGnMM0zc",
+    "title": "Please stop using SSH",
+    "url": "https://youtu.be/iG5mGnMM0zc",
+    "date": "2026-12-29",
+    "duration": 1320,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 158,
+      "title": "Why SSH is the wrong way to run agents",
+      "summary": "Theo reacts to replies claiming SSH and terminal Claude Code beat T3 Code remote connections on bad bandwidth. His poll found 16% thought SSH was efficient, 31% maybe, and only 27% knew it was the wrong way to use applications. Nick Otes noted T3 Code works on one bar of cellular.",
+      "kind": "intro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Claude Code",
+        "Grok"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "In Theo's poll only 27% of respondents understood SSH is the wrong way to use applications.",
+          "kind": "claim"
+        },
+        {
+          "t": 114,
+          "text": "T3 Code works over a single bar of cellular connection.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 158,
+      "end": 287,
+      "title": "Blacksmith CI sponsor read",
+      "summary": "Self-hosting CI is a bad fit because agent-driven CI load spikes from thousands of runners to zero. Blacksmith runs all of T3 Code's CI and cut build times by over two thirds; Megaport, Descript, Amplitude and LangChain moved from self-hosted CI to it.",
+      "kind": "sponsor",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Blacksmith",
+        "T3 Code",
+        "GitHub Actions",
+        "Megaport",
+        "Descript",
+        "Amplitude",
+        "LangChain"
+      ],
+      "claims": [
+        {
+          "t": 222,
+          "text": "Some companies' CI demand spikes up to 20k vCPUs and drops to zero on weekends.",
+          "kind": "claim"
+        },
+        {
+          "t": 266,
+          "text": "CI queues from underprovisioned self-hosting cause cache misses that cost more than self-hosting saves.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 287,
+      "end": 473,
+      "title": "Escape sequences make terminal redraws expensive",
+      "summary": "SSH forwards raw ANSI escape sequences over TCP with no differential compression, so a full redraw every 16ms can be 5 to 20 KB per frame. Theo demos editing cowsay output with escape sequences and recounts how Jared cut Claude Code's spinner from 60 FPS to about 10 FPS, a greater than 60x win.",
+      "kind": "demo",
+      "topics": [
+        "claude-code"
+      ],
+      "things": [
+        "Claude Code",
+        "Grok",
+        "cowsay"
+      ],
+      "claims": [
+        {
+          "t": 287,
+          "text": "A full terminal redraw every 16 milliseconds can send 5 to 20 kilobytes of ANSI per frame over SSH.",
+          "kind": "claim"
+        },
+        {
+          "t": 426,
+          "text": "Claude Code's 60 FPS loading spinner produced megabytes per second of escape sequence data before being reduced to about 10 FPS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 473,
+      "end": 560,
+      "title": "SSH is like screen sharing a text app",
+      "summary": "Corey Quinn points out T3 Code renders UI locally and syncs state over websockets, and works fine over an SSH tunnel. Theo says running a terminal app over SSH is like TeamViewer for text, and T3 Code uses less than a hundredth the bandwidth of three remote Claude Code sessions.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "harnesses"
+      ],
+      "things": [
+        "Corey Quinn",
+        "Last Week in AWS",
+        "T3 Code",
+        "Claude Code",
+        "TeamViewer"
+      ],
+      "claims": [
+        {
+          "t": 517,
+          "text": "T3 Code uses less than a hundredth as much bandwidth as three remote Claude Code sessions.",
+          "kind": "claim"
+        },
+        {
+          "t": 495,
+          "text": "T3 Code can be run over an SSH tunnel because it only syncs state.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 560,
+      "end": 722,
+      "title": "Codex and Claude Code remote protocols are broken",
+      "summary": "Theo says Codex and Claude Code remote control send dozens of megabytes of thread metadata and re-render from scratch for each text update. On his streaming machine Codex remote disconnected eight times before he could send a prompt, then took 5 minutes to start.",
+      "kind": "point",
+      "topics": [
+        "codex",
+        "claude-code",
+        "t3-code"
+      ],
+      "things": [
+        "Codex",
+        "Claude Code",
+        "OpenAI",
+        "Anthropic",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 607,
+          "text": "Codex and Claude Code remote send the entire thread metadata instead of just new messages.",
+          "kind": "claim"
+        },
+        {
+          "t": 699,
+          "text": "Codex remote disconnected eight times before Theo could send a prompt and then took 5 minutes to start.",
+          "kind": "claim"
+        },
+        {
+          "t": 675,
+          "text": "You can install T3 Code and connect to five machines faster than connecting over Codex.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 722,
+      "end": 837,
+      "title": "Sticky keys and packet loss over SSH",
+      "summary": "After a silent video made with an Astra model, Theo explains every keypress over SSH must round trip to the remote machine, and lost packets block input until the stream catches up. Local devices can render keystrokes instantly, so offloading that is wasteful.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 769,
+          "text": "Escape sequences over SSH must be received and applied in order, so a brief packet loss stalls all input.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 837,
+      "end": 929,
+      "title": "Tmux history and Mosh as an alternative",
+      "summary": "Theo says he was an early user and investor in Tmux and ran colored Tmux profiles per machine, which broke on bad Wi-Fi, planes and phones. He recommends Mosh for terminal holdouts since it uses UDP, survives drops and sleep, and uses less data, though it lacks native scrollback.",
+      "kind": "point",
+      "topics": [
+        "harnesses"
+      ],
+      "things": [
+        "Tmux",
+        "Mosh",
+        "GNU Screen"
+      ],
+      "claims": [
+        {
+          "t": 859,
+          "text": "Mosh uses UDP, tolerates packet loss and Wi-Fi drops, and uses significantly less data than SSH.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 929,
+      "end": 1018,
+      "title": "Julius and Theo's own terminal habits",
+      "summary": "Julius, who ships T3 Code PRs, hated terminals and did Git through the GitHub VS Code extension. Theo learned SSH and GNU Screen for Minecraft servers before coding and had Caps Lock bound to his terminal until recently.",
+      "kind": "tangent",
+      "topics": [
+        "t3-code",
+        "engineering-careers"
+      ],
+      "things": [
+        "Julius",
+        "Ghostty",
+        "Rex",
+        "GNU Screen",
+        "VS Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1018,
+      "end": 1199,
+      "title": "Users switching from terminals to T3 Code",
+      "summary": "Theo reads testimonials from Matt Van Horn, Diego Andres, Rishi, Diane, Greg, The Noob Dev, Sarge and Kwaba who left Tmux and TUIs for T3 Code, citing the mobile app, inline HTML, multiple providers and multi-machine connections. He notes image pasting and HTML rendering don't work over SSH.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Matt Van Horn",
+        "Lyft",
+        "Herder",
+        "Orca",
+        "Claude Code",
+        "Codex",
+        "Julius"
+      ],
+      "claims": [
+        {
+          "t": 1062,
+          "text": "Pasting images and rendering HTML do not work over SSH.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1199,
+      "end": 1265,
+      "title": "Terminal agent use as economic inertia",
+      "summary": "Boro Dutch argues staring at a terminal for agents is larping, like insisting on reading all AI code, and GUI wrappers give formatting, media and cross-platform access. He attributes terminal loyalty to inertia like picking PHP or Java in 2021.",
+      "kind": "point",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "Boro Dutch",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1199,
+          "text": "Using terminals for AI agents gives zero advantage and limits what you can do with AI.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1265,
+      "end": 1330,
+      "title": "Leave SSH to the agents",
+      "summary": "SSH is a good protocol but a bad way to code with agents; let agents use it while you use an app built for the job. T3 Code is one option among several.",
+      "kind": "outro",
+      "topics": [
+        "harnesses",
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1265,
+          "text": "Stop using SSH for interactive agent coding and use a GUI client instead.",
+          "kind": "recommendation"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 158,
+      "name": "Blacksmith",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Blacksmith runs all of T3 Code's CI and cut their build times by over two thirds in most real actions and checks."
+    },
+    {
+      "t": 837,
+      "name": "Tmux",
+      "relation": "invested",
+      "firsthand": false,
+      "take": "Theo says he was one of the first users and an early investor in Tmux."
+    }
+  ]
+}

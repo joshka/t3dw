@@ -1,0 +1,59 @@
+{
+  "id": "iG5mGnMM0zc",
+  "tldr": "Theo says running agent terminal apps over SSH wastes bandwidth and feels worse than a local-rendering app.",
+  "watch": "<b>Skim 4:47–15:30</b> for the technical case, the rest is testimonials",
+  "summary": "Replies on X claimed SSH and terminal Claude Code beat T3 Code's remote connections on bad bandwidth, and Theo's poll found only 27% of his audience knew SSH is the wrong way to use applications. SSH forwards raw escape sequences with no differential compression, so a terminal app redrawing every 16ms can send 5 to 20 KB per frame. T3 Code renders locally and syncs state, using under a hundredth the bandwidth of three remote Claude Code sessions. He blames Codex and Claude Code's own remote protocols for making people think SSH is better. For terminal holdouts he recommends Mosh. He thinks SSH is a fine protocol that should be left to the agents while people use an app built for the job.",
+  "points": [
+    {
+      "t": 287,
+      "lead": "Terminal redraws are expensive over SSH.",
+      "text": "Raw ANSI escape sequences over TCP, 5 to 20 KB per frame at 60 FPS",
+      "detail": "He demos editing cowsay output with escape sequences. Jared cut Claude Code's spinner from 60 FPS to about 10 FPS, which Theo calls a greater than 60x win ([7:06](https://youtu.be/iG5mGnMM0zc?t=426))."
+    },
+    {
+      "t": 473,
+      "lead": "SSH is screen sharing for text.",
+      "text": "T3 Code uses under a hundredth the bandwidth of three remote Claude Code sessions",
+      "detail": "Corey Quinn pointed out T3 Code renders UI locally, syncs state over websockets, and runs fine over an SSH tunnel."
+    },
+    {
+      "t": 560,
+      "lead": "Codex and Claude Code remote are broken.",
+      "text": "They send dozens of megabytes of thread metadata and re-render from scratch per update",
+      "detail": "On his streaming machine, Codex remote disconnected eight times before he could send a prompt, then took 5 minutes to start ([11:15](https://youtu.be/iG5mGnMM0zc?t=675))."
+    },
+    {
+      "t": 744,
+      "lead": "SSH causes sticky keys.",
+      "text": "Every keypress round trips, and lost packets block input until the stream catches up",
+      "detail": "Local devices can render keystrokes instantly, so he finds offloading that work wasteful."
+    },
+    {
+      "t": 837,
+      "lead": "Use Mosh if you stay in the terminal.",
+      "text": "UDP, survives drops and sleep, uses less data, but no native scrollback",
+      "detail": "He was an early Tmux user and investor and ran colored Tmux profiles per machine, which broke on bad Wi-Fi, planes and phones. Tmux or Screen can cover the scrollback gap."
+    },
+    {
+      "t": 1018,
+      "lead": "Terminal users are switching to T3 Code.",
+      "text": "Testimonials cite the mobile app, inline HTML, multiple providers and multi-machine connections",
+      "detail": "Matt Van Horn moved from Tmux to T3 Code because of the mobile app. Theo adds that image pasting and HTML rendering don't work over SSH."
+    },
+    {
+      "t": 1199,
+      "lead": "Terminal loyalty is inertia.",
+      "text": "Boro Dutch compares it to picking PHP or Java in 2021",
+      "detail": "He calls staring at a terminal for agents \"software engineer larping, not actual work.\""
+    },
+    {
+      "t": 1265,
+      "lead": "Leave SSH to your agents.",
+      "text": "Good protocol, bad way to code with agents, and T3 Code is one of several options",
+      "detail": ""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-29",
+  "reviewed": false
+}
