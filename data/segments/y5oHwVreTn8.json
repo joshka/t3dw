@@ -1,0 +1,280 @@
+{
+  "video": {
+    "id": "y5oHwVreTn8",
+    "title": "Claude gave up. I didn't.",
+    "url": "https://youtu.be/y5oHwVreTn8",
+    "date": "2026-12-29",
+    "duration": 1498,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 135,
+      "title": "T3 Code SQLite databases wasting storage",
+      "summary": "Theo's T3 Code databases across about 20 machines and 5,000+ threads grew past 150 GB, with some boxes over 30 GB, and he cut his fleet to under 30 GB, an 80% reduction. Every model he tried in its native harness only found about 30% savings with compromises, so he steered agents himself.",
+      "kind": "intro",
+      "topics": [
+        "t3-code",
+        "model-comparisons"
+      ],
+      "things": [
+        "T3 Code",
+        "SQLite",
+        "GPT-6 Astra",
+        "Opus 5.5"
+      ],
+      "claims": [
+        {
+          "t": 45,
+          "text": "Theo's fleet had over 150 GB of T3 Code database data, reduced to under 30 GB, an 80% reduction.",
+          "kind": "claim"
+        },
+        {
+          "t": 90,
+          "text": "Every model he tried could only find about 30% savings, with many compromises.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 135,
+      "end": 244,
+      "title": "CodeRabbit sponsor read",
+      "summary": "T3 Code has over 3,000 open PRs. CodeRabbit's new PR view gives a what-changed summary and a merge risk section listing what could break and security issues, shown on a PR about parallel agent launches.",
+      "kind": "sponsor",
+      "topics": [
+        "code-review"
+      ],
+      "things": [
+        "CodeRabbit",
+        "T3 Code"
+      ],
+      "claims": []
+    },
+    {
+      "start": 244,
+      "end": 403,
+      "title": "Vague perf prompts find small wins",
+      "summary": "Using the 'my friend said there's a 10x performance win' prompt with Opus and sub-agents produced almost 30 merged PRs, like 7x better Safari performance with many threads. Many were minor, such as shaving 0.1 seconds off sending a message in a giant repo, which Theo didn't notice.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "T3 Code",
+        "Open Code"
+      ],
+      "claims": [
+        {
+          "t": 311,
+          "text": "About 30 PRs were merged from the swarm performance thread.",
+          "kind": "claim"
+        },
+        {
+          "t": 380,
+          "text": "Agents given vague performance prompts tend to find wins in cases that aren't very important.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 403,
+      "end": 627,
+      "title": "Operation Shrink: models too conservative",
+      "summary": "Theo pointed out sub-agent threads dominated storage and old ones are never searched, but Astra and Opus estimated only 16 to 20 GB savings across 19 DBs. Asked to frame savings as percentages of the 148 GB total, the model proposed 44% mostly via lossless compression that would slow reads, with compression alone saving 13%.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "model-comparisons"
+      ],
+      "things": [
+        "GPT-6 Astra",
+        "Opus 5.5",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 516,
+          "text": "Theo first suggested purging old tool outputs on the 13th but it merged on the 23rd because models insisted it was too risky.",
+          "kind": "claim"
+        },
+        {
+          "t": 539,
+          "text": "Almost nothing reads tool outputs from threads older than 30 days.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 627,
+      "end": 784,
+      "title": "Why old tool call outputs can go",
+      "summary": "Tool outputs like image reads can end up in the DB; binary data was under 3% of his history. Non-reproducible outputs are rarely useful and old threads don't need every cat call stored, so he asked Astra, Fable and Neon to explore cutting to 20 GB.",
+      "kind": "point",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code",
+        "Julius",
+        "Fable 5.2",
+        "GPT-6 Astra"
+      ],
+      "claims": [
+        {
+          "t": 692,
+          "text": "Less than 3% of Theo's history was binary data like images.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 784,
+      "end": 942,
+      "title": "Adding monitoring and comparing competitors",
+      "summary": "Theo added an env-var debug flag logging which DB fields are read and gave agents snapshots of 100+ GB of databases. Messages took only 380 MB, 0.4% of space; Astra and Fable still pushed compression, Neon suggested 30 days of monitoring, and research found OpenCode stores long tool outputs as files deleted after 7 days.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "harnesses"
+      ],
+      "things": [
+        "T3 Code",
+        "GPT-6 Astra",
+        "Fable 5.2",
+        "Open Code",
+        "Claude Code",
+        "Codex",
+        "Cursor",
+        "Conductor",
+        "Copilot"
+      ],
+      "claims": [
+        {
+          "t": 784,
+          "text": "Adding lots of monitoring is a key way to get better results from agents that are failing.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 828,
+          "text": "All messages across 19 DBs took 380 MB, 0.4% of the space used.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 942,
+      "end": 1124,
+      "title": "Own investigation and data convince Opus",
+      "summary": "At 2am Theo traced the DB himself and prompted delegates across models with his logging data. Opus picked deleting old steps, which saves up to 60%; across about $80,000 of tokens over six days old tool outputs were read 12 times, under 0.1% of reads, and one DB went from over 10 GB to under 4.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "anthropic-models"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6 Astra",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1078,
+          "text": "Old tool outputs were read 12 times across about $80,000 of token usage over six days, under 0.1% of tool call reads.",
+          "kind": "claim"
+        },
+        {
+          "t": 1054,
+          "text": "Deleting old tool outputs saved up to 60% while trimming saved only a bit.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1124,
+      "end": 1302,
+      "title": "Labs flag, reviews, and Opus severity problem",
+      "summary": "The deletion shipped behind a T3 Code labs flag after commenters objected. Opus merged after Theo dismissed a trivial objection while ignoring a real compaction failure bug; Theo fixed that, a labs visibility bug, and a cleanup that would take 6 days.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "anthropic-models",
+        "code-review"
+      ],
+      "things": [
+        "Opus 5.5",
+        "GPT-6 Astra",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1213,
+          "text": "Opus currently struggles to judge how important an issue is.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1302,
+      "end": 1416,
+      "title": "Final results and measure-to-win lesson",
+      "summary": "Dellbook went from 30 GB to 4.2, Leftbook from 26.5 to 1.5 (94%), and the fleet averaged 82% reclaimed. Theo compares it to his old jobs, where adding analytics proved his simpler hypothesis right about three of four times; measurements stop agents from gaslighting too.",
+      "kind": "point",
+      "topics": [
+        "t3-code",
+        "verification-and-evals",
+        "engineering-careers"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1302,
+          "text": "Average storage reclaimed across Theo's fleet was 82%.",
+          "kind": "claim"
+        },
+        {
+          "t": 1394,
+          "text": "If you know something can be simpler, find a way to measure it so agents stop resisting.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1416,
+      "end": 1500,
+      "title": "Future models and outro",
+      "summary": "Theo expects smarter models to eventually make the measurements and fixes themselves, sees this detail work as a wedge for T3 Code over competitors, and suggests using the video as a strategy guide.",
+      "kind": "outro",
+      "topics": [
+        "t3-code"
+      ],
+      "things": [
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1416,
+          "text": "Smarter models in the coming months will be able to make these measurements and changes themselves.",
+          "kind": "prediction"
+        }
+      ]
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 135,
+      "name": "CodeRabbit",
+      "relation": "paid",
+      "firsthand": true,
+      "take": "Theo uses its PR summary and merge risk section to triage T3 Code's 3,000+ open PRs, deciding what could break before merging."
+    }
+  ]
+}

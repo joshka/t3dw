@@ -1,0 +1,59 @@
+{
+  "id": "y5oHwVreTn8",
+  "tldr": "T3 Code's databases shrank about 80% after Theo pushed agents with his own usage data.",
+  "watch": "<b>Skim 6:43–23:36</b> for the Operation Shrink saga",
+  "summary": "Theo's T3 Code SQLite databases grew past 150 GB across about 20 machines. Every model he tried in its native harness topped out around 30% savings, mostly through lossless compression that would slow reads. He added opt-in logging of which DB fields get read, then traced the database himself. The data showed old tool outputs were almost never read, and that got Opus to agree to delete them. The change shipped behind a labs flag and reclaimed 82% across his fleet. He says the agents stop pushing back once you have measurements, the same way coworkers did at his old jobs.",
+  "points": [
+    {
+      "t": 244,
+      "lead": "Vague perf prompts find small wins.",
+      "text": "The 10x performance prompt produced almost 30 merged PRs, mostly minor",
+      "detail": "- Safari got about 7x faster with many threads\n- Sending a message in a giant repo got 0.1 seconds faster, which he never noticed"
+    },
+    {
+      "t": 403,
+      "lead": "Models were too conservative.",
+      "text": "Astra and Opus estimated 16 to 20 GB saved across 19 DBs",
+      "detail": "Asked for percentages of the 148 GB total, the model proposed 44%, mostly via compression that slows reads. Compression alone saved 13%."
+    },
+    {
+      "t": 627,
+      "lead": "Old tool outputs can go.",
+      "text": "Outputs like image reads land in the DB, and 30+ day threads rarely need them",
+      "detail": "Binary data was under 3% of his history. If an output can be reproduced, you can just run the command again."
+    },
+    {
+      "t": 784,
+      "lead": "Add monitoring.",
+      "text": "An env-var debug flag logs which DB fields are read, plus 100+ GB of snapshots for agents",
+      "detail": "All messages took only 380 MB, 0.4% of space. Fable 5.2 still pushed compression, and Neon wanted 30 days of monitoring. Research found OpenCode stores long tool outputs as files and deletes them after 7 days ([14:58](https://youtu.be/y5oHwVreTn8?t=898))."
+    },
+    {
+      "t": 942,
+      "lead": "His data convinced Opus.",
+      "text": "Deleting old steps saves up to 60%, and old outputs were almost never read",
+      "detail": "Across about $80,000 of tokens over six days, old tool outputs were read 12 times, under 0.1% of tool call reads. One DB went from over 10 GB to under 4."
+    },
+    {
+      "t": 1124,
+      "lead": "Opus misjudges severity.",
+      "text": "It merged after he waved off a trivial objection, ignoring a real compaction bug",
+      "detail": "Theo fixed the compaction failure, a bug hiding the labs toggle, and a cleanup that would have taken up to 6 days. The feature sits behind a labs flag after PR commenters asked for it to be off by default."
+    },
+    {
+      "t": 1281,
+      "lead": "82% reclaimed across the fleet.",
+      "text": "Dellbook 30 GB to 4.2, Leftbook 26.5 to 1.5 (94%)",
+      "detail": ""
+    },
+    {
+      "t": 1347,
+      "lead": "Measure to win arguments.",
+      "text": "At old jobs, adding analytics proved his simpler idea right about three of four times",
+      "detail": "\"as soon as you have the measurement, the agents will shut up.\""
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-30",
+  "reviewed": false
+}
