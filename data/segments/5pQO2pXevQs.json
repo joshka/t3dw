@@ -1,0 +1,325 @@
+{
+  "video": {
+    "id": "5pQO2pXevQs",
+    "title": "I made a new thing",
+    "url": "https://youtu.be/5pQO2pXevQs",
+    "date": "2026-12-31",
+    "duration": 1672,
+    "chapters": []
+  },
+  "model": "claude-opus-5-5",
+  "segments": [
+    {
+      "start": 0,
+      "end": 105,
+      "title": "T3 OS launch and what it is",
+      "summary": "T3 OS is out, a set of hacks on top of Ubuntu Server built for agents rather than humans. Theo says it cut his tokens per task, reduced tool errors and let him run more agents in parallel on cheap hardware, and hundreds of devs already use it.",
+      "kind": "intro",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "T3 OS",
+        "Ubuntu",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 71,
+          "text": "T3 OS should not be installed on a computer you personally use.",
+          "kind": "recommendation"
+        },
+        {
+          "t": 86,
+          "text": "T3 OS has reduced tokens per task and tool errors while increasing parallelism on cheap hardware.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 105,
+      "end": 247,
+      "title": "Browserbase sponsor read",
+      "summary": "Browserbase gives agents access to the web through real browsers, plus the open source Stagehand SDK. Replit's agent ran almost 300,000 browser sessions in November for commerce tasks with a user approval flow.",
+      "kind": "sponsor",
+      "topics": [],
+      "things": [
+        "Browserbase",
+        "Stagehand",
+        "Replit",
+        "Ramp",
+        "DeepMind",
+        "Microsoft"
+      ],
+      "claims": []
+    },
+    {
+      "start": 247,
+      "end": 475,
+      "title": "KVM story where Codex fixed a boot",
+      "summary": "Theo uses GL.iNet Comet KVMs (JetKVM is about $40) to control machines at BIOS level. After pulling a boot drive, Codex on GPT-5.4 used Chrome-based computer use over the KVM to drop into the GRUB terminal, find the right partition and boot the machine while he was away.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "codex"
+      ],
+      "things": [
+        "GL.iNet Comet Pro",
+        "JetKVM",
+        "Codex",
+        "GPT-5.4",
+        "GRUB"
+      ],
+      "claims": [
+        {
+          "t": 475,
+          "text": "Agents are going to configure your machines better than you.",
+          "kind": "prediction"
+        }
+      ]
+    },
+    {
+      "start": 475,
+      "end": 565,
+      "title": "From recovery drive to agent OS",
+      "summary": "The idea grew from a bootable Ubuntu recovery drive with Codex and SSH preconfigured into cloning that image onto machines. His fleet has seven Macs, four Windows PCs, three VPSs and eight Linux boxes, because Linux boxes ran far more agent work in parallel.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Ubuntu",
+        "Codex"
+      ],
+      "claims": [
+        {
+          "t": 561,
+          "text": "macOS is a terrible operating system for running agents and almost any Linux distro is better.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 565,
+      "end": 769,
+      "title": "Distros tried across his fleet",
+      "summary": "BB-1, a 64GB Framework Desktop on Ubuntu with 121 days uptime, runs his inference proxy. Debian was too painful for window-manager testing, CachyOS on the Framework and a 128GB HP ZBook (where TS Rust was built) used Fish which confused Claude, and a Dell XPS only runs Omarchy.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Framework Desktop",
+        "Ubuntu",
+        "Debian",
+        "CachyOS",
+        "HP ZBook",
+        "Dell XPS",
+        "Omarchy",
+        "TS Rust",
+        "Julius",
+        "Claude"
+      ],
+      "claims": [
+        {
+          "t": 725,
+          "text": "40 to 50% of Claude's errors on his Macs came from formatting commands as Bash when the shell was Zsh.",
+          "kind": "claim"
+        },
+        {
+          "t": 747,
+          "text": "Agents prefer Bash, so just use Bash for agent machines.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 769,
+      "end": 858,
+      "title": "Logging agent errors into an OS eval",
+      "summary": "He logs all agent runs across the fleet and turned failures into an eval. Omarchy fixed many permission, window and install errors but tripped on parallel agents, Arch-specific issues and shared screenshots, so he wanted an OS for closet machines only agents use.",
+      "kind": "point",
+      "topics": [
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Omarchy"
+      ],
+      "claims": [
+        {
+          "t": 795,
+          "text": "Agents work better on Debian-based distros than Arch-based ones.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 858,
+      "end": 997,
+      "title": "Benchmarks vs an $8,000 MacBook",
+      "summary": "An M5 Max MacBook with 128GB RAM beats a $700 Minisforum on single-core JS (43 vs 27-28 ops/sec), but T3 OS made 10 worktrees in 4s vs 15s, installed deps in under 15s vs over 90s, deleted them in under 6s vs 100s, and 10 agents finished 30% sooner.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "MacBook Pro M5 Max",
+        "Minisforum",
+        "T3 OS"
+      ],
+      "claims": [
+        {
+          "t": 930,
+          "text": "A computer 10 times cheaper can be up to 10 times faster at agent file operations with the right OS.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 997,
+      "end": 1084,
+      "title": "Agent-driven personalized install image",
+      "summary": "You point an agent at the repo or use one-click open in T3 Code, and it downloads an Ubuntu ISO and asks about Wi-Fi credentials, SSH keys, GitHub auth, Claude Code and Codex, proxy config and Tailscale. Every image is unique with your credentials baked in.",
+      "kind": "demo",
+      "topics": [
+        "compute-and-infra",
+        "t3-code"
+      ],
+      "things": [
+        "T3 OS",
+        "T3 Code",
+        "Tailscale",
+        "GitHub",
+        "Claude Code",
+        "Codex"
+      ],
+      "claims": []
+    },
+    {
+      "start": 1084,
+      "end": 1238,
+      "title": "Kernel, display server and per-thread workspaces",
+      "summary": "T3 OS runs Ubuntu Server with a newer kernel for Wi-Fi support, removes Snap, and uses Xvnc on X11 with Openbox. A daemon gives each agent session its own display (up to 40, kept 30 minutes after disconnect) plus an MCP server for screenshots, input and per-screen Chrome profiles, replacing VM sandboxes.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "Ubuntu Server",
+        "X11",
+        "Xvnc",
+        "Openbox",
+        "Chrome"
+      ],
+      "claims": [
+        {
+          "t": 1216,
+          "text": "Per-thread displays give the benefits of per-thread VMs, so he almost never sandboxes now.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1238,
+      "end": 1400,
+      "title": "Storage layout and reliability defaults",
+      "summary": "System and temp live on ext4, /home on compressed XFS for cheap worktrees, and temp is on disk to save RAM. He caps RAM per agent, fixed a power governor that halved CPU performance, disables sleep, reboots 10s after kernel crashes, checks network every 2 minutes, fixes AppArmor for Playwright and Electron, and enables passwordless sudo.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra"
+      ],
+      "things": [
+        "ext4",
+        "XFS",
+        "SQLite",
+        "AppArmor",
+        "Playwright",
+        "Electron"
+      ],
+      "claims": [
+        {
+          "t": 1332,
+          "text": "Ubuntu's default power governor gave his mini PC 50% of its expected CPU performance.",
+          "kind": "claim"
+        },
+        {
+          "t": 1376,
+          "text": "Use passwordless sudo on agent machines and put agents in auto mode if worried.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1400,
+      "end": 1537,
+      "title": "Preinstalled tools, hill climbing and demo",
+      "summary": "Tools like Playwright, ffmpeg, ripgrep, GitHub CLI, sqlite and ImageMagick come preinstalled, all chosen from the eval, which he then hill-climbed until maxing it. T3 OS edges out Omarchy and beats Debian, Ubuntu, Windows, Nix and macOS; a demo opens Chrome on a mini PC at 0-1% CPU and under 3GB RAM.",
+      "kind": "demo",
+      "topics": [
+        "verification-and-evals",
+        "compute-and-infra"
+      ],
+      "things": [
+        "Playwright",
+        "ffmpeg",
+        "ripgrep",
+        "ImageMagick",
+        "Omarchy",
+        "Chrome",
+        "T3 Code"
+      ],
+      "claims": [
+        {
+          "t": 1470,
+          "text": "T3 OS beats Debian, stock Ubuntu, Windows and Nix and obliterates macOS on his agent eval.",
+          "kind": "claim"
+        }
+      ]
+    },
+    {
+      "start": 1537,
+      "end": 1649,
+      "title": "Caveats and how to adopt it",
+      "summary": "The README is partly agent-written slop, but it is open source and was audited by Mythos. Updates are chaotic and VPSs lack hardware acceleration, so he suggests pointing your agents at the repo to borrow improvements for your own Linux setup.",
+      "kind": "point",
+      "topics": [
+        "compute-and-infra",
+        "open-source"
+      ],
+      "things": [
+        "Mythos 5.2",
+        "T3 OS"
+      ],
+      "claims": [
+        {
+          "t": 1605,
+          "text": "Point your agents at the T3 OS repo and have them adapt its lessons to your own machines.",
+          "kind": "recommendation"
+        }
+      ]
+    },
+    {
+      "start": 1649,
+      "end": 1690,
+      "title": "Closing",
+      "summary": "Theo asks viewers how they feel and whether they use any T3 OS ideas, signing off with build your own OS.",
+      "kind": "outro",
+      "topics": [],
+      "things": [
+        "T3 OS"
+      ],
+      "claims": []
+    }
+  ],
+  "sponsors": [
+    {
+      "t": 105,
+      "name": "Browserbase",
+      "relation": "paid",
+      "firsthand": false,
+      "take": "Gives agents real-browser web access plus the Stagehand SDK; Replit ran almost 300,000 sessions in November for agent purchasing."
+    }
+  ]
+}

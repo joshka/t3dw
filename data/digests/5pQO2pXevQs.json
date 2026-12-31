@@ -1,0 +1,71 @@
+{
+  "id": "5pQO2pXevQs",
+  "tldr": "T3 OS is out, an Ubuntu Server setup tuned for agents that beats an $8,000 MacBook on agent work.",
+  "watch": "<b>Skim 14:18–23:20</b> for the benchmarks and what T3 OS changes in Ubuntu",
+  "summary": "Theo released T3 OS, a set of hacks on top of Ubuntu Server meant for closet machines that only agents use. It started when Codex on GPT-5.4 used a KVM to boot one of his broken machines from the GRUB terminal while he was away. He logged agent errors across his fleet of Macs and Linux boxes, turned them into an eval, and made every choice in T3 OS from it, including Bash, apt, per-thread displays and storage tweaks. A $700 mini PC running T3 OS finished 10 agents 30% sooner than an M5 Max MacBook. He admits it's partly slop and suggests pointing your agents at the repo to borrow ideas for your own Linux machines.",
+  "points": [
+    {
+      "t": 247,
+      "lead": "Codex fixed a boot over KVM.",
+      "text": "GPT-5.4 dropped into GRUB, found the right partition and booted the machine",
+      "detail": "He gave Codex computer use on the Chrome tab showing his GL.iNet Comet KVM after it kept suggesting BIOS settings that didn't exist. It booted the machine while he went downstairs. JetKVM models cost about $40."
+    },
+    {
+      "t": 519,
+      "lead": "Linux boxes outworked the Macs.",
+      "text": "His fleet grew to eight Linux computers because they ran far more agents in parallel",
+      "detail": "He also has seven Macs, four Windows PCs and three VPSs. \"Mac OS is a terrible operating system for running agents.\""
+    },
+    {
+      "t": 725,
+      "lead": "Agents want Bash.",
+      "text": "Fish confused Claude on CachyOS, and zsh caused 40 to 50% of Claude's errors on Macs",
+      "detail": "Debian was too painful for window-manager testing, and a Dell XPS only runs Omarchy."
+    },
+    {
+      "t": 769,
+      "lead": "His agent error logs became an eval.",
+      "text": "Omarchy fixed many errors but tripped on parallel agents and shared screenshots",
+      "detail": "He wanted an OS for machines thrown in a closet that only agents use. About half his fleet now runs T3 OS."
+    },
+    {
+      "t": 858,
+      "lead": "A $700 mini PC beat an $8,000 MacBook.",
+      "text": "10 agents finished 30% sooner on T3 OS than on an M5 Max with 128GB",
+      "detail": "- Single-core JS was faster on the Mac, 43 vs 27 to 28 ops/sec\n- 10 worktrees took 4s vs 15s, dependency installs under 15s vs over 90s\n- Deleting them took under 6s vs 100s"
+    },
+    {
+      "t": 997,
+      "lead": "Every install image is personalized.",
+      "text": "An agent builds the ISO with your Wi-Fi, SSH keys, GitHub auth, Claude Code, Codex and Tailscale",
+      "detail": "You point an agent at the repo or use one-click open in T3 Code. The goal is to plug the drive in and never touch the machine again."
+    },
+    {
+      "t": 1151,
+      "lead": "Each thread gets its own display.",
+      "text": "Xvnc on X11 with Openbox, up to 40 displays, replacing VM sandboxes for him",
+      "detail": "A daemon keeps displays 30 minutes after disconnect, and an MCP server handles screenshots, mouse and keyboard and per-screen Chrome profiles. It runs a newer kernel for Wi-Fi support and removes Snap ([18:04](https://youtu.be/5pQO2pXevQs?t=1084))."
+    },
+    {
+      "t": 1238,
+      "lead": "Storage and defaults tuned for uptime.",
+      "text": "Compressed XFS /home for worktrees, temp on disk, RAM caps per agent, passwordless sudo",
+      "detail": "He fixed an Ubuntu power governor that halved his CPU performance, disabled sleep, reboots 10s after kernel crashes, checks the network every 2 minutes and fixed AppArmor for Playwright and Electron."
+    },
+    {
+      "t": 1447,
+      "lead": "Hill-climbed until it maxed the eval.",
+      "text": "Slightly edges out Omarchy and beats Debian, Ubuntu, Windows, Nix and macOS",
+      "detail": "Preinstalled tools like Playwright, ffmpeg, ripgrep and ImageMagick came from the same eval. A demo opened Chrome on a mini PC at 0 to 1% CPU and under 3GB RAM."
+    },
+    {
+      "t": 1537,
+      "lead": "It's slop, so borrow from it.",
+      "text": "Agents wrote part of the README, updates are chaotic and VPSs lack hardware acceleration",
+      "detail": "It's open source and Mythos audited it. He suggests pointing your agents at the repo and asking what to learn for your own setup."
+    }
+  ],
+  "model": "claude-opus-5-5",
+  "generated": "2026-12-31",
+  "reviewed": false
+}
