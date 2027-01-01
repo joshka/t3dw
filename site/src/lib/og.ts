@@ -2,11 +2,12 @@
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
+import * as fontkit from "fontkit";
 import satori from "satori";
 import type { Point } from "./data";
 
 const require = createRequire(import.meta.url);
-const font = (w: number) => readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff`));
+const font = (w: number) => readFileSync(require.resolve(`@fontsource/inter/files/inter-latin-${w}-normal.woff2`));
 const fonts = [
   { name: "Inter", data: font(400), weight: 400 as const },
   { name: "Inter", data: font(700), weight: 700 as const },
@@ -20,8 +21,8 @@ type El = { type: string; props: Record<string, unknown> };
 const h = (type: string, style: Record<string, unknown>, ...children: (El | string)[]): El => ({ type, props: { style, children } });
 
 function measureFont(data: Buffer) {
-  const face = require("@shuding/opentype.js").parse(Uint8Array.from(data).buffer);
-  return (text: string): number => face.getAdvanceWidth(text, 1, { kerning: false });
+  const face = fontkit.create(data);
+  return (text: string): number => face.glyphsForString(text).reduce((width, glyph) => width + glyph.advanceWidth, 0) / face.unitsPerEm;
 }
 
 const regular = measureFont(fonts[0].data);
